@@ -1,0 +1,20 @@
+{
+  "name": "Sudeloji — Pediatrik İşitsel Rehabilitasyon",
+  "short_name": "Sudeloji",
+  "description": "Çevrimdışı destekli pediatrik işitsel rehabilitasyon, klinik simülasyon ve akademik takip konsolu.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#161b22",
+  "theme_color": "#161b22",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
