@@ -1,4 +1,4 @@
-const CACHE_NAME = "sudeloji-pwa-v2";
+const CACHE_NAME = "sudeloji-pwa-v3";
 const ASSETS = [
   "./",
   "./index.html",

@@ -360,3 +360,60 @@ window.addEventListener("DOMContentLoaded", () => {
 
   loadMediaLibrary();
 });
+
+
+  // Prototip Modu: Acilista Kurulum/Aktivasyon penceresi Karsilama sayfasini kapatmasin
+  (function initWelcomeAndProtoBypass() {
+    document.querySelectorAll("#welcomeTabs [data-wtab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.wtab;
+        document.querySelectorAll("#welcomeTabs [data-wtab]").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll("[data-wpanel]").forEach((p) => p.classList.toggle("active", p.dataset.wpanel === key));
+      });
+    });
+
+    window.addEventListener("sudeloji:archive-changed", (ev) => {
+      const n = (ev.detail && ev.detail.count) || 0;
+      const el = document.getElementById("welcomeArchiveStat");
+      if (el) el.textContent = `Şu an ${n} özel gerçek kart + 8 yerleşik ses hazır.`;
+    });
+
+    let userOpenedOnb = false;
+    const topHost = document.getElementById("topActHost");
+    if (topHost) {
+      topHost.addEventListener("click", () => {
+        userOpenedOnb = true;
+        document.querySelectorAll("[data-proto-modal-hide='1']").forEach((m) => {
+          m.style.display = "";
+          m.removeAttribute("data-proto-modal-hide");
+        });
+      }, true);
+    }
+
+    function checkAndSoftenModal() {
+      document.querySelectorAll("body > div").forEach((el) => {
+        if (!el.textContent || !el.textContent.includes("Sudeloji Kurulum, İzinler ve Günlük Aktivasyon")) return;
+        const card = el.firstElementChild;
+        if (card && !card.querySelector(".proto-close-x")) {
+          const closeBtn = document.createElement("button");
+          closeBtn.type = "button";
+          closeBtn.className = "btn proto-close-x";
+          closeBtn.textContent = "× Karşılama Sayfasına Dön";
+          closeBtn.style.cssText = "position:absolute; top:12px; right:12px; z-index:5; font-size:11px; padding:4px 9px;";
+          if (getComputedStyle(card).position === "static") card.style.position = "relative";
+          closeBtn.addEventListener("click", () => {
+            userOpenedOnb = false;
+            el.style.display = "none";
+            el.setAttribute("data-proto-modal-hide", "1");
+          });
+          card.appendChild(closeBtn);
+        }
+        if (!userOpenedOnb) {
+          el.style.display = "none";
+          el.setAttribute("data-proto-modal-hide", "1");
+        }
+      });
+    }
+
+    [0, 80, 220, 500, 1000].forEach((ms) => window.setTimeout(checkAndSoftenModal, ms));
+  })();
