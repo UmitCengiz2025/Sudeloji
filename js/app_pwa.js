@@ -416,4 +416,17 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 
     [0, 80, 220, 500, 1000].forEach((ms) => window.setTimeout(checkAndSoftenModal, ms));
+  
+  // K4 Pasif Akustik Mercek + 6 Rol + QR Eslesme + Kalibrasyon + ODY372 Sunum Baslat
+  (function initEcosystemModules() {
+    if (window.SudelojiK4AcousticPWA && document.getElementById("k4MountPoint")) {
+      new window.SudelojiK4AcousticPWA().mount(document.getElementById("k4MountPoint"));
+    }
+    if (window.SudelojiEcosystemHub) {
+      const hub = new window.SudelojiEcosystemHub({ switchView });
+      hub.init();
+      window.__sudelojiHub = hub;
+    }
   })();
+
+})();

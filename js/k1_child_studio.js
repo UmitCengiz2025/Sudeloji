@@ -180,6 +180,10 @@
       this._bindEvents();
       await this._loadCustomItems();
       this._renderPreviewCards();
+      global.addEventListener("sudeloji:reload-archive", async () => {
+        await this._loadCustomItems();
+        this._renderPreviewCards();
+      });
     }
 
     _template() {

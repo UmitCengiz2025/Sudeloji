@@ -1,4 +1,4 @@
-const CACHE_NAME = "sudeloji-pwa-v3";
+const CACHE_NAME = "sudeloji-pwa-v4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -10,7 +10,9 @@ const ASSETS = [
   "./js/k1_child_studio.js",
   "./js/k2_clinical.js",
   "./js/k3_biometrics.js",
+  "./js/k4_acoustic_pwa.js",
   "./js/k5_academic.js",
+  "./js/k7_hub_and_cal.js",
   "./js/onboarding_pwa.js",
   "./js/app_pwa.js"
 ];

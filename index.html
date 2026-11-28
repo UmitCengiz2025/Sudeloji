@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#8c2d3e" />
-  <title>Sudeloji Rehabilitasyon Destek Sistemi — Başkent Üniversitesi Odyoloji Prototipi</title>
+  <title>Sudeloji Rehabilitasyon Destek Sistemi — Başkent Üniversitesi Odyoloji</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <style>
@@ -37,129 +37,135 @@
     .app-shell { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
     .topbar {
       flex: 0 0 auto; background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: 5px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 4px 12px; display: flex; align-items: center; justify-content: space-between; gap: 7px; flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 500; min-width: 0; }
-    .brand svg { width: 22px; height: 22px; flex: 0 0 auto; }
+    .brand { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; min-width: 0; }
+    .brand svg { width: 21px; height: 21px; flex: 0 0 auto; }
     .proto-banner {
       flex: 0 0 auto;
       background: linear-gradient(90deg, rgba(140,45,62,0.10), rgba(45,111,130,0.09));
       border-bottom: 1px solid var(--border);
-      padding: 3px 12px; font-size: 11px; color: var(--ink);
+      padding: 3px 12px; font-size: 10.5px; color: var(--ink);
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
     }
-    .mode-pill { font-size: 11px; color: var(--muted); background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+    .mode-pill { font-size: 10.5px; color: var(--muted); background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
     .top-tools { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .theme-seg { display: inline-flex; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 2px; }
-    .theme-seg button { border: none; background: transparent; color: var(--muted); padding: 3px 7px; border-radius: 6px; font-size: 11px; cursor: pointer; }
+    .theme-seg button { border: none; background: transparent; color: var(--muted); padding: 3px 6px; border-radius: 6px; font-size: 10.5px; cursor: pointer; }
     .theme-seg button.active { background: var(--surface); color: var(--ink); }
     .led { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); display: inline-block; }
     .led.ok { background: var(--ok); } .led.warn { background: var(--warn); } .led.danger { background: var(--danger); }
 
-    .views { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 12px; }
-    .view { display: none; max-width: 1180px; margin: 0 auto; gap: 9px; }
+    body[data-role="cocuk"] .proto-banner,
+    body[data-role="cocuk"] .bottom-nav,
+    body[data-role="cocuk"] #topActHost { display: none !important; }
+
+    .views { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 7px 12px; }
+    .view { display: none; max-width: 1200px; margin: 0 auto; gap: 8px; }
     .view.active { display: grid; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 9px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap: 7px; }
     .grid-2 > *, .grid-4 > *, .card { min-width: 0; max-width: 100%; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 10px 12px; }
+    .k4p-sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 10px; }
+    @media (max-width: 520px) { .k4p-sliders { grid-template-columns: 1fr; } }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; }
     .card h3 {
-      margin: 0 0 7px 0; font-size: 13px; font-weight: 500;
+      margin: 0 0 6px 0; font-size: 12.5px; font-weight: 500;
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
     }
     .card-badge-pair {
-      font-size: 10.5px; color: var(--muted); background: var(--panel);
-      border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px; font-weight: 400;
+      font-size: 10px; color: var(--muted); background: var(--panel);
+      border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px; font-weight: 400;
     }
-    .field { display: grid; gap: 3px; margin-bottom: 6px; }
-    .field label { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
-    .text-input { width: 100%; padding: 6px 9px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); color: var(--ink); font-size: 12px; outline: none; }
+    .field { display: grid; gap: 2px; margin-bottom: 5px; }
+    .field label { font-size: 10.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
+    .text-input { width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); color: var(--ink); font-size: 12px; outline: none; }
     input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
-    .slider-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .slider-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
     @media (max-width: 640px) { .slider-trio { grid-template-columns: 1fr; } }
 
-    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .btn { border: 1px solid var(--border); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 6px 10px; font-size: 11.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; text-decoration: none; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .btn { border: 1px solid var(--border); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 5px 9px; font-size: 11.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
     .btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
     .btn.ok { background: var(--ok); border-color: var(--ok); color: #ffffff; }
     .btn.danger { background: var(--danger); border-color: var(--danger); color: #ffffff; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .ai-note { font-size: 11.5px; color: var(--muted); padding: 7px 10px; border-radius: 9px; background: var(--panel); border: 1px solid var(--border); line-height: 1.45; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 6px; }
-    .kpi-box { background: var(--panel); border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px; }
+    .ai-note { font-size: 11px; color: var(--muted); padding: 6px 9px; border-radius: 9px; background: var(--panel); border: 1px solid var(--border); line-height: 1.42; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 6px; }
+    .kpi-box { background: var(--panel); border: 1px solid var(--border); border-radius: 9px; padding: 6px 8px; }
     .kpi-label { font-size: 10px; color: var(--muted); }
-    .kpi-val { font-size: 17px; font-weight: 400; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .kpi-val { font-size: 16px; font-weight: 400; margin-top: 1px; font-variant-numeric: tabular-nums; }
     .kpi-val.val-flash { font-weight: 700; color: var(--accent); }
-    .osc-canvas { width: 100%; height: 74px; display: block; border-radius: 9px; background: var(--panel); border: 1px solid var(--border); }
-    .log-list { display: grid; gap: 5px; max-height: 170px; overflow-y: auto; }
-    .log-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 9px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); font-size: 12px; }
+    .osc-canvas { width: 100%; height: 68px; display: block; border-radius: 9px; background: var(--panel); border: 1px solid var(--border); }
+    .log-list { display: grid; gap: 5px; max-height: 155px; overflow-y: auto; }
+    .log-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 9px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); font-size: 11.5px; }
 
-    /* Karsilama Hero + Kompakt 4 Sekmeli Tanitim Paneli (Tek Ekrana Sigar) */
     .hero-card {
       background: linear-gradient(135deg, rgba(140,45,62,0.09) 0%, rgba(45,111,130,0.09) 55%, rgba(201,137,59,0.10) 100%);
-      border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
-      display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 12px; align-items: center;
+      border: 1px solid var(--border); border-radius: 13px; padding: 10px 13px;
+      display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 11px; align-items: center;
     }
     @media (max-width: 780px) { .hero-card { grid-template-columns: 1fr; } }
     .uni-chip {
-      display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 999px;
-      background: var(--surface); border: 1px solid var(--border); font-size: 11px; margin-bottom: 6px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); font-size: 10.5px; margin-bottom: 5px;
     }
-    .hero-title { margin: 0 0 5px 0; font-size: 18px; font-weight: 500; line-height: 1.2; }
+    .hero-title { margin: 0 0 4px 0; font-size: 17px; font-weight: 500; line-height: 1.2; }
     .hero-quote {
-      margin: 0 0 8px 0; padding: 7px 10px; border-left: 3px solid var(--accent);
-      background: rgba(255,255,255,0.65); border-radius: 0 8px 8px 0; font-size: 12px; line-height: 1.45;
+      margin: 0 0 7px 0; padding: 6px 9px; border-left: 3px solid var(--accent);
+      background: rgba(255,255,255,0.65); border-radius: 0 8px 8px 0; font-size: 11.5px; line-height: 1.4;
     }
     [data-theme="dark"] .hero-quote, [data-theme="panel"] .hero-quote { background: rgba(0,0,0,0.18); }
 
-    .wtab-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .wtab-bar { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 7px; }
     .wtab-btn {
       border: 1px solid var(--border); background: var(--panel); color: var(--muted);
-      border-radius: 999px; padding: 5px 11px; font-size: 11.5px; cursor: pointer;
+      border-radius: 999px; padding: 4px 10px; font-size: 11px; cursor: pointer;
     }
     .wtab-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
     .wtab-panel { display: none; }
-    .wtab-panel.active { display: grid; gap: 8px; }
+    .wtab-panel.active { display: grid; gap: 7px; }
     .mini-box {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px;
-      font-size: 11.5px; line-height: 1.45;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px;
+      font-size: 11px; line-height: 1.4;
     }
-    .mini-box strong { display: block; font-size: 12px; font-weight: 500; margin-bottom: 3px; color: var(--ink); }
-    .contact-grid { display: grid; grid-template-columns: 108px 1fr; gap: 10px; align-items: center; }
+    .mini-box strong { display: block; font-size: 11.5px; font-weight: 500; margin-bottom: 2px; color: var(--ink); }
+    .contact-grid { display: grid; grid-template-columns: 96px 1fr; gap: 9px; align-items: center; }
     @media (max-width: 480px) { .contact-grid { grid-template-columns: 1fr; justify-items: center; } }
-    .qr-mini { width: 108px; height: 108px; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 5px; }
+    .qr-mini { width: 96px; height: 96px; background: #ffffff; border: 1px solid var(--border); border-radius: 9px; padding: 4px; }
     .qr-mini svg { width: 100%; height: 100%; display: block; }
 
-    .prac-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 7px; }
+    .prac-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 6px; }
     .prac-grid.locked { opacity: 0.35; pointer-events: none; }
     .prac-card {
-      background: var(--panel); border: 2px solid var(--border); border-radius: 12px;
-      min-height: 84px; padding: 8px; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 5px; color: var(--ink); font-size: 13.5px; cursor: pointer;
+      background: var(--panel); border: 2px solid var(--border); border-radius: 11px;
+      min-height: 76px; padding: 7px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 4px; color: var(--ink); font-size: 13px; cursor: pointer;
     }
-    .prac-card svg { width: 30px; height: 30px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+    .prac-card svg { width: 28px; height: 28px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
     .prac-card.ok { border-color: var(--ok); } .prac-card.bad { border-color: var(--danger); }
 
     .c-dropdown { position: relative; width: 100%; }
-    .c-dd-trigger { width: 100%; padding: 6px 9px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); color: var(--ink); font-size: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-    .c-dd-menu { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 40; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; max-height: 200px; overflow-y: auto; display: none; padding: 4px; box-shadow: 0 12px 28px rgba(0,0,0,0.28); }
+    .c-dd-trigger { width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); color: var(--ink); font-size: 11.5px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .c-dd-menu { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 40; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; max-height: 190px; overflow-y: auto; display: none; padding: 4px; box-shadow: 0 12px 28px rgba(0,0,0,0.28); }
     .c-dropdown.open .c-dd-menu { display: grid; gap: 2px; }
-    .c-dd-item { border: none; background: transparent; color: var(--ink); padding: 6px 8px; border-radius: 6px; font-size: 12px; cursor: pointer; display: flex; justify-content: space-between; text-align: left; }
+    .c-dd-item { border: none; background: transparent; color: var(--ink); padding: 6px 8px; border-radius: 6px; font-size: 11.5px; cursor: pointer; display: flex; justify-content: space-between; text-align: left; }
     .c-dd-item:hover, .c-dd-item.selected { background: var(--panel); }
 
     .bottom-nav {
       flex: 0 0 auto; background: var(--surface); border-top: 1px solid var(--border);
-      display: flex; overflow-x: auto; padding: 4px 8px; gap: 5px; justify-content: center;
+      display: flex; overflow-x: auto; padding: 4px 8px; gap: 4px; justify-content: center;
       -webkit-overflow-scrolling: touch;
     }
-    @media (max-width: 820px) { .bottom-nav { justify-content: flex-start; } }
+    @media (max-width: 960px) { .bottom-nav { justify-content: flex-start; } }
     .nav-btn {
-      flex: 1 0 84px; max-width: 155px; border: 1px solid transparent; background: transparent;
-      color: var(--muted); border-radius: 9px; padding: 5px 5px; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; white-space: nowrap;
+      flex: 1 0 78px; max-width: 132px; border: 1px solid transparent; background: transparent;
+      color: var(--muted); border-radius: 9px; padding: 4px 4px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; white-space: nowrap;
     }
     .nav-btn.active { background: var(--panel); border-color: var(--border); color: var(--ink); }
-    .nav-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+    .nav-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.5; }
   </style>
 </head>
 <body>
@@ -171,9 +177,11 @@
           <path d="M7 18h5l3-9 5 18 4-12 2.5 3H29" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span>Sudeloji Rehabilitasyon Destek Sistemi</span>
+        <span id="rolePill" class="mode-pill">Rol: Odyolog</span>
         <span id="hesPill" class="mode-pill">HES: —</span>
       </div>
       <div class="top-tools">
+        <div id="childExitWrap" style="display:none;"><button id="childExitBtn" class="btn danger" type="button">Çocuk Modundan Çık (2x Dokun)</button></div>
         <span id="splBadge" class="mode-pill">SPL: Kapalı</span>
         <div class="theme-seg" id="themeSeg">
           <button type="button" data-th="pastel" class="active">Pastel</button>
@@ -186,39 +194,50 @@
     </header>
 
     <div class="proto-banner">
-      <span>Başkent Üniversitesi Odyoloji Bölümü · Akademik Ödev Prototipi — <strong>Odyolog: <span id="hdrAudiologist">Sude CENGİZ</span></strong> · <strong>Danışan: <span id="hdrPatient">Deniz (VK-2026-001)</span></strong></span>
+      <span>Başkent Üniversitesi Odyoloji · Akademik Ödev Prototipi — <strong>Odyolog: <span id="hdrAudiologist">Sude CENGİZ</span></strong> · <strong>Danışan: <span id="hdrPatient">Deniz (VK-2026-001)</span></strong></span>
       <span>Prototip Sürüm · Tahsilat Kapalıdır · odyoloji.nextr.tr</span>
     </div>
 
     <main class="views">
+      <!-- 0. KARSILAMA & 6 ROL SECICI -->
       <section id="view-welcome" class="view active">
+        <div class="card" style="padding:7px 11px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <strong style="font-size:11.5px; font-weight:500;">Kullanıcı Rolü:</strong>
+              <div id="roleBar" class="wtab-bar" style="margin:0;"></div>
+            </div>
+            <span id="roleDescText" style="font-size:11px; color:var(--muted);"></span>
+          </div>
+        </div>
+
         <div class="hero-card">
           <div>
             <div class="uni-chip">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8">
                 <path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M6 10.5V16c0 1.8 2.7 3 6 3s6-1.2 6-3v-5.5"/>
               </svg>
-              <span>Başkent Üniversitesi Odyoloji · Akademik Ödev Prototipi (2026–2027)</span>
+              <span>Başkent Üniversitesi Odyoloji · ODY372 &amp; Pasif Akustik Mercek (2026/018596)</span>
             </div>
             <h1 class="hero-title">Kulak Sesi Duyar, Beyin Anlamlandırır</h1>
             <p class="hero-quote">
-              İşitme kaybı sonrası cihaz veya koklear implant takılan çocuklar sesi duymaya başlasa da, beyinde o sesin karşılığı oluşmadığında <strong>beyin bu sesi gürültü sayıp filtreleyebilir</strong>. Sudeloji; gerçek fotoğraflar, aile sesleri, kısa videolar ve yaşa uygun eşleştirme oyunlarıyla ses ile anlam arasında kalıcı nöral bağ kurar.
+              İşitme kaybı sonrası cihaz veya implant takılan çocuklar sesi duysa da beyinde anlam karşılığı oluşmadığında <strong>beyin sesi gürültü sayıp filtreleyebilir</strong>. Sudeloji; gerçek fotoğraflar, aile sesleri, videolar, QR cihaz eşleştirme ve sağlıklı referans kalibrasyonuyla bu köprüyü kurar.
             </p>
             <div class="btn-row">
-              <button class="btn primary" type="button" data-go="control">Çocuk Oyun &amp; Gerçek Arşiv (K1)</button>
-              <button class="btn ok" type="button" data-go="media">Aile Sesi Kaydet</button>
-              <button class="btn" type="button" data-go="k2">6 Klinik Cihaz (K2)</button>
-              <button class="btn" type="button" data-go="report">BEP &amp; Ev Ödevi (K5)</button>
+              <button class="btn primary" type="button" data-go="control">K1 Oyun &amp; Gerçek Arşiv</button>
+              <button class="btn ok" type="button" data-go="paircal">QR Eşleştir &amp; Kalibre Et</button>
+              <button class="btn" type="button" data-go="k4">K4 Akustik Mercek</button>
+              <button class="btn" type="button" data-go="sunum">ODY372 Sunum</button>
             </div>
           </div>
 
           <div class="card" style="margin:0;">
             <h3>Oturum Kimliği (Kart Başlıkları)</h3>
-            <div class="grid-2" style="gap:7px;">
+            <div class="grid-2" style="gap:6px;">
               <div class="field" style="margin:0;"><label for="audiologistName">Odyolog Adı</label><input id="audiologistName" class="text-input" value="Sude CENGİZ" /></div>
               <div class="field" style="margin:0;"><label for="patientLabel">Danışan Adı (Yerel)</label><input id="patientLabel" class="text-input" value="Deniz" /></div>
             </div>
-            <div class="grid-2" style="gap:7px; margin-top:6px;">
+            <div class="grid-2" style="gap:6px; margin-top:5px;">
               <div class="field" style="margin:0;"><label for="caseCode">Anonim Vaka Kodu</label><input id="caseCode" class="text-input" value="VK-2026-001" /></div>
               <div class="field" style="margin:0;"><label>Cihaz Profili</label><div id="ddDevice"></div></div>
             </div>
@@ -229,56 +248,56 @@
           <div class="wtab-bar" id="welcomeTabs">
             <button type="button" class="wtab-btn active" data-wtab="brain">1. Beyin &amp; İşitsel Anlamlandırma</button>
             <button type="button" class="wtab-btn" data-wtab="archive">2. Gerçek Resim, Ses &amp; Video Arşivi</button>
-            <button type="button" class="wtab-btn" data-wtab="modules">3. Klinik &amp; Akademik Modüller</button>
+            <button type="button" class="wtab-btn" data-wtab="modules">3. Ekosistem (K1–K5, Mercek, Sunum)</button>
             <button type="button" class="wtab-btn" data-wtab="contact">4. Prototip, KVKK &amp; Bize Ulaşın</button>
           </div>
 
           <div class="wtab-panel active" data-wpanel="brain">
             <div class="grid-4">
-              <div class="mini-box"><strong>1. Fark Etme (Detection)</strong>Sesin varlığını ve yokluğunu fark etme; ortam SPL ve kontrollü SNR ile temiz uyaran sunumu.</div>
-              <div class="mini-box"><strong>2. Ayırt Etme (Discrimination)</strong>İki farklı sesin aynı mı farklı mı olduğunu seçme; 2–4 yaş için 2 kartlı sade başlangıç.</div>
-              <div class="mini-box"><strong>3. Tanıma (Identification)</strong>Duyulan gerçek sesi fotoğraf, şekil, video veya aile sesiyle eşleştirme; gürültü filtresini kırma.</div>
-              <div class="mini-box"><strong>4. Anlama &amp; İşitsel Sandviç</strong>Önce yalnız ses → gerekirse görsel/video ipucu → tekrar yalnız ses ile kalıcı öğrenme.</div>
+              <div class="mini-box"><strong>1. Fark Etme</strong>Temiz ortam SPL ve sağlıklı kişi kalibrasyonu ile tutarlı uyaran sunumu.</div>
+              <div class="mini-box"><strong>2. Ayırt Etme</strong>2–4 yaş için 2 büyük kartla benzer/farklı sesleri ayırt etme.</div>
+              <div class="mini-box"><strong>3. Tanıma</strong>Gerçek fotoğraf, aile sesi ve video ile gürültü filtresini kırma.</div>
+              <div class="mini-box"><strong>4. İşitsel Sandviç</strong>Önce yalnız ses → görsel/video ipucu → tekrar yalnız ses ile kalıcı öğrenme.</div>
             </div>
           </div>
 
           <div class="wtab-panel" data-wpanel="archive">
             <div class="grid-4">
-              <div class="mini-box"><strong>Gerçek Fotoğraf &amp; Video</strong>Çocuğun kendi evindeki nesnelerin (kedi, kapı zili, bardak) gerçek fotoğrafı ve kısa ödül videosu cihaza eklenir.</div>
-              <div class="mini-box"><strong>5 Kategori &amp; Zengin Seçenek</strong>Ev içi, doğa/dış ortam, hayvanlar, anne-baba konuşması ve müzik/şekil setleri arasında filtreleme yapılır.</div>
-              <div class="mini-box"><strong>Yaşa Özel Zorluk &amp; Renk</strong>2–4 yaş (2 kart), 5–7 yaş (4 kart), 8–12 yaş (6 kart) ve 4 pastel renk temasıyla çocuğa özel deneyim.</div>
+              <div class="mini-box"><strong>Gerçek Medya Kartları</strong>Çocuğun kendi evindeki nesnelerin fotoğrafı, sesi ve kısa ödül videosu eklenir.</div>
+              <div class="mini-box"><strong>Tek Dosya Aktarım</strong>Sude'nin hazırladığı medya paketi <code>.sudeloji.json</code> ile velinin telefonuna taşınır.</div>
+              <div class="mini-box"><strong>Yaş &amp; Renk Uyumu</strong>2–4 yaş (2 kart), 5–7 yaş (4 kart), 8–12 yaş (6 kart) ve 4 pastel renk teması.</div>
               <div class="mini-box">
-                <strong>Cihazdaki Gerçek Arşiv</strong>
+                <strong>Cihazdaki Arşiv</strong>
                 <span id="welcomeArchiveStat">Şu an 0 özel gerçek kart + 8 yerleşik ses hazır.</span>
-                <div style="margin-top:6px;"><button type="button" class="btn primary" data-go="control" style="padding:4px 9px; font-size:11px;">Gerçek Medya Ekle &amp; Oyna</button></div>
+                <div style="margin-top:4px;"><button type="button" class="btn primary" data-go="control" style="padding:3px 8px; font-size:10.5px;">Gerçek Medya Ekle</button></div>
               </div>
             </div>
           </div>
 
           <div class="wtab-panel" data-wpanel="modules">
             <div class="grid-4">
-              <div class="mini-box"><strong>K1 · Pediatrik Oyun &amp; DSP</strong>Canlı osiloskop, perde/süre/SNR ayarı, adaptif merdiven ve gerçek medya eşleştirme stüdyosu.</div>
-              <div class="mini-box"><strong>K2 · 6 Klinik Eğitim Cihazı</strong>AC40 odyometre, Ling 6, CI Vokoder, RT60 sınıf akustiği, Hood Plato maskeleme ve RGDT.</div>
-              <div class="mini-box"><strong>K3 · Kamera &amp; VRA Gözlem</strong>Sese yönelim, dikkat penceresi ve tepki süresi gözlemi (görüntü kaydedilmez, yalnız sayısal özet).</div>
-              <div class="mini-box"><strong>K5 · BEP, SPSS &amp; Ar-Ge</strong>Otomatik veli ev ödevi kartı, BEP raporu, SPSS CSV dışa aktarımı ve Pasif Akustik Mercek (2026/018596) vizyonu.</div>
+              <div class="mini-box"><strong>K1 · K2 · K3</strong>Pediatrik oyun &amp; DSP, 6 klinik eğitim cihazı (AC40, Ling 6, Vokoder, RT60, Hood, RGDT) ve VRA gözlem.</div>
+              <div class="mini-box"><strong>Kalibrasyon &amp; QR</strong>Bluetooth/tıbbi cihaz sağlıklı kişi 0 dB HL kalibrasyonu ve 6 rol için QR eşleştirme.</div>
+              <div class="mini-box"><strong>K4 · Pasif Akustik Mercek</strong>TÜRKPATENT 2026/018596 — 41A/41B Helmholtz, 40/40R Horn, 50 Spiral, 51 Vent REM simülatörü.</div>
+              <div class="mini-box"><strong>K5 · ODY372 Sunum</strong>BEP, SPSS CSV, veli ev ödevi ve Başkent Üniv. ODY372 etkileşimli sunum + jüri Q&amp;A.</div>
             </div>
           </div>
 
           <div class="wtab-panel" data-wpanel="contact">
             <div class="grid-2">
               <div class="mini-box">
-                <strong>Akademik Prototip &amp; KVKK Bildirimi</strong>
-                Bu platform <strong>Sude CENGİZ</strong> tarafından Başkent Üniversitesi Odyoloji Bölümü ödev prototipi olarak geliştirilmektedir. <strong>Ticari tahsilat kapalıdır.</strong> Tüm hasta verileri, gerçek fotoğraf/video kartları ve ses kayıtları yalnızca kendi cihazınızda (IndexedDB / HES) saklanır; çevrimdışı çalışır.
+                <strong>Akademik Prototip &amp; KVKK</strong>
+                Başkent Üniversitesi Odyoloji öğrencisi <strong>Sude CENGİZ</strong> tarafından geliştirilen akademik prototiptir. <strong>Tahsilat kapalıdır.</strong> Tüm hasta verileri ve medya kartları yalnız cihaz içi IndexedDB/HES alanında kalır.
               </div>
               <div class="mini-box">
                 <div class="contact-grid">
                   <div id="contactQrBox" class="qr-mini"></div>
-                  <div style="display:grid; gap:4px; font-size:11.5px;">
+                  <div style="display:grid; gap:3px; font-size:11px;">
                     <strong>Bize Ulaşın · NexTR™</strong>
                     <div>Web: <strong>odyoloji.nextr.tr</strong></div>
                     <div>WhatsApp: <strong>@NexTR.tr</strong> · E-posta: <strong>destek@nextr.tr</strong></div>
-                    <div class="btn-row" style="margin-top:3px;">
-                      <a class="btn ok" href="https://wa.me/?text=Merhaba%20%40NexTR.tr%20%E2%80%94%20Sudeloji%20Prototip" target="_blank" rel="noopener">WhatsApp</a>
+                    <div class="btn-row" style="margin-top:2px;">
+                      <a class="btn ok" href="https://wa.me/?text=Merhaba%20%40NexTR.tr%20%E2%80%94%20Sudeloji" target="_blank" rel="noopener">WhatsApp</a>
                       <a class="btn" href="mailto:destek@nextr.tr?subject=Sudeloji%20Prototip">E-posta</a>
                     </div>
                   </div>
@@ -289,54 +308,68 @@
         </div>
       </section>
 
+      <!-- 1. K1 (IKI ALT SEKME — SIFIR TASMA) -->
       <section id="view-control" class="view">
-        <div class="grid-2">
-          <div class="card">
-            <h3>K1 — Akustik Uyaran &amp; DSP Kontrolü</h3>
-            <div class="btn-row" style="margin-bottom:7px; align-items:center;">
-              <button id="startSesBtn" class="btn primary" type="button">Yeni Oturum Başlat</button>
-              <button id="toggleSplBtn" class="btn" type="button">Ortam SPL Aç</button>
-              <span id="sessionPill" class="mode-pill">Oturum bekleniyor</span>
-            </div>
-            <div class="grid-2" style="gap:7px;">
-              <div class="field"><label>Hedef Uyaran</label><div id="ddTarget"></div></div>
-              <div class="field"><label>İşitsel Sandviç</label><div id="ddHint"></div></div>
-            </div>
-            <div class="field"><label>Kart Seti Boyutu</label><div id="ddSetSize"></div></div>
-            <div class="slider-trio">
-              <div class="field"><label><span>Perde</span><span id="pitchLbl">1.00x</span></label><input id="pitchRange" type="range" min="0.60" max="1.60" step="0.05" value="1.00" /></div>
-              <div class="field"><label><span>Süre</span><span id="durLbl">1200 ms</span></label><input id="durRange" type="range" min="500" max="2800" step="100" value="1200" /></div>
-              <div class="field"><label><span>SNR</span><span id="snrLbl">+12 dB</span></label><input id="snrRange" type="range" min="-6" max="18" step="3" value="12" /></div>
-            </div>
-            <button id="runTrialBtn" class="btn ok" type="button" style="width:100%; justify-content:center; padding:8px;">Sesi Çal ve Kartları Sun</button>
-          </div>
+        <div class="wtab-bar" id="k1SubTabs" style="margin:0;">
+          <button type="button" class="wtab-btn active" data-k1tab="studio">Çocuk Ses, Resim &amp; Video Oyun Stüdyosu</button>
+          <button type="button" class="wtab-btn" data-k1tab="dsp">K1 Akustik DSP, Osiloskop &amp; Kapalı Set</button>
+        </div>
 
-          <div class="card">
-            <h3>Canlı Osiloskop &amp; Kapalı Set Yanıtı</h3>
-            <canvas id="therapistOsc" class="osc-canvas"></canvas>
-            <div id="k1Prompt" class="ai-note" style="margin-top:6px;">Hazır — Sesi çalıp aşağıdan ilgili kartı seçin.</div>
-            <div id="practiceCards" class="prac-grid"></div>
-            <div class="kpi-grid" style="margin-top:6px;">
-              <div class="kpi-box"><div class="kpi-label">Deneme</div><div id="kpiTrials" class="kpi-val">0</div></div>
-              <div class="kpi-box"><div class="kpi-label">Doğruluk</div><div id="kpiAcc" class="kpi-val">—</div></div>
-              <div class="kpi-box"><div class="kpi-label">Son Tepki</div><div id="kpiRt" class="kpi-val">—</div></div>
-              <div class="kpi-box"><div class="kpi-label">Adaptif SNR</div><div id="kpiSnr" class="kpi-val">+12 dB</div></div>
+        <div data-k1panel="studio" style="display:grid;">
+          <div id="childStudioMount"></div>
+        </div>
+
+        <div data-k1panel="dsp" style="display:none;">
+          <div class="grid-2">
+            <div class="card">
+              <h3>K1 — Akustik Uyaran &amp; DSP Kontrolü</h3>
+              <div class="btn-row" style="margin-bottom:6px; align-items:center;">
+                <button id="startSesBtn" class="btn primary" type="button">Yeni Oturum Başlat</button>
+                <button id="toggleSplBtn" class="btn" type="button">Ortam SPL Aç</button>
+                <span id="sessionPill" class="mode-pill">Oturum bekleniyor</span>
+              </div>
+              <div class="grid-2" style="gap:6px;">
+                <div class="field"><label>Hedef Uyaran</label><div id="ddTarget"></div></div>
+                <div class="field"><label>İşitsel Sandviç</label><div id="ddHint"></div></div>
+              </div>
+              <div class="field"><label>Kart Seti Boyutu</label><div id="ddSetSize"></div></div>
+              <div class="slider-trio">
+                <div class="field"><label><span>Perde</span><span id="pitchLbl">1.00x</span></label><input id="pitchRange" type="range" min="0.60" max="1.60" step="0.05" value="1.00" /></div>
+                <div class="field"><label><span>Süre</span><span id="durLbl">1200 ms</span></label><input id="durRange" type="range" min="500" max="2800" step="100" value="1200" /></div>
+                <div class="field"><label><span>SNR</span><span id="snrLbl">+12 dB</span></label><input id="snrRange" type="range" min="-6" max="18" step="3" value="12" /></div>
+              </div>
+              <button id="runTrialBtn" class="btn ok" type="button" style="width:100%; justify-content:center; padding:7px;">Sesi Çal ve Kartları Sun</button>
+            </div>
+
+            <div class="card">
+              <h3>Canlı Osiloskop &amp; Kapalı Set Yanıtı</h3>
+              <canvas id="therapistOsc" class="osc-canvas"></canvas>
+              <div id="k1Prompt" class="ai-note" style="margin-top:6px;">Hazır — Sesi çalıp aşağıdan ilgili kartı seçin.</div>
+              <div id="practiceCards" class="prac-grid"></div>
+              <div class="kpi-grid" style="margin-top:6px;">
+                <div class="kpi-box"><div class="kpi-label">Deneme</div><div id="kpiTrials" class="kpi-val">0</div></div>
+                <div class="kpi-box"><div class="kpi-label">Doğruluk</div><div id="kpiAcc" class="kpi-val">—</div></div>
+                <div class="kpi-box"><div class="kpi-label">Son Tepki</div><div id="kpiRt" class="kpi-val">—</div></div>
+                <div class="kpi-box"><div class="kpi-label">Adaptif SNR</div><div id="kpiSnr" class="kpi-val">+12 dB</div></div>
+              </div>
             </div>
           </div>
         </div>
-
-        <div id="childStudioMount"></div>
       </section>
 
+      <!-- 2. QR ESLESTIRME + KALIBRASYON + MEDYA PAKETI -->
+      <section id="view-paircal" class="view"><div id="pairCalMountPoint"></div></section>
+
+      <!-- 3. AILE SESI -->
       <section id="view-media" class="view">
         <div class="grid-2">
           <div class="card">
             <h3>Anne-Baba / Terapist Sesi Kaydet</h3>
-            <div class="grid-2" style="gap:7px;">
+            <div class="grid-2" style="gap:6px;">
               <div class="field"><label for="recLabel">Kayıt Etiketi</label><input id="recLabel" class="text-input" placeholder="Anne - Su İster Misin?" /></div>
               <div class="field"><label for="recSpeaker">Konuşmacı</label><input id="recSpeaker" class="text-input" placeholder="Anne" /></div>
             </div>
-            <div class="ai-note" style="margin-bottom:7px; display:flex; justify-content:space-between;"><span id="recStatus">Kayıt hazır</span><span id="recTimer">00:00</span></div>
+            <div class="ai-note" style="margin-bottom:6px; display:flex; justify-content:space-between;"><span id="recStatus">Kayıt hazır</span><span id="recTimer">00:00</span></div>
             <div class="btn-row">
               <button id="recStartBtn" class="btn primary" type="button">Kaydı Başlat</button>
               <button id="recStopBtn" class="btn danger" type="button" disabled>Durdur</button>
@@ -347,11 +380,11 @@
 
           <div class="card">
             <h3>Özel Ses &amp; Görsel Yükle</h3>
-            <div class="grid-2" style="gap:7px;">
+            <div class="grid-2" style="gap:6px;">
               <div class="field"><label for="upLabel">Uyaran Adı</label><input id="upLabel" class="text-input" placeholder="Mutfak Zili" /></div>
               <div class="field"><label>Kategori</label><div id="ddUploadCat"></div></div>
             </div>
-            <div class="grid-2" style="gap:7px;">
+            <div class="grid-2" style="gap:6px;">
               <div class="field"><label for="upAudio">Ses (.mp3/.wav/.webm)</label><input id="upAudio" class="text-input" type="file" accept="audio/*" /></div>
               <div class="field"><label for="upImage">Görsel (Opsiyonel)</label><input id="upImage" class="text-input" type="file" accept="image/*" /></div>
             </div>
@@ -361,9 +394,20 @@
         <div class="card"><h3>Cihazdaki Aile Kayıtları</h3><div id="mediaLibraryList" class="log-list"></div></div>
       </section>
 
+      <!-- 4. K2 KLINIK CIHAZLAR -->
       <section id="view-k2" class="view"><div id="k2MountPoint"></div></section>
+
+      <!-- 5. K3 KAMERA & VRA GOZLEM -->
       <section id="view-k3" class="view"><div id="k3MountPoint"></div></section>
+
+      <!-- 6. K4 PASIF AKUSTIK MERCEK (2026/018596) -->
+      <section id="view-k4" class="view"><div id="k4MountPoint"></div></section>
+
+      <!-- 7. K5 AKADEMIK, BEP & VELI EV ODEVI -->
       <section id="view-report" class="view"><div id="k5MountPoint"></div></section>
+
+      <!-- 8. ODY372 SUDE SUNUM MODULU -->
+      <section id="view-sunum" class="view"><div id="sunumMountPoint"></div></section>
     </main>
 
     <nav class="bottom-nav">
@@ -373,7 +417,11 @@
       </button>
       <button class="nav-btn" data-view="control" type="button">
         <svg viewBox="0 0 24 24"><path d="M4 12h3l2-6 4 12 3-8 2 2h2"/></svg>
-        <span>K1 Oyun &amp; Arşiv</span>
+        <span>K1 Oyun</span>
+      </button>
+      <button class="nav-btn" data-view="paircal" type="button">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
+        <span>QR &amp; Kalib.</span>
       </button>
       <button class="nav-btn" data-view="media" type="button">
         <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/></svg>
@@ -387,9 +435,17 @@
         <svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.8"/></svg>
         <span>K3 Gözlem</span>
       </button>
+      <button class="nav-btn" data-view="k4" type="button">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12c1.5-3 6.5-3 8 0-1.5 3-6.5 3-8 0z"/></svg>
+        <span>K4 Mercek</span>
+      </button>
       <button class="nav-btn" data-view="report" type="button">
         <svg viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M9 9h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
         <span>K5 Akademik</span>
+      </button>
+      <button class="nav-btn" data-view="sunum" type="button">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        <span>Sunum</span>
       </button>
     </nav>
   </div>
@@ -400,7 +456,9 @@
   <script src="./js/k1_child_studio.js"></script>
   <script src="./js/k2_clinical.js"></script>
   <script src="./js/k3_biometrics.js"></script>
+  <script src="./js/k4_acoustic_pwa.js"></script>
   <script src="./js/k5_academic.js"></script>
+  <script src="./js/k7_hub_and_cal.js"></script>
   <script src="./js/onboarding_pwa.js"></script>
   <script src="./js/app_pwa.js"></script>
 </body>
