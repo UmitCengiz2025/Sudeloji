@@ -28,13 +28,13 @@ const SYS_PAGES = [
 { href: "/frekanslar",  label: "Frekanslar",     svg: '<svg viewBox="0 0 24 24"><path d="M2 12h3l2.5-6.5L11 18.5l3-11 2.5 7.5 2-3H22"/></svg>' },
 { href: "/gelisim",     label: "Gelişim",        svg: '<svg viewBox="0 0 24 24"><line x1="4" y1="20" x2="20" y2="20"/><rect x="5.5" y="13" width="3" height="7" rx="0.8"/><rect x="10.5" y="9" width="3" height="11" rx="0.8"/><rect x="15.5" y="5" width="3" height="15" rx="0.8"/></svg>' },
 { href: "/profil",      label: "Profil",         svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>' },
-{ href: "/hoca",        label: "Hoca & QR",      svg: '<svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>' },
+{ href: "/akademisyen", label: "Akademisyen & QR", svg: '<svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>' },
 { href: "/tanitim",     label: "Tanıtım",        svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.8"/></svg>' },
 { href: "/lisans",      label: "Lisans & Fiyat", svg: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' },
 { href: "/yorumlar",    label: "Yorumlar ★",     svg: '<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' },
 { href: "/yasal",       label: "Yasal & KVKK",   svg: '<svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>' },
 ];
-const PAGE_CYCLE = ["/", "/tanitim", "/ayarlar", "/kalibrasyon", "/frekanslar", "/gelisim", "/profil", "/hoca", "/lisans", "/yorumlar", "/yasal"];
+const PAGE_CYCLE = ["/", "/tanitim", "/ayarlar", "/kalibrasyon", "/frekanslar", "/gelisim", "/profil", "/akademisyen", "/lisans", "/yorumlar", "/yasal"];
 const VIEW_CYCLE = ["setup", "control", "media", "k2", "k3", "k4", "report", "k6"];
 const MAESTRO_HINTS = {
 "/":            "Ana Vitrin: 12 klinik modüle tek tıkla geçebilir, üst kenardan aşağı kaydırarak Komut Panelini veya ortadan sağa/sola kaydırarak diğer sayfaları açabilirsiniz.",
@@ -43,8 +43,9 @@ const MAESTRO_HINTS = {
 "/kalibrasyon": "Kalibrasyon Merkezi: Coupler/SLM, AC40 biyolojik aktarım veya iki adımlı mikrofon kalibrasyonu ile tüm klinik çıkışları referanslayın.",
 "/frekanslar":  "11 Frekans Matrisi: 125–8000 Hz aralığında Sağ/Sol RETSPL ofsetlerini dengeleyip kaydederek AC40 ve K1 çıkışına yansıtın.",
 "/gelisim":     "Vaka Gelişim Takibi: K1 oyun doğruluk/tepki eğrisini ve LittlEARS, IT-MAIS, PEACH pediatrik ölçeklerini boylamsal olarak izleyin.",
-"/hoca":        "Hoca (Akademisyen) Modu: Öğrenci QR kodlarını okutarak yerel öğrenci arşivinize ekleyin, pratik skorlarını ve OSCE sınavlarını değerlendirin.",
-"/tanitim":     "Sudeloji Platform Tanıtımı: 9 medikal cihaz simülatörü, K1 3B Hologram Stüdyo, Hoca OSCE Modu ve %100 Yerel KVKK mimarisini keşfedin.",
+"/akademisyen": "Akademisyen Modu: Öğrenci QR kodlarını okutarak yerel öğrenci arşivinize ekleyin, pratik skorlarını ve OSCE sınavlarını değerlendirin.",
+"/hoca":        "Akademisyen Modu: Öğrenci QR kodlarını okutarak yerel öğrenci arşivinize ekleyin, pratik skorlarını ve OSCE sınavlarını değerlendirin.",
+"/tanitim":     "Sudeloji Platform Tanıtımı: 9 medikal cihaz simülatörü, K1 3B Hologram Stüdyo, Akademisyen OSCE Modu ve %100 Yerel KVKK mimarisini keşfedin.",
 "/lisans":      "Lisans & Fiyatlandırma: Değer bazlı klinik ve üniversite (yıllık 50 öğrenci) lisans paketleri; yalnızca HES sunucuda, tüm vaka verisi yerel cihazda tutulur.",
 "/yorumlar":    "Herkese Açık Yorumlar: Akademisyen, odyolog ve öğrenci görüşleri ünvan/kurum/şehir bilgisi ve HES + zaman damgalı açık rıza onayıyla kalıcı olarak yayınlanır.",
 "/yasal":       "Yasal & KVKK Merkezi: Medikal/tıbbi cihaz feragatnamesi, sıfır-sunucu yerel KVKK politikası, mesafeli satış ve fikri mülkiyet hakları.",
@@ -354,7 +355,7 @@ global.location.assign(nextP);
 const ROLE_OPTIONS = [
 { id: "parent",   label: "Veli / Çocuk",       short: "Veli" },
 { id: "student",  label: "Öğrenci",            short: "Öğrenci" },
-{ id: "academic", label: "Hoca (Akademisyen)", short: "Hoca" },
+{ id: "academic", label: "Akademisyen",        short: "Akademisyen" },
 { id: "expert",   label: "Odyolog / Klinik",   short: "Odyolog" },
 { id: "admin",    label: "Admin",              short: "Admin" },
 ];
@@ -384,7 +385,7 @@ if (global.sudelojiRoleGate && typeof global.sudelojiRoleGate.applyRole === "fun
 const mapped = roleId === "academic" && !global.sudelojiRoleGate.supportsAcademic ? "expert" : roleId;
 global.sudelojiRoleGate.applyRole(mapped, false);
 const badgeEl = document.getElementById("activeRoleBadgeText");
-if (badgeEl && roleId === "academic") badgeEl.textContent = "Hoca (Akademisyen)";
+if (badgeEl && roleId === "academic") badgeEl.textContent = "Akademisyen";
 }
 try {
 sessionStorage.setItem("sudeloji_active_role", roleId);
@@ -498,7 +499,8 @@ const map = {
 "/kalibrasyon": { code: "SUD-CAL", name: "Kablosuz Kalibrasyon Merkezi", big: calOk ? "KALİBRELİ" : "REFERANS", sub: "SPL · SLM · AC40" },
 "/frekanslar":  { code: "SUD-FRQ", name: "11 Frekans Ofset Matrisi", big: "125–8000 Hz", sub: "Sağ / Sol RETSPL" },
 "/gelisim":     { code: "SUD-DEV", name: "Vaka Gelişim & Pediatrik Ölçekler", big: document.getElementById("kAcc")?.textContent || "BOYLAMSAL", sub: "K1 · LittlEARS · IT-MAIS · PEACH" },
-"/hoca":        { code: "SUD-EDU", name: "Hoca Modu & QR Öğrenci Arşivi",    big: document.getElementById("hCountBadge")?.textContent || "HOCA", sub: "QR Öğrenci Takibi & OSCE" },
+"/akademisyen": { code: "SUD-EDU", name: "Akademisyen Modu & QR Öğrenci Arşivi", big: document.getElementById("hCountBadge")?.textContent || "AKADEMİSYEN", sub: "QR Öğrenci Takibi & OSCE" },
+"/hoca":        { code: "SUD-EDU", name: "Akademisyen Modu & QR Öğrenci Arşivi", big: document.getElementById("hCountBadge")?.textContent || "AKADEMİSYEN", sub: "QR Öğrenci Takibi & OSCE" },
 "/tanitim":     { code: "SUD-PRO", name: "Platform Tanıtımı & Özellikler",   big: "9 CİHAZ", sub: "Medikal Simülasyon · KVKK" },
 "/lisans":      { code: "SUD-LIC", name: "Lisanslama & Üniversite Programı",   big: document.getElementById("licCurStat")?.textContent || "LİSANS", sub: "HES Korumalı · Yerel KVKK" },
 "/yorumlar":    { code: "SUD-REV", name: "Doğrulanmış Yorumlar & 5 Yıldız",    big: document.getElementById("revAvgBox")?.textContent || "5.0 ★", sub: "HES & Zaman Damgalı Açık Onay" },
@@ -1146,7 +1148,7 @@ const EN_MAP = {
 "Frekanslar": "Frequencies",
 "Gelişim": "Progress",
 "Profil": "Profile",
-"Hoca & QR": "Faculty & QR",
+"Akademisyen & QR": "Faculty & QR",
 "Tanıtım": "Showcase",
 "Lisans & Fiyat": "Pricing",
 "Yorumlar ★": "Reviews ★",
@@ -1175,10 +1177,10 @@ showToast(cur === "en" ? "Interface Language: English" : "Arayüz Dili: Türkçe
 try { if (localStorage.getItem(LANG_KEY) === "en") applyLanguage("en"); } catch {}
 const TOUR_STEPS = [
 { title: "1 / 5 · Ana Vitrin & 12 Medikal Konsol", body: "Ana sayfadaki 12 metalik konsol kartıyla AC40, Ling 6, CI Vokoder, Hood Maskeleme, K1 3B Hologram Stüdyo ve Pasif Akustik Mercek modüllerine tek tıkla geçebilirsiniz." },
-{ title: "2 / 5 · Tek Satır Üst Şasi & Rol Geçişi", body: "Üst kenardaki kulakçıktan Komut Panelini açarak Veli, Öğrenci, Hoca, Odyolog ve Admin rolleri arasında anında geçiş yapabilir; 30 günlük kalibrasyon LED durumunu izleyebilirsiniz." },
+{ title: "2 / 5 · Tek Satır Üst Şasi & Rol Geçişi", body: "Üst kenardaki kulakçıktan Komut Panelini açarak Veli, Öğrenci, Akademisyen, Odyolog ve Admin rolleri arasında anında geçiş yapabilir; 30 günlük kalibrasyon LED durumunu izleyebilirsiniz." },
 { title: "3 / 5 · AC40 Klavye Kısayolları & TR-Matrix SNR-50", body: "AC40 ekranında Space (Ton), ↑/↓ (±5 dB), ←/→ (Hz) kısayolları, otomatik Plateau Guard maskeleme asistanı, Önce/Sonra odyogram karşılaştırması ve Türkçe Matrix gürültüde cümle testi hazırdır." },
 { title: "4 / 5 · K1 3B Hologram Kartlar & Veli QR", body: "K1 Çocuk Stüdyosu altın oranlı 3B hologram kartlar, 6 pediatrik oyun, 75 gerçek ses, 4 ikon stili ve Veli Ev Ödevi QR kartı ile hem ölçer hem öğretir." },
-{ title: "5 / 5 · Hoca OSCE, PDF Rapor & %100 Yerel KVKK", body: "Hoca Modu ile QR öğrenci arşivi ve gizli OSCE pratik sınavı uygulayın; tek tıkla HES filigranlı A4 PDF rapor alın. Tüm hasta verileri yalnızca sizin cihazınızda saklanır!" },
+{ title: "5 / 5 · Akademisyen OSCE, PDF Rapor & %100 Yerel KVKK", body: "Akademisyen Modu ile QR öğrenci arşivi ve gizli OSCE pratik sınavı uygulayın; tek tıkla HES filigranlı A4 PDF rapor alın. Tüm hasta verileri yalnızca sizin cihazınızda saklanır!" },
 ];
 function openQuickTourModal() {
 let stepIdx = 0;

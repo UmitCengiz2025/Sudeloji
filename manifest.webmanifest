@@ -1,7 +1,7 @@
 {
   "name": "Sudeloji — Medikal Odyoloji Simülasyon & Rehabilitasyon Platformu",
   "short_name": "Sudeloji",
-  "description": "9 Medikal Odyoloji Cihaz Simülatörü, K1 3B Hologram Pediatrik Stüdyo, Hoca OSCE Modu ve %100 Yerel KVKK Platformu",
+  "description": "9 Medikal Odyoloji Cihaz Simülatörü, K1 3B Hologram Pediatrik Stüdyo, Akademisyen OSCE Modu ve %100 Yerel KVKK Platformu",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
@@ -36,9 +36,9 @@
       "url": "/konsol?mod=k1"
     },
     {
-      "name": "Hoca & OSCE Modu",
-      "short_name": "Hoca OSCE",
-      "url": "/hoca"
+      "name": "Akademisyen & OSCE Modu",
+      "short_name": "Akademisyen",
+      "url": "/akademisyen"
     },
     {
       "name": "Lisans & PayTR",
