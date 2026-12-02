@@ -1232,7 +1232,7 @@ openQuickTourModal();
 if (!document.querySelector('link[href*="sud_mobile_responsive.css"]')) {
 const ml = document.createElement("link");
 ml.rel = "stylesheet";
-ml.href = "/static/css/sud_mobile_responsive.css?v=v78";
+ml.href = "/static/css/sud_mobile_responsive.css?v=v79";
 document.head.appendChild(ml);
 }
 if (!global.SudOpakModal && !document.querySelector('script[src*="sud_opak_modal.js"]')) {
