@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" data-sud-holo-v81="1">
   <defs>
     <radialGradient id="g_kar_yurume" cx="35%" cy="28%" r="72%">
       <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.74"/>
     </radialGradient>
-  </defs>
-  <circle cx="50" cy="50" r="46" fill="url(#g_kar_yurume)" stroke="#93c5fd" stroke-width="2.5"/>
-  <path d="M18 70 Q34 62 50 68 T82 68 V80 H18 Z" fill="#f8fafc" stroke="#1e3a8a" stroke-width="2.2"/><ellipse cx="36" cy="52" rx="9" ry="14" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2.2" transform="rotate(-14 36 52)"/><ellipse cx="62" cy="46" rx="9" ry="14" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2.2" transform="rotate(12 62 46)"/><path d="M26 26 H38 M32 20 V32 M68 22 H80 M74 16 V28" stroke="#e0f2fe" stroke-width="2.6" stroke-linecap="round"/>
+  <filter id="sudRim" x="-18%" y="-18%" width="136%" height="136%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.4" result="dil"/><feFlood flood-color="#050a14" flood-opacity="0.92" result="col"/><feComposite in="col" in2="dil" operator="in" result="rim"/><feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.72" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <g filter="url(#sudRim)" transform="translate(50 50) scale(1.22) translate(-50 -50)">
+    <path d="M18 70 Q34 62 50 68 T82 68 V80 H18 Z" fill="#f8fafc" stroke="#1e3a8a" stroke-width="2.2"/><ellipse cx="36" cy="52" rx="9" ry="14" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2.2" transform="rotate(-14 36 52)"/><ellipse cx="62" cy="46" rx="9" ry="14" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2.2" transform="rotate(12 62 46)"/><path d="M26 26 H38 M32 20 V32 M68 22 H80 M74 16 V28" stroke="#e0f2fe" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
 </svg>

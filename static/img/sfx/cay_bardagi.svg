@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" data-sud-holo-v81="1">
   <defs>
     <radialGradient id="g_cay_bardagi" cx="35%" cy="28%" r="72%">
       <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="#92400e" stop-opacity="0.72"/>
     </radialGradient>
-  </defs>
-  <circle cx="50" cy="50" r="46" fill="url(#g_cay_bardagi)" stroke="#f59e0b" stroke-width="2.5"/>
-  <path d="M36 28 C33 42, 40 48, 35 66 C34 72, 39 76, 50 76 C61 76, 66 72, 65 66 C60 48, 67 42, 64 28 Z" fill="#fef3c7" stroke="#78350f" stroke-width="2.4"/><path d="M37 46 C40 50, 38 56, 36 66 C36 70, 41 73, 50 73 C59 73, 64 70, 64 66 C62 56, 60 50, 63 46 Z" fill="#b45309"/><ellipse cx="50" cy="79" rx="24" ry="5" fill="#e2e8f0" stroke="#475569" stroke-width="2"/><line x1="60" y1="20" x2="52" y2="56" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="61" cy="19" rx="4" ry="2.5" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <filter id="sudRim" x="-18%" y="-18%" width="136%" height="136%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.4" result="dil"/><feFlood flood-color="#050a14" flood-opacity="0.92" result="col"/><feComposite in="col" in2="dil" operator="in" result="rim"/><feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.72" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <g filter="url(#sudRim)" transform="translate(50 50) scale(1.22) translate(-50 -50)">
+    <path d="M36 28 C33 42, 40 48, 35 66 C34 72, 39 76, 50 76 C61 76, 66 72, 65 66 C60 48, 67 42, 64 28 Z" fill="#fef3c7" stroke="#78350f" stroke-width="2.4"/><path d="M37 46 C40 50, 38 56, 36 66 C36 70, 41 73, 50 73 C59 73, 64 70, 64 66 C62 56, 60 50, 63 46 Z" fill="#b45309"/><ellipse cx="50" cy="79" rx="24" ry="5" fill="#e2e8f0" stroke="#475569" stroke-width="2"/><line x1="60" y1="20" x2="52" y2="56" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="61" cy="19" rx="4" ry="2.5" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  </g>
 </svg>

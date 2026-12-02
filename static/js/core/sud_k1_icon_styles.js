@@ -155,34 +155,28 @@ function buildClinicalSvgUri(item, styleKey) {
 const isAdult = styleKey === "yetiskin";
 const band = getFreqBand(item);
 const paths = getClinicalVectorPaths(item);
-const accent = isAdult ? "#38bdf8" : "#a78bfa";
-const strokeCol = isAdult ? "#e2e8f0" : "#f8fafc";
-const ringCol = isAdult ? "rgba(56,189,248,0.45)" : "rgba(192,132,252,0.58)";
-const bg1 = isAdult ? "#0f1b2b" : "#1e1b4b";
-const bg2 = isAdult ? "#070d16" : "#0f172a";
+const accent = isAdult ? "#38bdf8" : "#f5d0fe";
+const outerInk = "#040812";
+const innerInk = isAdult ? "#ffffff" : "#fef9c3";
 const ticks = Array.from({ length: 12 }, (_, i) => {
 const a = (i * 30) * Math.PI / 180;
 const x1 = (60 + Math.cos(a) * 51).toFixed(1);
 const y1 = (60 + Math.sin(a) * 51).toFixed(1);
-const x2 = (60 + Math.cos(a) * 55).toFixed(1);
-const y2 = (60 + Math.sin(a) * 55).toFixed(1);
-return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ringCol}" stroke-width="${i % 3 === 0 ? 1.8 : 1}"/>`;
+const x2 = (60 + Math.cos(a) * 56.5).toFixed(1);
+const y2 = (60 + Math.sin(a) * 56.5).toFixed(1);
+const w = i % 3 === 0 ? 3.2 : 1.8;
+return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${outerInk}" stroke-width="${w + 1.4}" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${innerInk}" stroke-width="${w * 0.65}" stroke-linecap="round"/>`;
 }).join("");
-const badge = isAdult
-? `<rect x="24" y="95" width="72" height="15" rx="7.5" fill="rgba(15,23,42,0.88)" stroke="${accent}" stroke-width="1"/><text x="60" y="105.5" text-anchor="middle" font-family="Consolas,monospace" font-size="8.6" font-weight="700" fill="${accent}">${band}</text>`
-: `<path d="M22 100 Q40 90 60 100 T98 100" fill="none" stroke="${accent}" stroke-width="2" opacity="0.85"/><text x="60" y="111" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.2" font-weight="700" fill="#cbd5e1">${band}</text>`;
+const badge = `<rect x="20" y="95" width="80" height="17" rx="8.5" fill="rgba(4,8,18,0.90)" stroke="${accent}" stroke-width="1.3"/><text x="60" y="106.5" text-anchor="middle" font-family="Consolas,monospace" font-size="8.8" font-weight="800" fill="${accent}">${band}</text>`;
 const svg = `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-<defs>
-<radialGradient id="cg" cx="35%" cy="28%" r="72%">
-<stop offset="0%" stop-color="${bg1}"/>
-<stop offset="100%" stop-color="${bg2}"/>
-</radialGradient>
-</defs>
-<circle cx="60" cy="60" r="56" fill="url(#cg)" stroke="${ringCol}" stroke-width="1.6"/>
-<circle cx="60" cy="60" r="47" fill="none" stroke="${ringCol}" stroke-width="0.8" stroke-dasharray="${isAdult ? "3 3" : "6 3"}" opacity="0.65"/>
+<circle cx="60" cy="60" r="57" fill="none" stroke="${outerInk}" stroke-width="2.6" opacity="0.88"/>
+<circle cx="60" cy="60" r="55" fill="none" stroke="${innerInk}" stroke-width="1.0" opacity="0.72"/>
 ${ticks}
-<g transform="translate(0,-4) scale(0.92) translate(5.2,5.2)" fill="none" stroke="${strokeCol}" stroke-width="${isAdult ? "2.4" : "3.0"}" stroke-linecap="round" stroke-linejoin="round" color="${accent}">
+<g transform="translate(60,55) scale(1.12) translate(-60,-58)" fill="none" stroke="${outerInk}" stroke-width="${isAdult ? "6.2" : "6.8"}" stroke-linecap="round" stroke-linejoin="round" color="${outerInk}">
+${paths}
+</g>
+<g transform="translate(60,55) scale(1.12) translate(-60,-58)" fill="none" stroke="${innerInk}" stroke-width="${isAdult ? "2.6" : "3.1"}" stroke-linecap="round" stroke-linejoin="round" color="${accent}">
 ${paths}
 </g>
 ${badge}
@@ -201,7 +195,7 @@ return `<img class="cs-color-icon is-style-${sk}" src="${uri}" alt="${item.label
 }
 const src = item && item.imgUrl
 ? item.imgUrl
-: `/static/img/sfx/${encodeURIComponent(item?.id || "kus_civilti")}.svg?v=v17`;
+: `/static/img/sfx/${encodeURIComponent(item?.id || "kus_civilti")}.svg?v=v81`;
 return `<img class="cs-color-icon is-style-${sk}" src="${src}" alt="${item?.label || ""}" />`;
 }
 global.SudK1IconStyles = {

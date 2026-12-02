@@ -68,12 +68,11 @@ const WORLDS = [
 const CAT_STAMP = {
 hayvan: "🐾", ev: "🏠", doga: "🌿", muzik: "🎵", gunluk: "☀", acil: "🚨", konusma: "🎙",
 };
-function holoCardShell({ cat, topTxt, bottomTxt, stamp, bodyHtml, extraClass = "", attrs = "", iconStyle = "5_7" }) {
+function holoCardShell({ cat, topTxt, bottomTxt, bodyHtml, extraClass = "", attrs = "", iconStyle = "5_7" }) {
 return `
 <button type="button" class="sud-holo-card ${extraClass}" data-cat="${cat || "ev"}" data-icon-style="${iconStyle}" ${attrs}>
 <span class="sud-holo-strip top"><span class="sud-holo-strip-txt">• ${topTxt} •</span></span>
 <span class="k1-drag-grip" aria-hidden="true">⋮⋮</span>
-<span class="sud-holo-stamp" aria-hidden="true"><span class="sud-holo-stamp-val">${stamp || "★"}</span></span>
 <span class="sud-holo-glare" aria-hidden="true"></span>
 ${bodyHtml}
 <span class="sud-holo-strip bottom"><span class="sud-holo-strip-txt">${bottomTxt}</span></span>
@@ -87,7 +86,7 @@ return global.SudK1IconStyles.renderVisualHtml(it, styleKey || "5_7");
 if (it.imgUrl) {
 return `<img class="${it.synthAnimal ? "cs-color-icon" : "cs-real-img"}" src="${it.imgUrl}" alt="${it.label}" />`;
 }
-return `<img class="cs-color-icon" src="/static/img/sfx/${encodeURIComponent(it.id)}.svg?v=v17" alt="${it.label}" />`;
+return `<img class="cs-color-icon" src="/static/img/sfx/${encodeURIComponent(it.id)}.svg?v=v81" alt="${it.label}" />`;
 }
 const PHI = 1.61803398875; // Gercek Altin Oran (Dikey Kart: Yukseklik / Genislik = 1.618)
 function layoutGoldenGrid(gridEl) {

@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" data-sud-holo-v81="1">
   <defs>
     <radialGradient id="g_ucgen_zil" cx="35%" cy="28%" r="72%">
       <stop offset="0%" stop-color="#059669" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="#064e3b" stop-opacity="0.72"/>
     </radialGradient>
-  </defs>
-  <circle cx="50" cy="50" r="46" fill="url(#g_ucgen_zil)" stroke="#059669" stroke-width="2.5"/>
-  <polygon points="50,22 78,74 22,74" fill="none" stroke="#fde047" stroke-width="5.5" stroke-linejoin="round"/><line x1="63" y1="32" x2="84" y2="20" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+  <filter id="sudRim" x="-18%" y="-18%" width="136%" height="136%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.4" result="dil"/><feFlood flood-color="#050a14" flood-opacity="0.92" result="col"/><feComposite in="col" in2="dil" operator="in" result="rim"/><feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.72" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <g filter="url(#sudRim)" transform="translate(50 50) scale(1.22) translate(-50 -50)">
+    <polygon points="50,22 78,74 22,74" fill="none" stroke="#fde047" stroke-width="5.5" stroke-linejoin="round"/><line x1="63" y1="32" x2="84" y2="20" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+  </g>
 </svg>

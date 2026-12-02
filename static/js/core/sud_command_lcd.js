@@ -450,14 +450,217 @@ if (global.SudEdgeShell && typeof global.SudEdgeShell.syncPinnedInsetsAndViewpor
 global.SudEdgeShell.syncPinnedInsetsAndViewportFit();
 }
 }
+let waveCanvas = null;
+let waveCtx = null;
+let waveRaf = 0;
+let wavePhase = 0;
+let waveSpeakingUntil = 0;
+let waveSynthActive = false;
+let waveAudioActiveCount = 0;
+let speechMuted = false;
+function setSpeakBtnState(state) {
+const btn = document.getElementById("sudLcdSpeakBtn");
+if (!btn) return;
+btn.classList.toggle("is-speaking", state === "speaking");
+btn.classList.toggle("is-muted", state === "muted");
+if (state === "muted") {
+btn.textContent = "🔇";
+btn.title = "Ses susturuldu — tekrar açmak için dokun";
+} else if (state === "speaking") {
+btn.textContent = "🔊";
+btn.title = "Konuşuyor — susturmak için dokun";
+} else {
+btn.textContent = "🔊";
+btn.title = "Maestro yorumunu sesli oku / sustur";
+}
+}
+function drawStaticWaveLine() {
+if (!waveCanvas || !waveCtx) return;
+const w = waveCanvas.width;
+const h = waveCanvas.height;
+waveCtx.clearRect(0, 0, w, h);
+const grad = waveCtx.createLinearGradient(0, 0, w, 0);
+grad.addColorStop(0, "rgba(14,165,233,0.45)");
+grad.addColorStop(0.5, "rgba(56,189,248,0.92)");
+grad.addColorStop(1, "rgba(16,185,129,0.52)");
+waveCtx.strokeStyle = grad;
+waveCtx.lineWidth = 2;
+waveCtx.beginPath();
+waveCtx.moveTo(0, h * 0.5);
+waveCtx.lineTo(w, h * 0.5);
+waveCtx.stroke();
+}
+function readLiveAudioRms() {
+try {
+const tap = global.SudelojiAudioTap;
+if (tap && typeof tap.getRms === "function") {
+const v = Number(tap.getRms() || 0);
+if (v > 0.008) return Math.min(1, v * 2.8);
+}
+if (tap && tap.analyser && typeof tap.analyser.getByteTimeDomainData === "function") {
+const arr = new Uint8Array(tap.analyser.fftSize || 128);
+tap.analyser.getByteTimeDomainData(arr);
+let sum = 0;
+for (let i = 0; i < arr.length; i++) {
+const n = (arr[i] - 128) / 128;
+sum += n * n;
+}
+return Math.min(1, Math.sqrt(sum / arr.length) * 3.2);
+}
+} catch {}
+return 0;
+}
+function pumpSpeechWave() {
+if (!waveCanvas || !waveCtx) { waveRaf = 0; return; }
+const now = Date.now();
+const synthSpeaking = Boolean(global.speechSynthesis && global.speechSynthesis.speaking);
+const tapRms = readLiveAudioRms();
+const active = !speechMuted && (waveSynthActive || synthSpeaking || waveAudioActiveCount > 0 || now < waveSpeakingUntil || tapRms > 0.025);
+if (!active) {
+waveCanvas.classList.remove("is-speaking");
+drawStaticWaveLine();
+setSpeakBtnState(speechMuted ? "muted" : "idle");
+waveRaf = 0;
+return;
+}
+waveCanvas.classList.add("is-speaking");
+setSpeakBtnState("speaking");
+const w = waveCanvas.width;
+const h = waveCanvas.height;
+waveCtx.clearRect(0, 0, w, h);
+const syntheticAmp = 0.38 + 0.34 * Math.abs(Math.sin(wavePhase * 0.42)) + 0.18 * Math.abs(Math.sin(wavePhase * 1.13));
+const amp = tapRms > 0.03 ? Math.max(0.28, tapRms) : syntheticAmp;
+wavePhase += 0.24;
+try { global.SudTactileFX?.pulseSpeechLevel?.(amp); } catch {}
+const grad = waveCtx.createLinearGradient(0, 0, w, 0);
+grad.addColorStop(0, "#38bdf8");
+grad.addColorStop(0.35, "#22d3ee");
+grad.addColorStop(0.68, "#34d399");
+grad.addColorStop(1, "#a78bfa");
+waveCtx.strokeStyle = grad;
+waveCtx.lineWidth = 2.2;
+waveCtx.beginPath();
+const midY = h * 0.5;
+const maxY = (h * 0.42) * amp;
+const step = Math.max(3, Math.floor(w / 140));
+for (let x = 0; x <= w; x += step) {
+const nx = x / w;
+const windowEnv = Math.sin(nx * Math.PI);
+const y = midY +
+Math.sin(nx * 26 + wavePhase) * maxY * windowEnv * 0.72 +
+Math.sin(nx * 58 - wavePhase * 1.65) * maxY * windowEnv * 0.28;
+if (x === 0) waveCtx.moveTo(x, y);
+else waveCtx.lineTo(x, y);
+}
+waveCtx.stroke();
+waveRaf = global.requestAnimationFrame(pumpSpeechWave);
+}
+function activateSpeechWave(durationMs = 1400) {
+if (speechMuted) return;
+waveSpeakingUntil = Math.max(waveSpeakingUntil, Date.now() + Math.max(400, durationMs));
+if (!waveRaf) {
+waveRaf = global.requestAnimationFrame(pumpSpeechWave);
+}
+}
+function mountTopSpeechWaveBar() {
+if (document.getElementById("sudSpeechWaveBar")) return;
+const c = document.createElement("canvas");
+c.id = "sudSpeechWaveBar";
+c.setAttribute("aria-hidden", "true");
+document.body.appendChild(c);
+waveCanvas = c;
+waveCtx = c.getContext("2d");
+const resize = () => {
+if (!waveCanvas) return;
+const dpr = Math.min(2, global.devicePixelRatio || 1);
+waveCanvas.width = Math.max(300, Math.floor(global.innerWidth * dpr));
+waveCanvas.height = Math.floor(14 * dpr);
+if (!waveRaf) drawStaticWaveLine();
+};
+resize();
+global.addEventListener("resize", resize, { passive: true });
+if (global.speechSynthesis && typeof global.speechSynthesis.speak === "function" && !global.speechSynthesis.__sudWaveHooked) {
+const prevSpeak = global.speechSynthesis.speak.bind(global.speechSynthesis);
+global.speechSynthesis.speak = function (utt) {
+if (speechMuted) return;
+try {
+if (utt && typeof utt === "object") {
+const estMs = Math.max(1200, Math.min(22000, String(utt.text || "").length * 72));
+const prevStart = utt.onstart;
+const prevEnd = utt.onend;
+const prevErr = utt.onerror;
+utt.onstart = function (ev) {
+waveSynthActive = true;
+activateSpeechWave(estMs);
+try { global.SudTactileFX?.startSpeechHaptic?.(estMs); } catch {}
+if (typeof prevStart === "function") prevStart.call(this, ev);
+};
+const finish = (cb) => function (ev) {
+waveSynthActive = false;
+waveSpeakingUntil = 0;
+try { global.SudTactileFX?.stopSpeechHaptic?.(); } catch {}
+if (typeof cb === "function") cb.call(this, ev);
+};
+utt.onend = finish(prevEnd);
+utt.onerror = finish(prevErr);
+activateSpeechWave(estMs);
+}
+} catch {}
+return prevSpeak(utt);
+};
+global.speechSynthesis.__sudWaveHooked = true;
+}
+if (global.HTMLAudioElement && !global.HTMLAudioElement.prototype.__sudWaveHooked) {
+const origPlay = global.HTMLAudioElement.prototype.play;
+global.HTMLAudioElement.prototype.play = function () {
+if (speechMuted) {
+try { this.pause(); } catch {}
+return Promise.resolve();
+}
+try {
+if (!this.__sudWaveBound) {
+this.__sudWaveBound = true;
+this.addEventListener("playing", () => {
+waveAudioActiveCount += 1;
+activateSpeechWave(Math.max(1500, ((this.duration || 2.5) * 1000)));
+});
+const dec = () => {
+waveAudioActiveCount = Math.max(0, waveAudioActiveCount - 1);
+if (waveAudioActiveCount === 0 && !waveSynthActive) {
+try { global.SudTactileFX?.stopSpeechHaptic?.(); } catch {}
+}
+};
+this.addEventListener("ended", dec);
+this.addEventListener("pause", dec);
+}
+} catch {}
+return origPlay.apply(this, arguments);
+};
+global.HTMLAudioElement.prototype.__sudWaveHooked = true;
+}
+global.addEventListener("sudeloji:speech-wave", (e) => {
+activateSpeechWave(Number(e?.detail?.durationMs || 1600));
+});
+}
 function speakText(text) {
 const clean = String(text || "").trim();
-if (!clean) return;
+const currentlySpeaking = Boolean(activeAudio || (global.speechSynthesis && global.speechSynthesis.speaking));
+if (currentlySpeaking) {
 if (activeAudio) {
 try { activeAudio.pause(); activeAudio.currentTime = 0; } catch {}
 activeAudio = null;
+}
+try { global.speechSynthesis?.cancel?.(); } catch {}
+waveSynthActive = false;
+waveAudioActiveCount = 0;
+waveSpeakingUntil = 0;
+try { global.SudTactileFX?.stopSpeechHaptic?.(); } catch {}
+setSpeakBtnState("idle");
 return;
 }
+if (!clean) return;
+speechMuted = false;
+activateSpeechWave(Math.max(1600, clean.length * 70));
 fetch("/api/ai/tts/speak", {
 method: "POST",
 headers: { "Content-Type": "application/json" },
@@ -468,7 +671,10 @@ body: JSON.stringify({ text: clean.slice(0, 260), voice_profile: "emel_klinik", 
 if (d && d.ready && d.audio_url) {
 const a = new Audio(d.audio_url);
 activeAudio = a;
-a.onended = () => { if (activeAudio === a) activeAudio = null; };
+a.onended = () => {
+if (activeAudio === a) activeAudio = null;
+try { global.SudTactileFX?.stopSpeechHaptic?.(); } catch {}
+};
 a.play().catch(() => { activeAudio = null; });
 } else if (global.speechSynthesis && typeof global.SpeechSynthesisUtterance === "function") {
 global.speechSynthesis.cancel();
@@ -477,7 +683,14 @@ u.lang = "tr-TR";
 global.speechSynthesis.speak(u);
 }
 })
-.catch(() => {});
+.catch(() => {
+if (global.speechSynthesis && typeof global.SpeechSynthesisUtterance === "function") {
+global.speechSynthesis.cancel();
+const u = new global.SpeechSynthesisUtterance(clean);
+u.lang = "tr-TR";
+global.speechSynthesis.speak(u);
+}
+});
 }
 function computeLiveTelemetry() {
 const p = curPath();
@@ -971,6 +1184,7 @@ deck.innerHTML = `
 <div class="sud-deck-row">
 ${themeHtml}
 <button type="button" class="sud-deck-btn is-tool" id="sudDeckInstallBtn" data-sud-install-btn="1" title="Sudeloji uygulamasını cihaza indir ve kur">📲 Uygulama İndir / Kur</button>
+<button type="button" class="sud-deck-btn is-tool" id="sudDeckSensorBtn" title="Pusula, Jiroskop, Titreşim Motoru, Mikrofon ve Kamera izinlerini yönet">📡 Sensör &amp; İzinler</button>
 <button type="button" class="sud-deck-btn is-tool" id="sudDeckPdfBtn" title="HES & tarih filigranlı A4 klinik özet raporu aç">📄 PDF Rapor</button>
 <button type="button" class="sud-deck-btn is-tool" id="sudDeckHwQrBtn" title="Veliye özel K1 Ev Ödevi QR kartı üret">🏡 Ev Ödevi QR</button>
 <button type="button" class="sud-deck-btn is-tool" id="sudTourBtn" title="30 saniyelik etkileşimli hızlı başlangıç turu">🧭 30 sn Tur</button>
@@ -1023,6 +1237,7 @@ document.body.appendChild(backdrop);
 document.body.appendChild(deck);
 document.body.appendChild(rail);
 document.body.appendChild(toast);
+mountTopSpeechWaveBar();
 document.getElementById("sudLcdDeckBtn").addEventListener("click", () => setDeckOpen(!deckOpen));
 topEar.addEventListener("click", () => setDeckOpen(!deckOpen));
 document.getElementById("sudLcdRoleTag").addEventListener("click", () => setDeckOpen(true));
@@ -1229,10 +1444,18 @@ document.getElementById("sudTourBtn")?.addEventListener("click", () => {
 setDeckOpen(false);
 openQuickTourModal();
 });
+document.getElementById("sudDeckSensorBtn")?.addEventListener("click", () => {
+setDeckOpen(false);
+if (global.SudTactileFX && typeof global.SudTactileFX.openPermissionHub === "function") {
+global.SudTactileFX.openPermissionHub();
+} else {
+showToast("Sensör & İzin Merkezi yükleniyor...");
+}
+});
 if (!document.querySelector('link[href*="sud_mobile_responsive.css"]')) {
 const ml = document.createElement("link");
 ml.rel = "stylesheet";
-ml.href = "/static/css/sud_mobile_responsive.css?v=v80";
+ml.href = "/static/css/sud_mobile_responsive.css?v=v81";
 document.head.appendChild(ml);
 }
 if (!global.SudOpakModal && !document.querySelector('script[src*="sud_opak_modal.js"]')) {
@@ -1333,6 +1556,7 @@ closeDeck: () => setDeckOpen(false),
 toggleDeck: () => setDeckOpen(!deckOpen),
 stepContext,
 sync: syncLcdAndDeck,
+activateSpeechWave,
 setMaestroNote: (txt) => { lastMaestroMsg = String(txt || ""); syncLcdAndDeck(); },
 };
 })(window);

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr" class="sud-noflow" data-theme="panel" data-owner="Ody. Ogr. Sude CENĞİZ & Umit Cengiz (Nextr-Sudeloji-2026)">
 <head>
-  <script src="/static/js/core/sud_static_api_shim.js?v=v80"></script>
+  <script src="/static/js/core/sud_static_api_shim.js?v=v75"></script>
   <script src="/static/js/core/sud_edge_guard.js?v=v60"></script>
   <script src="/static/js/core/sud_opak_modal.js?v=v15"></script>
   <meta charset="UTF-8" />
@@ -10,7 +10,7 @@
   <title>Sudeloji — İşitsel Rehabilitasyon &amp; Klinik Odyoloji</title>
   <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
   <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v56" />
-  <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v69" />
+  <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v81" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
@@ -153,6 +153,55 @@
     [data-theme="light"] .legal-strip strong,
     [data-theme="metallic"] .legal-strip strong { color: #8c5508; }
 
+    .id-left {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas:
+        "logo eyebrow"
+        "logo title"
+        "logo sub";
+      align-items: center;
+      column-gap: 14px;
+      row-gap: 3px;
+      min-width: 0;
+    }
+    .id-brand-medallion { grid-area: logo; }
+    .id-eyebrow { grid-area: eyebrow; }
+    .id-title { grid-area: title; text-wrap: balance; font-size: clamp(17px, 0.8vw + 13px, 23px); }
+    .id-sub { grid-area: sub; text-wrap: pretty; font-size: clamp(11.8px, 0.25vw + 10.6px, 13.4px); line-height: 1.45; }
+
+    /* Anasayfa hizli aksiyon butonlari: masaustunde ve mobilde guclu, net, degerli gorunum */
+    .vitrin-quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .vitrin-act-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: clamp(12px, 0.28vw + 11px, 13.5px);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      text-transform: none;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .vitrin-act-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    .vitrin-act-btn.is-install { color: #ecfdf5; border: 1.5px solid #10b981; background: linear-gradient(180deg, #059669, #047857); }
+    .vitrin-act-btn.is-tanitim { color: #e0f2fe; border: 1.5px solid #38bdf8; background: linear-gradient(180deg, #0284c7, #0369a1); }
+    .vitrin-act-btn.is-lisans  { color: #dcfce7; border: 1.5px solid #22c55e; background: linear-gradient(180deg, #15803d, #166534); }
+    .vitrin-act-btn.is-yorum   { color: #fef3c7; border: 1.5px solid #f59e0b; background: linear-gradient(180deg, #b45309, #92400e); }
+    .vitrin-act-btn.is-akad    { color: #ede9fe; border: 1.5px solid #a78bfa; background: linear-gradient(180deg, #6d28d9, #5b21b6); }
+
     .chassis-engrave {
       flex: 0 0 auto; border-radius: 9px; padding: 5px 14px;
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
@@ -199,13 +248,11 @@
             <img src="/static/img/logo_sudeloji.png?v=logo9" alt="Sudeloji Logo"
                  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/static/img/sudeloji_koklea.svg?v=logo9';}" />
           </a>
-          <div class="id-copy">
-            <div class="id-eyebrow">
-              <span>Sudeloji · Akademik &amp; Klinik Odyoloji Platformu · Yerel KVKK</span>
-            </div>
-            <h1 class="id-title">Odyoloji Cihaz Simülasyon &amp; Rehabilitasyon Konsolu</h1>
-            <p class="id-sub">Klinik odyoloji cihaz simülatörleri, pediatrik/yetişkin işitsel rehabilitasyon ve akustik Ar-Ge modülleri.</p>
+          <div class="id-eyebrow">
+            <span>Sudeloji · Akademik &amp; Klinik Odyoloji Platformu · Yerel KVKK</span>
           </div>
+          <h1 class="id-title">Odyoloji Cihaz Simülasyon &amp; Rehabilitasyon Konsolu</h1>
+          <p class="id-sub">Klinik odyoloji cihaz simülatörleri, pediatrik/yetişkin işitsel rehabilitasyon ve akustik Ar-Ge modülleri.</p>
         </div>
         <a class="id-student-link sud-student-card-v39" href="/profil" title="Öğrenci profil sayfasını ve büyük fotoğrafı aç">
           <div class="sud-sc-meta">
@@ -225,13 +272,13 @@
 
       <div class="rack-head">
         <span>Medikal Cihaz Simülasyonları, Rehabilitasyon Üniteleri &amp; Akademik Modüller</span>
-        <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <button type="button" data-sud-install-btn="1" id="vitrinInstallBtn" style="color:#e0f2fe;cursor:pointer;border:1px solid rgba(16,185,129,0.55);background:rgba(16,185,129,0.18);padding:2px 9px;border-radius:999px;font-size:10px;font-weight:800;text-transform:none;">📲 Uygulama İndir / Kur</button>
-          <a href="/tanitim" style="color:#7dd3fc;text-decoration:none;border:1px solid rgba(56,189,248,0.42);background:rgba(14,165,233,0.14);padding:2px 8px;border-radius:999px;font-size:10px;text-transform:none;">✨ Platform Tanıtımı</a>
-          <a href="/lisans" style="color:#86efac;text-decoration:none;border:1px solid rgba(52,211,153,0.42);background:rgba(34,197,94,0.12);padding:2px 8px;border-radius:999px;font-size:10px;text-transform:none;">💳 Lisans &amp; Fiyat</a>
-          <a href="/yorumlar" style="color:#fcd34d;text-decoration:none;border:1px solid rgba(251,191,36,0.42);background:rgba(245,158,11,0.12);padding:2px 8px;border-radius:999px;font-size:10px;text-transform:none;">⭐ Yorumlar</a>
-          <a href="/akademisyen" style="color:#c4b5fd;text-decoration:none;border:1px solid rgba(167,139,250,0.42);background:rgba(139,92,246,0.12);padding:2px 8px;border-radius:999px;font-size:10px;text-transform:none;">🎓 Akademisyen &amp; OSCE</a>
-        </span>
+        <div class="vitrin-quick-actions">
+          <button type="button" data-sud-install-btn="1" id="vitrinInstallBtn" class="vitrin-act-btn is-install">📲 Uygulama İndir / Kur</button>
+          <a href="/tanitim" class="vitrin-act-btn is-tanitim">✨ Platform Tanıtımı</a>
+          <a href="/lisans" class="vitrin-act-btn is-lisans">💳 Lisans &amp; Fiyat</a>
+          <a href="/yorumlar" class="vitrin-act-btn is-yorum">⭐ Yorumlar</a>
+          <a href="/akademisyen" class="vitrin-act-btn is-akad">🎓 Akademisyen &amp; OSCE</a>
+        </div>
       </div>
 
       <section class="device-rack" aria-label="Sudeloji Cihaz ve Modül Kartları">
@@ -324,7 +371,7 @@
   </div>
 
   <script src="/static/js/core/sud_edge_shell.js?v=v58"></script>
-  <script src="/static/js/core/sud_tactile_fx.js?v=v37"></script>
-  <script src="/static/js/core/sud_command_lcd.js?v=v80"></script>
+  <script src="/static/js/core/sud_tactile_fx.js?v=v81"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v81"></script>
 </body>
 </html>

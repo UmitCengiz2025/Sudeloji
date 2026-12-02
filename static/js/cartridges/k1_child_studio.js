@@ -2538,7 +2538,7 @@ const visual = global.SudK1IconStyles
 ? global.SudK1IconStyles.renderVisualHtml(it, st)
 : (it.imgUrl
 ? `<img class="${it.synthAnimal ? "cs-color-icon" : "cs-real-img"}" src="${it.imgUrl}" alt="${it.label}" />`
-: `<img class="cs-color-icon" src="/static/img/sfx/${encodeURIComponent(it.id)}.svg?v=v17" alt="${it.label}" />`);
+: `<img class="cs-color-icon" src="/static/img/sfx/${encodeURIComponent(it.id)}.svg?v=v81" alt="${it.label}" />`);
 const tag = it.isReal ? `<span class="cs-tag">${it.scope === "shared" ? "Ortak" : "Yerel"}</span>` : "";
 const topTxt = isAdult ? `• ${catTitle} • ${freqTxt} •` : `• ${catTitle} • SUDELOJİ HOLO •`;
 const bottomTxt = isExplore
@@ -2547,7 +2547,6 @@ const bottomTxt = isExplore
 b.innerHTML = `
 <span class="sud-holo-strip top"><span class="sud-holo-strip-txt">${topTxt}</span></span>
 <span class="k1-drag-grip" aria-hidden="true">⋮⋮</span>
-<span class="sud-holo-stamp" aria-hidden="true"><span class="sud-holo-stamp-val">${stampIco}</span></span>
 <span class="sud-holo-glare" aria-hidden="true"></span>
 ${tag}
 <span class="cs-visual-box cs-holo-orb">${visual}</span>
@@ -2560,6 +2559,7 @@ if (wrap?.classList.contains("k1-drag-mode") || global.__k1SuppressCardClickUnti
 ev.preventDefault();
 return;
 }
+try { global.SudTactileFx?.triggerHaptic?.(22); } catch {}
 this._pickCard(it, b);
 });
 grid.appendChild(b);

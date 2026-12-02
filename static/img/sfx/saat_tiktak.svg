@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" data-sud-holo-v81="1">
   <defs>
     <radialGradient id="g_saat_tiktak" cx="35%" cy="28%" r="72%">
       <stop offset="0%" stop-color="#64748b" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="#334155" stop-opacity="0.72"/>
     </radialGradient>
-  </defs>
-  <circle cx="50" cy="50" r="46" fill="url(#g_saat_tiktak)" stroke="#64748b" stroke-width="2.5"/>
-  <circle cx="50" cy="52" r="28" fill="#f8fafc" stroke="#1e293b" stroke-width="4"/><circle cx="50" cy="52" r="22" fill="#e2e8f0"/><path d="M50 34 V52 L64 59" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="52" r="3.5" fill="#1e293b"/><circle cx="29" cy="27" r="6" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><circle cx="71" cy="27" r="6" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+  <filter id="sudRim" x="-18%" y="-18%" width="136%" height="136%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.4" result="dil"/><feFlood flood-color="#050a14" flood-opacity="0.92" result="col"/><feComposite in="col" in2="dil" operator="in" result="rim"/><feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.72" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <g filter="url(#sudRim)" transform="translate(50 50) scale(1.22) translate(-50 -50)">
+    <circle cx="50" cy="52" r="28" fill="#f8fafc" stroke="#1e293b" stroke-width="4"/><circle cx="50" cy="52" r="22" fill="#e2e8f0"/><path d="M50 34 V52 L64 59" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="52" r="3.5" fill="#1e293b"/><circle cx="29" cy="27" r="6" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><circle cx="71" cy="27" r="6" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+  </g>
 </svg>

@@ -331,36 +331,26 @@
 .sud-holo-strip-txt {
   position: relative;
   z-index: 10;
-  font-size: clamp(7.6px, calc(var(--k1-card-w, 240px) * 0.039), 9.6px);
-  font-weight: 700;
+  font-size: clamp(7.8px, calc(var(--k1-card-w, 240px) * 0.041), 10px);
+  font-weight: 800;
   letter-spacing: 0.55px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.96);
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
-  padding: 0 8px;
+  color: #ffffff;
+  background: rgba(4, 9, 18, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+  padding: 1px 9px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 100%;
+  max-width: 96%;
 }
 
-/* ── SAĞ ÜST DAİRESEL HOLOGRAM MÜHÜR (.hologram-label — Birebir 50x50px + 15px Kareler) ── */
+/* ── SAĞ ÜST DAİRESEL MÜHÜR İPTAL (v81 — Orta Daire Tam Odak & Şeffaf Hologram) ── */
 .sud-holo-stamp {
-  position: absolute;
-  top: 14px;
-  right: 12px;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  overflow: hidden;
-  z-index: 5;
-  border: 2px solid rgba(255, 255, 255, 0.52);
-  background: rgba(15, 23, 42, 0.52);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36), inset 0 0 10px rgba(255, 255, 255, 0.25);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  pointer-events: none;
+  display: none !important;
+  pointer-events: none !important;
 }
 .sud-holo-stamp::after {
   content: "";
@@ -436,15 +426,18 @@
 }
 #csWrap .cs-visual-box.cs-holo-orb {
   flex: 0 0 auto !important;
-  width: calc(var(--k1-card-w, 240px) * 0.74) !important;
-  height: calc(var(--k1-card-w, 240px) * 0.74) !important;
+  width: calc(var(--k1-card-w, 240px) * 0.82) !important;
+  height: calc(var(--k1-card-w, 240px) * 0.82) !important;
   aspect-ratio: 1 / 1 !important;
   border-radius: 50% !important;
   overflow: hidden !important;
-  padding: 10px !important;
-  border: 2px solid rgba(255, 255, 255, 0.50);
-  background: rgba(15, 23, 42, 0.46);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.36), inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  padding: 3px !important;
+  border: 2.2px solid rgba(5, 10, 18, 0.82);
+  background: rgba(8, 15, 28, 0.22);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.44),
+    0 0 0 1.5px rgba(255, 255, 255, 0.45),
+    inset 0 0 14px rgba(0, 0, 0, 0.28);
 }
 #csWrap .cs-card img,
 #csWrap .sud-holo-card img,
@@ -488,57 +481,76 @@
   mix-blend-mode: overlay;
 }
 
+#childStudioMount #csWrap .cs-visual-box.cs-holo-orb .cs-color-icon,
+#childStudioMount #csWrap .cs-grid .cs-visual-box.cs-holo-orb .cs-color-icon,
 #csWrap .cs-color-icon {
   position: relative;
   z-index: 4;
-  width: 86% !important;
-  height: 86% !important;
-  object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.42)) !important;
+  width: 96% !important;
+  height: 96% !important;
+  max-width: 96% !important;
+  max-height: 96% !important;
+  object-fit: contain !important;
+  display: block !important;
+  background: transparent !important;
+  filter: drop-shadow(0 0 2px rgba(4, 8, 18, 0.95)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.78)) contrast(1.08) !important;
   transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 #csWrap .cs-color-icon.is-style-2_4 {
-  filter: saturate(1.16) contrast(1.04) drop-shadow(0 7px 12px rgba(0, 0, 0, 0.42)) !important;
+  filter: saturate(1.18) contrast(1.10) drop-shadow(0 0 2px rgba(4, 8, 18, 0.96)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.78)) !important;
 }
 #csWrap .cs-color-icon.is-style-5_7 {
-  filter: contrast(1.06) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.44)) !important;
+  filter: contrast(1.10) drop-shadow(0 0 2px rgba(4, 8, 18, 0.96)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.78)) !important;
 }
 #csWrap .cs-color-icon.is-style-yetiskin,
 #csWrap .cs-color-icon.is-style-8_12 {
-  width: 92% !important;
-  height: 92% !important;
+  width: 98% !important;
+  height: 98% !important;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.88)) contrast(1.14) !important;
 }
 #csWrap .cs-real-img {
   position: relative;
   z-index: 4;
-  width: 90% !important;
-  height: 90% !important;
+  width: 94% !important;
+  height: 94% !important;
   object-fit: cover;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.36);
+  border: 2px solid rgba(5, 10, 18, 0.85);
 }
 #csWrap .cs-card:hover .cs-color-icon {
   transform: scale(1.05);
 }
 #csWrap .cs-lbl {
   position: relative;
-  z-index: 3;
-  font-size: clamp(14px, calc(var(--k1-card-w, 240px) * 0.075), 21px) !important;
+  z-index: 4;
+  font-size: clamp(13.5px, calc(var(--k1-card-w, 240px) * 0.072), 20px) !important;
   font-weight: 800 !important;
   color: #ffffff !important;
+  background: rgba(4, 9, 18, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  padding: 2px 11px;
   text-align: center;
-  line-height: 1.18;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.52);
-  margin-top: 4px;
+  line-height: 1.22;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+  margin-top: 3px;
+  max-width: 94%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 #csWrap .cs-sub {
   position: relative;
-  z-index: 3;
-  font-size: clamp(10.5px, calc(var(--k1-card-w, 240px) * 0.048), 13.5px) !important;
-  color: rgba(226, 232, 240, 0.88) !important;
+  z-index: 4;
+  font-size: clamp(10.2px, calc(var(--k1-card-w, 240px) * 0.046), 13px) !important;
+  font-weight: 700;
+  color: #f1f5f9 !important;
+  background: rgba(4, 9, 18, 0.64);
+  border-radius: 999px;
+  padding: 1px 8px;
   text-align: center;
-  line-height: 1.15;
+  line-height: 1.18;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.92);
 }
 
 /* Keskin, Dağılmayan Durum Kenarları (playing / hit / miss) */

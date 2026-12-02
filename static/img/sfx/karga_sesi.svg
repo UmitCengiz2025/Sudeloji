@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#334155" stroke="rgba(255,255,255,0.28)" stroke-width="4"/><path d="M28 76c8-20 22-34 38-34 8 0 14 5 16 12l16 4-14 8c-2 12-12 20-26 22l-18 6-12-18z" fill="#0f172a" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round"/><circle cx="71" cy="54" r="3" fill="#f8fafc"/><path d="M56 86l-4 12M68 85l4 13" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" data-sud-holo-v81="1">
+  <defs><filter id="sudRim" x="-18%" y="-18%" width="136%" height="136%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.4" result="dil"/><feFlood flood-color="#050a14" flood-opacity="0.92" result="col"/><feComposite in="col" in2="dil" operator="in" result="rim"/><feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.72" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <g filter="url(#sudRim)" transform="translate(60 60) scale(1.18) translate(-60 -60)">
+    <path d="M28 76c8-20 22-34 38-34 8 0 14 5 16 12l16 4-14 8c-2 12-12 20-26 22l-18 6-12-18z" fill="#0f172a" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round"/><circle cx="71" cy="54" r="3" fill="#f8fafc"/><path d="M56 86l-4 12M68 85l4 13" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</svg>

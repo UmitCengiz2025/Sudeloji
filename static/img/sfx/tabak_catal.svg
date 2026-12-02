@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" data-sud-holo-v81="1">
   <defs>
     <radialGradient id="g_tabak_catal" cx="35%" cy="28%" r="72%">
       <stop offset="0%" stop-color="#64748b" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="#1e293b" stop-opacity="0.72"/>
     </radialGradient>
-  </defs>
-  <circle cx="50" cy="50" r="46" fill="url(#g_tabak_catal)" stroke="#64748b" stroke-width="2.5"/>
-  <circle cx="50" cy="52" r="24" fill="#f8fafc" stroke="#475569" stroke-width="2.8"/><circle cx="50" cy="52" r="15" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.6"/><path d="M20 26 V76 M16 26 V40 M24 26 V40" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/><path d="M80 42 V76" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="80" cy="33" rx="5.5" ry="9" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <filter id="sudRim" x="-18%" y="-18%" width="136%" height="136%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.4" result="dil"/><feFlood flood-color="#050a14" flood-opacity="0.92" result="col"/><feComposite in="col" in2="dil" operator="in" result="rim"/><feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.72" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <g filter="url(#sudRim)" transform="translate(50 50) scale(1.22) translate(-50 -50)">
+    <circle cx="50" cy="52" r="24" fill="#f8fafc" stroke="#475569" stroke-width="2.8"/><circle cx="50" cy="52" r="15" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.6"/><path d="M20 26 V76 M16 26 V40 M24 26 V40" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/><path d="M80 42 V76" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="80" cy="33" rx="5.5" ry="9" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  </g>
 </svg>

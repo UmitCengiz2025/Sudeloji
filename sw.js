@@ -1,5 +1,5 @@
 /* Sudeloji PWA Service Worker — Network-First Shell Cache (KVKK Yerel) */
-const CACHE_NAME = "sudeloji-shell-v80";
+const CACHE_NAME = "sudeloji-shell-v81";
 const CORE_ASSETS = [
   "/",
   "/manifest.webmanifest",
