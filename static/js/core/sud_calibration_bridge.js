@@ -321,7 +321,7 @@ bar.innerHTML = `
 <span class="sud-cal-dot"></span>
 <span class="sud-cal-text">Kalibrasyon yükleniyor...</span>
 <button type="button" class="sud-cal-mini" data-cal-toggle>AÇIK</button>
-<a class="sud-cal-mini" href="/kalibrasyon" target="_blank" rel="noopener">Ayarla ↗</a>
+<a class="sud-cal-mini" href="/kalibrasyon">Ayarla ↗</a>
 `;
 bar.querySelector("[data-cal-toggle]").addEventListener("click", () => setBypass(!bypassed));
 return bar;

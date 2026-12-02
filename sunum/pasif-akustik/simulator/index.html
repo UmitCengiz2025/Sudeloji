@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="tr" class="sud-noflow" data-theme="panel" data-owner="Ody. Ogr. Sude CENĞİZ & Umit Cengiz (Nextr-Sudeloji-2026)">
+<head>
+  <script src="/static/js/core/sud_static_api_shim.js?v=v80"></script>
+  <script src="/static/js/core/sud_edge_guard.js?v=v47"></script>
+  <script src="/static/js/core/sud_opak_modal.js?v=v14"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>SYS-PAM1 — Canlı Akustik Fizik &amp; Transfer Fonksiyonu Simülatörü</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
+  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v49" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100dvh; overflow-x: hidden;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-rad); color: var(--ink);
+      user-select: none; -webkit-user-select: none;
+    }
+
+    .dev-shell {
+      height: 100dvh; min-height: 100dvh;
+      display: flex; flex-direction: column;
+      padding: 24px 30px 26px; gap: 8px;
+      max-width: 1400px; margin: 0 auto;
+    }
+    @media (max-width: 959px) { .dev-shell { height: auto; } }
+
+    .bezel-top {
+      flex: 0 0 auto; border-radius: 10px; padding: 6px 13px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .bezel-id {
+      display: flex; align-items: center; gap: 8px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.65px;
+    }
+    .bezel-led {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.92);
+    }
+    .bezel-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+    .console-grid {
+      display: grid;
+      grid-template-columns: minmax(310px, 415px) 1fr;
+      gap: 11px;
+      flex: 1 1 auto; min-height: 0;
+      align-items: stretch;
+    }
+    @media (max-width: 959px) { .console-grid { grid-template-columns: 1fr; } }
+
+    .chassis-panel {
+      border-radius: 12px; padding: 11px 14px;
+      display: flex; flex-direction: column; gap: 8px;
+      min-height: 0;
+    }
+    .panel-head {
+      flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18); padding-bottom: 6px;
+    }
+    .panel-head h2 { margin: 0; font-size: 13.8px; font-weight: 700; }
+    .panel-sub { font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; color: var(--muted); }
+
+    .preset-row { flex: 0 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+
+    .ctrl-stack { display: grid; gap: 7px; flex: 0 0 auto; }
+    .ctrl-box {
+      background: rgba(8, 13, 20, 0.42); border: 1px solid var(--border);
+      border-radius: 9px; padding: 7px 10px; display: grid; gap: 4px;
+    }
+    [data-theme="light"] .ctrl-box,
+    [data-theme="metallic"] .ctrl-box { background: rgba(255, 255, 255, 0.56); }
+    .ctrl-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; }
+    .ctrl-top span { color: var(--muted); font-weight: 600; }
+    .ctrl-val {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 12px; font-weight: 700; color: var(--oled-val);
+      background: var(--oled-bg); padding: 1px 7px; border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .ctrl-box input[type="range"] { width: 100%; accent-color: var(--copper); cursor: pointer; margin: 0; }
+    .ctrl-scale {
+      display: flex; justify-content: space-between;
+      font-family: ui-monospace, Consolas, monospace; font-size: 9.5px; color: var(--muted);
+    }
+
+    .physics-note {
+      margin-top: auto; font-size: 10.8px; color: var(--muted); line-height: 1.35;
+      background: rgba(212, 146, 56, 0.09); border: 1px solid rgba(212, 146, 56, 0.35);
+      border-radius: 8px; padding: 6px 9px;
+    }
+
+    .oled-grid {
+      flex: 0 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px;
+    }
+    @media (max-width: 680px) { .oled-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .oled-box {
+      background: var(--oled-bg); border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 8px; padding: 6px 9px;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.55);
+    }
+    .oled-lbl { font-size: 10px; color: #8da4bc; text-transform: uppercase; letter-spacing: 0.35px; }
+    .oled-val {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 16.5px; font-weight: 700; color: var(--oled-val); margin-top: 1px;
+      transition: color 0.45s ease;
+    }
+    .oled-val.flash-up { color: #34d399; }
+    .oled-val.flash-dn { color: #f87171; }
+
+    .screen-wrap {
+      flex: 1 1 auto; min-height: 0;
+      background: var(--oled-bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px;
+      box-shadow: inset 0 3px 14px rgba(0, 0, 0, 0.68);
+      display: flex; flex-direction: column;
+    }
+    .screen-wrap canvas { width: 100%; height: 100%; min-height: 220px; display: block; }
+
+    .legend-bar {
+      flex: 0 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; color: var(--muted);
+    }
+    .leg-items { display: flex; flex-wrap: wrap; gap: 11px; }
+    .leg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+
+    .chassis-engrave {
+      flex: 0 0 auto; border-radius: 9px; padding: 4px 13px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: ui-monospace, Consolas, monospace; font-size: 10px; color: var(--muted);
+    }
+  </style>
+</head>
+<body data-page-brief="PAM-01 Transfer Simülatörü">
+  <div class="dev-shell">
+    <header class="bezel-top console-chassis-surface">
+      <div class="bezel-id">
+        <span class="bezel-led"></span>
+        <span>SUDELOJİ PAM-01 · AKUSTİK FİZİK &amp; TRANSFER FONKSİYONU SİMÜLATÖRÜ</span>
+      </div>
+      <nav class="bezel-nav">
+        <a class="sud-btn" href="/sunum/pasif-akustik">← Ar-Ge Portalı</a>
+        <a class="sud-btn is-copper" href="/sunum/pasif-akustik/kesit">PAM-02 2B Kesit →</a>
+        <a class="sud-btn is-teal" href="/konsol?mod=k4">K4 REM</a>
+        <a class="sud-btn" href="/">Ana Sayfa</a>
+        <button type="button" class="sud-btn" data-sud-cycle-theme>Tema</button>
+      </nav>
+    </header>
+
+    <main class="console-grid">
+      <section class="chassis-panel console-chassis-surface">
+        <div class="panel-head">
+          <h2>Rezonatör &amp; Kanal Kontrol Paneli</h2>
+          <span class="panel-sub">c = 346 m/s (30 °C)</span>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="sud-btn is-block is-active" data-preset="std">Standart Dengeli<small>41A: 3.65 · 41B: 3.10 mm</small></button>
+          <button type="button" class="sud-btn is-block" data-preset="presbi">Yüksek Tiz (Presbiakuzi)<small>41A: 3.15 · 41B: 2.55 mm</small></button>
+          <button type="button" class="sud-btn is-block" data-preset="vent">Açık Vent (Düşük Oklüzyon)<small>Vent 51: 1.25 mm</small></button>
+          <button type="button" class="sud-btn is-block" data-preset="mid">Orta-Tiz Odak<small>41A: 4.30 · 41B: 3.55 mm</small></button>
+        </div>
+
+        <div class="ctrl-stack">
+          <div class="ctrl-box">
+            <div class="ctrl-top"><span>41A Helmholtz Küre Çapı</span><strong class="ctrl-val" id="vD41a">3.65 mm</strong></div>
+            <input id="rD41a" type="range" min="2.40" max="5.20" step="0.05" value="3.65" />
+            <div class="ctrl-scale"><span>2.40 mm (Tiz)</span><span>5.20 mm (Alt-Tiz)</span></div>
+          </div>
+
+          <div class="ctrl-box">
+            <div class="ctrl-top"><span>41B Helmholtz Küre Çapı</span><strong class="ctrl-val" id="vD41b">3.10 mm</strong></div>
+            <input id="rD41b" type="range" min="2.20" max="4.60" step="0.05" value="3.10" />
+            <div class="ctrl-scale"><span>2.20 mm (Üst Tiz)</span><span>4.60 mm (Orta-Tiz)</span></div>
+          </div>
+
+          <div class="ctrl-box">
+            <div class="ctrl-top"><span>Horn 40 Çıkış Çapı</span><strong class="ctrl-val" id="vHout">1.95 mm</strong></div>
+            <input id="rHout" type="range" min="1.35" max="2.80" step="0.05" value="1.95" />
+            <div class="ctrl-scale"><span>1.35 mm</span><span>2.80 mm</span></div>
+          </div>
+
+          <div class="ctrl-box">
+            <div class="ctrl-top"><span>Vent 51 Havalandırma Çapı</span><strong class="ctrl-val" id="vVent">0.75 mm</strong></div>
+            <input id="rVent" type="range" min="0.40" max="1.60" step="0.05" value="0.75" />
+            <div class="ctrl-scale"><span>0.40 mm (Kapalı)</span><span>1.60 mm (Geniş)</span></div>
+          </div>
+        </div>
+
+        <div class="physics-note">
+          <strong>Not:</strong> Parametreler <code>PAM-02 2B Kesit</code> cihazıyla eşzamanlı saklanır. Kavramsal akustik fizik modelidir; klinik kalibrasyon veya 3B baskı üretim çıktısı içermez.
+        </div>
+      </section>
+
+      <section class="chassis-panel console-chassis-surface">
+        <div class="panel-head">
+          <h2>Canlı Transfer Fonksiyonu Analizörü (250 – 8000 Hz)</h2>
+          <span class="panel-sub" id="peakReadout">Tepe Kazanç: —</span>
+        </div>
+
+        <div class="oled-grid">
+          <div class="oled-box"><div class="oled-lbl">41A Helmholtz (fH1)</div><div class="oled-val" id="kpiFh1">—</div></div>
+          <div class="oled-box"><div class="oled-lbl">41B Helmholtz (fH2)</div><div class="oled-val" id="kpiFh2">—</div></div>
+          <div class="oled-box"><div class="oled-lbl">Horn 40 Kesim (fc)</div><div class="oled-val" id="kpiFc">—</div></div>
+          <div class="oled-box"><div class="oled-lbl">Vent 51 Oklüzyon</div><div class="oled-val" id="kpiVent">—</div></div>
+        </div>
+
+        <div class="screen-wrap">
+          <canvas id="respCanvas"></canvas>
+        </div>
+
+        <div class="legend-bar">
+          <div class="leg-items">
+            <span><i class="leg-dot" style="background:#d4895e;"></i>Birleşik Pasif Kazanç (dB)</span>
+            <span><i class="leg-dot" style="background:#38bdf8;"></i>41A Odağı</span>
+            <span><i class="leg-dot" style="background:#34d399;"></i>41B Odağı</span>
+            <span><i class="leg-dot" style="background:#f59e0b;"></i>Horn 40 fc</span>
+          </div>
+          <span>Ody. Öğr. Sude CENĞİZ · PAM-01</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="chassis-engrave console-chassis-surface">
+      <span>SUDELOJİ PAM-01 · Ody. Öğr. Sude CENĞİZ · 2026 · v2.5</span>
+      <span>Üretici: Ümit CENGİZ &amp; Gemini NEON</span>
+    </footer>
+  </div>
+
+  <script src="/static/js/core/sud_edge_shell.js?v=v49"></script>
+  <script src="/static/js/core/sud_tactile_fx.js?v=v37"></script>
+  <script>
+    (function () {
+      "use strict";
+      const PARAM_KEY = "sud_pam_params_v1";
+      const C_MM_S = 346000.0;
+
+      const rD41a = document.getElementById("rD41a");
+      const rD41b = document.getElementById("rD41b");
+      const rHout = document.getElementById("rHout");
+      const rVent = document.getElementById("rVent");
+
+      const prevKpi = {};
+      function setKpi(id, numVal, text) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const old = prevKpi[id];
+        el.textContent = text;
+        if (typeof old === "number" && Math.abs(numVal - old) > 0.01) {
+          el.classList.remove("flash-up", "flash-dn");
+          void el.offsetWidth;
+          el.classList.add(numVal > old ? "flash-up" : "flash-dn");
+          setTimeout(() => el.classList.remove("flash-up", "flash-dn"), 500);
+        }
+        prevKpi[id] = numVal;
+      }
+
+      function loadParams() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(PARAM_KEY) || "{}");
+          if (saved.d41a) rD41a.value = String(saved.d41a);
+          if (saved.d41b) rD41b.value = String(saved.d41b);
+          if (saved.hOut) rHout.value = String(saved.hOut);
+          if (saved.vent) rVent.value = String(saved.vent);
+        } catch {}
+      }
+      function saveParams(d41a, d41b, hOut, vent) {
+        try { localStorage.setItem(PARAM_KEY, JSON.stringify({ d41a, d41b, hOut, vent })); } catch {}
+      }
+
+      function calcHelmholtz(diamMm, neckDiamMm, neckLenMm) {
+        const r = diamMm / 2;
+        const v = (4 / 3) * Math.PI * r * r * r;
+        const rn = neckDiamMm / 2;
+        const a = Math.PI * rn * rn;
+        const lEff = neckLenMm + 1.7 * rn;
+        return (C_MM_S / (2 * Math.PI)) * Math.sqrt(a / (v * lEff));
+      }
+      function calcHornCutoff(dIn, dOut, lenMm) {
+        const m = (2 * Math.log(Math.max(1.05, dOut / dIn))) / lenMm;
+        return (C_MM_S * m) / (4 * Math.PI);
+      }
+
+      function drawResponse(fh1, fh2, fc, ventMm) {
+        const canvas = document.getElementById("respCanvas");
+        const dpr = window.devicePixelRatio || 1;
+        const w = canvas.clientWidth || 720;
+        const h = canvas.clientHeight || 260;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const padL = 46, padR = 20, padT = 18, padB = 30;
+        const pw = w - padL - padR, ph = h - padT - padB;
+        const fMin = 250, fMax = 8000;
+        const dbMin = -10, dbMax = 20;
+        const fx = (f) => padL + (Math.log(f / fMin) / Math.log(fMax / fMin)) * pw;
+        const dy = (db) => padT + ((dbMax - db) / (dbMax - dbMin)) * ph;
+
+        ctx.fillStyle = "rgba(56, 189, 248, 0.06)";
+        ctx.fillRect(fx(2000), padT, fx(6000) - fx(2000), ph);
+
+        ctx.strokeStyle = "rgba(148,163,184,0.16)";
+        ctx.lineWidth = 1;
+        ctx.font = "11px ui-monospace, Consolas, monospace";
+        ctx.fillStyle = "#8aa0b8";
+
+        [-10, -5, 0, 5, 10, 15, 20].forEach((db) => {
+          const y = dy(db);
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + pw, y); ctx.stroke();
+          ctx.fillText(`${db > 0 ? "+" : ""}${db} dB`, 4, y + 4);
+        });
+        [250, 500, 1000, 2000, 3000, 4000, 6000, 8000].forEach((f) => {
+          const x = fx(f);
+          ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + ph); ctx.stroke();
+          ctx.fillText(f >= 1000 ? `${f / 1000} kHz` : `${f}`, x - 14, h - 8);
+        });
+
+        ctx.strokeStyle = "rgba(255,255,255,0.34)";
+        ctx.beginPath(); ctx.moveTo(padL, dy(0)); ctx.lineTo(padL + pw, dy(0)); ctx.stroke();
+
+        const pts = [];
+        let peakDb = -99, peakF = 1000;
+        for (let i = 0; i <= 220; i++) {
+          const f = fMin * Math.pow(fMax / fMin, i / 220);
+          const ventLoss = -Math.min(7.5, (ventMm * ventMm) * 3.1) * Math.exp(-Math.pow(f / 420, 1.5));
+          const hornGain = f > fc ? Math.min(6.5, 4.2 * Math.log2(f / fc)) : -1.2 * (1 - f / fc);
+          const p1 = 7.2 / (1 + Math.pow((f - fh1) / (fh1 / 3.2), 2));
+          const p2 = 5.8 / (1 + Math.pow((f - fh2) / (fh2 / 3.5), 2));
+          const hfRoll = f > 6800 ? -((f - 6800) / 1200) * 3.5 : 0;
+          const db = Math.max(dbMin, Math.min(dbMax, ventLoss + hornGain + p1 + p2 + hfRoll));
+          if (db > peakDb) { peakDb = db; peakF = f; }
+          pts.push([fx(f), dy(db)]);
+        }
+
+        const grad = ctx.createLinearGradient(0, padT, 0, padT + ph);
+        grad.addColorStop(0, "rgba(212, 137, 94, 0.32)");
+        grad.addColorStop(1, "rgba(212, 137, 94, 0.02)");
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], dy(0));
+        pts.forEach(([x, y]) => ctx.lineTo(x, y));
+        ctx.lineTo(pts[pts.length - 1][0], dy(0));
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.strokeStyle = "#e69a68";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        pts.forEach(([x, y], idx) => { if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        ctx.stroke();
+
+        [
+          { f: fh1, c: "#38bdf8", t: "41A", yOff: 15 },
+          { f: fh2, c: "#34d399", t: "41B", yOff: 31 },
+          { f: fc,  c: "#f59e0b", t: "fc",  yOff: 47 },
+        ].forEach((m) => {
+          if (m.f < fMin || m.f > fMax) return;
+          const x = fx(m.f);
+          ctx.strokeStyle = m.c;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + ph); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = m.c;
+          ctx.fillText(`${m.t} ${(m.f / 1000).toFixed(2)}k`, Math.min(padL + pw - 68, x + 5), padT + m.yOff);
+        });
+
+        document.getElementById("peakReadout").textContent =
+          `Tepe: +${peakDb.toFixed(1)} dB @ ${(peakF / 1000).toFixed(2)} kHz`;
+      }
+
+      function update() {
+        const d41a = Number(rD41a.value);
+        const d41b = Number(rD41b.value);
+        const hOut = Number(rHout.value);
+        const vent = Number(rVent.value);
+        saveParams(d41a, d41b, hOut, vent);
+
+        document.getElementById("vD41a").textContent = `${d41a.toFixed(2)} mm`;
+        document.getElementById("vD41b").textContent = `${d41b.toFixed(2)} mm`;
+        document.getElementById("vHout").textContent = `${hOut.toFixed(2)} mm`;
+        document.getElementById("vVent").textContent = `${vent.toFixed(2)} mm`;
+
+        const fh1 = calcHelmholtz(d41a, 0.85, 2.25);
+        const fh2 = calcHelmholtz(d41b, 0.82, 1.95);
+        const fc = calcHornCutoff(1.15, hOut, 14.5);
+        const ventDb = Math.min(7.5, vent * vent * 3.1);
+
+        setKpi("kpiFh1", fh1, `${Math.round(fh1)} Hz`);
+        setKpi("kpiFh2", fh2, `${Math.round(fh2)} Hz`);
+        setKpi("kpiFc", fc, `${Math.round(fc)} Hz`);
+        setKpi("kpiVent", -ventDb, `-${ventDb.toFixed(1)} dB`);
+        drawResponse(fh1, fh2, fc, vent);
+      }
+
+      const PRESETS = {
+        std:    { d41a: 3.65, d41b: 3.10, hOut: 1.95, vent: 0.75 },
+        presbi: { d41a: 3.15, d41b: 2.55, hOut: 2.35, vent: 0.90 },
+        vent:   { d41a: 3.65, d41b: 3.10, hOut: 1.95, vent: 1.25 },
+        mid:    { d41a: 4.30, d41b: 3.55, hOut: 1.65, vent: 0.65 },
+      };
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          document.querySelectorAll("[data-preset]").forEach((b) => b.classList.toggle("is-active", b === btn));
+          rD41a.value = String(p.d41a);
+          rD41b.value = String(p.d41b);
+          rHout.value = String(p.hOut);
+          rVent.value = String(p.vent);
+          update();
+        });
+      });
+
+      [rD41a, rD41b, rHout, rVent].forEach((el) => el.addEventListener("input", update));
+      window.addEventListener("resize", update);
+      loadParams();
+      update();
+    })();
+  </script>
+</body>
+</html>

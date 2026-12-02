@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="tr" class="sud-noflow" data-theme="panel" data-owner="Ody. Ogr. Sude CENĞİZ & Umit Cengiz (Nextr-Sudeloji-2026)">
+<head>
+  <script src="/static/js/core/sud_static_api_shim.js?v=v80"></script>
+  <script src="/static/js/core/sud_edge_guard.js?v=v47"></script>
+  <script src="/static/js/core/sud_opak_modal.js?v=v14"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Pasif Akustik Mercek — Ar-Ge &amp; Kavramsal Çalışma Portalı</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
+  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v49" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100dvh; overflow-x: hidden;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-rad); color: var(--ink);
+      user-select: none; -webkit-user-select: none;
+    }
+    .shell { height: 100dvh; min-height: 100dvh; display: flex; flex-direction: column; }
+    @media (max-width: 959px) { .shell { height: auto; } }
+
+    .hdr {
+      flex: 0 0 auto;
+      background: var(--hdr-bg); color: #eef4fa;
+      border-bottom: 2px solid var(--baskent-red);
+      z-index: 40;
+    }
+    .hdr-inner {
+      max-width: 1320px; width: 100%; margin: 0 auto; padding: 6px 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 32px; height: 32px; object-fit: contain; }
+    .brand h1 { margin: 0; font-size: 14.5px; font-weight: 700; color: #fff; }
+    .brand span { display: block; font-size: 10.5px; color: #b8c8d8; }
+    .nav { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .wrap {
+      max-width: 1320px; width: 100%; margin: 0 auto;
+      padding: 9px 30px 26px;
+      display: flex; flex-direction: column; gap: 8px;
+      flex: 1 1 auto; min-height: 0;
+    }
+    .banner {
+      flex: 0 0 auto;
+      background: rgba(212, 146, 56, 0.12);
+      border: 1px solid rgba(212, 146, 56, 0.55);
+      border-radius: 10px; padding: 7px 13px; font-size: 11.5px; line-height: 1.35;
+    }
+    .banner strong { color: #f0be71; }
+    [data-theme="light"] .banner strong,
+    [data-theme="metallic"] .banner strong { color: #8c5508; }
+
+    .hero {
+      flex: 0 0 auto;
+      border-radius: 12px; padding: 12px 16px;
+      display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 16px; align-items: center;
+    }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    .tag {
+      display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 700;
+      color: var(--copper); background: rgba(212, 137, 94, 0.14); border: 1px solid rgba(212, 137, 94, 0.45);
+      padding: 2px 9px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .hero h2 { margin: 0 0 5px; font-size: 18.5px; font-weight: 700; line-height: 1.2; }
+    .hero p { margin: 0; color: var(--muted); font-size: 12.2px; line-height: 1.44; }
+
+    .meta-box {
+      background: rgba(9, 14, 22, 0.55); border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 12px; display: grid; gap: 4px; font-size: 11.8px;
+    }
+    [data-theme="light"] .meta-box,
+    [data-theme="metallic"] .meta-box { background: rgba(255, 255, 255, 0.58); }
+    .meta-row {
+      display: flex; justify-content: space-between; gap: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18); padding-bottom: 4px;
+    }
+    .meta-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .meta-row span { color: var(--muted); }
+
+    .grid-3 { flex: 0 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    @media (max-width: 820px) { .grid-3 { grid-template-columns: 1fr; } }
+    .ch-card { border-radius: 10px; padding: 10px 13px; display: grid; gap: 4px; }
+    .ch-card h3 {
+      margin: 0; font-size: 13px; font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .ch-card p { margin: 0; color: var(--muted); font-size: 11.8px; line-height: 1.38; }
+    .pill {
+      font-family: ui-monospace, Consolas, monospace; font-size: 10px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px; background: rgba(0, 0, 0, 0.24);
+      border: 1px solid var(--border); color: var(--muted);
+    }
+
+    .rack-head {
+      flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-top: 2px; padding: 0 2px;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .device-grid-2 {
+      flex: 1 1 auto; min-height: 0;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+    }
+    @media (max-width: 760px) { .device-grid-2 { grid-template-columns: 1fr; } }
+    .pam-dev-card { padding: 12px 16px 11px !important; gap: 5px !important; }
+    .pam-dev-card .dev-name { font-size: 15.5px; }
+    .dev-specs {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      font-family: ui-monospace, Consolas, monospace; font-size: 10px; color: var(--copper);
+    }
+
+    .chassis-engrave {
+      flex: 0 0 auto; border-radius: 9px; padding: 5px 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: ui-monospace, Consolas, monospace; font-size: 10px; color: var(--muted);
+    }
+  </style>
+</head>
+<body data-page-brief="Pasif Akustik Portalı">
+  <div class="shell">
+    <header class="hdr">
+      <div class="hdr-inner">
+        <div class="brand">
+          <img src="/static/img/logo_sudeloji.png?v=logo9" alt="Sudeloji" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/static/img/sudeloji_koklea.svg?v=logo9';}" />
+          <div>
+            <h1>Pasif Akustik Mercek — Ar-Ge &amp; Kavramsal Çalışma Portalı</h1>
+            <span>Sıfır Pil · Sıfır Elektronik · Kulak Kanalı Geometrisine Özel Pasif Akustik Şekillendirme</span>
+          </div>
+        </div>
+        <nav class="nav">
+          <a class="sud-btn" href="/">← Ana Sayfa</a>
+          <a class="sud-btn is-teal" href="/konsol">Sudeloji Konsol</a>
+          <a class="sud-btn is-baskent" href="/sunum/ody372" target="_blank" rel="noopener">ODY372 Sunumu</a>
+          <button type="button" class="sud-btn" data-sud-cycle-theme>Tema</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="banner">
+        <strong>Ar-Ge, Patent Süreci ve Üretim Olgunluğu Bildirimi:</strong>
+        Bu sayfa kavramsal akustik araştırma ve akademik sunum amaçlıdır.
+        <strong>Patent başvuru süreci devam etmekte olup henüz yayınlanmamıştır;</strong> gizli teknik tarifname, istem metinleri ve 3B baskı STL dosyaları halka açık vitrinde paylaşılmamaktadır.
+        Tasarım henüz <strong>3B yazıcı seri üretim olgunluğuna ulaşmamıştır</strong> ve tıbbi cihaz/teşhis yerine geçmez.
+      </section>
+
+      <section class="hero flat-surface">
+        <div>
+          <div class="tag">Akustik Ar-Ge Prototipi · 3 Kanallı Pasif Dalga Kılavuzu</div>
+          <h2>Yaşa ve Kulağa Özel Numaralı Pasif Akustik Mercek Kavramı</h2>
+          <p>
+            Yüksek frekanslı konuşma ünsüzlerinin (2–6 kHz) elektronik amplifikasyon veya pil kullanmadan,
+            yalnızca anatomik kanal geometrisi, eksponansiyel tiz horn (40), çift Helmholtz rezonatör (41A/41B),
+            bas dengeleme labirenti (50) ve oklüzyon önleyici vent (51) etkileşimiyle şekillendirilmesini inceleyen araştırma çalışmasıdır.
+          </p>
+        </div>
+        <aside class="meta-box">
+          <div class="meta-row"><span>Buluş Ortakları</span><strong>Ody. Öğr. Sude CENĞİZ &amp; Ümit Cengiz</strong></div>
+          <div class="meta-row"><span>Akademik Bağlam</span><strong>Başkent Üniversitesi Odyoloji (2026)</strong></div>
+          <div class="meta-row"><span>Patent Durumu</span><strong>Başvuru Sürecinde (Yayınlanmadı)</strong></div>
+          <div class="meta-row"><span>Üretim / 3B Baskı</span><strong>Ar-Ge Aşaması · Baskıya Kapalı</strong></div>
+          <div class="meta-row"><span>Doğrulama Hedefi</span><strong>IEC 60318-4 (711 Coupler) &amp; REM</strong></div>
+        </aside>
+      </section>
+
+      <section class="grid-3">
+        <article class="ch-card flat-surface">
+          <h3>Kanal 1 · Bas &amp; Oklüzyon <span class="pill">50 + 51</span></h3>
+          <p>Düşük frekanslı akustik yolu uzatan spiral bas kanalı (50) ve kulak tıkanıklık hissini azaltmaya yönelik havalandırma vent kanalı (51).</p>
+        </article>
+        <article class="ch-card flat-surface">
+          <h3>Kanal 2 · Orta Konuşma Bandı <span class="pill">60</span></h3>
+          <p>500 Hz – 2000 Hz temel konuşma seslerinin doğal faz ve tını bütünlüğünü koruyarak çıkış odasına (70) ileten doğrudan akustik geçit.</p>
+        </article>
+        <article class="ch-card flat-surface">
+          <h3>Kanal 3 · Tiz Horn &amp; Çift Helmholtz <span class="pill">40 + 41A/41B</span></h3>
+          <p>Eksponansiyel akustik horn (40) ile iki ayrı yüksek frekans odağına akortlu küresel Helmholtz rezonatörlerinin (41A/41B) birleşik kazanç yapısı.</p>
+        </article>
+      </section>
+
+      <div class="rack-head">
+        <span>Pasif Akustik Laboratuvar Cihazları (Ayrı Tam Ekran Üniteler)</span>
+        <span>3B Metalik Cihaz Tuşları</span>
+      </div>
+
+      <section class="device-grid-2">
+        <a class="dev-btn pam-dev-card" href="/sunum/pasif-akustik/simulator">
+          <div class="dev-top">
+            <span class="dev-code">SYS-PAM1 · TRANSFER ANALİZÖRÜ</span>
+            <span class="dev-led teal"></span>
+          </div>
+          <div class="dev-name">Canlı Akustik Fizik &amp; Transfer Fonksiyonu Simülatörü</div>
+          <div class="dev-sub">41A/41B Helmholtz çapları, Horn 40 kesim frekansı ve Vent 51 kaybını canlı dB grafiğinde ölçün.</div>
+          <div class="dev-specs"><span>c = 346 m/s (30 °C)</span> · <span>fH1 / fH2 / fc</span> · <span>Canlı dB Eğrisi</span></div>
+        </a>
+
+        <a class="dev-btn pam-dev-card is-copper" href="/sunum/pasif-akustik/kesit">
+          <div class="dev-top">
+            <span class="dev-code">SYS-PAM2 · 2B DALGA KILAVUZU</span>
+            <span class="dev-led copper"></span>
+          </div>
+          <div class="dev-name">Kavramsal 2B Akustik Kesit &amp; Kanal İnceleyici</div>
+          <div class="dev-sub">Anatomik dış kabuk (10), tiz horn (40), 41A/41B küreleri, orta geçit (60), bas (50) ve vent (51) inceleyin.</div>
+          <div class="dev-specs"><span>3 Kanal Katman Seçici</span> · <span>Canlı Akış</span> · <span>Ortak Parametre</span></div>
+        </a>
+      </section>
+
+      <footer class="flat-footer">
+        <span>SUDELOJİ · PASİF AKUSTİK AR-GE · Ody. Öğr. Sude CENĞİZ · 2026</span>
+        <span>Üretici: Ümit CENGİZ &amp; Gemini NEON · © Tüm Hakları Saklıdır</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/static/js/core/sud_edge_shell.js?v=v49"></script>
+  <script src="/static/js/core/sud_tactile_fx.js?v=v37"></script>
+</body>
+</html>

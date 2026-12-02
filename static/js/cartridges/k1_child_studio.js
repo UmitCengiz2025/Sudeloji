@@ -1058,7 +1058,7 @@ return `
 <button id="csVoiceToggleBtn" class="cs-pill active" type="button" title="Doğru/yanlış sesli konuşma ve soru okuma">Sesli Konuşma: AÇIK</button>
 <button id="csCheerToggleBtn" class="cs-pill ${this.audioCfg.cheerEffects ? "active" : ""}" type="button" title="Alkış ve coşkulu nidalar">Alkış &amp; Nida: ${this.audioCfg.cheerEffects ? "AÇIK" : "KAPALI"}</button>
 <button id="csAudioCfgBtn" class="cs-pill" type="button" title="Ses seviyesi, TTS profili, Bas/Tiz EQ, Sağ/Sol kulak">⚙ Ses / EQ / Kulak</button>
-<a class="cs-pill" href="/gelisim" target="_blank" rel="noopener" style="text-decoration:none;">Gelişim ↗</a>
+<a class="cs-pill" href="/gelisim" style="text-decoration:none;">Gelişim ↗</a>
 <button id="csCompactBarsBtn" class="cs-pill" type="button" title="Üst filtre çubuklarını gizle/göster">Çubukları Gizle</button>
 <button id="csChildFsBtn" class="cs-pill active" type="button" title="Çocuk için tam ekran büyük kart modu">⛶ Çocuk Tam Ekran</button>
 <button id="csOpenModalBtn" class="btn" type="button" style="padding:3.5px 8px; font-size:10.8px;">+ Medya Ekle</button>

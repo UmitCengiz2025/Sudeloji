@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr" class="sud-noflow" data-theme="panel" data-owner="Sudeloji — Lisans, Piyasa Kıyaslı Fiyatlandırma & KVKK Sorumluluk Merkezi">
 <head>
-  <script src="/static/js/core/sud_static_api_shim.js?v=v77"></script>
+  <script src="/static/js/core/sud_static_api_shim.js?v=v80"></script>
   <script id="sudDevPageFlag">document.documentElement.setAttribute("data-sud-device-page","1");</script>
   <script src="/static/js/core/sud_edge_guard.js?v=v60"></script>
   <script src="/static/js/core/sud_opak_modal.js?v=v15"></script>
@@ -407,6 +407,18 @@
             <button type="button" id="profGenPdfBtn" class="lic-btn-sm" style="background:#b45309;border-color:#fcd34d;">🖨️ Proforma PDF Aç</button>
           </div>
         </div>
+
+        <!-- 5. Self-Servis HES Cihaz Devri (QR ile Yeni Cihaza Lisans Aktarimi) -->
+        <div style="border:1px solid rgba(56,189,248,0.38);border-radius:10px;padding:10px;background:rgba(14,165,233,0.08);">
+          <strong style="font-size:12px;color:#7dd3fc;display:block;margin-bottom:6px;">5. 🔄 Self-Servis HES Cihaz Devri (Eski Cihazdan Yeni Cihaza QR Aktarımı)</strong>
+          <div style="display:grid;grid-template-columns:1fr auto 1fr auto;gap:6px;align-items:center;">
+            <input id="xferTargetHesIn" class="lic-inp" placeholder="Hedef Yeni Cihaz HES (HES-SUD-XXXX-XXXX)" />
+            <button type="button" id="xferInitBtn" class="lic-btn-sm" style="background:#0369a1;border-color:#7dd3fc;">📲 Devir Kodu Üret</button>
+            <input id="xferCodeIn" class="lic-inp" placeholder="Gelen SUDXFER1-... Devir Kodu" />
+            <button type="button" id="xferAcceptBtn" class="lic-btn-sm" style="background:#059669;border-color:#6ee7b7;">✓ Cihaza Devral</button>
+          </div>
+          <div id="xferMsg" style="font-size:10.6px;color:#cbd5e1;margin-top:5px;">Mevcut cihazınız (HES-SUD-FC63-0C3B) üzerindeki aktif lisansı destek beklemeden yeni cihazınıza aktarabilirsiniz.</div>
+        </div>
       </div>
     </div>
   </div>
@@ -501,7 +513,7 @@
 
   <script src="/static/js/core/sud_edge_shell.js?v=v58"></script>
   <script src="/static/js/core/sud_tactile_fx.js?v=v37"></script>
-  <script src="/static/js/core/sud_command_lcd.js?v=v79"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v80"></script>
   <script>
   (function () {
     "use strict";
@@ -723,6 +735,50 @@
       } else {
         window.print();
       }
+    });
+
+    // Self-Servis HES Cihaz Devri (#18)
+    document.getElementById("xferInitBtn")?.addEventListener("click", async () => {
+      const msg = document.getElementById("xferMsg");
+      const targetHes = (document.getElementById("xferTargetHesIn")?.value || "").trim().toUpperCase();
+      if (!/^HES-SUD-[0-9A-F]{4}-[0-9A-F]{4}$/.test(targetHes)) {
+        msg.style.color = "#fb7185";
+        msg.textContent = "Geçerli hedef HES formatı girin (örn. HES-SUD-A1B2-C3D4).";
+        return;
+      }
+      msg.style.color = "#7dd3fc";
+      msg.textContent = "Cihaz devir paketi hazırlanıyor...";
+      try {
+        const r = await fetch("/api/license/transfer/initiate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ target_hes: targetHes }),
+        });
+        const d = await r.json();
+        if (!r.ok) { msg.style.color = "#fb7185"; msg.textContent = d.error || "Devir kodu üretilemedi."; return; }
+        const code = d.transfer_code || d.token || "";
+        document.getElementById("xferCodeIn").value = code;
+        msg.style.color = "#4ade80";
+        msg.textContent = `✓ Devir kodu hazır (${targetHes} · 15 dk geçerli). Kodu yeni cihaza yapıştırıp 'Cihaza Devral' tıklayın.`;
+      } catch { msg.style.color = "#fb7185"; msg.textContent = "Bağlantı hatası."; }
+    });
+
+    document.getElementById("xferAcceptBtn")?.addEventListener("click", async () => {
+      const msg = document.getElementById("xferMsg");
+      const code = (document.getElementById("xferCodeIn")?.value || "").trim();
+      if (!code) { msg.style.color = "#fb7185"; msg.textContent = "Önce SUDXFER1-... devir kodunu girin."; return; }
+      msg.style.color = "#7dd3fc"; msg.textContent = "Lisans bu cihaza devralınıyor...";
+      try {
+        const r = await fetch("/api/license/transfer/accept", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ transfer_code: code }),
+        });
+        const d = await r.json();
+        if (!r.ok) { msg.style.color = "#fb7185"; msg.textContent = d.error || "Devir kabul edilemedi."; return; }
+        msg.style.color = "#4ade80";
+        msg.textContent = d.message || "✓ Lisans bu cihaza başarıyla devralındı!";
+      } catch { msg.style.color = "#fb7185"; msg.textContent = "Bağlantı hatası."; }
     });
 
     // PayTR Online Checkout (iFrame API v2) & E-Fatura Yonetim Paneli

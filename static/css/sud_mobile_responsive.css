@@ -206,9 +206,53 @@
   }
 
   html[data-sud-lcd="1"] .sud-dev-chassis {
+    position: static !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
     margin: 48px 6px 34px !important;
     padding: 6px !important;
     width: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  html[data-sud-lcd="1"] .sud-dev-body,
+  html[data-sud-lcd="1"] .prof-shell,
+  html[data-sud-lcd="1"] .prof-main,
+  html[data-sud-lcd="1"] .prof-grid,
+  html[data-sud-lcd="1"] .portrait-card,
+  html[data-sud-lcd="1"] .info-col {
+    position: static !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    flex: none !important;
+  }
+  html[data-sud-lcd="1"] .prof-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+  html[data-sud-lcd="1"] .portrait-frame {
+    width: min(215px, 66vw) !important;
+    aspect-ratio: 3 / 4 !important;
+    height: auto !important;
+    flex: none !important;
+    margin: 0 auto !important;
+  }
+  html[data-sud-lcd="1"] .prof-actions {
+    grid-template-columns: 1fr !important;
+    margin-top: 6px !important;
+  }
+  html[data-sud-lcd="1"] .meta-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 2px !important;
+  }
+  html[data-sud-lcd="1"] .meta-row strong {
+    word-break: break-word !important;
   }
 
   /* 7) Ana Vitrin (/) — Mobil 2 sutunlu metalik konsol kartlari */

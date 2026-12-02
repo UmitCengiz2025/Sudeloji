@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr" data-theme="panel">
 <head>
-  <script src="/static/js/core/sud_static_api_shim.js?v=v77"></script>
+  <script src="/static/js/core/sud_static_api_shim.js?v=v80"></script>
   <style id="sud-boot-style">html[data-sud-booting="1"],html[data-sud-booting="1"] body{background:#0b1017!important;overflow:hidden!important;}html[data-sud-booting="1"] body>*{opacity:0!important;visibility:hidden!important;}html:not([data-sud-booting="1"]) .views{transition:opacity .12s ease-out,padding-left .18s ease,padding-right .18s ease,padding-top .14s ease;}</style>
   <script id="sud-boot-script">document.documentElement.setAttribute("data-sud-booting","1");window.setTimeout(function(){document.documentElement.removeAttribute("data-sud-booting");},850);</script>
   <script src="/static/js/core/sud_edge_guard.js?v=v60"></script>
@@ -855,9 +855,18 @@
     // Oturum + Oda + QR Acilisi
     const qrBox = document.getElementById("kioskQrBox");
     const qrModal = document.getElementById("qrModal");
-    qrBox.addEventListener("click", () => { if (state.kioskUrl) qrModal.classList.add("open"); });
-    document.getElementById("zoomQrBtn").addEventListener("click", () => { if (state.kioskUrl) qrModal.classList.add("open"); });
-    qrModal.addEventListener("click", (e) => { if (e.target === qrModal) qrModal.classList.remove("open"); });
+    const openQrModal = () => {
+      if (!state.kioskUrl) return;
+      qrModal.classList.add("open");
+      qrModal.setAttribute("aria-hidden", "false");
+    };
+    const closeQrModal = () => {
+      qrModal.classList.remove("open");
+      qrModal.setAttribute("aria-hidden", "true");
+    };
+    qrBox.addEventListener("click", openQrModal);
+    document.getElementById("zoomQrBtn").addEventListener("click", openQrModal);
+    qrModal.addEventListener("click", (e) => { if (e.target === qrModal) closeQrModal(); });
 
     document.getElementById("startSessionBtn").addEventListener("click", async () => {
       const code = document.getElementById("caseCode").value.trim().toUpperCase();
@@ -1102,6 +1111,6 @@
   <script src="/static/js/core/sud_snr_hl_sim_pro.js?v=v53"></script>
   <script src="/static/js/core/sud_tinnitus_pro.js?v=v72"></script>
   <script src="/static/js/core/sud_clinical_pro_pack.js?v=v75"></script>
-  <script src="/static/js/core/sud_command_lcd.js?v=v79"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v80"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr" class="sud-noflow" data-theme="panel" data-owner="Ody. Ogr. Sude CENĞİZ & Umit Cengiz (Nextr-Sudeloji-2026)">
 <head>
-  <script src="/static/js/core/sud_static_api_shim.js?v=v77"></script>
+  <script src="/static/js/core/sud_static_api_shim.js?v=v80"></script>
   <script id="sudDevPageFlag">document.documentElement.setAttribute("data-sud-device-page","1");</script>
   <script src="/static/js/core/sud_edge_guard.js?v=v60"></script>
   <script src="/static/js/core/sud_opak_modal.js?v=v15"></script>
@@ -42,7 +42,20 @@
       flex: 1 1 0%; min-height: 0; height: 100%;
       align-items: stretch;
     }
-    @media (max-width: 860px) { .prof-grid { grid-template-columns: 1fr; height: auto; } }
+    @media (max-width: 860px) {
+      .prof-shell, .prof-main, .prof-grid, .portrait-card, .info-col {
+        height: auto !important; min-height: 0 !important; max-height: none !important;
+        overflow: visible !important; flex: none !important;
+      }
+      .prof-grid { grid-template-columns: 1fr !important; gap: 10px !important; }
+      .portrait-frame {
+        width: min(220px, 68vw) !important; aspect-ratio: 3 / 4 !important;
+        height: auto !important; flex: none !important; margin: 0 auto !important;
+      }
+      .meta-row { flex-direction: column; gap: 2px; align-items: flex-start; }
+      .meta-row strong { word-break: break-word; }
+      .prof-actions { grid-template-columns: 1fr !important; margin-top: 4px !important; }
+    }
 
     .portrait-card {
       border-radius: 12px; padding: 10px;
@@ -128,8 +141,8 @@
     }
 
     .lightbox {
-      position: fixed; inset: 0; z-index: 130;
-      background: rgba(6, 10, 16, 0.90); backdrop-filter: blur(8px);
+      position: fixed; inset: 0; z-index: 99994;
+      background: #070c14; opacity: 1;
       display: none; align-items: center; justify-content: center; padding: 20px;
       cursor: zoom-out;
     }
@@ -182,7 +195,7 @@
         <div class="red-nav-links">
           <a class="red-nav-btn" href="/">← Ana Sayfa</a>
           <a class="red-nav-btn" href="/konsol">Sudeloji Konsol</a>
-          <a class="red-nav-btn" href="/sunum/ody372" target="_blank" rel="noopener">ODY372 Sunumu</a>
+          <a class="red-nav-btn" href="/sunum/ody372">ODY372 Sunumu</a>
           <a class="red-nav-btn" href="/sunum/pasif-akustik">Pasif Akustik Portalı</a>
           <a class="red-nav-btn active-tab" href="/profil">Öğrenci Profili</a>
         </div>
@@ -254,7 +267,7 @@
               <div class="dev-name">Sudeloji 3B Konsol</div>
               <div class="dev-sub">Klinik Cihaz Simülatörleri</div>
             </a>
-            <a class="dev-btn is-baskent" href="/sunum/ody372" target="_blank" rel="noopener">
+            <a class="dev-btn is-baskent" href="/sunum/ody372">
               <div class="dev-top"><span class="dev-code">ODY372</span><span class="dev-led red"></span></div>
               <div class="dev-name">ODY372 Ders Sunumu</div>
               <div class="dev-sub">Başkent Üniv. Araştırma Önerisi</div>
@@ -298,6 +311,6 @@
   </script>
   <script src="/static/js/core/sud_tactile_fx.js?v=v37"></script>
   <script src="/static/js/core/sud_subpage_chassis.js?v=v47"></script>
-  <script src="/static/js/core/sud_command_lcd.js?v=v79"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v80"></script>
 </body>
 </html>

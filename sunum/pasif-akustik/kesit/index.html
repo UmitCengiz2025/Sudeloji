@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="tr" class="sud-noflow" data-theme="panel" data-owner="Ody. Ogr. Sude CENĞİZ & Umit Cengiz (Nextr-Sudeloji-2026)">
+<head>
+  <script src="/static/js/core/sud_static_api_shim.js?v=v80"></script>
+  <script src="/static/js/core/sud_edge_guard.js?v=v47"></script>
+  <script src="/static/js/core/sud_opak_modal.js?v=v14"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>SYS-PAM2 — Kavramsal 2B Akustik Kesit &amp; Dalga Kılavuzu Cihazı</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
+  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v49" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100dvh; overflow-x: hidden;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-rad); color: var(--ink);
+      user-select: none; -webkit-user-select: none;
+    }
+
+    .dev-shell {
+      height: 100dvh; min-height: 100dvh;
+      display: flex; flex-direction: column;
+      padding: 24px 30px 26px; gap: 8px;
+      max-width: 1400px; margin: 0 auto;
+    }
+    @media (max-width: 959px) { .dev-shell { height: auto; } }
+
+    .bezel-top {
+      flex: 0 0 auto; border-radius: 10px; padding: 6px 13px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .bezel-id {
+      display: flex; align-items: center; gap: 8px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.65px;
+    }
+    .bezel-led {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #e69a68; box-shadow: 0 0 8px rgba(230, 154, 104, 0.92);
+    }
+    .bezel-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+    .console-grid {
+      display: grid;
+      grid-template-columns: minmax(305px, 395px) 1fr;
+      gap: 11px; flex: 1 1 auto; min-height: 0; align-items: stretch;
+    }
+    @media (max-width: 959px) { .console-grid { grid-template-columns: 1fr; } }
+
+    .chassis-panel {
+      border-radius: 12px; padding: 11px 14px;
+      display: flex; flex-direction: column; gap: 8px;
+      min-height: 0;
+    }
+    .panel-head {
+      flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18); padding-bottom: 6px;
+    }
+    .panel-head h2 { margin: 0; font-size: 13.8px; font-weight: 700; }
+    .panel-sub { font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; color: var(--muted); }
+
+    .layer-grid { flex: 0 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+
+    .ctrl-stack { flex: 0 0 auto; display: grid; gap: 7px; }
+    .ctrl-box {
+      background: rgba(8, 13, 20, 0.42); border: 1px solid var(--border);
+      border-radius: 9px; padding: 7px 10px; display: grid; gap: 4px;
+    }
+    [data-theme="light"] .ctrl-box,
+    [data-theme="metallic"] .ctrl-box { background: rgba(255, 255, 255, 0.56); }
+    .ctrl-top { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; }
+    .ctrl-top span { color: var(--muted); font-weight: 600; }
+    .ctrl-val {
+      font-family: ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 700;
+      color: var(--oled-val); background: var(--oled-bg); padding: 1px 7px; border-radius: 6px;
+    }
+    .ctrl-box input[type="range"] { width: 100%; accent-color: var(--copper); cursor: pointer; margin: 0; }
+
+    .mini-readout {
+      flex: 0 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+      font-family: ui-monospace, Consolas, monospace; font-size: 11px;
+    }
+    .mini-cell {
+      background: var(--oled-bg); border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 8px; padding: 5px 7px; text-align: center;
+    }
+    .mini-cell span { display: block; font-size: 9.5px; color: #8da4bc; }
+    .mini-cell strong { color: var(--oled-val); font-size: 12.5px; }
+
+    .screen-wrap {
+      flex: 1 1 auto; min-height: 0;
+      background: var(--oled-bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px;
+      box-shadow: inset 0 3px 14px rgba(0, 0, 0, 0.68);
+      display: flex; flex-direction: column;
+    }
+    .screen-wrap canvas { width: 100%; height: 100%; min-height: 240px; display: block; }
+
+    .screen-foot {
+      flex: 0 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 11px; color: var(--muted);
+    }
+    .chassis-engrave {
+      flex: 0 0 auto; border-radius: 9px; padding: 4px 13px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: ui-monospace, Consolas, monospace; font-size: 10px; color: var(--muted);
+    }
+  </style>
+</head>
+<body data-page-brief="PAM-02 2B Akustik Kesit">
+  <div class="dev-shell">
+    <header class="bezel-top console-chassis-surface">
+      <div class="bezel-id">
+        <span class="bezel-led"></span>
+        <span>SUDELOJİ PAM-02 · KAVRAMSAL 2B AKUSTİK KESİT &amp; DALGA KILAVUZU CİHAZI</span>
+      </div>
+      <nav class="bezel-nav">
+        <a class="sud-btn" href="/sunum/pasif-akustik">← Ar-Ge Portalı</a>
+        <a class="sud-btn is-teal" href="/sunum/pasif-akustik/simulator">← PAM-01 Simülatör</a>
+        <a class="sud-btn" href="/">Ana Sayfa</a>
+        <button type="button" class="sud-btn" data-sud-cycle-theme>Tema</button>
+      </nav>
+    </header>
+
+    <main class="console-grid">
+      <section class="chassis-panel console-chassis-surface">
+        <div class="panel-head">
+          <h2>Kanal Katmanı &amp; Geometri</h2>
+          <button type="button" class="sud-btn is-teal" id="btnToggleFlow">Akış: AÇIK</button>
+        </div>
+
+        <div class="layer-grid">
+          <button type="button" class="sud-btn is-block active" data-layer="all">Tüm Kanallar (1+2+3)</button>
+          <button type="button" class="sud-btn is-block" data-layer="ch3">Kanal 3 · 40 + 41A/41B</button>
+          <button type="button" class="sud-btn is-block" data-layer="ch2">Kanal 2 · 60 Orta Band</button>
+          <button type="button" class="sud-btn is-block" data-layer="ch1">Kanal 1 · 50 Bas + 51 Vent</button>
+        </div>
+
+        <div class="ctrl-stack">
+          <div class="ctrl-box">
+            <div class="ctrl-top"><span>41A Küre Çapı</span><strong class="ctrl-val" id="vD41a">3.65 mm</strong></div>
+            <input id="rD41a" type="range" min="2.40" max="5.20" step="0.05" value="3.65" />
+          </div>
+          <div class="ctrl-box">
+            <div class="ctrl-top"><span>41B Küre Çapı</span><strong class="ctrl-val" id="vD41b">3.10 mm</strong></div>
+            <input id="rD41b" type="range" min="2.20" max="4.60" step="0.05" value="3.10" />
+          </div>
+          <div class="ctrl-box">
+            <div class="ctrl-top"><span>Horn 40 Çıkış Çapı</span><strong class="ctrl-val" id="vHout">1.95 mm</strong></div>
+            <input id="rHout" type="range" min="1.35" max="2.80" step="0.05" value="1.95" />
+          </div>
+          <div class="ctrl-box">
+            <div class="ctrl-top"><span>Vent 51 Çapı</span><strong class="ctrl-val" id="vVent">0.75 mm</strong></div>
+            <input id="rVent" type="range" min="0.40" max="1.60" step="0.05" value="0.75" />
+          </div>
+        </div>
+
+        <div class="mini-readout">
+          <div class="mini-cell"><span>fH1 (41A)</span><strong id="mFh1">—</strong></div>
+          <div class="mini-cell"><span>fH2 (41B)</span><strong id="mFh2">—</strong></div>
+          <div class="mini-cell"><span>fc (Horn 40)</span><strong id="mFc">—</strong></div>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:auto;">
+          <button type="button" class="sud-btn" id="btnReset" style="flex:1;">Varsayılan Geometri</button>
+          <a class="sud-btn is-teal" href="/sunum/pasif-akustik/simulator" style="flex:1;">dB Grafiğini Gör →</a>
+        </div>
+      </section>
+
+      <section class="chassis-panel console-chassis-surface">
+        <div class="panel-head">
+          <h2>Canlı 2B Dalga Kılavuzu Kesit Ekranı</h2>
+          <span class="panel-sub">Şematik Gösterim · Ar-Ge Aşaması</span>
+        </div>
+
+        <div class="screen-wrap">
+          <canvas id="schemCanvas"></canvas>
+        </div>
+
+        <div class="screen-foot">
+          <span>Anatomik S-eğrisi toleransları ve 3B yazıcı reçine büzülme kalibrasyonları Ar-Ge doğrulama aşamasındadır (üretim STL dosyası kapalıdır).</span>
+          <strong style="font-family:ui-monospace,Consolas,monospace;">PAM-02</strong>
+        </div>
+      </section>
+    </main>
+
+    <footer class="chassis-engrave console-chassis-surface">
+      <span>SUDELOJİ PAM-02 · Ody. Öğr. Sude CENĞİZ · 2026 · v2.5</span>
+      <span>Üretici: Ümit CENGİZ &amp; Gemini NEON</span>
+    </footer>
+  </div>
+
+  <script src="/static/js/core/sud_edge_shell.js?v=v49"></script>
+  <script src="/static/js/core/sud_tactile_fx.js?v=v37"></script>
+  <script>
+    (function () {
+      "use strict";
+      const PARAM_KEY = "sud_pam_params_v1";
+      const C_MM_S = 346000.0;
+
+      const rD41a = document.getElementById("rD41a");
+      const rD41b = document.getElementById("rD41b");
+      const rHout = document.getElementById("rHout");
+      const rVent = document.getElementById("rVent");
+
+      let activeLayer = "all";
+      let flowOn = true;
+      let phase = 0;
+
+      function loadParams() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(PARAM_KEY) || "{}");
+          if (saved.d41a) rD41a.value = String(saved.d41a);
+          if (saved.d41b) rD41b.value = String(saved.d41b);
+          if (saved.hOut) rHout.value = String(saved.hOut);
+          if (saved.vent) rVent.value = String(saved.vent);
+        } catch {}
+      }
+      function saveParams(d41a, d41b, hOut, vent) {
+        try { localStorage.setItem(PARAM_KEY, JSON.stringify({ d41a, d41b, hOut, vent })); } catch {}
+      }
+
+      function calcHelmholtz(diamMm, neckDiamMm, neckLenMm) {
+        const r = diamMm / 2;
+        const v = (4 / 3) * Math.PI * r * r * r;
+        const rn = neckDiamMm / 2;
+        const a = Math.PI * rn * rn;
+        const lEff = neckLenMm + 1.7 * rn;
+        return (C_MM_S / (2 * Math.PI)) * Math.sqrt(a / (v * lEff));
+      }
+      function calcHornCutoff(dIn, dOut, lenMm) {
+        const m = (2 * Math.log(Math.max(1.05, dOut / dIn))) / lenMm;
+        return (C_MM_S * m) / (4 * Math.PI);
+      }
+
+      function syncReadouts() {
+        const d41a = Number(rD41a.value);
+        const d41b = Number(rD41b.value);
+        const hOut = Number(rHout.value);
+        const vent = Number(rVent.value);
+        saveParams(d41a, d41b, hOut, vent);
+
+        document.getElementById("vD41a").textContent = `${d41a.toFixed(2)} mm`;
+        document.getElementById("vD41b").textContent = `${d41b.toFixed(2)} mm`;
+        document.getElementById("vHout").textContent = `${hOut.toFixed(2)} mm`;
+        document.getElementById("vVent").textContent = `${vent.toFixed(2)} mm`;
+
+        document.getElementById("mFh1").textContent = `${Math.round(calcHelmholtz(d41a, 0.85, 2.25))} Hz`;
+        document.getElementById("mFh2").textContent = `${Math.round(calcHelmholtz(d41b, 0.82, 1.95))} Hz`;
+        document.getElementById("mFc").textContent  = `${Math.round(calcHornCutoff(1.15, hOut, 14.5))} Hz`;
+      }
+
+      function drawSchematic() {
+        const canvas = document.getElementById("schemCanvas");
+        const dpr = window.devicePixelRatio || 1;
+        const w = canvas.clientWidth || 760;
+        const h = canvas.clientHeight || 320;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.08)";
+        ctx.lineWidth = 1;
+        for (let x = 24; x < w; x += 28) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = 24; y < h; y += 28) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+
+        const d41a = Number(rD41a.value);
+        const d41b = Number(rD41b.value);
+        const hOut = Number(rHout.value);
+        const ventMm = Number(rVent.value);
+
+        const opCh1 = activeLayer === "all" || activeLayer === "ch1" ? 1.0 : 0.22;
+        const opCh2 = activeLayer === "all" || activeLayer === "ch2" ? 1.0 : 0.22;
+        const opCh3 = activeLayer === "all" || activeLayer === "ch3" ? 1.0 : 0.22;
+
+        ctx.save();
+        ctx.strokeStyle = "#4c95b5";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(64, 54);
+        ctx.bezierCurveTo(w * 0.34, 28, w * 0.68, 46, w - 68, 88);
+        ctx.lineTo(w - 68, h - 88);
+        ctx.bezierCurveTo(w * 0.68, h - 46, w * 0.34, h - 28, 64, h - 54);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(44, 141, 161, 0.10)";
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(212, 137, 94, 0.12)";
+        ctx.strokeStyle = "rgba(212, 137, 94, 0.5)";
+        ctx.beginPath();
+        ctx.ellipse(w - 78, h * 0.5, 22, h * 0.22, 0, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.restore();
+
+        ctx.save();
+        ctx.globalAlpha = opCh3;
+        const hornSpread = 12 + hOut * 8.5;
+        ctx.strokeStyle = "#e69a68";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(80, h * 0.31);
+        ctx.quadraticCurveTo(w * 0.50, h * 0.27, w - 92, h * 0.35 - hornSpread * 0.45);
+        ctx.moveTo(80, h * 0.36);
+        ctx.quadraticCurveTo(w * 0.50, h * 0.34, w - 92, h * 0.35 + hornSpread * 0.45);
+        ctx.stroke();
+
+        const rA = 11 + d41a * 3.1;
+        const rB = 10 + d41b * 2.9;
+        const ax = w * 0.41, ay = h * 0.20;
+        const bx = w * 0.63, by = h * 0.22;
+
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(ax, ay + rA); ctx.lineTo(ax, h * 0.31); ctx.stroke();
+        ctx.strokeStyle = "#34d399";
+        ctx.beginPath(); ctx.moveTo(bx, by + rB); ctx.lineTo(bx, h * 0.32); ctx.stroke();
+
+        ctx.fillStyle = "rgba(56, 189, 248, 0.24)";
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(ax, ay, rA, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = "rgba(52, 211, 153, 0.24)";
+        ctx.strokeStyle = "#34d399";
+        ctx.beginPath(); ctx.arc(bx, by, rB, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        ctx.font = "700 12px ui-monospace, Consolas, monospace";
+        ctx.fillStyle = "#38bdf8"; ctx.fillText("41A", ax - 11, ay + 4);
+        ctx.fillStyle = "#34d399"; ctx.fillText("41B", bx - 11, by + 4);
+        ctx.fillStyle = "#e69a68"; ctx.fillText("40 Tiz Eksponansiyel Horn", w * 0.43, h * 0.38 + 14);
+        ctx.restore();
+
+        ctx.save();
+        ctx.globalAlpha = opCh2;
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(80, h * 0.53); ctx.lineTo(w - 94, h * 0.53); ctx.stroke();
+        ctx.font = "700 12px ui-monospace, Consolas, monospace";
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fillText("60 Orta Konuşma Geçidi (500–2000 Hz)", w * 0.35, h * 0.53 - 9);
+        ctx.restore();
+
+        ctx.save();
+        ctx.globalAlpha = opCh1;
+        ctx.strokeStyle = "#a78bfa";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i <= 54; i++) {
+          const x = 84 + (i / 54) * (w - 180);
+          const y = h * 0.69 + Math.sin(i * 0.8) * 10;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        ctx.strokeStyle = "#22d3ee";
+        ctx.lineWidth = 1.6 + ventMm * 2.0;
+        ctx.beginPath(); ctx.moveTo(82, h * 0.82); ctx.lineTo(w - 94, h * 0.77); ctx.stroke();
+
+        ctx.font = "700 12px ui-monospace, Consolas, monospace";
+        ctx.fillStyle = "#c4b5fd"; ctx.fillText("50 Spiral Bas Labirenti", w * 0.40, h * 0.69 + 24);
+        ctx.fillStyle = "#22d3ee"; ctx.fillText(`51 Oklüzyon Önleyici Vent (${ventMm.toFixed(2)} mm)`, 92, h * 0.88);
+        ctx.restore();
+
+        if (flowOn) {
+          const drawDots = (yFn, col, alpha, count, speed) => {
+            ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = col;
+            for (let i = 0; i < count; i++) {
+              const t = ((phase * speed + i / count) % 1);
+              const x = 86 + t * (w - 184);
+              const y = yFn(t);
+              ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.restore();
+          };
+          drawDots((t) => h * 0.335 + Math.sin(t * 14) * 2.5, "#f59e0b", opCh3, 6, 0.36);
+          drawDots(() => h * 0.53, "#e2e8f0", opCh2, 5, 0.28);
+          drawDots((t) => h * 0.69 + Math.sin(t * 43) * 9, "#a78bfa", opCh1, 5, 0.20);
+        }
+
+        ctx.font = "700 12px ui-monospace, Consolas, monospace";
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fillText("Giriş (Kulak Kepçesi · 10 Kabuk)", 18, 22);
+        ctx.fillText("70 Çıkış Odası (Kulak Zarı)", w - 215, 22);
+      }
+
+      function tick() {
+        if (flowOn) phase += 0.008;
+        drawSchematic();
+        requestAnimationFrame(tick);
+      }
+
+      document.querySelectorAll("[data-layer]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeLayer = btn.dataset.layer || "all";
+          document.querySelectorAll("[data-layer]").forEach((b) => b.classList.toggle("active", b === btn));
+        });
+      });
+
+      const btnFlow = document.getElementById("btnToggleFlow");
+      btnFlow.addEventListener("click", () => {
+        flowOn = !flowOn;
+        btnFlow.textContent = flowOn ? "Akış: AÇIK" : "Akış: DURDU";
+      });
+
+      document.getElementById("btnReset").addEventListener("click", () => {
+        rD41a.value = "3.65"; rD41b.value = "3.10"; rHout.value = "1.95"; rVent.value = "0.75";
+        syncReadouts();
+      });
+
+      [rD41a, rD41b, rHout, rVent].forEach((el) => el.addEventListener("input", syncReadouts));
+      loadParams();
+      syncReadouts();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

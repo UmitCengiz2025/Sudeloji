@@ -122,6 +122,18 @@ return jsonResp({ status: "received", order_id: oid, device_hes: hes, consent_ts
 if (p === "/api/license/activate" && method === "POST") {
 return jsonResp({ status: "active", device_hes: hes, message: "Lisans anahtarı yerel cihaz kimliğine işlendi." }, 200);
 }
+if (p === "/api/license/transfer/initiate" && method === "POST") {
+const tHes = String(body.target_hes || "").trim().toUpperCase();
+if (!/^HES-SUD-[0-9A-F]{4}-[0-9A-F]{4}$/.test(tHes)) return jsonResp({ error: "Geçersiz hedef HES formatı." }, 400);
+const sig = simpleHash(hes + "|" + tHes + "|" + Date.now()).slice(0, 16).toUpperCase();
+const b64 = btoa(JSON.stringify({ from: hes, to: tHes, ts: utcIso() })).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+return jsonResp({ status: "initiated", transfer_code: `SUDXFER1-${sig}-${b64}`, target_hes: tHes }, 200);
+}
+if (p === "/api/license/transfer/accept" && method === "POST") {
+const tc = String(body.transfer_code || "").trim();
+if (!tc.startsWith("SUDXFER1-")) return jsonResp({ error: "Geçersiz SUDXFER1 devir kodu." }, 400);
+return jsonResp({ status: "transferred", device_hes: hes, message: `✓ Lisans bu cihaza (${hes}) yerel olarak devralındı.` }, 200);
+}
 if (p === "/api/public-reviews" && method === "GET") {
 const roleF = u.searchParams.get("role") || "all";
 const all = loadJson(LS.REVIEWS, []);
