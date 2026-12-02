@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="tr" class="sud-noflow" data-theme="panel" data-owner="Sudeloji — Medikal Odyoloji Simülasyon & Rehabilitasyon Tanıtım Sunumu">
+<head>
+  <script src="/static/js/core/sud_static_api_shim.js?v=v75"></script>
+  <script id="sudDevPageFlag">document.documentElement.setAttribute("data-sud-device-page","1");</script>
+  <script src="/static/js/core/sud_edge_guard.js?v=v60"></script>
+  <script src="/static/js/core/sud_opak_modal.js?v=v14"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudeloji — Platform Tanıtımı, Özellikler &amp; Medikal Mimari</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
+  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v56" />
+  <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v68" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-rad); color: var(--ink);
+    }
+    .tan-shell {
+      height: 100%; min-height: 0; flex: 1 1 0%;
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 4px 6px; overflow: hidden;
+    }
+    .tan-hero {
+      flex: 0 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 14px; border-radius: 12px;
+      background: var(--panel); border: 1px solid var(--border);
+    }
+    .tan-hero-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .tan-logo {
+      width: 56px; height: 56px; flex: 0 0 56px; border-radius: 12px; padding: 5px;
+      background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.24), rgba(15, 23, 42, 0.90));
+      border: 1.5px solid rgba(56, 189, 248, 0.50);
+    }
+    .tan-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .tan-hero h1 { margin: 0; font-size: 16.5px; font-weight: 800; line-height: 1.18; }
+    .tan-hero p { margin: 3px 0 0; font-size: 11.4px; color: var(--muted); }
+    .tan-cta-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .tan-btn {
+      padding: 6px 11px; border-radius: 8px; text-decoration: none;
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      font-size: 11.2px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .tan-btn.pri { background: linear-gradient(180deg, #0284c7, #0369a1); border-color: #7dd3fc; color: #fff; }
+    .tan-btn.ok  { background: linear-gradient(180deg, #16a34a, #15803d); border-color: #86efac; color: #fff; }
+    .tan-btn:hover { filter: brightness(1.08); }
+
+    .tan-tabs {
+      flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .tan-tab {
+      flex: 1 1 180px; padding: 7px 12px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      font-size: 11.6px; font-weight: 800; cursor: pointer; text-align: center;
+      transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+    }
+    .tan-tab:hover { border-color: #38bdf8; color: var(--ink); }
+    .tan-tab.active {
+      background: linear-gradient(180deg, #0284c7, #0369a1);
+      border-color: #7dd3fc; color: #ffffff;
+    }
+
+    .tan-stage {
+      flex: 1 1 0%; min-height: 0; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .tan-pane {
+      display: none; flex: 1 1 0%; min-height: 0;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .tan-pane.active { display: grid; }
+    @media (max-width: 960px) { .tan-pane { grid-template-columns: repeat(2, minmax(0, 1fr)); overflow-y: auto; } }
+
+    .tan-card {
+      padding: 11px 13px; border-radius: 11px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+      min-height: 0; overflow: hidden;
+    }
+    .tan-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .tan-kicker {
+      font-family: ui-monospace, Consolas, monospace; font-size: 9.8px; font-weight: 800;
+      padding: 2px 7px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.42); color: #7dd3fc;
+    }
+    [data-theme="light"] .tan-kicker, [data-theme="pastel"] .tan-kicker { color: #1d5b79; }
+    .tan-card h3 { margin: 3px 0 2px; font-size: 13.6px; font-weight: 800; }
+    .tan-card p { margin: 0; font-size: 11.2px; color: var(--muted); line-height: 1.42; }
+    .tan-meta {
+      font-family: ui-monospace, Consolas, monospace; font-size: 10px; color: #34d399;
+      padding-top: 5px; border-top: 1px dashed rgba(148, 163, 184, 0.22);
+    }
+    [data-theme="light"] .tan-meta, [data-theme="pastel"] .tan-meta { color: #15803d; }
+
+    .tan-kpi-bar {
+      flex: 0 0 auto;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+    }
+    .tan-kpi {
+      padding: 6px 10px; border-radius: 9px;
+      background: var(--panel); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .tan-kpi span { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+    .tan-kpi strong { font-family: ui-monospace, Consolas, monospace; font-size: 14px; color: #38bdf8; }
+    [data-theme="light"] .tan-kpi strong, [data-theme="pastel"] .tan-kpi strong { color: #0369a1; }
+  </style>
+</head>
+<body data-page-brief="Sudeloji Platform Tanıtımı &amp; Özellikler">
+  <div class="sud-dev-chassis">
+    <main class="tan-shell">
+      <section class="tan-hero">
+        <div class="tan-hero-left">
+          <div class="tan-logo">
+            <img src="/static/img/logo_sudeloji.png?v=logo9" alt="Sudeloji" onerror="this.src='/static/img/sudeloji_koklea.svg?v=logo9';" />
+          </div>
+          <div>
+            <h1>Sudeloji — Medikal Odyoloji Simülasyon, Eğitim &amp; İşitsel Rehabilitasyon Platformu</h1>
+            <p>Başkent Üniversitesi Odyoloji vizyonuyla geliştirilen · %100 Yerel KVKK · Gerçek Web Audio DSP · Çevrimdışı Çalışan Konsol</p>
+          </div>
+        </div>
+        <div class="tan-cta-row">
+          <button type="button" class="tan-btn ok" data-sud-install-btn="1" id="tanInstallBtn">📲 Uygulama İndir / Kur</button>
+          <a class="tan-btn pri" href="/konsol?mod=ac40&amp;dev=ac40">🎛️ Canlı Konsolu Dene</a>
+          <a class="tan-btn ok" href="/lisans">💳 Lisans &amp; Fiyatlar</a>
+          <a class="tan-btn" href="/hoca">🎓 Hoca &amp; OSCE</a>
+          <a class="tan-btn" href="/yorumlar">⭐ Yorumlar</a>
+          <a class="tan-btn" href="/">🏠 12 Ünite Vitrini</a>
+        </div>
+      </section>
+
+      <nav class="tan-tabs" id="tanTabs" role="tablist">
+        <button type="button" class="tan-tab active" data-tp="devices">🎛️ 1. 9 Medikal Cihaz Simülasyonu</button>
+        <button type="button" class="tan-tab" data-tp="k1">🃏 2. K1 3B Hologram Stüdyo (6 Oyun · 4 Stil)</button>
+        <button type="button" class="tan-tab" data-tp="academic">🎓 3. Üniversite, Hoca Modu &amp; QR OSCE</button>
+        <button type="button" class="tan-tab" data-tp="security">🔒 4. Yerel KVKK, HES &amp; Lisans Güvencesi</button>
+      </nav>
+
+      <section class="tan-stage">
+        <!-- TAB 1: 9 MEDIKAL CIHAZ -->
+        <div class="tan-pane active" data-pane="devices">
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">K2 · AC40 PRO</span><span>🎧</span></div><h3>Saf Ses &amp; Konuşma Odyometresi</h3><p>125–8000 Hz hava/kemik yolu, 3 manuel konuşma sekmesi (SRT, WRS/SDS, MCL/UCL), klavye/ayak pedalı kısayolları ve otomatik maskeleme formül asistanı.</p></div>
+            <div class="tan-meta">Gerçek Web Audio · ABG ≥15 dB Plateau Guard</div>
+          </article>
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">K2 · LING 6 &amp; RGDT</span><span>🗣️</span></div><h3>Ling 6 &amp; Zamansal Boşluk (RGDT)</h3><p>/a/, /u/, /i/, /ş/, /s/, /m/ konuşma bandı doğrulaması ve 0–40 ms aralıklarla zamansal işitsel çözünürlük eşiği ölçümü.</p></div>
+            <div class="tan-meta">Pediatrik &amp; İşitsel İşlemleme Doğrulama</div>
+          </article>
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">K2 · CI VOKODER</span><span>🧬</span></div><h3>Koklear İmplant &amp; Kayıp Simülasyonu</h3><p>4–16 kanal spektral çözünürlük simülatörü ve aktif AC40 odyogramına senkronize gürültüde konuşma (SNR-50) aile bilgilendirme deneyimi.</p></div>
+            <div class="tan-meta">Aile Empati &amp; Klinik Danışmanlık</div>
+          </article>
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">K2 · HOOD &amp; RT60</span><span>📐</span></div><h3>Hood Maskeleme &amp; Oda Akustiği</h3><p>10 dB adımlı Hood maskeleme platosu çizimi ve canlı mikrofon/darbe yanıtıyla sınıf ve terapi odası RT60 yankılanma süresi analizi.</p></div>
+            <div class="tan-meta">Klinik Eğitim &amp; Akustik Ortam Ölçümü</div>
+          </article>
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">K2 · TINNITUS</span><span>〰️</span></div><h3>Tinnitus Eşleştirme &amp; Notch Terapi</h3><p>Frekans/şiddet eşleştirme, canlı çentik (notch) ses filtresi maskelemesi ve THI (Tinnitus Engellilik Envanteri) skorlama.</p></div>
+            <div class="tan-meta">Bireysel Çınlama Danışmanlık Simülasyonu</div>
+          </article>
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">K4 · REM AR-GE</span><span>🔬</span></div><h3>Pasif Akustik Mercek &amp; REM</h3><p>41A/41B Helmholtz parametreleriyle kulak içi rezonans simülasyonu, NAL-NL2 ve DSL v5 ±5 dB hedef koridor analizi.</p></div>
+            <div class="tan-meta">Gerçek Kulak Ölçüm &amp; Akademik Tez Ar-Ge</div>
+          </article>
+        </div>
+
+        <!-- TAB 2: K1 HOLOGRAM STUDYO -->
+        <div class="tan-pane" data-pane="k1">
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">75 SES · 22 HAYVAN</span><span>🔊</span></div><h3>Kısır Döngüsüz Gerçek Ses Arşivi</h3><p>65 doğrulanmış çevre kaydı + 10 sentez hayvan sesi, Shuffle-Bag motoruyla tekrar etmeden döner; kullanıcı kendi fotoğraf/ses/videosunu ekleyebilir.</p></div>
+            <div class="tan-meta">EQ · Sağ/Sol Kulak Pan · Türkçe Çocuk TTS</div>
+          </article>
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">6 PEDİATRİK OYUN</span><span>🎮</span></div><h3>Hem Öğrenme Hem Klinik Ölçüm</h3><p>1. Ses Atlası (Keşif), 2. Hangi Ses Çaldı?, 3. Aynı/Farklı, 4. Sırayı Yakala, 5. Gürültüde Bul (SNR +12/+6/0 dB), 6. Ritim &amp; Sayı Yankısı.</p></div>
+            <div class="tan-meta">Doğruluk % · Tepki ms · Konfüzyon Matrisi</div>
+          </article>
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">4 SEMBOL TARZI</span><span>🎨</span></div><h3>3 Yaş Grubu + Yetişkin Klinik Pro</h3><p>2–4 Yaş Masalsı, 5–7 Yaş İllüstrasyon, 8–12 Yaş Genç Modern ve Yetişkin Klinik Pro (ISO çizgisel vektör + LF/MF/HF frekans bandı).</p></div>
+            <div class="tan-meta">Çocuksu Olmayan Yetişkin Ciddiyeti</div>
+          </article>
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">ALTIN ORAN 1:1.618</span><span>✨</span></div><h3>3B Hologram Kartlar &amp; Sensörler</h3><p>Ekran boyutuna göre altın oranda otomatik boyutlanan, ekran geneli fare/dokunma, mobil jiroskop, sallama çırpılması ve manyetik sensör destekli kartlar.</p></div>
+            <div class="tan-meta">Sürükle-Bırak Kart Sıralama · Sıfır Taşma</div>
+          </article>
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">ÇİFT EKRAN KİOSK</span><span>📱</span></div><h3>QR ile Çocuk Tablet Eşleştirme</h3><p>Terapist bilgisayarından QR okutularak çocuk tableti anında WebSocket ile eşleşir; çocuk dikkatini bozmayan Çocuk Tam Ekran modu.</p></div>
+            <div class="tan-meta">Yerel Ağ · Gecikmesiz Eş Zamanlılık</div>
+          </article>
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">BOYLAMSAL GELİŞİM</span><span>📈</span></div><h3>LittlEARS, IT-MAIS, PEACH &amp; PDF</h3><p>Tüm K1 oyunları ve pediatrik ölçekler vaka bazında kaydedilir; tek tıkla HES filigranlı yazdırılabilir klinik PDF özet ve SPSS CSV alınır.</p></div>
+            <div class="tan-meta">Gelişim Eğrisi · Akademik Yayın Uyumlu</div>
+          </article>
+        </div>
+
+        <!-- TAB 3: UNIVERSITE & HOCA -->
+        <div class="tan-pane" data-pane="academic">
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">HOCA MODU</span><span>🎓</span></div><h3>QR ile Yerel Öğrenci Arşivi</h3><p>Öğrenci kendi cihazından SUD-QR1 kimlik/pratik kodunu üretir; hoca okutarak öğrenciyi hasta arşivi gibi yerel arşivine ekleyip dönem boyu izler.</p></div>
+            <div class="tan-meta">0–100 Notlandırma · CSV Dönem Raporu</div>
+          </article>
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">OSCE PRATİK SINAV</span><span>🧪</span></div><h3>Gizli Vaka Dağıtımı &amp; Otomatik Puan</h3><p>Hoca gizli bir odyogram eşiği oluşturup QR ile sınıfa dağıtır; öğrencinin bulduğu eşikler otomatik dB sapma analizinden geçerek 0–100 puanlanır.</p></div>
+            <div class="tan-meta">Nesnel Klinik Yetkinlik Ölçümü</div>
+          </article>
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">BÖLÜM LAB PAKETİ</span><span>🏛️</span></div><h3>Üniversitelere Yıllık 50 Yeni Öğrenci</h3><p>40–50 öğrenci koltuğu + 5 akademisyen yetkisiyle Türkiye'deki Odyoloji ve Odyometri bölümleri için kurumsal laboratuvar lisansı.</p></div>
+            <div class="tan-meta">9.500 ₺/Ay · Yıllık 95.000 ₺ (2 Ay Bedava)</div>
+          </article>
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">QR VAKA TRANSFERİ</span><span>🔁</span></div><h3>Sunucusuz Cihazlar Arası Aktarım</h3><p>Anonim vaka özeti veya öğrenci kartı sıkıştırılmış QR paketiyle cihazdan cihaza aktarılır; sorumluluk ve kontrol tamamen kullanıcıdadır.</p></div>
+            <div class="tan-meta">Sunucuda 0 Hasta Verisi</div>
+          </article>
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">MAESTRO AI REHBER</span><span>🤖</span></div><h3>Canlı Akustik &amp; Klinik Asistan</h3><p>Her cihazda aktif frekans, maske ve rehabilitasyon basamağına göre canlı rehberlik, Türkçe sesli okuma ve etkileşimli sohbet.</p></div>
+            <div class="tan-meta">Kademeli Adil Kullanım AI Kotası</div>
+          </article>
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">TOPLULUK VİTRİNİ</span><span>⭐</span></div><h3>HES &amp; Zaman Damgalı Yorumlar</h3><p>Akademisyen, odyolog ve öğrencilerin ünvan/kurum/şehir bilgileri ve açık rıza SHA-256 damgasıyla kalıcı değerlendirme duvarı.</p></div>
+            <div class="tan-meta">KVKK Unutulma Hakkı · Tek Tık Geri Çekme</div>
+          </article>
+        </div>
+
+        <!-- TAB 4: KVKK & LISANS -->
+        <div class="tan-pane" data-pane="security">
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">YEREL-ÖNCELİKLİ</span><span>🛡️</span></div><h3>Sunucuda Sıfır Hasta Verisi</h3><p>Tüm odyogramlar, ses kayıtları, K1 geçmişi, öğrenci pratikleri ve K6 kasa verileri yalnızca kullanıcının kendi cihazındaki SQLite dosyasında tutulur.</p></div>
+            <div class="tan-meta">%100 Yerel KVKK Mimarisi</div>
+          </article>
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">HES KİMLİK</span><span>🔑</span></div><h3>Donanım Destekli HES Lisans</h3><p>Sunucuda yalnızca anonim HES cihaz kimliği, paket durumu ve açık rızalı yorumlar saklanır. Cihaz devri ve vaka aktarımı kullanıcının yetkisindedir.</p></div>
+            <div class="tan-meta">Çevrimdışı İmzalı Token Doğrulama</div>
+          </article>
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">HUKUKİ NETLİK</span><span>⚖️</span></div><h3>Medikal / Tıbbi Cihaz Feragatnamesi</h3><p>Sudeloji eğitim, simülasyon ve işitsel rehabilitasyon destek yazılımıdır (SaaS); MDR / CE tıbbi tanı veya cihaz programlama cihazı olarak sunulmaz.</p></div>
+            <div class="tan-meta">Şeffaf TİTCK / MDR Sınır Bilinci</div>
+          </article>
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">GÜVENLİK</span><span>🧱</span></div><h3>Kopya &amp; Kötüye Kullanım Koruması</h3><p>CSP frame-ancestors koruması, X-Frame-Options, IP hız sınırlaması, sunucu taraflı HMAC lisans doğrulaması ve HES filigranlı klinik çıktılar.</p></div>
+            <div class="tan-meta">Kurumsal Üretim Sertleştirmesi</div>
+          </article>
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">ŞEFFAF FİYAT</span><span>💳</span></div><h3>4 Kademeli Piyasa Kıyaslı Tarife</h3><p>Öğrenci 249 ₺/ay · Uzman Pro 749 ₺/ay · İşitme Merkezi (5 Koltuk) 1.950 ₺/ay · Üniversite Lab (40–50 Koltuk) 9.500 ₺/ay (Yıllıkta 2 ay bedava).</p></div>
+            <div class="tan-meta">Eğitim / SaaS Yazılım Lisansı Faturası</div>
+          </article>
+          <article class="tan-card">
+            <div><div class="tan-card-top"><span class="tan-kicker">KÜNYE</span><span>🏛️</span></div><h3>Başkent Üniversitesi Odyoloji Vizyonu</h3><p>Ody. Öğr. Sude CENĞİZ, Ümit CENGİZ &amp; Gemini NEON tarafından Türkiye odyoloji camiası ve üniversiteleri için geliştirilmiştir.</p></div>
+            <div class="tan-meta">https://odyoloji.nextr.tr</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="tan-kpi-bar" aria-label="Platform Özet Göstergeleri">
+        <div class="tan-kpi"><span>Medikal Simülatör</span><strong>9 Ünite</strong></div>
+        <div class="tan-kpi"><span>K1 Ses &amp; Oyun</span><strong>75 Ses · 6 Oyun</strong></div>
+        <div class="tan-kpi"><span>Sembol Tarzı</span><strong>4 Grup</strong></div>
+        <div class="tan-kpi"><span>Sunucu Hasta Verisi</span><strong>0 Byte</strong></div>
+        <div class="tan-kpi"><span>Yıllık İndirim</span><strong>2 Ay Bedava</strong></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/js/core/sud_edge_shell.js?v=v58"></script>
+  <script src="/static/js/core/sud_tactile_fx.js?v=v37"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v74"></script>
+  <script>
+  (function () {
+    "use strict";
+    document.querySelectorAll("#tanTabs [data-tp]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.tp;
+        document.querySelectorAll("#tanTabs [data-tp]").forEach((x) => x.classList.toggle("active", x === btn));
+        document.querySelectorAll(".tan-pane").forEach((p) => p.classList.toggle("active", p.dataset.pane === key));
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

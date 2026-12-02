@@ -1,0 +1,789 @@
+/* ==========================================================================
+   SUDELOJI V68 — INCE TEK SATIR CIHAZ UST SASISI (36px) + UST KULAKCIK
+   + 3B METAL UST KOMUT PANELI (KARE IKON BUTONLAR & GIRINTILI ALT GRUPLAR)
+   + TEKIL ALT DURUM BAR (22px) + KENAR/ORTA KAYDIRMA (TUM SAYFALAR ORTAK)
+   ========================================================================== */
+
+:root {
+  --sud-lcd-h: 36px;
+  --sud-bot-rail-h: 22px;
+}
+
+/* 1) Eski kalabalik alt barlari, eski ust cekmeceleri ve mukerrer flat-footer'i gizle */
+html[data-sud-lcd="1"] #nxBotDrawer,
+html[data-sud-lcd="1"] #nxTopDrawer,
+html[data-sud-lcd="1"] #sudDrBottom,
+html[data-sud-lcd="1"] #sudDrTop,
+html[data-sud-lcd="1"] #sudPortalHeaderV50,
+html[data-sud-lcd="1"] .sud-edge-tab.top,
+html[data-sud-lcd="1"] .sud-edge-tab.bottom,
+html[data-sud-lcd="1"] .nx-handle.top,
+html[data-sud-lcd="1"] .nx-handle.bottom,
+html[data-sud-lcd="1"] .nx-edge-zone.top,
+html[data-sud-lcd="1"] .nx-edge-zone.bottom,
+html[data-sud-lcd="1"] .flat-footer {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* K2, K4 ve K1 eski ust mod cubuklari Ust Komut Paneli alt bolumune tasindi */
+html[data-sud-lcd="1"] #view-k2 .k2-subnav,
+html[data-sud-lcd="1"] #view-k2 .k2-tabs,
+html[data-sud-lcd="1"] #view-k4 .k4-subnav,
+html[data-sud-lcd="1"] #view-k4 .k4-tabs,
+html[data-sud-lcd="1"] #view-control #k1ModeBar {
+  display: none !important;
+}
+
+/* Aktif olmayan kartus alt panelleri asla gorunmez */
+html[data-sud-lcd="1"] #view-k2 .k2-panel:not(.active),
+html[data-sud-lcd="1"] #view-k3 .k3-panel:not(.active),
+html[data-sud-lcd="1"] #view-k4 .k4-panel:not(.active),
+html[data-sud-lcd="1"] #view-k5 .k5-panel:not(.active),
+html[data-sud-lcd="1"] #view-k6 .k6-panel:not(.active) {
+  display: none !important;
+}
+
+/* Cocuk Tam Ekran modunda tum kabuk gizlenir */
+html[data-child-fullscreen="1"] #sudInstrumentLcd,
+html[data-child-fullscreen="1"] #sudTopEarTab,
+html[data-child-fullscreen="1"] #sudBottomRail,
+html[data-child-fullscreen="1"] #sudCommandDeck,
+html[data-child-fullscreen="1"] #sudCommandBackdrop {
+  display: none !important;
+}
+
+/* 2) Sayfa iceriklerinin 36px Ince Ust Sasi + 22px Alt Ray arasina sifir tasma ile oturmasi */
+html[data-sud-lcd="1"] .views {
+  top: var(--sud-lcd-h) !important;
+  bottom: var(--sud-bot-rail-h) !important;
+  padding-top: 8px !important;
+  padding-bottom: 6px !important;
+}
+html[data-sud-lcd="1"] .views > .view.active,
+html[data-sud-lcd="1"] .views > section.active {
+  height: calc(100dvh - var(--sud-lcd-h) - var(--sud-bot-rail-h) - 14px) !important;
+  max-height: calc(100dvh - var(--sud-lcd-h) - var(--sud-bot-rail-h) - 14px) !important;
+  min-height: calc(100dvh - var(--sud-lcd-h) - var(--sud-bot-rail-h) - 14px) !important;
+}
+html[data-sud-lcd="1"] .sud-dev-chassis {
+  top: calc(var(--sud-lcd-h) + 4px) !important;
+  bottom: calc(var(--sud-bot-rail-h) + 4px) !important;
+}
+html[data-sud-lcd="1"] .vitrin-shell {
+  padding-top: calc(var(--sud-lcd-h) + 4px) !important;
+  padding-bottom: var(--sud-bot-rail-h) !important;
+}
+html[data-sud-lcd="1"] .vitrin-shell .vitrin-main {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+
+html[data-sud-lcd="1"] .nx-left-drawer,
+html[data-sud-lcd="1"] .nx-right-drawer,
+html[data-sud-lcd="1"] .sud-v-drawer.left,
+html[data-sud-lcd="1"] .sud-v-drawer.right {
+  z-index: 7100 !important;
+}
+html[data-sud-lcd="1"] .sud-edge-tab.left,
+html[data-sud-lcd="1"] .sud-edge-tab.right,
+html[data-sud-lcd="1"] .nx-handle-left,
+html[data-sud-lcd="1"] .nx-handle-right {
+  z-index: 6900 !important;
+}
+
+/* ==========================================================================
+   3) TEK SATIRLI INCE MODERN CIHAZ UST SASISI (36px) + UST KULAKCIK
+   ========================================================================== */
+#sudInstrumentLcd {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--sud-lcd-h);
+  z-index: 6500;
+  padding: 3px 8px;
+  display: flex;
+  align-items: center;
+  background-color: #111822;
+  background-image: linear-gradient(180deg, #1d2736 0%, #131b26 58%, #0d131c 100%);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.36);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+[data-theme="light"] #sudInstrumentLcd,
+[data-theme="pastel"] #sudInstrumentLcd {
+  background-color: #e6edf5;
+  background-image: linear-gradient(180deg, #f5f8fc 0%, #e4ecf4 100%);
+  border-bottom-color: rgba(15, 23, 42, 0.16);
+}
+[data-theme="metallic"] #sudInstrumentLcd {
+  background-color: #c2ccd7;
+  background-image: linear-gradient(180deg, #dbe2ea 0%, #bcc6d2 100%);
+  border-bottom-color: rgba(15, 23, 42, 0.22);
+}
+
+/* Ince tek satir gomulu LCD cam seridi */
+.sud-lcd-glass {
+  flex: 1 1 0%;
+  min-width: 0;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #071019 0%, #050a11 100%);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.78);
+  color: #e2f1fa;
+  overflow: hidden;
+}
+
+.sud-lcd-sec {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+.sud-lcd-sec.mid {
+  flex: 1 1 auto;
+  min-width: 140px;
+  border-left: 1px solid rgba(56, 189, 248, 0.18);
+  border-right: 1px solid rgba(56, 189, 248, 0.18);
+  padding: 0 10px;
+}
+
+.sud-lcd-logo {
+  width: 19px;
+  height: 19px;
+  border-radius: 4px;
+  padding: 1.5px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 19px;
+  text-decoration: none;
+}
+.sud-lcd-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.sud-lcd-unit-code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #38bdf8;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.sud-lcd-big-num {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11.8px;
+  font-weight: 700;
+  color: #e0f2fe;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sud-lcd-tag {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.78);
+  color: #94a3b8;
+  white-space: nowrap;
+}
+.sud-lcd-tag.is-r  { color: #fca5a5; border-color: rgba(239, 68, 68, 0.55); background: rgba(239, 68, 68, 0.14); }
+.sud-lcd-tag.is-l  { color: #93c5fd; border-color: rgba(59, 130, 246, 0.55); background: rgba(59, 130, 246, 0.14); }
+.sud-lcd-tag.is-ok { color: #86efac; border-color: rgba(34, 197, 94, 0.50); background: rgba(34, 197, 94, 0.12); }
+.sud-lcd-tag.is-wn { color: #fcd34d; border-color: rgba(245, 158, 11, 0.50); background: rgba(245, 158, 11, 0.12); }
+
+.sud-lcd-ai-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.85);
+  flex: 0 0 6px;
+}
+.sud-lcd-ai-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 11px;
+  color: #cde6f7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sud-lcd-vu-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5px;
+  height: 9px;
+  flex-shrink: 0;
+}
+.sud-lcd-vu-seg {
+  width: 4px;
+  height: 7px;
+  border-radius: 1px;
+  background: rgba(148, 163, 184, 0.16);
+}
+.sud-lcd-vu-seg.on-ok   { background: #22c55e; }
+.sud-lcd-vu-seg.on-warn { background: #f59e0b; }
+.sud-lcd-vu-seg.on-hi   { background: #ef4444; }
+.sud-lcd-spl-txt {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 9.5px;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.sud-lcd-btn {
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(74, 168, 194, 0.36);
+  background: rgba(16, 30, 46, 0.92);
+  color: #cfe9f7;
+  font-size: 10.2px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  white-space: nowrap;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.sud-lcd-btn:hover {
+  border-color: #38bdf8;
+  background: rgba(24, 50, 74, 0.96);
+  color: #ffffff;
+}
+.sud-lcd-btn.is-primary {
+  border-color: #38bdf8;
+  background: linear-gradient(180deg, #1b5c78 0%, #123c52 100%);
+  color: #ffffff;
+}
+.sud-lcd-btn.is-active {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.24);
+  color: #dcfce7;
+}
+.sud-lcd-step-lbl {
+  font-size: 10px;
+  color: #94a3b8;
+  max-width: 96px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+/* Ust Kenar Kulakcigi (Sol/Sag kulakciklarla uyumlu ince cekme kulakcigi) */
+#sudTopEarTab {
+  position: fixed;
+  top: var(--sud-lcd-h);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6510;
+  height: 15px;
+  padding: 0 18px;
+  border-radius: 0 0 9px 9px;
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  border-top: none;
+  background: linear-gradient(180deg, #162231 0%, #0d1520 100%);
+  color: #9bd6f4;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  line-height: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.42);
+  transition: color 0.14s ease, border-color 0.14s ease, padding 0.14s ease;
+  user-select: none;
+}
+#sudTopEarTab:hover {
+  color: #ffffff;
+  border-color: #38bdf8;
+  padding: 0 22px;
+}
+[data-theme="light"] #sudTopEarTab,
+[data-theme="pastel"] #sudTopEarTab {
+  background: linear-gradient(180deg, #edf3fa 0%, #dce6f2 100%);
+  color: #1d5b79;
+  border-color: rgba(29, 91, 121, 0.34);
+}
+[data-theme="metallic"] #sudTopEarTab {
+  background: linear-gradient(180deg, #d8e0ea 0%, #bcc7d4 100%);
+  color: #0f172a;
+}
+
+@media (max-width: 960px) {
+  .sud-lcd-sec.mid { display: none; }
+}
+
+/* ==========================================================================
+   4) 3B FIRCALANMIS METAL UST KOMUT PANELI (ROL GECISI + KARE IKON + GIRINTI)
+   ========================================================================== */
+#sudCommandBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 7180;
+  background: rgba(5, 9, 15, 0.56);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+#sudCommandBackdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#sudCommandDeck {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 7200;
+  max-height: 82dvh;
+  overflow-y: auto;
+  padding: 10px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  background-color: #161f2b;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.024) 0px, rgba(255,255,255,0.024) 1px, rgba(0,0,0,0.22) 1px, rgba(0,0,0,0.22) 2px),
+    linear-gradient(180deg, #253142 0%, #192230 56%, #111822 100%);
+  border-bottom: 1.5px solid rgba(56, 189, 248, 0.42);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #eef4fa;
+  transform: translateY(-106%);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#sudCommandDeck.open {
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+html[data-sud-lcd="1"] .nx-left-drawer,
+html[data-sud-lcd="1"] .nx-right-drawer,
+html[data-sud-lcd="1"] .sud-v-drawer.left,
+html[data-sud-lcd="1"] .sud-v-drawer.right {
+  user-select: none;
+  -webkit-user-select: none;
+}
+html[data-sud-lcd="1"] .nx-maestro-log,
+html[data-sud-lcd="1"] .sud-u47-ai-log,
+html[data-sud-lcd="1"] input,
+html[data-sud-lcd="1"] textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+[data-theme="light"] #sudCommandDeck,
+[data-theme="pastel"] #sudCommandDeck {
+  background-color: #edf2f8;
+  background-image: linear-gradient(180deg, #ffffff 0%, #edf2f8 55%, #dce5f0 100%);
+  color: #131c27;
+  border-bottom-color: rgba(29, 111, 130, 0.42);
+}
+[data-theme="metallic"] #sudCommandDeck {
+  background-color: #cbd4de;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.24) 0px, rgba(255,255,255,0.24) 1px, rgba(15,23,42,0.05) 1px, rgba(15,23,42,0.05) 2px),
+    linear-gradient(180deg, #e5ebf2 0%, #cbd4df 52%, #b4c0ce 100%);
+  color: #131c27;
+}
+
+.sud-deck-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.sud-deck-row.is-top {
+  justify-content: space-between;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.20);
+}
+.sud-deck-role-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: rgba(9, 15, 24, 0.42);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+[data-theme="light"] .sud-deck-role-bar,
+[data-theme="pastel"] .sud-deck-role-bar,
+[data-theme="metallic"] .sud-deck-role-bar {
+  background: rgba(255, 255, 255, 0.62);
+  border-color: rgba(15, 23, 42, 0.14);
+}
+.sud-deck-role-lbl {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 9.8px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  margin-right: 4px;
+}
+[data-theme="light"] .sud-deck-role-lbl,
+[data-theme="pastel"] .sud-deck-role-lbl,
+[data-theme="metallic"] .sud-deck-role-lbl {
+  color: #1d5b79;
+}
+
+.sud-deck-sec-lbl {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 9.8px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+[data-theme="light"] .sud-deck-sec-lbl,
+[data-theme="metallic"] .sud-deck-sec-lbl {
+  color: #475569;
+}
+
+.sud-deck-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  gap: 6px;
+}
+
+/* 3B Metal Komut Tusu */
+.sud-deck-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 31px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 11.4px;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+  background-color: #1c2635;
+  background-image: linear-gradient(180deg, #2a3749 0%, #1b2432 56%, #121822 100%);
+  border: 1px solid #384a60;
+  box-shadow: 0 2px 0 #070b11, inset 0 1px 0 rgba(255,255,255,0.14);
+  transition: border-color 0.12s ease, filter 0.12s ease, transform 0.06s ease;
+  white-space: nowrap;
+}
+.sud-deck-btn:hover {
+  border-color: #38bdf8;
+  filter: brightness(1.09);
+}
+.sud-deck-btn:active { transform: translateY(1.5px); }
+.sud-deck-btn.active {
+  border-color: #22c55e;
+  background-image: linear-gradient(180deg, #166534 0%, #14532d 100%);
+  color: #ecfdf5;
+  box-shadow: 0 2px 0 #052e16, inset 0 0 0 1px rgba(74, 222, 128, 0.45);
+}
+.sud-deck-btn.is-role.active {
+  border-color: #38bdf8;
+  background-image: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+  color: #ffffff;
+}
+.sud-deck-btn.is-tool {
+  min-height: 25px;
+  padding: 2px 8px;
+  font-size: 10.6px;
+  font-weight: 600;
+}
+.sud-deck-btn svg {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.65;
+  flex: 0 0 13px;
+}
+
+[data-theme="light"] .sud-deck-btn,
+[data-theme="pastel"] .sud-deck-btn,
+[data-theme="metallic"] .sud-deck-btn {
+  background-color: #e9eff6;
+  background-image: linear-gradient(180deg, #ffffff 0%, #e7eef6 55%, #d6e0ec 100%);
+  border-color: #9fb0c4;
+  color: #0f172a;
+  box-shadow: 0 2px 0 #8a99ac, inset 0 1px 0 rgba(255,255,255,0.92);
+}
+
+/* ==========================================================================
+   UST PANEL ALT BOLUM — GIRINTILI ALT GRUPLAR + KARE IKON BUTONLAR (GORSEL RAHATLAMA)
+   ========================================================================== */
+.sud-deck-sub-wrap {
+  padding-top: 8px;
+  border-top: 1px solid rgba(56, 189, 248, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sud-deck-sub-wrap.is-empty {
+  display: none;
+}
+
+.sud-deck-sub-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+/* Girintili Alt Grup Cercevesi (K1 alt gruplarini belirgin hiyerarsiyle ayirir) */
+.sud-deck-sub-group {
+  margin-left: 14px;
+  padding: 7px 10px 8px 14px;
+  border-left: 2.5px solid rgba(56, 189, 248, 0.52);
+  border-radius: 0 10px 10px 0;
+  background: rgba(9, 16, 26, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+[data-theme="light"] .sud-deck-sub-group,
+[data-theme="pastel"] .sud-deck-sub-group,
+[data-theme="metallic"] .sud-deck-sub-group {
+  background: rgba(255, 255, 255, 0.55);
+  border-left-color: rgba(29, 91, 121, 0.52);
+}
+
+.sud-deck-sub-group-title {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 9.8px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.sud-deck-sub-group-title::before {
+  content: "↳";
+  font-size: 11px;
+  color: #38bdf8;
+}
+[data-theme="light"] .sud-deck-sub-group-title,
+[data-theme="pastel"] .sud-deck-sub-group-title,
+[data-theme="metallic"] .sud-deck-sub-group-title {
+  color: #1d5b79;
+}
+
+/* Kare Ikon Buton Izgarasi (her buton esit boyutta, ustte 46x46 kare kapak, altta etiket) */
+.sud-deck-sub-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, 76px);
+  gap: 8px 10px;
+  align-items: start;
+}
+
+.sud-tile-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  width: 76px;
+  min-width: 76px;
+  height: 68px;
+  text-align: center;
+}
+.sud-tile-cap {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  line-height: 1;
+  background-color: #1c2635;
+  background-image: linear-gradient(180deg, #2d3a4d 0%, #1c2635 55%, #121822 100%);
+  border: 1px solid #3c5068;
+  box-shadow: 0 2px 0 #070b11, inset 0 1px 0 rgba(255,255,255,0.16);
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.06s ease;
+}
+.sud-tile-btn:hover .sud-tile-cap {
+  border-color: #38bdf8;
+  filter: brightness(1.1);
+}
+.sud-tile-btn:active .sud-tile-cap {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 #070b11;
+}
+.sud-tile-led {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.30);
+}
+.sud-tile-lbl {
+  font-size: 9.6px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #cbd5e1;
+  width: 76px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Acik / Tiklanan / Aktif Kare Buton Renk Degisimi */
+.sud-tile-btn.active .sud-tile-cap {
+  background-color: #0284c7;
+  background-image: linear-gradient(180deg, #38bdf8 0%, #0284c7 48%, #0369a1 100%);
+  border-color: #bae6fd;
+  color: #ffffff;
+  box-shadow: 0 2px 0 #082f49, inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.sud-tile-btn.active.is-ok .sud-tile-cap {
+  background-color: #16a34a;
+  background-image: linear-gradient(180deg, #4ade80 0%, #16a34a 48%, #15803d 100%);
+  border-color: #bbf7d0;
+  box-shadow: 0 2px 0 #052e16, inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.sud-tile-btn.active .sud-tile-led {
+  background: #4ade80;
+  box-shadow: 0 0 5px #4ade80;
+}
+.sud-tile-btn.active .sud-tile-lbl {
+  color: #7dd3fc;
+}
+
+[data-theme="light"] .sud-tile-cap,
+[data-theme="pastel"] .sud-tile-cap,
+[data-theme="metallic"] .sud-tile-cap {
+  background-color: #e9eff6;
+  background-image: linear-gradient(180deg, #ffffff 0%, #e7eef6 55%, #d6e0ec 100%);
+  border-color: #9fb0c4;
+  color: #0f172a;
+  box-shadow: 0 2px 0 #8a99ac, inset 0 1px 0 rgba(255,255,255,0.92);
+}
+[data-theme="light"] .sud-tile-lbl,
+[data-theme="pastel"] .sud-tile-lbl,
+[data-theme="metallic"] .sud-tile-lbl {
+  color: #334155;
+}
+[data-theme="light"] .sud-tile-btn.active .sud-tile-lbl,
+[data-theme="pastel"] .sud-tile-btn.active .sud-tile-lbl,
+[data-theme="metallic"] .sud-tile-btn.active .sud-tile-lbl {
+  color: #0369a1;
+}
+
+.sud-deck-grabber {
+  width: 54px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.45);
+  margin: 2px auto 0;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   5) TEKIL INCE ALT SASI GRAVUR & KAYDIRMA SERIDI (22px)
+   ========================================================================== */
+#sudBottomRail {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--sud-bot-rail-h);
+  z-index: 6400;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #0d131c;
+  border-top: 1px solid rgba(148, 163, 184, 0.22);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10px;
+  color: #8ea3b8;
+  user-select: none;
+}
+[data-theme="light"] #sudBottomRail,
+[data-theme="pastel"] #sudBottomRail {
+  background: #e6edf5;
+  color: #475569;
+  border-top-color: rgba(15, 23, 42, 0.16);
+}
+[data-theme="metallic"] #sudBottomRail {
+  background: #bcc6d2;
+  color: #1e293b;
+}
+#sudBottomRail .sud-rail-hint {
+  opacity: 0.82;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   6) KAYDIRMA GECIS BILDIRIM HAPI (SWIPE TOAST)
+   ========================================================================== */
+#sudSwipeToast {
+  position: fixed;
+  left: 50%;
+  top: calc(var(--sud-lcd-h) + 18px);
+  transform: translate(-50%, -8px);
+  z-index: 7300;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(9, 17, 28, 0.94);
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  color: #e0f2fe;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+#sudSwipeToast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

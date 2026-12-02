@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="g_caydanlik_islik" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#9f1239" stop-opacity="0.72"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="46" fill="url(#g_caydanlik_islik)" stroke="#f43f5e" stroke-width="2.5"/>
+  <path d="M28 48 H68 L73 75 H23 Z" fill="#fb7185" stroke="#881337" stroke-width="2.5"/><path d="M34 48 C34 32, 62 32, 62 48" fill="none" stroke="#fecdd3" stroke-width="4"/><path d="M68 55 L82 44 L80 54 L69 62 Z" fill="#fda4af" stroke="#881337" stroke-width="2"/><path d="M44 26 Q48 21 44 16 M56 26 Q60 21 56 16" fill="none" stroke="#e2e8f0" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

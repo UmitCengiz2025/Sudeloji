@@ -1,0 +1,1810 @@
+/* SUDELOJI V10 — BIREBIR AC40 CIHAZ DOKUSU (YALNIZCA BUTONLAR & GERCEK CIHAZ PANELLERI) */
+:root {
+  --radius-card: 13px;
+  --shell-bevel-top: rgba(255, 255, 255, 0.22);
+  --shell-bevel-bot: rgba(0, 0, 0, 0.28);
+  --metal-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.85' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='0.18'/%3E%3C/svg%3E");
+  --metal-grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='0.11'/%3E%3C/svg%3E");
+  --chassis-grad: linear-gradient(165deg, var(--surface) 0%, var(--panel) 100%);
+}
+[data-theme="metallic"] {
+  --panel: #c0cad5;
+  --shell-bevel-top: rgba(255, 255, 255, 0.82);
+  --shell-bevel-bot: rgba(28, 42, 58, 0.34);
+  --chassis-grad:
+    var(--metal-grain),
+    linear-gradient(135deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.04) 36%, rgba(18,28,40,0.08) 64%, rgba(255,255,255,0.28) 100%),
+    linear-gradient(180deg, #e3e9f0 0%, #c8d2dc 52%, #b5c1cd 100%);
+}
+[data-theme="dark"] {
+  --shell-bevel-top: rgba(255, 255, 255, 0.14);
+  --shell-bevel-bot: rgba(0, 0, 0, 0.56);
+  --chassis-grad:
+    var(--metal-grain-dark),
+    linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.01) 42%, rgba(0,0,0,0.24) 74%, rgba(255,255,255,0.05) 100%),
+    linear-gradient(180deg, #1d2530 0%, #141a23 55%, #10151c 100%);
+}
+[data-theme="panel"] {
+  --shell-bevel-top: rgba(255, 255, 255, 0.18);
+  --shell-bevel-bot: rgba(0, 0, 0, 0.48);
+  --chassis-grad:
+    var(--metal-grain-dark),
+    linear-gradient(135deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.02) 40%, rgba(0,0,0,0.20) 72%, rgba(255,255,255,0.06) 100%),
+    linear-gradient(180deg, #283342 0%, #1e2734 52%, #18202b 100%);
+}
+[data-theme="light"] {
+  --shell-bevel-top: rgba(255, 255, 255, 0.92);
+  --shell-bevel-bot: rgba(15, 23, 42, 0.16);
+  --chassis-grad: linear-gradient(165deg, #ffffff 0%, #ebf1f7 100%);
+}
+[data-theme="pastel"] {
+  --shell-bevel-top: rgba(255, 255, 255, 0.90);
+  --shell-bevel-bot: rgba(92, 60, 72, 0.16);
+  --chassis-grad: linear-gradient(165deg, #ffffff 0%, #f3ece4 100%);
+}
+
+:root, [data-theme="panel"] {
+  --baskent-red: #CC0000;
+  --baskent-red-hi: #e02020;
+  --baskent-teal-header: #69B3B0;
+  --baskent-hdr-ink: #0F172A;
+  --baskent-hdr-sub: #1E293B;
+  --baskent-hdr-sep: rgba(15, 23, 42, 0.45);
+  --baskent-tag-bg: rgba(255, 255, 255, 0.90);
+  --baskent-tag-ink: #0F172A;
+
+  --bg-rad: radial-gradient(circle at 20% 0%, #161d28 0%, #0b0f16 74%);
+  --hdr-bg: #0b1017;
+  --surface: #141a23;
+  --panel: #19212c;
+  --ink: #eef4fa;
+  --muted: #93a6bb;
+  --border: #263242;
+  --teal: #2c8da1;
+  --copper: #d4895e;
+  --oled-bg: #0a1018;
+  --oled-val: #8cd4ec;
+  --drawer-bg: #131a24;
+
+  /* AC40 koyu fircalanmis metal kenar & tus golgeleri */
+  --dev-edge-top: rgba(255, 255, 255, 0.13);
+  --dev-edge-bot: rgba(0, 0, 0, 0.65);
+  --dev-lip: #06090e;
+  --dev-border: #2c3848;
+  --dev-hover-border: #4aa8c2;
+  --dev-hover-glow: rgba(74, 168, 194, 0.36);
+}
+
+[data-theme="dark"] {
+  --baskent-red: #C81924;
+  --baskent-red-hi: #e02b36;
+  --baskent-teal-header: #162B3A;
+  --baskent-hdr-ink: #FFFFFF;
+  --baskent-hdr-sub: #CBD5E1;
+  --baskent-hdr-sep: rgba(255, 255, 255, 0.35);
+  --baskent-tag-bg: rgba(15, 23, 42, 0.78);
+  --baskent-tag-ink: #F1F5F9;
+
+  --bg-rad: radial-gradient(circle at 50% 0%, #121822 0%, #070a0f 75%);
+  --hdr-bg: #070a0f;
+  --surface: #10151e;
+  --panel: #151c27;
+  --ink: #ecf2f8;
+  --muted: #8b9db2;
+  --border: #222d3d;
+  --oled-bg: #06090e;
+  --oled-val: #7dd3fc;
+  --drawer-bg: #0e131b;
+
+  --dev-edge-top: rgba(255, 255, 255, 0.10);
+  --dev-edge-bot: rgba(0, 0, 0, 0.80);
+  --dev-lip: #030508;
+  --dev-border: #253040;
+}
+
+[data-theme="metallic"] {
+  --baskent-red: #CC0000;
+  --baskent-red-hi: #e02020;
+  --baskent-teal-header: #69B3B0;
+  --baskent-hdr-ink: #0F172A;
+  --baskent-hdr-sub: #1E293B;
+  --baskent-hdr-sep: rgba(15, 23, 42, 0.45);
+  --baskent-tag-bg: rgba(255, 255, 255, 0.90);
+  --baskent-tag-ink: #0F172A;
+
+  --bg-rad: linear-gradient(160deg, #dce2ea 0%, #bcc5d0 55%, #adb7c4 100%);
+  --hdr-bg: #1e2632;
+  --surface: #d4dce5;
+  --panel: #c6cfd9;
+  --ink: #131c27;
+  --muted: #425367;
+  --border: #94a3b5;
+  --teal: #1d6f82;
+  --copper: #b6683f;
+  --oled-bg: #101824;
+  --oled-val: #7dd3fc;
+  --drawer-bg: #d9e0e8;
+
+  --dev-edge-top: rgba(255, 255, 255, 0.82);
+  --dev-edge-bot: rgba(30, 41, 59, 0.30);
+  --dev-lip: #707e90;
+  --dev-border: #8b99aa;
+}
+
+[data-theme="light"] {
+  --baskent-red: #CC0000;
+  --baskent-red-hi: #e02020;
+  --baskent-teal-header: #69B3B0;
+  --baskent-hdr-ink: #0F172A;
+  --baskent-hdr-sub: #1E293B;
+  --baskent-hdr-sep: rgba(15, 23, 42, 0.45);
+  --baskent-tag-bg: rgba(255, 255, 255, 0.92);
+  --baskent-tag-ink: #0F172A;
+
+  --bg-rad: linear-gradient(180deg, #f7f9fc 0%, #e6ecf4 100%);
+  --hdr-bg: #1b2432;
+  --surface: #ffffff;
+  --panel: #eff3f8;
+  --ink: #16202d;
+  --muted: #4f6175;
+  --border: #c5d0dd;
+  --teal: #1d6f82;
+  --copper: #b6683f;
+  --oled-bg: #111926;
+  --oled-val: #7dd3fc;
+  --drawer-bg: #ffffff;
+
+  --dev-edge-top: rgba(255, 255, 255, 0.95);
+  --dev-edge-bot: rgba(100, 116, 139, 0.25);
+  --dev-lip: #96a5b8;
+  --dev-border: #b6c4d4;
+}
+
+/* DOKUSUZ SADE BILGI PANELLERI VE ALT SERIT (BUTON / CIHAZ OLMAYAN ALANLAR) */
+.flat-surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.20);
+}
+
+.flat-footer {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 5px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.45px;
+  color: var(--muted);
+}
+
+/* GERCEK CIHAZ SASI YUZEYI (YALNIZCA PAM-01 / PAM-02 CIHAZ PANELLERINDE — AC40 ILE BIREBIR) */
+.console-chassis-surface {
+  position: relative;
+  overflow: hidden;
+  background: var(--chassis-grad);
+  border: 1px solid var(--dev-border);
+  box-shadow:
+    inset 0 1px 0 var(--dev-edge-top),
+    inset 0 -2px 5px var(--dev-edge-bot),
+    0 6px 16px rgba(0, 0, 0, 0.34);
+}
+
+.console-chassis-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='64'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.92' numOctaves='2' seed='5'/%3E%3C/filter%3E%3Crect width='240' height='64' filter='url(%23b)' opacity='0.85'/%3E%3C/svg%3E");
+  background-size: 240px 64px;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+}
+
+.console-chassis-surface > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* TEK TIP 3B AC40 DOKULU CIHAZ KART BUTONU (HOVER ONCESI AC40 DOKULU + HOVER KENAR CIZGISI + TIKLAYINCA COKER) */
+.dev-btn {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 10px 13px 9px;
+  min-height: 66px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--chassis-grad);
+  border: 1px solid var(--dev-border);
+  box-shadow:
+    0 4px 0 var(--dev-lip),
+    0 8px 16px rgba(0, 0, 0, 0.44),
+    inset 0 1px 0 var(--dev-edge-top),
+    inset 0 -1px 3px var(--dev-edge-bot);
+  transition: transform 0.075s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.075s ease, border-color 0.14s ease, filter 0.14s ease;
+  cursor: pointer;
+}
+
+.dev-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='64'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.92' numOctaves='2' seed='5'/%3E%3C/filter%3E%3Crect width='240' height='64' filter='url(%23b)' opacity='0.85'/%3E%3C/svg%3E");
+  background-size: 240px 64px;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+}
+
+.dev-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.dev-btn:hover {
+  border-color: var(--dev-hover-border);
+  box-shadow:
+    0 4px 0 var(--dev-lip),
+    0 9px 18px rgba(0, 0, 0, 0.52),
+    0 0 0 1px var(--dev-hover-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  filter: brightness(1.07);
+}
+
+.dev-btn.is-baskent:hover {
+  border-color: var(--baskent-red-hi);
+  box-shadow:
+    0 4px 0 var(--dev-lip),
+    0 9px 18px rgba(0, 0, 0, 0.52),
+    0 0 0 1px rgba(224, 32, 32, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+.dev-btn.is-copper:hover {
+  border-color: var(--copper);
+  box-shadow:
+    0 4px 0 var(--dev-lip),
+    0 9px 18px rgba(0, 0, 0, 0.52),
+    0 0 0 1px rgba(212, 137, 94, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+.dev-btn:active,
+.dev-btn.is-pressed {
+  transform: translateY(3px) !important;
+  box-shadow:
+    0 1px 0 var(--dev-lip),
+    0 2px 5px rgba(0, 0, 0, 0.46),
+    inset 0 2px 9px rgba(0, 0, 0, 0.72) !important;
+  filter: brightness(0.95);
+}
+
+/* KOMPAKT 3B AC40 DOKULU KONTROL BUTONU (AYNI CIHAZ KABUGU) */
+.sud-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  background: var(--chassis-grad);
+  border: 1px solid var(--dev-border);
+  box-shadow:
+    0 3px 0 var(--dev-lip),
+    0 5px 10px rgba(0, 0, 0, 0.40),
+    inset 0 1px 0 var(--dev-edge-top),
+    inset 0 -1px 2px var(--dev-edge-bot);
+  transition: transform 0.075s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.075s ease, border-color 0.14s ease, filter 0.14s ease;
+}
+
+.sud-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='64'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.92' numOctaves='2' seed='5'/%3E%3C/filter%3E%3Crect width='240' height='64' filter='url(%23b)' opacity='0.85'/%3E%3C/svg%3E");
+  background-size: 240px 64px;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+}
+
+.sud-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.sud-btn:hover {
+  border-color: var(--dev-hover-border);
+  box-shadow:
+    0 3px 0 var(--dev-lip),
+    0 6px 12px rgba(0, 0, 0, 0.46),
+    0 0 0 1px var(--dev-hover-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  filter: brightness(1.08);
+}
+
+.sud-btn:active,
+.sud-btn.is-pressed {
+  transform: translateY(2.5px) !important;
+  box-shadow:
+    0 0.5px 0 var(--dev-lip),
+    0 1px 3px rgba(0, 0, 0, 0.44),
+    inset 0 2px 7px rgba(0, 0, 0, 0.70) !important;
+}
+
+.sud-btn.is-active,
+.sud-btn.active {
+  border-color: var(--copper);
+  box-shadow:
+    0 2px 0 var(--dev-lip),
+    0 0 0 1px rgba(212, 137, 94, 0.45),
+    inset 0 1px 6px rgba(212, 137, 94, 0.22);
+}
+
+.sud-btn.is-teal { border-color: #3d98b0; }
+.sud-btn.is-baskent { border-color: #c7303c; }
+.sud-btn.is-copper { border-color: #c98055; }
+.sud-btn.is-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  padding: 6px 9px;
+}
+.sud-btn small {
+  display: block;
+  font-size: 9.8px;
+  color: var(--muted);
+  font-weight: 500;
+  margin-top: 1px;
+}
+
+/* METALIK / AYDINLIK TEMA ICIN ACIK FIRCALANMIS ALUMINYUM UYARLAMASI */
+[data-theme="metallic"] .console-chassis-surface,
+[data-theme="metallic"] .dev-btn,
+[data-theme="metallic"] .sud-btn {
+  background-color: #cbd4de;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.24) 0px, rgba(255, 255, 255, 0.24) 1px, rgba(15, 23, 42, 0.065) 1px, rgba(15, 23, 42, 0.065) 2px),
+    linear-gradient(90deg, rgba(30, 41, 59, 0.08) 0%, rgba(255, 255, 255, 0.28) 50%, rgba(30, 41, 59, 0.10) 100%),
+    linear-gradient(180deg, #e5ebf2 0%, #cbd4df 52%, #b4c0ce 100%);
+}
+[data-theme="light"] .console-chassis-surface,
+[data-theme="light"] .dev-btn,
+[data-theme="light"] .sud-btn {
+  background-color: #eaf0f7;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.42) 0px, rgba(255, 255, 255, 0.42) 1px, rgba(15, 23, 42, 0.035) 1px, rgba(15, 23, 42, 0.035) 2px),
+    linear-gradient(180deg, #ffffff 0%, #edf2f8 55%, #dce4ee 100%);
+}
+
+/* ORTAK LED VE KART TIPOGRAFISI */
+.dev-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.dev-code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  color: var(--muted);
+}
+.dev-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  background: #22c55e;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.88), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+.dev-led.teal   { background: #38bdf8; box-shadow: 0 0 6px rgba(56, 189, 248, 0.90); }
+.dev-led.copper { background: #e69a68; box-shadow: 0 0 6px rgba(230, 154, 104, 0.90); }
+.dev-led.red    { background: #ef4444; box-shadow: 0 0 6px rgba(239, 68, 68, 0.90); }
+.dev-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.18;
+}
+.dev-sub {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.18;
+}
+
+/* BASKENT UNIVERSITESI RESMI KURUMSAL UST BAR */
+.baskent-portal-header {
+  width: 100%;
+  min-height: 46px;
+  background: var(--baskent-teal-header);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+  flex: 0 0 auto;
+  z-index: 50;
+}
+.baskent-portal-inner {
+  max-width: 1320px; width: 100%; margin: 0 auto;
+  padding: 4px 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.portal-brand {
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+  text-decoration: none;
+}
+.portal-diamond-logo {
+  width: 44px; height: 36px; flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18));
+}
+.portal-titles { display: flex; flex-direction: column; line-height: 1.16; }
+.portal-uni-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.portal-uni {
+  font-size: 14px; font-weight: 800; letter-spacing: 0.025em;
+  color: var(--baskent-hdr-ink);
+}
+.portal-motto {
+  font-size: 10.5px; font-weight: 600; color: var(--baskent-hdr-sub);
+  padding-left: 8px; border-left: 1.5px solid var(--baskent-hdr-sep);
+}
+.portal-faculty {
+  font-size: 11px; font-weight: 600; color: var(--baskent-hdr-ink);
+}
+.portal-right-group {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.sud-pill-brand {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 3px 10px 3px 6px; border-radius: 999px;
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  text-decoration: none; color: #f8fafc;
+  font-size: 12px; font-weight: 700;
+}
+.sud-pill-brand img { width: 22px; height: 22px; object-fit: contain; }
+.portal-right-tag {
+  font-size: 10.5px; font-weight: 700;
+  background: var(--baskent-tag-bg);
+  color: var(--baskent-tag-ink);
+  padding: 3px 9px; border-radius: 4px;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+}
+
+.baskent-red-navbar {
+  width: 100%;
+  min-height: 30px;
+  background: var(--baskent-red);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  flex: 0 0 auto;
+  z-index: 48;
+}
+.baskent-red-inner {
+  max-width: 1320px; width: 100%; margin: 0 auto;
+  padding: 2px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.red-nav-links, .red-nav-actions {
+  display: flex; align-items: center; gap: 3px; flex-wrap: wrap;
+}
+.red-nav-btn {
+  background: transparent; border: none;
+  color: #FFFFFF; padding: 4px 9px; border-radius: 4px;
+  font-size: 11.5px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px;
+  transition: background-color 0.14s ease;
+  font-family: inherit; text-decoration: none; white-space: nowrap;
+}
+.red-nav-btn:hover, .red-nav-btn.active-tab {
+  background: rgba(0, 0, 0, 0.24);
+}
+
+/* SITE GENELI ORTAK 4 KENAR KULAKCIGI (KONSOLDAKI GIBI SADE KOYU KULAKCIK) */
+.sud-edge-tab {
+  position: fixed;
+  z-index: 80;
+  background: #101620;
+  color: #d6e2ef;
+  border: 1px solid #2b384a;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.35px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.sud-edge-tab:hover {
+  background: #182230;
+  border-color: var(--dev-hover-border);
+}
+.sud-edge-tab.top {
+  top: 0; left: 50%; transform: translateX(-50%);
+  padding: 2px 13px 3px; border-top: none; border-radius: 0 0 9px 9px;
+}
+.sud-edge-tab.bottom {
+  bottom: 0; left: 50%; transform: translateX(-50%);
+  padding: 3px 14px 2px; border-bottom: none; border-radius: 9px 9px 0 0;
+}
+.sud-edge-tab.left {
+  left: 0; top: 52%; transform: translateY(-50%);
+  writing-mode: vertical-rl; text-orientation: mixed;
+  padding: 11px 3px 11px 2px; border-left: none; border-radius: 0 9px 9px 0;
+}
+.sud-edge-tab.right {
+  right: 0; top: 52%; transform: translateY(-50%);
+  writing-mode: vertical-rl; text-orientation: mixed;
+  padding: 11px 2px 11px 3px; border-right: none; border-radius: 9px 0 0 9px;
+}
+
+.sud-v-drawer {
+  position: fixed;
+  z-index: 90;
+  background: var(--drawer-bg);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
+  backdrop-filter: none;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+.sud-v-drawer.open { opacity: 1; pointer-events: auto; }
+.sud-v-drawer.top {
+  top: 0; left: 50%; transform: translate(-50%, -115%);
+  width: min(760px, 96vw); border-top: none; border-radius: 0 0 14px 14px;
+  padding: 10px 14px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.sud-v-drawer.top.open { transform: translate(-50%, 0); }
+.sud-v-drawer.bottom {
+  bottom: 0; left: 50%; transform: translate(-50%, 115%);
+  width: min(1020px, 96vw); border-bottom: none; border-radius: 14px 14px 0 0;
+  padding: 10px 14px 14px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px;
+}
+.sud-v-drawer.bottom.open { transform: translate(-50%, 0); }
+.sud-v-drawer.left {
+  top: 52px; bottom: 26px; left: 0; width: min(320px, 88vw);
+  transform: translateX(-105%);
+  border-left: none; border-radius: 0 14px 14px 0;
+  padding: 14px 16px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 11px;
+}
+.sud-v-drawer.left.open { transform: translateX(0); }
+.sud-v-drawer.right {
+  top: 52px; bottom: 26px; right: 0; width: min(320px, 88vw);
+  transform: translateX(105%);
+  border-right: none; border-radius: 14px 0 0 14px;
+  padding: 14px 16px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 11px;
+}
+.sud-v-drawer.right.open { transform: translateX(0); }
+
+.sud-dr-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  border-bottom: 1px solid var(--border); padding-bottom: 8px;
+  font-size: 13px; font-weight: 700;
+}
+.sud-dr-box {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 12px; font-size: 12.2px; line-height: 1.45;
+}
+.sud-dr-box h4 {
+  margin: 0 0 6px; font-size: 11.5px; color: var(--copper);
+  text-transform: uppercase; letter-spacing: 0.4px;
+}
+.sud-dr-box ul { margin: 0; padding-left: 16px; }
+.sud-theme-seg {
+  display: inline-flex; gap: 4px; background: var(--panel); padding: 3px;
+  border-radius: 8px; border: 1px solid var(--border);
+}
+.sud-theme-seg button {
+  border: none; background: transparent; color: var(--muted);
+  padding: 4px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+}
+.sud-theme-seg button.active { background: var(--teal); color: #fff; }
+.sud-maestro-wave {
+  width: 100%; height: 36px; display: block;
+  background: #0a1018; border: 1px solid var(--border); border-radius: 8px;
+}
+.sud-copy-toast {
+  position: fixed; right: 18px; bottom: 32px; z-index: 120;
+  background: #141c28; color: #f4c881; border: 1px solid rgba(212, 146, 56, 0.55);
+  border-radius: 9px; padding: 7px 12px; font-size: 12px;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+}
+.sud-copy-toast.show { opacity: 1; }
+
+@media (min-width: 960px) {
+  html.sud-noflow,
+  html.sud-noflow body {
+    height: 100dvh;
+    overflow: hidden;
+  }
+}
+@media (max-width: 959px) {
+  .portal-motto { display: none; }
+}
+
+/* SUDELOJI V23 — VITRIN/SAYFA ALT BAR DOKULU SEKME UYUMU */
+.sud-v-drawer.bottom .sud-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 9px;
+}
+
+/* SUDELOJI V33 — ALT SAYFALARDAKI 4 KENAR CEKMECESI VE KULAKCIKLARDA TEK TIP DOKU + 1PX KENAR CIZGISI */
+.sud-v-drawer {
+  background-color: #121821 !important;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.020) 0px, rgba(255, 255, 255, 0.020) 1px, rgba(0, 0, 0, 0.22) 1px, rgba(0, 0, 0, 0.22) 2px),
+    linear-gradient(180deg, #18202c 0%, #111720 55%, #0c1017 100%) !important;
+  border-color: rgba(148, 163, 184, 0.20) !important;
+  backdrop-filter: none !important;
+}
+[data-theme="dark"] .sud-v-drawer {
+  background-color: #0d1218 !important;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 1px, rgba(0, 0, 0, 0.26) 1px, rgba(0, 0, 0, 0.26) 2px),
+    linear-gradient(180deg, #131922 0%, #0d1218 55%, #080b10 100%) !important;
+}
+[data-theme="metallic"] .sud-v-drawer {
+  background-color: #d4dce6 !important;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.26) 0px, rgba(255, 255, 255, 0.26) 1px, rgba(15, 23, 42, 0.06) 1px, rgba(15, 23, 42, 0.06) 2px),
+    linear-gradient(180deg, #e7edf4 0%, #d1dae5 55%, #becad7 100%) !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+}
+[data-theme="light"] .sud-v-drawer,
+[data-theme="pastel"] .sud-v-drawer {
+  background-color: #f6f8fb !important;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.55) 0px, rgba(255, 255, 255, 0.55) 1px, rgba(15, 23, 42, 0.03) 1px, rgba(15, 23, 42, 0.03) 2px),
+    linear-gradient(180deg, #ffffff 0%, #f4f7fb 55%, #e9eff6 100%) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+.sud-v-drawer.left   { border-right: 1px solid rgba(148, 163, 184, 0.22) !important; }
+.sud-v-drawer.right  { border-left: 1px solid rgba(148, 163, 184, 0.22) !important; }
+.sud-v-drawer.top    { border-bottom: 1px solid rgba(148, 163, 184, 0.22) !important; }
+.sud-v-drawer.bottom { border-top: 1px solid rgba(148, 163, 184, 0.22) !important; }
+.sud-edge-tab {
+  background-color: #121821 !important;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.020) 0px, rgba(255, 255, 255, 0.020) 1px, rgba(0, 0, 0, 0.22) 1px, rgba(0, 0, 0, 0.22) 2px),
+    linear-gradient(180deg, #18202c 0%, #111720 55%, #0c1017 100%) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+[data-theme="light"] .sud-edge-tab,
+[data-theme="pastel"] .sud-edge-tab {
+  background-color: #f6f8fb !important;
+  background-image: linear-gradient(180deg, #ffffff 0%, #eef3f9 100%) !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+}
+
+/* SUDELOJI V39 — ANA SAYFA DIKDORTGEN BUYUK OGRENCI KARTI (YAZI SOLDA, RESIM SAGDA) + KOMPAKT ALT BUTONLAR */
+.sud-v-drawer.bottom .sud-btn {
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 10px !important;
+  border-radius: 7px !important;
+  font-size: 11.8px !important;
+  font-weight: 400 !important;
+}
+
+.sud-student-card-v39 {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 7px 10px 7px 14px !important;
+  border-radius: 10px !important;
+  background: rgba(15, 23, 42, 0.42) !important;
+  border: 1px solid rgba(185, 28, 28, 0.55) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 18px rgba(0, 0, 0, 0.34) !important;
+  flex: 0 0 auto !important;
+}
+
+[data-theme="light"] .sud-student-card-v39,
+[data-theme="pastel"] .sud-student-card-v39,
+[data-theme="metallic"] .sud-student-card-v39 {
+  background: rgba(255, 255, 255, 0.86) !important;
+  border-color: rgba(185, 28, 28, 0.42) !important;
+  color: #0f172a !important;
+}
+
+.sud-student-card-v39 .sud-sc-meta {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  text-align: right !important;
+  gap: 3px !important;
+  min-width: 155px !important;
+}
+
+.sud-student-card-v39 .sud-sc-kicker {
+  font-size: 10px !important;
+  letter-spacing: 0.45px !important;
+  text-transform: uppercase !important;
+  color: #f87171 !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="light"] .sud-student-card-v39 .sud-sc-kicker,
+[data-theme="pastel"] .sud-student-card-v39 .sud-sc-kicker {
+  color: #b91c1c !important;
+}
+
+.sud-student-card-v39 .sud-sc-name {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  margin: 0 !important;
+}
+
+.sud-student-card-v39 .sud-sc-no {
+  font-family: ui-monospace, Consolas, monospace !important;
+  font-size: 11.6px !important;
+  opacity: 0.85 !important;
+}
+
+.sud-student-card-v39 .sud-sc-dept {
+  font-size: 11px !important;
+  opacity: 0.72 !important;
+}
+
+.sud-student-card-v39 .sud-sc-photo-wrap {
+  width: 82px !important;
+  height: 98px !important;
+  flex: 0 0 82px !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  border: 2px solid #b91c1c !important;
+  background: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42) !important;
+}
+
+.sud-student-card-v39 .sud-sc-photo-wrap img,
+.sud-student-card-v39 img.sud-sc-photo {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+  border: none !important;
+  object-fit: cover !important;
+  object-position: center 14% !important;
+  image-rendering: -webkit-optimize-contrast !important;
+  filter: contrast(1.03) !important;
+  display: block !important;
+}
+
+/* SUDELOJI V42 — FOOTER SON 4 SAYFA (AYARLAR / KALIBRASYON / FREKANSLAR / GELISIM) AC40 CIHAZ FORMATI + SIFIR ALT KESILME */
+html[data-sud-device-page="1"],
+html[data-sud-device-page="1"] body {
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #0d131c !important;
+}
+
+html[data-sud-device-page="1"][data-theme="light"] body,
+html[data-sud-device-page="1"][data-theme="pastel"] body {
+  background: #eef3f8 !important;
+}
+
+html[data-sud-device-page="1"] .baskent-portal-header,
+html[data-sud-device-page="1"] .red-nav-bar,
+html[data-sud-device-page="1"] .flat-footer {
+  display: none !important;
+}
+
+.sud-dev-chassis {
+  position: fixed !important;
+  top: 26px !important;
+  left: 26px !important;
+  right: 26px !important;
+  bottom: 28px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  border-radius: 11px !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  background-color: #121924 !important;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.020) 0px, rgba(255, 255, 255, 0.020) 1px, rgba(0, 0, 0, 0.22) 1px, rgba(0, 0, 0, 0.22) 2px),
+    linear-gradient(180deg, #1b2432 0%, #121923 55%, #0c1118 100%) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  overflow: hidden !important;
+  z-index: 10 !important;
+}
+
+[data-theme="light"] .sud-dev-chassis,
+[data-theme="pastel"] .sud-dev-chassis {
+  background-color: #f4f7fb !important;
+  background-image: linear-gradient(180deg, #ffffff 0%, #eef3f8 100%) !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+}
+
+.sud-dev-bezel {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 7px 14px !important;
+  background: rgba(8, 12, 18, 0.65) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18) !important;
+  font-size: 11.4px !important;
+  letter-spacing: 0.45px !important;
+  color: #dce7f3 !important;
+}
+
+[data-theme="light"] .sud-dev-bezel,
+[data-theme="pastel"] .sud-dev-bezel {
+  background: #e6edf5 !important;
+  color: #0f172a !important;
+  border-bottom-color: rgba(15, 23, 42, 0.14) !important;
+}
+
+.sud-dev-bezel-l {
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.sud-dev-bezel-r {
+  font-family: ui-monospace, Consolas, monospace !important;
+  font-size: 10.6px !important;
+  opacity: 0.78 !important;
+}
+
+.sud-dev-body {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 10px 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  scrollbar-width: thin !important;
+}
+@media (min-width: 960px) {
+  .sud-dev-body {
+    overflow: hidden !important;
+  }
+}
+
+.sud-dev-body > main,
+.sud-dev-body > .wrap,
+.sud-dev-body > .page-wrap,
+.sud-dev-body > .container,
+.sud-dev-body > .prof-shell,
+.sud-dev-body > .frq-shell {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  height: 100% !important;
+}
+
+.sud-dev-engrave {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 5px 14px !important;
+  background: rgba(6, 10, 15, 0.72) !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.16) !important;
+  font-family: ui-monospace, Consolas, monospace !important;
+  font-size: 10.6px !important;
+  color: #8ea3b8 !important;
+}
+
+[data-theme="light"] .sud-dev-engrave,
+[data-theme="pastel"] .sud-dev-engrave {
+  background: #e6edf5 !important;
+  color: #475569 !important;
+}
+
+@media (max-width: 780px) {
+  .sud-dev-chassis {
+    top: 24px !important;
+    left: 6px !important;
+    right: 6px !important;
+    bottom: 26px !important;
+  }
+}
+
+/* SUDELOJI V43 — ALT SAYFALARDA KOMPAKT 34PX AC40 DOKULU FOOTER BARI + YUKSEK Z-INDEX */
+.sud-v-drawer {
+  z-index: 6600 !important;
+  pointer-events: auto !important;
+}
+.sud-edge-tab {
+  z-index: 6700 !important;
+  pointer-events: auto !important;
+}
+
+.sud-v43-dock-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 5px 10px !important;
+  width: 100% !important;
+  overflow-x: auto !important;
+  scrollbar-width: thin !important;
+}
+
+.sud-v43-dock-sep {
+  width: 1px !important;
+  height: 22px !important;
+  background: rgba(148, 163, 184, 0.26) !important;
+  margin: 0 2px !important;
+  flex: 0 0 1px !important;
+}
+
+.sud-v43-dock-link,
+.sud-v43-dock-pin {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 9px !important;
+  border-radius: 7px !important;
+  background-color: #1a2330 !important;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.036) 0px, rgba(255, 255, 255, 0.036) 1px, rgba(0, 0, 0, 0.26) 1px, rgba(0, 0, 0, 0.26) 2px),
+    linear-gradient(180deg, #2b3748 0%, #1b2431 52%, #111721 100%) !important;
+  border: 1px solid #394d64 !important;
+  color: #e4eef8 !important;
+  text-decoration: none !important;
+  font-family: "Open Sans", "Segoe UI", system-ui, sans-serif !important;
+  font-size: 11.6px !important;
+  font-weight: 400 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  flex: 1 0 auto !important;
+  box-shadow: 0 2px 0 #05080d, inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  transition: border-color 0.13s ease, filter 0.13s ease, transform 0.07s ease !important;
+}
+
+.sud-v43-dock-pin {
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  padding: 0 !important;
+}
+
+.sud-v43-dock-link:hover,
+.sud-v43-dock-pin:hover {
+  border-color: #38bdf8 !important;
+  filter: brightness(1.10);
+}
+
+.sud-v43-dock-link.active {
+  border-color: #22c55e !important;
+  box-shadow: 0 2px 0 #05080d, 0 0 0 1px rgba(34, 197, 94, 0.36), inset 0 2px 10px rgba(34, 197, 94, 0.16) !important;
+}
+
+.sud-v43-dock-link:active {
+  transform: translateY(1.5px) !important;
+}
+
+.sud-v43-ico,
+.sud-v43-ico svg {
+  width: 15px !important;
+  height: 15px !important;
+  flex: 0 0 15px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  stroke: currentColor !important;
+  stroke-width: 1.55 !important;
+  fill: none !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+[data-theme="light"] .sud-v43-dock-link,
+[data-theme="pastel"] .sud-v43-dock-link,
+[data-theme="metallic"] .sud-v43-dock-link {
+  background-color: #e9eff6 !important;
+  background-image: linear-gradient(180deg, #ffffff 0%, #e7eef6 55%, #d6e0ec 100%) !important;
+  border-color: #a8b7c9 !important;
+  color: #0f172a !important;
+  box-shadow: 0 2px 0 #8a99ac, inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+}
+
+/* SUDELOJI V47 — TUM ALT SAYFALARDA KONSOL ILE BIREBIR AYNI 4 KENAR STILI */
+.sud-u47-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 10px 14px !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+.sud-u47-pin {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
+  background: rgba(15, 23, 35, 0.65) !important;
+  color: inherit !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+}
+.sud-u47-pin.active {
+  border-color: #38bdf8 !important;
+  background: rgba(56, 189, 248, 0.24) !important;
+}
+
+.sud-u47-body {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow-y: auto !important;
+  flex: 1 1 0% !important;
+}
+.sud-u47-idcard {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 12px 14px 10px !important;
+}
+.sud-u47-emblem {
+  width: 34px !important;
+  height: 34px !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  border-radius: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #38bdf8 !important;
+  flex: 0 0 34px !important;
+}
+.sud-u47-emblem svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.3; }
+.sud-u47-role { font-size: 10.6px; opacity: 0.72; }
+.sud-u47-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sud-u47-ver  { font-family: ui-monospace, Consolas, monospace; font-size: 10.4px; padding: 2px 6px; border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 4px; opacity: 0.8; }
+
+.sud-u47-search {
+  margin: 0 14px 8px !important;
+  padding: 7px 10px !important;
+  font-size: 12.2px !important;
+  border-radius: 5px !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  background: rgba(9, 13, 20, 0.75) !important;
+  color: inherit !important;
+  outline: none !important;
+}
+[data-theme="light"] .sud-u47-search,
+[data-theme="pastel"] .sud-u47-search { background: #ffffff !important; }
+
+.sud-u47-filters {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 5px !important;
+  padding: 0 14px 10px !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
+}
+.sud-u47-fbtn {
+  padding: 5px 6px !important;
+  font-size: 11.2px !important;
+  border-radius: 4px !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  background: rgba(0, 0, 0, 0.16) !important;
+  color: inherit !important;
+  cursor: pointer !important;
+}
+.sud-u47-fbtn.active {
+  background: rgba(56, 189, 248, 0.18) !important;
+  border-color: #38bdf8 !important;
+}
+
+.sud-u47-cat {
+  width: 100% !important;
+  padding: 10px 14px !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
+  color: inherit !important;
+  font-size: 12.4px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  cursor: pointer !important;
+  text-align: left !important;
+}
+.sud-u47-cat:hover { background: rgba(56, 189, 248, 0.08) !important; }
+
+.sud-u47-items {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 4px 0 !important;
+  display: none !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
+  background: rgba(0, 0, 0, 0.14) !important;
+}
+.sud-u47-items.open { display: block !important; }
+
+.sud-u47-link {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 7px 14px 7px 22px !important;
+  color: inherit !important;
+  opacity: 0.82;
+  text-decoration: none !important;
+  font-size: 12.2px !important;
+  border-left: 2px solid transparent !important;
+}
+.sud-u47-link:hover,
+.sud-u47-link.active {
+  opacity: 1;
+  background: rgba(56, 189, 248, 0.10) !important;
+  border-left-color: #38bdf8 !important;
+}
+.sud-u47-link > span {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10.6px;
+  opacity: 0.72;
+  min-width: 18px;
+}
+
+.sud-u47-topbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 6px 14px !important;
+  width: 100% !important;
+  flex-wrap: wrap !important;
+}
+.sud-u47-top-l { display: inline-flex; align-items: center; gap: 10px; font-size: 12.5px; }
+.sud-u47-top-sub { font-size: 11.4px; opacity: 0.75; }
+.sud-u47-top-r { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+
+.sud-u47-theme-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 5px !important;
+  padding: 6px 12px !important;
+}
+.sud-u47-tbtn,
+.sud-u47-fsbtn,
+.sud-u47-ibtn {
+  height: 26px !important;
+  padding: 0 9px !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(148, 163, 184, 0.26) !important;
+  background: rgba(15, 23, 35, 0.55) !important;
+  color: inherit !important;
+  font-size: 11.5px !important;
+  font-weight: 400 !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-decoration: none !important;
+}
+.sud-u47-ibtn {
+  width: 26px !important;
+  min-width: 26px !important;
+  padding: 0 !important;
+}
+.sud-u47-ibtn svg {
+  width: 14px !important;
+  height: 14px !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.65 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+.sud-u47-tbtn:hover,
+.sud-u47-ibtn:hover {
+  border-color: #38bdf8 !important;
+}
+.sud-u47-tbtn.active {
+  border-color: #38bdf8 !important;
+  background: rgba(56, 189, 248, 0.22) !important;
+}
+.sud-u47-fsbtn { width: 100% !important; }
+
+.sud-u47-ai-body {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  padding: 10px 12px !important;
+  gap: 8px !important;
+}
+.sud-u47-ai-log {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+}
+.sud-u47-ai-msg {
+  padding: 8px 10px !important;
+  border-radius: 8px !important;
+  background: rgba(15, 23, 35, 0.68) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  font-size: 12px !important;
+  line-height: 1.42 !important;
+}
+.sud-u47-ai-msg.is-user {
+  align-self: flex-end !important;
+  background: rgba(14, 116, 144, 0.28) !important;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+}
+.sud-u47-ai-quick {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+}
+.sud-u47-ai-quick a {
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  color: inherit !important;
+  text-decoration: none !important;
+  font-size: 11.2px !important;
+}
+.sud-u47-ai-quick a:hover { border-color: #38bdf8 !important; }
+.sud-u47-ai-form {
+  display: flex !important;
+  gap: 6px !important;
+}
+.sud-u47-ai-form input {
+  flex: 1 1 auto !important;
+  height: 32px !important;
+  padding: 0 9px !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  background: rgba(9, 13, 20, 0.75) !important;
+  color: inherit !important;
+  font-size: 12px !important;
+}
+.sud-u47-ai-form button {
+  height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 6px !important;
+  border: 1px solid #38bdf8 !important;
+  background: #1d6f82 !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  cursor: pointer !important;
+}
+
+/* SUDELOJI V48 — ALT VE UST KENARLAR DA SOL/SAG VE KONSOL GIBI TAM GENISLIKTE, SIFIR YUZEN KUTU */
+.sud-v-drawer.top {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  width: 100vw !important;
+  max-width: none !important;
+  min-width: 100vw !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-top: none !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22) !important;
+  transform: translateY(-105%) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48) !important;
+}
+.sud-v-drawer.top.open,
+.sud-v-drawer.top.pinned {
+  transform: translateY(0) !important;
+}
+
+.sud-v-drawer.bottom {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: auto !important;
+  width: 100vw !important;
+  max-width: none !important;
+  min-width: 100vw !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.22) !important;
+  transform: translateY(105%) !important;
+  box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.48) !important;
+}
+.sud-edge-tab.is-drawer-active {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.sud-v-drawer.bottom.open,
+.sud-v-drawer.bottom.pinned {
+  transform: translateY(0) !important;
+}
+
+.sud-v-drawer.left {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  height: 100dvh !important;
+  border-radius: 0 !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+  border-right: 1px solid rgba(148, 163, 184, 0.22) !important;
+}
+
+.sud-v-drawer.right {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  height: 100dvh !important;
+  border-radius: 0 !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-right: none !important;
+  border-left: 1px solid rgba(148, 163, 184, 0.22) !important;
+}
+
+/* Tam genislikte 13 alt buton tek satira rahatca oturur */
+.sud-v-drawer.bottom .sud-v43-dock-row {
+  padding: 6px 12px !important;
+  gap: 5px !important;
+  justify-content: space-between !important;
+}
+.sud-v-drawer.bottom .sud-v43-dock-link {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  padding: 0 8px !important;
+}
+
+/* Ust bar tek satirda konsolla esit */
+.sud-v-drawer.top .sud-u47-topbar {
+  padding: 7px 16px !important;
+  min-height: 44px !important;
+}
+
+/* Ince cizgili SVG pin ikonu (kirmizi emoji yerine konsolla birebir) */
+.sud-u47-pin svg,
+.sud-v43-dock-pin svg {
+  width: 14px !important;
+  height: 14px !important;
+  stroke: currentColor !important;
+  stroke-width: 1.7 !important;
+  fill: none !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+/* SUDELOJI V49 — HEADER, SOL MENU VE AI ALANINDA TEK STANDART SUDELOJI LOGOSU */
+.sud-brand-logo-slot {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  line-height: 0 !important;
+}
+
+.sud-brand-logo-slot.sud-logo-24 { width: 24px !important; height: 24px !important; }
+.sud-brand-logo-slot.sud-logo-26 { width: 26px !important; height: 26px !important; }
+.sud-brand-logo-slot.sud-logo-30 { width: 30px !important; height: 30px !important; }
+
+.sud-brand-logo-slot svg,
+.sud-brand-logo-slot img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  display: block !important;
+  object-fit: contain !important;
+}
+
+/* Gercek cok renkli/altin SVG logonun kendi dolgu ve cizgilerini koru */
+.sud-fsb-emblem.has-brand-logo,
+.sud-u47-emblem.has-brand-logo {
+  width: 38px !important;
+  height: 38px !important;
+  flex: 0 0 38px !important;
+  padding: 3px !important;
+  background: rgba(8, 13, 21, 0.55) !important;
+  border-color: rgba(212, 175, 55, 0.34) !important;
+}
+
+.sud-fsb-emblem.has-brand-logo svg,
+.sud-u47-emblem.has-brand-logo svg {
+  fill: initial !important;
+  stroke: initial !important;
+  stroke-width: initial !important;
+  stroke-linecap: initial !important;
+  stroke-linejoin: initial !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.sud-u49-brand-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  color: inherit !important;
+  text-decoration: none !important;
+}
+.sud-u49-brand-link:hover {
+  opacity: 0.92;
+}
+
+.sud-u49-head-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+}
+
+/* === SUDELOJI_V50_UNIFY_START === */
+.sud-portal-header {
+  width: 100%;
+  flex: 0 0 auto;
+  z-index: 48;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0 !important;
+}
+.sud-portal-inner {
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 6px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sud-portal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.sud-portal-logo-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  background: rgba(8, 13, 21, 0.55);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  flex: 0 0 34px;
+}
+[data-theme="light"] .sud-portal-logo-box,
+[data-theme="pastel"] .sud-portal-logo-box,
+[data-theme="metallic"] .sud-portal-logo-box {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(15, 23, 42, 0.16);
+}
+.sud-portal-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.sud-portal-titles {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.18;
+}
+.sud-portal-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: var(--ink);
+}
+.sud-portal-sub {
+  font-size: 11px;
+  color: var(--muted);
+}
+.sud-portal-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+:root {
+  --sud-pin-left: 0px;
+  --sud-pin-right: 0px;
+  --sud-pin-top: 0px;
+  --sud-pin-bottom: 0px;
+}
+html[data-sud-pinned-active="1"] .vitrin-shell {
+  padding-left: var(--sud-pin-left, 0px) !important;
+  padding-right: var(--sud-pin-right, 0px) !important;
+  padding-top: var(--sud-pin-top, 0px) !important;
+  padding-bottom: var(--sud-pin-bottom, 0px) !important;
+  transition: padding 0.18s ease;
+}
+html[data-sud-pinned-active="1"] .vitrin-shell .vitrin-main {
+  padding-bottom: 10px !important;
+}
+html[data-sud-pinned-active="1"] .shell,
+html[data-sud-pinned-active="1"] .dev-shell {
+  padding-left: calc(var(--sud-pin-left, 0px) + 12px) !important;
+  padding-right: calc(var(--sud-pin-right, 0px) + 12px) !important;
+  padding-top: var(--sud-pin-top, 0px) !important;
+  padding-bottom: calc(var(--sud-pin-bottom, 0px) + 10px) !important;
+  transition: padding 0.18s ease;
+}
+html[data-sud-pinned-active="1"] .shell > .wrap,
+html[data-sud-pinned-active="1"] .shell > main {
+  max-width: 100% !important;
+}
+
+html[data-fit-density="compact"] .vitrin-main,
+html[data-fit-density="compact"] .shell .wrap,
+html[data-fit-density="compact"] .dev-shell {
+  gap: 5px !important;
+  padding-top: 6px !important;
+  padding-bottom: 10px !important;
+}
+html[data-fit-density="compact"] .dev-btn {
+  min-height: 54px !important;
+  padding: 7px 10px !important;
+}
+html[data-fit-density="ultra"] .vitrin-main,
+html[data-fit-density="ultra"] .shell .wrap,
+html[data-fit-density="ultra"] .dev-shell {
+  gap: 4px !important;
+  padding-top: 4px !important;
+  padding-bottom: 8px !important;
+}
+html[data-fit-density="ultra"] .dev-btn {
+  min-height: 46px !important;
+  padding: 5px 9px !important;
+}
+html[data-fit-density="ultra"] .dev-sub {
+  font-size: 10px !important;
+  line-height: 1.1 !important;
+}
+.sud-u47-ai-wave {
+  width: 100%;
+  height: 30px;
+  display: block;
+  border-radius: 6px;
+  background: rgba(8, 12, 18, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+[data-theme="light"] .sud-u47-ai-wave,
+[data-theme="pastel"] .sud-u47-ai-wave {
+  background: #eef3f9;
+}
+/* === SUDELOJI_V50_UNIFY_END === */
+
+/* === SUDELOJI_V51_UI_PARITY_START === */
+/* 1) Header alt cizgisi == Footer ust cizgisi (tek tip ince cizgi, sifir kabartma farki) */
+header.topbar,
+.topbar,
+.sud-portal-header,
+.sud-v-drawer.top {
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+nav.bottom-nav,
+footer.bottom-nav,
+.bottom-nav,
+.sud-v-drawer.bottom {
+  border-top: 1px solid var(--border) !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+/* 2) Footer butonlari header butonlariyla birebir ayni olculerde */
+.bottom-nav .nav-btn,
+.bottom-nav > a,
+.bottom-nav > button,
+.sud-v-drawer.bottom a,
+.sud-v-drawer.bottom button,
+.sud-v-drawer.bottom .sud-u47-dock-btn {
+  height: 26px !important;
+  min-height: 26px !important;
+  max-height: 26px !important;
+  padding: 0 9px !important;
+  border-radius: 6px !important;
+  font-size: 11.5px !important;
+  line-height: 1 !important;
+  font-weight: 500 !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+}
+.bottom-nav .nav-btn svg,
+.bottom-nav > a svg,
+.bottom-nav > button svg,
+.sud-v-drawer.bottom a svg,
+.sud-v-drawer.bottom button svg {
+  width: 13px !important;
+  height: 13px !important;
+  flex: 0 0 13px !important;
+  stroke-width: 1.65 !important;
+}
+
+/* 3) Header ikon butonlari ve mikrofon ikonu tek tip olcu & cizgi kalinligi */
+.topbar button.icon-btn,
+.topbar .sud-icon-btn,
+.topbar button[data-sud-icon="1"],
+.topbar .hdr-icon-btn {
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  min-height: 26px !important;
+  padding: 0 !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.topbar button svg,
+.topbar a svg {
+  stroke-width: 1.65 !important;
+}
+.topbar button[data-sud-mic-norm="1"] svg {
+  width: 14px !important;
+  height: 14px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.65 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+/* 4) Tum pin butonlari (header, footer, sol menu, sag AI) birebir ayni olcu ve stil */
+.sud-u47-pin,
+.sud-pin-btn,
+.pin-btn,
+button[data-pin],
+.topbar button[data-pin],
+.bottom-nav button[data-pin],
+.sud-v-drawer button[data-pin] {
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  min-height: 26px !important;
+  max-width: 26px !important;
+  max-height: 26px !important;
+  padding: 0 !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--border) !important;
+  background: rgba(15, 23, 35, 0.35) !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  flex: 0 0 26px !important;
+}
+.sud-u47-pin svg,
+.sud-pin-btn svg,
+.pin-btn svg,
+button[data-pin] svg {
+  width: 13px !important;
+  height: 13px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+.sud-u47-pin.active,
+.sud-u47-pin[aria-pressed="true"],
+.sud-pin-btn.active,
+.sud-pin-btn[aria-pressed="true"],
+.pin-btn.active,
+.pin-btn[aria-pressed="true"],
+button[data-pin].active,
+button[data-pin][aria-pressed="true"] {
+  background: rgba(56, 189, 248, 0.24) !important;
+  border-color: #38bdf8 !important;
+  color: #7dd3fc !important;
+}
+[data-theme="light"] button[data-pin],
+[data-theme="pastel"] button[data-pin],
+[data-theme="metallic"] button[data-pin] {
+  background: rgba(255, 255, 255, 0.72) !important;
+  color: #0f172a !important;
+}
+[data-theme="light"] button[data-pin].active,
+[data-theme="light"] button[data-pin][aria-pressed="true"],
+[data-theme="pastel"] button[data-pin].active,
+[data-theme="pastel"] button[data-pin][aria-pressed="true"],
+[data-theme="metallic"] button[data-pin].active,
+[data-theme="metallic"] button[data-pin][aria-pressed="true"] {
+  background: rgba(14, 165, 233, 0.18) !important;
+  border-color: #0284c7 !important;
+  color: #0369a1 !important;
+}
+
+/* 5) Logo senkronu V52 header klonlama motoruna devredildi */
+
+/* 6) Istenmeyen alt SUDELOJI PLAY-3D barini gizle */
+[data-sud-hide-play3d="1"] {
+  display: none !important;
+}
+/* === SUDELOJI_V51_UI_PARITY_END === */
+
+/* === SUDELOJI_V52_LOGO_SYNC_START === */
+/* Header logosunun kendi orijinal ozelliklerini koru; menu ve AI alanina birebir aktar */
+.sud-logo-clone-host {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  vertical-align: middle !important;
+}
+.sud-logo-clone-host > * {
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+.sud-ai-hdr-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+}
+/* === SUDELOJI_V52_LOGO_SYNC_END === */

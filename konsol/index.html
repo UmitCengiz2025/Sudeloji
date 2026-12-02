@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="panel">
+<head>
+  <script src="/static/js/core/sud_static_api_shim.js?v=v75"></script>
+  <style id="sud-boot-style">html[data-sud-booting="1"],html[data-sud-booting="1"] body{background:#0b1017!important;overflow:hidden!important;}html[data-sud-booting="1"] body>*{opacity:0!important;visibility:hidden!important;}html:not([data-sud-booting="1"]) .views{transition:opacity .12s ease-out,padding-left .18s ease,padding-right .18s ease,padding-top .14s ease;}</style>
+  <script id="sud-boot-script">document.documentElement.setAttribute("data-sud-booting","1");window.setTimeout(function(){document.documentElement.removeAttribute("data-sud-booting");},850);</script>
+  <script src="/static/js/core/sud_edge_guard.js?v=v60"></script>
+  <script src="/static/js/core/sud_opak_modal.js?v=v14"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudeloji — İşitsel Rehabilitasyon ve Klinik Destek Konsolu</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
+  <style>
+    :root, [data-theme="panel"] {
+      --bg: #161b22;
+      --surface: #1e2530;
+      --panel: #252e3b;
+      --ink: #e5ebf3;
+      --muted: #93a1b5;
+      --border: #323e4f;
+      --accent: #4c8eab;
+      --ok: #3f9c72;
+      --warn: #c98a36;
+      --danger: #c65850;
+    }
+    [data-theme="light"] {
+      --bg: #f3f6f9;
+      --surface: #ffffff;
+      --panel: #edf2f6;
+      --ink: #1b222c;
+      --muted: #5b6778;
+      --border: #d5dde7;
+      --accent: #1d5b79;
+      --ok: #1f7a53;
+      --warn: #b45309;
+      --danger: #b42318;
+    }
+    [data-theme="dark"] {
+      --bg: #0f1318;
+      --surface: #161c24;
+      --panel: #1d2530;
+      --ink: #e6edf5;
+      --muted: #8b98aa;
+      --border: #2a3442;
+      --accent: #5aa3c2;
+      --ok: #46a87c;
+      --warn: #d6943e;
+      --danger: #d95b52;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100dvh; overflow: hidden;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--ink);
+    }
+    .app-shell { height: 100dvh; display: flex; flex-direction: column; }
+    .topbar {
+      flex: 0 0 auto; background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; }
+    .mode-pill {
+      font-size: 11px; color: var(--muted); background: var(--panel);
+      border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px;
+    }
+    .top-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .theme-seg {
+      display: inline-flex; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 9px; padding: 2px;
+    }
+    .theme-seg button {
+      border: none; background: transparent; color: var(--muted);
+      padding: 4px 8px; border-radius: 7px; font-size: 11px; cursor: pointer;
+    }
+    .theme-seg button.active { background: var(--surface); color: var(--ink); }
+    .led { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); display: inline-block; }
+    .led.ok { background: var(--ok); }
+    .led.warn { background: var(--warn); }
+    .led.danger { background: var(--danger); }
+
+    .views { flex: 1; overflow-y: auto; padding: 14px; }
+    .view { display: none; max-width: 1180px; margin: 0 auto; gap: 14px; }
+    .view.active { display: grid; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 15px;
+    }
+    .card h3 { margin: 0 0 12px 0; font-size: 14px; font-weight: 500; color: var(--ink); }
+    .field { display: grid; gap: 6px; margin-bottom: 11px; }
+    .field label { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
+    .text-input {
+      width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--ink); font-size: 13px; outline: none;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: 1px solid var(--border); background: var(--panel); color: var(--ink);
+      border-radius: 9px; padding: 8px 13px; font-size: 12px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn.ok { background: var(--ok); border-color: var(--ok); color: #ffffff; }
+    .btn.danger { background: var(--danger); border-color: var(--danger); color: #ffffff; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .ai-note {
+      font-size: 12px; color: var(--muted); padding: 10px 12px; border-radius: 10px;
+      background: var(--panel); border: 1px solid var(--border); line-height: 1.5;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+    .kpi-box {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); }
+    .kpi-val {
+      font-size: 20px; font-weight: 400; margin-top: 3px; font-variant-numeric: tabular-nums;
+      transition: color .2s ease;
+    }
+    .kpi-val.val-flash { font-weight: 700; color: var(--accent); }
+
+    /* Ozel Acilir Menu (tarayici <select> yasak) */
+    .c-dropdown { position: relative; width: 100%; }
+    .c-dd-trigger {
+      width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--ink); font-size: 13px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; text-align: left;
+    }
+    .c-dd-menu {
+      position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 40;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      max-height: 220px; overflow-y: auto; display: none; padding: 4px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+    .c-dropdown.open .c-dd-menu { display: grid; gap: 2px; }
+    .c-dd-item {
+      border: none; background: transparent; color: var(--ink); padding: 8px 10px;
+      border-radius: 7px; font-size: 12px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; text-align: left;
+    }
+    .c-dd-item:hover, .c-dd-item.selected { background: var(--panel); }
+
+    .pair-grid { display: grid; grid-template-columns: 156px 1fr; gap: 14px; align-items: center; }
+    @media (max-width: 560px) { .pair-grid { grid-template-columns: 1fr; } }
+    .qr-frame {
+      width: 156px; height: 156px; border-radius: 12px; background: #ffffff;
+      border: 1px solid var(--border); padding: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .qr-frame svg { width: 100%; height: 100%; display: block; }
+    .room-code-display {
+      font-size: 30px; letter-spacing: 6px; font-variant-numeric: tabular-nums;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 12px; text-align: center; font-weight: 400;
+    }
+    .log-list { display: grid; gap: 6px; max-height: 200px; overflow-y: auto; }
+    .log-item {
+      display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px;
+      border-radius: 9px; background: var(--panel); border: 1px solid var(--border); font-size: 12px;
+    }
+    .osc-canvas {
+      width: 100%; height: 112px; display: block; border-radius: 10px;
+      background: var(--panel); border: 1px solid var(--border);
+    }
+
+    .bottom-nav {
+      flex: 0 0 auto; background: var(--surface); border-top: 1px solid var(--border);
+      display: flex; overflow-x: auto; padding: 6px 10px; gap: 6px; justify-content: center;
+    }
+    .nav-btn {
+      flex: 1 0 92px; max-width: 150px; border: 1px solid transparent; background: transparent;
+      color: var(--muted); border-radius: 10px; padding: 7px 6px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px;
+    }
+    .nav-btn.active { background: var(--panel); border-color: var(--border); color: var(--ink); }
+    .nav-btn.locked { opacity: 0.42; }
+    .nav-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+
+    .qr-modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.54);
+      backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .qr-modal-backdrop.open { display: flex; }
+    .qr-modal-card {
+      width: min(360px, 100%); background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; text-align: center;
+    }
+    .qr-modal-stage { width: 256px; height: 256px; margin: 12px auto; background: #ffffff; border-radius: 12px; padding: 10px; }
+    .qr-modal-stage svg { width: 100%; height: 100%; display: block; }
+
+    [data-theme="pastel"] {
+      --bg: #f8f5f0;
+      --surface: #ffffff;
+      --panel: #f2ece4;
+      --ink: #2c2429;
+      --muted: #6e5f68;
+      --border: #e3d7ce;
+      --accent: #8c2d3e;
+      --ok: #2f7d5d;
+      --warn: #b87725;
+      --danger: #b43c3c;
+    }
+    .topbar { padding: 6px 12px !important; }
+    .views { padding: 10px 12px !important; overflow-x: hidden; }
+    .view { gap: 10px !important; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)) !important; gap: 10px !important; }
+    .grid-2 > *, .card { min-width: 0; max-width: 100%; }
+    .card { padding: 11px 13px !important; }
+    .card h3 { margin: 0 0 8px 0 !important; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; }
+    .card-badge-pair { font-size: 11px; color: var(--muted); background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; font-weight: 400; }
+    .field { gap: 4px !important; margin-bottom: 7px !important; }
+    .osc-canvas { height: 82px !important; }
+    .proto-strip {
+      background: linear-gradient(90deg, rgba(140,45,62,0.10), rgba(76,142,171,0.10));
+      border-bottom: 1px solid var(--border);
+      padding: 4px 12px; font-size: 11px; color: var(--ink);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    @media (max-width: 820px) {
+      .bottom-nav { justify-content: flex-start !important; }
+      .pair-grid { grid-template-columns: 1fr !important; justify-items: center; }
+    }
+  </style>
+  <link rel="stylesheet" href="/static/css/sudeloji_enhanced.css?v=v54" />
+  <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v68" />
+  <link rel="stylesheet" href="/static/css/sud_k1_holo.css?v=v67" />
+</head>
+<body data-app-mode="commercial">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span>Sudeloji Rehabilitasyon Destek Sistemi</span>
+        
+          <span class="mode-pill">NexTR™ Klinik &amp; Rehabilitasyon Konsolu</span>
+        
+      </div>
+      <div class="top-tools">
+        <span id="splBadge" class="mode-pill">SPL: Kapalı</span>
+        <div class="theme-seg" id="themeSeg">
+          <button type="button" data-th="pastel">Pastel</button>
+          <button type="button" data-th="light">Aydınlık</button>
+          <button type="button" data-th="dark">Koyu</button>
+          <button type="button" data-th="panel" class="active">Panel</button>
+          <button type="button" data-th="metallic">Metalik</button>
+        </div>
+        <button type="button" id="deviceSimToggleBtn" class="sim-toggle-btn active" title="3D Medikal Cihaz Simülasyonu Görünümünü Aç / Kapat" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8.5" cy="12" r="3"/><path d="M8.5 9.2v2.8l1.8 1.2"/><path d="M14.5 9.5h4M14.5 14.5h4"/><circle cx="16.5" cy="9.5" r="1"/><circle cx="17.5" cy="14.5" r="1"/></svg>
+          <span class="sim-lbl">3D Cihaz</span>
+          <span class="led ok" id="deviceSimLed"></span>
+        </button>
+        <button type="button" id="roleGateTriggerBtn" class="role-pill-btn" title="Rol Seçimi, Giriş, Kayıt ve Beni Tanı">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+          <span id="activeRoleBadgeText">Rol Seç</span>
+        </button>
+        <div id="topModalTriggers" style="display:flex; gap:6px;"></div>
+      </div>
+    </header>
+    <div class="proto-strip">
+      <span>Sudeloji · Odyoloji Platformu — <strong>Odyolog: <span id="hdrAudiologist">Ody. Öğr. Sude CENĞİZ</span></strong> · <strong>Danışan: <span id="hdrPatient">VK-2026-001</span></strong></span>
+      <span class="nx-proto-links"><a href="/" target="_blank" rel="noopener" data-nx-ipucu="Ana Sayfa — Akademik Giriş &amp; Kapak Sayfası">Ana Sayfa</a> · <a href="/sunum/ody372" target="_blank" rel="noopener" data-nx-ipucu="Başkent Üniversitesi ODY372 Ders Sunumu">ODY372</a> · <a href="/sunum/pasif-akustik" target="_blank" rel="noopener" data-nx-ipucu="Pasif Akustik Mercek Ar-Ge Çalışma Sitesi">Pasif Akustik</a> · <a href="https://wa.me/?text=Merhaba%20Sudeloji%20NexTR" target="_blank" rel="noopener" data-nx-ipucu="WhatsApp ile İletişime Geç">WhatsApp</a> · <a href="https://odyoloji.nextr.tr" target="_blank" rel="noopener" data-nx-ipucu="Resmi Web Sitesi">https://odyoloji.nextr.tr</a></span>
+    </div>
+
+    <main class="views">
+      <!-- 1. KURULUM & CIFT EKRAN ESLESTIRME -->
+      <section id="view-setup" class="view active">
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Anonim Vaka ve Oturum Başlat (KVKK)</h3>
+            <div class="grid-2" style="gap:8px; margin-bottom:6px;">
+              <div class="field" style="margin:0;"><label for="audiologistName">Odyolog / Uygulayıcı Adı (Kart Başlığı)</label><input id="audiologistName" class="text-input" value="Ody. Öğr. Sude CENĞİZ" /></div>
+              <div class="field" style="margin:0;"><label for="patientLabel">Danışan Adı (Yalnız Yerel Kart Başlığı)</label><input id="patientLabel" class="text-input" placeholder="Örn: Deniz (KVKK: dışarı çıkmaz)" value="Deniz" /></div>
+            </div>
+            <div class="field">
+              <label for="caseCode">Anonim Vaka Kodu (gerçek ad yazılmaz)</label>
+              <input id="caseCode" class="text-input" value="VK-2026-001" placeholder="VK-2026-001" />
+            </div>
+            <div class="field">
+              <label>Aktif Kullanıcı Rolü</label>
+              <div id="ddRole" class="c-dropdown"></div>
+            </div>
+            <div class="field">
+              <label>İşitme Cihazı / Profil</label>
+              <div id="ddDevice" class="c-dropdown"></div>
+            </div>
+            <div class="btn-row">
+              <button id="startSessionBtn" class="btn primary" type="button">Oturumu ve Kiosk Odasını Aç</button>
+              <button id="toggleSplBtn" class="btn" type="button">Ortam SPL Bekçisini Aç</button>
+            </div>
+            <div id="caseDossierBar" class="nx-dossier-bar" style="margin-top:9px;">
+              <button type="button" class="btn" data-dossier-open="vaka" data-nx-ipucu="Vaka Adı Soyadı ve Vasi/Veli kimlik eşleşmesi (yalnız bu cihazda)">Vaka &amp; Vasi</button>
+              <button type="button" class="btn" data-dossier-open="onay" data-nx-ipucu="2. Üst Onay / Danışman Odyolog, Öğretim Üyesi veya Kurum onayı">2. Üst Onay</button>
+              <button type="button" class="btn" data-dossier-open="iletisim" data-nx-ipucu="Vaka / Vasi telefon ve e-posta iletişim kartı">İletişim</button>
+              <button type="button" class="btn" data-dossier-open="islemler" data-nx-ipucu="Bu vaka koduna ait geçmiş oturumlar ve işlemler">İşlemler</button>
+              <button type="button" class="btn" data-dossier-open="rapor" data-nx-ipucu="Konfüzyon, gelişim grafiği ve BEP rapor ekranına git">Rapor &amp; Grafik</button>
+            </div>
+            <div id="setupMsg" class="ai-note" style="margin-top:10px;">
+              Oturum açıldığında 4 haneli Kiosk oda kodu ve çevrimdışı QR otomatik üretilir.
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2. Çocuk Tableti Eşleştirme (Çevrimdışı QR)</h3>
+            <div class="pair-grid">
+              <div id="kioskQrBox" class="qr-frame" title="Büyütmek için dokun">
+                <span style="font-size:12px; color:#5a6575; text-align:center;">Oda açıldığında yerel QR üretilir</span>
+              </div>
+              <div>
+                <div id="roomCodeBox" class="room-code-display">----</div>
+                <div class="field" style="margin-top:10px;">
+                  <label for="kioskUrlBox">Tablet Bağlantı Adresi (Aynı Wi-Fi)</label>
+                  <input id="kioskUrlBox" class="text-input" readonly placeholder="Oda oluşturulduğunda görünür" />
+                </div>
+                <div style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:6px;">
+                  <span id="kioskLed" class="led"></span>
+                  <span id="kioskConnText">Tablet henüz bağlı değil</span>
+                </div>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:12px;">
+              <button id="zoomQrBtn" class="btn" type="button" disabled>QR Büyüt</button>
+              <button id="copyKioskBtn" class="btn" type="button">Adresi Kopyala</button>
+              <button id="openKioskTabBtn" class="btn" type="button">Test Kiosk Sekmesi</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. KARTUS 1: PEDIATRIK REHABILITASYON KONSOLU -->
+      <section id="view-control" class="view">
+        <div id="k1ModeBar" class="k1-mode-bar">
+          <div class="k1-mode-pills">
+            <button type="button" class="k1-mode-btn active" data-k1-sub="child">Çocuk Ses, Resim &amp; Video Oyun Stüdyosu</button>
+            <button type="button" class="k1-mode-btn" data-k1-sub="dsp">K1 Akustik DSP, Osiloskop &amp; Çift Ekran</button>
+          </div>
+        </div>
+        <div id="k1ChildPanel" class="k1-subpane active">
+          <div id="childStudioMount"></div>
+        </div>
+        <div id="k1DspPanel" class="k1-subpane">
+          <div class="grid-2">
+          <div class="card">
+            <h3>Kartuş 1 — Uyaran ve Akustik DSP Kontrolü</h3>
+            <div class="field">
+              <label>Hedef Uyaran (Yerleşik + Aile Kayıtları)</label>
+              <div id="ddTarget" class="c-dropdown"></div>
+            </div>
+            <div class="field">
+              <label>İşitsel Sandviç Kademesi</label>
+              <div id="ddHint" class="c-dropdown"></div>
+            </div>
+            <div class="field">
+              <label>Kart Seti Boyutu</label>
+              <div id="ddSetSize" class="c-dropdown"></div>
+            </div>
+            <div class="field">
+              <label><span>Perde Oranı</span><span id="pitchLbl">1.00x</span></label>
+              <input id="pitchRange" type="range" min="0.60" max="1.60" step="0.05" value="1.00" />
+            </div>
+            <div class="field">
+              <label><span>Uyaran Süresi</span><span id="durLbl">1200 ms</span></label>
+              <input id="durRange" type="range" min="500" max="2800" step="100" value="1200" />
+            </div>
+            <div class="field">
+              <label><span>SNR Gürültü Oranı</span><span id="snrLbl">+12 dB</span></label>
+              <input id="snrRange" type="range" min="-6" max="18" step="3" value="12" />
+            </div>
+            <div class="btn-row">
+              <button id="previewSoundBtn" class="btn" type="button">Bu Cihazda Dinle</button>
+              <button id="sendStimBtn" class="btn primary" type="button">Tablete Uyaran Gönder</button>
+              <button id="sendRewardBtn" class="btn ok" type="button">Ödül Gönder</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Canlı PCM Osiloskop ve Adaptif 2-Down / 1-Up Akışı</h3>
+            <canvas id="therapistOsc" class="osc-canvas"></canvas>
+            <div class="kpi-grid" style="margin:12px 0;">
+              <div class="kpi-box"><div class="kpi-label">Deneme</div><div id="kpiTrials" class="kpi-val">0</div></div>
+              <div class="kpi-box"><div class="kpi-label">Doğruluk</div><div id="kpiAcc" class="kpi-val">—</div></div>
+              <div class="kpi-box"><div class="kpi-label">Son Tepki</div><div id="kpiRt" class="kpi-val">—</div></div>
+              <div class="kpi-box"><div class="kpi-label">Önerilen SNR</div><div id="kpiSnr" class="kpi-val">+12 dB</div></div>
+            </div>
+            <div id="trialLog" class="log-list"></div>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <!-- 3. MEDYA VE ANNE-BABA SESI -->
+      <section id="view-media" class="view">
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Anne-Baba / Terapist Sesi Kaydı</h3>
+            <div class="field">
+              <label for="recLabel">Kayıt Etiketi</label>
+              <input id="recLabel" class="text-input" placeholder="Anne - Su İster Misin?" />
+            </div>
+            <div class="field">
+              <label for="recSpeaker">Konuşmacı (Anne / Baba / Terapist)</label>
+              <input id="recSpeaker" class="text-input" placeholder="Anne" />
+            </div>
+            <div class="ai-note" style="margin-bottom:10px; display:flex; justify-content:space-between;">
+              <span id="recStatus">Kayıt hazır</span>
+              <span id="recTimer" style="font-variant-numeric:tabular-nums;">00:00</span>
+            </div>
+            <div class="btn-row">
+              <button id="recStartBtn" class="btn primary" type="button">Kaydı Başlat</button>
+              <button id="recStopBtn" class="btn danger" type="button" disabled>Durdur</button>
+              <button id="recPlayBtn" class="btn" type="button" disabled>Dinle</button>
+              <button id="recSaveBtn" class="btn ok" type="button" disabled>Arşive Kaydet</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2. Özel Ses (.mp3/.wav/.webm), Görsel ve Ödül Videosu</h3>
+            <div class="field">
+              <label for="upLabel">Uyaran Adı</label>
+              <input id="upLabel" class="text-input" placeholder="Mutfak Mikseri" />
+            </div>
+            <div class="field">
+              <label>Kategori</label>
+              <div id="ddUploadCat" class="c-dropdown"></div>
+            </div>
+            <div class="field"><label for="upAudio">Ses Dosyası (Zorunlu)</label><input id="upAudio" class="text-input" type="file" accept=".mp3,.wav,.webm,.ogg,.m4a,audio/*" /></div>
+            <div class="field"><label for="upImage">Kart Görseli (Opsiyonel)</label><input id="upImage" class="text-input" type="file" accept=".png,.jpg,.jpeg,.webp,image/*" /></div>
+            <div class="field"><label for="upVideo">Ödül Videosu (Opsiyonel)</label><input id="upVideo" class="text-input" type="file" accept=".mp4,.webm,video/*" /></div>
+            <button id="uploadMediaBtn" class="btn primary" type="button">Sunucuya Yükle</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>3. Yüklü Aile Kayıtları ve Özel Medya Arşivi</h3>
+          <div id="mediaLibraryList" class="log-list"></div>
+        </div>
+      </section>
+
+      <!-- 4. KARTUS 2: KLINIK CIHAZ MASASI -->
+      <section id="view-k2" class="view"><div id="k2MountPoint"></div></section>
+
+      <!-- 5. KARTUS 3: KAMERA GOZLEM & VRA -->
+      <section id="view-k3" class="view"><div id="k3MountPoint"></div></section>
+
+      <!-- 6. KARTUS 4: PASIF AKUSTIK MERCEK AR-GE -->
+      <section id="view-k4" class="view"><div id="k4MountPoint"></div></section>
+
+      <!-- 7. KARTUS 5: RAPOR, BEP, EV ODEVI & ODY372 -->
+      <section id="view-report" class="view">
+        <div class="card">
+          <h3>Aktif Oturum Hızlı İşlemleri</h3>
+          <div id="summaryBox" class="ai-note" style="margin-bottom:10px;">Aktif oturum başlatıldığında özet burada görünür.</div>
+          <div class="btn-row">
+            <button id="refreshSummaryBtn" class="btn" type="button">Özeti Yenile</button>
+            <button id="downloadCsvBtn" class="btn primary" type="button">Tek Oturum CSV İndir</button>
+            <button id="endSessionBtn" class="btn danger" type="button">Oturumu Bitir</button>
+          </div>
+        </div>
+        <div id="k5MountPoint"></div>
+      </section>
+
+      <!-- 8. KARTUS 6: YEREL KASA & TAKSIT (Yalniz Ticari Modda) -->
+      
+      <section id="view-k6" class="view"><div id="k6MountPoint"></div></section>
+      <!-- 9. MERKEZI ADMIN KONSOLU -->
+      <section id="view-admin" class="view">
+        <div class="card admin-embed-shell">
+          <div class="admin-embed-bar">
+            <div>
+              <strong style="font-size:17px; font-weight:600;">Sudeloji &amp; NexTR Merkezi Admin Konsolu</strong>
+              <div style="font-size:13.5px; color:var(--muted);">Üyeler, yetkinlik onayları, tek HES lisans QR üretimi, yerel kasa ve Google Drive eşitleme</div>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="reloadAdminFrameBtn" class="btn">Admin Ekranını Yenile</button>
+              <a class="btn primary" href="/admin" target="_blank" rel="noopener">Tam Ekran /admin Aç</a>
+            </div>
+          </div>
+          <iframe id="adminConsoleFrame" class="admin-iframe" data-src="/admin" title="Sudeloji Admin Konsolu"></iframe>
+        </div>
+      </section>
+      
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-view="setup" type="button">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><path d="M13 16h7m-3.5-3.5v7"/></svg>
+        <span>Oda &amp; Kurulum</span>
+      </button>
+      <button class="nav-btn" data-view="control" data-cart="K1" type="button">
+        <svg viewBox="0 0 24 24"><path d="M4 12h3l2-6 4 12 3-8 2 2h2"/></svg>
+        <span>K1 Rehabilitasyon</span>
+      </button>
+      <button class="nav-btn" data-view="media" type="button">
+        <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/></svg>
+        <span>Aile Sesi</span>
+      </button>
+      <button class="nav-btn" data-view="k2" data-cart="K2" type="button">
+        <svg viewBox="0 0 24 24"><path d="M4 18V6m0 12h16M7 13l4-4 4 3 4-5"/></svg>
+        <span>K2 Cihazlar</span>
+      </button>
+      <button class="nav-btn" data-view="k3" data-cart="K3" type="button">
+        <svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.8"/></svg>
+        <span>K3 Gözlem</span>
+      </button>
+      <button class="nav-btn" data-view="k4" data-cart="K4" type="button">
+        <svg viewBox="0 0 24 24"><path d="M3 17c3-1 5-10 9-10s5 7 9 6"/><path d="M3 20h18"/></svg>
+        <span>K4 Mercek</span>
+      </button>
+      <button class="nav-btn" data-view="report" data-cart="K5" type="button">
+        <svg viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M9 9h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+        <span>K5 Akademik</span>
+      </button>
+      
+      <button class="nav-btn" data-view="k6" data-cart="K6" type="button">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+        <span>K6 Kasa</span>
+      </button>
+      <button class="nav-btn role-hidden" data-view="admin" type="button">
+        <svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/><path d="M9.5 12.2l1.8 1.8 3.5-3.8"/></svg>
+        <span>Admin</span>
+      </button>
+      
+    </nav>
+  </div>
+
+  <div id="qrModal" class="qr-modal-backdrop" aria-hidden="true">
+    <div class="qr-modal-card">
+      <div style="font-size:13px; color:var(--muted);">Tabletin kamerasıyla okutun</div>
+      <div id="qrModalStage" class="qr-modal-stage"></div>
+      <div id="qrModalCode" style="font-size:24px; letter-spacing:5px; margin-bottom:6px;">----</div>
+      <div id="qrModalUrl" style="font-size:12px; color:var(--muted); word-break:break-all;"></div>
+    </div>
+  </div>
+  <script src="/static/js/core/sud_calibration_bridge.js?v=v72"></script>
+
+  <script src="/static/js/core/dsp_bus.js?v=v21"></script>
+  <script src="/static/js/core/ws_client.js"></script>
+  <script src="/static/js/core/qr_svg.js"></script>
+  <script src="/static/js/core/license_ui.js"></script>
+  <script src="/static/js/core/feedback_ui.js"></script>
+  <script src="/static/js/core/device_sim_3d.js"></script>
+  <script src="/static/js/core/role_gate_ui.js"></script>
+  <script src="/static/js/core/holo_seal_s.js?v=logo9"></script>
+  <script src="/static/js/core/shell_maestro.js?v=v56"></script>
+  <script src="/static/js/core/sud_k1_icon_styles.js?v=v66" defer></script>
+  <script src="/static/js/cartridges/k1_child_studio.js?v=v66" defer></script>
+  <script src="/static/js/core/sud_k1_games_holo.js?v=v67" defer></script>
+  <script src="/static/js/cartridges/k2_clinical.js?v=v20" defer></script>
+  <script src="/static/js/cartridges/k3_biometrics.js" defer></script>
+  <script src="/static/js/cartridges/k4_acoustic_rd.js" defer></script>
+  <script src="/static/js/cartridges/k5_academic.js" defer></script>
+  
+  <script src="/static/js/cartridges/k6_kasa.js" defer></script>
+  
+
+  <script>
+  window.addEventListener("DOMContentLoaded", () => {
+    "use strict";
+
+    const APP_MODE = document.body.dataset.appMode || "commercial";
+    const dsp = new window.SudelojiDSPBus();
+    const recorder = new window.SudelojiVoiceRecorder();
+    let wsClient = null;
+    let splWatchdog = null;
+    let customMediaItems = [];
+    let recordedDraft = null;
+    let recInterval = null;
+    let recSeconds = 0;
+
+    const state = {
+      sessionId: null,
+      roomCode: null,
+      kioskUrl: "",
+      role: "student",
+      deviceType: "normal",
+      targetStimulus: "kapi_zili",
+      hintLevel: 2,
+      setSize: 2,
+      uploadCategory: "ev_ici",
+      vibrate: true,
+      lastTrialId: null,
+      trialsCount: 0,
+      correctCount: 0,
+    };
+
+    function flashVal(el, text) {
+      if (!el || el.textContent === text) return;
+      el.textContent = text;
+      el.classList.remove("val-flash");
+      void el.offsetWidth;
+      el.classList.add("val-flash");
+      window.setTimeout(() => el.classList.remove("val-flash"), 500);
+    }
+
+    function createDropdown(hostId, items, initialVal, onChange) {
+      const host = document.getElementById(hostId);
+      if (!host) return;
+      let current = items.find((i) => i.value === initialVal) || items[0];
+      host.innerHTML = `
+        <button type="button" class="c-dd-trigger">
+          <span class="c-dd-text">${current ? current.label : "Seçiniz"}</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="c-dd-menu"></div>
+      `;
+      const trig = host.querySelector(".c-dd-trigger");
+      const textEl = host.querySelector(".c-dd-text");
+      const menu = host.querySelector(".c-dd-menu");
+
+      function render() {
+        menu.innerHTML = "";
+        items.forEach((it) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "c-dd-item" + (current && it.value === current.value ? " selected" : "");
+          b.innerHTML = `<span>${it.label}</span><span style="color:var(--muted);font-size:11px;">${it.meta || ""}</span>`;
+          b.addEventListener("click", (e) => {
+            e.stopPropagation();
+            current = it;
+            textEl.textContent = it.label;
+            host.classList.remove("open");
+            render();
+            onChange(it.value, it);
+          });
+          menu.appendChild(b);
+        });
+      }
+      trig.addEventListener("click", (e) => {
+        e.stopPropagation();
+        document.querySelectorAll(".c-dropdown.open").forEach((d) => { if (d !== host) d.classList.remove("open"); });
+        host.classList.toggle("open");
+      });
+      render();
+    }
+    document.addEventListener("click", () => document.querySelectorAll(".c-dropdown.open").forEach((d) => d.classList.remove("open")));
+
+    // 3 Tema
+    const savedTheme = localStorage.getItem("sudeloji_theme") || "panel";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    document.querySelectorAll("#themeSeg button").forEach((b) => {
+      b.classList.toggle("active", b.dataset.th === savedTheme);
+      b.addEventListener("click", () => {
+        document.documentElement.setAttribute("data-theme", b.dataset.th);
+        localStorage.setItem("sudeloji_theme", b.dataset.th);
+        document.querySelectorAll("#themeSeg button").forEach((x) => x.classList.toggle("active", x === b));
+        window.dispatchEvent(new CustomEvent("sudeloji:theme-changed", { detail: { theme: b.dataset.th } }));
+      });
+    });
+
+    // Ozel Acilir Menuler
+    createDropdown("ddRole", [
+      { value: "student", label: "Öğrenci (Ödev / Klinik Staj)", meta: "K1, K2, K5" },
+      { value: "expert", label: "Uzman Odyolog (Klinik)", meta: "Tam Yetki" },
+      { value: "parent", label: "Ebeveyn (Ev Takip)", meta: "Sade Ev Modu" },
+    ], "student", (v) => { state.role = v; });
+
+    createDropdown("ddDevice", [
+      { value: "normal", label: "Normal İşitme / Eğitim" },
+      { value: "isitme_cihazi", label: "İşitme Cihazı" },
+      { value: "koklear_implant", label: "Koklear İmplant" },
+      { value: "pasif_mercek", label: "Pasif Akustik Mercek (2026/018596)" },
+    ], "normal", (v) => { state.deviceType = v; });
+
+    createDropdown("ddHint", [
+      { value: 1, label: "Kademe 1 — Tam Destek (Kart + Çizgi)" },
+      { value: 2, label: "Kademe 2 — İşitsel Sandviç (Önce Ses)" },
+      { value: 3, label: "Kademe 3 — Yalın İşitsel" },
+      { value: 4, label: "Kademe 4 — Saf Test (Ödülsüz)" },
+    ], 2, (v) => { state.hintLevel = Number(v); });
+
+    createDropdown("ddSetSize", [
+      { value: 2, label: "2 Kart (Ayırt Etme)" },
+      { value: 4, label: "4 Kart (Kapalı Set Tanıma)" },
+    ], 2, (v) => { state.setSize = Number(v); });
+
+    createDropdown("ddUploadCat", [
+      { value: "ev_ici", label: "Ev İçi Sesler" },
+      { value: "dis_ortam", label: "Dış Ortam Sesleri" },
+      { value: "minimal_ciftler", label: "Minimal Çiftler" },
+      { value: "aile_kayit", label: "Aile / Terapist Sesi" },
+    ], "ev_ici", (v) => { state.uploadCategory = v; });
+
+    function syncHeaderBadges() {
+      const aud = (document.getElementById("audiologistName")?.value || "Ody. Öğr. Sude CENĞİZ").trim();
+      const pat = (document.getElementById("patientLabel")?.value || "").trim();
+      const code = (document.getElementById("caseCode")?.value || "VK-2026-001").trim().toUpperCase();
+      const patDisplay = pat ? `${pat} (${code})` : code;
+      const hA = document.getElementById("hdrAudiologist"); if (hA) hA.textContent = aud;
+      const hP = document.getElementById("hdrPatient"); if (hP) hP.textContent = patDisplay;
+      document.querySelectorAll(".card > h3").forEach((h3) => {
+        let badge = h3.querySelector(".card-badge-pair");
+        if (!badge) { badge = document.createElement("span"); badge.className = "card-badge-pair"; h3.appendChild(badge); }
+        badge.textContent = `${aud} · ${patDisplay}`;
+      });
+    }
+    ["audiologistName", "patientLabel", "caseCode"].forEach((id) => {
+      const el = document.getElementById(id); if (el) el.addEventListener("input", syncHeaderBadges);
+    });
+    window.setTimeout(syncHeaderBadges, 250);
+
+    if (window.SudelojiChildStudio && document.getElementById("childStudioMount")) {
+      new window.SudelojiChildStudio({
+        dsp,
+        getSessionId: () => state.sessionId,
+        getPatientLabel: () => (document.getElementById("patientLabel")?.value || "Arkadaşım").trim(),
+      }).mount(document.getElementById("childStudioMount"));
+    }
+
+    // Kartus Ornekleri (Paket 4B ile yuklenir)
+    let k2 = null, k3 = null, k4 = null, k5 = null, k6 = null;
+    if (window.SudelojiK2Clinical) {
+      k2 = new window.SudelojiK2Clinical({ dsp, getSessionId: () => state.sessionId, getCustomMedia: () => customMediaItems });
+      k2.mount(document.getElementById("k2MountPoint"));
+    }
+    if (window.SudelojiK3Biometrics) {
+      k3 = new window.SudelojiK3Biometrics({ dsp, getSessionId: () => state.sessionId, getLastTrialId: () => state.lastTrialId, getWsClient: () => wsClient });
+      k3.mount(document.getElementById("k3MountPoint"));
+    }
+    if (window.SudelojiK4AcousticRD) {
+      k4 = new window.SudelojiK4AcousticRD({ dsp, getSessionId: () => state.sessionId, getCustomMedia: () => customMediaItems });
+      k4.mount(document.getElementById("k4MountPoint"));
+    }
+    if (window.SudelojiK5Academic) {
+      k5 = new window.SudelojiK5Academic({ getActiveCaseCode: () => document.getElementById("caseCode").value.trim().toUpperCase(), getActiveSessionId: () => state.sessionId });
+      k5.mount(document.getElementById("k5MountPoint"));
+    }
+    if (APP_MODE !== "academic" && window.SudelojiK6Kasa && document.getElementById("k6MountPoint")) {
+      k6 = new window.SudelojiK6Kasa({ getActiveCaseCode: () => document.getElementById("caseCode").value.trim().toUpperCase(), getActiveSessionId: () => state.sessionId });
+      k6.mount(document.getElementById("k6MountPoint"));
+    }
+
+    // Lisans & Yedek/Yorum Modallari
+    const trigHost = document.getElementById("topModalTriggers");
+    const licUI = new window.SudelojiLicenseUI({
+      onStatusChange: (st) => {
+        document.querySelectorAll(".nav-btn[data-cart]").forEach((btn) => {
+          const c = btn.dataset.cart;
+          if (c === "K6") { const k6Ok = !["vault", "revoked_transferred", "seat_released", "clock_error"].includes(st.status) && st.account_type !== "parent"; btn.classList.toggle("locked", !k6Ok); return; }
+          const allowed = (st.cartridges || []).includes(c) || st.status === "trial_full";
+          btn.classList.toggle("locked", !allowed);
+        });
+      },
+    });
+    licUI.mount(trigHost);
+
+    const fbUI = new window.SudelojiFeedbackAndToolsUI({ getRole: () => state.role });
+    fbUI.mount(trigHost);
+
+    // Sekme Gecisleri
+    function switchView(name) {
+      document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${name}`));
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === name));
+      if (name === "k2" && k2) { k2.refreshMediaSources(); k2.syncAudiogramsFromServer(); }
+      if (name === "k4" && k4) { k4.refreshMediaSources(); k4.syncAudiogramsFromServer(); }
+      if (name === "report") { if (state.sessionId) loadSummary(); if (k5) k5.refreshAll(); }
+      if (name === "k6" && k6) k6.refresh();
+      if (name === "admin") {
+        const af = document.getElementById("adminConsoleFrame");
+        if (af && !af.getAttribute("src")) af.setAttribute("src", af.dataset.src || "/admin");
+      }
+      if (window.SudelojiDeviceSim3D) window.SudelojiDeviceSim3D.scanAndUpgrade();
+      window.dispatchEvent(new CustomEvent("sudeloji:view-changed", { detail: { view: name } }));
+    }
+    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => { if (b.classList.contains("locked")) { licUI.open(); return; } switchView(b.dataset.view); }));
+    document.querySelectorAll("#k1ModeBar [data-k1-sub]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sub = btn.dataset.k1Sub;
+        document.querySelectorAll("#k1ModeBar [data-k1-sub]").forEach((b) => b.classList.toggle("active", b === btn));
+        document.getElementById("k1ChildPanel")?.classList.toggle("active", sub === "child");
+        document.getElementById("k1DspPanel")?.classList.toggle("active", sub === "dsp");
+        if (sub === "dsp" && window.SudelojiDeviceSim3D) window.SudelojiDeviceSim3D.scanAndUpgrade();
+      });
+    });
+    document.getElementById("reloadAdminFrameBtn")?.addEventListener("click", () => {
+      const af = document.getElementById("adminConsoleFrame");
+      if (af) af.setAttribute("src", "/admin?t=" + Date.now());
+    });
+    if (window.SudelojiDeviceSim3D) window.SudelojiDeviceSim3D.init();
+    if (window.SudelojiRoleGateUI) {
+      new window.SudelojiRoleGateUI({
+        appMode: APP_MODE,
+        onApplyRole: (r) => { state.role = r === "admin" ? "expert" : r; },
+        onSwitchView: (v) => switchView(v),
+        onUserRecognized: (m) => {
+          const audIn = document.getElementById("audiologistName");
+          if (audIn && m && m.full_name) { audIn.value = m.full_name; syncHeaderBadges(); }
+        },
+      }).mount();
+    }
+    if (window.SudelojiShellMaestro) {
+      new window.SudelojiShellMaestro({
+        dsp,
+        switchView: (v) => switchView(v),
+        getActiveView: () => (document.querySelector(".view.active")?.id || "view-setup").replace("view-", ""),
+        getRole: () => document.body.getAttribute("data-active-role") || state.role,
+        setTheme: (th) => { const b = document.querySelector('#themeSeg button[data-th="' + th + '"]'); if (b) b.click(); },
+      }).init();
+    }
+
+    dsp.attachOscilloscope(document.getElementById("therapistOsc"));
+
+    // Medya Katalogu
+    function getAllStimuli() { return [...customMediaItems, ...window.SUDELOJI_STIMULI]; }
+    function findStimulus(id) { return getAllStimuli().find((s) => s.id === id) || window.SUDELOJI_STIMULI[0]; }
+
+    function refreshTargetDropdown() {
+      const list = getAllStimuli().map((s) => ({ value: s.id, label: s.label, meta: s.audio_url ? `${s.group} · Kayıt` : s.group }));
+      if (!list.some((x) => x.value === state.targetStimulus)) state.targetStimulus = list[0].value;
+      createDropdown("ddTarget", list, state.targetStimulus, (v) => { state.targetStimulus = v; });
+    }
+
+    async function loadMediaLibrary() {
+      const resp = await fetch("/api/media");
+      if (!resp.ok) return;
+      customMediaItems = (await resp.json()).items || [];
+      refreshTargetDropdown();
+      if (k2) k2.refreshMediaSources();
+      if (k4) k4.refreshMediaSources();
+
+      const host = document.getElementById("mediaLibraryList");
+      if (!customMediaItems.length) {
+        host.innerHTML = '<div class="log-item"><span>Henüz özel ses veya aile kaydı eklenmedi.</span></div>';
+        return;
+      }
+      host.innerHTML = "";
+      customMediaItems.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "log-item";
+        row.innerHTML = `
+          <div><div>${item.label}</div><div style="font-size:11px;color:var(--muted);">${item.group}${item.speaker_tag ? " · " + item.speaker_tag : ""}</div></div>
+          <div class="btn-row">
+            <button type="button" class="btn" data-a="play">Dinle</button>
+            <button type="button" class="btn" data-a="use">Hedef Seç</button>
+            <button type="button" class="btn danger" data-a="del">Sil</button>
+          </div>
+        `;
+        row.querySelector('[data-a="play"]').addEventListener("click", () => dsp.playStimulus({ audio_url: item.audio_url, snr_db: 18 }));
+        row.querySelector('[data-a="use"]').addEventListener("click", () => { state.targetStimulus = item.id; refreshTargetDropdown(); switchView("control"); });
+        row.querySelector('[data-a="del"]').addEventListener("click", async () => {
+          await fetch(`/api/media/${encodeURIComponent(item.id)}`, { method: "DELETE" });
+          await loadMediaLibrary();
+        });
+        host.appendChild(row);
+      });
+    }
+
+    // Surgu Etiketleri
+    const pitchRange = document.getElementById("pitchRange");
+    const durRange = document.getElementById("durRange");
+    const snrRange = document.getElementById("snrRange");
+    pitchRange.addEventListener("input", () => { document.getElementById("pitchLbl").textContent = `${Number(pitchRange.value).toFixed(2)}x`; });
+    durRange.addEventListener("input", () => { document.getElementById("durLbl").textContent = `${durRange.value} ms`; });
+    snrRange.addEventListener("input", () => {
+      const v = Number(snrRange.value);
+      document.getElementById("snrLbl").textContent = v >= 18 ? "Sessiz (+18 dB)" : `${v >= 0 ? "+" : ""}${v} dB`;
+    });
+
+    // Oturum + Oda + QR Acilisi
+    const qrBox = document.getElementById("kioskQrBox");
+    const qrModal = document.getElementById("qrModal");
+    qrBox.addEventListener("click", () => { if (state.kioskUrl) qrModal.classList.add("open"); });
+    document.getElementById("zoomQrBtn").addEventListener("click", () => { if (state.kioskUrl) qrModal.classList.add("open"); });
+    qrModal.addEventListener("click", (e) => { if (e.target === qrModal) qrModal.classList.remove("open"); });
+
+    document.getElementById("startSessionBtn").addEventListener("click", async () => {
+      const code = document.getElementById("caseCode").value.trim().toUpperCase();
+      const msgEl = document.getElementById("setupMsg");
+      await fetch("/api/cases", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ case_code: code, device_type: state.deviceType }) });
+
+      const sResp = await fetch("/api/sessions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ case_code: code, role: state.role, cartridge_id: "K1" }),
+      });
+      const sData = await sResp.json();
+      if (!sResp.ok) { msgEl.textContent = sData.error || "Oturum açılamadı."; return; }
+      state.sessionId = sData.session_id;
+      state.trialsCount = 0; state.correctCount = 0;
+
+      const rResp = await fetch("/api/rooms", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session_id: state.sessionId, case_code: code }),
+      });
+      const rData = await rResp.json();
+      state.roomCode = rData.room_code;
+      state.kioskUrl = rData.kiosk_url;
+
+      document.getElementById("roomCodeBox").textContent = state.roomCode;
+      document.getElementById("kioskUrlBox").value = state.kioskUrl;
+      document.getElementById("zoomQrBtn").disabled = false;
+      window.SudelojiQR.mount(qrBox, state.kioskUrl);
+      window.SudelojiQR.mount(document.getElementById("qrModalStage"), state.kioskUrl);
+      document.getElementById("qrModalCode").textContent = state.roomCode;
+      document.getElementById("qrModalUrl").textContent = state.kioskUrl;
+      msgEl.textContent = `Aktif oturum: ${state.sessionId} · Oda ${state.roomCode}`;
+
+      if (wsClient) wsClient.close();
+      wsClient = new window.SudelojiWSClient(state.roomCode, "therapist", {
+        onMessage: (msg) => {
+          if (msg.type === "room_state") {
+            document.getElementById("kioskLed").className = "led " + (msg.kiosk_online ? "ok" : "warn");
+            document.getElementById("kioskConnText").textContent = msg.kiosk_online ? "Çocuk tableti çevrimiçi" : "Tablet bekleniyor...";
+          } else if (msg.type === "child_response") {
+            state.lastTrialId = msg.trial_id || state.lastTrialId;
+            state.trialsCount += 1;
+            if (msg.is_correct) state.correctCount += 1;
+            flashVal(document.getElementById("kpiTrials"), String(state.trialsCount));
+            flashVal(document.getElementById("kpiAcc"), `%${Math.round((state.correctCount / state.trialsCount) * 100)}`);
+            flashVal(document.getElementById("kpiRt"), msg.rt_ms ? `${msg.rt_ms} ms` : "—");
+            flashVal(document.getElementById("kpiSnr"), `${msg.suggested_snr_db >= 0 ? "+" : ""}${msg.suggested_snr_db} dB`);
+            snrRange.value = String(msg.suggested_snr_db);
+            document.getElementById("snrLbl").textContent = `${msg.suggested_snr_db >= 0 ? "+" : ""}${msg.suggested_snr_db} dB`;
+
+            const log = document.getElementById("trialLog");
+            const item = document.createElement("div");
+            item.className = "log-item";
+            item.innerHTML = `<span>${msg.target_stimulus} → ${msg.selected_stimulus}</span><span style="color:${msg.is_correct ? "var(--ok)" : "var(--danger)"}">${msg.is_correct ? "Doğru" : "Hata"} · ${msg.rt_ms || "—"} ms</span>`;
+            log.prepend(item);
+            if (k3) k3.ingestTrialResult(msg);
+          }
+        },
+      });
+      wsClient.connect();
+    });
+
+    document.getElementById("copyKioskBtn").addEventListener("click", async () => {
+      if (state.kioskUrl) await navigator.clipboard.writeText(state.kioskUrl);
+    });
+    document.getElementById("openKioskTabBtn").addEventListener("click", () => {
+      window.open(state.roomCode ? `/kiosk?room=${state.roomCode}` : "/kiosk", "_blank");
+    });
+
+    // SPL Bekcisi
+    document.getElementById("toggleSplBtn").addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      const badge = document.getElementById("splBadge");
+      if (splWatchdog) {
+        splWatchdog.stop(); splWatchdog = null;
+        btn.textContent = "Ortam SPL Bekçisini Aç"; badge.textContent = "SPL: Kapalı";
+        window.dispatchEvent(new CustomEvent("sudeloji:spl-reading", { detail: { db: null, active: false } }));
+        return;
+      }
+      try {
+        splWatchdog = new window.SudelojiSPLWatchdog((dbVal) => {
+          badge.textContent = `SPL: ${dbVal} dBA`;
+          window.dispatchEvent(new CustomEvent("sudeloji:spl-reading", { detail: { db: dbVal, active: true } }));
+          if (wsClient) wsClient.send({ type: "spl_alert", room_spl_db: dbVal });
+        });
+        await splWatchdog.start();
+        btn.textContent = "SPL Bekçisini Durdur";
+      } catch {
+        splWatchdog = null;
+        badge.textContent = "SPL: İzin Yok";
+      }
+    });
+
+    function buildStimulusPayload() {
+      const catalog = getAllStimuli();
+      const targetMeta = findStimulus(state.targetStimulus);
+      const pool = catalog.filter((s) => s.id !== targetMeta.id).sort(() => Math.random() - 0.5);
+      const distractors = pool.slice(0, state.setSize - 1).map((s) => s.id);
+      const cards = [targetMeta.id, ...distractors].sort(() => Math.random() - 0.5);
+      const cardsMeta = {};
+      cards.forEach((id) => {
+        const m = findStimulus(id);
+        cardsMeta[id] = { id: m.id, label: m.label, icon: m.icon || "wave", audio_url: m.audio_url || null, image_url: m.image_url || null, video_url: m.video_url || null };
+      });
+      return {
+        type: "stimulus_play",
+        task_type: state.setSize === 2 ? "discrimination" : "recognition",
+        target_stimulus: targetMeta.id,
+        audio_url: targetMeta.audio_url || null,
+        distractors,
+        cards,
+        cards_meta: cardsMeta,
+        pitch_ratio: Number(pitchRange.value),
+        duration_ms: Number(durRange.value),
+        snr_db: Number(snrRange.value),
+        hint_level: state.hintLevel,
+        vibrate: state.vibrate && state.hintLevel < 4,
+      };
+    }
+
+    document.getElementById("previewSoundBtn").addEventListener("click", () => dsp.playStimulus(buildStimulusPayload()));
+    document.getElementById("sendStimBtn").addEventListener("click", () => {
+      if (!wsClient) { alert("Önce Oda & Kurulum sekmesinden oturum açın."); return; }
+      wsClient.send(buildStimulusPayload());
+    });
+    document.getElementById("sendRewardBtn").addEventListener("click", () => {
+      if (!wsClient) return;
+      const t = findStimulus(state.targetStimulus);
+      wsClient.send({ type: "reward_trigger", label: "Harika Dinledin", video_url: t.video_url || null, vibrate: true });
+    });
+
+    // Aile Sesi Kayit & Yukleme
+    const recStart = document.getElementById("recStartBtn");
+    const recStop = document.getElementById("recStopBtn");
+    const recPlay = document.getElementById("recPlayBtn");
+    const recSave = document.getElementById("recSaveBtn");
+    recStart.addEventListener("click", async () => {
+      try {
+        await recorder.start();
+        recordedDraft = null; recSeconds = 0;
+        document.getElementById("recTimer").textContent = "00:00";
+        document.getElementById("recStatus").textContent = "Kayıt sürüyor...";
+        recStart.disabled = true; recStop.disabled = false; recPlay.disabled = true; recSave.disabled = true;
+        recInterval = window.setInterval(() => {
+          recSeconds += 1;
+          document.getElementById("recTimer").textContent = `${String(Math.floor(recSeconds / 60)).padStart(2, "0")}:${String(recSeconds % 60).padStart(2, "0")}`;
+        }, 1000);
+      } catch { document.getElementById("recStatus").textContent = "Mikrofon izni alınamadı."; }
+    });
+    recStop.addEventListener("click", async () => {
+      if (recInterval) { window.clearInterval(recInterval); recInterval = null; }
+      recordedDraft = await recorder.stop();
+      recStart.disabled = false; recStop.disabled = true; recPlay.disabled = false; recSave.disabled = false;
+      document.getElementById("recStatus").textContent = `Kayıt hazır (${(recordedDraft.durationMs / 1000).toFixed(1)} sn)`;
+    });
+    recPlay.addEventListener("click", () => {
+      if (!recordedDraft) return;
+      const u = URL.createObjectURL(recordedDraft.blob);
+      const a = new Audio(u);
+      a.addEventListener("ended", () => URL.revokeObjectURL(u), { once: true });
+      a.play();
+    });
+    recSave.addEventListener("click", async () => {
+      if (!recordedDraft) return;
+      const lbl = document.getElementById("recLabel").value.trim();
+      if (lbl.length < 2) { alert("En az 2 karakterlik kayıt etiketi yazın."); return; }
+      const fd = new FormData();
+      fd.append("label", lbl);
+      fd.append("category", "aile_kayit");
+      fd.append("source_type", "mic_record");
+      fd.append("speaker_tag", document.getElementById("recSpeaker").value.trim());
+      fd.append("audio", recordedDraft.blob, `aile_kayit${recordedDraft.ext}`);
+      const r = await fetch("/api/media/upload", { method: "POST", body: fd });
+      if (!r.ok) { alert("Kaydedilemedi."); return; }
+      document.getElementById("recLabel").value = ""; recordedDraft = null; recPlay.disabled = true; recSave.disabled = true;
+      await loadMediaLibrary();
+    });
+
+    document.getElementById("uploadMediaBtn").addEventListener("click", async () => {
+      const lbl = document.getElementById("upLabel").value.trim();
+      const aIn = document.getElementById("upAudio");
+      if (lbl.length < 2 || !aIn.files.length) { alert("Uyaran adı ve ses dosyası zorunludur."); return; }
+      const fd = new FormData();
+      fd.append("label", lbl);
+      fd.append("category", state.uploadCategory);
+      fd.append("audio", aIn.files[0]);
+      if (document.getElementById("upImage").files.length) fd.append("image", document.getElementById("upImage").files[0]);
+      if (document.getElementById("upVideo").files.length) fd.append("video", document.getElementById("upVideo").files[0]);
+      const r = await fetch("/api/media/upload", { method: "POST", body: fd });
+      if (!r.ok) { alert("Yükleme başarısız."); return; }
+      document.getElementById("upLabel").value = ""; aIn.value = "";
+      await loadMediaLibrary();
+    });
+
+    // Ozet & CSV
+    async function loadSummary() {
+      if (!state.sessionId) return;
+      const r = await fetch(`/api/sessions/${encodeURIComponent(state.sessionId)}/summary`);
+      if (!r.ok) return;
+      const d = await r.json();
+      document.getElementById("summaryBox").textContent =
+        `${d.session_id} (${d.case_code}) · Deneme: ${d.total_trials} · Doğruluk: ${d.accuracy_pct !== null ? "%" + d.accuracy_pct : "—"} · Ort. RT: ${d.mean_rt_ms || "—"} ms`;
+    }
+    document.getElementById("refreshSummaryBtn").addEventListener("click", loadSummary);
+    document.getElementById("downloadCsvBtn").addEventListener("click", () => {
+      if (state.sessionId) window.location.href = `/api/sessions/${encodeURIComponent(state.sessionId)}/export/csv`;
+    });
+    document.getElementById("endSessionBtn").addEventListener("click", async () => {
+      if (!state.sessionId) return;
+      await fetch(`/api/sessions/${encodeURIComponent(state.sessionId)}/end`, { method: "POST" });
+      if (wsClient) wsClient.send({ type: "session_end" });
+      await loadSummary();
+    });
+
+    loadMediaLibrary();
+  });
+  </script>
+  <script src="/static/js/core/vitrin_deeplink.js?v=v51"></script>
+  <script src="/static/js/core/sud_viewport_fit.js?v=v56"></script>
+  <script src="/static/js/core/sud_tactile_fx.js?v=v37"></script>
+  <script src="/static/js/core/sud_ac40_clinical_pro.js?v=v37"></script>
+  <script src="/static/js/core/sud_k1_picker_page.js?v=v47"></script>
+  <script src="/static/js/core/sud_ling6_rgdt_pro.js?v=v45"></script>
+  <script src="/static/js/core/sud_hood_rt60_pro.js?v=v49"></script>
+  <script src="/static/js/core/sud_speech_audio_pro.js?v=v57"></script>
+  <script src="/static/js/core/sud_snr_hl_sim_pro.js?v=v53"></script>
+  <script src="/static/js/core/sud_tinnitus_pro.js?v=v72"></script>
+  <script src="/static/js/core/sud_clinical_pro_pack.js?v=v72"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v74"></script>
+</body>
+</html>

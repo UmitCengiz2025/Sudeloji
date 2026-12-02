@@ -1,25 +1,17 @@
-const CACHE_NAME = "sudeloji-pwa-v4";
-const ASSETS = [
-  "./",
-  "./index.html",
-  "./manifest.webmanifest",
-  "./icon.svg",
-  "./js/local_api_bridge.js",
-  "./js/dsp_bus.js",
-  "./js/qr_svg.js",
-  "./js/k1_child_studio.js",
-  "./js/k2_clinical.js",
-  "./js/k3_biometrics.js",
-  "./js/k4_acoustic_pwa.js",
-  "./js/k5_academic.js",
-  "./js/k7_hub_and_cal.js",
-  "./js/onboarding_pwa.js",
-  "./js/app_pwa.js"
+/* Sudeloji PWA Service Worker — Network-First Shell Cache (KVKK Yerel) */
+const CACHE_NAME = "sudeloji-shell-v74";
+const CORE_ASSETS = [
+  "/",
+  "/manifest.webmanifest",
+  "/static/img/logo_sudeloji.png?v=logo9",
+  "/static/img/sudeloji_koklea.svg?v=logo9",
+  "/static/css/vitrin_device_sync.css?v=v56",
+  "/static/css/sud_command_lcd.css?v=v68"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS).catch(() => {})).then(() => self.skipWaiting())
   );
 });
 
@@ -32,20 +24,21 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  const url = new URL(event.request.url);
-  if (event.request.method !== "GET" || url.origin !== self.location.origin) {
-    return;
-  }
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/api/")) return;
+
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((resp) => {
-        if (resp && resp.status === 200) {
-          const clone = resp.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+    fetch(req)
+      .then((res) => {
+        if (res && res.ok && (url.pathname.startsWith("/static/") || url.pathname === "/manifest.webmanifest")) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
         }
-        return resp;
-      }).catch(() => caches.match("./index.html"));
-    })
+        return res;
+      })
+      .catch(() => caches.match(req))
   );
 });

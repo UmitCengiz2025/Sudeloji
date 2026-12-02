@@ -1,0 +1,949 @@
+/* ==========================================================================
+   SUDELOJI K1 — ALTIN ORAN (1 : 1.618) 3B HOLOGRAM KART & 6 OYUN STİLİ (v64)
+   Referans: G:\Yedekler\Logo_Archive\Logo\index_hologram_extended.html
+   - K1 tüm üst butonları Üst Panel (#sudCommandDeck) alt bölümüne taşındı
+   - Kartlar ekran boyutuna göre OTOMATİK altın oranda büyür/küçülür (bozulmaz)
+   - Büyük, net orta logo/ikon + birebir 25px hologram şerit, 50px daire pul ve 15px kare doku
+   - 3B hareket sırasında ekrandan/çerçeveden ASLA taşmaz
+   ========================================================================== */
+
+:root {
+  /* index_hologram_extended.html birebir 15x15 hologram kare deseni */
+  --k1-holo-squares-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 15 15'%3E%3Crect width='1' height='15' fill='rgba(255,255,255,0.34)'/%3E%3Crect width='15' height='1' fill='rgba(255,255,255,0.34)'/%3E%3C/svg%3E");
+  /* Kart gövdesi geometrik hologram kare/ızgara dokusu */
+  --k1-card-squares-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect width='1' height='24' fill='rgba(255,255,255,0.22)'/%3E%3Crect width='24' height='1' fill='rgba(255,255,255,0.22)'/%3E%3Crect x='2' y='2' width='9' height='9' fill='rgba(255,255,255,0.07)'/%3E%3Crect x='13' y='13' width='9' height='9' fill='rgba(255,255,255,0.07)'/%3E%3C/svg%3E");
+}
+
+/* ── K1 Ana Sarmalayıcı: Tüm üst buton çubukları Üst Panel'e taşındığı için ferah sahne ── */
+#csWrap {
+  position: relative;
+  gap: 6px !important;
+  padding: 6px 10px !important;
+  overflow: hidden !important;
+}
+
+/* K1 üst buton şeritlerini ekrandan gizle (DOM'da kalırlar, Üst Panel alt bölümünden birebir yönetilirler) */
+#csWrap > .cs-head,
+#csWrap > .cs-therapist-row,
+#csWrap > #k1GameBar {
+  display: none !important;
+}
+
+/* İnce metrik ve yönlendirme satırları */
+#csWrap .cs-metrics-bar {
+  padding: 3px 9px !important;
+  gap: 5px !important;
+  min-height: 28px;
+}
+#csWrap .cs-feedback-line {
+  padding: 4px 10px !important;
+  font-size: 11.8px !important;
+  min-height: 32px;
+}
+
+.k1-quick-chip {
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.24), rgba(99, 102, 241, 0.24));
+  color: var(--ink);
+  border-radius: 7px;
+  padding: 3px 9px;
+  font-size: 10.8px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: border-color 0.14s ease, filter 0.14s ease;
+}
+.k1-quick-chip:hover { border-color: #7dd3fc; filter: brightness(1.1); }
+.k1-quick-chip.is-lobby {
+  background: linear-gradient(135deg, #0ea5e9, #6366f1 55%, #ec4899);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+}
+
+.k1-shuffle-btn {
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.24), rgba(99, 102, 241, 0.24));
+  color: var(--ink);
+  border-radius: 7px;
+  padding: 3px 9px;
+  font-size: 10.8px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: border-color 0.14s ease, filter 0.14s ease;
+}
+.k1-shuffle-btn:hover { border-color: #7dd3fc; filter: brightness(1.1); }
+
+/* ==========================================================================
+   ALTIN ORAN (1 : 1.618) KART IZGARALARI — TAŞMASIZ GÜVENLİ KONTEYNER
+   ========================================================================== */
+#csWrap #csGrid,
+#csWrap .k1-ex-grid {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  width: 100%;
+  display: grid !important;
+  grid-template-columns: repeat(var(--k1-gcols, 4), var(--k1-card-w, 240px)) !important;
+  grid-template-rows: repeat(var(--k1-grows, 1), var(--k1-card-h, 388px)) !important;
+  gap: var(--k1-ggap, 16px) !important;
+  place-content: center center !important;
+  justify-items: center !important;
+  align-items: center !important;
+  padding: 12px 14px !important;
+  overflow: hidden !important;
+  perspective: 1200px;
+}
+
+#csWrap #csGrid.locked,
+#csWrap .k1-ex-grid.locked {
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   BİREBİR 3B HOLOGRAM KART (index_hologram_extended.html)
+   - Sabit Altın Oran (1 : 1.618)
+   - Üst/Alt 25px gökkuşağı + 15px kareli şerit
+   - Sağ üst 50px dairesel hologram mühür + 15px kareli doku
+   - Gövde kare desenli hologram + güvenli taşmasız 3B tilt
+   ========================================================================== */
+#csWrap .cs-card,
+.sud-holo-card {
+  --h-mouse-x: 50%;
+  --h-mouse-y: 50%;
+  --h-hue-rotate: 0deg;
+  --h-rx: 0deg;
+  --h-ry: 0deg;
+  --holo-c1: #162e49;
+  --holo-c2: #0d1d31;
+  --holo-accent: #38bdf8;
+  --holo-border: rgba(125, 211, 252, 0.42);
+
+  position: relative;
+  width: var(--k1-card-w, 240px) !important;
+  height: var(--k1-card-h, 388px) !important;
+  aspect-ratio: 1 / 1.6180339;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden !important;
+  border-radius: 14px !important;
+  border: 1.5px solid var(--holo-border) !important;
+  background: linear-gradient(155deg, var(--holo-c1) 0%, var(--holo-c2) 100%) !important;
+  color: #f8fafc;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  transform: perspective(1100px) rotateX(var(--h-rx)) rotateY(var(--h-ry)) translateZ(0);
+  transition: transform 0.22s cubic-bezier(0.22, 0.85, 0.32, 1), box-shadow 0.24s ease, border-color 0.18s ease, filter 0.18s ease !important;
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.34),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22) !important;
+  padding: 32px 12px 30px 12px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  will-change: transform;
+}
+
+/* Kart Gövdesi Kare/Izgara Hologram Desen Katmanı (.card-3d::before) */
+#csWrap .cs-card::before,
+.sud-holo-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--k1-card-squares-svg) repeat;
+  background-size: 24px 24px;
+  opacity: 0.42;
+  mix-blend-mode: overlay;
+  filter: hue-rotate(var(--h-hue-rotate, 0deg)) brightness(1.2) saturate(1.15);
+}
+
+/* Keskin, dağılmayan kenar çizgisi + güvenli taşmasız 3B hareket */
+#csWrap .cs-card:hover,
+.sud-holo-card:hover {
+  z-index: 6;
+  border-color: var(--holo-accent) !important;
+  transform: perspective(1100px) rotateX(var(--h-rx)) rotateY(var(--h-ry)) scale(1.012);
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.44),
+    inset 0 0 0 1.5px var(--holo-accent) !important;
+  filter: brightness(1.04);
+}
+#csWrap .cs-card:active,
+.sud-holo-card:active {
+  transform: perspective(1100px) rotateX(var(--h-rx)) rotateY(var(--h-ry)) scale(0.985) !important;
+}
+
+/* 4. Grup: Yetişkin Klinik Pro — Ciddi Hastane/Odyoloji Laboratuvarı Yüzeyi */
+#csWrap .cs-card[data-icon-style="yetiskin"],
+.sud-holo-card[data-icon-style="yetiskin"] {
+  --holo-c1: #162231 !important;
+  --holo-c2: #0c131d !important;
+  --holo-accent: #38bdf8 !important;
+  --holo-border: rgba(148, 163, 184, 0.46) !important;
+}
+#csWrap .cs-card[data-icon-style="yetiskin"] .sud-holo-strip,
+.sud-holo-card[data-icon-style="yetiskin"] .sud-holo-strip {
+  opacity: 0.78;
+}
+#csWrap .cs-card[data-icon-style="yetiskin"] .sud-holo-stamp-val,
+.sud-holo-card[data-icon-style="yetiskin"] .sud-holo-stamp-val {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+}
+
+/* 3. Grup: 8-12 Genç Modern — Şık Koyu Stüdyo Tonları */
+#csWrap .cs-card[data-icon-style="8_12"],
+.sud-holo-card[data-icon-style="8_12"] {
+  --holo-c1: #1b2442 !important;
+  --holo-c2: #10162c !important;
+  --holo-accent: #a78bfa !important;
+  --holo-border: rgba(167, 139, 250, 0.50) !important;
+}
+
+/* Kategori Renk Paletleri (index_hologram_extended.html doygun kart renkleri gibi canlı) */
+#csWrap .cs-card[data-cat="hayvan"],
+.sud-holo-card[data-cat="hayvan"] {
+  --holo-c1: #0d5c48;
+  --holo-c2: #07332a;
+  --holo-accent: #34d399;
+  --holo-border: rgba(52, 211, 153, 0.55);
+}
+#csWrap .cs-card[data-cat="ev"],
+.sud-holo-card[data-cat="ev"] {
+  --holo-c1: #283a8c;
+  --holo-c2: #162152;
+  --holo-accent: #60a5fa;
+  --holo-border: rgba(96, 165, 250, 0.55);
+}
+#csWrap .cs-card[data-cat="doga"],
+.sud-holo-card[data-cat="doga"] {
+  --holo-c1: #0e6b85;
+  --holo-c2: #083e50;
+  --holo-accent: #38bdf8;
+  --holo-border: rgba(56, 189, 248, 0.55);
+}
+#csWrap .cs-card[data-cat="muzik"],
+.sud-holo-card[data-cat="muzik"] {
+  --holo-c1: #6b21a8;
+  --holo-c2: #3b1062;
+  --holo-accent: #c084fc;
+  --holo-border: rgba(192, 132, 252, 0.58);
+}
+#csWrap .cs-card[data-cat="gunluk"],
+.sud-holo-card[data-cat="gunluk"] {
+  --holo-c1: #c2590c;
+  --holo-c2: #753107;
+  --holo-accent: #fbbf24;
+  --holo-border: rgba(251, 191, 36, 0.55);
+}
+#csWrap .cs-card[data-cat="acil"],
+.sud-holo-card[data-cat="acil"] {
+  --holo-c1: #a31b32;
+  --holo-c2: #5c0e1c;
+  --holo-accent: #fb7185;
+  --holo-border: rgba(251, 113, 133, 0.58);
+}
+
+/* Aydınlık & Pastel Temada Canlı Okunaklı Kartlar */
+[data-theme="light"] #csWrap .cs-card,
+[data-theme="pastel"] #csWrap .cs-card,
+[data-theme="light"] .sud-holo-card,
+[data-theme="pastel"] .sud-holo-card {
+  box-shadow: 0 10px 24px rgba(15, 35, 58, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+/* ── ÜST & ALT HOLOGRAM ŞERİT (.hologram-strip — Birebir 25px, Gökkuşağı + 15px Kareler) ── */
+.sud-holo-strip {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 25px;
+  overflow: hidden;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.90;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.42);
+}
+.sud-holo-strip.top {
+  top: 0;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+.sud-holo-strip.bottom {
+  bottom: 0;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+/* Gökkuşağı Işık Katmanı (index_hologram_extended.html ::after birebir) */
+.sud-holo-strip::after {
+  content: "";
+  position: absolute;
+  inset: -200%;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    400px circle at var(--h-mouse-x, 50%) var(--h-mouse-y, 50%),
+    hsl(290, 100%, 85%) 0%,
+    hsl(240, 100%, 80%) 20%,
+    hsl(180, 100%, 75%) 40%,
+    hsl(120, 100%, 75%) 60%,
+    hsl(60, 100%, 75%) 80%,
+    hsl(0, 100%, 75%) 100%,
+    transparent 120%
+  );
+  filter: hue-rotate(var(--h-hue-rotate, 0deg));
+  mix-blend-mode: color-dodge;
+  opacity: 0.95;
+}
+/* 15x15 Kare Desen Katmanı (index_hologram_extended.html ::before birebir) */
+.sud-holo-strip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--k1-holo-squares-svg) repeat;
+  background-size: 15px 15px;
+  opacity: 1;
+  mix-blend-mode: overlay;
+}
+.sud-holo-strip-txt {
+  position: relative;
+  z-index: 10;
+  font-size: clamp(7.6px, calc(var(--k1-card-w, 240px) * 0.039), 9.6px);
+  font-weight: 700;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  padding: 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* ── SAĞ ÜST DAİRESEL HOLOGRAM MÜHÜR (.hologram-label — Birebir 50x50px + 15px Kareler) ── */
+.sud-holo-stamp {
+  position: absolute;
+  top: 14px;
+  right: 12px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 5;
+  border: 2px solid rgba(255, 255, 255, 0.52);
+  background: rgba(15, 23, 42, 0.52);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36), inset 0 0 10px rgba(255, 255, 255, 0.25);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+.sud-holo-stamp::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    400px circle at var(--h-mouse-x, 50%) var(--h-mouse-y, 50%),
+    hsl(290, 100%, 85%) 0%,
+    hsl(240, 100%, 80%) 20%,
+    hsl(180, 100%, 75%) 40%,
+    hsl(120, 100%, 75%) 60%,
+    hsl(60, 100%, 75%) 80%,
+    hsl(0, 100%, 75%) 100%,
+    transparent 120%
+  );
+  filter: hue-rotate(var(--h-hue-rotate, 0deg));
+  mix-blend-mode: color-dodge;
+  opacity: 0.95;
+}
+.sud-holo-stamp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--k1-holo-squares-svg) repeat;
+  background-size: 15px 15px;
+  opacity: 1;
+  mix-blend-mode: overlay;
+}
+.sud-holo-stamp-val {
+  position: relative;
+  z-index: 10;
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.78);
+}
+
+/* Dinamik Hologram Yansıma Katmanı */
+.sud-holo-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    circle 260px at var(--h-mouse-x, 50%) var(--h-mouse-y, 50%),
+    rgba(255, 255, 255, 0.18),
+    rgba(125, 211, 252, 0.08) 45%,
+    transparent 74%
+  );
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+#csWrap .cs-card:hover .sud-holo-glare,
+.sud-holo-card:hover .sud-holo-glare {
+  opacity: 1;
+}
+
+/* ── ORTA DAİRESEL HOLOGRAM ALANI (.cs-holo-orb — Tam 1:1 Daire, Üst/Alt Şeritlerle Aynı Hologram + 15px Kareler) ── */
+#csWrap .cs-visual-box {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 auto !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+  pointer-events: none;
+}
+#csWrap .cs-visual-box.cs-holo-orb {
+  flex: 0 0 auto !important;
+  width: calc(var(--k1-card-w, 240px) * 0.74) !important;
+  height: calc(var(--k1-card-w, 240px) * 0.74) !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  padding: 10px !important;
+  border: 2px solid rgba(255, 255, 255, 0.50);
+  background: rgba(15, 23, 42, 0.46);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.36), inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+#csWrap .cs-card img,
+#csWrap .sud-holo-card img,
+#csWrap .cs-lbl,
+#csWrap .cs-sub {
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+/* Üst/Alt şeritle birebir aynı gökkuşağı ışık katmanı */
+#csWrap .cs-holo-orb::after {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    400px circle at var(--h-mouse-x, 50%) var(--h-mouse-y, 50%),
+    hsl(290, 100%, 85%) 0%,
+    hsl(240, 100%, 80%) 20%,
+    hsl(180, 100%, 75%) 40%,
+    hsl(120, 100%, 75%) 60%,
+    hsl(60, 100%, 75%) 80%,
+    hsl(0, 100%, 75%) 100%,
+    transparent 120%
+  );
+  filter: hue-rotate(var(--h-hue-rotate, 0deg));
+  mix-blend-mode: color-dodge;
+  opacity: 0.78;
+}
+/* Üst/Alt şeritle birebir aynı 15x15 kare doku */
+#csWrap .cs-holo-orb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--k1-holo-squares-svg) repeat;
+  background-size: 15px 15px;
+  opacity: 0.92;
+  mix-blend-mode: overlay;
+}
+
+#csWrap .cs-color-icon {
+  position: relative;
+  z-index: 4;
+  width: 86% !important;
+  height: 86% !important;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.42)) !important;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#csWrap .cs-color-icon.is-style-2_4 {
+  filter: saturate(1.16) contrast(1.04) drop-shadow(0 7px 12px rgba(0, 0, 0, 0.42)) !important;
+}
+#csWrap .cs-color-icon.is-style-5_7 {
+  filter: contrast(1.06) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.44)) !important;
+}
+#csWrap .cs-color-icon.is-style-yetiskin,
+#csWrap .cs-color-icon.is-style-8_12 {
+  width: 92% !important;
+  height: 92% !important;
+}
+#csWrap .cs-real-img {
+  position: relative;
+  z-index: 4;
+  width: 90% !important;
+  height: 90% !important;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.36);
+}
+#csWrap .cs-card:hover .cs-color-icon {
+  transform: scale(1.05);
+}
+#csWrap .cs-lbl {
+  position: relative;
+  z-index: 3;
+  font-size: clamp(14px, calc(var(--k1-card-w, 240px) * 0.075), 21px) !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  text-align: center;
+  line-height: 1.18;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.52);
+  margin-top: 4px;
+}
+#csWrap .cs-sub {
+  position: relative;
+  z-index: 3;
+  font-size: clamp(10.5px, calc(var(--k1-card-w, 240px) * 0.048), 13.5px) !important;
+  color: rgba(226, 232, 240, 0.88) !important;
+  text-align: center;
+  line-height: 1.15;
+}
+
+/* Keskin, Dağılmayan Durum Kenarları (playing / hit / miss) */
+#csWrap .cs-card.playing-holo,
+.sud-holo-card.playing-holo {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38), inset 0 0 0 2px #38bdf8 !important;
+}
+#csWrap .cs-card.playing-holo .cs-color-icon {
+  animation: k1HoloBounce 0.62s ease-in-out infinite alternate;
+}
+@keyframes k1HoloBounce {
+  0% { transform: scale(1.02) rotate(-3deg); }
+  100% { transform: scale(1.08) rotate(3deg); }
+}
+#csWrap .cs-card.hit,
+.sud-holo-card.hit {
+  border-color: #22c55e !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38), inset 0 0 0 2.5px #22c55e !important;
+}
+#csWrap .cs-card.miss,
+.sud-holo-card.miss {
+  border-color: #ef4444 !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38), inset 0 0 0 2.5px #ef4444 !important;
+}
+
+/* Jiroskop / Sallama Çırpılma Efekti (Taşmasız) */
+#csWrap .cs-card.holo-shake-flutter,
+.sud-holo-card.holo-shake-flutter {
+  animation: k1CardFlutter 0.62s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
+}
+@keyframes k1CardFlutter {
+  0%   { transform: perspective(1100px) rotateZ(0deg) rotateY(0deg); }
+  15%  { transform: perspective(1100px) rotateZ(-3.2deg) rotateY(-9deg) translateX(-4px); }
+  32%  { transform: perspective(1100px) rotateZ(3.0deg) rotateY(9deg) translateX(4px); }
+  50%  { transform: perspective(1100px) rotateZ(-2.2deg) rotateY(-6deg) translateX(-3px); }
+  68%  { transform: perspective(1100px) rotateZ(1.8deg) rotateY(5deg) translateX(2px); }
+  84%  { transform: perspective(1100px) rotateZ(-0.9deg) rotateY(-2deg) translateX(-1px); }
+  100% { transform: perspective(1100px) rotateZ(0deg) rotateY(0deg); }
+}
+
+/* Sürükle-Bırak Kart Sıra Değiştirme Stilleri */
+.k1-drag-grip {
+  position: absolute;
+  top: 28px;
+  left: 10px;
+  z-index: 6;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease;
+}
+#csWrap.k1-drag-mode .k1-drag-grip,
+#csWrap .cs-card:hover .k1-drag-grip,
+.sud-holo-card:hover .k1-drag-grip {
+  opacity: 0.85;
+}
+#csWrap.k1-drag-mode .cs-card,
+#csWrap.k1-drag-mode .sud-holo-card {
+  cursor: grab !important;
+}
+.k1-card-dragging {
+  opacity: 0.45 !important;
+  border-style: dashed !important;
+  cursor: grabbing !important;
+}
+.k1-card-drop-target {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.36), inset 0 0 0 2.5px #38bdf8 !important;
+}
+
+/* Sensör / Mod Küçük Durum Etiketi */
+.k1-sensor-badge {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(14, 165, 233, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  color: #7dd3fc;
+  white-space: nowrap;
+}
+[data-theme="light"] .k1-sensor-badge,
+[data-theme="pastel"] .k1-sensor-badge {
+  color: #0369a1;
+}
+
+/* ==========================================================================
+   3B HOLOGRAM OYUN & DÜNYA SEÇİM LOBİSİ (#k1HoloLobby)
+   ========================================================================== */
+#k1HoloLobby {
+  position: absolute;
+  inset: 8px;
+  z-index: 40;
+  border-radius: 14px;
+  background: rgba(11, 18, 28, 0.97);
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.75);
+  padding: 10px 12px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+#k1HoloLobby.open { display: flex !important; }
+[data-theme="light"] #k1HoloLobby,
+[data-theme="pastel"] #k1HoloLobby {
+  background: rgba(246, 250, 254, 0.98);
+  border-color: rgba(29, 91, 121, 0.38);
+}
+
+.k1-lobby-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.k1-lobby-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.k1-lobby-sec-lbl {
+  flex: 0 0 auto;
+  font-size: 10.6px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+[data-theme="light"] .k1-lobby-sec-lbl,
+[data-theme="pastel"] .k1-lobby-sec-lbl {
+  color: #1d5b79;
+}
+
+.k1-lobby-games-grid {
+  flex: 1.25 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  perspective: 1100px;
+}
+.k1-lobby-worlds-grid {
+  flex: 0.78 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+  perspective: 1100px;
+}
+
+/* Lobi kartları kendi ızgarasını temiz doldurur (ana oyun kartlarının altın oran boyutundan bağımsız) */
+#k1HoloLobby .k1-lobby-card {
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: auto !important;
+  padding: 26px 8px 24px 8px !important;
+  text-align: center;
+  gap: 4px !important;
+}
+#k1HoloLobby .k1-lobby-card .sud-holo-strip { height: 20px; }
+#k1HoloLobby .k1-lobby-card .sud-holo-stamp { width: 38px; height: 38px; top: 10px; right: 10px; }
+#k1HoloLobby .k1-lobby-card .sud-holo-stamp-val { font-size: 15px; }
+#k1HoloLobby .k1-lobby-card.selected {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.36), inset 0 0 0 2px #38bdf8 !important;
+}
+
+.k1-lc-ico {
+  font-size: clamp(24px, 3.4vh, 34px);
+  line-height: 1;
+  position: relative;
+  z-index: 2;
+}
+.k1-lc-name {
+  font-size: clamp(11.5px, 1.45vh, 14px);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.15;
+  position: relative;
+  z-index: 2;
+}
+.k1-lc-desc {
+  font-size: 10px;
+  color: rgba(226, 232, 240, 0.88);
+  line-height: 1.2;
+  position: relative;
+  z-index: 2;
+}
+
+#k1HoloLobby .k1-world-card {
+  padding: 20px 4px 18px 4px !important;
+  gap: 2px !important;
+}
+#k1HoloLobby .k1-world-card .k1-lc-ico { font-size: 22px; }
+#k1HoloLobby .k1-world-card .k1-lc-name { font-size: 10.8px; }
+#k1HoloLobby .k1-world-card .k1-lc-desc { font-size: 9.6px; font-weight: 700; }
+#k1HoloLobby .k1-world-card .sud-holo-strip { height: 16px; }
+#k1HoloLobby .k1-world-card .sud-holo-strip-txt { font-size: 7.6px; letter-spacing: 0.7px; }
+#k1HoloLobby .k1-world-card .sud-holo-stamp { display: none; }
+
+/* ==========================================================================
+   OYUN 3, 4, 5, 6 ÖZEL SAHNE ALANI (#k1ExtraStage)
+   ========================================================================== */
+#k1ExtraStage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+}
+#csWrap[data-k1-game="same_diff"] #csGrid,
+#csWrap[data-k1-game="sequence"] #csGrid,
+#csWrap[data-k1-game="snr_focus"] #csGrid,
+#csWrap[data-k1-game="rhythm_count"] #csGrid {
+  display: none !important;
+}
+#csWrap[data-k1-game="same_diff"] #k1ExtraStage,
+#csWrap[data-k1-game="sequence"] #k1ExtraStage,
+#csWrap[data-k1-game="snr_focus"] #k1ExtraStage,
+#csWrap[data-k1-game="rhythm_count"] #k1ExtraStage {
+  display: flex !important;
+}
+
+.k1-ex-toolbar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  font-size: 11.4px;
+}
+.k1-ex-pills {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.k1-ex-pill {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 7px;
+  padding: 3px 9px;
+  font-size: 10.8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.k1-ex-pill.active {
+  background: #0284c7;
+  border-color: #7dd3fc;
+  color: #ffffff;
+}
+
+.k1-sd-slots {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.k1-sound-orb {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  font-size: 11.6px;
+  font-weight: 800;
+  color: var(--ink);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.k1-sound-orb.speaking {
+  border-color: #38bdf8;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.48);
+  transform: scale(1.05);
+  color: #38bdf8;
+}
+
+.k1-big-choice-ico {
+  font-size: clamp(56px, calc(var(--k1-card-w, 240px) * 0.36), 108px);
+  line-height: 1;
+  color: #ffffff;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.42));
+}
+.k1-big-choice-title {
+  font-size: clamp(18px, calc(var(--k1-card-w, 240px) * 0.10), 28px);
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  color: #ffffff;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.48);
+}
+.k1-big-choice-sub {
+  font-size: clamp(11px, calc(var(--k1-card-w, 240px) * 0.05), 13.5px);
+  color: rgba(226, 232, 240, 0.90);
+  text-align: center;
+  padding: 0 8px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Oyun 4: Sıra Rozeti */
+.k1-seq-badge {
+  position: absolute;
+  top: 28px;
+  left: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22c55e, #0ea5e9);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(34, 197, 94, 0.62);
+  z-index: 6;
+}
+
+/* Oyun 6: Ritim & Sayı Noktaları */
+.k1-rhythm-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  z-index: 2;
+  margin-top: 8px;
+}
+.k1-rhythm-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7dd3fc, #e879f9);
+  box-shadow: 0 0 12px rgba(125, 211, 252, 0.78);
+}
+.k1-beat-pulse {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.k1-beat-led {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.28);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  transition: background 0.1s ease, box-shadow 0.1s ease, transform 0.1s ease;
+}
+.k1-beat-led.lit {
+  background: #38bdf8;
+  border-color: #e0f2fe;
+  box-shadow: 0 0 14px #38bdf8;
+  transform: scale(1.25);
+}
+
+/* Alt Eylem Çubuğu Kompakt & Asla Taşmayan Hizalama */
+#csWrap .cs-footer {
+  padding-top: 3px !important;
+  gap: 4px 8px !important;
+}
+#csWrap .cs-footer .btn {
+  padding: 5px 10px !important;
+  font-size: 11.4px !important;
+}
+
+@media (max-width: 980px) {
+  .k1-lobby-worlds-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .k1-lobby-games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+}

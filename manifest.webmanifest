@@ -1,20 +1,49 @@
 {
-  "name": "Sudeloji — Pediatrik İşitsel Rehabilitasyon",
+  "name": "Sudeloji — Medikal Odyoloji Simülasyon & Rehabilitasyon Platformu",
   "short_name": "Sudeloji",
-  "description": "Çevrimdışı destekli pediatrik işitsel rehabilitasyon, klinik simülasyon ve akademik takip konsolu.",
-  "start_url": "./index.html",
-  "scope": "./",
+  "description": "9 Medikal Odyoloji Cihaz Simülatörü, K1 3B Hologram Pediatrik Stüdyo, Hoca OSCE Modu ve %100 Yerel KVKK Platformu",
+  "start_url": "/?source=pwa",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#161b22",
-  "theme_color": "#161b22",
+  "background_color": "#09131e",
+  "theme_color": "#09131e",
   "lang": "tr",
+  "categories": ["education", "medical", "utilities"],
   "icons": [
     {
-      "src": "./icon.svg",
+      "src": "/static/img/logo_sudeloji.png?v=logo9",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/img/sudeloji_koklea.svg?v=logo9",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "AC40 Odyometre",
+      "short_name": "AC40",
+      "url": "/konsol?mod=ac40&dev=ac40"
+    },
+    {
+      "name": "K1 Çocuk Stüdyosu",
+      "short_name": "K1 Stüdyo",
+      "url": "/konsol?mod=k1"
+    },
+    {
+      "name": "Hoca & OSCE Modu",
+      "short_name": "Hoca OSCE",
+      "url": "/hoca"
+    },
+    {
+      "name": "Lisans & PayTR",
+      "short_name": "Lisans",
+      "url": "/lisans"
     }
   ]
 }

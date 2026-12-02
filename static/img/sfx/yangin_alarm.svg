@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="g_yangin_alarm" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#e11d48" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#881337" stop-opacity="0.74"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="46" fill="url(#g_yangin_alarm)" stroke="#e11d48" stroke-width="2.5"/>
+  <circle cx="50" cy="52" r="24" fill="#e11d48" stroke="#881337" stroke-width="2.8"/><circle cx="50" cy="52" r="8" fill="#fef08a" stroke="#881337" stroke-width="2"/><path d="M50 18 V24 M24 28 L30 34 M76 28 L70 34 M18 52 H24 M76 52 H82" stroke="#fde047" stroke-width="3.4" stroke-linecap="round"/><rect x="45" y="76" width="10" height="8" rx="2" fill="#cbd5e1"/>
+</svg>

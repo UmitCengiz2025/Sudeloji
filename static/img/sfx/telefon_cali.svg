@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="g_telefon_cali" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#16a34a" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#166534" stop-opacity="0.72"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="46" fill="url(#g_telefon_cali)" stroke="#16a34a" stroke-width="2.5"/>
+  <path d="M27 28 C33 22, 40 24, 43 32 L36 42 C41 51, 49 59, 58 64 L68 57 C76 60, 78 67, 72 73 C62 82, 40 72, 28 60 C16 48, 18 36, 27 28 Z" fill="#4ade80" stroke="#14532d" stroke-width="2.5"/><path d="M58 26 A18 18 0 0 1 74 42 M58 34 A10 10 0 0 1 66 42" fill="none" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="g_baykus_sesi" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#5b21b6" stop-opacity="0.72"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="46" fill="url(#g_baykus_sesi)" stroke="#8b5cf6" stroke-width="2.5"/>
+  <ellipse cx="50" cy="54" rx="24" ry="26" fill="#a78bfa" stroke="#3b0764" stroke-width="2.5"/><ellipse cx="50" cy="63" rx="15" ry="13" fill="#ede9fe"/><circle cx="40" cy="46" r="9" fill="#fef08a" stroke="#3b0764" stroke-width="2.2"/><circle cx="60" cy="46" r="9" fill="#fef08a" stroke="#3b0764" stroke-width="2.2"/><circle cx="40" cy="46" r="4" fill="#0f172a"/><circle cx="60" cy="46" r="4" fill="#0f172a"/><polygon points="46,53 54,53 50,61" fill="#f97316" stroke="#7c2d12" stroke-width="1.8"/>
+</svg>

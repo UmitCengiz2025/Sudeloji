@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="g_gok_gurultu" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#4338ca" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.72"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="46" fill="url(#g_gok_gurultu)" stroke="#4338ca" stroke-width="2.5"/>
+  <path d="M26 52 H74 A12 12 0 0 0 75 29 A18 18 0 0 0 39 24 A13 13 0 0 0 26 52 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="2.4"/><polygon points="54,48 40,65 50,65 44,82 64,60 53,60" fill="#facc15" stroke="#854d0e" stroke-width="2"/>
+</svg>

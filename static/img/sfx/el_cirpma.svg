@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="g_el_cirpma" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#15803d" stop-opacity="0.72"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="46" fill="url(#g_el_cirpma)" stroke="#22c55e" stroke-width="2.5"/>
+  <path d="M30 74 C24 62, 26 42, 37 32 L46 46 L42 74 Z" fill="#fde68a" stroke="#92400e" stroke-width="2.3"/><path d="M68 74 C74 62, 72 42, 61 32 L52 46 L56 74 Z" fill="#fbbf24" stroke="#92400e" stroke-width="2.3"/><path d="M50 16 V26 M38 20 L43 28 M62 20 L57 28" stroke="#4ade80" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

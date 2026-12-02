@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="g_davul_ritim" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#e11d48" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#881337" stop-opacity="0.72"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="46" fill="url(#g_davul_ritim)" stroke="#e11d48" stroke-width="2.5"/>
+  <ellipse cx="50" cy="36" rx="28" ry="11" fill="#fef3c7" stroke="#881337" stroke-width="2.5"/><path d="M22 36 V64 C22 71, 35 76, 50 76 C65 76, 78 71, 78 64 V36" fill="#fb7185" stroke="#881337" stroke-width="2.5"/><path d="M28 45 L42 70 L56 46 L70 69" fill="none" stroke="#fef08a" stroke-width="2.6"/><line x1="28" y1="22" x2="46" y2="36" stroke="#fde68a" stroke-width="3.5" stroke-linecap="round"/><line x1="72" y1="22" x2="54" y2="36" stroke="#fde68a" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

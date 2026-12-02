@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="g_bisiklet_zili" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#065f46" stop-opacity="0.72"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="46" fill="url(#g_bisiklet_zili)" stroke="#10b981" stroke-width="2.5"/>
+  <circle cx="30" cy="64" r="14" fill="none" stroke="#e2e8f0" stroke-width="4"/><circle cx="70" cy="64" r="14" fill="none" stroke="#e2e8f0" stroke-width="4"/><path d="M30 64 L46 40 H62 L70 64 M46 40 L52 64 H70 M41 36 H52 M62 34 H71" fill="none" stroke="#fde047" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

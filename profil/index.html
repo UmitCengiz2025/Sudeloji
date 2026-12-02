@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="tr" class="sud-noflow" data-theme="panel" data-owner="Ody. Ogr. Sude CENĞİZ & Umit Cengiz (Nextr-Sudeloji-2026)">
+<head>
+  <script src="/static/js/core/sud_static_api_shim.js?v=v75"></script>
+  <script id="sudDevPageFlag">document.documentElement.setAttribute("data-sud-device-page","1");</script>
+  <script src="/static/js/core/sud_edge_guard.js?v=v60"></script>
+  <script src="/static/js/core/sud_opak_modal.js?v=v14"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Ody. Öğr. Sude CENĞİZ — Başkent Üniversitesi Odyoloji Profili</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
+  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v56" />
+  <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v68" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100dvh; overflow-x: hidden;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-rad); color: var(--ink);
+      user-select: none; -webkit-user-select: none;
+    }
+    img { -webkit-user-drag: none; user-drag: none; }
+
+    .prof-shell {
+      height: 100%; min-height: 0; flex: 1 1 0%;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    @media (max-width: 959px) { .prof-shell { height: auto; overflow: visible; } }
+
+    .prof-main {
+      max-width: 100%; width: 100%; margin: 0 auto;
+      padding: 2px 4px;
+      display: flex; flex-direction: column; gap: 8px;
+      flex: 1 1 0%; min-height: 0; height: 100%; overflow: hidden;
+    }
+
+    .prof-grid {
+      display: grid;
+      grid-template-columns: minmax(250px, 310px) 1fr;
+      gap: 12px;
+      flex: 1 1 0%; min-height: 0; height: 100%;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) { .prof-grid { grid-template-columns: 1fr; height: auto; } }
+
+    .portrait-card {
+      border-radius: 12px; padding: 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      min-height: 0; height: 100%; overflow: hidden;
+    }
+    .portrait-frame {
+      width: 100%; flex: 1 1 0%; min-height: 0;
+      border-radius: 10px; overflow: hidden;
+      border: 2px solid var(--baskent-red);
+      background: #0d131c;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      cursor: zoom-in; position: relative;
+    }
+    .portrait-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center 14%;
+      image-rendering: -webkit-optimize-contrast;
+      filter: contrast(1.03);
+      display: block; transition: transform 0.22s ease;
+    }
+    .portrait-frame:hover img { transform: scale(1.02); }
+    .portrait-hint {
+      position: absolute; right: 8px; bottom: 8px;
+      background: rgba(10, 16, 24, 0.80); color: #eef4fa;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 600;
+    }
+    .portrait-caption { text-align: center; flex: 0 0 auto; }
+    .portrait-caption h1 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.15; }
+    .portrait-no {
+      margin-top: 2px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11.5px; color: var(--copper); font-weight: 700; letter-spacing: 0.7px;
+    }
+    .status-badge {
+      display: inline-flex; align-items: center;
+      margin-top: 4px; padding: 2px 10px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 700;
+      background: rgba(204, 0, 0, 0.16); border: 1px solid rgba(204, 0, 0, 0.55);
+      color: var(--ink);
+    }
+    .status-badge.mezun {
+      background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.6);
+    }
+
+    .info-col {
+      display: flex; flex-direction: column; gap: 8px;
+      min-height: 0; height: 100%; overflow: hidden;
+    }
+    .info-card {
+      border-radius: 11px; padding: 9px 14px;
+      display: grid; gap: 4px; flex: 0 0 auto;
+    }
+    .info-card h2 {
+      margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.45px;
+      color: var(--copper); text-transform: uppercase;
+    }
+    .info-card p { margin: 0; font-size: 12.2px; line-height: 1.38; color: var(--ink); }
+    .meta-table { display: grid; gap: 3px; font-size: 12px; }
+    .meta-row {
+      display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding-bottom: 3px; border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .meta-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .meta-row span { color: var(--muted); }
+    .focus-list {
+      margin: 0; padding-left: 17px; display: grid; gap: 2px;
+      font-size: 12px; line-height: 1.32; color: var(--ink);
+    }
+
+    .prof-actions {
+      margin-top: auto;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px;
+      flex: 0 0 auto;
+    }
+    @media (max-width: 640px) { .prof-actions { grid-template-columns: 1fr; } }
+
+    .chassis-engrave {
+      flex: 0 0 auto; border-radius: 9px; padding: 5px 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: ui-monospace, Consolas, monospace; font-size: 10px; color: var(--muted);
+    }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 130;
+      background: rgba(6, 10, 16, 0.90); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: min(92vw, 900px); max-height: 90vh;
+      object-fit: contain; border-radius: 12px;
+      border: 2px solid var(--baskent-red);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+    }
+  </style>
+</head>
+<body data-owner-name="Ody. Öğr. Sude CENĞİZ"
+      data-owner-no="22395057"
+      data-owner-term="2026–2027 Akademik Dönemi"
+      data-page-brief="Öğrenci Profili">
+  <div class="prof-shell">
+    <header class="baskent-portal-header">
+      <div class="baskent-portal-inner">
+        <a class="portal-brand" href="/">
+          <div class="portal-diamond-logo" aria-hidden="true">
+            <svg viewBox="0 0 120 98" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="60,2.8 117.2,49 60,95.2 2.8,49" fill="#FFFFFF"/>
+  <polygon points="60.0,5.8 85.3,26.2 77.4,32.5 66.2,23.5 60.0,48.0 53.8,23.5 42.6,32.5 34.7,26.2" fill="#CC0000"/>
+  <polygon points="113.5,49.0 88.2,69.4 80.4,63.0 91.6,54.0 61.2,49.0 91.6,44.0 80.4,35.0 88.2,28.6" fill="#CC0000"/>
+  <polygon points="60.0,92.2 34.7,71.8 42.6,65.5 53.8,74.5 60.0,50.0 66.2,74.5 77.4,65.5 85.3,71.8" fill="#CC0000"/>
+  <polygon points="6.5,49.0 31.8,28.6 39.6,35.0 28.4,44.0 58.8,49.0 28.4,54.0 39.6,63.0 31.8,69.4" fill="#CC0000"/>
+</svg>
+          </div>
+          <div class="portal-titles">
+            <div class="portal-uni-row">
+              <span class="portal-uni">BAŞKENT ÜNİVERSİTESİ</span>
+              <span class="portal-motto">bilim bizde toplanır bizden yayılır</span>
+            </div>
+            <span class="portal-faculty">Sağlık Bilimleri Fakültesi · Odyoloji Bölümü</span>
+          </div>
+        </a>
+        <div class="portal-right-group">
+          <a class="sud-pill-brand" href="/konsol">
+            <img src="/static/img/logo_sudeloji.png?v=logo9" alt="Sudeloji" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/static/img/sudeloji_koklea.svg?v=logo9';}" />
+            <span>Sudeloji</span>
+          </a>
+          <div class="portal-right-tag">2026–2027 Akademik Dönemi</div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="baskent-red-navbar">
+      <div class="baskent-red-inner">
+        <div class="red-nav-links">
+          <a class="red-nav-btn" href="/">← Ana Sayfa</a>
+          <a class="red-nav-btn" href="/konsol">Sudeloji Konsol</a>
+          <a class="red-nav-btn" href="/sunum/ody372" target="_blank" rel="noopener">ODY372 Sunumu</a>
+          <a class="red-nav-btn" href="/sunum/pasif-akustik">Pasif Akustik Portalı</a>
+          <a class="red-nav-btn active-tab" href="/profil">Öğrenci Profili</a>
+        </div>
+        <div class="red-nav-actions">
+          <button type="button" class="red-nav-btn" data-sud-cycle-theme>Tema</button>
+          <button type="button" class="red-nav-btn" data-sud-f11>⛶ Tam Ekran</button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="prof-main">
+      <section class="prof-grid">
+        <article class="portrait-card flat-surface">
+          <div class="portrait-frame" id="portraitTrigger" title="Tam boyutta incelemek için tıklayın">
+            <img id="portraitImg"
+                 src="/static/img/Sude_1.webp?v=v9"
+                 alt="Ody. Öğr. Sude CENĞİZ"
+                 onerror="if(!this.dataset.fb1){this.dataset.fb1='1';this.src='/static/img/sude_profil.png?v=v7';}else if(!this.dataset.fb2){this.dataset.fb2='1';this.src='/static/img/sude_profil.jpg';}" />
+            <span class="portrait-hint">Tam Boyut ⤢</span>
+          </div>
+          <div class="portrait-caption">
+            <h1>Ody. Öğr. Sude CENĞİZ</h1>
+            
+            <div class="portrait-no">Öğrenci No: 22395057</div>
+            
+            <div class="status-badge ">Odyoloji Son Sınıf Öğrencisi · Klinik Stajyer</div>
+          </div>
+        </article>
+
+        <div class="info-col">
+          <article class="info-card flat-surface">
+            <h2>Akademik Kimlik</h2>
+            <div class="meta-table">
+              <div class="meta-row"><span>Ad Soyad / Ünvan</span><strong>Ody. Öğr. Sude CENĞİZ</strong></div>
+              <div class="meta-row"><span>Üniversite</span><strong>Başkent Üniversitesi</strong></div>
+              <div class="meta-row"><span>Fakülte &amp; Bölüm</span><strong>Sağlık Bilimleri Fakültesi · Odyoloji Bölümü</strong></div>
+              
+              <div class="meta-row"><span>Öğrenci Numarası</span><strong>22395057</strong></div>
+              
+              <div class="meta-row"><span>Dönem &amp; Konum</span><strong>2026–2027 Akademik Dönemi · Ankara</strong></div>
+            </div>
+          </article>
+
+          <article class="info-card flat-surface">
+            <h2>Çalışma Özeti</h2>
+            <p>Başkent Üniversitesi Sağlık Bilimleri Fakültesi Odyoloji Bölümü son sınıf öğrencisi ve klinik stajyer. İşitsel rehabilitasyon, klinik odyolojik cihaz simülasyonları, yaşlılıkta işitme araştırmaları (ODY372) ve yaşa-kulağa özel Pasif Akustik Mercek Ar-Ge projeleri üzerinde çalışmaktadır.</p>
+          </article>
+
+          <article class="info-card flat-surface">
+            <h2>Odak Alanları &amp; Projeler</h2>
+            <ul class="focus-list">
+              
+              <li>Saf Ses &amp; Konuşma Odyometrisi (AC40 Simülasyon)</li>
+              
+              <li>Pediatrik İşitsel Rehabilitasyon &amp; Ling 6</li>
+              
+              <li>Koklear İmplant Vokoder &amp; Zamansal Çözünürlük (RGDT)</li>
+              
+              <li>Oda Akustiği (RT60), REM &amp; Pasif Akustik Mercek Ar-Ge</li>
+              
+              <li>Yaşlılıkta İşitme &amp; Bilişsel Performans Değerlendirmesi (ODY372)</li>
+              
+            </ul>
+          </article>
+
+          <div class="prof-actions">
+            <a class="dev-btn" href="/konsol">
+              <div class="dev-top"><span class="dev-code">KONSOL</span><span class="dev-led teal"></span></div>
+              <div class="dev-name">Sudeloji 3B Konsol</div>
+              <div class="dev-sub">Klinik Cihaz Simülatörleri</div>
+            </a>
+            <a class="dev-btn is-baskent" href="/sunum/ody372" target="_blank" rel="noopener">
+              <div class="dev-top"><span class="dev-code">ODY372</span><span class="dev-led red"></span></div>
+              <div class="dev-name">ODY372 Ders Sunumu</div>
+              <div class="dev-sub">Başkent Üniv. Araştırma Önerisi</div>
+            </a>
+            <a class="dev-btn is-copper" href="/sunum/pasif-akustik">
+              <div class="dev-top"><span class="dev-code">AR-GE</span><span class="dev-led copper"></span></div>
+              <div class="dev-name">Pasif Akustik Portalı</div>
+              <div class="dev-sub">PAM-01 &amp; PAM-02 Üniteleri</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="flat-footer">
+        <span>SUDELOJİ · BAŞKENT ÜNIVERSITESI · Ody. Öğr. Sude CENĞİZ</span>
+        <span>Üretici: Ümit CENGİZ &amp; Gemini NEON · © Tüm Hakları Saklıdır</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="lightbox" id="lightboxModal" title="Kapatmak için tıklayın veya ESC'ye basın">
+    <img id="lightboxImg" src="" alt="Tam Boyut Portre" />
+  </div>
+
+  <script src="/static/js/core/sud_edge_shell.js?v=v58"></script>
+  <script>
+    (function () {
+      "use strict";
+      const lb = document.getElementById("lightboxModal");
+      const lbImg = document.getElementById("lightboxImg");
+      const pImg = document.getElementById("portraitImg");
+      document.getElementById("portraitTrigger")?.addEventListener("click", () => {
+        lbImg.src = pImg.currentSrc || pImg.src;
+        lb.classList.add("open");
+      });
+      lb?.addEventListener("click", () => lb.classList.remove("open"));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") lb?.classList.remove("open");
+      });
+    })();
+  </script>
+  <script src="/static/js/core/sud_tactile_fx.js?v=v37"></script>
+  <script src="/static/js/core/sud_subpage_chassis.js?v=v47"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v74"></script>
+</body>
+</html>

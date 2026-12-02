@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="g_duduk_sesi" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#92400e" stop-opacity="0.74"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="46" fill="url(#g_duduk_sesi)" stroke="#f59e0b" stroke-width="2.5"/>
+  <path d="M22 46 H56 A18 18 0 1 1 44 64 L22 54 Z" fill="#facc15" stroke="#78350f" stroke-width="2.6"/><circle cx="58" cy="54" r="7" fill="#fef3c7" stroke="#78350f" stroke-width="2"/><path d="M68 24 L76 18 M75 34 L86 32 M60 22 L62 12" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+</svg>

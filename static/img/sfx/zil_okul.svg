@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="g_zil_okul" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#991b1b" stop-opacity="0.72"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="46" fill="url(#g_zil_okul)" stroke="#ef4444" stroke-width="2.5"/>
+  <circle cx="50" cy="48" r="24" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.8"/><circle cx="50" cy="48" r="7" fill="#fde047"/><rect x="46" y="72" width="8" height="10" rx="2" fill="#cbd5e1"/><path d="M18 36 Q12 48 18 60 M82 36 Q88 48 82 60" fill="none" stroke="#fde047" stroke-width="3.4" stroke-linecap="round"/>
+</svg>

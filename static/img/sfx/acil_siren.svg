@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="g_acil_siren" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#9a3412" stop-opacity="0.74"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="46" fill="url(#g_acil_siren)" stroke="#f97316" stroke-width="2.5"/>
+  <polygon points="22,56 68,30 68,74 22,56" fill="#f97316" stroke="#7c2d12" stroke-width="2.6" stroke-linejoin="round"/><rect x="16" y="49" width="10" height="14" rx="3" fill="#cbd5e1" stroke="#334155" stroke-width="2"/><path d="M74 38 A18 18 0 0 1 74 66 M80 31 A26 26 0 0 1 80 73" fill="none" stroke="#fde047" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="g_cam_kirilma" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#155e75" stop-opacity="0.74"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="46" fill="url(#g_cam_kirilma)" stroke="#22d3ee" stroke-width="2.5"/>
+  <polygon points="22,22 78,22 78,78 22,78" fill="#cffafe" stroke="#0e7490" stroke-width="2.6"/><polyline points="22,36 46,48 34,78" fill="none" stroke="#083344" stroke-width="2.6"/><polyline points="46,48 78,34" fill="none" stroke="#083344" stroke-width="2.6"/><polyline points="46,48 72,72" fill="none" stroke="#083344" stroke-width="2.4"/><polygon points="56,56 68,52 64,65" fill="#38bdf8" stroke="#083344" stroke-width="1.6"/>
+</svg>

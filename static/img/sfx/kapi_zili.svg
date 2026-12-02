@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="g_kapi_zili" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#9d174d" stop-opacity="0.72"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="46" fill="url(#g_kapi_zili)" stroke="#ec4899" stroke-width="2.5"/>
+  <path d="M50 22 C35 22, 27 33, 27 48 L22 65 H78 L73 48 C73 33, 65 22, 50 22 Z" fill="#facc15" stroke="#854d0e" stroke-width="2.6"/><circle cx="50" cy="72" r="7" fill="#f97316" stroke="#7c2d12" stroke-width="2.2"/><path d="M16 42 Q12 49 16 56 M84 42 Q88 49 84 56" fill="none" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/>
+</svg>

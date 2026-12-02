@@ -1,0 +1,736 @@
+(function (global) {
+"use strict";
+const CFG_KEY = "sudeloji_tactile_cfg_v1";
+const DEV_KEY = "sudeloji_media_devices_v1";
+const DEFAULT_CFG = {
+clickSound: true,
+haptic: true,
+clickVol: 0.45,
+};
+function loadCfg() {
+try {
+const raw = JSON.parse(localStorage.getItem(CFG_KEY) || "{}");
+return {
+clickSound: raw.clickSound !== undefined ? Boolean(raw.clickSound) : DEFAULT_CFG.clickSound,
+haptic: raw.haptic !== undefined ? Boolean(raw.haptic) : DEFAULT_CFG.haptic,
+clickVol: Math.max(0.05, Math.min(1.0, Number(raw.clickVol ?? DEFAULT_CFG.clickVol))),
+};
+} catch {
+return { ...DEFAULT_CFG };
+}
+}
+function saveCfg(next) {
+try { localStorage.setItem(CFG_KEY, JSON.stringify(next)); } catch {}
+}
+function loadDevicesCfg() {
+try {
+const raw = JSON.parse(localStorage.getItem(DEV_KEY) || "{}");
+return {
+cameraId: String(raw.cameraId || ""),
+cameraLabel: String(raw.cameraLabel || ""),
+micId: String(raw.micId || ""),
+micLabel: String(raw.micLabel || ""),
+};
+} catch {
+return { cameraId: "", cameraLabel: "", micId: "", micLabel: "" };
+}
+}
+function saveDevicesCfg(next) {
+try { localStorage.setItem(DEV_KEY, JSON.stringify(next)); } catch {}
+}
+let cfg = loadCfg();
+let devCfg = loadDevicesCfg();
+let clickCtx = null;
+let lastTriggerMs = 0;
+function supportsVibration() {
+return Boolean(typeof navigator !== "undefined" && typeof navigator.vibrate === "function");
+}
+function ensureClickCtx() {
+const AC = global.AudioContext || global.webkitAudioContext;
+if (!AC) return null;
+if (!clickCtx) clickCtx = new AC();
+if (clickCtx.state === "suspended") {
+clickCtx.resume().catch(() => {});
+}
+return clickCtx;
+}
+function playMedicalClick(force = false) {
+if (!force && !cfg.clickSound) return;
+const ctx = ensureClickCtx();
+if (!ctx) return;
+try {
+const now = ctx.currentTime;
+const vol = Math.max(0.02, Math.min(1.0, cfg.clickVol)) * 0.24;
+const len = Math.max(64, Math.floor(ctx.sampleRate * 0.006));
+const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+const ch = buf.getChannelData(0);
+for (let i = 0; i < len; i++) {
+const env = Math.exp((-i / len) * 6.5);
+ch[i] = (Math.random() * 2 - 1) * env;
+}
+const noise = ctx.createBufferSource();
+noise.buffer = buf;
+const hp = ctx.createBiquadFilter();
+hp.type = "bandpass";
+hp.frequency.value = 4600;
+hp.Q.value = 2.4;
+const ng = ctx.createGain();
+ng.gain.setValueAtTime(vol * 1.15, now);
+ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.012);
+noise.connect(hp).connect(ng).connect(ctx.destination);
+noise.start(now);
+[
+[2850, vol * 0.55, 0.015],
+[5300, vol * 0.28, 0.011],
+].forEach(([freq, g0, dur]) => {
+const o = ctx.createOscillator();
+const g = ctx.createGain();
+o.type = "triangle";
+o.frequency.setValueAtTime(freq, now);
+o.frequency.exponentialRampToValueAtTime(freq * 0.78, now + dur);
+g.gain.setValueAtTime(Math.max(0.0002, g0), now);
+g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+o.connect(g).connect(ctx.destination);
+o.start(now);
+o.stop(now + dur + 0.003);
+});
+} catch {}
+}
+function triggerHaptic(ms = 14, force = false) {
+if (!force && !cfg.haptic) return false;
+if (!supportsVibration()) return false;
+try {
+return Boolean(navigator.vibrate(ms));
+} catch {
+return false;
+}
+}
+function isPureToneStimulusTrigger(el) {
+if (!el) return false;
+if (el.hasAttribute("data-no-click-fx")) return true;
+const id = String(el.id || "").toLowerCase();
+if (/toneplay|btnplaytone|ling|stimplay/.test(id)) return true;
+const txt = (el.textContent || "").trim();
+if (/^(ton\s*ver|çal|r\s*▶|l\s*▶)$/i.test(txt)) return true;
+return false;
+}
+function bindGlobalTactileEvents() {
+if (global.__sudTactileBound) return;
+global.__sudTactileBound = true;
+const SELECTOR = [
+"button",
+"a.sud-btn",
+"a.red-nav-btn",
+"a.sud-dock-btn-u",
+"a.sud-dock-sys-btn",
+"a.sud-fsb-link",
+".cs-card",
+".cs-pill",
+".sud-sel-btn",
+".dev-btn",
+".sud-edge-tab",
+".edge-tab",
+].join(",");
+document.addEventListener("pointerdown", (e) => {
+if (e.pointerType === "mouse" && e.button !== 0) return;
+const btn = e.target?.closest?.(SELECTOR);
+if (!btn) return;
+if (btn.disabled || btn.getAttribute("aria-disabled") === "true") return;
+const now = performance.now();
+if (now - lastTriggerMs < 45) return;
+lastTriggerMs = now;
+const isPrimary = btn.classList.contains("primary") || btn.classList.contains("ok") || btn.classList.contains("cs-card");
+triggerHaptic(isPrimary ? 20 : 14);
+if (!isPureToneStimulusTrigger(btn)) {
+playMedicalClick();
+}
+}, true);
+}
+function installMediaDeviceBridge() {
+if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") return;
+if (navigator.mediaDevices.__sudDeviceBridgeInstalled) return;
+navigator.mediaDevices.__sudDeviceBridgeInstalled = true;
+const origGUM = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+navigator.mediaDevices.getUserMedia = function (constraints) {
+try {
+devCfg = loadDevicesCfg();
+if (constraints && typeof constraints === "object") {
+const next = { ...constraints };
+if (next.video && devCfg.cameraId) {
+if (next.video === true) {
+next.video = { deviceId: { ideal: devCfg.cameraId } };
+} else if (typeof next.video === "object" && !next.video.deviceId) {
+next.video = { ...next.video, deviceId: { ideal: devCfg.cameraId } };
+}
+}
+if (next.audio && devCfg.micId) {
+if (next.audio === true) {
+next.audio = { deviceId: { ideal: devCfg.micId } };
+} else if (typeof next.audio === "object" && !next.audio.deviceId) {
+next.audio = { ...next.audio, deviceId: { ideal: devCfg.micId } };
+}
+}
+return origGUM(next);
+}
+} catch {}
+return origGUM(constraints);
+};
+}
+async function queryPermState(name) {
+try {
+if (!navigator.permissions || typeof navigator.permissions.query !== "function") return "unknown";
+const res = await navigator.permissions.query({ name });
+return res.state || "unknown";
+} catch {
+return "unknown";
+}
+}
+function permBadgeText(st) {
+if (st === "granted") return { text: "İzin Verildi", cls: "ok" };
+if (st === "denied") return { text: "Engellendi", cls: "warn" };
+if (st === "prompt") return { text: "İzin Bekliyor", cls: "" };
+return { text: "Tarayıcı Kontrollü", cls: "" };
+}
+function mountSettingsControls() {
+const card = document.getElementById("sudTactileSettingsCard");
+if (!card || card.dataset.bound === "1") return;
+card.dataset.bound = "1";
+const chkClick = document.getElementById("setClickSoundChk");
+const rngClickVol = document.getElementById("setClickVol");
+const lblClickVol = document.getElementById("setClickVolLbl");
+const btnTestClick = document.getElementById("btnTestClickSound");
+const chkHaptic = document.getElementById("setHapticChk");
+const btnTestHaptic = document.getElementById("btnTestHaptic");
+const pillHaptic = document.getElementById("setHapticSupportPill");
+const pillCam = document.getElementById("setCamPermPill");
+const pillMic = document.getElementById("setMicPermPill");
+const selCam = document.getElementById("setCamSel");
+const selMic = document.getElementById("setMicSel");
+const btnReqCam = document.getElementById("btnReqCamPerm");
+const btnReqMic = document.getElementById("btnReqMicPerm");
+const btnCamPrev = document.getElementById("btnCamPreviewToggle");
+const camVideo = document.getElementById("setCamPreviewVideo");
+const btnSaveDevs = document.getElementById("btnSaveDevices");
+let previewStream = null;
+function syncTactileUI() {
+if (chkClick) chkClick.checked = Boolean(cfg.clickSound);
+if (rngClickVol) rngClickVol.value = String(Math.round(cfg.clickVol * 100));
+if (lblClickVol) lblClickVol.textContent = `%${Math.round(cfg.clickVol * 100)}`;
+if (chkHaptic) chkHaptic.checked = Boolean(cfg.haptic);
+if (pillHaptic) {
+const ok = supportsVibration();
+pillHaptic.textContent = ok ? "Titreşim Destekli" : "Bu Cihazda Motor Yok";
+pillHaptic.className = "status-pill " + (ok ? "ok" : "warn");
+}
+}
+async function refreshPermissionsAndDevices() {
+const [camSt, micSt] = await Promise.all([queryPermState("camera"), queryPermState("microphone")]);
+if (pillCam) {
+const b = permBadgeText(camSt);
+pillCam.textContent = `Kamera: ${b.text}`;
+pillCam.className = `status-pill ${b.cls}`;
+}
+if (pillMic) {
+const b = permBadgeText(micSt);
+pillMic.textContent = `Mikrofon: ${b.text}`;
+pillMic.className = `status-pill ${b.cls}`;
+}
+if (!navigator.mediaDevices || typeof navigator.mediaDevices.enumerateDevices !== "function") return;
+try {
+const list = await navigator.mediaDevices.enumerateDevices();
+const cams = list.filter((d) => d.kind === "videoinput");
+const mics = list.filter((d) => d.kind === "audioinput");
+if (selCam) {
+selCam.innerHTML =
+`<option value="">Sistem Varsayılan Kamerası (${cams.length} algılandı)</option>` +
+cams.map((d, i) => `<option value="${d.deviceId}">${d.label || `Kamera ${i + 1}`}</option>`).join("");
+selCam.value = devCfg.cameraId || "";
+}
+if (selMic) {
+selMic.innerHTML =
+`<option value="">Sistem Varsayılan Mikrofonu (${mics.length} algılandı)</option>` +
+mics.map((d, i) => `<option value="${d.deviceId}">${d.label || `Mikrofon ${i + 1}`}</option>`).join("");
+selMic.value = devCfg.micId || "";
+}
+} catch {}
+}
+function stopPreview() {
+if (previewStream) {
+previewStream.getTracks().forEach((t) => t.stop());
+previewStream = null;
+}
+if (camVideo) {
+camVideo.srcObject = null;
+camVideo.style.display = "none";
+}
+if (btnCamPrev) btnCamPrev.textContent = "Kamerayı Önizle";
+}
+chkClick?.addEventListener("change", () => {
+cfg.clickSound = Boolean(chkClick.checked);
+saveCfg(cfg);
+if (cfg.clickSound) playMedicalClick(true);
+});
+rngClickVol?.addEventListener("input", () => {
+cfg.clickVol = Math.max(0.05, Math.min(1.0, Number(rngClickVol.value) / 100));
+saveCfg(cfg);
+syncTactileUI();
+});
+btnTestClick?.addEventListener("click", () => playMedicalClick(true));
+chkHaptic?.addEventListener("change", () => {
+cfg.haptic = Boolean(chkHaptic.checked);
+saveCfg(cfg);
+if (cfg.haptic) triggerHaptic(22, true);
+});
+btnTestHaptic?.addEventListener("click", () => {
+const ok = triggerHaptic([18, 40, 26], true);
+if (!ok) {
+global.SudOpakModal?.alert("Bu tarayıcı veya masaüstü cihazda Web Titreşim Motoru bulunmuyor. Android tablet/telefon tarayıcısında otomatik çalışır.", {
+title: "Titreşim Bilgisi",
+tone: "warn",
+});
+}
+});
+btnReqCam?.addEventListener("click", async () => {
+try {
+const s = await navigator.mediaDevices.getUserMedia({ video: true });
+s.getTracks().forEach((t) => t.stop());
+await refreshPermissionsAndDevices();
+global.SudOpakModal?.alert("Kamera izni onaylandı ve bağlı kameralar listelendi.", { title: "Kamera Hazır", tone: "ok" });
+} catch {
+await refreshPermissionsAndDevices();
+global.SudOpakModal?.alert("Kamera izni alınamadı. Tarayıcı adres çubuğundaki kilit/kamera simgesinden izin verin (canlı yayında HTTPS gerekir).", { title: "Kamera İzni", tone: "err" });
+}
+});
+btnReqMic?.addEventListener("click", async () => {
+try {
+const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+s.getTracks().forEach((t) => t.stop());
+await refreshPermissionsAndDevices();
+global.SudOpakModal?.alert("Mikrofon izni onaylandı ve ses giriş cihazları listelendi.", { title: "Mikrofon Hazır", tone: "ok" });
+} catch {
+await refreshPermissionsAndDevices();
+global.SudOpakModal?.alert("Mikrofon izni alınamadı. Tarayıcı adres çubuğundan mikrofon iznini açın.", { title: "Mikrofon İzni", tone: "err" });
+}
+});
+btnCamPrev?.addEventListener("click", async () => {
+if (previewStream) {
+stopPreview();
+return;
+}
+try {
+const camId = selCam?.value || devCfg.cameraId || "";
+const vc = camId ? { deviceId: { ideal: camId }, width: { ideal: 640 } } : { width: { ideal: 640 } };
+previewStream = await navigator.mediaDevices.getUserMedia({ video: vc, audio: false });
+if (camVideo) {
+camVideo.srcObject = previewStream;
+camVideo.style.display = "block";
+await camVideo.play().catch(() => {});
+}
+btnCamPrev.textContent = "Önizlemeyi Kapat";
+await refreshPermissionsAndDevices();
+} catch {
+stopPreview();
+global.SudOpakModal?.alert("Seçili kamera başlatılamadı. Kamera başka bir uygulama tarafından kullanılıyor olabilir.", { title: "Kamera Önizleme", tone: "err" });
+}
+});
+btnSaveDevs?.addEventListener("click", () => {
+devCfg = {
+cameraId: selCam?.value || "",
+cameraLabel: selCam?.options?.[selCam.selectedIndex]?.text || "",
+micId: selMic?.value || "",
+micLabel: selMic?.options?.[selMic.selectedIndex]?.text || "",
+};
+saveDevicesCfg(devCfg);
+saveCfg(cfg);
+global.SudOpakModal?.alert("Dokunsal tik sesi, titreşim tercihi ve çalışma kamera/mikrofon cihazları kaydedildi.", {
+title: "Cihaz ve İzin Ayarları Kaydedildi",
+tone: "ok",
+});
+});
+global.addEventListener("pagehide", stopPreview);
+syncTactileUI();
+refreshPermissionsAndDevices();
+}
+global.addEventListener("storage", (e) => {
+if (e.key === CFG_KEY) cfg = loadCfg();
+if (e.key === DEV_KEY) devCfg = loadDevicesCfg();
+});
+installMediaDeviceBridge();
+bindGlobalTactileEvents();
+if (document.readyState === "loading") {
+document.addEventListener("DOMContentLoaded", mountSettingsControls);
+} else {
+mountSettingsControls();
+}
+global.SudTactileFX = {
+getConfig: () => ({ ...cfg }),
+setConfig: (patch) => { cfg = { ...cfg, ...(patch || {}) }; saveCfg(cfg); },
+getPreferredDevices: () => ({ ...devCfg }),
+setPreferredDevices: (patch) => { devCfg = { ...devCfg, ...(patch || {}) }; saveDevicesCfg(devCfg); },
+testClick: () => playMedicalClick(true),
+testHaptic: () => triggerHaptic([18, 40, 26], true),
+supportsVibration,
+};
+})(window);
+(function (global) {
+"use strict";
+if (global.SudCaseContext) return;
+const CTX_KEY = "sudeloji_case_context_v1";
+const LEGACY_PATIENT_KEY = "sudeloji_patient_v1";
+const DEFAULTS = {
+caseCode: "VK-2026-001",
+patient: "Deniz",
+audiologist: "Ody. Öğr. Sude CENĞİZ",
+};
+function getElements() {
+return {
+caseCodeEl: document.getElementById("caseCode") || document.getElementById("inpCaseCode") || null,
+patientEl: document.getElementById("patientLabel") || document.getElementById("inpPatientName") || null,
+audiologistEl: document.getElementById("audiologistName") || document.getElementById("inpAudiologist") || null,
+};
+}
+function loadStoredContext() {
+let stored = {};
+try {
+stored = JSON.parse(localStorage.getItem(CTX_KEY) || "{}") || {};
+} catch {
+stored = {};
+}
+let legacyPatient = "";
+try {
+const legacy = JSON.parse(localStorage.getItem(LEGACY_PATIENT_KEY) || "{}") || {};
+if (legacy && legacy.name) legacyPatient = String(legacy.name).trim();
+} catch {}
+return {
+caseCode: String(stored.caseCode || "").trim(),
+patient: String(stored.patient || legacyPatient || "").trim(),
+audiologist: String(stored.audiologist || "").trim(),
+};
+}
+function saveStoredContext(next) {
+try {
+localStorage.setItem(CTX_KEY, JSON.stringify({
+caseCode: String(next.caseCode || "").trim(),
+patient: String(next.patient || "").trim(),
+audiologist: String(next.audiologist || "").trim(),
+}));
+if (next.patient) {
+localStorage.setItem(LEGACY_PATIENT_KEY, JSON.stringify({ name: String(next.patient).trim() }));
+}
+} catch {}
+}
+function getCaseCode(fallback = DEFAULTS.caseCode) {
+const { caseCodeEl } = getElements();
+const domVal = (caseCodeEl?.value || "").trim();
+if (domVal) return domVal;
+const stored = loadStoredContext().caseCode;
+return stored || String(fallback || DEFAULTS.caseCode).trim();
+}
+function getPatientName(fallback = DEFAULTS.patient) {
+const { patientEl } = getElements();
+const domVal = (patientEl?.value || "").trim();
+if (domVal) return domVal;
+const stored = loadStoredContext().patient;
+return stored || String(fallback || DEFAULTS.patient).trim();
+}
+function getAudiologistName(fallback = DEFAULTS.audiologist) {
+const { audiologistEl } = getElements();
+const domVal = (audiologistEl?.value || "").trim();
+if (domVal) return domVal;
+const stored = loadStoredContext().audiologist;
+return stored || String(fallback || DEFAULTS.audiologist).trim();
+}
+function getAll(defaults = {}) {
+const caseCode = getCaseCode(defaults.caseCode ?? DEFAULTS.caseCode);
+const patient = getPatientName(defaults.patient ?? DEFAULTS.patient);
+const audiologist = getAudiologistName(defaults.audiologist ?? DEFAULTS.audiologist);
+return {
+caseCode,
+patient,
+patientLabel: patient,
+audiologist,
+audiologistName: audiologist,
+};
+}
+function syncFromDom() {
+const { caseCodeEl, patientEl, audiologistEl } = getElements();
+if (!caseCodeEl && !patientEl && !audiologistEl) return getAll();
+const cur = loadStoredContext();
+const next = {
+caseCode: (caseCodeEl?.value || "").trim() || cur.caseCode || DEFAULTS.caseCode,
+patient: (patientEl?.value || "").trim() || cur.patient || DEFAULTS.patient,
+audiologist: (audiologistEl?.value || "").trim() || cur.audiologist || DEFAULTS.audiologist,
+};
+saveStoredContext(next);
+try {
+global.dispatchEvent(new CustomEvent("sud:caseContextChanged", { detail: { ...next } }));
+} catch {}
+return getAll();
+}
+const WATCHED_IDS = new Set([
+"caseCode", "inpCaseCode",
+"patientLabel", "inpPatientName",
+"audiologistName", "inpAudiologist",
+]);
+function bindContextListeners() {
+if (global.__sudCaseCtxBound) return;
+global.__sudCaseCtxBound = true;
+const onFieldEdit = (e) => {
+const id = e?.target?.id;
+if (id && WATCHED_IDS.has(id)) syncFromDom();
+};
+document.addEventListener("input", onFieldEdit, true);
+document.addEventListener("change", onFieldEdit, true);
+syncFromDom();
+}
+if (document.readyState === "loading") {
+document.addEventListener("DOMContentLoaded", bindContextListeners);
+} else {
+bindContextListeners();
+}
+global.SudCaseContext = {
+getElements,
+getCaseCode,
+getPatientName,
+getPatientLabel: getPatientName,
+getAudiologistName,
+getAll,
+read: getAll,
+syncFromDom,
+};
+})(window);
+(function (global) {
+"use strict";
+if (global.SudChildAddress) return;
+const HITAP_KEY = "sudeloji_child_address_v1";
+const DEFAULT_HITAP = { enabled: false, interval: 3 };
+let turnCounter = 0;
+let lastDecisionAt = 0;
+let lastDecisionAllowName = false;
+function loadHitap() {
+try {
+const raw = JSON.parse(localStorage.getItem(HITAP_KEY) || "{}");
+return {
+enabled: raw.enabled !== undefined ? Boolean(raw.enabled) : DEFAULT_HITAP.enabled,
+interval: Math.max(1, Math.min(6, Number(raw.interval || DEFAULT_HITAP.interval))),
+};
+} catch {
+return { ...DEFAULT_HITAP };
+}
+}
+function saveHitap(next) {
+try { localStorage.setItem(HITAP_KEY, JSON.stringify(next)); } catch {}
+}
+let hitapCfg = loadHitap();
+function getActiveChildName() {
+if (global.SudCaseContext && typeof global.SudCaseContext.getPatientName === "function") {
+return global.SudCaseContext.getPatientName("Deniz");
+}
+const inp = document.getElementById("patientLabel") || document.getElementById("inpPatientName");
+const v = (inp?.value || "").trim();
+if (v) return v;
+try {
+const saved = JSON.parse(localStorage.getItem("sudeloji_patient_v1") || "{}");
+if (saved && saved.name) return String(saved.name).trim();
+} catch {}
+return "Deniz";
+}
+function escapeReg(s) {
+return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+function stripChildName(text, customName) {
+let out = String(text || "");
+const rawName = (customName || getActiveChildName() || "Deniz").trim();
+const candidates = Array.from(new Set([rawName, "Deniz"].filter((n) => n && n.length >= 2)));
+candidates.forEach((nm) => {
+const esc = escapeReg(nm);
+out = out.replace(new RegExp(`^\\s*${esc}\\s*[,!:.\\-–]?\\s+`, "iu"), "");
+out = out.replace(new RegExp(`\\s*,\\s*${esc}(?=\\s*[,!?.:;])`, "giu"), "");
+out = out.replace(new RegExp(`\\s+${esc}(?=[,!?.:;])`, "giu"), "");
+out = out.replace(new RegExp(`\\s+${esc}(?=\\s)`, "giu"), "");
+out = out.replace(new RegExp(`\\s+${esc}\\s*$`, "giu"), "");
+});
+out = out
+.replace(/\s{2,}/g, " ")
+.replace(/\s+([,!?.:;])/g, "$1")
+.replace(/^[,.:;\s]+/, "")
+.trim();
+if (out.length > 0 && /^[a-zçğıöşü]/.test(out)) {
+out = out.charAt(0).toLocaleUpperCase("tr-TR") + out.slice(1);
+}
+return out;
+}
+function shouldIncludeName(advanceTurn) {
+hitapCfg = loadHitap();
+if (!hitapCfg.enabled) return false;
+const now = Date.now();
+if (now - lastDecisionAt < 800) {
+return lastDecisionAllowName;
+}
+if (advanceTurn) {
+turnCounter += 1;
+lastDecisionAllowName = (turnCounter === 1) || ((turnCounter - 1) % hitapCfg.interval === 0);
+lastDecisionAt = now;
+}
+return lastDecisionAllowName;
+}
+function processPhrase(text, advanceTurn) {
+const raw = String(text || "");
+if (!raw) return raw;
+const nm = getActiveChildName();
+const hasName = new RegExp(`\\b(?:${escapeReg(nm)}|Deniz)\\b`, "iu").test(raw);
+if (!hasName) return raw;
+if (shouldIncludeName(advanceTurn)) return raw;
+return stripChildName(raw, nm);
+}
+function syncHitapCheckboxes() {
+hitapCfg = loadHitap();
+const inlineChk = document.getElementById("chkPatientHitapInline");
+if (inlineChk) inlineChk.checked = Boolean(hitapCfg.enabled);
+const setChk = document.getElementById("setChildHitapChk");
+if (setChk) setChk.checked = Boolean(hitapCfg.enabled);
+const setPill = document.getElementById("setChildHitapPill");
+if (setPill) {
+setPill.textContent = hitapCfg.enabled ? "Açık (Doğal Aralık)" : "Kapalı";
+setPill.className = "status-pill " + (hitapCfg.enabled ? "ok" : "");
+}
+}
+function setHitapEnabled(on) {
+hitapCfg = { ...loadHitap(), enabled: Boolean(on) };
+turnCounter = 0;
+lastDecisionAt = 0;
+saveHitap(hitapCfg);
+syncHitapCheckboxes();
+try {
+global.dispatchEvent(new CustomEvent("sud:childAddressChanged", { detail: { ...hitapCfg } }));
+} catch {}
+}
+function mountInlineHitapTick() {
+const inp = global.SudCaseContext?.getElements?.().patientEl || document.getElementById("patientLabel") || document.getElementById("inpPatientName");
+if (!inp || document.getElementById("chkPatientHitapInline")) return;
+const row = document.createElement("div");
+row.className = "sud-patient-hitap-row";
+const lbl = document.createElement("label");
+lbl.className = "sud-hitap-tick-pill";
+lbl.title = "Oyun stüdyosu sesli konuşma ve geri bildirimlerde çocuğa ismiyle hitap et (Açıkken 3 turda bir doğal aralıkla)";
+lbl.innerHTML = `<input type="checkbox" id="chkPatientHitapInline" /><span>İsimle hitap et</span>`;
+inp.parentNode.insertBefore(row, inp);
+row.appendChild(inp);
+row.appendChild(lbl);
+const chk = lbl.querySelector("#chkPatientHitapInline");
+chk.addEventListener("change", () => setHitapEnabled(chk.checked));
+syncHitapCheckboxes();
+}
+function mountSettingsHitapControl() {
+const chk = document.getElementById("setChildHitapChk");
+if (!chk || chk.dataset.boundV37 === "1") return;
+chk.dataset.boundV37 = "1";
+chk.addEventListener("change", () => setHitapEnabled(chk.checked));
+syncHitapCheckboxes();
+}
+function installTtsHitapHooks() {
+if (typeof global.fetch === "function" && !global.fetch.__sudHitapHooked) {
+const origFetch = global.fetch.bind(global);
+const wrappedFetch = function (input, init) {
+try {
+const url = typeof input === "string" ? input : (input?.url || "");
+if (/\/api\/ai\/tts\b/i.test(url) && init && typeof init.body === "string") {
+const payload = JSON.parse(init.body);
+if (payload && typeof payload.text === "string") {
+const nextText = processPhrase(payload.text, true);
+if (nextText !== payload.text) {
+const nextInit = { ...init, body: JSON.stringify({ ...payload, text: nextText }) };
+return origFetch(input, nextInit);
+}
+}
+}
+} catch {}
+return origFetch(input, init);
+};
+wrappedFetch.__sudHitapHooked = true;
+global.fetch = wrappedFetch;
+}
+if (global.speechSynthesis && typeof global.speechSynthesis.speak === "function" && !global.speechSynthesis.__sudHitapHooked) {
+const origSpeak = global.speechSynthesis.speak.bind(global.speechSynthesis);
+global.speechSynthesis.speak = function (utt) {
+try {
+if (utt && typeof utt.text === "string") {
+utt.text = processPhrase(utt.text, true);
+}
+} catch {}
+return origSpeak(utt);
+};
+global.speechSynthesis.__sudHitapHooked = true;
+}
+}
+function watchK1FeedbackLine() {
+let cleaning = false;
+const cleanEl = (el) => {
+if (!el || cleaning) return;
+if (el.children.length === 0) {
+const cur = el.textContent || "";
+const next = processPhrase(cur, false);
+if (next && next !== cur) {
+cleaning = true;
+el.textContent = next;
+global.setTimeout(() => { cleaning = false; }, 20);
+}
+return;
+}
+let changed = false;
+Array.from(el.childNodes).forEach((node) => {
+if (node.nodeType !== 3) return;
+const cur = node.nodeValue || "";
+if (!cur.trim()) return;
+const next = processPhrase(cur, false);
+if (next && next !== cur) {
+if (!changed) cleaning = true;
+changed = true;
+node.nodeValue = next;
+}
+});
+if (changed) {
+global.setTimeout(() => { cleaning = false; }, 20);
+}
+};
+const syncFeedbackNodes = () => {
+const fbLine = document.getElementById("csFeedbackLine");
+const promptEl = fbLine?.querySelector("#csPrompt") || document.getElementById("csPrompt");
+if (promptEl) cleanEl(promptEl);
+if (fbLine) cleanEl(fbLine);
+};
+syncFeedbackNodes();
+global.addEventListener("sud:childAddressChanged", syncFeedbackNodes);
+if (global.SudDomScheduler) {
+global.SudDomScheduler.register("tactile_hitap", () => {
+mountInlineHitapTick();
+syncFeedbackNodes();
+});
+return;
+}
+if (typeof global.MutationObserver !== "function") return;
+const obs = new MutationObserver(() => {
+mountInlineHitapTick();
+syncFeedbackNodes();
+});
+obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+}
+function bootHitap() {
+installTtsHitapHooks();
+mountInlineHitapTick();
+mountSettingsHitapControl();
+watchK1FeedbackLine();
+syncHitapCheckboxes();
+}
+global.addEventListener("storage", (e) => {
+if (e.key === HITAP_KEY) syncHitapCheckboxes();
+});
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootHitap);
+else bootHitap();
+global.SudChildAddress = {
+isEnabled: () => loadHitap().enabled,
+setEnabled: setHitapEnabled,
+stripChildName,
+processPhrase,
+};
+})(window);
