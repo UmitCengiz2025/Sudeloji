@@ -10,7 +10,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <title>Ody. Öğr. Sude CENĞİZ — Başkent Üniversitesi Odyoloji Profili</title>
   <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
-  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v56" />
+  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v83" />
   <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v82" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -37,8 +37,8 @@
 
     .prof-grid {
       display: grid;
-      grid-template-columns: minmax(250px, 310px) 1fr;
-      gap: 12px;
+      grid-template-columns: minmax(270px, 340px) 1fr;
+      gap: 14px;
       flex: 1 1 0%; min-height: 0; height: 100%;
       align-items: stretch;
     }
@@ -49,12 +49,13 @@
       }
       .prof-grid { grid-template-columns: 1fr !important; gap: 10px !important; }
       .portrait-frame {
-        width: min(220px, 68vw) !important; aspect-ratio: 3 / 4 !important;
+        width: min(260px, 76vw) !important; aspect-ratio: 3 / 4 !important;
         height: auto !important; flex: none !important; margin: 0 auto !important;
       }
       .meta-row { flex-direction: column; gap: 2px; align-items: flex-start; }
       .meta-row strong { word-break: break-word; }
-      .prof-actions { grid-template-columns: 1fr !important; margin-top: 4px !important; }
+      .prof-actions { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; margin-top: 4px !important; }
+      .prof-actions > a:first-child { grid-column: 1 / -1 !important; }
     }
 
     .portrait-card {
@@ -261,6 +262,14 @@
             </ul>
           </article>
 
+          <div class="vitrin-quick-actions prof-quick-actions" aria-label="Hızlı Geçiş">
+            <a class="vitrin-act-btn is-install" href="/">← Ana Sayfa</a>
+            <a class="vitrin-act-btn is-tanitim" href="/tanitim">✨ Platform Tanıtımı</a>
+            <a class="vitrin-act-btn is-lisans" href="/lisans">💳 Lisans &amp; Fiyat</a>
+            <a class="vitrin-act-btn is-yorum" href="/yorumlar">⭐ Yorumlar</a>
+            <a class="vitrin-act-btn is-akad" href="/akademisyen">🎓 Akademisyen &amp; OSCE</a>
+          </div>
+
           <div class="prof-actions">
             <a class="dev-btn" href="/konsol">
               <div class="dev-top"><span class="dev-code">KONSOL</span><span class="dev-led teal"></span></div>
@@ -311,6 +320,6 @@
   </script>
   <script src="/static/js/core/sud_tactile_fx.js?v=v81"></script>
   <script src="/static/js/core/sud_subpage_chassis.js?v=v47"></script>
-  <script src="/static/js/core/sud_command_lcd.js?v=v82"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v83"></script>
 </body>
 </html>

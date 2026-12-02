@@ -824,8 +824,8 @@ html[data-sud-device-page="1"] .flat-footer {
 .sud-dev-chassis {
   position: fixed !important;
   top: 26px !important;
-  left: 26px !important;
-  right: 26px !important;
+  left: 22px !important;
+  right: 22px !important;
   bottom: 28px !important;
   display: flex !important;
   flex-direction: column !important;

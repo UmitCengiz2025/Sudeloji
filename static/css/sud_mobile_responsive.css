@@ -28,6 +28,78 @@ html[lang="tr"] .lic-card p {
   -webkit-hyphens: auto;
 }
 
+/* 0b) Küresel Tam Genişlik İçerik Kapları & Birleşik Ana Sayfa Buton Dili (Masaüstü + Mobil) */
+.vitrin-main,
+.yl-shell,
+.cal-main,
+.set-main,
+.frq-main,
+.rep-main,
+.prof-main,
+.tan-shell,
+.lic-shell,
+.rev-shell,
+.hoca-shell {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.vitrin-quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.vitrin-act-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: clamp(12px, 0.28vw + 11px, 13.5px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  text-transform: none;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.vitrin-act-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+.vitrin-act-btn.is-install { color: #ecfdf5; border: 1.5px solid #10b981; background: linear-gradient(180deg, #059669, #047857); }
+.vitrin-act-btn.is-tanitim { color: #e0f2fe; border: 1.5px solid #38bdf8; background: linear-gradient(180deg, #0284c7, #0369a1); }
+.vitrin-act-btn.is-lisans  { color: #dcfce7; border: 1.5px solid #22c55e; background: linear-gradient(180deg, #15803d, #166534); }
+.vitrin-act-btn.is-yorum   { color: #fef3c7; border: 1.5px solid #f59e0b; background: linear-gradient(180deg, #b45309, #92400e); }
+.vitrin-act-btn.is-akad    { color: #ede9fe; border: 1.5px solid #a78bfa; background: linear-gradient(180deg, #6d28d9, #5b21b6); }
+
+/* Alt sayfa butonlarına ana sayfa dokunsal yükseklik ve modern çerçeve dili */
+.tan-btn,
+.tan-tab,
+.lic-btn-sm,
+.h-btn,
+.yl-tab,
+.rev-fpill,
+.sud-btn,
+.red-nav-btn {
+  min-height: 35px;
+  border-radius: 10px !important;
+  font-weight: 800;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+.tan-btn:hover,
+.tan-tab:hover,
+.lic-btn-sm:hover,
+.h-btn:hover,
+.yl-tab:hover,
+.rev-fpill:hover,
+.sud-btn:hover,
+.red-nav-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
 @media (max-width: 860px) {
   /* 1) Mobilde yatay tasmasiz, serbest dikey dokunmatik kaydirma */
   html,
@@ -170,7 +242,7 @@ html[lang="tr"] .lic-card p {
     z-index: 6510 !important;
   }
 
-  /* 3) Mobilde Sol (Kullanici) ve Sag (Maestro AI) Kenar Kulakciklari Daima Sabit Gorunur */
+  /* 3) Mobilde Sol (Kullanici) ve Sag (Maestro AI) Kenar Kulakciklari Daima Sabit Gorunur (Ince 16px, ekrani yemez) */
   .sud-edge-tab.left,
   .sud-edge-tab.right,
   .nx-handle.left,
@@ -182,13 +254,13 @@ html[lang="tr"] .lic-card p {
     top: 52% !important;
     transform: translateY(-50%) !important;
     z-index: 6900 !important;
-    width: 20px !important;
-    min-width: 20px !important;
-    padding: 10px 2px !important;
-    font-size: 9.5px !important;
+    width: 16px !important;
+    min-width: 16px !important;
+    padding: 8px 1px !important;
+    font-size: 9px !important;
     font-weight: 800 !important;
-    letter-spacing: 0.4px !important;
-    opacity: 0.94 !important;
+    letter-spacing: 0.3px !important;
+    opacity: 0.78 !important;
     pointer-events: auto !important;
     align-items: center !important;
     justify-content: center !important;
@@ -307,23 +379,29 @@ html[lang="tr"] .lic-card p {
   html[data-sud-lcd="1"] .app-shell {
     position: static !important;
     display: block !important;
-    padding: 90px 24px 56px !important;
+    padding: 78px 6px 36px !important;
+    max-width: 100% !important;
+    width: 100% !important;
   }
 
-  html[data-sud-lcd="1"] .vitrin-shell,
-  html[data-sud-lcd="1"] .tan-shell,
-  html[data-sud-lcd="1"] .lic-shell,
-  html[data-sud-lcd="1"] .rev-shell,
-  html[data-sud-lcd="1"] .hoca-shell,
-  html[data-sud-lcd="1"] .yl-shell,
-  .vitrin-shell,
-  .tan-shell,
-  .lic-shell,
-  .rev-shell,
-  .hoca-shell,
-  .yl-shell {
-    padding: 90px 24px 40px !important;
+  html[data-sud-lcd="1"] .vitrin-shell {
+    padding: 78px 6px 34px !important;
     gap: 10px !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  html[data-sud-lcd="1"] .vitrin-main {
+    padding: 2px 0 8px !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  html[data-sud-lcd="1"] .yl-shell,
+  .yl-shell {
+    padding: 78px 6px 36px !important;
+    gap: 10px !important;
+    max-width: 100% !important;
+    width: 100% !important;
   }
 
   html[data-sud-lcd="1"] .sud-dev-chassis {
@@ -332,12 +410,28 @@ html[lang="tr"] .lic-card p {
     bottom: auto !important;
     left: auto !important;
     right: auto !important;
-    margin: 84px 22px 36px !important;
+    margin: 78px 6px 34px !important;
     padding: 6px !important;
     width: auto !important;
+    max-width: none !important;
     height: auto !important;
     max-height: none !important;
     overflow: visible !important;
+  }
+  .sud-dev-chassis > .tan-shell,
+  .sud-dev-chassis > .lic-shell,
+  .sud-dev-chassis > .rev-shell,
+  .sud-dev-chassis > .hoca-shell,
+  .sud-dev-chassis .prof-shell,
+  .sud-dev-chassis .prof-main,
+  .sud-dev-chassis .frq-shell,
+  .sud-dev-chassis .cal-main,
+  .sud-dev-chassis .set-main,
+  .sud-dev-chassis .rep-main {
+    padding: 2px 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
   }
   html[data-sud-lcd="1"] .sud-dev-body,
   html[data-sud-lcd="1"] .prof-shell,
@@ -357,15 +451,19 @@ html[lang="tr"] .lic-card p {
     gap: 10px !important;
   }
   html[data-sud-lcd="1"] .portrait-frame {
-    width: min(210px, 62vw) !important;
+    width: min(260px, 76vw) !important;
     aspect-ratio: 3 / 4 !important;
     height: auto !important;
     flex: none !important;
     margin: 0 auto !important;
   }
   html[data-sud-lcd="1"] .prof-actions {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
     margin-top: 6px !important;
+  }
+  html[data-sud-lcd="1"] .prof-actions > a:first-child {
+    grid-column: 1 / -1 !important;
   }
   html[data-sud-lcd="1"] .meta-row {
     flex-direction: column !important;
@@ -374,6 +472,38 @@ html[lang="tr"] .lic-card p {
   }
   html[data-sud-lcd="1"] .meta-row strong {
     word-break: break-word !important;
+  }
+
+  /* Alt sayfalarda da ana sayfadaki 2 sutunlu + tam genislikli buton izgarasi */
+  .prof-quick-actions,
+  .tan-tabs,
+  .tan-acts,
+  .yl-tabs,
+  .rev-filters,
+  .h-acts,
+  .lic-seg {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    width: 100% !important;
+  }
+  .prof-quick-actions .vitrin-act-btn,
+  .tan-tabs .tan-tab,
+  .tan-acts .tan-btn,
+  .yl-tabs .yl-tab,
+  .rev-filters .rev-fpill,
+  .h-acts .h-btn,
+  .lic-seg button,
+  .lic-seg a {
+    width: 100% !important;
+    min-height: 40px !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 7px 10px !important;
+  }
+  .prof-quick-actions .vitrin-act-btn:first-child {
+    grid-column: 1 / -1 !important;
+    min-height: 44px !important;
   }
 
   /* 7) Ana Vitrin (/) — Ust Yazi Logo Ustunde, Alt Yazi Logo Altinda + Buyuk Hizli Butonlar */
