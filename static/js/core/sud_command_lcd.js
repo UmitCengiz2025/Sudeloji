@@ -1229,6 +1229,12 @@ document.getElementById("sudTourBtn")?.addEventListener("click", () => {
 setDeckOpen(false);
 openQuickTourModal();
 });
+if (!document.querySelector('link[href*="sud_mobile_responsive.css"]')) {
+const ml = document.createElement("link");
+ml.rel = "stylesheet";
+ml.href = "/static/css/sud_mobile_responsive.css?v=v77";
+document.head.appendChild(ml);
+}
 if (!global.SudOpakModal && !document.querySelector('script[src*="sud_opak_modal.js"]')) {
 const os = document.createElement("script");
 os.src = "/static/js/core/sud_opak_modal.js?v=v15";

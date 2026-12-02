@@ -1,12 +1,13 @@
 /* Sudeloji PWA Service Worker — Network-First Shell Cache (KVKK Yerel) */
-const CACHE_NAME = "sudeloji-shell-v74";
+const CACHE_NAME = "sudeloji-shell-v77";
 const CORE_ASSETS = [
   "/",
   "/manifest.webmanifest",
   "/static/img/logo_sudeloji.png?v=logo9",
   "/static/img/sudeloji_koklea.svg?v=logo9",
   "/static/css/vitrin_device_sync.css?v=v56",
-  "/static/css/sud_command_lcd.css?v=v68"
+  "/static/css/sud_command_lcd.css?v=v69",
+  "/static/css/sud_mobile_responsive.css?v=v77"
 ];
 
 self.addEventListener("install", (event) => {

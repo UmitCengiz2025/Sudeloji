@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr" data-theme="panel">
 <head>
-  <script src="/static/js/core/sud_static_api_shim.js?v=v75"></script>
+  <script src="/static/js/core/sud_static_api_shim.js?v=v77"></script>
   <style id="sud-boot-style">html[data-sud-booting="1"],html[data-sud-booting="1"] body{background:#0b1017!important;overflow:hidden!important;}html[data-sud-booting="1"] body>*{opacity:0!important;visibility:hidden!important;}html:not([data-sud-booting="1"]) .views{transition:opacity .12s ease-out,padding-left .18s ease,padding-right .18s ease,padding-top .14s ease;}</style>
   <script id="sud-boot-script">document.documentElement.setAttribute("data-sud-booting","1");window.setTimeout(function(){document.documentElement.removeAttribute("data-sud-booting");},850);</script>
   <script src="/static/js/core/sud_edge_guard.js?v=v60"></script>
@@ -177,13 +177,13 @@
     .nav-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.5; }
 
     .qr-modal-backdrop {
-      position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.54);
-      backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 20px;
+      position: fixed; inset: 0; z-index: 99992; background: #070c14; opacity: 1;
+      display: none; align-items: center; justify-content: center; padding: 20px;
     }
     .qr-modal-backdrop.open { display: flex; }
     .qr-modal-card {
-      width: min(360px, 100%); background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 20px; text-align: center;
+      width: min(360px, 95vw); background: var(--som-bg, #151c26); border: 1.5px solid var(--som-border, #334559);
+      border-radius: 16px; padding: 20px; text-align: center; opacity: 1; box-shadow: 0 24px 64px rgba(0,0,0,0.85);
     }
     .qr-modal-stage { width: 256px; height: 256px; margin: 12px auto; background: #ffffff; border-radius: 12px; padding: 10px; }
     .qr-modal-stage svg { width: 100%; height: 100%; display: block; }
@@ -879,18 +879,28 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ session_id: state.sessionId, case_code: code }),
       });
-      const rData = await rResp.json();
-      state.roomCode = rData.room_code;
-      state.kioskUrl = rData.kiosk_url;
+      let rData = {};
+      try { rData = await rResp.json(); } catch {}
+      state.roomCode = rData.room_code || String(Math.floor(1000 + Math.random() * 9000));
+      state.kioskUrl = rData.kiosk_url || `${window.location.origin}/kiosk/?room=${state.roomCode}&vaka=${encodeURIComponent(code || "VK-2026-001")}`;
 
       document.getElementById("roomCodeBox").textContent = state.roomCode;
       document.getElementById("kioskUrlBox").value = state.kioskUrl;
       document.getElementById("zoomQrBtn").disabled = false;
-      window.SudelojiQR.mount(qrBox, state.kioskUrl);
-      window.SudelojiQR.mount(document.getElementById("qrModalStage"), state.kioskUrl);
+      if (window.SudelojiQR && typeof window.SudelojiQR.mount === "function") {
+        qrBox.innerHTML = "";
+        window.SudelojiQR.mount(qrBox, state.kioskUrl, { size: 196, margin: 2 });
+        const stageEl = document.getElementById("qrModalStage");
+        if (stageEl) {
+          stageEl.innerHTML = "";
+          window.SudelojiQR.mount(stageEl, state.kioskUrl, { size: 236, margin: 2 });
+        }
+      } else {
+        qrBox.innerHTML = `<div style="padding:10px;font-size:11px;color:#0f172a;word-break:break-all;text-align:center;">${state.kioskUrl}</div>`;
+      }
       document.getElementById("qrModalCode").textContent = state.roomCode;
       document.getElementById("qrModalUrl").textContent = state.kioskUrl;
-      msgEl.textContent = `Aktif oturum: ${state.sessionId} · Oda ${state.roomCode}`;
+      msgEl.textContent = `Aktif oturum: ${state.sessionId} · Oda ${state.roomCode} · QR Hazır`;
 
       if (wsClient) wsClient.close();
       wsClient = new window.SudelojiWSClient(state.roomCode, "therapist", {
@@ -925,7 +935,12 @@
       if (state.kioskUrl) await navigator.clipboard.writeText(state.kioskUrl);
     });
     document.getElementById("openKioskTabBtn").addEventListener("click", () => {
-      window.open(state.roomCode ? `/kiosk?room=${state.roomCode}` : "/kiosk", "_blank");
+      const kUrl = state.roomCode ? `/kiosk?room=${state.roomCode}` : "/kiosk";
+      if (window.SudOpakModal && typeof window.SudOpakModal.openDocument === "function") {
+        window.SudOpakModal.openDocument(kUrl, { title: `Çocuk Tableti Kiosk Ekranı (${state.roomCode || "Önizleme"})`, isUrl: true, printable: false });
+      } else {
+        window.location.assign(kUrl);
+      }
     });
 
     // SPL Bekcisi
@@ -1087,6 +1102,6 @@
   <script src="/static/js/core/sud_snr_hl_sim_pro.js?v=v53"></script>
   <script src="/static/js/core/sud_tinnitus_pro.js?v=v72"></script>
   <script src="/static/js/core/sud_clinical_pro_pack.js?v=v75"></script>
-  <script src="/static/js/core/sud_command_lcd.js?v=v76"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v77"></script>
 </body>
 </html>

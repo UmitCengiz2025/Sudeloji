@@ -284,6 +284,15 @@ if (p === "/api/calibration") {
 if (method === "POST") { saveJson(LS.CAL, { ...body, updated_utc: utcIso() }); }
 return jsonResp({ ok: true, calibration: loadJson(LS.CAL, { status: "kalibrasyonsuz", transducer: "custom_pc", offsets_r: {}, offsets_l: {} }) });
 }
+if (p === "/api/cases" && method === "POST") {
+return jsonResp({ ok: true, case_code: body.case_code || "VK-2026-001" }, 201);
+}
+if (p === "/api/rooms" && method === "POST") {
+const rc = String(Math.floor(1000 + Math.random() * 9000));
+const basePath = global.location.origin.replace(/\/+$/, "");
+const kUrl = `${basePath}/kiosk/?room=${rc}&vaka=${encodeURIComponent(body.case_code || "VK-2026-001")}`;
+return jsonResp({ ok: true, room_code: rc, kiosk_url: kUrl, session_id: body.session_id || "SES-LOCAL", mode: "static_pwa" }, 201);
+}
 if (p === "/api/sessions" && method === "GET") return jsonResp({ sessions: loadJson(LS.SESSIONS, []) });
 if (p === "/api/sessions" && method === "POST") {
 const s = loadJson(LS.SESSIONS, []);
