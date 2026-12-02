@@ -11,7 +11,7 @@
   <title>Kalibrasyon &amp; Referans Merkezi — Sudeloji</title>
   <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
   <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v56" />
-  <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v68" />
+  <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v69" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
@@ -22,47 +22,47 @@
 
     .cal-main {
       max-width: 1340px; width: 100%; margin: 0 auto;
-      padding: 12px 30px 36px; display: grid; gap: 11px;
+      padding: 6px 14px 6px; display: grid; gap: 6px;
     }
 
     .warn-strip {
       background: rgba(212, 146, 56, 0.11);
       border: 1px solid rgba(212, 146, 56, 0.48);
-      border-radius: 10px; padding: 8px 14px; font-size: 11.8px; line-height: 1.42;
+      border-radius: 8px; padding: 5px 10px; font-size: 10.6px; line-height: 1.3;
     }
     .warn-strip strong { color: #f0be71; }
     [data-theme="light"] .warn-strip strong,
     [data-theme="metallic"] .warn-strip strong { color: #8c5508; }
 
     .top-grid {
-      display: grid; grid-template-columns: 1.05fr 1fr; gap: 12px; align-items: stretch;
+      display: grid; grid-template-columns: 1.05fr 1fr; gap: 8px; align-items: stretch;
     }
     @media (max-width: 920px) { .top-grid { grid-template-columns: 1fr; } }
 
     .cal-card {
-      border-radius: 12px; padding: 13px 16px; display: flex; flex-direction: column; gap: 9px;
+      border-radius: 10px; padding: 7px 11px; display: flex; flex-direction: column; gap: 5px;
     }
     .cal-card h2 {
-      margin: 0; font-size: 13px; font-weight: 700; color: var(--copper);
-      text-transform: uppercase; letter-spacing: 0.45px;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.18); padding-bottom: 6px;
+      margin: 0; font-size: 11.4px; font-weight: 700; color: var(--copper);
+      text-transform: uppercase; letter-spacing: 0.4px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18); padding-bottom: 4px;
     }
 
     /* CANLI ORTAM GURULTUSU OLED */
-    .noise-row { display: grid; grid-template-columns: 145px 1fr; gap: 12px; align-items: center; }
+    .noise-row { display: grid; grid-template-columns: 122px 1fr; gap: 10px; align-items: center; }
     .dba-oled {
-      background: var(--oled-bg); border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 12px; text-align: center;
+      background: var(--oled-bg); border: 1px solid var(--border); border-radius: 9px;
+      padding: 6px 8px; text-align: center;
       box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.58);
     }
     .dba-num {
       font-family: ui-monospace, Consolas, monospace;
-      font-size: 26px; font-weight: 700; color: var(--oled-val); line-height: 1.1;
+      font-size: 21px; font-weight: 700; color: var(--oled-val); line-height: 1.05;
     }
-    .dba-sub { font-size: 10.5px; color: #8fa6bd; margin-top: 2px; }
+    .dba-sub { font-size: 9.6px; color: #8fa6bd; margin-top: 1px; }
     .meter-track {
-      height: 14px; border-radius: 999px; background: var(--oled-bg);
+      height: 10px; border-radius: 999px; background: var(--oled-bg);
       border: 1px solid var(--border); overflow: hidden;
     }
     .meter-fill {
@@ -71,8 +71,8 @@
       transition: width 0.09s linear;
     }
     .noise-badge {
-      font-family: ui-monospace, Consolas, monospace; font-size: 11px; font-weight: 700;
-      padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);
+      font-family: ui-monospace, Consolas, monospace; font-size: 10px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border);
       background: var(--panel); color: var(--muted);
     }
     .noise-badge.ok { color: #34d399; border-color: rgba(52, 211, 153, 0.5); }
@@ -80,40 +80,43 @@
     .noise-badge.bad { color: #ef4444; border-color: rgba(239, 68, 68, 0.5); }
 
     /* 3 KABLOSUZ YONTEM SEKMELERI */
-    .method-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .method-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
     @media (max-width: 780px) { .method-tabs { grid-template-columns: 1fr; } }
-    .m-tab { text-align: left; padding: 10px 12px !important; }
+    .m-tab { text-align: left; padding: 6px 10px !important; }
+    .m-tab .dev-name { font-size: 12px !important; margin: 1px 0 !important; }
+    .m-tab .dev-sub { font-size: 10px !important; line-height: 1.25 !important; }
     .m-tab.active {
       border-color: #38bdf8 !important;
-      box-shadow: 0 3px 0 var(--dev-lip), 0 0 0 1px rgba(56, 189, 248, 0.45) !important;
+      box-shadow: 0 2px 0 var(--dev-lip), 0 0 0 1px rgba(56, 189, 248, 0.45) !important;
     }
 
     .wiz-grid {
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; align-items: start;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 8px; align-items: stretch;
     }
     @media (max-width: 960px) { .wiz-grid { grid-template-columns: 1fr; } }
 
     .ctrl-box {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
-      padding: 11px 13px; display: grid; gap: 8px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 9px;
+      padding: 7px 10px; display: grid; gap: 6px;
     }
-    .f-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .f-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .f-lbl { font-size: 11.2px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 3px; }
+    .f-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .f-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .f-lbl { font-size: 10.2px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 2px; }
     .f-in, .f-sel {
-      width: 100%; padding: 6px 9px; border-radius: 7px;
+      width: 100%; padding: 4px 7px; border-radius: 6px;
       border: 1px solid var(--border); background: var(--surface); color: var(--ink);
-      font-family: inherit; font-size: 12.5px;
+      font-family: inherit; font-size: 11.4px;
     }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .cal-main .sud-btn { padding: 4px 9px !important; font-size: 11px !important; }
 
     /* AKILLI REHBER KUTUSU */
     .guide-box {
       background: var(--panel); border: 1px solid var(--border); border-left: 3px solid #38bdf8;
-      border-radius: 9px; padding: 10px 12px; font-size: 12.2px; line-height: 1.48;
-      display: grid; gap: 6px;
+      border-radius: 8px; padding: 6px 9px; font-size: 10.8px; line-height: 1.32;
+      display: grid; gap: 3px;
     }
-    .guide-box ul { margin: 0; padding-left: 17px; display: grid; gap: 3px; }
+    .guide-box ul { margin: 0; padding-left: 15px; display: grid; gap: 2px; }
 
     /* 11 FREKANS SAG/SOL OFSET TABLOSU */
     .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
@@ -237,8 +240,8 @@
           <label class="f-lbl" for="inpRefNote">Kalibrasyon Notu (Örn: Başkent Üniv. Lab AC40 referansı / Kulaklık modeli)</label>
           <input id="inpRefNote" class="f-in" placeholder="Örn: Sennheiser HD280 · Başkent Lab SLM aktarımı" />
         </div>
-        <div id="calAgeBanner" style="margin-top:6px;padding:6px 9px;border-radius:8px;font-size:11px;font-weight:700;border:1px solid rgba(56,189,248,0.3);background:rgba(14,165,233,0.08);color:#cbd5e1;display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <span id="calAgeText">30 Günlük Kalibrasyon Takibi: Henüz kayıtlı kalibrasyon yok</span>
+        <div id="calAgeBanner" style="margin-top:2px;padding:4px 8px;border-radius:7px;font-size:10px;font-weight:700;border:1px solid rgba(56,189,248,0.3);background:rgba(14,165,233,0.08);color:#cbd5e1;display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <span id="calAgeText">30 Günlük Takip: Henüz kayıtlı kalibrasyon yok</span>
           <span id="calIaChip" style="font-family:ui-monospace,Consolas,monospace;color:#7dd3fc;">IA: 40 dB</span>
         </div>
       </article>
@@ -367,15 +370,15 @@
     </section>
 
     <!-- 11 FREKANS MATRISI AYRI SAYFA GECISI -->
-    <section class="cal-card flat-surface" style="flex-direction:row; flex-wrap:wrap; justify-content:space-between; align-items:center;">
+    <section class="cal-card flat-surface" style="flex-direction:row; flex-wrap:wrap; justify-content:space-between; align-items:center; padding:6px 11px;">
       <div>
-        <strong style="font-size:13.5px; color:var(--copper);">11 Frekans Sağ/Sol Ofset Matrisi (125 – 8000 Hz)</strong>
-        <div style="font-size:12px; color:var(--muted);" id="calMatrixSummary">Sihirbazla eklediğiniz değerleri kaydettikten sonra ayrı Frekanslar sayfasında grafik ve tablo olarak inceleyebilirsiniz.</div>
+        <strong style="font-size:12px; color:var(--copper);">11 Frekans Sağ/Sol Ofset Matrisi (125 – 8000 Hz)</strong>
+        <span style="font-size:10.6px; color:var(--muted); margin-left:8px;" id="calMatrixSummary">Kaydettikten sonra Frekanslar sayfasında grafik olarak inceleyebilirsiniz.</span>
       </div>
       <div class="btn-row">
         <button type="button" class="sud-btn" id="btnZeroOffsets">Ofsetleri Sıfırla</button>
         <button type="button" class="sud-btn is-teal" id="btnSaveAllCal">Kalibrasyonu Kaydet</button>
-        <a class="sud-btn is-copper" href="/frekanslar">〰 11 Frekans Sayfasını Aç →</a>
+        <a class="sud-btn is-copper" href="/frekanslar">〰 11 Frekans →</a>
       </div>
     </section>
 
