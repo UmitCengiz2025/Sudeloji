@@ -1064,9 +1064,9 @@ let ov = document.getElementById("sudHwQrOverlay");
 if (!ov) {
 ov = document.createElement("div");
 ov.id = "sudHwQrOverlay";
-ov.style.cssText = "position:fixed;inset:0;z-index:99995;background:rgba(2,6,23,0.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;";
+ov.style.cssText = "position:fixed;inset:0;z-index:99995;background:#070c14;opacity:1;display:flex;align-items:center;justify-content:center;padding:16px;";
 ov.innerHTML = `
-<div style="width:min(560px,95vw);background:#0f172a;border:1px solid rgba(56,189,248,0.45);border-radius:14px;padding:16px;color:#f1f5f9;">
+<div style="width:min(560px,95vw);background:var(--som-bg,#151c26);border:1.5px solid var(--som-border,#334559);border-radius:14px;padding:16px;color:var(--som-ink,#f1f5f9);opacity:1;box-shadow:0 24px 64px rgba(0,0,0,0.84);">
 <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(148,163,184,0.2);padding-bottom:8px;margin-bottom:10px;">
 <div>
 <div style="font-size:10px;font-weight:800;color:#38bdf8;letter-spacing:.08em;text-transform:uppercase;">K1 Pediatrik Rehabilitasyon · Çevrimdışı QR</div>
@@ -1186,9 +1186,9 @@ let ov = document.getElementById("sudQuickTourOverlay");
 if (!ov) {
 ov = document.createElement("div");
 ov.id = "sudQuickTourOverlay";
-ov.style.cssText = "position:fixed;inset:0;z-index:99996;background:rgba(2,6,23,0.80);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;";
+ov.style.cssText = "position:fixed;inset:0;z-index:99996;background:#070c14;opacity:1;display:flex;align-items:center;justify-content:center;padding:16px;";
 ov.innerHTML = `
-<div style="width:min(520px,94vw);background:#0f172a;border:1px solid rgba(56,189,248,0.55);border-radius:14px;padding:18px;color:#f1f5f9;box-shadow:0 24px 60px rgba(0,0,0,0.65);">
+<div style="width:min(520px,94vw);background:var(--som-bg,#151c26);border:1.5px solid var(--som-border,#334559);border-radius:14px;padding:18px;color:var(--som-ink,#f1f5f9);opacity:1;box-shadow:0 24px 64px rgba(0,0,0,0.85);">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
 <span style="font-size:10.5px;font-weight:800;color:#38bdf8;letter-spacing:.08em;text-transform:uppercase;">🧭 30 Saniyelik Sudeloji Rehber Turu</span>
 <button type="button" id="tourCloseBtn" style="background:none;border:1px solid rgba(148,163,184,0.35);color:#f1f5f9;border-radius:6px;padding:2px 8px;cursor:pointer;">✕</button>
@@ -1227,9 +1227,14 @@ document.getElementById("sudTourBtn")?.addEventListener("click", () => {
 setDeckOpen(false);
 openQuickTourModal();
 });
-if (!global.__sudPwaInstallV74 && !document.querySelector('script[src*="sud_pwa_install.js"]')) {
+if (!global.SudOpakModal && !document.querySelector('script[src*="sud_opak_modal.js"]')) {
+const os = document.createElement("script");
+os.src = "/static/js/core/sud_opak_modal.js?v=v15";
+document.head.appendChild(os);
+}
+if (!global.__sudPwaInstallV75 && !document.querySelector('script[src*="sud_pwa_install.js"]')) {
 const ps = document.createElement("script");
-ps.src = "/static/js/core/sud_pwa_install.js?v=v74";
+ps.src = "/static/js/core/sud_pwa_install.js?v=v75";
 ps.defer = true;
 document.head.appendChild(ps);
 }

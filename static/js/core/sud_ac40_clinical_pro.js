@@ -334,19 +334,15 @@ document.body.appendChild(modal);
 modal.querySelector("#sudAc40CloseRepBtn").addEventListener("click", () => modal.remove());
 modal.addEventListener("click", (e) => { if (e.target === modal) modal.remove(); });
 modal.querySelector("#sudAc40PrintBtn").addEventListener("click", () => {
-const w = global.open("", "_blank", "width=920,height=780");
-if (!w) {
-global.print();
-return;
-}
-w.document.open();
-w.document.write(
+const docHtml =
 `<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Odyogram Raporu — ${escHtml(caseCode)}</title>` +
-`<style>@page{size:A4;margin:10mm;}body{margin:0;background:#fff;}</style></head><body>${reportBody}</body></html>`
-);
-w.document.close();
-w.focus();
-setTimeout(() => { try { w.print(); } catch {} }, 250);
+`<style>@page{size:A4;margin:10mm;}body{margin:0;padding:16px;background:#fff;}</style></head><body>${reportBody}</body></html>`;
+if (global.SudOpakModal && typeof global.SudOpakModal.openDocument === "function") {
+modal.remove();
+global.SudOpakModal.openDocument(docHtml, { title: `AC40 Odyogram Raporu — ${caseCode}` });
+} else {
+global.print();
+}
 });
 }
 function syncModeToK2() {

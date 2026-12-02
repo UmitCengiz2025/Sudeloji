@@ -363,11 +363,11 @@ if (!ov) {
 ov = document.createElement("div");
 ov.id = "sudTrMatrixOverlay";
 ov.style.cssText = [
-"position:fixed", "inset:0", "z-index:99990", "background:rgba(2,6,23,0.80)", "backdrop-filter:blur(6px)",
+"position:fixed", "inset:0", "z-index:99990", "background:#070c14", "opacity:1",
 "display:flex", "align-items:center", "justify-content:center", "padding:16px"
 ].join(";");
 ov.innerHTML = `
-<div style="width:min(740px,96vw);background:#0f172a;border:1px solid rgba(56,189,248,0.45);border-radius:14px;padding:16px;color:#f1f5f9;box-shadow:0 20px 60px rgba(0,0,0,0.65);">
+<div style="width:min(740px,96vw);background:var(--som-bg,#151c26);border:1.5px solid var(--som-border,#334559);border-radius:14px;padding:16px;color:var(--som-ink,#f1f5f9);opacity:1;box-shadow:0 24px 64px rgba(0,0,0,0.82);">
 <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(148,163,184,0.2);padding-bottom:8px;margin-bottom:10px;">
 <div>
 <div style="font-size:10px;font-weight:800;letter-spacing:.1em;color:#38bdf8;text-transform:uppercase;">Klinik Konuşma Odyometrisi · Adaptif 1-Up / 1-Down</div>
@@ -632,13 +632,10 @@ Genel Doğruluk: <strong>%${k1Summary.acc}</strong> · Ortalama Tepki Süresi: <
 <strong>Resmi Medikal &amp; Tıbbi Feragatname + KVKK Notu:</strong> Bu çıktı eğitim, akademik değerlendirme ve işitsel rehabilitasyon destek amaçlıdır; MDR / CE medikal veya tıbbi tanı cihazı raporu yerine geçmez. Tüm vaka verileri yalnızca yerel cihazda saklanır; paylaşım sorumluluğu kullanıcıya aittir. · © Sudeloji · ${hes} · ${nowIso}
 </div>
 </body></html>`;
-const w = global.open("", "_blank", "width=920,height=780");
-if (w) {
-w.document.open();
-w.document.write(reportHtml);
-w.document.close();
-} else if (global.SudOpakModal) {
-global.SudOpakModal.alert("Tarayıcı yeni pencereyi engelledi. Lütfen açılır pencereye izin verin.", { title: "PDF Rapor Önizleme" });
+if (global.SudOpakModal && typeof global.SudOpakModal.openDocument === "function") {
+global.SudOpakModal.openDocument(reportHtml, { title: `Sudeloji Klinik Özet Raporu (A4 PDF) — ${patient}` });
+} else {
+global.print();
 }
 }
 global.SudClinicalReport = { open: openClinicalPdfReport, evaluateMaskingGuard, openTrMatrixModal, transferAc40ToK1Band };

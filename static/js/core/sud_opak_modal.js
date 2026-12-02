@@ -59,13 +59,44 @@ st.textContent = `
 position: fixed;
 inset: 0;
 z-index: 99999;
-background: rgba(5, 9, 15, 0.74);
+background: rgba(6, 10, 16, 0.92);
 display: none;
 align-items: center;
 justify-content: center;
 padding: 18px;
 }
 .som-backdrop.open { display: flex; }
+.som-doc-backdrop {
+position: fixed;
+inset: 0;
+z-index: 100000;
+background: #070c14;
+display: none;
+flex-direction: column;
+padding: 14px 18px;
+opacity: 1;
+}
+.som-doc-backdrop.open { display: flex; }
+.som-doc-shell {
+width: min(1080px, 98vw);
+height: 100%;
+margin: 0 auto;
+background: var(--som-bg);
+color: var(--som-ink);
+border: 1px solid var(--som-border);
+border-radius: 12px;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+opacity: 1;
+box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+}
+.som-doc-frame {
+flex: 1 1 0%;
+width: 100%;
+border: 0;
+background: #ffffff;
+}
 .som-form {
 width: min(500px, 94vw);
 background: var(--som-bg);
@@ -292,8 +323,74 @@ return enqueue({ kind: "confirm", message, title: opts.title || "Onay Gerekli", 
 function showPrompt(message, opts = {}) {
 return enqueue({ kind: "prompt", message, title: opts.title || "Bilgi Girişi", tone: opts.tone || "info", defaultValue: opts.defaultValue || "", placeholder: opts.placeholder || "", okText: opts.okText || "Kaydet", cancelText: opts.cancelText || "İptal" });
 }
+function openDocument(htmlOrUrl, opts = {}) {
+ensureStyles();
+let bd = document.getElementById("sudOpakDocOverlay");
+if (!bd) {
+bd = document.createElement("div");
+bd.id = "sudOpakDocOverlay";
+bd.className = "som-doc-backdrop";
+bd.setAttribute("role", "dialog");
+bd.setAttribute("aria-modal", "true");
+bd.innerHTML = `
+<div class="som-doc-shell">
+<div class="som-head">
+<div class="som-title-wrap">
+<span class="som-led ok"></span>
+<h3 class="som-title" id="somDocTitle">Sudeloji Belge Önizleme</h3>
+</div>
+<div style="display:flex;align-items:center;gap:8px;">
+<button type="button" class="som-btn primary" id="somDocPrintBtn" style="min-width:auto;padding:5px 12px;font-size:11.5px;">🖨️ Yazdır / PDF Kaydet</button>
+<button type="button" class="som-close" id="somDocCloseBtn" aria-label="Kapat">✕</button>
+</div>
+</div>
+<iframe id="somDocFrame" class="som-doc-frame" title="Sudeloji Opak Belge Sayfası"></iframe>
+</div>
+`;
+document.body.appendChild(bd);
+bd.querySelector("#somDocCloseBtn").addEventListener("click", () => {
+bd.classList.remove("open");
+const fr = bd.querySelector("#somDocFrame");
+if (fr) { fr.removeAttribute("srcdoc"); fr.src = "about:blank"; }
+});
+bd.querySelector("#somDocPrintBtn").addEventListener("click", () => {
+const fr = bd.querySelector("#somDocFrame");
+try { fr?.contentWindow?.focus(); fr?.contentWindow?.print(); } catch { global.print(); }
+});
+document.addEventListener("keydown", (e) => {
+if (e.key === "Escape" && bd.classList.contains("open")) {
+bd.querySelector("#somDocCloseBtn").click();
+}
+});
+}
+const titleEl = bd.querySelector("#somDocTitle");
+const fr = bd.querySelector("#somDocFrame");
+const printBtn = bd.querySelector("#somDocPrintBtn");
+if (titleEl) titleEl.textContent = opts.title || "Sudeloji Belge Önizleme";
+if (printBtn) printBtn.style.display = opts.printable === false ? "none" : "inline-flex";
+if (opts.isUrl) {
+fr.removeAttribute("srcdoc");
+fr.src = String(htmlOrUrl || "about:blank");
+} else {
+fr.removeAttribute("src");
+fr.srcdoc = String(htmlOrUrl || "");
+}
+bd.classList.add("open");
+if (opts.autoPrint) {
+fr.onload = () => {
+try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch {}
+fr.onload = null;
+};
+}
+}
 global.alert = function (message) {
 try { showAlert(message); } catch { if (nativeAlert) nativeAlert(message); }
 };
-global.SudOpakModal = { alert: showAlert, confirm: showConfirm, prompt: showPrompt, close: () => finishActive(undefined) };
+global.SudOpakModal = {
+alert: showAlert,
+confirm: showConfirm,
+prompt: showPrompt,
+openDocument,
+close: () => finishActive(undefined),
+};
 })(window);

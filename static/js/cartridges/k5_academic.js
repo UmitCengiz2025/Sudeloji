@@ -218,9 +218,12 @@ this.host.querySelector("#k5RunRetestBtn").addEventListener("click", () => this.
 this.host.querySelector("#k5CopyBepBtn").addEventListener("click", async () => { const t = this.host.querySelector("#k5BepText").value; if (t) await navigator.clipboard.writeText(t); });
 this.host.querySelector("#k5PrintBepBtn").addEventListener("click", () => {
 const t = this.host.querySelector("#k5BepText").value; if (!t) return;
-const w = global.open("", "_blank", "width=820,height=720"); if (!w) return;
-w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Sudeloji BEP</title><style>body{font-family:Segoe UI,sans-serif;padding:32px;line-height:1.6;}pre{white-space:pre-wrap;font-family:inherit;}</style></head><body><pre>${t.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</pre></body></html>`);
-w.document.close(); w.focus(); w.print();
+const docHtml = `<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Sudeloji BEP</title><style>body{font-family:Segoe UI,sans-serif;padding:32px;line-height:1.6;color:#0f172a;background:#fff;}pre{white-space:pre-wrap;font-family:inherit;}</style></head><body><pre>${t.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</pre></body></html>`;
+if (global.SudOpakModal && typeof global.SudOpakModal.openDocument === "function") {
+global.SudOpakModal.openDocument(docHtml, { title: "Sudeloji BEP Raporu (A4 Yazdır)" });
+} else {
+global.print();
+}
 });
 const shareBep = async (mode) => {
 const txt = this.host.querySelector("#k5BepText").value; if (!txt) return;
