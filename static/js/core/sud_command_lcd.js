@@ -450,14 +450,174 @@ if (global.SudEdgeShell && typeof global.SudEdgeShell.syncPinnedInsetsAndViewpor
 global.SudEdgeShell.syncPinnedInsetsAndViewportFit();
 }
 }
+function ensureGlobalAudioTap() {
+if (global.SudelojiAudioTap) {
+if (typeof global.SudelojiAudioTap.hasSources !== "function") {
+global.SudelojiAudioTap.hasSources = () => true;
+}
+if (typeof global.SudelojiAudioTap.onChange !== "function") {
+global.SudelojiAudioTap.onChange = () => () => {};
+}
+return global.SudelojiAudioTap;
+}
+const sources = { input: new Map(), output: new Map() };
+const listeners = new Set();
+const notify = () => listeners.forEach((fn) => { try { fn(); } catch {} });
+const tap = {
+register(kind, id, analyser) {
+if (!analyser || (kind !== "input" && kind !== "output")) return;
+sources[kind].set(String(id), analyser);
+notify();
+},
+unregister(kind, id) {
+if (kind !== "input" && kind !== "output") return;
+sources[kind].delete(String(id));
+notify();
+},
+hasSources() {
+return sources.output.size > 0 || sources.input.size > 0;
+},
+onChange(fn) {
+if (typeof fn === "function") listeners.add(fn);
+return () => listeners.delete(fn);
+},
+sample() {
+const readKind = (kind) => {
+let bestBuf = null;
+let bestRms = 0;
+for (const analyser of sources[kind].values()) {
+if (!analyser || !analyser.fftSize) continue;
+const n = analyser.fftSize;
+const buf = new Float32Array(n);
+try { analyser.getFloatTimeDomainData(buf); } catch { continue; }
+let sumSq = 0;
+for (let i = 0; i < n; i++) sumSq += buf[i] * buf[i];
+const rms = Math.sqrt(sumSq / n);
+if (rms > bestRms) {
+bestRms = rms;
+bestBuf = buf;
+}
+}
+return { buf: bestBuf, rms: bestRms };
+};
+const out = readKind("output");
+const inp = readKind("input");
+if (out.buf && out.rms > 0.0009) return { kind: "output", buf: out.buf, rms: out.rms };
+if (inp.buf && inp.rms > 0.0018) return { kind: "input", buf: inp.buf, rms: inp.rms };
+if (sources.input.size > 0 && inp.buf) return { kind: "input_quiet", buf: inp.buf, rms: inp.rms };
+return { kind: "idle", buf: null, rms: 0 };
+},
+};
+global.SudelojiAudioTap = tap;
+return tap;
+}
+let universalTapInstalled = false;
+let tapCtxSeq = 0;
+let mediaTapCtx = null;
+let mediaTapAnalyser = null;
+function installUniversalAudioTap(onSignalWake) {
+if (universalTapInstalled) return;
+universalTapInstalled = true;
+const tap = ensureGlobalAudioTap();
+const ANProto = global.AudioNode && global.AudioNode.prototype;
+if (ANProto && typeof ANProto.connect === "function" && !ANProto.__sudOscTapHooked) {
+const origConnect = ANProto.connect;
+ANProto.connect = function (dest) {
+try {
+if (
+dest &&
+this &&
+!this.__sudIsTapAnalyser &&
+this.context &&
+dest === this.context.destination
+) {
+if (typeof global.AnalyserNode === "function" && this instanceof global.AnalyserNode) {
+if (!this.__sudTapId) {
+this.__sudTapId = "an_" + (++tapCtxSeq);
+tap.register("output", this.__sudTapId, this);
+}
+if (typeof onSignalWake === "function") onSignalWake();
+return origConnect.apply(this, arguments);
+}
+const ctx = this.context;
+if (!ctx.__sudTapAnalyser) {
+const an = ctx.createAnalyser();
+an.fftSize = 512;
+an.smoothingTimeConstant = 0.58;
+an.__sudIsTapAnalyser = true;
+origConnect.call(an, ctx.destination);
+ctx.__sudTapAnalyser = an;
+ctx.__sudTapId = "ac_" + (++tapCtxSeq);
+tap.register("output", ctx.__sudTapId, an);
+}
+const args = Array.prototype.slice.call(arguments);
+args[0] = ctx.__sudTapAnalyser;
+if (typeof onSignalWake === "function") onSignalWake();
+return origConnect.apply(this, args);
+}
+} catch {}
+return origConnect.apply(this, arguments);
+};
+ANProto.__sudOscTapHooked = true;
+}
+if (global.HTMLAudioElement && !global.HTMLAudioElement.prototype.__sudWaveHooked) {
+const origPlay = global.HTMLAudioElement.prototype.play;
+global.HTMLAudioElement.prototype.play = function () {
+if (speechMuted) {
+try { this.pause(); } catch {}
+return Promise.resolve();
+}
+try {
+if (!this.__sudTapWired) {
+const srcStr = String(this.currentSrc || this.src || "");
+const isSameOrigin = !srcStr || srcStr.startsWith("/") || srcStr.startsWith("blob:") || srcStr.startsWith("data:") || srcStr.startsWith(global.location.origin);
+if (isSameOrigin) {
+const AC = global.AudioContext || global.webkitAudioContext;
+if (AC) {
+if (!mediaTapCtx) {
+mediaTapCtx = new AC();
+mediaTapAnalyser = mediaTapCtx.createAnalyser();
+mediaTapAnalyser.fftSize = 512;
+mediaTapAnalyser.smoothingTimeConstant = 0.58;
+mediaTapAnalyser.__sudIsTapAnalyser = true;
+mediaTapAnalyser.connect(mediaTapCtx.destination);
+tap.register("output", "html_audio_bus", mediaTapAnalyser);
+}
+if (mediaTapCtx.state === "suspended") mediaTapCtx.resume().catch(() => {});
+const srcNode = mediaTapCtx.createMediaElementSource(this);
+srcNode.connect(mediaTapAnalyser);
+this.__sudTapWired = true;
+}
+}
+}
+if (!this.__sudWaveWakeBound) {
+this.__sudWaveWakeBound = true;
+this.addEventListener("playing", () => {
+waveAudioActiveCount += 1;
+if (typeof onSignalWake === "function") onSignalWake();
+});
+const dec = () => {
+waveAudioActiveCount = Math.max(0, waveAudioActiveCount - 1);
+};
+this.addEventListener("ended", dec);
+this.addEventListener("pause", dec);
+}
+} catch {}
+if (typeof onSignalWake === "function") onSignalWake();
+return origPlay.apply(this, arguments);
+};
+global.HTMLAudioElement.prototype.__sudWaveHooked = true;
+}
+}
 let waveCanvas = null;
 let waveCtx = null;
 let waveRaf = 0;
-let wavePhase = 0;
-let waveSpeakingUntil = 0;
-let waveSynthActive = false;
+let waveLastSignalTs = 0;
 let waveAudioActiveCount = 0;
 let speechMuted = false;
+let activeTtsSource = null;
+let lcdTtsCtx = null;
+let lcdTtsAnalyser = null;
 function setSpeakBtnState(state) {
 const btn = document.getElementById("sudLcdSpeakBtn");
 if (!btn) return;
@@ -468,7 +628,7 @@ btn.textContent = "🔇";
 btn.title = "Ses susturuldu — tekrar açmak için dokun";
 } else if (state === "speaking") {
 btn.textContent = "🔊";
-btn.title = "Konuşuyor — susturmak için dokun";
+btn.title = "Ses çıkışı aktif — susturmak için dokun";
 } else {
 btn.textContent = "🔊";
 btn.title = "Maestro yorumunu sesli oku / sustur";
@@ -479,91 +639,103 @@ if (!waveCanvas || !waveCtx) return;
 const w = waveCanvas.width;
 const h = waveCanvas.height;
 waveCtx.clearRect(0, 0, w, h);
-const grad = waveCtx.createLinearGradient(0, 0, w, 0);
-grad.addColorStop(0, "rgba(14,165,233,0.45)");
-grad.addColorStop(0.5, "rgba(56,189,248,0.92)");
-grad.addColorStop(1, "rgba(16,185,129,0.52)");
-waveCtx.strokeStyle = grad;
-waveCtx.lineWidth = 2;
+waveCtx.strokeStyle = "rgba(56, 189, 248, 0.55)";
+waveCtx.lineWidth = Math.max(1.2, (global.devicePixelRatio || 1));
 waveCtx.beginPath();
 waveCtx.moveTo(0, h * 0.5);
 waveCtx.lineTo(w, h * 0.5);
 waveCtx.stroke();
 }
-function readLiveAudioRms() {
-try {
-const tap = global.SudelojiAudioTap;
-if (tap && typeof tap.getRms === "function") {
-const v = Number(tap.getRms() || 0);
-if (v > 0.008) return Math.min(1, v * 2.8);
+function wakeOscilloscope() {
+waveLastSignalTs = Date.now();
+if (!waveRaf && waveCanvas && waveCtx) {
+waveRaf = global.requestAnimationFrame(pumpSpeechWave);
 }
-if (tap && tap.analyser && typeof tap.analyser.getByteTimeDomainData === "function") {
-const arr = new Uint8Array(tap.analyser.fftSize || 128);
-tap.analyser.getByteTimeDomainData(arr);
-let sum = 0;
-for (let i = 0; i < arr.length; i++) {
-const n = (arr[i] - 128) / 128;
-sum += n * n;
-}
-return Math.min(1, Math.sqrt(sum / arr.length) * 3.2);
-}
-} catch {}
-return 0;
 }
 function pumpSpeechWave() {
 if (!waveCanvas || !waveCtx) { waveRaf = 0; return; }
-const now = Date.now();
-const synthSpeaking = Boolean(global.speechSynthesis && global.speechSynthesis.speaking);
-const tapRms = readLiveAudioRms();
-const active = !speechMuted && (waveSynthActive || synthSpeaking || waveAudioActiveCount > 0 || now < waveSpeakingUntil || tapRms > 0.025);
-if (!active) {
-waveCanvas.classList.remove("is-speaking");
-drawStaticWaveLine();
-setSpeakBtnState(speechMuted ? "muted" : "idle");
+if (document.visibilityState === "hidden") {
 waveRaf = 0;
 return;
 }
-waveCanvas.classList.add("is-speaking");
-setSpeakBtnState("speaking");
+const tap = ensureGlobalAudioTap();
+const snap = speechMuted ? { kind: "idle", buf: null, rms: 0 } : tap.sample();
+const hasRealSignal = Boolean(
+!speechMuted &&
+snap &&
+(snap.kind === "output" || snap.kind === "input") &&
+snap.buf &&
+snap.rms > 0.0009
+);
 const w = waveCanvas.width;
 const h = waveCanvas.height;
+if (hasRealSignal) {
+waveLastSignalTs = Date.now();
+waveCanvas.classList.add("is-speaking");
+if (snap.kind === "output") {
+setSpeakBtnState("speaking");
+try { global.SudTactileFX?.pulseSpeechLevel?.(Math.min(1, snap.rms * 3.2)); } catch {}
+}
+const buf = snap.buf;
+const n = buf.length;
+let start = 0;
+const half = Math.floor(n * 0.5);
+for (let i = 1; i < half; i++) {
+if (buf[i - 1] <= 0 && buf[i] > 0) {
+start = i;
+break;
+}
+}
+const span = Math.max(64, n - start);
+const gain = Math.min(4.6, Math.max(1.0, 0.36 / Math.max(0.018, snap.rms)));
 waveCtx.clearRect(0, 0, w, h);
-const syntheticAmp = 0.38 + 0.34 * Math.abs(Math.sin(wavePhase * 0.42)) + 0.18 * Math.abs(Math.sin(wavePhase * 1.13));
-const amp = tapRms > 0.03 ? Math.max(0.28, tapRms) : syntheticAmp;
-wavePhase += 0.24;
-try { global.SudTactileFX?.pulseSpeechLevel?.(amp); } catch {}
+const isMic = snap.kind === "input";
 const grad = waveCtx.createLinearGradient(0, 0, w, 0);
+if (isMic) {
+grad.addColorStop(0, "#10b981");
+grad.addColorStop(0.5, "#34d399");
+grad.addColorStop(1, "#22c55e");
+} else {
 grad.addColorStop(0, "#38bdf8");
-grad.addColorStop(0.35, "#22d3ee");
-grad.addColorStop(0.68, "#34d399");
-grad.addColorStop(1, "#a78bfa");
+grad.addColorStop(0.5, "#7dd3fc");
+grad.addColorStop(1, "#22d3ee");
+}
 waveCtx.strokeStyle = grad;
-waveCtx.lineWidth = 2.2;
+waveCtx.lineWidth = Math.max(1.8, (global.devicePixelRatio || 1) * 1.45);
+waveCtx.lineJoin = "round";
+waveCtx.lineCap = "round";
 waveCtx.beginPath();
 const midY = h * 0.5;
-const maxY = (h * 0.42) * amp;
-const step = Math.max(3, Math.floor(w / 140));
-for (let x = 0; x <= w; x += step) {
-const nx = x / w;
-const windowEnv = Math.sin(nx * Math.PI);
-const y = midY +
-Math.sin(nx * 26 + wavePhase) * maxY * windowEnv * 0.72 +
-Math.sin(nx * 58 - wavePhase * 1.65) * maxY * windowEnv * 0.28;
-if (x === 0) waveCtx.moveTo(x, y);
-else waveCtx.lineTo(x, y);
+const ampY = h * 0.44;
+const stepX = w / Math.max(1, span - 1);
+for (let i = 0; i < span; i++) {
+const v = Math.max(-1, Math.min(1, buf[start + i] * gain));
+const y = midY - v * ampY;
+if (i === 0) waveCtx.moveTo(0, y);
+else waveCtx.lineTo(i * stepX, y);
 }
 waveCtx.stroke();
 waveRaf = global.requestAnimationFrame(pumpSpeechWave);
+return;
 }
-function activateSpeechWave(durationMs = 1400) {
-if (speechMuted) return;
-waveSpeakingUntil = Math.max(waveSpeakingUntil, Date.now() + Math.max(400, durationMs));
-if (!waveRaf) {
+waveCanvas.classList.remove("is-speaking");
+drawStaticWaveLine();
+setSpeakBtnState(speechMuted ? "muted" : "idle");
+const quietMs = Date.now() - waveLastSignalTs;
+const keepPolling = !speechMuted && (waveAudioActiveCount > 0 || activeTtsSource !== null || (tap.hasSources() && quietMs < 2400));
+if (keepPolling) {
 waveRaf = global.requestAnimationFrame(pumpSpeechWave);
+} else {
+waveRaf = 0;
 }
+}
+function activateSpeechWave() {
+wakeOscilloscope();
 }
 function mountTopSpeechWaveBar() {
 if (document.getElementById("sudSpeechWaveBar")) return;
+const tap = ensureGlobalAudioTap();
+installUniversalAudioTap(wakeOscilloscope);
 const c = document.createElement("canvas");
 c.id = "sudSpeechWaveBar";
 c.setAttribute("aria-hidden", "true");
@@ -574,109 +746,94 @@ const resize = () => {
 if (!waveCanvas) return;
 const dpr = Math.min(2, global.devicePixelRatio || 1);
 waveCanvas.width = Math.max(300, Math.floor(global.innerWidth * dpr));
-waveCanvas.height = Math.floor(14 * dpr);
+waveCanvas.height = Math.floor(18 * dpr);
 if (!waveRaf) drawStaticWaveLine();
 };
 resize();
 global.addEventListener("resize", resize, { passive: true });
-if (global.speechSynthesis && typeof global.speechSynthesis.speak === "function" && !global.speechSynthesis.__sudWaveHooked) {
-const prevSpeak = global.speechSynthesis.speak.bind(global.speechSynthesis);
-global.speechSynthesis.speak = function (utt) {
-if (speechMuted) return;
-try {
-if (utt && typeof utt === "object") {
-const estMs = Math.max(1200, Math.min(22000, String(utt.text || "").length * 72));
-const prevStart = utt.onstart;
-const prevEnd = utt.onend;
-const prevErr = utt.onerror;
-utt.onstart = function (ev) {
-waveSynthActive = true;
-activateSpeechWave(estMs);
-try { global.SudTactileFX?.startSpeechHaptic?.(estMs); } catch {}
-if (typeof prevStart === "function") prevStart.call(this, ev);
-};
-const finish = (cb) => function (ev) {
-waveSynthActive = false;
-waveSpeakingUntil = 0;
-try { global.SudTactileFX?.stopSpeechHaptic?.(); } catch {}
-if (typeof cb === "function") cb.call(this, ev);
-};
-utt.onend = finish(prevEnd);
-utt.onerror = finish(prevErr);
-activateSpeechWave(estMs);
-}
-} catch {}
-return prevSpeak(utt);
-};
-global.speechSynthesis.__sudWaveHooked = true;
-}
-if (global.HTMLAudioElement && !global.HTMLAudioElement.prototype.__sudWaveHooked) {
-const origPlay = global.HTMLAudioElement.prototype.play;
-global.HTMLAudioElement.prototype.play = function () {
-if (speechMuted) {
-try { this.pause(); } catch {}
-return Promise.resolve();
-}
-try {
-if (!this.__sudWaveBound) {
-this.__sudWaveBound = true;
-this.addEventListener("playing", () => {
-waveAudioActiveCount += 1;
-activateSpeechWave(Math.max(1500, ((this.duration || 2.5) * 1000)));
+document.addEventListener("visibilitychange", () => {
+if (document.visibilityState === "visible" && tap.hasSources()) wakeOscilloscope();
 });
-const dec = () => {
-waveAudioActiveCount = Math.max(0, waveAudioActiveCount - 1);
-if (waveAudioActiveCount === 0 && !waveSynthActive) {
-try { global.SudTactileFX?.stopSpeechHaptic?.(); } catch {}
-}
-};
-this.addEventListener("ended", dec);
-this.addEventListener("pause", dec);
-}
-} catch {}
-return origPlay.apply(this, arguments);
-};
-global.HTMLAudioElement.prototype.__sudWaveHooked = true;
-}
-global.addEventListener("sudeloji:speech-wave", (e) => {
-activateSpeechWave(Number(e?.detail?.durationMs || 1600));
+tap.onChange(() => {
+if (tap.hasSources()) wakeOscilloscope();
 });
+document.addEventListener("pointerdown", () => {
+if (tap.hasSources()) wakeOscilloscope();
+}, { passive: true, capture: true });
+global.addEventListener("sudeloji:speech-wave", wakeOscilloscope);
 }
-function speakText(text) {
-const clean = String(text || "").trim();
-const currentlySpeaking = Boolean(activeAudio || (global.speechSynthesis && global.speechSynthesis.speaking));
-if (currentlySpeaking) {
+function stopLcdSpeech() {
+if (activeTtsSource) {
+try { activeTtsSource.onended = null; activeTtsSource.stop(); activeTtsSource.disconnect(); } catch {}
+activeTtsSource = null;
+}
 if (activeAudio) {
 try { activeAudio.pause(); activeAudio.currentTime = 0; } catch {}
 activeAudio = null;
 }
 try { global.speechSynthesis?.cancel?.(); } catch {}
-waveSynthActive = false;
-waveAudioActiveCount = 0;
-waveSpeakingUntil = 0;
+try { global.SudelojiAudioTap?.unregister?.("output", "lcd_tts"); } catch {}
 try { global.SudTactileFX?.stopSpeechHaptic?.(); } catch {}
-setSpeakBtnState("idle");
+setSpeakBtnState(speechMuted ? "muted" : "idle");
+}
+function speakText(text) {
+const clean = String(text || "").trim();
+const currentlySpeaking = Boolean(activeTtsSource || activeAudio || (global.speechSynthesis && global.speechSynthesis.speaking));
+if (currentlySpeaking) {
+stopLcdSpeech();
 return;
 }
 if (!clean) return;
 speechMuted = false;
-activateSpeechWave(Math.max(1600, clean.length * 70));
+const tap = ensureGlobalAudioTap();
 fetch("/api/ai/tts/speak", {
 method: "POST",
 headers: { "Content-Type": "application/json" },
 body: JSON.stringify({ text: clean.slice(0, 260), voice_profile: "emel_klinik", stage_id: "lcd_maestro" }),
 })
 .then((r) => (r.ok ? r.json() : null))
-.then((d) => {
+.then(async (d) => {
 if (d && d.ready && d.audio_url) {
+try {
+const resp = await fetch(d.audio_url, { cache: "force-cache" });
+if (!resp.ok) throw new Error("fetch_err");
+const ab = await resp.arrayBuffer();
+const AC = global.AudioContext || global.webkitAudioContext;
+if (!AC) throw new Error("no_ac");
+if (!lcdTtsCtx) lcdTtsCtx = new AC();
+if (lcdTtsCtx.state === "suspended") await lcdTtsCtx.resume();
+if (!lcdTtsAnalyser) {
+lcdTtsAnalyser = lcdTtsCtx.createAnalyser();
+lcdTtsAnalyser.fftSize = 512;
+lcdTtsAnalyser.smoothingTimeConstant = 0.58;
+lcdTtsAnalyser.__sudIsTapAnalyser = true;
+lcdTtsAnalyser.connect(lcdTtsCtx.destination);
+}
+const decoded = await lcdTtsCtx.decodeAudioData(ab.slice(0));
+const src = lcdTtsCtx.createBufferSource();
+src.buffer = decoded;
+src.connect(lcdTtsAnalyser);
+activeTtsSource = src;
+tap.register("output", "lcd_tts", lcdTtsAnalyser);
+wakeOscilloscope();
+src.onended = () => {
+if (activeTtsSource === src) {
+activeTtsSource = null;
+tap.unregister("output", "lcd_tts");
+}
+};
+src.start(0);
+return;
+} catch {
 const a = new Audio(d.audio_url);
 activeAudio = a;
-a.onended = () => {
-if (activeAudio === a) activeAudio = null;
-try { global.SudTactileFX?.stopSpeechHaptic?.(); } catch {}
-};
+a.onended = () => { if (activeAudio === a) activeAudio = null; };
 a.play().catch(() => { activeAudio = null; });
-} else if (global.speechSynthesis && typeof global.SpeechSynthesisUtterance === "function") {
+wakeOscilloscope();
+return;
+}
+}
+if (global.speechSynthesis && typeof global.SpeechSynthesisUtterance === "function") {
 global.speechSynthesis.cancel();
 const u = new global.SpeechSynthesisUtterance(clean);
 u.lang = "tr-TR";
@@ -1545,6 +1702,8 @@ global.SudEdgeShell.syncPinnedInsetsAndViewportFit();
 }, 650);
 global.setInterval(syncLcdAndDeck, 1200);
 }
+ensureGlobalAudioTap();
+installUniversalAudioTap(wakeOscilloscope);
 if (document.readyState === "loading") {
 document.addEventListener("DOMContentLoaded", mountCommandLcd);
 } else {

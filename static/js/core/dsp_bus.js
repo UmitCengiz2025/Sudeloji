@@ -1,14 +1,25 @@
 (function (global) {
 "use strict";
-const SudelojiAudioTap = (() => {
+const SudelojiAudioTap = global.SudelojiAudioTap || (() => {
 const sources = { input: new Map(), output: new Map() };
+const listeners = new Set();
+const notify = () => listeners.forEach((fn) => { try { fn(); } catch {} });
 function register(kind, id, analyser) {
 if (!analyser || (kind !== "input" && kind !== "output")) return;
 sources[kind].set(String(id), analyser);
+notify();
 }
 function unregister(kind, id) {
 if (kind !== "input" && kind !== "output") return;
 sources[kind].delete(String(id));
+notify();
+}
+function hasSources() {
+return sources.output.size > 0 || sources.input.size > 0;
+}
+function onChange(fn) {
+if (typeof fn === "function") listeners.add(fn);
+return () => listeners.delete(fn);
 }
 function readKind(kind) {
 let bestBuf = null;
@@ -46,7 +57,7 @@ return { kind: "input_quiet", buf: inp.buf, rms: inp.rms };
 }
 return { kind: "idle", buf: null, rms: 0 };
 }
-return { register, unregister, sample };
+return { register, unregister, sample, hasSources, onChange };
 })();
 const ICON_PATHS = {
 bell: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',

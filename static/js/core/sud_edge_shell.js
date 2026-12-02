@@ -677,6 +677,7 @@ const playAudioWithWave = (url) => {
 stopAudio();
 try {
 const audioEl = new Audio(url);
+audioEl.__sudTapWired = true;
 activeAudio = audioEl;
 audioEl.addEventListener("play", () => {
 try {
@@ -686,10 +687,13 @@ if (!waveCtx) waveCtx = new AC();
 if (waveCtx.state === "suspended") waveCtx.resume().catch(() => {});
 const an = waveCtx.createAnalyser();
 an.fftSize = 512;
+an.smoothingTimeConstant = 0.6;
+an.__sudIsTapAnalyser = true;
 const node = waveCtx.createMediaElementSource(audioEl);
 node.connect(an);
 an.connect(waveCtx.destination);
 waveAnalyser = an;
+if (global.SudelojiAudioTap) global.SudelojiAudioTap.register("output", "edge_maestro", an);
 startWaveLoop(waveCv);
 }
 } catch {}
@@ -697,6 +701,7 @@ startWaveLoop(waveCv);
 const clear = () => {
 if (activeAudio === audioEl) activeAudio = null;
 waveAnalyser = null;
+if (global.SudelojiAudioTap) global.SudelojiAudioTap.unregister("output", "edge_maestro");
 stopWaveLoop(waveCv);
 };
 audioEl.addEventListener("ended", clear);
