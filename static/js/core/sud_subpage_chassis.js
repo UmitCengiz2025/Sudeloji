@@ -36,7 +36,7 @@ el.style.setProperty("display", "none", "important");
 });
 const FOOTER_HREFS = new Set(["/", "/ayarlar", "/kalibrasyon", "/frekanslar", "/gelisim", "/konsol"]);
 (scope || document.body).querySelectorAll("a[href]").forEach((a) => {
-if (a.closest(".sud-v-drawer")) return;
+if (a.closest(".sud-v-drawer, .prof-actions, .vitrin-quick-actions")) return;
 const href = (a.getAttribute("href") || "").split("?")[0];
 const txt = (a.textContent || "").trim();
 if (FOOTER_HREFS.has(href) && /(k1\s*(?:oyun\s*)?stüdyo|konsol|ayarlar|kalibrasyon|frekanslar|gelişim\s*raporu|11\s*frekans\s*matrisi)/i.test(txt)) {

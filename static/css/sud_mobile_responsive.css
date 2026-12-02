@@ -101,6 +101,9 @@ html[lang="tr"] .lic-card p {
 }
 
 @media (max-width: 860px) {
+  :root {
+    --sud-lcd-h: 76px;
+  }
   /* 1) Mobilde yatay tasmasiz, serbest dikey dokunmatik kaydirma */
   html,
   body,
@@ -384,12 +387,14 @@ html[lang="tr"] .lic-card p {
     width: 100% !important;
   }
 
+  html[data-sud-lcd="1"][data-sud-pinned-active="1"] .vitrin-shell,
   html[data-sud-lcd="1"] .vitrin-shell {
-    padding: 78px 6px 34px !important;
+    padding: 84px 6px 34px !important;
     gap: 10px !important;
     max-width: 100% !important;
     width: 100% !important;
   }
+  html[data-sud-lcd="1"][data-sud-pinned-active="1"] .vitrin-shell .vitrin-main,
   html[data-sud-lcd="1"] .vitrin-main {
     padding: 2px 0 8px !important;
     max-width: 100% !important;
@@ -410,13 +415,16 @@ html[lang="tr"] .lic-card p {
     bottom: auto !important;
     left: auto !important;
     right: auto !important;
-    margin: 78px 6px 34px !important;
-    padding: 6px !important;
+    margin: 82px 4px 34px !important;
+    padding: 4px !important;
     width: auto !important;
     max-width: none !important;
     height: auto !important;
     max-height: none !important;
     overflow: visible !important;
+  }
+  html[data-sud-lcd="1"] .sud-dev-body {
+    padding: 4px 2px !important;
   }
   .sud-dev-chassis > .tan-shell,
   .sud-dev-chassis > .lic-shell,
