@@ -535,9 +535,17 @@ html[lang="tr"] .lic-card p {
 
   /* K1 3B Hologram Kartlari — Mobilde 2x2 Altin Oran (1 : 1.618) */
   #csWrap .cs-metrics-bar,
-  #csWrap .cs-feedback-line {
+  #csWrap .cs-feedback-line,
+  #csWrap .cs-feedback-line > div,
+  #csWrap .cs-feedback-line > span {
     flex-wrap: wrap !important;
-    gap: 6px !important;
+    max-width: 100% !important;
+    gap: 5px !important;
+  }
+  #csWrap .k1-quick-chip,
+  #csWrap .k1-shuffle-btn {
+    font-size: 10px !important;
+    padding: 3px 7px !important;
   }
   #csWrap #csGrid,
   #csWrap .k1-ex-grid,
