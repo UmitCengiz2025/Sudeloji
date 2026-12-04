@@ -18,7 +18,54 @@ ORDERS: "sud_static_orders_v1",
 SESSIONS: "sud_static_sessions_v1",
 AUDIOGRAMS: "sud_static_audiograms_v1",
 SETTINGS: "sud_static_settings_v1",
+CLINICAL_NOTES: "sud_static_clinical_notes_v1",
+CASE_VIDEOS: "sud_static_case_videos_v1",
 };
+function openMediaIdb() {
+return new Promise((resolve, reject) => {
+if (!global.indexedDB) { reject(new Error("no_idb")); return; }
+const req = global.indexedDB.open("sudeloji_media_vault_v1", 1);
+req.onupgradeneeded = () => {
+const db = req.result;
+if (!db.objectStoreNames.contains("videos")) db.createObjectStore("videos");
+};
+req.onsuccess = () => resolve(req.result);
+req.onerror = () => reject(req.error || new Error("idb_err"));
+});
+}
+async function idbPutBlob(id, blob) {
+try {
+const db = await openMediaIdb();
+await new Promise((res, rej) => {
+const tx = db.transaction("videos", "readwrite");
+tx.objectStore("videos").put(blob, id);
+tx.oncomplete = () => res();
+tx.onerror = () => rej(tx.error);
+});
+} catch {}
+}
+async function idbGetBlob(id) {
+try {
+const db = await openMediaIdb();
+return await new Promise((res) => {
+const tx = db.transaction("videos", "readonly");
+const r = tx.objectStore("videos").get(id);
+r.onsuccess = () => res(r.result || null);
+r.onerror = () => res(null);
+});
+} catch { return null; }
+}
+async function idbDeleteBlob(id) {
+try {
+const db = await openMediaIdb();
+await new Promise((res) => {
+const tx = db.transaction("videos", "readwrite");
+tx.objectStore("videos").delete(id);
+tx.oncomplete = () => res();
+tx.onerror = () => res();
+});
+} catch {}
+}
 function getDeviceHes() {
 try {
 let h = localStorage.getItem(LS.HES);
@@ -300,8 +347,162 @@ if (p === "/api/calibration") {
 if (method === "POST") { saveJson(LS.CAL, { ...body, updated_utc: utcIso() }); }
 return jsonResp({ ok: true, calibration: loadJson(LS.CAL, { status: "kalibrasyonsuz", transducer: "custom_pc", offsets_r: {}, offsets_l: {} }) });
 }
+if (p === "/api/cases" && method === "GET") {
+return jsonResp({ cases: loadJson("sud_static_cases_list_v1", [{ case_code: "VK-2026-001", age_months: 60, device_type: "normal", notes: "Varsayılan Vaka" }]) });
+}
 if (p === "/api/cases" && method === "POST") {
-return jsonResp({ ok: true, case_code: body.case_code || "VK-2026-001" }, 201);
+const list = loadJson("sud_static_cases_list_v1", [{ case_code: "VK-2026-001", age_months: 60, device_type: "normal", notes: "" }]);
+const code = String(body.case_code || "VK-2026-001").trim().toUpperCase();
+const row = { case_code: code, age_months: body.age_months || null, device_type: body.device_type || "normal", notes: body.notes || "" };
+saveJson("sud_static_cases_list_v1", [row, ...list.filter((x) => x.case_code !== code)]);
+return jsonResp({ ok: true, case_code: code, case: row }, 201);
+}
+if (/^\/api\/cases\/[^/]+\/voices$/.test(p)) {
+const code = decodeURIComponent(p.split("/")[3] || "VK-2026-001").toUpperCase();
+const all = loadJson("sud_static_case_voices_v1", []);
+if (method === "GET") return jsonResp({ case_code: code, voices: all.filter((v) => v.case_code === code) });
+return jsonResp({ ok: true, voice: { log_id: "VOX-" + Date.now(), case_code: code, milestone_label: body.milestone_label || "Seans", created_at: utcIso() } }, 201);
+}
+if (p === "/api/clinical-notes") {
+let notes = loadJson(LS.CLINICAL_NOTES, []);
+if (method === "GET") {
+const cc = (u.searchParams.get("case_code") || "").trim().toUpperCase();
+const dk = (u.searchParams.get("device_key") || "").trim().toLowerCase();
+const st = (u.searchParams.get("review_status") || "").trim().toLowerCase();
+notes = notes.filter((n) => (!cc || n.case_code === cc) && (!dk || n.device_key === dk) && (!st || n.review_status === st));
+return jsonResp({ notes });
+}
+if (method === "POST") {
+const note = {
+note_id: "NOTE-" + Date.now().toString(36).toUpperCase(),
+case_code: String(body.case_code || "VK-2026-001").trim().toUpperCase(),
+session_id: body.session_id || null,
+device_key: String(body.device_key || "ac40").trim().toLowerCase(),
+device_label: body.device_label || body.device_key || "Cihaz",
+metrics: body.metrics || {},
+auto_commentary: body.auto_commentary || "",
+clinician_note: body.clinician_note || "",
+prev_step_advice: body.prev_step_advice || "",
+next_step_advice: body.next_step_advice || "",
+next_device_href: body.next_device_href || "",
+history_trend: body.history_trend || "baseline",
+author_role: body.author_role || "student",
+author_name: body.author_name || "",
+student_id: body.student_id || "",
+review_status: "pending",
+academician_name: "",
+academician_comment: "",
+academician_score: null,
+reviewed_at: null,
+created_at: utcIso(),
+};
+notes.unshift(note);
+saveJson(LS.CLINICAL_NOTES, notes.slice(0, 300));
+return jsonResp({ ok: true, note }, 201);
+}
+}
+if (/^\/api\/clinical-notes\/[^/]+\/review$/.test(p) && method === "POST") {
+const nid = decodeURIComponent(p.split("/")[3] || "");
+const notes = loadJson(LS.CLINICAL_NOTES, []);
+const row = notes.find((x) => x.note_id === nid);
+if (!row) return jsonResp({ error: "Yorum kaydı bulunamadı." }, 404);
+row.review_status = body.review_status || "approved";
+row.academician_name = body.academician_name || "";
+row.academician_comment = body.academician_comment || "";
+row.academician_score = body.academician_score !== "" && body.academician_score !== undefined ? Number(body.academician_score) : null;
+row.reviewed_at = utcIso();
+saveJson(LS.CLINICAL_NOTES, notes);
+return jsonResp({ ok: true, note: row }, 200);
+}
+if (/^\/api\/clinical-notes\/[^/]+$/.test(p) && method === "DELETE") {
+const nid = decodeURIComponent(p.split("/")[3] || "");
+saveJson(LS.CLINICAL_NOTES, loadJson(LS.CLINICAL_NOTES, []).filter((x) => x.note_id !== nid));
+return jsonResp({ ok: true, deleted: nid }, 200);
+}
+if (/^\/api\/cases\/[^/]+\/videos$/.test(p)) {
+const code = decodeURIComponent(p.split("/")[3] || "VK-2026-001").toUpperCase();
+let vids = loadJson(LS.CASE_VIDEOS, []);
+if (method === "GET") {
+const list = vids.filter((v) => v.case_code === code);
+for (const v of list) {
+const blob = await idbGetBlob(v.video_id);
+if (blob) v.media_url = URL.createObjectURL(blob);
+}
+return jsonResp({ case_code: code, videos: list });
+}
+if (method === "POST") {
+const fd = init && init.body instanceof FormData ? init.body : null;
+const consentVal = fd ? fd.get("consent") : body.consent;
+if (!consentVal || String(consentVal) === "false" || String(consentVal) === "0") {
+return jsonResp({ error: "KVKK gereği video/ses kaydı için açık rıza onayı zorunludur." }, 400);
+}
+const vid = "VID-" + Date.now().toString(36).toUpperCase();
+let fileBlob = fd ? fd.get("video") : null;
+if (!fileBlob && body.video_data_url) {
+const resB = await fetch(body.video_data_url);
+fileBlob = await resB.blob();
+}
+if (fileBlob) await idbPutBlob(vid, fileBlob);
+const rec = {
+video_id: vid,
+case_code: code,
+device_key: (fd ? fd.get("device_key") : body.device_key) || "",
+audience_scope: (fd ? fd.get("audience_scope") : body.audience_scope) || "ebeveyn_akademisyen",
+milestone_label: (fd ? fd.get("milestone_label") : body.milestone_label) || "Seans",
+notes: (fd ? fd.get("notes") : body.notes) || "",
+duration_sec: Number((fd ? fd.get("duration_sec") : body.duration_sec) || 0),
+file_size_bytes: fileBlob ? fileBlob.size : 0,
+size_kb: fileBlob ? Math.round((fileBlob.size / 1024) * 10) / 10 : 0,
+resolution: (fd ? fd.get("resolution") : body.resolution) || "640x360",
+mime_type: (fileBlob && fileBlob.type) || "video/webm",
+consent_granted: true,
+kvkk_owner_ack: true,
+cloud_backup_status: "local_only",
+media_url: fileBlob ? URL.createObjectURL(fileBlob) : "",
+created_at: utcIso(),
+};
+vids.unshift(rec);
+saveJson(LS.CASE_VIDEOS, vids.slice(0, 80));
+return jsonResp({ ok: true, video: rec }, 201);
+}
+}
+if (/^\/api\/cases\/[^/]+\/videos\/[^/]+$/.test(p) && method === "DELETE") {
+const vid = decodeURIComponent(p.split("/")[5] || "");
+await idbDeleteBlob(vid);
+saveJson(LS.CASE_VIDEOS, loadJson(LS.CASE_VIDEOS, []).filter((v) => v.video_id !== vid));
+return jsonResp({ ok: true, deleted: vid }, 200);
+}
+if (/^\/api\/cases\/[^/]+\/cloud-backup$/.test(p) && method === "POST") {
+const code = decodeURIComponent(p.split("/")[3] || "VK-2026-001").toUpperCase();
+if (!body.kvkk_licensee_ack) {
+return jsonResp({ error: "KVKK gereği dışa aktarım ve bulut yedekleme sorumluluk beyanı onaylanmalıdır." }, 400);
+}
+const notes = loadJson(LS.CLINICAL_NOTES, []).filter((n) => n.case_code === code);
+const vids = loadJson(LS.CASE_VIDEOS, []).filter((v) => v.case_code === code);
+const pack = {
+schema: "SUDELOJI_CASE_BACKUP_STATIC_V1",
+case_code: code,
+provider: body.provider || "cloud_json",
+kvkk_licensee_responsibility_ack: true,
+exported_utc: utcIso(),
+notes,
+videos: vids,
+};
+const blob = new Blob([JSON.stringify(pack, null, 2)], { type: "application/json" });
+const dlUrl = URL.createObjectURL(blob);
+const fname = `sudeloji_vaka_${code}_${utcIso().slice(0, 10)}.json`;
+return jsonResp({
+ok: true,
+case_code: code,
+provider: body.provider || "cloud_json",
+mode: "browser_download",
+filename: fname,
+size_kb: Math.round((blob.size / 1024) * 10) / 10,
+download_url: dlUrl,
+note_count: notes.length,
+video_count: vids.length,
+kvkk_notice: "KVKK gereği dışa aktarım ve Google Drive / bulut yedekleme lisans sahibi kullanıcının sorumluluğundadır.",
+}, 200);
 }
 if (p.startsWith("/api/org/")) {
 if (p === "/api/org/entities") {

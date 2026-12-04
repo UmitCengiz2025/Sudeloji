@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr" data-theme="panel" data-owner="Ody. Ogr. Sude CENĞİZ & Umit Cengiz (Nextr-Sudeloji-2026)">
 <head>
-  <script src="/static/js/core/sud_static_api_shim.js?v=v75"></script>
+  <script src="/static/js/core/sud_static_api_shim.js?v=v105"></script>
   <script id="sudDevPageFlag">document.documentElement.setAttribute("data-sud-device-page","1");</script>
   <script src="/static/js/core/sud_edge_guard.js?v=v60"></script>
   <script src="/static/js/core/sud_opak_modal.js?v=v15"></script>
@@ -127,7 +127,7 @@
       .flat-surface { border-color: #cbd5e1 !important; box-shadow: none !important; background: #fff !important; color: #111 !important; }
     }
   </style>
-  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v92" />
+  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v105" />
 </head>
 <body data-owner-name="Ody. Öğr. Sude CENĞİZ"
       data-owner-no="22395057"
@@ -275,6 +275,7 @@
         <button type="button" class="sud-btn is-active" id="tabParent" style="display:none;">Ebeveyn Özeti</button>
         <button type="button" class="sud-btn" id="tabClinician" style="display:none;">Odyolog Klinik Raporu</button>
         <button type="button" class="sud-btn" id="tabScales" style="display:none;">Pediatrik Ölçekler</button>
+        <button type="button" class="sud-btn is-teal" id="btnOpenClinicalJournal">📋 Yorumlar &amp; Video/Ses Arşivi</button>
         <button type="button" class="sud-btn is-teal" id="btnExportCsv">CSV İndir</button>
         <button type="button" class="sud-btn" id="btnPrint">Yazdır / PDF</button>
         <button type="button" class="sud-btn is-baskent" id="btnClearLocal">Yerel Kaydı Sıfırla</button>
@@ -433,7 +434,7 @@
     </footer>
   </main>
 
-  <script src="/static/js/core/sud_edge_shell.js?v=v92"></script>
+  <script src="/static/js/core/sud_edge_shell.js?v=v105"></script>
   <script>
     (function () {
       "use strict";
@@ -663,6 +664,9 @@
       document.getElementById("tabClinician").addEventListener("click", () => setRole("clinician"));
       document.getElementById("tabScales").addEventListener("click", () => setRole("scales"));
       document.getElementById("btnPrint").addEventListener("click", () => window.print());
+      document.getElementById("btnOpenClinicalJournal")?.addEventListener("click", () => {
+        window.SudClinicalCommentary?.openReportModal?.({ tab: "notes" });
+      });
 
       document.getElementById("btnExportCsv").addEventListener("click", () => {
         if (!store.trials.length) { alert("Dışa aktarılacak deneme kaydı bulunamadı."); return; }
@@ -699,6 +703,8 @@
   <script src="/static/js/core/sud_pediatric_scales.js?v=v53"></script>
   <script src="/static/js/core/sud_subpage_chassis.js?v=v84"></script>
   <script src="/static/js/core/sud_i18n_online.js?v=v95"></script>
-  <script src="/static/js/core/sud_command_lcd.js?v=v92"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v105"></script>
+  <script src="/static/js/core/sud_card_engrave.js?v=v102"></script>
+  <script src="/static/js/core/sud_clinical_commentary.js?v=v105"></script>
 </body>
 </html>

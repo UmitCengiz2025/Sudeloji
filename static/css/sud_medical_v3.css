@@ -59,6 +59,16 @@ html[data-sud-lcd="1"] .sud-v-drawer.bottom:not(.open):not(.pinned) {
   box-shadow: none !important;
   pointer-events: none !important;
 }
+html[data-sud-lcd="1"] .nx-right-drawer.open,
+html[data-sud-lcd="1"] .nx-right-drawer.pinned,
+html[data-sud-lcd="1"] .sud-v-drawer.right.open,
+html[data-sud-lcd="1"] .sud-v-drawer.right.pinned {
+  top: var(--sud-v3-bar-h) !important;
+  bottom: 0 !important;
+  height: calc(100dvh - var(--sud-v3-bar-h)) !important;
+  z-index: 6400 !important;
+  overflow-y: auto !important;
+}
 
 /* 3) TEK 42px SADE MEDIKAL UST BAR (#sudInstrumentLcd) */
 html[data-sud-lcd="1"] #sudSpeechWaveBar {
@@ -224,6 +234,22 @@ html[data-sud-lcd="1"] #sudInstrumentLcd {
   border-color: rgba(56, 189, 248, 0.55);
   background: linear-gradient(180deg, #0284c7, #0369a1);
   color: #ffffff;
+}
+.sud-v3-pill.is-selected {
+  border-color: #38bdf8 !important;
+  background: linear-gradient(180deg, rgba(14, 165, 233, 0.34), rgba(2, 132, 199, 0.44)) !important;
+  color: #f0f9ff !important;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45), 0 0 10px rgba(56, 189, 248, 0.25) !important;
+}
+.sud-v3-pill.is-muted {
+  opacity: 0.84;
+}
+[data-theme="light"] .sud-v3-pill.is-selected,
+[data-theme="pastel"] .sud-v3-pill.is-selected,
+[data-theme="metallic"] .sud-v3-pill.is-selected {
+  background: linear-gradient(180deg, #0ea5e9, #0369a1) !important;
+  color: #ffffff !important;
+  border-color: #0284c7 !important;
 }
 .sud-v3-pill.is-cal-ok { border-color: rgba(34, 197, 94, 0.50); color: #86efac; }
 .sud-v3-pill.is-cal-wn { border-color: rgba(245, 158, 11, 0.45); color: #fde68a; }

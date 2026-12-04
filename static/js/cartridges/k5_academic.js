@@ -89,6 +89,7 @@ return `
 <div class="k5-toolbar">
 <div class="field" style="margin:0;"><label>Analiz Edilen Anonim Vaka (KVKK)</label><div id="k5CaseDd"></div></div>
 <div class="btn-row">
+<button id="k5OpenJournalBtn" class="btn primary" type="button">📋 Ölçüm Yorumları &amp; Akademisyen</button>
 <button id="k5RefreshBtn" class="btn" type="button">Yenile</button>
 <button id="k5CaseCsvBtn" class="btn primary" type="button">Boyuna SPSS CSV</button>
 <button id="k5BackupBtn" class="btn" type="button">DB Yedeği Al</button>
@@ -195,6 +196,9 @@ this.activeSub = btn.dataset.k5Tab;
 this.host.querySelectorAll("[data-k5-tab]").forEach((b) => b.classList.toggle("active", b === btn));
 this.host.querySelectorAll("[data-k5-panel]").forEach((p) => p.classList.toggle("active", p.dataset.k5Panel === this.activeSub));
 });
+});
+this.host.querySelector("#k5OpenJournalBtn")?.addEventListener("click", () => {
+global.SudClinicalCommentary?.openReportModal?.({ caseCode: this.selectedCase || "VK-2026-001", tab: "notes" });
 });
 this.host.querySelector("#k5RefreshBtn").addEventListener("click", () => this.refreshAll());
 this.host.querySelector("#k5CaseCsvBtn").addEventListener("click", () => { if (this.selectedCase) global.location.href = `/api/academic/cases/${encodeURIComponent(this.selectedCase)}/export/csv`; });

@@ -84,7 +84,56 @@ let lastMaestroMsg = "";
 let toastTimer = 0;
 let syncTimer = 0;
 let activeAudio = null;
+const SPEAK_PREF_KEY = "sudeloji_speak_pref_v1";
+const AI_PREF_KEY = "sudeloji_ai_open_pref_v1";
 const prevSnap = {};
+function isSpeakerEnabled() {
+try { return localStorage.getItem(SPEAK_PREF_KEY) === "1"; } catch { return false; }
+}
+function isAiOpenPreferred() {
+try { return localStorage.getItem(AI_PREF_KEY) === "1"; } catch { return false; }
+}
+function syncTopTogglePills() {
+const sb = document.getElementById("sudLcdSpeakBtn");
+const ab = document.getElementById("sudLcdAiOpenBtn");
+const spOn = isSpeakerEnabled();
+const aiOn = isAiOpenPreferred();
+if (sb) {
+sb.classList.toggle("is-selected", spOn);
+sb.setAttribute("aria-pressed", spOn ? "true" : "false");
+if (!spOn && !sb.classList.contains("is-speaking")) {
+sb.textContent = "🔇";
+sb.title = "Hoparlör kapalı — tüm sayfalarda sesli rehberi açmak için tıkla";
+} else {
+sb.textContent = "🔊";
+sb.title = spOn ? "Hoparlör aktif (seçili kalır) — kapatmak için tıkla" : "Seçili dilde sesli oku / aç";
+}
+}
+if (ab) {
+ab.classList.toggle("is-selected", aiOn);
+ab.setAttribute("aria-pressed", aiOn ? "true" : "false");
+ab.title = aiOn ? "Maestro AI paneli açık (seçili kalır)" : "Maestro AI Odyolog Paneli";
+}
+}
+function setSpeakerEnabled(on) {
+const val = Boolean(on);
+try { localStorage.setItem(SPEAK_PREF_KEY, val ? "1" : "0"); } catch {}
+speechMuted = !val;
+if (!val) {
+stopLcdSpeech();
+try { global.SudI18n?.stopSpeaking?.(); } catch {}
+}
+syncTopTogglePills();
+global.dispatchEvent(new CustomEvent("sudeloji:speaker-pref-changed", { detail: { enabled: val } }));
+return val;
+}
+function setAiOpenPreferred(on) {
+const val = Boolean(on);
+try { localStorage.setItem(AI_PREF_KEY, val ? "1" : "0"); } catch {}
+syncTopTogglePills();
+global.dispatchEvent(new CustomEvent("sudeloji:ai-drawer-toggled", { detail: { open: val } }));
+return val;
+}
 function curPath() {
 return (global.location.pathname || "/").replace(/\/+$/, "") || "/";
 }
@@ -439,21 +488,33 @@ const dr = sm.drawers && sm.drawers[side];
 if (!dr) return;
 const isOpen = dr.classList.contains("open") || dr.classList.contains("pinned");
 const want = typeof forceOpen === "boolean" ? forceOpen : !isOpen;
+if (side === "right" && sm.pins) {
+sm.pins.right = want;
+try { if (typeof sm._applyPinLayout === "function") sm._applyPinLayout(); } catch {}
+}
 if (want) {
 if (typeof sm.openDrawer === "function") sm.openDrawer(side);
-else dr.classList.add("open");
+dr.classList.add("open");
+if (side === "right") dr.classList.add("pinned");
 } else {
+if (side === "right") dr.classList.remove("pinned");
 if (typeof sm.closeDrawer === "function") sm.closeDrawer(side);
 dr.classList.remove("open", "pinned");
 }
+if (side === "right") setAiOpenPreferred(want);
 return;
 }
 const dr = document.querySelector(`.sud-v-drawer.${side}`);
 if (!dr) return;
-const isOpen = dr.classList.contains("open");
+const isOpen = dr.classList.contains("open") || dr.classList.contains("pinned");
 const want = typeof forceOpen === "boolean" ? forceOpen : !isOpen;
-if (want) dr.classList.add("open");
-else dr.classList.remove("open", "pinned");
+if (want) {
+dr.classList.add("open");
+if (side === "right") dr.classList.add("pinned");
+} else {
+dr.classList.remove("open", "pinned");
+}
+if (side === "right") setAiOpenPreferred(want);
 if (global.SudEdgeShell && typeof global.SudEdgeShell.syncPinnedInsetsAndViewportFit === "function") {
 global.SudEdgeShell.syncPinnedInsetsAndViewportFit();
 }
@@ -630,17 +691,8 @@ function setSpeakBtnState(state) {
 const btn = document.getElementById("sudLcdSpeakBtn");
 if (!btn) return;
 btn.classList.toggle("is-speaking", state === "speaking");
-btn.classList.toggle("is-muted", state === "muted");
-if (state === "muted") {
-btn.textContent = "🔇";
-btn.title = "Ses susturuldu — tekrar açmak için dokun";
-} else if (state === "speaking") {
-btn.textContent = "🔊";
-btn.title = "Ses çıkışı aktif — susturmak için dokun";
-} else {
-btn.textContent = "🔊";
-btn.title = "Maestro yorumunu sesli oku / sustur";
-}
+btn.classList.toggle("is-muted", state === "muted" || !isSpeakerEnabled());
+syncTopTogglePills();
 }
 function drawStaticWaveLine() {
 if (!waveCanvas || !waveCtx) return;
@@ -784,15 +836,11 @@ try { global.SudelojiAudioTap?.unregister?.("output", "lcd_tts"); } catch {}
 try { global.SudTactileFX?.stopSpeechHaptic?.(); } catch {}
 setSpeakBtnState(speechMuted ? "muted" : "idle");
 }
-function speakText(text) {
+function speakForced(text) {
 const clean = String(text || "").trim();
-const currentlySpeaking = Boolean(activeTtsSource || activeAudio || (global.speechSynthesis && global.speechSynthesis.speaking));
-if (currentlySpeaking) {
-stopLcdSpeech();
-global.SudI18n?.stopSpeaking?.();
-return;
-}
 if (!clean) return;
+stopLcdSpeech();
+try { global.SudI18n?.stopSpeaking?.(); } catch {}
 speechMuted = false;
 setSpeakBtnState("speaking");
 if (global.SudI18n && typeof global.SudI18n.speak === "function") {
@@ -836,14 +884,15 @@ if (activeTtsSource === src) {
 activeTtsSource = null;
 tap.unregister("output", "lcd_tts");
 }
+setSpeakBtnState(speechMuted ? "muted" : "idle");
 };
 src.start(0);
 return;
 } catch {
 const a = new Audio(d.audio_url);
 activeAudio = a;
-a.onended = () => { if (activeAudio === a) activeAudio = null; };
-a.play().catch(() => { activeAudio = null; });
+a.onended = () => { if (activeAudio === a) activeAudio = null; setSpeakBtnState(speechMuted ? "muted" : "idle"); };
+a.play().catch(() => { activeAudio = null; setSpeakBtnState(speechMuted ? "muted" : "idle"); });
 wakeOscilloscope();
 return;
 }
@@ -852,17 +901,35 @@ if (global.speechSynthesis && typeof global.SpeechSynthesisUtterance === "functi
 global.speechSynthesis.cancel();
 const u = new global.SpeechSynthesisUtterance(clean);
 u.lang = "tr-TR";
+u.onend = () => setSpeakBtnState(speechMuted ? "muted" : "idle");
 global.speechSynthesis.speak(u);
 }
 })
 .catch(() => {
 if (global.speechSynthesis && typeof global.SpeechSynthesisUtterance === "function") {
-global.speechSynthesis.cancel();
 const u = new global.SpeechSynthesisUtterance(clean);
 u.lang = "tr-TR";
+u.onend = () => setSpeakBtnState(speechMuted ? "muted" : "idle");
 global.speechSynthesis.speak(u);
 }
 });
+}
+function speakIfEnabled(text) {
+if (!isSpeakerEnabled()) return false;
+speakForced(text);
+return true;
+}
+function speakText(text) {
+const clean = String(text || "").trim();
+const currentlySpeaking = Boolean(activeTtsSource || activeAudio || (global.speechSynthesis && global.speechSynthesis.speaking));
+if (currentlySpeaking) {
+stopLcdSpeech();
+global.SudI18n?.stopSpeaking?.();
+return;
+}
+if (!clean) return;
+speakForced(clean);
+return;
 }
 function computeLiveTelemetry() {
 const p = curPath();
@@ -1383,12 +1450,40 @@ if (calTxtEl) setTranslatableText(calTxtEl, calTxtEl.dataset.sudSrcText || calTx
 });
 backdrop.addEventListener("click", () => setDeckOpen(false));
 document.getElementById("sudDeckCloseBtn")?.addEventListener("click", () => setDeckOpen(false));
-document.getElementById("sudLcdAiOpenBtn")?.addEventListener("click", () => toggleSideDrawer("right"));
-document.getElementById("sudLcdSpeakBtn")?.addEventListener("click", () => {
-const t = computeLiveTelemetry();
-const spoken = lastMaestroMsg || MAESTRO_HINTS[t.hintKey] || document.getElementById("sudLcdV3Title")?.textContent || "Sudeloji";
-speakText(spoken);
+document.getElementById("sudLcdAiOpenBtn")?.addEventListener("click", (e) => {
+e.stopPropagation();
+toggleSideDrawer("right");
 });
+document.getElementById("sudLcdSpeakBtn")?.addEventListener("click", (e) => {
+e.stopPropagation();
+const next = setSpeakerEnabled(!isSpeakerEnabled());
+if (next) {
+const coachStep = global.SudMaestroCoach?.getActiveGuide?.()?.current;
+const t = computeLiveTelemetry();
+const spoken = coachStep
+? `${coachStep.label}. ${coachStep.action} ${coachStep.why || ""}`
+: (lastMaestroMsg || MAESTRO_HINTS[t.hintKey] || document.getElementById("sudLcdV3Title")?.textContent || "Sudeloji");
+speakForced(spoken);
+}
+});
+syncTopTogglePills();
+if (isAiOpenPreferred()) {
+global.setTimeout(() => toggleSideDrawer("right", true), 220);
+global.setTimeout(() => {
+if (isAiOpenPreferred()) toggleSideDrawer("right", true);
+}, 650);
+}
+if (isSpeakerEnabled()) {
+global.setTimeout(() => {
+if (!isSpeakerEnabled()) return;
+const coachStep = global.SudMaestroCoach?.getActiveGuide?.()?.current;
+const t = computeLiveTelemetry();
+const spoken = coachStep
+? `${coachStep.label}. ${coachStep.action}`
+: (lastMaestroMsg || MAESTRO_HINTS[t.hintKey] || "");
+if (spoken) speakForced(spoken);
+}, 520);
+}
 deck.querySelectorAll("[data-deck-th]").forEach((b) => {
 b.addEventListener("click", () => applyThemeAll(b.dataset.deckTh));
 });
@@ -1595,7 +1690,7 @@ document.head.appendChild(ml);
 if (!document.querySelector('link[href*="sud_medical_v3.css"]')) {
 const v3 = document.createElement("link");
 v3.rel = "stylesheet";
-v3.href = "/static/css/sud_medical_v3.css?v=v102";
+v3.href = "/static/css/sud_medical_v3.css?v=v105";
 document.head.appendChild(v3);
 }
 if (!document.querySelector('link[href*="sud_card_engrave.css"]')) {
@@ -1611,6 +1706,11 @@ const ceJs = document.createElement("script");
 ceJs.src = "/static/js/core/sud_card_engrave.js?v=v102";
 ceJs.onload = () => global.SudCardEngrave?.mountPageSymbol?.();
 document.head.appendChild(ceJs);
+}
+if (!global.SudClinicalCommentary && !document.querySelector('script[src*="sud_clinical_commentary.js"]')) {
+const ccJs = document.createElement("script");
+ccJs.src = "/static/js/core/sud_clinical_commentary.js?v=v105";
+document.head.appendChild(ccJs);
 }
 if (!global.SudI18n && !document.querySelector('script[src*="sud_i18n_online.js"]')) {
 const is = document.createElement("script");
@@ -1721,5 +1821,11 @@ stepContext,
 sync: syncLcdAndDeck,
 activateSpeechWave,
 setMaestroNote: (txt) => { lastMaestroMsg = String(txt || ""); syncLcdAndDeck(); },
+isSpeakerEnabled,
+setSpeakerEnabled,
+isAiOpenPreferred,
+setAiOpenPreferred,
+speakForced,
+speakIfEnabled,
 };
 })(window);

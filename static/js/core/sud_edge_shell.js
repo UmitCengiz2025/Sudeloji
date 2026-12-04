@@ -525,7 +525,7 @@ root.querySelectorAll("[data-sud-dr]").forEach((btn) => {
 btn.addEventListener("click", () => toggleDrawer(btn.dataset.sudDr));
 });
 document.addEventListener("click", (e) => {
-if (e.target?.closest?.(".sud-v-drawer, .sud-edge-tab")) return;
+if (e.target?.closest?.(".sud-v-drawer, .sud-edge-tab, #sudLcdAiOpenBtn, #sudLcdSpeakBtn")) return;
 let changed = false;
 Object.values(drawers).forEach((el) => {
 if (el && el.classList.contains("open") && !el.classList.contains("pinned")) {
