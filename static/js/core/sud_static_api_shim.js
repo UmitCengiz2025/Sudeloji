@@ -8,6 +8,10 @@ REVIEWS: "sud_static_reviews_v1",
 ROADMAP: "sud_static_roadmap_v1",
 UNI: "sud_static_uni_v1",
 STUDENTS: "sud_static_prof_students_v1",
+ORGS: "sud_static_org_entities_v1",
+PEOPLE: "sud_static_org_people_v1",
+GROUPS: "sud_static_org_groups_v1",
+CASE_ASG: "sud_static_case_assignments_v1",
 CAL: "sudeloji_calibration_v1",
 EINV: "sud_static_einvoices_v1",
 ORDERS: "sud_static_orders_v1",
@@ -298,6 +302,54 @@ return jsonResp({ ok: true, calibration: loadJson(LS.CAL, { status: "kalibrasyon
 }
 if (p === "/api/cases" && method === "POST") {
 return jsonResp({ ok: true, case_code: body.case_code || "VK-2026-001" }, 201);
+}
+if (p.startsWith("/api/org/")) {
+if (p === "/api/org/entities") {
+const list = loadJson(LS.ORGS, [
+{ org_id: "ORG-BASKENT-ODY", org_type: "akademi", name: "Başkent Üniversitesi", department: "Odyoloji Bölümü", city: "Ankara", seat_quota: 50, academic_count: 0, student_count: 0, clinician_count: 0, group_count: 0, case_count: 0 },
+{ org_id: "ORG-SUD-KLINIK", org_type: "klinik", name: "Sudeloji Klinik Uygulama Merkezi", department: "Klinik Odyoloji", city: "Ankara", seat_quota: 10, academic_count: 0, student_count: 0, clinician_count: 0, group_count: 0, case_count: 0 },
+]);
+if (method === "POST") {
+const id = body.org_id || ("ORG-" + Date.now().toString(36).toUpperCase());
+const item = { org_id: id, ...body, academic_count: 0, student_count: 0, clinician_count: 0, group_count: 0, case_count: 0 };
+saveJson(LS.ORGS, [item, ...list.filter((x) => x.org_id !== id)]);
+return jsonResp({ org: item }, 201);
+}
+return jsonResp({ orgs: list });
+}
+if (p === "/api/org/people") {
+const list = loadJson(LS.PEOPLE, []);
+if (method === "POST") {
+const id = body.person_id || ("PER-" + Date.now().toString(36).toUpperCase());
+const item = { person_id: id, ...body, org_name: "", advisor_name: "", assigned_case_count: 0 };
+saveJson(LS.PEOPLE, [item, ...list.filter((x) => x.person_id !== id)]);
+return jsonResp({ person: item }, 201);
+}
+return jsonResp({ people: list });
+}
+if (p === "/api/org/groups") {
+const list = loadJson(LS.GROUPS, []);
+if (method === "POST") {
+const id = body.group_id || ("GRP-" + Date.now().toString(36).toUpperCase());
+const item = { group_id: id, ...body, members: [], member_count: 0, case_count: 0 };
+saveJson(LS.GROUPS, [item, ...list.filter((x) => x.group_id !== id)]);
+return jsonResp({ group: item }, 201);
+}
+return jsonResp({ groups: list });
+}
+if (p === "/api/org/case-assignments") {
+const list = loadJson(LS.CASE_ASG, []);
+if (method === "POST") {
+const item = { ...body };
+saveJson(LS.CASE_ASG, [item, ...list.filter((x) => x.case_code !== item.case_code)]);
+return jsonResp({ assignment: item }, 201);
+}
+return jsonResp({ assignments: list });
+}
+if (p === "/api/org/academic-tracker") {
+const ppl = loadJson(LS.PEOPLE, []).filter((x) => x.role === "student");
+return jsonResp({ student_count: ppl.length, students: ppl });
+}
 }
 if (p === "/api/rooms" && method === "POST") {
 const rc = String(Math.floor(1000 + Math.random() * 9000));

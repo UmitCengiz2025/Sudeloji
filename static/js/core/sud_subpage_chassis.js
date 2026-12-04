@@ -2,6 +2,7 @@
 "use strict";
 const PAGE_META = {
 "/ayarlar":     { code: "SUDELOJI SYS-SET", title: "MERKEZİ SİTE, DOKUNSAL & CİHAZ AYARLARI", tag: "KVKK YEREL · TIK · HAPTIC · KAMERA" },
+"/vakalar":     { code: "SUDELOJI SYS-VK",  title: "VAKA LİSTESİ, İZİNLİ FOTOĞRAF & SES ARŞİVİ", tag: "KVKK YEREL · VAKA · EBEVEYN SESİ" },
 "/kalibrasyon": { code: "SUDELOJI SYS-CAL", title: "KABLOSUZ KALİBRASYON & REFERANS MERKEZİ", tag: "SPL · SLM · AC40 · 11 FREKANS" },
 "/frekanslar":  { code: "SUDELOJI SYS-FRQ", title: "11 FREKANS SAĞ / SOL OFSET MATRİSİ",      tag: "125–8000 HZ · R/L EĞRİSİ" },
 "/gelisim":     { code: "SUDELOJI SYS-DEV", title: "VAKA GELİŞİM TAKİP & SONUÇ RAPORU",       tag: "BOYLAMSAL · SPSS · KONFÜZYON" },

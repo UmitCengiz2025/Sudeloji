@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="panel" data-owner="Ody. Ogr. Sude CENĞİZ & Umit Cengiz (Nextr-Sudeloji-2026)">
+<head>
+  <script src="/static/js/core/sud_static_api_shim.js?v=v75"></script>
+  <script id="sudDevPageFlag">document.documentElement.setAttribute("data-sud-device-page","1");</script>
+  <script src="/static/js/core/sud_edge_guard.js?v=v98"></script>
+  <script src="/static/js/core/sud_opak_modal.js?v=v15"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Vaka Sesli Gelişim &amp; Ebeveyn Arşivi — Sudeloji Odyoloji</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
+  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v83" />
+  <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v82" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; min-width: 0; max-width: 100%; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100dvh; overflow-x: hidden;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-rad); color: var(--ink);
+    }
+    .vk-main {
+      max-width: 100%; width: 100%; margin: 0 auto;
+      padding: 4px 6px 20px; display: flex; flex-direction: column; gap: 10px;
+      height: auto; min-height: 0; overflow: visible;
+    }
+    .vk-pane { display: none; }
+    .vk-pane.active { display: block; }
+    .vk-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+    @media (max-width: 880px) { .vk-grid-2 { grid-template-columns: 1fr; } }
+    .vk-card {
+      border-radius: 12px; padding: 13px 15px; display: flex; flex-direction: column; gap: 9px;
+      height: auto; min-height: 0; overflow: visible;
+    }
+    .vk-card h2 {
+      margin: 0; font-size: 12.5px; font-weight: 700; color: var(--copper);
+      text-transform: uppercase; letter-spacing: 0.45px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18); padding-bottom: 6px;
+    }
+    .vk-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 560px) { .vk-row-2 { grid-template-columns: 1fr; } }
+    .f-row { display: grid; gap: 4px; }
+    .f-row label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .f-input, .f-select, .f-area {
+      width: 100%; padding: 6px 10px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--panel); color: var(--ink);
+      font-family: inherit; font-size: 12.5px; outline: none;
+    }
+    .f-area { min-height: 62px; resize: vertical; }
+    .f-input:focus, .f-select:focus, .f-area:focus { border-color: #38bdf8; }
+    .btn-wrap { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+    .chk-consent {
+      display: flex; align-items: flex-start; gap: 8px; padding: 9px 11px; border-radius: 8px;
+      background: rgba(245, 158, 11, 0.10); border: 1px solid rgba(245, 158, 11, 0.36);
+      font-size: 12px; line-height: 1.45; cursor: pointer;
+    }
+    .chk-consent input { margin-top: 2px; flex: 0 0 auto; }
+
+    .vk-list-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .vk-cases-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+    .vk-case-item {
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+      background: var(--panel); display: grid; gap: 8px;
+    }
+    .vk-case-head { display: flex; gap: 10px; align-items: center; }
+    .vk-avatar {
+      width: 48px; height: 48px; border-radius: 10px; object-fit: cover; flex: 0 0 48px;
+      border: 1px solid rgba(56, 189, 248, 0.35); background: rgba(15, 23, 42, 0.7);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; color: #7dd3fc; font-size: 14px;
+    }
+    .vk-photo-frame {
+      width: 100%; min-height: 170px; max-height: 240px; border-radius: 10px;
+      border: 1px dashed rgba(148,163,184,0.38); background: rgba(8, 14, 24, 0.72);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .vk-photo-frame img, .vk-photo-frame video { width: 100%; max-height: 240px; object-fit: contain; display: block; }
+    .vk-voice-item {
+      border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px;
+      background: var(--panel); display: grid; gap: 6px;
+    }
+    .vk-voice-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; font-size: 11.5px; }
+    .status-pill {
+      font-family: ui-monospace, Consolas, monospace; font-size: 10.8px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel);
+    }
+    .status-pill.ok { color: #34d399; border-color: rgba(52, 211, 153, 0.5); }
+    .status-pill.warn { color: #f59e0b; border-color: rgba(245, 158, 11, 0.5); }
+    .sud-btn[disabled] { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+  </style>
+  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v98" />
+</head>
+<body data-owner-name="Ody. Öğr. Sude CENĞİZ"
+      data-owner-no="22395057"
+      data-owner-term="2026–2027 Akademik Dönemi"
+      data-page-brief="Vaka Sesli Gelişim &amp; Ebeveyn Arşivi">
+
+  <main class="vk-main" data-active-topic="ses-arsivi">
+    
+      <style id="sud-topic-bar-style">
+  .sud-topic-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 7px 12px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background: var(--panel, #19212c);
+    border: 1px solid var(--border, #263242);
+    flex: 0 0 auto;
+  }
+  @media (max-width: 640px) {
+    .sud-topic-bar { padding: 6px 8px; gap: 6px; }
+    .sud-topic-back { padding: 4px 8px !important; font-size: 11px !important; }
+    .sud-topic-title { font-size: 11.5px !important; }
+  }
+  .sud-topic-bar-l, .sud-topic-bar-r {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .sud-topic-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border, #2c3848);
+    background: var(--surface, #141a23);
+    color: var(--ink, #eef4fa);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.14s ease, filter 0.14s ease;
+  }
+  .sud-topic-back:hover {
+    border-color: #38bdf8;
+    filter: brightness(1.08);
+  }
+  .sud-topic-back.is-pri {
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+  .sud-topic-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink, #eef4fa);
+  }
+  .sud-topic-code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.36);
+    color: #7dd3fc;
+  }
+  [data-theme="light"] .sud-topic-code,
+  [data-theme="pastel"] .sud-topic-code,
+  [data-theme="metallic"] .sud-topic-code {
+    color: #1d5b79;
+  }
+</style>
+<div class="sud-topic-bar" id="sudTopicBar">
+  <div class="sud-topic-bar-l">
+    
+    <a class="sud-topic-back is-pri" href="/vakalar">← Vaka Merkezi</a>
+    
+    
+    <a class="sud-topic-back" href="/">🏠 Ana Sayfa</a>
+    
+    <span class="sud-topic-title">Vaka Sesli Gelişim &amp; Ebeveyn Arşivi</span>
+  </div>
+  
+  <div class="sud-topic-bar-r">
+    <span class="sud-topic-code">SYS-VK · SES</span>
+  </div>
+  
+</div>
+    
+
+    <!-- 1. VAKA LISTESI -->
+    <section class="vk-pane " data-vk-pane="liste">
+      <div class="vk-card flat-surface">
+        <h2>Kayıtlı Vaka Listesi (Yalnız Yerel SQLite · KVKK) <span class="status-pill ok" id="vkCountPill">Yükleniyor...</span></h2>
+        <div class="vk-list-toolbar">
+          <input id="vkSearchInp" class="f-input" style="flex:1 1 200px;" placeholder="Vaka kodu, isim, cihaz, akademi veya kişi ara..." />
+          <select id="vkRoleFilter" class="f-select" style="width:auto;min-width:140px;">
+            <option value="all">Tüm Roller</option>
+            <option value="student">🎓 Öğrenciye Göre</option>
+            <option value="academic">🏛 Akademisyene Göre</option>
+            <option value="clinician">🩺 Klinik / Odyolog</option>
+          </select>
+          <select id="vkOwnerFilter" class="f-select" style="width:auto;min-width:165px;display:none;"></select>
+          <div class="btn-wrap">
+            <a class="sud-btn is-teal" href="/vakalar/kayit">➕ Yeni Vaka / Fotoğraf Ekle</a>
+            <a class="sud-btn" href="/akademi/eslestirme">🔗 Eşleştirme &amp; Gruplar</a>
+            <a class="sud-btn" href="/vakalar/ses-arsivi">🎙 Ses Gelişim Arşivi</a>
+          </div>
+        </div>
+        <div id="vkListBody" class="vk-cases-grid"></div>
+      </div>
+    </section>
+
+    <!-- 2. VAKA GIRISI & IZINLI FOTOGRAF -->
+    <section class="vk-pane " data-vk-pane="kayit">
+      <div class="vk-grid-2">
+        <article class="vk-card flat-surface">
+          <h2>1. Vaka &amp; Vasi Bilgileri (Yerel KVKK) <span class="status-pill" id="vkFormPill">Hazır</span></h2>
+          <div class="vk-row-2">
+            <div class="f-row"><label for="vkCode">Anonim Vaka Kodu *</label><input id="vkCode" class="f-input" value="VK-2026-001" placeholder="VK-2026-001" /></div>
+            <div class="f-row"><label for="vkAge">Yaş (Ay)</label><input id="vkAge" class="f-input" type="number" min="0" max="1200" placeholder="Örn: 36" /></div>
+          </div>
+          <div class="vk-row-2">
+            <div class="f-row">
+              <label for="vkDevice">İşitme Cihazı / Profil</label>
+              <select id="vkDevice" class="f-select">
+                <option value="normal">Normal İşitme / Tarama</option>
+                <option value="isitmecihazi">İşitme Cihazı (BTE/RIC)</option>
+                <option value="koklear_implant">Koklear İmplant (CI)</option>
+                <option value="bimodal">Bimodal (CI + İşitme Cihazı)</option>
+                <option value="diger">Diğer / Gözlem</option>
+              </select>
+            </div>
+            <div class="f-row"><label for="vkFullName">Danışan Adı Soyadı (Yalnız Yerel)</label><input id="vkFullName" class="f-input" placeholder="KVKK: sunucuya gönderilmez" /></div>
+          </div>
+          <div class="vk-row-2">
+            <div class="f-row"><label for="vkGuardian">Vasi / Veli Adı Soyadı</label><input id="vkGuardian" class="f-input" placeholder="Anne / Baba / Vasi" /></div>
+            <div class="f-row"><label for="vkRel">Yakınlık</label><input id="vkRel" class="f-input" placeholder="Anne / Baba / Kendisi" /></div>
+          </div>
+          <div class="vk-row-2">
+            <div class="f-row"><label for="vkPhone">Telefon</label><input id="vkPhone" class="f-input" placeholder="05xx ..." /></div>
+            <div class="f-row"><label for="vkEmail">E-posta</label><input id="vkEmail" class="f-input" placeholder="ornek@..." /></div>
+          </div>
+          <div class="vk-row-2">
+            <div class="f-row"><label for="vkSupName">2. Üst Onay (Akademisyen / Sorumlu)</label><input id="vkSupName" class="f-input" placeholder="Dr. Öğr. Üyesi / Odyolog" /></div>
+            <div class="f-row"><label for="vkSupOrg">Kurum / Klinik</label><input id="vkSupOrg" class="f-input" placeholder="Başkent Üniv. / Klinik" /></div>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer;">
+            <input id="vkSupOk" type="checkbox" /> <span>2. Üst Onay Verildi</span>
+          </label>
+          <div class="vk-row-2">
+            <div class="f-row"><label for="vkOrgId">Akademi / Klinik Eşleştirmesi</label><select id="vkOrgId" class="f-select"></select></div>
+            <div class="f-row"><label for="vkGroupId">Çalışma / Staj Grubu</label><select id="vkGroupId" class="f-select"></select></div>
+          </div>
+          <div class="vk-row-2">
+            <div class="f-row"><label for="vkStudentId">Takip Eden Öğrenci</label><select id="vkStudentId" class="f-select"></select></div>
+            <div class="f-row"><label for="vkAcademicId">Danışman Akademisyen</label><select id="vkAcademicId" class="f-select"></select></div>
+          </div>
+          <div class="f-row"><label for="vkClinicianId">Sorumlu Klinik Odyolog</label><select id="vkClinicianId" class="f-select"></select></div>
+          <div class="f-row"><label for="vkNotes">Klinik &amp; Rehabilitasyon Notu</label><textarea id="vkNotes" class="f-area" placeholder="Anamnez özeti, cihaz takvim notu..."></textarea></div>
+          <div class="btn-wrap">
+            <button type="button" class="sud-btn is-teal" id="vkSaveBtn">💾 Vaka Bilgilerini Kaydet</button>
+            <a class="sud-btn" id="vkGoVoiceLink" href="/vakalar/ses-arsivi">🎙 Bu Vakanın Ses Arşivi →</a>
+          </div>
+        </article>
+
+        <article class="vk-card flat-surface">
+          <h2>2. KVKK Açık Rızalı Vaka Fotoğrafı <span class="status-pill warn" id="vkPhotoPill">Fotoğraf Yok</span></h2>
+          <label class="chk-consent" for="vkPhotoConsentChk">
+            <input id="vkPhotoConsentChk" type="checkbox" />
+            <span><strong>KVKK Açık Rıza Onayı:</strong> Veli/danışanın açık izni alınmıştır. Fotoğraf yalnızca bu cihazda yerel olarak saklanır, dışarıya aktarılmaz ve tek tıkla silinebilir.</span>
+          </label>
+
+          <div class="vk-photo-frame" id="vkPhotoPreviewBox">
+            <video id="vkCamVideo" playsinline muted style="display:none;"></video>
+            <img id="vkPhotoImg" alt="Vaka Fotoğrafı" style="display:none;" />
+            <span id="vkPhotoEmpty" style="font-size:12px;color:var(--muted);padding:16px;text-align:center;">Fotoğraf çekmek veya seçmek için önce KVKK onay kutucuğunu işaretleyin.</span>
+          </div>
+          <canvas id="vkCamCanvas" style="display:none;"></canvas>
+
+          <div class="btn-wrap">
+            <button type="button" class="sud-btn is-teal" id="vkCamOpenBtn" disabled>📷 Kamerayı Aç</button>
+            <button type="button" class="sud-btn is-copper" id="vkCamSnapBtn" disabled>📸 Fotoğraf Çek &amp; Kaydet</button>
+            <label class="sud-btn" id="vkPhotoFileLbl" style="cursor:pointer;">
+              🖼 Dosyadan Seç
+              <input id="vkPhotoFileInp" type="file" accept="image/png,image/jpeg,image/webp" style="display:none;" disabled />
+            </label>
+            <button type="button" class="sud-btn is-baskent" id="vkPhotoDelBtn" disabled>🗑 Sil (KVKK)</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. VAKA SESLI GELISIM & EBEVEYN GOZLEM ARSIVI -->
+    <section class="vk-pane active" data-vk-pane="ses-arsivi">
+      <div class="vk-grid-2">
+        <article class="vk-card flat-surface">
+          <h2>1. Yeni Gelişim Ses Kaydı (Odyolog / Ebeveyn) <span class="status-pill" id="vkRecTimer">00:00</span></h2>
+          <div class="f-row">
+            <label for="vkVoiceCaseSel">Hedef Vaka</label>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <select id="vkVoiceCaseSel" class="f-select" style="flex:1 1 200px;"></select>
+              <a class="sud-btn" href="/vakalar/kayit">+ Yeni Vaka</a>
+            </div>
+          </div>
+
+          <label class="chk-consent" for="vkVoiceConsentChk">
+            <input id="vkVoiceConsentChk" type="checkbox" />
+            <span><strong>KVKK Ses Kaydı Onayı:</strong> Danışan/ebeveyn açık rızası vardır; konuşma ve ses gelişimi takibi için yalnızca yerel cihaz arşivine kaydedilir.</span>
+          </label>
+
+          <div class="vk-row-2">
+            <div class="f-row">
+              <label for="vkRecBy">Kaydı Alan / Gözlemci</label>
+              <select id="vkRecBy" class="f-select">
+                <option value="odyolog">Odyolog / Klinik Seans</option>
+                <option value="ebeveyn">Ebeveyn Ev Gözlemi</option>
+                <option value="stajyer">Odyoloji Stajyeri</option>
+              </select>
+            </div>
+            <div class="f-row">
+              <label for="vkMilestone">Gelişim Aşaması / Etiket</label>
+              <input id="vkMilestone" class="f-input" placeholder="Örn: 3. Ay İlk Cihaz · Ling-6 Tekrarı" />
+            </div>
+          </div>
+
+          <div class="f-row">
+            <label for="vkVoiceNote">Gözlem &amp; Telaffuz Notu</label>
+            <textarea id="vkVoiceNote" class="f-area" placeholder="Örn: Çocuğun /s/ ve /ş/ seslerine yanıtı ve kelime netliği artıyor..."></textarea>
+          </div>
+
+          <div class="btn-wrap">
+            <button type="button" class="sud-btn is-teal" id="vkRecStartBtn" disabled>🎙 Kaydı Başlat</button>
+            <button type="button" class="sud-btn is-baskent" id="vkRecStopBtn" disabled>■ Durdur &amp; Arşive Ekle</button>
+            <label class="sud-btn" id="vkVoiceFileLbl" style="cursor:pointer;">
+              📁 Ses Dosyası Ekle
+              <input id="vkVoiceFileInp" type="file" accept="audio/*" style="display:none;" disabled />
+            </label>
+          </div>
+          <div id="vkVoiceStatus" style="font-size:12px;color:var(--muted);">Önce KVKK onayını işaretleyip mikrofondan kayıt alabilir veya evden gelen ebeveyn ses kaydını arşive ekleyebilirsiniz.</div>
+        </article>
+
+        <article class="vk-card flat-surface">
+          <h2>2. Kronolojik Sesli Gelişim Arşivi <span class="status-pill ok" id="vkVoiceCountPill">0 Kayıt</span></h2>
+          <div id="vkVoiceList" style="display:grid;gap:8px;"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/core/sud_edge_shell.js?v=v98"></script>
+  <script src="/static/js/core/sud_tactile_fx.js?v=v81"></script>
+  <script src="/static/js/core/sud_audio_watchdog.js?v=v98"></script>
+  <script src="/static/js/core/sud_maestro_coach.js?v=v98"></script>
+  <script>
+    (function () {
+      "use strict";
+      const ACTIVE_KEY = "sudeloji_active_case_v1";
+      const TOPIC = document.querySelector(".vk-main")?.dataset?.activeTopic || "liste";
+      const urlParams = new URLSearchParams(window.location.search);
+      const qCode = (urlParams.get("code") || localStorage.getItem(ACTIVE_KEY) || "VK-2026-001").trim().toUpperCase();
+
+      function esc(v) {
+        return String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      async function fetchCases(roleFilter, ownerId) {
+        try {
+          const qs = new URLSearchParams();
+          if (roleFilter && roleFilter !== "all") qs.set("role", roleFilter);
+          if (ownerId && roleFilter !== "all") qs.set("person_id", ownerId);
+          const url = qs.toString() ? `/api/cases?${qs.toString()}` : "/api/cases";
+          const r = await fetch(url, { cache: "no-store" });
+          if (r.ok) return (await r.json()).cases || [];
+        } catch {}
+        return [];
+      }
+
+      function fillSelectOpts(sel, rows, labelFn, emptyTxt) {
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = `<option value="">${esc(emptyTxt || "— Seçilmedi —")}</option>` +
+          (rows || []).map((r) => `<option value="${esc(r.value)}">${esc(labelFn(r))}</option>`).join("");
+        if (prev && rows.some((r) => r.value === prev)) sel.value = prev;
+      }
+
+      // === 1) VAKA LISTESI ===
+      let allCasesCache = [];
+      let orgPeopleCache = [];
+      function renderCaseList(filterText) {
+        const host = document.getElementById("vkListBody");
+        const pill = document.getElementById("vkCountPill");
+        if (!host) return;
+        const f = String(filterText || "").trim().toLowerCase();
+        const activeCode = (localStorage.getItem(ACTIVE_KEY) || "VK-2026-001").toUpperCase();
+        const list = allCasesCache.filter((c) => {
+          if (!f) return true;
+          return `${c.case_code} ${c.patient_full_name} ${c.guardian_name} ${c.device_type} ${c.notes} ${c.org_name || ""} ${c.group_name || ""} ${c.student_name || ""} ${c.academic_name || ""} ${c.clinician_name || ""}`.toLowerCase().includes(f);
+        });
+        if (pill) pill.textContent = `${list.length} Vaka`;
+        if (!list.length) {
+          host.innerHTML = `<div style="font-size:12.5px;color:var(--muted);padding:12px;">Kayıtlı vaka bulunamadı. Sağ üstten <strong>Yeni Vaka</strong> ekleyebilirsiniz.</div>`;
+          return;
+        }
+        host.innerHTML = list.map((c) => {
+          const initials = esc((c.patient_full_name || c.case_code || "VK").slice(0, 2).toUpperCase());
+          const avatarHtml = c.photo_url
+            ? `<img class="vk-avatar" src="${esc(c.photo_url)}?t=${Date.now()}" alt="${esc(c.case_code)}" />`
+            : `<div class="vk-avatar">${initials}</div>`;
+          const isAct = c.case_code === activeCode;
+          const matchChips = [
+            c.org_name ? `🏛 ${esc(c.org_name)}` : "",
+            c.group_name ? `👥 ${esc(c.group_name)}` : "",
+            c.student_name ? `🎓 ${esc(c.student_name)}` : "",
+            c.academic_name ? `📚 ${esc(c.academic_name)}` : "",
+            c.clinician_name ? `🩺 ${esc(c.clinician_name)}` : "",
+          ].filter(Boolean).map((txt) => `<span class="status-pill">${txt}</span>`).join(" ");
+          return `
+            <div class="vk-case-item" style="${isAct ? 'border-color:#38bdf8;' : ''}">
+              <div class="vk-case-head">
+                ${avatarHtml}
+                <div style="min-width:0;flex:1;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                    <strong style="font-size:13.5px;">${esc(c.case_code)}</strong>
+                    <span class="status-pill ${isAct ? 'ok' : ''}">${isAct ? 'AKTİF' : esc(c.device_type || 'normal')}</span>
+                  </div>
+                  <div style="font-size:12.5px;font-weight:600;margin-top:2px;">${esc(c.patient_full_name || 'İsimsiz Yerel Kayıt')}</div>
+                  <div style="font-size:11px;color:var(--muted);">Vasi: ${esc(c.guardian_name || '—')} · ${c.session_count || 0} oturum · ${c.voice_count || 0} ses</div>
+                </div>
+              </div>
+              ${matchChips ? `<div style="display:flex;flex-wrap:wrap;gap:4px;">${matchChips}</div>` : ""}
+              <div class="btn-wrap">
+                <button type="button" class="sud-btn is-teal" data-vk-act="${esc(c.case_code)}">▶ Aktif Seç</button>
+                <a class="sud-btn" href="/vakalar/kayit?code=${encodeURIComponent(c.case_code)}">✎ Düzenle / Foto</a>
+                <a class="sud-btn is-copper" href="/vakalar/ses-arsivi?code=${encodeURIComponent(c.case_code)}">🎙 Ses Arşivi</a>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        host.querySelectorAll("[data-vk-act]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const code = btn.getAttribute("data-vk-act");
+            localStorage.setItem(ACTIVE_KEY, code);
+            renderCaseList(document.getElementById("vkSearchInp")?.value || "");
+            window.SudOpakModal?.alert(`${code} aktif vaka seçildi. Oda, AC40 ve Gelişim ekranlarında bu kod kullanılabilir.`, { title: "Aktif Vaka Güncellendi", tone: "ok" });
+          });
+        });
+      }
+
+      if (TOPIC === "liste") {
+        const roleSel = document.getElementById("vkRoleFilter");
+        const ownerSel = document.getElementById("vkOwnerFilter");
+        async function reloadFilteredCases() {
+          const role = roleSel?.value || "all";
+          const pid = ownerSel?.value || "";
+          allCasesCache = await fetchCases(role, pid);
+          renderCaseList(document.getElementById("vkSearchInp")?.value || "");
+        }
+        fetch("/api/org/people", { cache: "no-store" })
+          .then((r) => (r.ok ? r.json() : { people: [] }))
+          .then((d) => { orgPeopleCache = d.people || []; })
+          .catch(() => {});
+        roleSel?.addEventListener("change", () => {
+          const rf = roleSel.value;
+          if (!ownerSel) return;
+          if (rf === "all") {
+            ownerSel.style.display = "none";
+            ownerSel.value = "";
+          } else {
+            ownerSel.style.display = "inline-block";
+            const ppl = orgPeopleCache.filter((p) => p.role === rf).map((p) => ({ value: p.person_id, label: p.full_name }));
+            fillSelectOpts(ownerSel, ppl, (x) => x.label, "Kişi seç (Tümü)");
+          }
+          reloadFilteredCases();
+        });
+        ownerSel?.addEventListener("change", reloadFilteredCases);
+        reloadFilteredCases();
+        document.getElementById("vkSearchInp")?.addEventListener("input", (e) => renderCaseList(e.target.value));
+      }
+
+      // === 2) VAKA KAYIT & IZINLI FOTOGRAF ===
+      if (TOPIC === "kayit") {
+        const inpCode = document.getElementById("vkCode");
+        if (inpCode) inpCode.value = qCode;
+        const chkPhoto = document.getElementById("vkPhotoConsentChk");
+        const btnCamOpen = document.getElementById("vkCamOpenBtn");
+        const btnCamSnap = document.getElementById("vkCamSnapBtn");
+        const inpPhotoFile = document.getElementById("vkPhotoFileInp");
+        const btnPhotoDel = document.getElementById("vkPhotoDelBtn");
+        const imgEl = document.getElementById("vkPhotoImg");
+        const vidEl = document.getElementById("vkCamVideo");
+        const emptyEl = document.getElementById("vkPhotoEmpty");
+        const pillPhoto = document.getElementById("vkPhotoPill");
+        let camStream = null;
+
+        function stopCam() {
+          if (camStream) { camStream.getTracks().forEach((t) => t.stop()); camStream = null; }
+          if (vidEl) { vidEl.srcObject = null; vidEl.style.display = "none"; }
+        }
+
+        function syncPhotoConsentLock() {
+          const ok = Boolean(chkPhoto?.checked);
+          if (btnCamOpen) btnCamOpen.disabled = !ok;
+          if (btnCamSnap) btnCamSnap.disabled = !ok || !camStream;
+          if (inpPhotoFile) inpPhotoFile.disabled = !ok;
+          if (!ok) stopCam();
+        }
+        chkPhoto?.addEventListener("change", syncPhotoConsentLock);
+
+        async function loadCaseIntoForm(code) {
+          const linkV = document.getElementById("vkGoVoiceLink");
+          if (linkV) linkV.href = `/vakalar/ses-arsivi?code=${encodeURIComponent(code)}`;
+          try {
+            const r = await fetch(`/api/cases/${encodeURIComponent(code)}/dossier`, { cache: "no-store" });
+            if (!r.ok) return;
+            const d = await r.json();
+            const c = d.case || {};
+            if (document.getElementById("vkAge")) document.getElementById("vkAge").value = c.age_months ?? "";
+            if (document.getElementById("vkDevice") && c.device_type) document.getElementById("vkDevice").value = c.device_type;
+            if (document.getElementById("vkFullName")) document.getElementById("vkFullName").value = c.patient_full_name || "";
+            if (document.getElementById("vkGuardian")) document.getElementById("vkGuardian").value = c.guardian_name || "";
+            if (document.getElementById("vkRel")) document.getElementById("vkRel").value = c.guardian_relation || "";
+            if (document.getElementById("vkPhone")) document.getElementById("vkPhone").value = c.guardian_phone || "";
+            if (document.getElementById("vkEmail")) document.getElementById("vkEmail").value = c.guardian_email || "";
+            if (document.getElementById("vkSupName")) document.getElementById("vkSupName").value = c.supervisor_name || "";
+            if (document.getElementById("vkSupOrg")) document.getElementById("vkSupOrg").value = c.supervisor_org || "";
+            if (document.getElementById("vkSupOk")) document.getElementById("vkSupOk").checked = Boolean(c.supervisor_approved);
+            if (document.getElementById("vkNotes")) document.getElementById("vkNotes").value = c.notes || "";
+            if (document.getElementById("vkOrgId")) document.getElementById("vkOrgId").value = c.org_id || "";
+            if (document.getElementById("vkGroupId")) document.getElementById("vkGroupId").value = c.group_id || "";
+            if (document.getElementById("vkStudentId")) document.getElementById("vkStudentId").value = c.student_id || "";
+            if (document.getElementById("vkAcademicId")) document.getElementById("vkAcademicId").value = c.academic_id || "";
+            if (document.getElementById("vkClinicianId")) document.getElementById("vkClinicianId").value = c.clinician_id || "";
+            if (c.photo_url) {
+              imgEl.src = `${c.photo_url}?t=${Date.now()}`;
+              imgEl.style.display = "block";
+              if (emptyEl) emptyEl.style.display = "none";
+              if (pillPhoto) { pillPhoto.textContent = "Yerel Kayıtlı"; pillPhoto.className = "status-pill ok"; }
+              if (btnPhotoDel) btnPhotoDel.disabled = false;
+            } else {
+              imgEl.style.display = "none";
+              if (emptyEl) emptyEl.style.display = "block";
+              if (pillPhoto) { pillPhoto.textContent = "Fotoğraf Yok"; pillPhoto.className = "status-pill warn"; }
+              if (btnPhotoDel) btnPhotoDel.disabled = true;
+            }
+          } catch {}
+        }
+
+        document.getElementById("vkSaveBtn")?.addEventListener("click", async () => {
+          const code = (inpCode?.value || "").trim().toUpperCase();
+          const payload = {
+            case_code: code,
+            age_months: document.getElementById("vkAge")?.value || null,
+            device_type: document.getElementById("vkDevice")?.value || "normal",
+            patient_full_name: document.getElementById("vkFullName")?.value || "",
+            guardian_name: document.getElementById("vkGuardian")?.value || "",
+            guardian_relation: document.getElementById("vkRel")?.value || "",
+            guardian_phone: document.getElementById("vkPhone")?.value || "",
+            guardian_email: document.getElementById("vkEmail")?.value || "",
+            supervisor_name: document.getElementById("vkSupName")?.value || "",
+            supervisor_org: document.getElementById("vkSupOrg")?.value || "",
+            supervisor_approved: Boolean(document.getElementById("vkSupOk")?.checked),
+            notes: document.getElementById("vkNotes")?.value || "",
+          };
+          const r = await fetch("/api/cases", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+          const d = await r.json().catch(() => ({}));
+          if (r.ok) {
+            const asgPayload = {
+              case_code: code,
+              org_id: document.getElementById("vkOrgId")?.value || "",
+              group_id: document.getElementById("vkGroupId")?.value || "",
+              student_id: document.getElementById("vkStudentId")?.value || "",
+              academic_id: document.getElementById("vkAcademicId")?.value || "",
+              clinician_id: document.getElementById("vkClinicianId")?.value || "",
+              tracking_status: "aktif",
+            };
+            if (asgPayload.org_id || asgPayload.group_id || asgPayload.student_id || asgPayload.academic_id || asgPayload.clinician_id) {
+              await fetch("/api/org/case-assignments", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(asgPayload) }).catch(() => {});
+            }
+            localStorage.setItem(ACTIVE_KEY, code);
+            document.getElementById("vkFormPill").textContent = "Kaydedildi";
+            document.getElementById("vkFormPill").className = "status-pill ok";
+            window.SudOpakModal?.alert(`${code} vaka bilgileri yerel SQLite veritabanına kaydedildi.`, { title: "Vaka Kaydedildi", tone: "ok" });
+          } else {
+            window.SudOpakModal?.alert(d.error || "Vaka kaydedilemedi.", { title: "Hata", tone: "err" });
+          }
+        });
+
+        btnCamOpen?.addEventListener("click", async () => {
+          if (!chkPhoto?.checked) return;
+          try {
+            camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 640 } }, audio: false });
+            vidEl.srcObject = camStream;
+            vidEl.style.display = "block";
+            imgEl.style.display = "none";
+            if (emptyEl) emptyEl.style.display = "none";
+            await vidEl.play();
+            syncPhotoConsentLock();
+          } catch (err) {
+            window.SudOpakModal?.alert("Kamera açılamadı veya izin verilmedi.", { title: "Kamera Uyarısı", tone: "err" });
+          }
+        });
+
+        async function uploadPhotoDataUrl(dataUrl) {
+          const code = (inpCode?.value || "VK-2026-001").trim().toUpperCase();
+          const r = await fetch(`/api/cases/${encodeURIComponent(code)}/photo`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ consent: true, image_data_url: dataUrl }),
+          });
+          const d = await r.json().catch(() => ({}));
+          if (r.ok) {
+            stopCam();
+            await loadCaseIntoForm(code);
+          } else {
+            window.SudOpakModal?.alert(d.error || "Fotoğraf yüklenemedi.", { title: "Hata", tone: "err" });
+          }
+        }
+
+        btnCamSnap?.addEventListener("click", async () => {
+          if (!camStream || !vidEl) return;
+          const cv = document.getElementById("vkCamCanvas");
+          cv.width = vidEl.videoWidth || 480;
+          cv.height = vidEl.videoHeight || 360;
+          cv.getContext("2d").drawImage(vidEl, 0, 0, cv.width, cv.height);
+          await uploadPhotoDataUrl(cv.toDataURL("image/jpeg", 0.85));
+        });
+
+        inpPhotoFile?.addEventListener("change", async (e) => {
+          const f = e.target.files?.[0];
+          if (!f || !chkPhoto?.checked) return;
+          const reader = new FileReader();
+          reader.onload = () => uploadPhotoDataUrl(String(reader.result || ""));
+          reader.readAsDataURL(f);
+        });
+
+        btnPhotoDel?.addEventListener("click", async () => {
+          const code = (inpCode?.value || "").trim().toUpperCase();
+          await fetch(`/api/cases/${encodeURIComponent(code)}/photo`, { method: "DELETE" });
+          stopCam();
+          await loadCaseIntoForm(code);
+        });
+
+        async function initAssignmentSelectors() {
+          try {
+            const [ro, rg, rp] = await Promise.all([
+              fetch("/api/org/entities", { cache: "no-store" }),
+              fetch("/api/org/groups", { cache: "no-store" }),
+              fetch("/api/org/people", { cache: "no-store" }),
+            ]);
+            const orgs = ro.ok ? ((await ro.json()).orgs || []) : [];
+            const grps = rg.ok ? ((await rg.json()).groups || []) : [];
+            const ppl = rp.ok ? ((await rp.json()).people || []) : [];
+            fillSelectOpts(document.getElementById("vkOrgId"), orgs.map((o) => ({ value: o.org_id, label: o.name })), (x) => x.label, "— Akademi / Klinik —");
+            fillSelectOpts(document.getElementById("vkGroupId"), grps.map((g) => ({ value: g.group_id, label: g.name })), (x) => x.label, "— Grup Seçin —");
+            fillSelectOpts(document.getElementById("vkStudentId"), ppl.filter((p) => p.role === "student").map((p) => ({ value: p.person_id, label: p.full_name })), (x) => x.label, "— Öğrenci —");
+            fillSelectOpts(document.getElementById("vkAcademicId"), ppl.filter((p) => p.role === "academic").map((p) => ({ value: p.person_id, label: p.full_name })), (x) => x.label, "— Akademisyen —");
+            fillSelectOpts(document.getElementById("vkClinicianId"), ppl.filter((p) => p.role === "clinician").map((p) => ({ value: p.person_id, label: p.full_name })), (x) => x.label, "— Klinik Odyolog —");
+          } catch {}
+        }
+
+        syncPhotoConsentLock();
+        initAssignmentSelectors().then(() => loadCaseIntoForm(qCode));
+        window.addEventListener("pagehide", stopCam);
+      }
+
+      // === 3) VAKA SESLI GELISIM ARSIVI ===
+      if (TOPIC === "ses-arsivi") {
+        const selCase = document.getElementById("vkVoiceCaseSel");
+        const chkVoice = document.getElementById("vkVoiceConsentChk");
+        const btnStart = document.getElementById("vkRecStartBtn");
+        const btnStop = document.getElementById("vkRecStopBtn");
+        const inpFile = document.getElementById("vkVoiceFileInp");
+        const lblTimer = document.getElementById("vkRecTimer");
+        const lblStatus = document.getElementById("vkVoiceStatus");
+        const listEl = document.getElementById("vkVoiceList");
+        const pillCount = document.getElementById("vkVoiceCountPill");
+
+        let recStream = null, mediaRec = null, recChunks = [], recStartMs = 0, recTick = 0;
+
+        function syncVoiceConsent() {
+          const ok = Boolean(chkVoice?.checked);
+          const recording = Boolean(mediaRec && mediaRec.state === "recording");
+          if (btnStart) btnStart.disabled = !ok || recording;
+          if (btnStop) btnStop.disabled = !recording;
+          if (inpFile) inpFile.disabled = !ok || recording;
+        }
+        chkVoice?.addEventListener("change", syncVoiceConsent);
+
+        async function loadVoices() {
+          const code = selCase?.value || qCode;
+          localStorage.setItem(ACTIVE_KEY, code);
+          try {
+            const r = await fetch(`/api/cases/${encodeURIComponent(code)}/voices`, { cache: "no-store" });
+            const d = r.ok ? await r.json() : { voices: [] };
+            const rows = d.voices || [];
+            if (pillCount) pillCount.textContent = `${rows.length} Kayıt`;
+            if (!rows.length) {
+              listEl.innerHTML = `<div style="font-size:12.5px;color:var(--muted);padding:10px;">${esc(code)} için henüz sesli gelişim kaydı yok. Soldan ilk kaydı alabilirsiniz.</div>`;
+              return;
+            }
+            listEl.innerHTML = rows.map((v) => `
+              <div class="vk-voice-item">
+                <div class="vk-voice-meta">
+                  <strong>${esc(v.milestone_label || 'Gelişim Kaydı')}</strong>
+                  <span class="status-pill ok">${v.recorded_by === 'ebeveyn' ? 'Ebeveyn Gözlemi' : (v.recorded_by === 'stajyer' ? 'Stajyer' : 'Odyolog')} · ${Number(v.duration_sec || 0).toFixed(0)} sn</span>
+                </div>
+                <div style="font-size:11.5px;color:var(--muted);">${esc(v.created_at)}${v.notes ? ' — ' + esc(v.notes) : ''}</div>
+                <audio controls src="${esc(v.audio_url)}" style="width:100%;height:34px;"></audio>
+                <div class="btn-wrap">
+                  <a class="sud-btn" href="${esc(v.audio_url)}" download>⬇ İndir</a>
+                  <button type="button" class="sud-btn is-baskent" data-del-voice="${esc(v.log_id)}">🗑 Sil (KVKK)</button>
+                </div>
+              </div>
+            `).join("");
+            listEl.querySelectorAll("[data-del-voice]").forEach((b) => {
+              b.addEventListener("click", async () => {
+                await fetch(`/api/cases/${encodeURIComponent(code)}/voices/${encodeURIComponent(b.dataset.delVoice)}`, { method: "DELETE" });
+                loadVoices();
+              });
+            });
+          } catch {}
+        }
+
+        async function uploadAudioBlob(blob, durationSec) {
+          const code = selCase?.value || qCode;
+          const fd = new FormData();
+          fd.append("consent", "true");
+          fd.append("recorded_by", document.getElementById("vkRecBy")?.value || "odyolog");
+          fd.append("milestone_label", document.getElementById("vkMilestone")?.value || "");
+          fd.append("notes", document.getElementById("vkVoiceNote")?.value || "");
+          fd.append("duration_sec", String(durationSec.toFixed(1)));
+          fd.append("audio", blob, "voice.webm");
+          const r = await fetch(`/api/cases/${encodeURIComponent(code)}/voices`, { method: "POST", body: fd });
+          if (r.ok) {
+            if (lblStatus) lblStatus.textContent = `✓ Ses kaydı (${code}) yerel gelişim arşivine eklendi.`;
+            await loadVoices();
+          } else {
+            const d = await r.json().catch(() => ({}));
+            if (lblStatus) lblStatus.textContent = `⚠ ${d.error || "Kayıt yüklenemedi."}`;
+          }
+        }
+
+        btnStart?.addEventListener("click", async () => {
+          if (!chkVoice?.checked) return;
+          try {
+            recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            recChunks = [];
+            mediaRec = new MediaRecorder(recStream);
+            mediaRec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) recChunks.push(ev.data); };
+            mediaRec.onstop = async () => {
+              const dur = (Date.now() - recStartMs) / 1000;
+              if (recStream) { recStream.getTracks().forEach((t) => t.stop()); recStream = null; }
+              clearInterval(recTick);
+              syncVoiceConsent();
+              const blob = new Blob(recChunks, { type: mediaRec.mimeType || "audio/webm" });
+              await uploadAudioBlob(blob, dur);
+            };
+            recStartMs = Date.now();
+            mediaRec.start();
+            recTick = setInterval(() => {
+              const s = Math.floor((Date.now() - recStartMs) / 1000);
+              if (lblTimer) lblTimer.textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+            }, 300);
+            if (lblStatus) lblStatus.textContent = "🎙 Kayıt sürüyor... Konuşma veya kelime tekrarını kaydedebilirsiniz.";
+            syncVoiceConsent();
+          } catch {
+            if (lblStatus) lblStatus.textContent = "⚠ Mikrofon erişimi verilemedi.";
+          }
+        });
+
+        btnStop?.addEventListener("click", () => {
+          if (mediaRec && mediaRec.state === "recording") mediaRec.stop();
+        });
+
+        inpFile?.addEventListener("change", async (e) => {
+          const f = e.target.files?.[0];
+          if (!f || !chkVoice?.checked) return;
+          await uploadAudioBlob(f, 0);
+        });
+
+        fetchCases().then((rows) => {
+          if (!selCase) return;
+          const codes = rows.map((r) => ({ code: r.case_code, label: `${r.case_code}${r.patient_full_name ? ' · ' + r.patient_full_name : ''}` }));
+          if (!codes.some((c) => c.code === qCode)) codes.unshift({ code: qCode, label: qCode });
+          selCase.innerHTML = codes.map((c) => `<option value="${esc(c.code)}">${esc(c.label)}</option>`).join("");
+          selCase.value = qCode;
+          selCase.addEventListener("change", loadVoices);
+          loadVoices();
+        });
+        syncVoiceConsent();
+      }
+    })();
+  </script>
+  <script src="/static/js/core/sud_subpage_chassis.js?v=v98"></script>
+  <script src="/static/js/core/sud_i18n_online.js?v=v95"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v98"></script>
+</body>
+</html>

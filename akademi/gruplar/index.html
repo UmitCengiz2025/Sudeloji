@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="panel" data-owner="Ody. Ogr. Sude CENĞİZ & Umit Cengiz (Nextr-Sudeloji-2026)">
+<head>
+  <script src="/static/js/core/sud_static_api_shim.js?v=v75"></script>
+  <script id="sudDevPageFlag">document.documentElement.setAttribute("data-sud-device-page","1");</script>
+  <script src="/static/js/core/sud_edge_guard.js?v=v99"></script>
+  <script src="/static/js/core/sud_opak_modal.js?v=v15"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Akademi, Klinik, Grup &amp; Öğrenci Yönetimi — Sudeloji Odyoloji</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
+  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v83" />
+  <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v82" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; min-width: 0; max-width: 100%; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100dvh; height: auto !important;
+      overflow-x: hidden; overflow-y: auto !important;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-rad); color: var(--ink);
+    }
+    .esl-main {
+      max-width: 100%; width: 100%; margin: 0 auto;
+      padding: 4px 6px 48px !important; display: flex; flex-direction: column; gap: 10px;
+      height: auto; min-height: 0; overflow: visible;
+    }
+    .esl-pane { display: none; gap: 12px; flex-direction: column; }
+    .esl-pane.active { display: flex; }
+    .esl-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+    @media (max-width: 900px) { .esl-grid-2 { grid-template-columns: 1fr; } }
+    .esl-card {
+      border-radius: 12px; padding: 13px 15px; display: flex; flex-direction: column; gap: 9px;
+      height: auto; min-height: 0; overflow: visible;
+    }
+    .esl-card h2 {
+      margin: 0; font-size: 12.5px; font-weight: 700; color: var(--copper);
+      text-transform: uppercase; letter-spacing: 0.45px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18); padding-bottom: 6px;
+    }
+    .esl-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .esl-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 640px) { .esl-row-2, .esl-row-3 { grid-template-columns: 1fr; } }
+
+    .f-row { display: grid; gap: 4px; }
+    .f-row label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .f-input, .f-select, .f-area {
+      width: 100%; padding: 6px 10px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--panel); color: var(--ink);
+      font-family: inherit; font-size: 12.5px; outline: none;
+    }
+    .f-area { min-height: 54px; resize: vertical; }
+    .f-input:focus, .f-select:focus, .f-area:focus { border-color: #38bdf8; }
+    .btn-wrap { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+    .status-pill {
+      font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel);
+    }
+    .status-pill.ok { color: #34d399; border-color: rgba(52, 211, 153, 0.5); }
+    .status-pill.warn { color: #f59e0b; border-color: rgba(245, 158, 11, 0.5); }
+    .status-pill.teal { color: #38bdf8; border-color: rgba(56, 189, 248, 0.5); }
+
+    .esl-list { display: grid; gap: 8px; max-height: 330px; overflow-y: auto; padding-right: 2px; }
+    .esl-item {
+      border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px;
+      background: var(--panel); display: grid; gap: 5px;
+    }
+    .esl-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .esl-meta { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+    .esl-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .esl-chip {
+      font-size: 10.8px; padding: 2px 7px; border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.32);
+    }
+    .esl-chip.is-stu { background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.35); }
+    .esl-chip.is-akd { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.35); }
+    .esl-chip.is-ody { background: rgba(168, 85, 247, 0.12); border-color: rgba(168, 85, 247, 0.35); }
+
+    .role-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .role-tab-btn {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--ink); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .role-tab-btn.active { background: #0284c7; border-color: #7dd3fc; color: #ffffff; }
+    .esl-tbl-wrap { width: 100%; overflow-x: auto; }
+    .esl-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .esl-tbl th, .esl-tbl td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    .esl-tbl th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+  </style>
+  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v99" />
+</head>
+<body data-owner-name="Ody. Öğr. Sude CENĞİZ"
+      data-owner-no="22395057"
+      data-owner-term="2026–2027 Akademik Dönemi"
+      data-page-brief="Akademi, Klinik, Grup &amp; Öğrenci Yönetimi">
+  <div class="sud-dev-chassis">
+    <div class="sud-dev-body">
+  <main class="esl-main" data-active-topic="gruplar">
+    
+      <style id="sud-topic-bar-style">
+  .sud-topic-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 7px 12px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background: var(--panel, #19212c);
+    border: 1px solid var(--border, #263242);
+    flex: 0 0 auto;
+  }
+  @media (max-width: 640px) {
+    .sud-topic-bar { padding: 6px 8px; gap: 6px; }
+    .sud-topic-back { padding: 4px 8px !important; font-size: 11px !important; }
+    .sud-topic-title { font-size: 11.5px !important; }
+  }
+  .sud-topic-bar-l, .sud-topic-bar-r {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .sud-topic-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border, #2c3848);
+    background: var(--surface, #141a23);
+    color: var(--ink, #eef4fa);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.14s ease, filter 0.14s ease;
+  }
+  .sud-topic-back:hover {
+    border-color: #38bdf8;
+    filter: brightness(1.08);
+  }
+  .sud-topic-back.is-pri {
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+  .sud-topic-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink, #eef4fa);
+  }
+  .sud-topic-code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.36);
+    color: #7dd3fc;
+  }
+  [data-theme="light"] .sud-topic-code,
+  [data-theme="pastel"] .sud-topic-code,
+  [data-theme="metallic"] .sud-topic-code {
+    color: #1d5b79;
+  }
+</style>
+<div class="sud-topic-bar" id="sudTopicBar">
+  <div class="sud-topic-bar-l">
+    
+    <a class="sud-topic-back is-pri" href="/akademi">← Akademi Merkezi</a>
+    
+    
+    <a class="sud-topic-back" href="/">🏠 Ana Sayfa</a>
+    
+    <span class="sud-topic-title">Akademi, Klinik, Grup &amp; Öğrenci Yönetimi</span>
+  </div>
+  
+  <div class="sud-topic-bar-r">
+    <span class="sud-topic-code">SUD-EDU · GRUP</span>
+  </div>
+  
+</div>
+    
+
+    <!-- 1. AKADEMI, KLINIK, KISI VE GRUP YONETIMI -->
+    <section class="esl-pane active" data-esl-pane="gruplar">
+      <div class="esl-grid-2">
+        <!-- SOL: AKADEMI & KLINIK -->
+        <article class="esl-card flat-surface">
+          <h2>1. Akademi &amp; Klinik Birimleri <span class="status-pill teal" id="orgCountPill">0 Kurum</span></h2>
+          <div class="esl-row-2">
+            <div class="f-row">
+              <label for="orgType">Birim Türü</label>
+              <select id="orgType" class="f-select">
+                <option value="akademi">🏛 Akademi / Üniversite</option>
+                <option value="klinik">🩺 Klinik / İşitme Merkezi</option>
+              </select>
+            </div>
+            <div class="f-row">
+              <label for="orgName">Kurum / Üniversite Adı *</label>
+              <input id="orgName" class="f-input" placeholder="Örn: Başkent Üniversitesi" />
+            </div>
+          </div>
+          <div class="esl-row-3">
+            <div class="f-row">
+              <label for="orgDept">Bölüm / Birim</label>
+              <input id="orgDept" class="f-input" placeholder="Odyoloji Bölümü" />
+            </div>
+            <div class="f-row">
+              <label for="orgCity">Şehir</label>
+              <input id="orgCity" class="f-input" placeholder="Ankara" />
+            </div>
+            <div class="f-row">
+              <label for="orgQuota">Koltuk Kotası</label>
+              <input id="orgQuota" class="f-input" type="number" min="1" max="5000" value="25" />
+            </div>
+          </div>
+          <div class="esl-row-2">
+            <div class="f-row">
+              <label for="orgContact">Sorumlu Yetkili</label>
+              <input id="orgContact" class="f-input" placeholder="Prof. Dr. / Klinik Sorumlusu" />
+            </div>
+            <div class="f-row">
+              <label for="orgPhone">İletişim Tel / E-posta</label>
+              <input id="orgPhone" class="f-input" placeholder="0312 ... / odyoloji@..." />
+            </div>
+          </div>
+          <div class="btn-wrap">
+            <input id="orgEditId" type="hidden" />
+            <button type="button" class="sud-btn is-teal" id="orgSaveBtn">💾 Kurumu Kaydet</button>
+            <button type="button" class="sud-btn" id="orgClearBtn">Temizle</button>
+          </div>
+          <div id="orgListBody" class="esl-list"></div>
+        </article>
+
+        <!-- SAG: AKADEMISYEN, OGRENCI VE KLINIK ODYOLOG -->
+        <article class="esl-card flat-surface">
+          <h2>2. Akademisyen · Öğrenci · Klinik Odyolog <span class="status-pill ok" id="pplCountPill">0 Kişi</span></h2>
+          <div class="esl-row-2">
+            <div class="f-row">
+              <label for="pplRole">Rol *</label>
+              <select id="pplRole" class="f-select">
+                <option value="student">🎓 Odyoloji Öğrencisi</option>
+                <option value="academic">🏛 Akademisyen / Öğretim Üyesi</option>
+                <option value="clinician">🩺 Klinik Odyolog / Uzman</option>
+              </select>
+            </div>
+            <div class="f-row">
+              <label for="pplName">Ad Soyad *</label>
+              <input id="pplName" class="f-input" placeholder="Örn: Ody. Öğr. Sude CENĞİZ" />
+            </div>
+          </div>
+          <div class="esl-row-3">
+            <div class="f-row">
+              <label for="pplTitle">Ünvan / Sınıf</label>
+              <input id="pplTitle" class="f-input" placeholder="4. Sınıf / Dr. Öğr. Üyesi" />
+            </div>
+            <div class="f-row">
+              <label for="pplNo">Öğrenci No / Sicil</label>
+              <input id="pplNo" class="f-input" placeholder="22395057" />
+            </div>
+            <div class="f-row">
+              <label for="pplTerm">Dönem</label>
+              <input id="pplTerm" class="f-input" value="2025-2026 Bahar" />
+            </div>
+          </div>
+          <div class="esl-row-2">
+            <div class="f-row">
+              <label for="pplOrg">Bağlı Akademi / Klinik</label>
+              <select id="pplOrg" class="f-select"></select>
+            </div>
+            <div class="f-row" id="pplAdvisorWrap">
+              <label for="pplAdvisor">Danışman Akademisyen (Öğrenci için)</label>
+              <select id="pplAdvisor" class="f-select"></select>
+            </div>
+          </div>
+          <div class="btn-wrap">
+            <input id="pplEditId" type="hidden" />
+            <button type="button" class="sud-btn is-teal" id="pplSaveBtn">💾 Kişiyi Kaydet</button>
+            <button type="button" class="sud-btn" id="pplClearBtn">Temizle</button>
+            <select id="pplFilterRole" class="f-select" style="width:auto;min-width:150px;">
+              <option value="">Tüm Roller</option>
+              <option value="student">Yalnız Öğrenciler</option>
+              <option value="academic">Yalnız Akademisyenler</option>
+              <option value="clinician">Yalnız Klinik Odyologlar</option>
+            </select>
+          </div>
+          <div id="pplListBody" class="esl-list"></div>
+        </article>
+      </div>
+
+      <!-- ALT: GRUP ESLESTIRME & AKADEMISYEN OGRENCI TAKIBI -->
+      <div class="esl-grid-2">
+        <article class="esl-card flat-surface">
+          <h2>3. Çalışma / Staj Grupları &amp; Üye Eşleştirme <span class="status-pill teal" id="grpCountPill">0 Grup</span></h2>
+          <div class="esl-row-2">
+            <div class="f-row">
+              <label for="grpName">Grup Adı *</label>
+              <input id="grpName" class="f-input" placeholder="Örn: 4. Sınıf Pediatrik Staj Grubu A" />
+            </div>
+            <div class="f-row">
+              <label for="grpType">Grup Türü</label>
+              <select id="grpType" class="f-select">
+                <option value="staj">Klinik Staj Grubu</option>
+                <option value="klinik">Klinik Vaka Ekibi</option>
+                <option value="ders">Akademik Ders Grubu</option>
+                <option value="arastirma">Araştırma / Tez Ekibi</option>
+              </select>
+            </div>
+          </div>
+          <div class="esl-row-3">
+            <div class="f-row">
+              <label for="grpOrg">Akademi / Klinik</label>
+              <select id="grpOrg" class="f-select"></select>
+            </div>
+            <div class="f-row">
+              <label for="grpLead">Sorumlu Akademisyen / Odyolog</label>
+              <select id="grpLead" class="f-select"></select>
+            </div>
+            <div class="f-row">
+              <label for="grpTerm">Dönem</label>
+              <input id="grpTerm" class="f-input" value="2025-2026 Bahar" />
+            </div>
+          </div>
+          <div class="btn-wrap">
+            <input id="grpEditId" type="hidden" />
+            <button type="button" class="sud-btn is-copper" id="grpSaveBtn">💾 Grubu Oluştur / Güncelle</button>
+            <button type="button" class="sud-btn" id="grpClearBtn">Temizle</button>
+          </div>
+          <div id="grpListBody" class="esl-list"></div>
+        </article>
+
+        <article class="esl-card flat-surface">
+          <h2>4. Akademisyenin Kendi Öğrencilerini Takip Ekranı <span class="status-pill ok" id="trkCountPill">0 Öğrenci</span></h2>
+          <div class="esl-row-2">
+            <div class="f-row">
+              <label for="trkAcademicSel">Akademisyen Seçin</label>
+              <select id="trkAcademicSel" class="f-select"></select>
+            </div>
+            <div class="f-row">
+              <label for="trkGroupMemberSel">Seçili Gruba Hızlı Üye Ekle</label>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <select id="trkGroupSel" class="f-select" style="flex:1 1 130px;"></select>
+                <select id="trkMemberSel" class="f-select" style="flex:1 1 130px;"></select>
+                <button type="button" class="sud-btn is-teal" id="trkAddToGrpBtn">+ Gruba Ekle</button>
+              </div>
+            </div>
+          </div>
+          <div class="esl-tbl-wrap">
+            <table class="esl-tbl">
+              <thead><tr><th>Öğrenci</th><th>Akademi</th><th>Gruplar</th><th>Aktif Vaka</th><th>İşlem</th></tr></thead>
+              <tbody id="trkBody"></tbody>
+            </table>
+          </div>
+          <div class="btn-wrap">
+            <a class="sud-btn is-copper" href="/akademi/eslestirme">🔗 Vaka – Öğrenci – Akademisyen Eşleştirmeye Geç →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. VAKA ESLESTIRME & ROL BAZLI TAKIP -->
+    <section class="esl-pane " data-esl-pane="eslestirme">
+      <div class="esl-grid-2">
+        <article class="esl-card flat-surface">
+          <h2>1. Vaka ↔ Öğrenci · Akademisyen · Klinik · Grup Eşleştirme <span class="status-pill teal" id="asgFormPill">Hazır</span></h2>
+          <div class="esl-row-2">
+            <div class="f-row">
+              <label for="asgCaseCode">Hedef Vaka Kodu *</label>
+              <select id="asgCaseCode" class="f-select"></select>
+            </div>
+            <div class="f-row">
+              <label for="asgStatus">Takip Durumu</label>
+              <select id="asgStatus" class="f-select">
+                <option value="aktif">Aktif Takipte</option>
+                <option value="gozlem">Gözlem / Ebeveyn Ev Takibi</option>
+                <option value="tamamlandi">Tamamlandı</option>
+                <option value="arsiv">Arşiv</option>
+              </select>
+            </div>
+          </div>
+          <div class="esl-row-2">
+            <div class="f-row">
+              <label for="asgOrg">Akademi / Klinik Kurumu</label>
+              <select id="asgOrg" class="f-select"></select>
+            </div>
+            <div class="f-row">
+              <label for="asgGroup">Staj / Klinik Grubu</label>
+              <select id="asgGroup" class="f-select"></select>
+            </div>
+          </div>
+          <div class="esl-row-3">
+            <div class="f-row">
+              <label for="asgStudent">Sorumlu Öğrenci</label>
+              <select id="asgStudent" class="f-select"></select>
+            </div>
+            <div class="f-row">
+              <label for="asgAcademic">Danışman Akademisyen</label>
+              <select id="asgAcademic" class="f-select"></select>
+            </div>
+            <div class="f-row">
+              <label for="asgClinician">Klinik / Odyolog</label>
+              <select id="asgClinician" class="f-select"></select>
+            </div>
+          </div>
+          <div class="f-row">
+            <label for="asgNotes">Eşleştirme &amp; Süpervizyon Notu</label>
+            <textarea id="asgNotes" class="f-area" placeholder="Örn: Stajyer öğrenci haftalık Ling-6 ve ses kaydını alır, danışman akademisyen ve klinik odyolog onaylar."></textarea>
+          </div>
+          <div class="btn-wrap">
+            <button type="button" class="sud-btn is-teal" id="asgSaveBtn">💾 Vaka Eşleştirmesini Kaydet</button>
+            <a class="sud-btn" href="/akademi/gruplar">🏛 Kurum &amp; Kişi Ekle</a>
+            <a class="sud-btn is-copper" href="/vakalar/kayit">➕ Yeni Vaka Kaydı</a>
+          </div>
+        </article>
+
+        <article class="esl-card flat-surface">
+          <h2>2. Rol Bazlı Vaka Takip Görünümü <span class="status-pill ok" id="asgListCountPill">0 Vaka</span></h2>
+          <div class="role-tabs" id="asgRoleTabs">
+            <button type="button" class="role-tab-btn active" data-role="all">Tüm Vakalar</button>
+            <button type="button" class="role-tab-btn" data-role="student">🎓 Öğrenci Takibi</button>
+            <button type="button" class="role-tab-btn" data-role="academic">🏛 Akademisyen Takibi</button>
+            <button type="button" class="role-tab-btn" data-role="clinician">🩺 Klinik / Odyolog</button>
+          </div>
+          <div class="esl-row-2">
+            <div class="f-row" id="asgOwnerWrap" style="display:none;">
+              <label id="asgOwnerLbl" for="asgOwnerSel">İlgili Kişi Seçin</label>
+              <select id="asgOwnerSel" class="f-select"></select>
+            </div>
+            <div class="f-row">
+              <label for="asgFilterOrg">Kurum Filtresi</label>
+              <select id="asgFilterOrg" class="f-select"></select>
+            </div>
+          </div>
+          <div id="asgListBody" class="esl-list" style="max-height:430px;"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+    </div>
+  </div>
+
+  <script src="/static/js/core/sud_edge_shell.js?v=v99"></script>
+  <script src="/static/js/core/sud_tactile_fx.js?v=v81"></script>
+  <script src="/static/js/core/sud_audio_watchdog.js?v=v99"></script>
+  <script src="/static/js/core/sud_maestro_coach.js?v=v99"></script>
+  <script>
+    (function () {
+      "use strict";
+      const TOPIC = document.querySelector(".esl-main")?.dataset?.activeTopic || "gruplar";
+      let orgs = [];
+      let people = [];
+      let groups = [];
+      let cases = [];
+      let activeRoleFilter = "all";
+
+      function esc(v) {
+        return String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+      function fillSelect(sel, items, emptyLabel) {
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = `<option value="">${esc(emptyLabel || "— Seçin —")}</option>` +
+          items.map((it) => `<option value="${esc(it.value)}">${esc(it.label)}</option>`).join("");
+        if (prev && items.some((it) => it.value === prev)) sel.value = prev;
+      }
+
+      async function loadAllData() {
+        const [rOrg, rPpl, rGrp, rCase] = await Promise.all([
+          fetch("/api/org/entities", { cache: "no-store" }),
+          fetch("/api/org/people", { cache: "no-store" }),
+          fetch("/api/org/groups", { cache: "no-store" }),
+          fetch("/api/cases", { cache: "no-store" }),
+        ]);
+        orgs = rOrg.ok ? ((await rOrg.json()).orgs || []) : [];
+        people = rPpl.ok ? ((await rPpl.json()).people || []) : [];
+        groups = rGrp.ok ? ((await rGrp.json()).groups || []) : [];
+        cases = rCase.ok ? ((await rCase.json()).cases || []) : [];
+      }
+
+      function syncDropdowns() {
+        const orgOpts = orgs.map((o) => ({ value: o.org_id, label: `${o.org_type === "akademi" ? "🏛" : "🩺"} ${o.name}${o.department ? " · " + o.department : ""}` }));
+        const akadOpts = people.filter((p) => p.role === "academic").map((p) => ({ value: p.person_id, label: `${p.full_name}${p.org_name ? " (" + p.org_name + ")" : ""}` }));
+        const stuOpts = people.filter((p) => p.role === "student").map((p) => ({ value: p.person_id, label: `${p.full_name}${p.student_no ? " #" + p.student_no : ""}` }));
+        const odyOpts = people.filter((p) => p.role === "clinician").map((p) => ({ value: p.person_id, label: `${p.full_name}${p.org_name ? " (" + p.org_name + ")" : ""}` }));
+        const leadOpts = people.filter((p) => p.role === "academic" || p.role === "clinician").map((p) => ({ value: p.person_id, label: `${p.role === "academic" ? "🏛" : "🩺"} ${p.full_name}` }));
+        const grpOpts = groups.map((g) => ({ value: g.group_id, label: `${g.name}${g.org_name ? " · " + g.org_name : ""}` }));
+        const allPplOpts = people.map((p) => ({ value: p.person_id, label: `${p.full_name} (${p.role})` }));
+
+        fillSelect(document.getElementById("pplOrg"), orgOpts, "Kurum seçin (opsiyonel)");
+        fillSelect(document.getElementById("pplAdvisor"), akadOpts, "Danışman akademisyen seçin");
+        fillSelect(document.getElementById("grpOrg"), orgOpts, "Kurum seçin");
+        fillSelect(document.getElementById("grpLead"), leadOpts, "Sorumlu seçin");
+        fillSelect(document.getElementById("trkAcademicSel"), akadOpts, "Tüm Akademisyenler");
+        fillSelect(document.getElementById("trkGroupSel"), grpOpts, "Grup seç...");
+        fillSelect(document.getElementById("trkMemberSel"), allPplOpts, "Kişi seç...");
+
+        fillSelect(document.getElementById("asgCaseCode"), cases.map((c) => ({ value: c.case_code, label: `${c.case_code}${c.patient_full_name ? " — " + c.patient_full_name : ""}` })), "Vaka seçin");
+        fillSelect(document.getElementById("asgOrg"), orgOpts, "Akademi / Klinik seçin");
+        fillSelect(document.getElementById("asgGroup"), grpOpts, "Grup seçin");
+        fillSelect(document.getElementById("asgStudent"), stuOpts, "Öğrenci seçin");
+        fillSelect(document.getElementById("asgAcademic"), akadOpts, "Akademisyen seçin");
+        fillSelect(document.getElementById("asgClinician"), odyOpts, "Klinik Odyolog seçin");
+        fillSelect(document.getElementById("asgFilterOrg"), orgOpts, "Tüm Kurumlar");
+      }
+
+      // === GRUP & KURUM EKRANI ===
+      function renderOrgs() {
+        const host = document.getElementById("orgListBody");
+        const pill = document.getElementById("orgCountPill");
+        if (pill) pill.textContent = `${orgs.length} Kurum`;
+        if (!host) return;
+        host.innerHTML = orgs.length ? orgs.map((o) => `
+          <div class="esl-item">
+            <div class="esl-item-top">
+              <strong>${o.org_type === "akademi" ? "🏛" : "🩺"} ${esc(o.name)}</strong>
+              <span class="status-pill ok">${o.seat_quota} Kota</span>
+            </div>
+            <div class="esl-meta">${esc(o.department || "Genel Birim")} · ${esc(o.city || "—")} · ${o.academic_count} akademisyen, ${o.student_count} öğrenci, ${o.clinician_count} odyolog, ${o.group_count} grup, ${o.case_count} vaka</div>
+            <div class="btn-wrap">
+              <button type="button" class="sud-btn" data-org-edit="${esc(o.org_id)}">✎ Düzenle</button>
+              <button type="button" class="sud-btn is-baskent" data-org-del="${esc(o.org_id)}">Sil</button>
+            </div>
+          </div>
+        `).join("") : `<div class="esl-meta">Henüz kurum eklenmedi.</div>`;
+
+        host.querySelectorAll("[data-org-edit]").forEach((b) => b.addEventListener("click", () => {
+          const o = orgs.find((x) => x.org_id === b.dataset.orgEdit);
+          if (!o) return;
+          document.getElementById("orgEditId").value = o.org_id;
+          document.getElementById("orgType").value = o.org_type;
+          document.getElementById("orgName").value = o.name;
+          document.getElementById("orgDept").value = o.department || "";
+          document.getElementById("orgCity").value = o.city || "";
+          document.getElementById("orgQuota").value = o.seat_quota || 25;
+          document.getElementById("orgContact").value = o.contact_name || "";
+          document.getElementById("orgPhone").value = o.contact_phone || o.contact_email || "";
+        }));
+        host.querySelectorAll("[data-org-del]").forEach((b) => b.addEventListener("click", async () => {
+          const r = await fetch(`/api/org/entities/${encodeURIComponent(b.dataset.orgDel)}`, { method: "DELETE" });
+          if (r.ok) await refreshGruplar();
+        }));
+      }
+
+      function renderPeople() {
+        const host = document.getElementById("pplListBody");
+        const pill = document.getElementById("pplCountPill");
+        const rf = document.getElementById("pplFilterRole")?.value || "";
+        const list = rf ? people.filter((p) => p.role === rf) : people;
+        if (pill) pill.textContent = `${list.length} Kişi`;
+        if (!host) return;
+        const roleLabel = { academic: "🏛 Akademisyen", student: "🎓 Öğrenci", clinician: "🩺 Klinik Odyolog" };
+        host.innerHTML = list.length ? list.map((p) => `
+          <div class="esl-item">
+            <div class="esl-item-top">
+              <strong>${esc(p.full_name)}</strong>
+              <span class="status-pill teal">${roleLabel[p.role] || p.role}</span>
+            </div>
+            <div class="esl-meta">${esc(p.org_name || "Kurumsuz")}${p.title ? " · " + esc(p.title) : ""}${p.advisor_name ? " · Danışman: " + esc(p.advisor_name) : ""} · ${p.assigned_case_count || 0} vaka</div>
+            <div class="btn-wrap">
+              <button type="button" class="sud-btn" data-ppl-edit="${esc(p.person_id)}">✎ Seç</button>
+              <button type="button" class="sud-btn is-baskent" data-ppl-del="${esc(p.person_id)}">Sil</button>
+            </div>
+          </div>
+        `).join("") : `<div class="esl-meta">Bu filtrede kayıtlı kişi yok. Yukarıdaki formdan ekleyin.</div>`;
+
+        host.querySelectorAll("[data-ppl-edit]").forEach((b) => b.addEventListener("click", () => {
+          const p = people.find((x) => x.person_id === b.dataset.pplEdit);
+          if (!p) return;
+          document.getElementById("pplEditId").value = p.person_id;
+          document.getElementById("pplRole").value = p.role;
+          document.getElementById("pplName").value = p.full_name;
+          document.getElementById("pplTitle").value = p.title || "";
+          document.getElementById("pplNo").value = p.student_no || "";
+          document.getElementById("pplTerm").value = p.term_label || "";
+          document.getElementById("pplOrg").value = p.org_id || "";
+          document.getElementById("pplAdvisor").value = p.advisor_id || "";
+        }));
+        host.querySelectorAll("[data-ppl-del]").forEach((b) => b.addEventListener("click", async () => {
+          const r = await fetch(`/api/org/people/${encodeURIComponent(b.dataset.pplDel)}`, { method: "DELETE" });
+          if (r.ok) await refreshGruplar();
+        }));
+      }
+
+      function renderGroups() {
+        const host = document.getElementById("grpListBody");
+        const pill = document.getElementById("grpCountPill");
+        if (pill) pill.textContent = `${groups.length} Grup`;
+        if (!host) return;
+        host.innerHTML = groups.length ? groups.map((g) => `
+          <div class="esl-item">
+            <div class="esl-item-top">
+              <strong>${esc(g.name)}</strong>
+              <span class="status-pill ok">${g.member_count || 0} Üye · ${g.case_count || 0} Vaka</span>
+            </div>
+            <div class="esl-meta">${esc(g.org_name || "—")} · Sorumlu: ${esc(g.lead_name || "Atanmadı")} · ${esc(g.term_label || "")}</div>
+            <div class="esl-chips">
+              ${(g.members || []).map((m) => `<span class="esl-chip">${esc(m.full_name)} <button type="button" data-gm-rem="${esc(g.group_id)}|${esc(m.person_id)}" style="background:none;border:none;color:#fca5a5;cursor:pointer;font-weight:700;">×</button></span>`).join("")}
+            </div>
+            <div class="btn-wrap">
+              <button type="button" class="sud-btn is-baskent" data-grp-del="${esc(g.group_id)}">Grubu Sil</button>
+            </div>
+          </div>
+        `).join("") : `<div class="esl-meta">Henüz grup oluşturulmadı.</div>`;
+
+        host.querySelectorAll("[data-gm-rem]").forEach((b) => b.addEventListener("click", async () => {
+          const [gid, pid] = b.dataset.gmRem.split("|");
+          await fetch(`/api/org/groups/${encodeURIComponent(gid)}/members/${encodeURIComponent(pid)}`, { method: "DELETE" });
+          await refreshGruplar();
+        }));
+        host.querySelectorAll("[data-grp-del]").forEach((b) => b.addEventListener("click", async () => {
+          await fetch(`/api/org/groups/${encodeURIComponent(b.dataset.grpDel)}`, { method: "DELETE" });
+          await refreshGruplar();
+        }));
+      }
+
+      async function renderAcademicTracker() {
+        const aid = document.getElementById("trkAcademicSel")?.value || "";
+        const r = await fetch(`/api/org/academic-tracker${aid ? "?academic_id=" + encodeURIComponent(aid) : ""}`, { cache: "no-store" });
+        const d = r.ok ? await r.json() : { students: [] };
+        const rows = d.students || [];
+        document.getElementById("trkCountPill").textContent = `${rows.length} Öğrenci`;
+        const tbody = document.getElementById("trkBody");
+        if (!tbody) return;
+        tbody.innerHTML = rows.length ? rows.map((s) => `
+          <tr>
+            <td><strong>${esc(s.full_name)}</strong><div style="font-size:10.8px;color:var(--muted);">${esc(s.student_no || "")} ${s.advisor_name ? "· Danışman: " + esc(s.advisor_name) : ""}</div></td>
+            <td>${esc(s.org_name || "—")}</td>
+            <td>${esc((s.group_names || []).join(", ") || "Grup Yok")}</td>
+            <td><span class="status-pill teal">${s.case_count || 0}</span></td>
+            <td><a class="sud-btn" href="/akademi/eslestirme?role=student&person=${encodeURIComponent(s.person_id)}">Vakaları</a></td>
+          </tr>
+        `).join("") : `<tr><td colspan="5" style="color:var(--muted);">Bu akademisyene bağlı öğrenci bulunamadı.</td></tr>`;
+      }
+
+      async function refreshGruplar() {
+        await loadAllData();
+        syncDropdowns();
+        renderOrgs();
+        renderPeople();
+        renderGroups();
+        await renderAcademicTracker();
+      }
+
+      // === VAKA ESLESTIRME EKRANI ===
+      function syncOwnerFilterSelector() {
+        const wrap = document.getElementById("asgOwnerWrap");
+        const sel = document.getElementById("asgOwnerSel");
+        const lbl = document.getElementById("asgOwnerLbl");
+        if (!wrap || !sel) return;
+        if (activeRoleFilter === "all") {
+          wrap.style.display = "none";
+          return;
+        }
+        wrap.style.display = "grid";
+        const labelMap = { student: "Öğrenci Seçin", academic: "Akademisyen Seçin", clinician: "Klinik Odyolog Seçin" };
+        if (lbl) lbl.textContent = labelMap[activeRoleFilter] || "Kişi Seçin";
+        const list = people.filter((p) => p.role === activeRoleFilter).map((p) => ({ value: p.person_id, label: `${p.full_name}${p.org_name ? " (" + p.org_name + ")" : ""}` }));
+        fillSelect(sel, list, `Tüm ${labelMap[activeRoleFilter] || "Kişiler"}`);
+      }
+
+      async function loadAssignmentsList() {
+        const pid = document.getElementById("asgOwnerSel")?.value || "";
+        const oid = document.getElementById("asgFilterOrg")?.value || "";
+        const qs = new URLSearchParams();
+        if (activeRoleFilter && activeRoleFilter !== "all") qs.set("role", activeRoleFilter);
+        if (pid && activeRoleFilter !== "all") qs.set("person_id", pid);
+        if (oid) qs.set("org_id", oid);
+        const r = await fetch(`/api/org/case-assignments?${qs.toString()}`, { cache: "no-store" });
+        const rows = r.ok ? ((await r.json()).assignments || []) : [];
+        document.getElementById("asgListCountPill").textContent = `${rows.length} Vaka`;
+        const host = document.getElementById("asgListBody");
+        if (!host) return;
+        host.innerHTML = rows.length ? rows.map((a) => `
+          <div class="esl-item">
+            <div class="esl-item-top">
+              <strong>${esc(a.case_code)} ${a.patient_full_name ? "· " + esc(a.patient_full_name) : ""}</strong>
+              <span class="status-pill ${a.tracking_status === "aktif" ? "ok" : "warn"}">${esc(a.tracking_status)}</span>
+            </div>
+            <div class="esl-chips">
+              ${a.org_name ? `<span class="esl-chip">🏛 ${esc(a.org_name)}</span>` : ""}
+              ${a.group_name ? `<span class="esl-chip">👥 ${esc(a.group_name)}</span>` : ""}
+              ${a.student_name ? `<span class="esl-chip is-stu">🎓 ${esc(a.student_name)}</span>` : ""}
+              ${a.academic_name ? `<span class="esl-chip is-akd">📚 ${esc(a.academic_name)}</span>` : ""}
+              ${a.clinician_name ? `<span class="esl-chip is-ody">🩺 ${esc(a.clinician_name)}</span>` : ""}
+            </div>
+            <div class="btn-wrap">
+              <button type="button" class="sud-btn" data-asg-pick="${esc(a.case_code)}">✎ Eşleştirmeyi Düzenle</button>
+              <a class="sud-btn is-teal" href="/vakalar/kayit?code=${encodeURIComponent(a.case_code)}">📋 Vaka Kartı</a>
+              <a class="sud-btn is-copper" href="/vakalar/ses-arsivi?code=${encodeURIComponent(a.case_code)}">🎙 Ses Arşivi</a>
+            </div>
+          </div>
+        `).join("") : `<div class="esl-meta">Bu rolde veya kurumda eşleşmiş vaka henüz yok.</div>`;
+
+        host.querySelectorAll("[data-asg-pick]").forEach((b) => b.addEventListener("click", () => {
+          const item = rows.find((x) => x.case_code === b.dataset.asgPick);
+          if (!item) return;
+          document.getElementById("asgCaseCode").value = item.case_code;
+          document.getElementById("asgOrg").value = item.org_id || "";
+          document.getElementById("asgGroup").value = item.group_id || "";
+          document.getElementById("asgStudent").value = item.student_id || "";
+          document.getElementById("asgAcademic").value = item.academic_id || "";
+          document.getElementById("asgClinician").value = item.clinician_id || "";
+          document.getElementById("asgStatus").value = item.tracking_status && item.tracking_status !== "atanmamis" ? item.tracking_status : "aktif";
+          document.getElementById("asgNotes").value = item.assignment_notes || "";
+        }));
+      }
+
+      if (TOPIC === "gruplar") {
+        refreshGruplar();
+        document.getElementById("pplFilterRole")?.addEventListener("change", renderPeople);
+        document.getElementById("trkAcademicSel")?.addEventListener("change", renderAcademicTracker);
+        document.getElementById("orgClearBtn")?.addEventListener("click", () => {
+          ["orgEditId", "orgName", "orgDept", "orgCity", "orgContact", "orgPhone"].forEach((id) => { document.getElementById(id).value = ""; });
+          document.getElementById("orgQuota").value = 25;
+        });
+        document.getElementById("orgSaveBtn")?.addEventListener("click", async () => {
+          const r = await fetch("/api/org/entities", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              org_id: document.getElementById("orgEditId").value,
+              org_type: document.getElementById("orgType").value,
+              name: document.getElementById("orgName").value,
+              department: document.getElementById("orgDept").value,
+              city: document.getElementById("orgCity").value,
+              seat_quota: document.getElementById("orgQuota").value,
+              contact_name: document.getElementById("orgContact").value,
+              contact_phone: document.getElementById("orgPhone").value,
+            }),
+          });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok) return window.SudOpakModal?.alert(d.error || "Kurum kaydedilemedi.", { title: "Hata", tone: "err" });
+          document.getElementById("orgClearBtn").click();
+          await refreshGruplar();
+        });
+
+        document.getElementById("pplClearBtn")?.addEventListener("click", () => {
+          ["pplEditId", "pplName", "pplTitle", "pplNo"].forEach((id) => { document.getElementById(id).value = ""; });
+        });
+        document.getElementById("pplSaveBtn")?.addEventListener("click", async () => {
+          const r = await fetch("/api/org/people", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              person_id: document.getElementById("pplEditId").value,
+              role: document.getElementById("pplRole").value,
+              full_name: document.getElementById("pplName").value,
+              title: document.getElementById("pplTitle").value,
+              student_no: document.getElementById("pplNo").value,
+              term_label: document.getElementById("pplTerm").value,
+              org_id: document.getElementById("pplOrg").value,
+              advisor_id: document.getElementById("pplAdvisor").value,
+            }),
+          });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok) return window.SudOpakModal?.alert(d.error || "Kişi kaydedilemedi.", { title: "Hata", tone: "err" });
+          document.getElementById("pplClearBtn").click();
+          await refreshGruplar();
+        });
+
+        document.getElementById("grpClearBtn")?.addEventListener("click", () => {
+          ["grpEditId", "grpName"].forEach((id) => { document.getElementById(id).value = ""; });
+        });
+        document.getElementById("grpSaveBtn")?.addEventListener("click", async () => {
+          const r = await fetch("/api/org/groups", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              group_id: document.getElementById("grpEditId").value,
+              name: document.getElementById("grpName").value,
+              group_type: document.getElementById("grpType").value,
+              org_id: document.getElementById("grpOrg").value,
+              lead_person_id: document.getElementById("grpLead").value,
+              term_label: document.getElementById("grpTerm").value,
+            }),
+          });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok) return window.SudOpakModal?.alert(d.error || "Grup kaydedilemedi.", { title: "Hata", tone: "err" });
+          document.getElementById("grpClearBtn").click();
+          await refreshGruplar();
+        });
+
+        document.getElementById("trkAddToGrpBtn")?.addEventListener("click", async () => {
+          const gid = document.getElementById("trkGroupSel").value;
+          const pid = document.getElementById("trkMemberSel").value;
+          const r = await fetch(`/api/org/groups/${encodeURIComponent(gid)}/members`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ person_id: pid }),
+          });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok) return window.SudOpakModal?.alert(d.error || "Üye gruba eklenemedi.", { title: "Hata", tone: "err" });
+          await refreshGruplar();
+        });
+      }
+
+      if (TOPIC === "eslestirme") {
+        (async () => {
+          await loadAllData();
+          syncDropdowns();
+          const qp = new URLSearchParams(window.location.search);
+          const qrRole = qp.get("role");
+          const qrPerson = qp.get("person");
+          if (qrRole && ["student", "academic", "clinician"].includes(qrRole)) {
+            activeRoleFilter = qrRole;
+            document.querySelectorAll("#asgRoleTabs .role-tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.role === qrRole));
+          }
+          syncOwnerFilterSelector();
+          if (qrPerson) {
+            const os = document.getElementById("asgOwnerSel");
+            if (os) os.value = qrPerson;
+          }
+          await loadAssignmentsList();
+        })();
+
+        document.querySelectorAll("#asgRoleTabs .role-tab-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            activeRoleFilter = btn.dataset.role || "all";
+            document.querySelectorAll("#asgRoleTabs .role-tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            syncOwnerFilterSelector();
+            await loadAssignmentsList();
+          });
+        });
+        document.getElementById("asgOwnerSel")?.addEventListener("change", loadAssignmentsList);
+        document.getElementById("asgFilterOrg")?.addEventListener("change", loadAssignmentsList);
+
+        document.getElementById("asgSaveBtn")?.addEventListener("click", async () => {
+          const code = document.getElementById("asgCaseCode").value;
+          if (!code) return window.SudOpakModal?.alert("Lütfen bir vaka seçin.", { title: "Uyarı", tone: "warn" });
+          const r = await fetch("/api/org/case-assignments", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              case_code: code,
+              org_id: document.getElementById("asgOrg").value,
+              group_id: document.getElementById("asgGroup").value,
+              student_id: document.getElementById("asgStudent").value,
+              academic_id: document.getElementById("asgAcademic").value,
+              clinician_id: document.getElementById("asgClinician").value,
+              tracking_status: document.getElementById("asgStatus").value,
+              notes: document.getElementById("asgNotes").value,
+            }),
+          });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok) return window.SudOpakModal?.alert(d.error || "Eşleştirme kaydedilemedi.", { title: "Hata", tone: "err" });
+          document.getElementById("asgFormPill").textContent = "Eşleştirildi";
+          document.getElementById("asgFormPill").className = "status-pill ok";
+          await loadAssignmentsList();
+        });
+      }
+    })();
+  </script>
+  <script src="/static/js/core/sud_i18n_online.js?v=v95"></script>
+</body>
+</html>

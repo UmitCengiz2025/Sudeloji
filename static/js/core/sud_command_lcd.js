@@ -24,6 +24,7 @@ const MAIN_MODULES = [
 ];
 const SYS_PAGES = [
 { href: "/ayarlar",     label: "Ayarlar",        svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>' },
+{ href: "/vakalar",     label: "Vakalar",        svg: '<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>' },
 { href: "/kalibrasyon", label: "Kalibrasyon",    svg: '<svg viewBox="0 0 24 24"><line x1="4" y1="20" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="4"/><line x1="12" y1="20" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="4"/><line x1="20" y1="20" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="4"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>' },
 { href: "/frekanslar",  label: "Frekanslar",     svg: '<svg viewBox="0 0 24 24"><path d="M2 12h3l2.5-6.5L11 18.5l3-11 2.5 7.5 2-3H22"/></svg>' },
 { href: "/gelisim",     label: "Gelişim",        svg: '<svg viewBox="0 0 24 24"><line x1="4" y1="20" x2="20" y2="20"/><rect x="5.5" y="13" width="3" height="7" rx="0.8"/><rect x="10.5" y="9" width="3" height="11" rx="0.8"/><rect x="15.5" y="5" width="3" height="15" rx="0.8"/></svg>' },
@@ -41,6 +42,7 @@ const MAESTRO_HINTS = {
 "/cihaz":       "Klinik Cihazlar: Her klinik simülatör kendi sade sayfasında açılır; çalışmak istediğiniz cihazı seçin.",
 "/profil":      "Akademik Profil: Portreye tıklayarak tam boyut inceleyebilir, Ayarlar sayfasından öğrenci/mezun ünvanını güncelleyebilirsiniz.",
 "/ayarlar":     "Site & Cihaz Ayarları: Tema, çocuk seslendirme (TTS), kamera/mikrofon izinleri ve KVKK yerel yedeği tüm modüllerle anlık eşitlenir.",
+"/vakalar":     "Vaka Merkezi: Kayıtlı tüm vakaları görüntüleyip aktif seçin; KVKK açık rızası ile yerel fotoğraf çekip ebeveyn/odyolog ses gelişim arşivi tutun.",
 "/kalibrasyon": "Kalibrasyon Merkezi: Coupler/SLM, AC40 biyolojik aktarım veya iki adımlı mikrofon kalibrasyonu ile tüm klinik çıkışları referanslayın.",
 "/frekanslar":  "11 Frekans Matrisi: 125–8000 Hz aralığında Sağ/Sol RETSPL ofsetlerini dengeleyip kaydederek AC40 ve K1 çıkışına yansıtın.",
 "/gelisim":     "Vaka Gelişim Takibi: K1 oyun doğruluk/tepki eğrisini ve LittlEARS, IT-MAIS, PEACH pediatrik ölçeklerini boylamsal olarak izleyin.",

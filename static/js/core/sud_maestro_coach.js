@@ -94,6 +94,21 @@ const DEVICE_GUIDES = {
 "ayarlar:uslup": [
 { label: "1. Yerel Şive & Hiciv Dozu", action: "Tercih ettiğiniz yerel lehçeyi ve nükte dozunu seçip 'Üslubu Sesli Dene'ye basın.", why: "Eğitim ve rehabilitasyonda motivasyonu artırırken Klinik Güvenlik Kilidi tıbbi uyarıları ciddi tutar." },
 ],
+"vakalar:liste": [
+{ label: "1. Vaka Ara & Aktif Seç", action: "Listeden vaka kodu/isimle arama yapıp '▶ Aktif Seç' ile çalışacağınız danışanı belirleyin.", why: "Seçilen vaka kodu AC40, Oda ve Gelişim raporlarıyla otomatik eşleşir." },
+],
+"vakalar:kayit": [
+{ label: "1. Vaka/Vasi & KVKK Fotoğraf", action: "Vaka ve vasi bilgilerini kaydedin; fotoğraf çekmeden önce KVKK açık rıza onayını işaretleyin.", why: "Veli onayı olmadan hiçbir görsel kaydedilmez ve fotoğraf dış sunucuya çıkmaz." },
+],
+"vakalar:ses-arsivi": [
+{ label: "1. Dönemsel Sesli Gelişim", action: "KVKK ses onayını işaretleyin, aşama etiketi (Örn: 3. Ay) yazıp odyolog veya ebeveyn ses kaydını arşive ekleyin.", why: "Cihaz/implant sonrası konuşma ve telaffuz gelişimi ay ay dinlenerek karşılaştırılır." },
+],
+"akademi:gruplar": [
+{ label: "1. Akademi, Klinik & Kişi Kaydı", action: "Üniversite/klinik birimini, akademisyenleri, öğrencileri ve klinik odyologları tanımlayıp gruplara atayın.", why: "Her akademisyen kendi öğrencilerini ve staj gruplarını tek ekrandan takip edebilir." },
+],
+"akademi:eslestirme": [
+{ label: "1. Vaka–Öğrenci–Akademisyen Eşleştirme", action: "Vakayı ilgili akademi, grup, öğrenci, akademisyen ve klinik odyologla eşleştirip rol sekmelerinden filtreleyin.", why: "Öğrenci kendi vakalarını, akademisyen öğrenci vakalarını, klinik ise kurum vakalarını net görür." },
+],
 };
 function injectStyles() {
 if (document.getElementById(STYLE_CSS_ID)) return;
@@ -210,6 +225,8 @@ return txt;
 detectScreenKey() {
 const path = (global.location.pathname || "/").replace(/\/+$/, "") || "/";
 if (path.startsWith("/ayarlar/")) return `ayarlar:${path.split("/")[2] || "gorsel"}`;
+if (path.startsWith("/vakalar/")) return `vakalar:${path.split("/")[2] || "liste"}`;
+if (path.startsWith("/akademi/")) return `akademi:${path.split("/")[2] || "gruplar"}`;
 if (path.startsWith("/kalibrasyon")) return "kalibrasyon";
 const mod = document.body?.dataset?.focusedModule || document.querySelector(".view.active")?.id?.replace("view-", "") || "";
 const dev = document.body?.dataset?.focusedDevice || document.querySelector("#view-k2 .k2-tab.active")?.dataset?.k2Tab || "";
