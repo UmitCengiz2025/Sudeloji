@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="tr" class="sud-noflow" data-theme="panel" data-owner="Sudeloji — Akademi &amp; QR Öğrenci Arşivi">
+<head>
+  <script src="/static/js/core/sud_static_api_shim.js?v=v75"></script>
+  <script id="sudDevPageFlag">document.documentElement.setAttribute("data-sud-device-page","1");</script>
+  <script src="/static/js/core/sud_edge_guard.js?v=v60"></script>
+  <script src="/static/js/core/sud_opak_modal.js?v=v15"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudeloji — QR Kimlik &amp; Vaka Transferi</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
+  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v83" />
+  <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v82" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-rad); color: var(--ink);
+    }
+    .akademi-shell {
+      height: 100%; min-height: 0; flex: 1 1 0%;
+      display: grid; grid-template-columns: minmax(310px, 360px) 1fr minmax(290px, 340px);
+      gap: 10px; padding: 4px 6px; overflow: hidden;
+    }
+    .akademi-shell.is-focused {
+      grid-template-columns: minmax(0, 880px);
+      justify-content: center;
+      overflow-y: auto;
+    }
+    @media (max-width: 1080px) { .akademi-shell { grid-template-columns: 1fr; overflow-y: auto; } }
+
+    .h-card {
+      border-radius: 12px; padding: 10px 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
+      min-height: 0; height: 100%; overflow: hidden;
+    }
+    .h-hd {
+      flex: 0 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding-bottom: 6px; border-bottom: 1px solid var(--border);
+    }
+    .h-hd strong { font-size: 13px; }
+    .h-badge {
+      font-family: ui-monospace, Consolas, monospace; font-size: 9.8px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.42); color: #7dd3fc;
+    }
+    [data-theme="light"] .h-badge, [data-theme="pastel"] .h-badge { color: #1d5b79; }
+
+    .h-inp, .h-ta {
+      width: 100%; padding: 6px 8px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--panel); color: var(--ink);
+      font-family: inherit; font-size: 11.4px; outline: none;
+    }
+    .h-inp:focus, .h-ta:focus { border-color: #38bdf8; }
+    .h-ta { resize: none; height: 64px; }
+    .h-f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .h-btn {
+      padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--ink); font-size: 11.2px; font-weight: 700; cursor: pointer;
+    }
+    .h-btn.pri { background: linear-gradient(180deg, #0284c7, #0369a1); border-color: #7dd3fc; color: #fff; }
+    .h-btn.ok  { background: linear-gradient(180deg, #16a34a, #15803d); border-color: #86efac; color: #fff; }
+    .h-btn.del { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+    .h-btn:hover { filter: brightness(1.08); }
+
+    .h-qr-box {
+      width: 164px; height: 164px; margin: 2px auto;
+      background: #ffffff; border-radius: 10px; padding: 8px;
+      border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+    }
+    .h-qr-box svg { width: 100%; height: 100%; display: block; }
+
+    .h-list {
+      flex: 1 1 0%; min-height: 0; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 7px; padding-right: 3px;
+    }
+    .h-stu-row {
+      padding: 8px 10px; border-radius: 9px;
+      background: var(--panel); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 4px; cursor: pointer;
+      transition: border-color 0.12s ease;
+    }
+    .h-stu-row:hover, .h-stu-row.selected { border-color: #38bdf8; }
+    .h-stu-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .h-stu-name { font-size: 12.2px; font-weight: 800; }
+    .h-stu-grade {
+      font-family: ui-monospace, Consolas, monospace; font-size: 11px; font-weight: 800;
+      padding: 2px 7px; border-radius: 6px;
+      background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(52, 211, 153, 0.45); color: #4ade80;
+    }
+    .h-stu-meta { font-size: 10.5px; color: var(--muted); }
+
+    .h-legal-mini {
+      padding: 6px 8px; border-radius: 8px;
+      background: rgba(180, 83, 9, 0.12); border: 1px solid rgba(245, 158, 11, 0.42);
+      font-size: 10px; line-height: 1.35; color: var(--ink);
+    }
+  </style>
+  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v92" />
+</head>
+<body data-page-brief="QR Kimlik &amp; Vaka Transferi" data-active-topic="kimlik">
+  <div class="sud-dev-chassis">
+    
+      <style id="sud-topic-bar-style">
+  .sud-topic-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 7px 12px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background: var(--panel, #19212c);
+    border: 1px solid var(--border, #263242);
+    flex: 0 0 auto;
+  }
+  @media (max-width: 640px) {
+    .sud-topic-bar { padding: 6px 8px; gap: 6px; }
+    .sud-topic-back { padding: 4px 8px !important; font-size: 11px !important; }
+    .sud-topic-title { font-size: 11.5px !important; }
+  }
+  .sud-topic-bar-l, .sud-topic-bar-r {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .sud-topic-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border, #2c3848);
+    background: var(--surface, #141a23);
+    color: var(--ink, #eef4fa);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.14s ease, filter 0.14s ease;
+  }
+  .sud-topic-back:hover {
+    border-color: #38bdf8;
+    filter: brightness(1.08);
+  }
+  .sud-topic-back.is-pri {
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+  .sud-topic-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink, #eef4fa);
+  }
+  .sud-topic-code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.36);
+    color: #7dd3fc;
+  }
+  [data-theme="light"] .sud-topic-code,
+  [data-theme="pastel"] .sud-topic-code,
+  [data-theme="metallic"] .sud-topic-code {
+    color: #1d5b79;
+  }
+</style>
+<div class="sud-topic-bar" id="sudTopicBar">
+  <div class="sud-topic-bar-l">
+    
+    <a class="sud-topic-back is-pri" href="/akademi">← Akademi Merkezi</a>
+    
+    
+    <a class="sud-topic-back" href="/">🏠 Ana Sayfa</a>
+    
+    <span class="sud-topic-title">QR Kimlik &amp; Vaka Transferi</span>
+  </div>
+  
+  <div class="sud-topic-bar-r">
+    <span class="sud-topic-code">SUD-EDU · KİMLİK</span>
+  </div>
+  
+</div>
+    
+    <main class="akademi-shell is-focused">
+      <!-- 1. SOL: OGRENCI QR OKUTMA / ARSIVE EKLEME -->
+      <section class="h-card" style="display:none;">
+        <div class="h-hd">
+          <strong>📷 QR ile Öğrenci Ekle</strong>
+          <span class="h-badge">YEREL KVKK</span>
+        </div>
+        <div style="font-size:10.8px;color:var(--muted);line-height:1.35;">
+          Öğrencinin ekranındaki <strong>SUD-QR1</strong> kimlik/pratik QR kodunu kamerayla okutun veya kodunu aşağıya yapıştırıp kendi yerel arşivinize ekleyin.
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" id="hCamScanBtn" class="h-btn pri" style="flex:1;">📷 Kamera ile QR Tara</button>
+          <button type="button" id="hCamStopBtn" class="h-btn del" style="display:none;">■ Durdur</button>
+        </div>
+        <video id="hCamVid" style="display:none;width:100%;max-height:110px;border-radius:8px;background:#000;object-fit:cover;" playsinline muted></video>
+        <textarea id="hQrPaste" class="h-ta" placeholder="SUD-QR1:... öğrenci QR paketini yapıştırın veya aşağıdan manuel ekleyin"></textarea>
+        <button type="button" id="hImportQrBtn" class="h-btn ok">✓ QR Kodundan Öğrenciyi Arşive Ekle</button>
+
+        <div style="font-size:10.8px;font-weight:800;color:var(--muted);margin-top:2px;">Hızlı Manuel Öğrenci / Pratik Ekle:</div>
+        <div class="h-f2">
+          <input id="hManNo" class="h-inp" placeholder="Öğrenci No *" />
+          <input id="hManName" class="h-inp" placeholder="Ad Soyad *" />
+        </div>
+        <div class="h-f2">
+          <input id="hManUni" class="h-inp" value="Başkent Üniversitesi" placeholder="Üniversite" />
+          <input id="hManTerm" class="h-inp" value="2025-2026 Bahar" placeholder="Dönem" />
+        </div>
+        <button type="button" id="hManAddBtn" class="h-btn">+ Manuel Öğrenci Kaydet</button>
+        <div id="hImpMsg" style="font-size:10.6px;color:#38bdf8;min-height:14px;"></div>
+      </section>
+
+      <!-- 2. ORTA: AKADEMISYEN OGRENCI ARSIVI & DEGERLENDIRME / NOTLANDIRMA -->
+      <section class="h-card" style="display:none;">
+        <div class="h-hd">
+          <strong>🎓 Akademisyen Öğrenci Arşivi &amp; Değerlendirme</strong>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="h-badge" id="hCountBadge">0 Öğrenci</span>
+            <button type="button" id="hCsvBtn" class="h-btn" style="padding:3px 8px;font-size:10.5px;">⬇ CSV Rapor</button>
+          </div>
+        </div>
+        <input id="hSearch" class="h-inp" placeholder="Öğrenci adı, numarası veya üniversite ara..." />
+        <div id="hStuList" class="h-list"></div>
+
+        <!-- Secili Ogrenci Degerlendirme Kutusu -->
+        <div id="hEvalBox" style="flex:0 0 auto;padding:8px 10px;border-radius:9px;background:var(--panel);border:1px solid var(--border);display:grid;gap:6px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong id="hEvalTitle" style="font-size:11.8px;">Değerlendirmek için listeden bir öğrenci seçin</strong>
+            <button type="button" id="hEvalDelBtn" class="h-btn del" style="display:none;padding:2px 8px;font-size:10px;">Sil</button>
+          </div>
+          <div class="h-f2">
+            <input id="hEvalGrade" class="h-inp" type="number" min="0" max="100" placeholder="Klinik Puan (0–100)" />
+            <button type="button" id="hEvalSaveBtn" class="h-btn ok" disabled>💾 Notu &amp; Geri Bildirimi Kaydet</button>
+          </div>
+          <input id="hEvalNote" class="h-inp" placeholder="Akademisyen değerlendirme notu (AC40 / K1 / REM yetkinlik yorumu)..." />
+        </div>
+      </section>
+
+      <!-- 3. SAG: OGRENCI QR KIMLIK / VAKA TRANSFERI + OSCE PRATIK SINAV -->
+      <section class="h-card" style="">
+        <div class="h-hd">
+          <strong id="hRightTitle">🔁 QR Kimlik &amp; Vaka Transferi</strong>
+          <div style="display:flex;gap:4px;display:none;">
+            <button type="button" class="h-btn pri" id="hTabQrBtn" style="padding:2px 7px;font-size:10px;">QR Kart</button>
+            <button type="button" class="h-btn" id="hTabOsceBtn" style="padding:2px 7px;font-size:10px;">🧪 OSCE Sınav</button>
+          </div>
+        </div>
+
+        <div id="hPaneQr" style="display:flex;flex-direction:column;gap:7px;flex:1 1 0%;min-height:0;overflow:hidden;">
+          <div style="font-size:10.5px;color:var(--muted);line-height:1.32;">
+            Öğrenci bu QR'ı oluşturup akademisyenine okutabilir veya odyolog anonim vaka özetini başka cihaza aktarabilir.
+          </div>
+          <div class="h-f2">
+            <input id="qGenNo" class="h-inp" value="22395057" placeholder="Öğrenci / Vaka Kodu" />
+            <input id="qGenName" class="h-inp" value="Ody. Öğr. Sude CENĞİZ" placeholder="Ad Soyad" />
+          </div>
+          <div class="h-f2">
+            <input id="qGenUni" class="h-inp" value="Başkent Üniversitesi" placeholder="Üniversite / Kurum" />
+            <input id="qGenTerm" class="h-inp" value="2025-2026 Bahar" placeholder="Dönem / Seans" />
+          </div>
+          <button type="button" id="qGenBtn" class="h-btn pri">⚡ QR Transfer Kodu Oluştur</button>
+          <div class="h-qr-box" id="qSvgMount"><span style="font-size:11px;color:#64748b;text-align:center;">QR kod burada oluşur</span></div>
+          <div style="display:flex;gap:6px;">
+            <input id="qTokenOut" class="h-inp" readonly placeholder="SUD-QR1:... kodu" style="font-family:ui-monospace,Consolas,monospace;font-size:10px;" />
+            <button type="button" id="qCopyBtn" class="h-btn" title="QR Kodunu Kopyala">Kopyala</button>
+          </div>
+          <div class="h-legal-mini">
+            <strong>Aktarım Sorumluluğu:</strong> QR veri aktarımı sunucuda depolanmaz; aktarım tamamen <strong>kullanıcının kendi yetki ve KVKK sorumluluğundadır</strong>.
+          </div>
+        </div>
+
+        <div id="hPaneOsce" style="display:none;flex-direction:column;gap:7px;flex:1 1 0%;min-height:0;overflow-y:auto;">
+          <div style="font-size:10.5px;color:var(--muted);line-height:1.35;">
+            Gizli klinik OSCE vakası seçin, QR ile sınıfa dağıtın ve öğrencinin bulduğu eşiklerden <strong>otomatik dB sapma puanı</strong> hesaplayın.
+          </div>
+          <select id="osceCaseSel" class="h-inp" title="OSCE Vaka Profili">
+            <option value="sn_hf">Vaka A: Sensörinöral HF Kaybı (20 / 30 / 50 / 70 dB)</option>
+            <option value="cond_abg">Vaka B: İletim Tipi ABG ≥20 dB (45 / 40 / 35 / 30 dB)</option>
+            <option value="asym_mask">Vaka C: Asimetrik Kayıp · Maskeli (60 / 65 / 70 / 75 dB)</option>
+          </select>
+          <div style="font-size:10.5px;font-weight:700;color:var(--ink);">Öğrencinin Ölçtüğü Eşikler (500 · 1k · 2k · 4k Hz):</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;">
+            <input id="osce500" class="h-inp" type="number" step="5" value="20" placeholder="500" />
+            <input id="osce1000" class="h-inp" type="number" step="5" value="30" placeholder="1k" />
+            <input id="osce2000" class="h-inp" type="number" step="5" value="55" placeholder="2k" />
+            <input id="osce4000" class="h-inp" type="number" step="5" value="70" placeholder="4k" />
+          </div>
+          <button type="button" id="osceScoreBtn" class="h-btn ok">📊 dB Sapmasını Hesapla</button>
+          <div id="osceResultBox" style="padding:8px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--border);font-size:11px;line-height:1.4;">
+            Hedef eşikle karşılaştırma sonucu burada görünür.
+          </div>
+          <button type="button" id="osceQrBtn" class="h-btn pri">📲 OSCE Vaka QR Kodu Üret</button>
+          <div class="h-qr-box" id="osceQrMount" style="width:144px;height:144px;"><span style="font-size:10.5px;color:#64748b;text-align:center;">OSCE QR</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/js/core/qr_svg.js?v=v37"></script>
+  <script src="/static/js/core/sud_edge_shell.js?v=v92"></script>
+  <script src="/static/js/core/sud_tactile_fx.js?v=v81"></script>
+  <script src="/static/js/core/sud_i18n_online.js?v=v95"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v92"></script>
+  <script>
+  (function () {
+    "use strict";
+    let allStudents = [];
+    let selectedStu = null;
+    let camStream = null;
+    let scanTimer = 0;
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function readLocalK1Summary() {
+      try {
+        const raw = localStorage.getItem("sudeloji_k1_history_v1");
+        if (!raw) return { sessions: 0, trials: 0, acc: 0 };
+        const st = JSON.parse(raw);
+        const trials = Array.isArray(st.trials) ? st.trials : [];
+        const ok = trials.filter((t) => t.is_correct).length;
+        return {
+          sessions: Array.isArray(st.sessions) ? st.sessions.length : 0,
+          trials: trials.length,
+          acc: trials.length ? Math.round((ok / trials.length) * 100) : 0,
+        };
+      } catch { return { sessions: 0, trials: 0, acc: 0 }; }
+    }
+
+    async function loadStudents() {
+      const r = await fetch("/api/professor/students", { cache: "no-store" });
+      const d = await r.json();
+      allStudents = d.students || [];
+      const badgeEl = document.getElementById("hCountBadge");
+      if (badgeEl) badgeEl.textContent = `${allStudents.length} Öğrenci`;
+      renderList();
+    }
+
+    function renderList() {
+      const box = document.getElementById("hStuList");
+      if (!box) return;
+      const q = (document.getElementById("hSearch")?.value || "").trim().toLowerCase();
+      const filtered = allStudents.filter((s) =>
+        `${s.student_code} ${s.full_name} ${s.university} ${s.term_label}`.toLowerCase().includes(q)
+      );
+      if (!filtered.length) {
+        box.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted);font-size:11.5px;">Henüz QR ile eklenmiş öğrenci yok. QR Kimlik veya QR Tara sayfasından öğrenci ekleyebilirsiniz.</div>`;
+        return;
+      }
+      box.innerHTML = filtered.map((s) => {
+        const sum = s.last_summary || {};
+        const gradeTxt = s.grade_score !== null && s.grade_score !== undefined ? `${s.grade_score}/100` : "Not Yok";
+        const sel = selectedStu && selectedStu.id === s.id ? "selected" : "";
+        return `
+          <div class="h-stu-row ${sel}" data-sid="${s.id}">
+            <div class="h-stu-top">
+              <span class="h-stu-name">${esc(s.full_name)} <small style="color:var(--muted);">(${esc(s.student_code)})</small></span>
+              <span class="h-stu-grade">${esc(gradeTxt)}</span>
+            </div>
+            <div class="h-stu-meta">${esc(s.university)} · ${esc(s.term_label)} · K1: ${sum.trials || 0} deneme (%${sum.acc || 0})</div>
+            ${s.professor_note ? `<div style="font-size:10.6px;color:#7dd3fc;">Not: ${esc(s.professor_note)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      box.querySelectorAll("[data-sid]").forEach((el) => {
+        el.addEventListener("click", () => {
+          selectedStu = allStudents.find((x) => x.id === Number(el.dataset.sid)) || null;
+          renderList();
+          syncEvalBox();
+        });
+      });
+    }
+
+    function syncEvalBox() {
+      const t = document.getElementById("hEvalTitle");
+      const g = document.getElementById("hEvalGrade");
+      const n = document.getElementById("hEvalNote");
+      const save = document.getElementById("hEvalSaveBtn");
+      const del = document.getElementById("hEvalDelBtn");
+      if (!t || !g || !n || !save || !del) return;
+      if (!selectedStu) {
+        t.textContent = "Değerlendirmek için listeden bir öğrenci seçin";
+        g.value = ""; n.value = ""; save.disabled = true; del.style.display = "none";
+        return;
+      }
+      t.textContent = `Seçili: ${selectedStu.full_name} (${selectedStu.student_code})`;
+      g.value = selectedStu.grade_score !== null && selectedStu.grade_score !== undefined ? String(selectedStu.grade_score) : "";
+      n.value = selectedStu.professor_note || "";
+      save.disabled = false;
+      del.style.display = "inline-block";
+    }
+
+    async function importStudentPayload(bodyObj) {
+      const msg = document.getElementById("hImpMsg");
+      if (msg) { msg.style.color = "#7dd3fc"; msg.textContent = "Kaydediliyor..."; }
+      try {
+        const r = await fetch("/api/professor/students/import-qr", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(bodyObj),
+        });
+        const d = await r.json();
+        if (!r.ok) { if (msg) { msg.style.color = "#fb7185"; msg.textContent = d.error || "Eklenemedi."; } return; }
+        if (msg) {
+          msg.style.color = "#4ade80";
+          msg.innerHTML = `Öğrenci (${esc(d.student_code)}) arşive eklendi · <a href="/akademi/arsiv" style="color:#7dd3fc;text-decoration:underline;">Arşivde Gör →</a>`;
+        }
+        const qrPaste = document.getElementById("hQrPaste");
+        if (qrPaste) qrPaste.value = "";
+        await loadStudents();
+      } catch {
+        if (msg) { msg.style.color = "#fb7185"; msg.textContent = "Bağlantı hatası."; }
+      }
+    }
+
+    document.getElementById("hImportQrBtn")?.addEventListener("click", () => {
+      const qr = (document.getElementById("hQrPaste")?.value || "").trim();
+      if (!qr) {
+        const msg = document.getElementById("hImpMsg");
+        if (msg) msg.textContent = "Lütfen SUD-QR1 kodunu yapıştırın.";
+        return;
+      }
+      importStudentPayload({ qr_payload: qr });
+    });
+    document.getElementById("hManAddBtn")?.addEventListener("click", () => {
+      importStudentPayload({
+        student_code: (document.getElementById("hManNo")?.value || "").trim(),
+        full_name: (document.getElementById("hManName")?.value || "").trim(),
+        university: (document.getElementById("hManUni")?.value || "").trim(),
+        term_label: (document.getElementById("hManTerm")?.value || "").trim(),
+        summary: readLocalK1Summary(),
+      });
+    });
+
+    document.getElementById("hEvalSaveBtn")?.addEventListener("click", async () => {
+      if (!selectedStu) return;
+      const r = await fetch(`/api/professor/students/${selectedStu.id}/evaluate`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          grade_score: (document.getElementById("hEvalGrade")?.value || "").trim(),
+          professor_note: (document.getElementById("hEvalNote")?.value || "").trim(),
+        }),
+      });
+      if (r.ok) {
+        await loadStudents();
+        selectedStu = allStudents.find((x) => x.id === selectedStu.id) || null;
+        syncEvalBox();
+      }
+    });
+    document.getElementById("hEvalDelBtn")?.addEventListener("click", async () => {
+      if (!selectedStu) return;
+      const r = await fetch(`/api/professor/students/${selectedStu.id}`, { method: "DELETE" });
+      if (r.ok) { selectedStu = null; syncEvalBox(); loadStudents(); }
+    });
+
+    document.getElementById("hSearch")?.addEventListener("input", renderList);
+
+    // CSV Rapor Indir
+    document.getElementById("hCsvBtn")?.addEventListener("click", () => {
+      const header = "OgrenciNo,AdSoyad,Universite,Donem,Not,AkademisyenNotu,DogrulamaTarihi\n";
+      const rows = allStudents.map((s) =>
+        [s.student_code, s.full_name, s.university, s.term_label, s.grade_score ?? "", (s.professor_note || "").replace(/,/g, ";"), s.qr_verified_ts_utc]
+          .map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")
+      ).join("\n");
+      const blob = new Blob(["\uFEFF" + header + rows], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `sudeloji_akademi_ogrenci_arsivi_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    });
+
+    // QR Uretici
+    async function generateQr() {
+      const outEl = document.getElementById("qTokenOut");
+      if (!outEl) return;
+      const r = await fetch("/api/transfer/qr-pack", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind: "student_card",
+          data: {
+            student_code: (document.getElementById("qGenNo")?.value || "").trim(),
+            full_name: (document.getElementById("qGenName")?.value || "").trim(),
+            university: (document.getElementById("qGenUni")?.value || "").trim(),
+            term_label: (document.getElementById("qGenTerm")?.value || "").trim(),
+            summary: readLocalK1Summary(),
+          },
+        }),
+      });
+      const d = await r.json();
+      if (!r.ok) return;
+      outEl.value = d.token;
+      const m = document.getElementById("qSvgMount");
+      if (m && window.SudelojiQR) window.SudelojiQR.mount(m, d.token);
+    }
+    document.getElementById("qGenBtn")?.addEventListener("click", generateQr);
+    document.getElementById("qCopyBtn")?.addEventListener("click", () => {
+      const v = document.getElementById("qTokenOut")?.value || "";
+      if (v) {
+        navigator.clipboard?.writeText(v).catch(() => {});
+        const paste = document.getElementById("hQrPaste");
+        if (paste) paste.value = v;
+      }
+    });
+
+    // Gercek Kamera QR Tarayici (BarcodeDetector destekli tarayicilarda)
+    const vid = document.getElementById("hCamVid");
+    const stopCam = () => {
+      if (scanTimer) { clearInterval(scanTimer); scanTimer = 0; }
+      if (camStream) { camStream.getTracks().forEach((t) => t.stop()); camStream = null; }
+      if (vid) vid.style.display = "none";
+      const stopBtn = document.getElementById("hCamStopBtn");
+      if (stopBtn) stopBtn.style.display = "none";
+    };
+    document.getElementById("hCamStopBtn")?.addEventListener("click", stopCam);
+    document.getElementById("hCamScanBtn")?.addEventListener("click", async () => {
+      const msg = document.getElementById("hImpMsg");
+      if (!("BarcodeDetector" in window)) {
+        if (msg) msg.textContent = "Tarayıcı BarcodeDetector desteklemiyor; QR metnini yapıştırarak anında ekleyebilirsiniz.";
+        return;
+      }
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        if (vid) {
+          vid.srcObject = camStream;
+          vid.style.display = "block";
+          await vid.play();
+        }
+        const stopBtn = document.getElementById("hCamStopBtn");
+        if (stopBtn) stopBtn.style.display = "inline-block";
+        const det = new BarcodeDetector({ formats: ["qr_code"] });
+        scanTimer = setInterval(async () => {
+          try {
+            const codes = await det.detect(vid);
+            if (codes.length && codes[0].rawValue) {
+              stopCam();
+              const paste = document.getElementById("hQrPaste");
+              if (paste) paste.value = codes[0].rawValue;
+              importStudentPayload({ qr_payload: codes[0].rawValue });
+            }
+          } catch {}
+        }, 450);
+      } catch {
+        if (msg) msg.textContent = "Kamera izni verilmedi veya kamera bulunamadı.";
+      }
+    });
+
+    // OSCE Sinav Sekmesi & Otomatik dB Sapma Puanlayici
+    const OSCE_CASES = {
+      sn_hf:     { name: "Sensörinöral HF Kaybı",   target: [20, 30, 50, 70] },
+      cond_abg:  { name: "İletim Tipi ABG ≥20 dB",  target: [45, 40, 35, 30] },
+      asym_mask: { name: "Asimetrik Maskeli Kayıp", target: [60, 65, 70, 75] },
+    };
+    const setRightTab = (which) => {
+      const isOsce = which === "osce";
+      const pq = document.getElementById("hPaneQr");
+      const po = document.getElementById("hPaneOsce");
+      if (pq) pq.style.display = isOsce ? "none" : "flex";
+      if (po) po.style.display = isOsce ? "flex" : "none";
+      document.getElementById("hTabQrBtn")?.classList.toggle("pri", !isOsce);
+      document.getElementById("hTabOsceBtn")?.classList.toggle("pri", isOsce);
+      const rt = document.getElementById("hRightTitle");
+      if (rt) rt.textContent = isOsce ? "🧪 OSCE Sanal Vaka Sınavı" : "🔁 QR Kimlik & Vaka Transferi";
+    };
+    document.getElementById("hTabQrBtn")?.addEventListener("click", () => setRightTab("qr"));
+    document.getElementById("hTabOsceBtn")?.addEventListener("click", () => setRightTab("osce"));
+
+    document.getElementById("osceScoreBtn")?.addEventListener("click", () => {
+      const selEl = document.getElementById("osceCaseSel");
+      const c = OSCE_CASES[selEl ? selEl.value : "sn_hf"] || OSCE_CASES.sn_hf;
+      const meas = [
+        Number(document.getElementById("osce500")?.value || 0),
+        Number(document.getElementById("osce1000")?.value || 0),
+        Number(document.getElementById("osce2000")?.value || 0),
+        Number(document.getElementById("osce4000")?.value || 0),
+      ];
+      const diffs = c.target.map((t, i) => Math.abs(t - meas[i]));
+      const mae = diffs.reduce((a, b) => a + b, 0) / diffs.length;
+      const score = Math.max(0, Math.min(100, Math.round(100 - mae * 4)));
+      const resBox = document.getElementById("osceResultBox");
+      if (resBox) {
+        resBox.innerHTML =
+          `<strong>${c.name}</strong><br>Ortalama Sapma (MAE): <strong>${mae.toFixed(1)} dB</strong> · OSCE Puanı: <strong style="color:#4ade80;">${score} / 100</strong>`;
+      }
+      const gEl = document.getElementById("hEvalGrade");
+      const nEl = document.getElementById("hEvalNote");
+      if (gEl) gEl.value = String(score);
+      if (nEl) nEl.value = `OSCE (${c.name}): Ort. ${mae.toFixed(1)} dB sapma · Puan ${score}/100`;
+    });
+
+    document.getElementById("osceQrBtn")?.addEventListener("click", async () => {
+      const k = document.getElementById("osceCaseSel")?.value || "sn_hf";
+      const c = OSCE_CASES[k] || OSCE_CASES.sn_hf;
+      const r = await fetch("/api/transfer/qr-pack", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kind: "osce_exam", data: { case_key: k, case_name: c.name, freqs: [500, 1000, 2000, 4000], target_db: c.target } }),
+      });
+      const d = await r.json();
+      const m = document.getElementById("osceQrMount");
+      if (r.ok && m && window.SudelojiQR) window.SudelojiQR.mount(m, d.token);
+    });
+
+    const activeTopic = document.body.dataset.activeTopic || "";
+    if (activeTopic === "osce") setRightTab("osce");
+    if (!activeTopic || activeTopic === "arsiv" || activeTopic === "qr_tara") loadStudents();
+    if (!activeTopic || activeTopic === "kimlik") generateQr();
+  })();
+  </script>
+</body>
+</html>

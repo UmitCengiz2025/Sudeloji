@@ -164,6 +164,15 @@ _applyFrame() {
 if (!this._isK1Visible()) return;
 const cards = this._getVisibleCards();
 if (!cards.length) return;
+if (document.documentElement.dataset.cardMotion !== "on") {
+cards.forEach((card) => {
+card.style.setProperty("--h-rx", "0deg");
+card.style.setProperty("--h-ry", "0deg");
+card.style.setProperty("--h-mouse-x", "50%");
+card.style.setProperty("--h-mouse-y", "50%");
+});
+return;
+}
 const now = Date.now();
 const usePointer = this.sensorMode === "pointer" || now < this.pointerOverrideUntil || !this.lastSensor;
 if (usePointer && this.lastPoint) {
@@ -361,6 +370,7 @@ return false;
 return true;
 }
 triggerShakeFlutter() {
+if (document.documentElement.dataset.cardMotion !== "on") return;
 const cards = this._getVisibleCards();
 cards.forEach((c, idx) => {
 c.classList.remove("holo-shake-flutter");
@@ -1350,6 +1360,12 @@ function bootstrap(studio) {
 if (!studio || studio._k1HoloController) return;
 studio._k1HoloController = new K1HoloGamesController(studio);
 global.SudelojiK1HoloGames = studio._k1HoloController;
+try {
+const g = (new URLSearchParams(global.location.search || "")).get("game") || "";
+if (g && GAMES.some((x) => x.id === g) && g !== "explore") {
+global.setTimeout(() => studio._k1HoloController.selectGame(g, { autoStart: true }), 120);
+}
+} catch {}
 }
 global.addEventListener("sudeloji:k1-mounted", (e) => {
 bootstrap(e?.detail?.studio || global.SudelojiK1StudioActive);

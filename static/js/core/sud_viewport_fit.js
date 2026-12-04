@@ -623,10 +623,10 @@ wrap.innerHTML = SYSTEM_PAGES.map(
 pasifLink.insertAdjacentElement("afterend", wrap);
 }
 }
-const k6Btn = Array.from(document.querySelectorAll("button, a")).find(
-(el) => /k6\s*kasa/i.test((el.textContent || "").trim())
+const k6Btn = Array.from(document.querySelectorAll(".bottom-nav button, .bottom-nav a")).find(
+(el) => !el.closest("#sudCommandDeck") && /k6\s*kasa/i.test((el.textContent || "").trim())
 );
-if (k6Btn && k6Btn.parentElement) {
+if (k6Btn && k6Btn.parentElement && !k6Btn.closest("#sudCommandDeck")) {
 const dockRow = k6Btn.parentElement;
 if (!dockRow.classList.contains("sud-dock-row-u")) {
 dockRow.classList.add("sud-dock-row-u");

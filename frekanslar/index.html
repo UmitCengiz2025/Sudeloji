@@ -19,14 +19,14 @@
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background: var(--bg-rad); color: var(--ink);
     }
-    .frq-shell { height: 100%; min-height: 0; flex: 1 1 0%; display: flex; flex-direction: column; overflow: hidden; }
+    .frq-shell { min-height: 100%; flex: 1 1 auto; display: flex; flex-direction: column; overflow: visible; }
     @media (max-width: 959px) { .frq-shell { height: auto; overflow: visible; } }
 
     .frq-main {
       max-width: 100%; width: 100%; margin: 0 auto;
-      padding: 2px 4px;
-      display: flex; flex-direction: column; gap: 7px;
-      flex: 1 1 0%; min-height: 0; height: 100%; overflow: hidden;
+      padding: 4px 8px 12px;
+      display: flex; flex-direction: column; gap: 8px;
+      flex: 1 1 auto; min-height: 0; overflow: visible;
     }
 
     .bezel-top {
@@ -106,11 +106,13 @@
       padding: 7px 10px; font-size: 11.5px; line-height: 1.4;
     }
   </style>
+  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v92" />
 </head>
 <body data-owner-name="Ody. Öğr. Sude CENĞİZ"
       data-owner-no="22395057"
       data-owner-term="2026–2027 Akademik Dönemi"
-      data-page-brief="11 Frekans Kalibrasyon Matrisi">
+      data-active-topic="tablo"
+      data-page-brief="11 Frekans Sağ / Sol Ofset Tablosu">
   <div class="frq-shell">
     <header class="baskent-portal-header">
       <div class="baskent-portal-inner">
@@ -141,7 +143,7 @@
     </header>
 
     <main class="frq-main">
-      <section class="bezel-top console-chassis-surface">
+      <section class="bezel-top console-chassis-surface" style="display:none;">
         <div class="bezel-id">
           <span class="bezel-led"></span>
           <span>SUDELOJİ CAL-11 · SAĞ / SOL 11 FREKANS OFSET &amp; RETSPL MATRİSİ (125 – 8000 Hz)</span>
@@ -154,19 +156,21 @@
         </div>
       </section>
 
-      <section class="frq-grid">
+      <section class="frq-grid" style="grid-template-columns:1fr;">
         <!-- SOL: 11 FREKANS TABLOSU -->
-        <article class="frq-panel flat-surface">
+        <article class="frq-panel flat-surface" style="">
           <div class="panel-head">
             <h2>Frekans Bazlı Sağ (R) &amp; Sol (L) Ofset Tablosu</h2>
             <div class="btn-row">
               <button type="button" class="sud-btn" id="btnShiftMinus">-1 dB Tümü</button>
               <button type="button" class="sud-btn" id="btnShiftPlus">+1 dB Tümü</button>
               <button type="button" class="sud-btn is-baskent" id="btnZeroAll">Sıfırla</button>
+              <button type="button" class="sud-btn is-baskent" id="btnStopToneTable" data-stop-tone>■ Sustur</button>
               <button type="button" class="sud-btn is-teal" id="btnSaveMatrix">Kaydet &amp; Aktifleştir</button>
+              <a class="sud-btn is-copper" href="/frekanslar/egri" style="text-decoration:none;">📈 Kalibrasyon Eğrisi →</a>
             </div>
           </div>
-          <div class="tbl-wrap">
+          <div class="tbl-wrap" style="max-height:none; overflow-y:visible;">
             <table>
               <thead>
                 <tr>
@@ -184,16 +188,19 @@
         </article>
 
         <!-- SAG: CANLI R/L KALIBRASYON EGRISI & TRANSDUSER -->
-        <article class="frq-panel console-chassis-surface">
+        <article class="frq-panel console-chassis-surface" style="display:none;">
           <div class="panel-head">
             <h2>Canlı Sağ / Sol Kalibrasyon Eğrisi</h2>
-            <select id="selTrans" class="f-sel">
-              <option value="custom_pc">Özel PC Kulaklığı</option>
-              <option value="tdh39">Telephonics TDH-39</option>
-              <option value="dd45">RadioEar DD45</option>
-              <option value="er3a">Etymotic ER-3A</option>
-              <option value="hda200">Sennheiser HDA-200</option>
-            </select>
+            <div class="btn-row">
+              <select id="selTrans" class="f-sel">
+                <option value="custom_pc">Özel PC Kulaklığı</option>
+                <option value="tdh39">Telephonics TDH-39</option>
+                <option value="dd45">RadioEar DD45</option>
+                <option value="er3a">Etymotic ER-3A</option>
+                <option value="hda200">Sennheiser HDA-200</option>
+              </select>
+              <a class="sud-btn" href="/frekanslar" style="text-decoration:none;">← 11 Frekans Tablosu</a>
+            </div>
           </div>
 
           <div class="kpi-3">
@@ -224,7 +231,7 @@
     </main>
   </div>
 
-  <script src="/static/js/core/sud_edge_shell.js?v=v82"></script>
+  <script src="/static/js/core/sud_edge_shell.js?v=v92"></script>
   <script>
     (function () {
       "use strict";
@@ -398,7 +405,8 @@
 
       document.getElementById("btnShiftPlus").addEventListener("click", () => shiftAll(1.0));
       document.getElementById("btnShiftMinus").addEventListener("click", () => shiftAll(-1.0));
-      document.getElementById("btnStopTone").addEventListener("click", stopTone);
+      document.getElementById("btnStopTone")?.addEventListener("click", stopTone);
+      document.getElementById("btnStopToneTable")?.addEventListener("click", stopTone);
       document.getElementById("selTrans").addEventListener("change", renderAll);
 
       document.getElementById("btnZeroAll").addEventListener("click", async () => {
@@ -442,6 +450,7 @@
   </script>
   <script src="/static/js/core/sud_tactile_fx.js?v=v81"></script>
   <script src="/static/js/core/sud_subpage_chassis.js?v=v84"></script>
-  <script src="/static/js/core/sud_command_lcd.js?v=v84"></script>
+  <script src="/static/js/core/sud_i18n_online.js?v=v95"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v92"></script>
 </body>
 </html>

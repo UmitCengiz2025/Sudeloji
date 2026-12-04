@@ -84,6 +84,7 @@ const style = document.createElement("style");
 style.id = "sudeloji-k2-style";
 style.textContent = `
 .k2-root { display: grid; gap: 12px; }
+body[data-focused-device]:not([data-focused-device=""]) .k2-subnav { display: none !important; }
 .k2-subnav {
 display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px;
 background: var(--surface); border: 1px solid var(--border);
@@ -136,7 +137,7 @@ border-radius: 12px; padding: 8px; overflow: hidden;
 width: 100%; height: 156px; display: block; border-radius: 10px;
 background: var(--panel); border: 1px solid var(--border);
 }
-.k2-ling-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; }
+.k2-ling-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 10px; box-sizing: border-box; width: 100%; }
 .k2-ling-card {
 background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
 padding: 12px; display: flex; flex-direction: column; gap: 8px; text-align: center;
@@ -612,7 +613,9 @@ this.getSessionId = opts.getSessionId || (() => null);
 this.getCustomMedia = opts.getCustomMedia || (() => []);
 this.engine = new ClinicalAudioEngine(opts.dsp);
 this.host = null;
-this.activeSub = "ac40";
+const forcedDev = (document.body?.dataset?.focusedDevice || "").trim().toLowerCase();
+const validDevs = new Set(["ac40", "ling6", "vocoder", "rt60", "hood", "rgdt", "speech", "snr", "tinnitus", "tymp", "oae", "abr", "vestibular", "sisi", "hit"]);
+this.activeSub = validDevs.has(forcedDev) ? forcedDev : "ac40";
 this.rafId = null;
 this.ac40 = { ear: "R", freqHz: 1000, dbHl: 25, calOffsetDb: 0, mode: "continuous", maskType: "off", maskDb: 30, lensState: "off", conduction: "AC", maskedMode: false, noResponse: false, toneActive: false, points: [] };
 this.ling = { order: LING6_PHONEMES.map((p) => p.id), stepIdx: 0, results: {} };
@@ -653,12 +656,35 @@ const snrHost = this.host.querySelector("#k2SnrPanelHost");
 if (snrHost && global.SudSnrHlSimPro) global.SudSnrHlSimPro.mount(snrHost, this);
 const tinHost = this.host.querySelector("#k2TinnitusPanelHost");
 if (tinHost && global.SudTinnitusPro) global.SudTinnitusPro.mount(tinHost, this);
+const tympHost = this.host.querySelector("#k2TympPanelHost");
+if (tympHost && global.SudTympanometryPro) global.SudTympanometryPro.mount(tympHost, this);
+const oaeHost = this.host.querySelector("#k2OaePanelHost");
+if (oaeHost && global.SudOaePro) global.SudOaePro.mount(oaeHost, this);
+const abrHost = this.host.querySelector("#k2AbrPanelHost");
+if (abrHost && global.SudAbrPro) global.SudAbrPro.mount(abrHost, this);
+const vestHost = this.host.querySelector("#k2VestPanelHost");
+if (vestHost && global.SudVestibularPro) global.SudVestibularPro.mount(vestHost, this);
+const sisiHost = this.host.querySelector("#k2SisiPanelHost");
+if (sisiHost && global.SudSisiPro) global.SudSisiPro.mount(sisiHost, this);
+const hitHost = this.host.querySelector("#k2HitPanelHost");
+if (hitHost && global.SudHitPro) global.SudHitPro.mount(hitHost, this);
+this.host.querySelectorAll("[data-k2-tab]").forEach((b) => b.classList.toggle("active", b.dataset.k2Tab === this.activeSub));
+this.host.querySelectorAll("[data-k2-panel]").forEach((p) => p.classList.toggle("active", p.dataset.k2Panel === this.activeSub));
+if (this.activeSub === "rt60") this._drawRT60Curve();
+if (this.activeSub === "hood") this._renderHoodSVG();
+if (this.activeSub === "snr" && global.SudSnrHlSimPro) global.SudSnrHlSimPro.syncFromAc40Points();
 }
 unmount() {
 this.engine.stopAll();
 if (global.SudSpeechAudioPro) global.SudSpeechAudioPro.stopAudio();
 if (global.SudSnrHlSimPro) global.SudSnrHlSimPro.stopAll();
 if (global.SudTinnitusPro) global.SudTinnitusPro.stopAll();
+if (global.SudTympanometryPro) global.SudTympanometryPro.stopAll();
+if (global.SudOaePro) global.SudOaePro.stopAll();
+if (global.SudAbrPro) global.SudAbrPro.stopAll();
+if (global.SudVestibularPro) global.SudVestibularPro.stopAll();
+if (global.SudSisiPro) global.SudSisiPro.stopAll();
+if (global.SudHitPro) global.SudHitPro.stopAll();
 if (this.rafId) { global.cancelAnimationFrame(this.rafId); this.rafId = null; }
 if (global.SudelojiK2Active === this) global.SudelojiK2Active = null;
 if (this.host) this.host.innerHTML = "";
@@ -762,6 +788,12 @@ Eğitim, simülasyon ve rehabilitasyon destek konsoludur. Standart kulaklıklar 
 <button class="k2-tab" data-k2-tab="speech" type="button"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg><span>Konuşma (SRT/WRS)</span></button>
 <button class="k2-tab" data-k2-tab="snr" type="button"><svg viewBox="0 0 24 24"><path d="M3 12h3l2-6 3 12 3-9 2 5 2-2h3"/></svg><span>SNR-50 &amp; Kayıp Sim.</span></button>
 <button class="k2-tab" data-k2-tab="tinnitus" type="button"><svg viewBox="0 0 24 24"><path d="M3 12h5l2 6 2-12 2 6h7"/></svg><span>Tinnitus &amp; Notch</span></button>
+<button class="k2-tab" data-k2-tab="tymp" type="button"><svg viewBox="0 0 24 24"><path d="M3 18h4l3-12 4 12h7"/></svg><span>Timpanometri</span></button>
+<button class="k2-tab" data-k2-tab="oae" type="button"><svg viewBox="0 0 24 24"><path d="M4 16V8m4 10V6m4 12V4m4 10V8m4 6v-4"/></svg><span>OAE</span></button>
+<button class="k2-tab" data-k2-tab="abr" type="button"><svg viewBox="0 0 24 24"><path d="M2 15h4l2-8 3 11 3-9 2 6h6"/></svg><span>ABR / BERA</span></button>
+<button class="k2-tab" data-k2-tab="vestibular" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg><span>Vestibüler</span></button>
+<button class="k2-tab" data-k2-tab="sisi" type="button"><svg viewBox="0 0 24 24"><path d="M5 18h4v-4h4v-4h4V6h3"/></svg><span>SISI · Decay</span></button>
+<button class="k2-tab" data-k2-tab="hit" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M7 14l4-4 3 3 3-4"/></svg><span>HIT Kutusu</span></button>
 </div>
 <section class="k2-panel active" data-k2-panel="ac40">
 <div class="k2-grid">
@@ -942,6 +974,12 @@ Eğitim, simülasyon ve rehabilitasyon destek konsoludur. Standart kulaklıklar 
 <section class="k2-panel" data-k2-panel="speech" id="k2SpeechPanelHost"></section>
 <section class="k2-panel" data-k2-panel="snr" id="k2SnrPanelHost"></section>
 <section class="k2-panel" data-k2-panel="tinnitus" id="k2TinnitusPanelHost"></section>
+<section class="k2-panel" data-k2-panel="tymp" id="k2TympPanelHost"></section>
+<section class="k2-panel" data-k2-panel="oae" id="k2OaePanelHost"></section>
+<section class="k2-panel" data-k2-panel="abr" id="k2AbrPanelHost"></section>
+<section class="k2-panel" data-k2-panel="vestibular" id="k2VestPanelHost"></section>
+<section class="k2-panel" data-k2-panel="sisi" id="k2SisiPanelHost"></section>
+<section class="k2-panel" data-k2-panel="hit" id="k2HitPanelHost"></section>
 </div>`;
 }
 _bindSubNav() {
@@ -951,6 +989,12 @@ this.engine.stopAll();
 if (global.SudSpeechAudioPro) global.SudSpeechAudioPro.stopAudio();
 if (global.SudSnrHlSimPro) global.SudSnrHlSimPro.stopAll();
 if (global.SudTinnitusPro) global.SudTinnitusPro.stopAll();
+if (global.SudTympanometryPro) global.SudTympanometryPro.stopAll();
+if (global.SudOaePro) global.SudOaePro.stopAll();
+if (global.SudAbrPro) global.SudAbrPro.stopAll();
+if (global.SudVestibularPro) global.SudVestibularPro.stopAll();
+if (global.SudSisiPro) global.SudSisiPro.stopAll();
+if (global.SudHitPro) global.SudHitPro.stopAll();
 this.ac40.toneActive = false; this.vocoder.running = false; this.rt60.running = false;
 this.activeSub = btn.dataset.k2Tab;
 this.host.querySelectorAll("[data-k2-tab]").forEach((b) => b.classList.toggle("active", b === btn));

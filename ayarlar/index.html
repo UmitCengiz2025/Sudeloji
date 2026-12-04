@@ -1,549 +1,261 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="panel" data-owner="Ody. Ogr. Sude CENĞİZ & Umit Cengiz (Nextr-Sudeloji-2026)">
+<html lang="tr" class="sud-noflow" data-theme="panel" data-owner="Ody. Ogr. Sude CENĞİZ & Umit Cengiz (Nextr-Sudeloji-2026)">
 <head>
   <script src="/static/js/core/sud_static_api_shim.js?v=v75"></script>
-  <script id="sudDevPageFlag">document.documentElement.setAttribute("data-sud-device-page","1");</script>
-  <script src="/static/js/core/sud_edge_guard.js?v=v60"></script>
+  <script src="/static/js/core/sud_edge_guard.js?v=v98"></script>
   <script src="/static/js/core/sud_opak_modal.js?v=v15"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>Site Ayarları — Sudeloji Odyoloji Portalı</title>
+  <title>Sudeloji — Site &amp; Cihaz Ayarları Merkezi</title>
   <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
   <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v83" />
   <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v82" />
+  <link rel="stylesheet" href="/static/css/sud_mobile_responsive.css?v=v84" />
+  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v98" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0; width: 100%; min-height: 100dvh; overflow-x: hidden;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background: var(--bg-rad); color: var(--ink);
+      user-select: none; -webkit-user-select: none;
     }
-    .set-main {
-      max-width: 100%; width: 100%; margin: 0 auto;
-      padding: 2px 4px; display: flex; flex-direction: column; gap: 8px;
-      flex: 1 1 0%; min-height: 0; height: 100%; overflow: hidden;
+    .hub-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
     }
-    @media (max-width: 959px) { .set-main { height: auto; overflow: visible; } }
-    .set-head {
-      border-radius: 10px; padding: 8px 14px; flex: 0 0 auto;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    html[data-sud-lcd="1"] .hub-shell {
+      padding-top: calc(var(--sud-lcd-h, 36px) + 18px);
+      padding-bottom: calc(var(--sud-bot-rail-h, 22px) + 8px);
     }
-    .set-head h1 { margin: 0; font-size: 16px; font-weight: 700; }
-    .set-head span { display: block; font-size: 11.5px; color: var(--muted); }
-
-    .set-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
-      align-items: stretch; flex: 1 1 0%; min-height: 0; overflow: hidden;
+    .hub-main {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px 24px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1 1 auto;
     }
-    @media (max-width: 880px) { .set-grid { grid-template-columns: 1fr; overflow: visible; } }
-
-    .set-card {
-      border-radius: 11px; padding: 9px 13px; display: flex; flex-direction: column; gap: 6px;
-      min-height: 0; overflow: hidden;
+    .hub-hero {
+      border-radius: 13px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .set-card.set-pane-hidden { display: none !important; }
-    .set-card h2 {
-      margin: 0; font-size: 12px; font-weight: 700; color: var(--copper);
-      text-transform: uppercase; letter-spacing: 0.45px;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.18); padding-bottom: 5px;
+    .hub-hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
     }
-    .f-row { display: grid; gap: 3px; }
-    .f-row label { font-size: 11.2px; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; }
-    .f-input, .f-select, .f-area {
-      width: 100%; padding: 5px 9px; border-radius: 7px;
-      border: 1px solid var(--border); background: var(--panel); color: var(--ink);
-      font-family: inherit; font-size: 12px; outline: none;
+    .hub-code {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--copper);
     }
-    .f-area { min-height: 70px; resize: vertical; }
-    .f-input:focus, .f-select:focus, .f-area:focus { border-color: #4aa8c2; }
-    .f-row input[type="range"] { width: 100%; accent-color: #38bdf8; cursor: pointer; }
-    .two-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .btn-wrap { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
-
-    .theme-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
-    @media (max-width: 520px) { .theme-grid { grid-template-columns: repeat(2, 1fr); } }
-
-    .status-pill {
-      font-family: ui-monospace, Consolas, monospace; font-size: 11px; font-weight: 700;
-      padding: 3px 9px; border-radius: 999px;
-      background: var(--panel); border: 1px solid var(--border); color: var(--ink);
+    .hub-title {
+      margin: 0;
+      font-size: clamp(18px, 1.8vw, 24px);
+      font-weight: 700;
+      line-height: 1.2;
     }
-    .status-pill.ok { color: #34d399; border-color: rgba(52, 211, 153, 0.5); }
-    .status-pill.warn { color: #f59e0b; border-color: rgba(245, 158, 11, 0.5); }
-    .kv-list { display: grid; gap: 5px; font-size: 12.5px; }
-    .kv-row {
-      display: flex; justify-content: space-between; gap: 10px;
-      padding-bottom: 4px; border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    .hub-sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
     }
-    .kv-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .kv-row span { color: var(--muted); }
+    .hub-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hub-rack {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 12px;
+      flex: 1 1 auto;
+      align-content: start;
+    }
+    .hub-rack .dev-btn {
+      position: relative;
+      overflow: hidden;
+      min-height: 112px;
+      padding: 14px 16px;
+      justify-content: space-between;
+    }
+    .hub-rack .dev-btn::after {
+      content: "";
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      width: 72px;
+      height: 72px;
+      background: url("/static/img/sudeloji_koklea.svg?v=logo9") center / contain no-repeat;
+      opacity: 0.10;
+      pointer-events: none;
+      filter: grayscale(100%) brightness(1.35);
+      transition: opacity 0.18s ease, transform 0.22s ease;
+    }
+    .hub-rack .dev-btn:hover::after {
+      opacity: 0.18;
+      transform: scale(1.04);
+    }
+    [data-theme="light"] .hub-rack .dev-btn::after,
+    [data-theme="pastel"] .hub-rack .dev-btn::after,
+    [data-theme="metallic"] .hub-rack .dev-btn::after {
+      opacity: 0.08;
+      filter: grayscale(100%) brightness(0.45);
+    }
+    .hub-rack .dev-name {
+      font-size: 15px;
+      margin-top: 6px;
+    }
+    .hub-rack .dev-sub {
+      font-size: 12px;
+      line-height: 1.38;
+      margin-top: 4px;
+    }
+    @media (max-width: 720px) {
+      .hub-main { padding: 10px 12px 18px; }
+      .hub-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .hub-rack .dev-btn { min-height: 94px; padding: 10px 11px; }
+    }
+    @media (max-width: 460px) {
+      .hub-rack { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body data-owner-name="Ody. Öğr. Sude CENĞİZ"
       data-owner-no="22395057"
       data-owner-term="2026–2027 Akademik Dönemi"
-      data-page-brief="Site Ayarları">
-  <header class="baskent-portal-header">
-    <div class="baskent-portal-inner">
-      <a class="portal-brand" href="/">
-        <div class="portal-diamond-logo" aria-hidden="true"><svg viewBox="0 0 120 98" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <polygon points="60,2.8 117.2,49 60,95.2 2.8,49" fill="#FFFFFF"/>
-  <polygon points="60.0,5.8 85.3,26.2 77.4,32.5 66.2,23.5 60.0,48.0 53.8,23.5 42.6,32.5 34.7,26.2" fill="#CC0000"/>
-  <polygon points="113.5,49.0 88.2,69.4 80.4,63.0 91.6,54.0 61.2,49.0 91.6,44.0 80.4,35.0 88.2,28.6" fill="#CC0000"/>
-  <polygon points="60.0,92.2 34.7,71.8 42.6,65.5 53.8,74.5 60.0,50.0 66.2,74.5 77.4,65.5 85.3,71.8" fill="#CC0000"/>
-  <polygon points="6.5,49.0 31.8,28.6 39.6,35.0 28.4,44.0 58.8,49.0 28.4,54.0 39.6,63.0 31.8,69.4" fill="#CC0000"/>
-</svg></div>
-        <div class="portal-titles">
-          <div class="portal-uni-row">
-            <span class="portal-uni">BAŞKENT ÜNİVERSİTESİ</span>
-            <span class="portal-motto">bilim bizde toplanır bizden yayılır</span>
-          </div>
-          <span class="portal-faculty">Sağlık Bilimleri Fakültesi · Odyoloji Bölümü</span>
-        </div>
-      </a>
-      <div class="portal-right-group">
-        <a class="sud-pill-brand" href="/konsol">
-          <img src="/static/img/logo_sudeloji.png?v=logo9" alt="Sudeloji" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/static/img/sudeloji_koklea.svg?v=logo9';}" />
-          <span>Sudeloji</span>
-        </a>
-        <div class="portal-right-tag">Site Ayarları</div>
-      </div>
-    </div>
-  </header>
-
-  <nav class="baskent-red-navbar">
-    <div class="baskent-red-inner">
-      <div class="red-nav-links">
-        <a class="red-nav-btn" href="/">Ana Sayfa</a>
-        <a class="red-nav-btn" href="/konsol">Sudeloji Konsol</a>
-        <a class="red-nav-btn" href="/gelisim">Gelişim Raporu</a>
-        <a class="red-nav-btn" href="/kalibrasyon">Kalibrasyon</a>
-        <a class="red-nav-btn" href="/frekanslar">Frekanslar</a>
-        <a class="red-nav-btn active-tab" href="/ayarlar">Site Ayarları</a>
-        <a class="red-nav-btn" href="/profil">Profil</a>
-      </div>
-      <div class="red-nav-actions">
-        <button type="button" class="red-nav-btn" data-sud-cycle-theme>Tema</button>
-        <button type="button" class="red-nav-btn" data-sud-f11>⛶ Tam Ekran</button>
-      </div>
-    </div>
-  </nav>
-
-  <main class="set-main">
-    <section class="set-head flat-surface">
-      <div>
-        <h1>Sudeloji — Merkezi Site, Ses &amp; Profil Ayarları</h1>
-        <span>Tüm değişiklikler Vitrin, Konsol, K1 Oyun Stüdyosu ve Kalibrasyon Merkezi ile anında senkronize çalışır.</span>
-      </div>
-      <div class="btn-wrap">
-        <button type="button" class="sud-btn is-active" id="setTabGenel" data-set-tab="genel">1. Genel, Ses, Profil &amp; KVKK</button>
-        <button type="button" class="sud-btn" id="setTabDonanim" data-set-tab="donanim">2. Dokunsal, Kamera &amp; Mikrofon</button>
-      </div>
-    </section>
-
-    <section class="set-grid" id="setCardsGrid">
-      <!-- 1. GORUNUM & COCUK SESLENDIRME (TTS) AYARLARI -->
-      <article class="set-card flat-surface" data-set-group="genel">
-        <h2>Görünüm Teması &amp; Çocuk Seslendirme (TTS) <span class="status-pill ok" id="stThemePill">Panel</span></h2>
-
-        <div class="f-row">
-          <label><span>Varsayılan Site Teması</span></label>
-          <div class="theme-grid" id="setThemeGrid">
-            <button type="button" class="sud-btn" data-t="panel">Panel</button>
-            <button type="button" class="sud-btn" data-t="metallic">Metalik</button>
-            <button type="button" class="sud-btn" data-t="dark">Koyu</button>
-            <button type="button" class="sud-btn" data-t="light">Aydınlık</button>
-          </div>
-        </div>
-
-        <div class="f-row">
-          <label for="setVoiceSel"><span>Çocuk Seslendirme Profili (K1 Geri Bildirim &amp; Rehber)</span></label>
-          <select id="setVoiceSel" class="f-select"></select>
-        </div>
-
-        <div class="two-cols">
-          <div class="f-row">
-            <label><span>Çocuk Ses Üst Sınırı</span><strong id="setVolLbl">%85</strong></label>
-            <input id="setVol" type="range" min="10" max="100" step="5" value="85" />
-          </div>
-          <div class="f-row">
-            <label><span>Maksimum Efekt Süresi</span><strong id="setDurLbl">2.5 sn</strong></label>
-            <input id="setDur" type="range" min="1.2" max="5.0" step="0.1" value="2.5" />
-          </div>
-        </div>
-
-        <div class="f-row">
-          <label><span>Varsayılan Kulak / Stereo Yönlendirme</span><strong id="setPanLbl">Çift Kulak</strong></label>
-          <div class="btn-wrap">
-            <button type="button" class="sud-btn" data-pan="-1">◀ Sol (L)</button>
-            <button type="button" class="sud-btn" data-pan="0">◉ Çift (Stereo)</button>
-            <button type="button" class="sud-btn" data-pan="1">Sağ (R) ▶</button>
-          </div>
-        </div>
-
-        <div class="btn-wrap">
-          <button type="button" class="sud-btn is-teal" id="btnTestVoice">▶ Seçili Sesi Dene</button>
-          <button type="button" class="sud-btn" id="btnSaveAudio">Ses Ayarlarını Kaydet</button>
-        </div>
-      </article>
-
-      <!-- 2. KALIBRASYON REFERANS OZETI -->
-      <article class="set-card flat-surface" data-set-group="genel">
-        <h2>Kalibrasyon &amp; Transdüser Durumu
-          <span class="status-pill warn" id="calStatusPill">
-            Kalibrasyonsuz
+      data-page-brief="Site &amp; Cihaz Ayarları Merkezi">
+  <div class="hub-shell">
+    <header class="sud-portal-header console-chassis-surface" id="sudPortalHeaderV50">
+      <div class="sud-portal-inner">
+        <a class="sud-portal-brand" href="/" title="Sudeloji Ana Sayfa">
+          <span class="sud-portal-logo-box" aria-hidden="true">
+            <img src="/static/img/logo_sudeloji.png?v=logo9" alt="Sudeloji" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/static/img/sudeloji_koklea.svg?v=logo9';}" />
           </span>
-        </h2>
+          <span class="sud-portal-titles">
+            <span class="sud-portal-name">Sudeloji</span>
+            <span class="sud-portal-sub">Site &amp; Cihaz Ayarları Merkezi</span>
+          </span>
+        </a>
+        <nav class="sud-portal-nav" aria-label="Hızlı Gezinme">
+          <a class="sud-btn is-teal" href="/">← Ana Sayfa</a>
+          
+          <button type="button" class="sud-btn" data-sud-cycle-theme>Tema</button>
+          <button type="button" class="sud-btn" data-sud-f11>F11</button>
+        </nav>
+      </div>
+    </header>
 
-        <div class="kv-list">
-          <div class="kv-row"><span>Aktif Transdüser / Kulaklık</span><strong id="calTransLbl">Özel PC Kulaklığı</strong></div>
-          <div class="kv-row"><span>Kilitli Windows Ses Düzeyi</span><strong id="calWinVolLbl">%50</strong></div>
-          <div class="kv-row"><span>Son Ortam Gürültüsü (dBA)</span><strong id="calAmbLbl">Ölçülmedi</strong></div>
-          <div class="kv-row"><span>Son Güncelleme (UTC)</span><strong id="calUpdLbl">Henüz yapılmadı</strong></div>
+    <main class="hub-main">
+      <section class="hub-hero flat-surface">
+        <div class="hub-hero-copy">
+          <span class="hub-code">SUDELOJİ · AYARLAR</span>
+          <h1 class="hub-title">Site &amp; Cihaz Ayarları Merkezi</h1>
+          <p class="hub-sub">Görsel, işitsel, konuşma üslubu ve donanım ayarları ayrı tek-konu ekranlarında sunulur; tüm değişiklikler modüllerle anlık eşitlenir.</p>
         </div>
-
-        <p style="margin:0; font-size:12px; color:var(--muted); line-height:1.45;">
-          Tıbbi cihazlara fiziksel kablo bağlamadan <strong>Klinik Coupler/SLM Değer Girişi</strong>, <strong>AC40 Biyolojik Referans Aktarımı</strong> veya <strong>İki Adımlı Mikrofon Aktarımı</strong> yapmak için Kalibrasyon Merkezini kullanın.
-        </p>
-
-        <div class="btn-wrap">
-          <a class="sud-btn is-teal" href="/kalibrasyon">Kalibrasyon Sihirbazı →</a>
-          <a class="sud-btn is-copper" href="/frekanslar">〰 11 Frekans Matrisi →</a>
+        <div class="hub-hero-actions">
+          <a class="sud-btn is-teal" href="/">← Ana Sayfa</a>
         </div>
-      </article>
+      </section>
 
-      <!-- 3. AKADEMIK PROFIL & MEZUNIYET (ODYOLOG) GUNCELLEMESI -->
-      <article class="set-card flat-surface" data-set-group="genel">
-        <h2>Akademik Profil &amp; Mezuniyet Geçişi <span class="status-pill">Öğrenci</span></h2>
-
-        <div class="two-cols">
-          <div class="f-row">
-            <label for="pDurum"><span>Statü</span></label>
-            <select id="pDurum" class="f-select">
-              <option value="ogrenci" selected>Odyoloji Öğrencisi</option>
-              <option value="mezun" >Mezun — Odyolog</option>
-            </select>
+      <section class="hub-rack" aria-label="Site &amp; Cihaz Ayarları Merkezi Alt Modülleri">
+        
+        <a class="dev-btn " href="/ayarlar/gorsel">
+          <div class="dev-top">
+            <span class="dev-code">01 · GÖRSEL</span>
+            <span class="dev-led teal"></span>
           </div>
-          <div class="f-row">
-            <label for="pUnvan"><span>Ünvan</span></label>
-            <input id="pUnvan" class="f-input" value="Ody. Öğr." />
+          <div class="dev-name">Görsel Ayarlar &amp; Kart Hareketi</div>
+          <div class="dev-sub">Tema paleti, yazı ölçeği, yüksek kontrast ve kart hareketi (varsayılan kapalı)</div>
+        </a>
+        
+        <a class="dev-btn " href="/ayarlar/isitsel">
+          <div class="dev-top">
+            <span class="dev-code">02 · İŞİTSEL</span>
+            <span class="dev-led teal"></span>
           </div>
-        </div>
-
-        <div class="two-cols">
-          <div class="f-row">
-            <label for="pAd"><span>Ad Soyad</span></label>
-            <input id="pAd" class="f-input" value="Sude CENĞİZ" />
+          <div class="dev-name">İşitsel Çıkış &amp; Mikrofon Bekçisi</div>
+          <div class="dev-sub">Üst ses sınırı, stereo, TTS profili, tik/titreşim ve otomatik mikrofon hassasiyet bekçisi</div>
+        </a>
+        
+        <a class="dev-btn is-copper" href="/ayarlar/uslup">
+          <div class="dev-top">
+            <span class="dev-code">03 · ÜSLUP</span>
+            <span class="dev-led copper"></span>
           </div>
-          <div class="f-row">
-            <label for="pNo"><span>Öğrenci No</span></label>
-            <input id="pNo" class="f-input" value="22395057" />
+          <div class="dev-name">Konuşma Tarzı, Şive &amp; Hiciv</div>
+          <div class="dev-sub">Yerel lehçe/şive seçici, nükte dozu, yabancı dil politikası ve klinik güvenlik kilidi</div>
+        </a>
+        
+        <a class="dev-btn is-copper" href="/ayarlar/donanim">
+          <div class="dev-top">
+            <span class="dev-code">04 · DONANIM</span>
+            <span class="dev-led copper"></span>
           </div>
-        </div>
-
-        <div class="f-row">
-          <label for="pRozet"><span>Durum Rozeti</span></label>
-          <input id="pRozet" class="f-input" value="Odyoloji Son Sınıf Öğrencisi · Klinik Stajyer" />
-        </div>
-
-        <div class="f-row">
-          <label for="pDonem"><span>Dönem / Üst Etiket</span></label>
-          <input id="pDonem" class="f-input" value="2026–2027 Akademik Dönemi" />
-        </div>
-
-        <div class="btn-wrap">
-          <button type="button" class="sud-btn is-teal" id="btnSaveProfil">Profili Kaydet</button>
-          <button type="button" class="sud-btn is-copper" id="btnGradPreset">Mezuniyet Şablonu Doldur (Odyolog)</button>
-        </div>
-      </article>
-
-      <!-- 4. KVKK YEREL VERI YEDEKLEME & GIZLILIK -->
-      <article class="set-card flat-surface" data-set-group="genel">
-        <h2>KVKK Yerel Veri, Yedekleme &amp; Güvenlik <span class="status-pill ok">Yerel Mod</span></h2>
-        <p style="margin:0; font-size:12.2px; color:var(--muted); line-height:1.48;">
-          Tüm vaka geçmişi, kalibrasyon ofsetleri ve ses tercihleri yalnızca bu cihazda tutulur. API anahtarları ve SQLite vaka kayıtları <code>.gitignore</code> ile GitHub'dan tamamen dışlanmıştır.
-        </p>
-
-        <div class="btn-wrap">
-          <button type="button" class="sud-btn is-teal" id="btnExportBackup">Yerel Ayar &amp; Gelişim Yedeği İndir (.json)</button>
-          <label class="sud-btn" style="cursor:pointer;">
-            Yedek İçe Aktar (.json)
-            <input id="inpImportBackup" type="file" accept=".json" style="display:none;" />
-          </label>
-          <button type="button" class="sud-btn is-baskent" id="btnResetLocal">Yerel Tarayıcı Ayarlarını Sıfırla</button>
-        </div>
-
-        <div class="kv-list" style="margin-top:4px;">
-          <div class="kv-row"><span>Taşınabilir 56'lık Ses Arşivi (ZIP)</span><a href="/static/audio/sfx/sudeloji_sfx_arsiv_v1.zip" style="color:#38bdf8; text-decoration:none; font-weight:700;">İndir ⬇</a></div>
-          <div class="kv-row"><span>Vaka Gelişim Takip Sayfası</span><a href="/gelisim" style="color:#38bdf8; text-decoration:none; font-weight:700;">Aç ↗</a></div>
-        </div>
-      </article>
-
-      <!-- 5. DOKUNSAL GERI BILDIRIM (TIK SESI & TITRESIM) + CIHAZ IZINLERI (KAMERA / MIKROFON) -->
-      <article class="set-card flat-surface set-pane-hidden" id="sudTactileSettingsCard" data-set-group="donanim" style="grid-column: 1 / -1;">
-        <h2>Dokunsal Geri Bildirim (Tik Sesi &amp; Titreşim) · Kamera &amp; Mikrofon İzinleri
-          <span class="status-pill" id="setHapticSupportPill">Denetleniyor...</span>
-        </h2>
-
-        <div class="two-cols" style="gap: 14px;">
-          <!-- SOL: TIK SESI & TITRESIM MOTORU -->
-          <div style="display:grid; gap:10px; align-content:start;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; background:var(--panel); border:1px solid var(--border);">
-              <label for="setClickSoundChk" style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:12.6px; margin:0;">
-                <input id="setClickSoundChk" type="checkbox" checked />
-                <span>Metalik Medikal Cihaz Tik Sesi (Tüm Butonlar)</span>
-              </label>
-              <button type="button" class="sud-btn" id="btnTestClickSound">Tik Sesini Dene</button>
-            </div>
-
-            <div class="f-row">
-              <label><span>Tik Sesi Şiddeti</span><strong id="setClickVolLbl">%45</strong></label>
-              <input id="setClickVol" type="range" min="10" max="100" step="5" value="45" />
-            </div>
-
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; background:var(--panel); border:1px solid var(--border);">
-              <label for="setHapticChk" style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:12.6px; margin:0;">
-                <input id="setHapticChk" type="checkbox" checked />
-                <span>Tablet / Mobil Titreşim Motoru (Haptic)</span>
-              </label>
-              <button type="button" class="sud-btn" id="btnTestHaptic">Titreşimi Dene</button>
-            </div>
-
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; background:var(--panel); border:1px solid var(--border);">
-              <label for="setChildHitapChk" style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:12.6px; margin:0;">
-                <input id="setChildHitapChk" type="checkbox" />
-                <span>Çocuğa İsimle Hitap Et (Oyun Stüdyosu TTS &amp; Geri Bildirim)</span>
-              </label>
-              <span class="status-pill" id="setChildHitapPill">Kapalı</span>
-            </div>
-
-            <p style="margin:0; font-size:11.6px; color:var(--muted); line-height:1.45;">
-              Klinik güvenlik gereği AC40 saf ses ve Ling-6 uyaran çalma butonlarında tik sesi işitme testini maskelememek için otomatik sessizleşir.
-            </p>
+          <div class="dev-name">Kamera (K3) &amp; Çocuğa Hitap</div>
+          <div class="dev-sub">Optik VRA çalışma kamerası izni/önizleme ve oyun stüdyosunda isimle hitap tercihi</div>
+        </a>
+        
+        <a class="dev-btn " href="/ayarlar/profil">
+          <div class="dev-top">
+            <span class="dev-code">05 · PROFİL</span>
+            <span class="dev-led "></span>
           </div>
-
-          <!-- SAG: KAMERA / MIKROFON IZINLERI & CALISMA CIHAZI SECIMI -->
-          <div style="display:grid; gap:10px; align-content:start;">
-            <div class="btn-wrap">
-              <span class="status-pill" id="setCamPermPill">Kamera: Denetleniyor</span>
-              <span class="status-pill" id="setMicPermPill">Mikrofon: Denetleniyor</span>
-            </div>
-
-            <div class="f-row">
-              <label for="setCamSel"><span>Çalışma Kamerası (K3 Gözlem &amp; VRA)</span></label>
-              <div style="display:flex; gap:6px;">
-                <select id="setCamSel" class="f-select" style="flex:1;"></select>
-                <button type="button" class="sud-btn" id="btnReqCamPerm">İzin İste</button>
-                <button type="button" class="sud-btn is-teal" id="btnCamPreviewToggle">Kamerayı Önizle</button>
-              </div>
-            </div>
-
-            <video id="setCamPreviewVideo" playsinline muted style="display:none; width:100%; max-height:150px; object-fit:cover; border-radius:8px; border:1px solid var(--border); background:#000;"></video>
-
-            <div class="f-row">
-              <label for="setMicSel"><span>Çalışma Mikrofonu (Ortam SPL, Kalibrasyon &amp; Aile Sesi)</span></label>
-              <div style="display:flex; gap:6px;">
-                <select id="setMicSel" class="f-select" style="flex:1;"></select>
-                <button type="button" class="sud-btn" id="btnReqMicPerm">İzin İste</button>
-              </div>
-            </div>
-
-            <div class="btn-wrap">
-              <button type="button" class="sud-btn is-teal" id="btnSaveDevices">Dokunsal ve Cihaz Ayarlarını Kaydet</button>
-            </div>
+          <div class="dev-name">Akademik Profil &amp; Mezuniyet</div>
+          <div class="dev-sub">Ünvan, öğrenci/mezun statüsü, bölüm rozeti ve dönem bilgileri</div>
+        </a>
+        
+        <a class="dev-btn " href="/ayarlar/kvkk">
+          <div class="dev-top">
+            <span class="dev-code">06 · KVKK</span>
+            <span class="dev-led "></span>
           </div>
-        </div>
-      </article>
-    </section>
+          <div class="dev-name">KVKK Yerel Veri &amp; Yedekleme</div>
+          <div class="dev-sub">Yerel ayar/gelişim JSON yedeği alma, geri yükleme ve sıfırlama</div>
+        </a>
+        
+        <a class="dev-btn " href="/kalibrasyon">
+          <div class="dev-top">
+            <span class="dev-code">07 · KALİBRE</span>
+            <span class="dev-led teal"></span>
+          </div>
+          <div class="dev-name">Kalibrasyon &amp; Transdüser Merkezi</div>
+          <div class="dev-sub">Kulaklık RETSPL profili ve ortam gürültü kalibrasyonuna geç</div>
+        </a>
+        
+      </section>
 
-    <footer class="flat-footer">
-      <span>SUDELOJİ · SİTE AYARLARI · Ody. Öğr. Sude CENĞİZ</span>
-      <span>KVKK Yerel Saklama · API Anahtarları GitHub Dışındadır</span>
-    </footer>
-  </main>
+      <footer class="flat-footer">
+        <span>SUDELOJİ · SITE &amp; CIHAZ AYARLARI MERKEZI · Ody. Öğr. Sude CENĞİZ</span>
+        <span>Tek Ekran · Tek Sayfa · Tek Konu</span>
+      </footer>
+    </main>
+  </div>
 
-  <script src="/static/js/core/sud_edge_shell.js?v=v82"></script>
-  <script>
-    (function () {
-      "use strict";
-      function switchSettingsTab(tab) {
-        document.querySelectorAll("[data-set-tab]").forEach((b) => b.classList.toggle("is-active", b.dataset.setTab === tab));
-        document.querySelectorAll("#setCardsGrid [data-set-group]").forEach((c) => c.classList.toggle("set-pane-hidden", c.dataset.setGroup !== tab));
-      }
-      document.querySelectorAll("[data-set-tab]").forEach((b) => b.addEventListener("click", () => switchSettingsTab(b.dataset.setTab)));
-      switchSettingsTab("genel");
-    })();
-  </script>
-  <script>
-    (function () {
-      "use strict";
-      const AUDIO_KEY = "sudeloji_k1_audio_cfg_v1";
-      const CAL_KEY = "sudeloji_calibration_v1";
-      const HIST_KEY = "sudeloji_k1_history_v1";
-
-      let audioCfg = { volume: 0.85, bassDb: 0, trebleDb: 0, pan: 0, maxClipSec: 2.5, voiceProfile: "cocuk_abla" };
-      try { Object.assign(audioCfg, JSON.parse(localStorage.getItem(AUDIO_KEY) || "{}")); } catch {}
-
-      function syncThemeUI() {
-        const cur = document.documentElement.getAttribute("data-theme") || "panel";
-        document.getElementById("stThemePill").textContent = cur.toUpperCase();
-        document.querySelectorAll("#setThemeGrid [data-t]").forEach((b) => {
-          b.classList.toggle("is-active", b.dataset.t === cur);
-        });
-      }
-
-      function syncAudioUI() {
-        document.getElementById("setVol").value = String(Math.round((audioCfg.volume || 0.85) * 100));
-        document.getElementById("setVolLbl").textContent = `%${Math.round((audioCfg.volume || 0.85) * 100)}`;
-        document.getElementById("setDur").value = Number(audioCfg.maxClipSec || 2.5).toFixed(1);
-        document.getElementById("setDurLbl").textContent = `${Number(audioCfg.maxClipSec || 2.5).toFixed(1)} sn`;
-        const p = Number(audioCfg.pan || 0);
-        document.getElementById("setPanLbl").textContent = p <= -0.9 ? "Sol Kulak (L)" : (p >= 0.9 ? "Sağ Kulak (R)" : "Çift Kulak (Stereo)");
-        document.querySelectorAll("[data-pan]").forEach((b) => {
-          b.classList.toggle("is-active", Math.abs(p - Number(b.dataset.pan)) < 0.1);
-        });
-        const sel = document.getElementById("setVoiceSel");
-        if (sel && sel.options.length) sel.value = audioCfg.voiceProfile || "cocuk_abla";
-      }
-
-      document.querySelectorAll("#setThemeGrid [data-t]").forEach((b) => {
-        b.addEventListener("click", () => {
-          window.SudEdgeShell?.applyTheme(b.dataset.t);
-          syncThemeUI();
-        });
-      });
-
-      document.getElementById("setVol").addEventListener("input", (e) => {
-        audioCfg.volume = Math.max(0.1, Math.min(1, Number(e.target.value) / 100));
-        syncAudioUI();
-      });
-      document.getElementById("setDur").addEventListener("input", (e) => {
-        audioCfg.maxClipSec = Math.max(1.2, Math.min(5, Number(e.target.value)));
-        syncAudioUI();
-      });
-      document.querySelectorAll("[data-pan]").forEach((b) => {
-        b.addEventListener("click", () => {
-          audioCfg.pan = Number(b.dataset.pan);
-          syncAudioUI();
-        });
-      });
-
-      document.getElementById("btnSaveAudio").addEventListener("click", () => {
-        const sel = document.getElementById("setVoiceSel");
-        if (sel && sel.value) audioCfg.voiceProfile = sel.value;
-        localStorage.setItem(AUDIO_KEY, JSON.stringify(audioCfg));
-        window.SudOpakModal.alert("Ses seviyesi, stereo yönlendirme ve çocuk TTS sesi kaydedildi.", { title: "Ayarlar Kaydedildi", tone: "ok" });
-      });
-
-      let testAudio = null;
-      document.getElementById("btnTestVoice").addEventListener("click", async () => {
-        if (testAudio) { try { testAudio.pause(); } catch {} testAudio = null; }
-        const sel = document.getElementById("setVoiceSel");
-        const vp = sel?.value || audioCfg.voiceProfile || "cocuk_abla";
-        audioCfg.voiceProfile = vp;
-        localStorage.setItem(AUDIO_KEY, JSON.stringify(audioCfg));
-        try {
-          const r = await fetch("/api/ai/tts/speak", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ text: "Merhaba! Sudeloji ses ayarları hazır. Şimdi birlikte çok güzel sesler dinleyeceğiz.", voice_profile: vp, stage_id: "ayarlar_test" }),
-          });
-          const d = await r.json();
-          if (d.ready && d.audio_url) {
-            testAudio = new Audio(d.audio_url);
-            testAudio.volume = audioCfg.volume || 0.85;
-            testAudio.play().catch(() => {});
-          }
-        } catch {}
-      });
-
-      // TTS profillerini cek
-      fetch("/api/ai/tts/profiles", { cache: "no-store" })
-        .then((r) => r.json())
-        .then((d) => {
-          const sel = document.getElementById("setVoiceSel");
-          if (!sel) return;
-          sel.innerHTML = (d.profiles || []).map((p) => `<option value="${p.id}">${p.label}</option>`).join("");
-          sel.value = audioCfg.voiceProfile || d.default || "cocuk_abla";
-        }).catch(() => {});
-
-      // Mezuniyet sablonu
-      document.getElementById("btnGradPreset").addEventListener("click", () => {
-        document.getElementById("pDurum").value = "mezun";
-        document.getElementById("pUnvan").value = "Odyolog";
-        document.getElementById("pRozet").value = "Odyolog · Başkent Üniversitesi Odyoloji Mezunu";
-        document.getElementById("pDonem").value = "Klinik Odyoloji Portalı";
-      });
-
-      document.getElementById("btnSaveProfil").addEventListener("click", async () => {
-        const body = {
-          durum: document.getElementById("pDurum").value,
-          unvan: document.getElementById("pUnvan").value,
-          ad_soyad: document.getElementById("pAd").value,
-          ogrenci_no: document.getElementById("pNo").value,
-          durum_rozeti: document.getElementById("pRozet").value,
-          donem: document.getElementById("pDonem").value,
-        };
-        const r = await fetch("/api/settings/profile", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body),
-        });
-        if (r.ok) {
-          window.SudOpakModal.alert("Profil bilgileri kaydedildi. Ana sayfa ve profil ekranında anında güncellenecek.", { title: "Profil Güncellendi", tone: "ok" });
-        } else {
-          window.SudOpakModal.alert("Profil kaydedilirken hata oluştu.", { title: "Hata", tone: "err" });
-        }
-      });
-
-      // Yedek disari / iceri aktar / sifirla
-      document.getElementById("btnExportBackup").addEventListener("click", () => {
-        const pack = {
-          exported_utc: new Date().toISOString(),
-          theme: localStorage.getItem("sudeloji_theme") || "panel",
-          audio_cfg: JSON.parse(localStorage.getItem(AUDIO_KEY) || "{}"),
-          calibration: JSON.parse(localStorage.getItem(CAL_KEY) || "{}"),
-          k1_history: JSON.parse(localStorage.getItem(HIST_KEY) || "{}"),
-        };
-        const blob = new Blob([JSON.stringify(pack, null, 2)], { type: "application/json;charset=utf-8" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = `sudeloji_yerel_yedek_${new Date().toISOString().slice(0, 10)}.json`;
-        a.click();
-      });
-
-      document.getElementById("inpImportBackup").addEventListener("change", async (e) => {
-        const f = e.target.files?.[0];
-        if (!f) return;
-        try {
-          const obj = JSON.parse(await f.text());
-          if (obj.theme) localStorage.setItem("sudeloji_theme", obj.theme);
-          if (obj.audio_cfg) localStorage.setItem(AUDIO_KEY, JSON.stringify(obj.audio_cfg));
-          if (obj.calibration) localStorage.setItem(CAL_KEY, JSON.stringify(obj.calibration));
-          if (obj.k1_history) localStorage.setItem(HIST_KEY, JSON.stringify(obj.k1_history));
-          window.SudOpakModal.alert("Yerel yedek başarıyla geri yüklendi. Sayfa yenileniyor.", { title: "Yedek Yüklendi", tone: "ok" })
-            .then(() => location.reload());
-        } catch {
-          window.SudOpakModal.alert("Geçersiz yedek JSON dosyası.", { title: "Hata", tone: "err" });
-        }
-      });
-
-      document.getElementById("btnResetLocal").addEventListener("click", async () => {
-        const ok = await window.SudOpakModal.confirm("Tarayıcıdaki yerel ses ve kalibrasyon tercihleri varsayılana sıfırlansın mı?", { title: "Ayarları Sıfırla", okText: "Sıfırla" });
-        if (!ok) return;
-        localStorage.removeItem(AUDIO_KEY);
-        localStorage.removeItem(CAL_KEY);
-        location.reload();
-      });
-
-      syncThemeUI();
-      syncAudioUI();
-    })();
-  </script>
+  <script src="/static/js/core/sud_edge_shell.js?v=v92"></script>
   <script src="/static/js/core/sud_tactile_fx.js?v=v81"></script>
-  <script src="/static/js/core/sud_subpage_chassis.js?v=v84"></script>
-  <script src="/static/js/core/sud_command_lcd.js?v=v84"></script>
+  <script src="/static/js/core/sud_i18n_online.js?v=v95"></script>
+  <script src="/static/js/core/sud_audio_watchdog.js?v=v98"></script>
+  <script src="/static/js/core/sud_maestro_coach.js?v=v98"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v98"></script>
 </body>
 </html>

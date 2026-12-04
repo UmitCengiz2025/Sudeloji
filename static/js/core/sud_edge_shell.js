@@ -107,13 +107,13 @@ root.style.setProperty("--sud-pin-top", tH + "px");
 root.style.setProperty("--sud-pin-bottom", bH + "px");
 if (anyPinned) root.setAttribute("data-sud-pinned-active", "1");
 else root.removeAttribute("data-sud-pinned-active");
-const chassis = document.getElementById("sudDevChassisV42");
+const chassis = document.getElementById("sudDevChassisV42") || document.querySelector(".sud-dev-chassis");
 if (chassis) {
 const lcdOn = root.getAttribute("data-sud-lcd") === "1";
-chassis.style.setProperty("left", (lW > 0 ? lW + 8 : 26) + "px", "important");
-chassis.style.setProperty("right", (rW > 0 ? rW + 8 : 26) + "px", "important");
-chassis.style.setProperty("top", (lcdOn ? 90 : (tH > 0 ? tH + 6 : 26)) + "px", "important");
-chassis.style.setProperty("bottom", (lcdOn ? 26 : (bH > 0 ? bH + 6 : 28)) + "px", "important");
+chassis.style.setProperty("left", (lW > 0 ? lW + 8 : (lcdOn ? 16 : 26)) + "px", "important");
+chassis.style.setProperty("right", (rW > 0 ? rW + 8 : (lcdOn ? 16 : 26)) + "px", "important");
+chassis.style.setProperty("top", (lcdOn ? 48 : (tH > 0 ? tH + 6 : 26)) + "px", "important");
+chassis.style.setProperty("bottom", (lcdOn ? 8 : (bH > 0 ? bH + 6 : 28)) + "px", "important");
 }
 document.querySelectorAll(".sud-v-drawer.top, .sud-v-drawer.bottom").forEach((bar) => {
 if (lW > 0) bar.style.setProperty("padding-left", (lW + 8) + "px", "important");
@@ -458,7 +458,7 @@ ${SYS_LINKS.map(renderDockItem).join("")}
 <button type="button" class="sud-v43-dock-pin" data-pin="bottom" title="Alt modül barını sabitle">${CLEAN_PIN_SVG}</button>
 </div>
 </aside>
-<div class="sud-copy-toast" id="sudCopyToast">İçerik korumalıdır · © Sudeloji</div>
+<div class="sud-copy-toast" id="sudCopyToast">İçerik ve kaynak kod korumalıdır · © Sudeloji · FSEK &amp; Patent Süreci</div>
 `;
 document.body.appendChild(root);
 bindPressFeedback(document);
@@ -760,6 +760,8 @@ const res = global.SudMaestroAPI
 message: q,
 context: global.location.pathname || "/",
 allow_tts: Boolean(ttsOn),
+speech_style: global.SudMaestroCoach ? global.SudMaestroCoach.loadSpeechStyle() : undefined,
+screen_context: global.SudMaestroCoach ? global.SudMaestroCoach.detectScreenKey() : "",
 })
 : { ok: false, error: "SudMaestroAPI yüklü değil.", code: "NO_API_HELPER" };
 if (res.ok && res.data) {
@@ -798,9 +800,16 @@ global.clearTimeout(toastTimer);
 toastTimer = global.setTimeout(() => toast.classList.remove("show"), 1800);
 }
 document.addEventListener("contextmenu", (e) => { e.preventDefault(); showCopyGuard(); });
+document.addEventListener("copy", (e) => {
+const t = e.target;
+if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+e.preventDefault();
+showCopyGuard();
+});
 document.addEventListener("keydown", (e) => {
 const k = (e.key || "").toLowerCase();
-if ((e.ctrlKey || e.metaKey) && ["s", "u"].includes(k)) {
+const devToolCombo = e.key === "F12" || ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c"].includes(k));
+if (devToolCombo || ((e.ctrlKey || e.metaKey) && ["s", "u"].includes(k))) {
 e.preventDefault();
 showCopyGuard();
 }

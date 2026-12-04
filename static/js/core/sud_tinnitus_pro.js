@@ -343,7 +343,7 @@ depthEl.textContent = this.notch.running ? "0 dB (Bypass)" : "Eşleştirme";
 } else {
 ctx.fillStyle = "rgba(148,163,184,0.72)";
 ctx.font = "11.5px Segoe UI, sans-serif";
-ctx.fillText("Eşleştirme sesi veya Notch rahatlama sesi başlatıldığında canlı FFT spektrumu burada görünür.", padL + 8, padT + ph / 2);
+ctx.fillText("Eşleştirme veya Notch sesi başlatıldığında canlı FFT spektrumu görünür.", padL + 8, padT + ph / 2, Math.max(120, w - padL - padR - 16));
 }
 }
 mount(hostEl, k2Instance) {

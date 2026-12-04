@@ -86,11 +86,11 @@ NexTR™ Yerel Kasa &amp; Tahsilat (kasa.nextr.tr uyumlu): Tüm cari hareketler 
 </div>
 <section class="k6-panel active" data-k6-panel="ledger">
 <div class="k6-grid">
-<div class="card">
+<div class="card k6-installments-card">
 <h3>Bekleyen Taksitler (Tek Tıkla Tahsilat)</h3>
 <div id="k6UpcomingList" class="log-list" style="max-height:280px;"></div>
 </div>
-<div class="card">
+<div class="card k6-entry-card">
 <h3>Hızlı Gelir / Gider Kaydı</h3>
 <div class="btn-row" style="margin-bottom:10px;">
 <div id="k6EntryDirDd" style="flex:1;"></div>
@@ -100,8 +100,10 @@ NexTR™ Yerel Kasa &amp; Tahsilat (kasa.nextr.tr uyumlu): Tüm cari hareketler 
 <div class="field"><label for="k6EntryAmt">Tutar</label><input id="k6EntryAmt" class="text-input" placeholder="1500.00" /></div>
 <div class="field"><label for="k6EntryDesc">Açıklama</label><input id="k6EntryDesc" class="text-input" placeholder="Seans tahsilatı / sarf gideri" /></div>
 <button id="k6AddEntryBtn" class="btn primary" type="button">Kasaya İşle</button>
-<h3 style="margin-top:14px;">Son Kasa Hareketleri</h3>
-<div id="k6EntriesList" class="log-list" style="max-height:170px;"></div>
+</div>
+<div class="card k6-logs-card">
+<h3>Son Kasa Hareketleri</h3>
+<div id="k6EntriesList" class="log-list" style="max-height:260px;"></div>
 </div>
 </div>
 </section>

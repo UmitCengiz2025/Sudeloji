@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="tr" class="sud-noflow" data-theme="panel" data-owner="Sudeloji — Herkese Açık, HES & Zaman Damgalı Kullanıcı Yorumları">
+<head>
+  <script src="/static/js/core/sud_static_api_shim.js?v=v75"></script>
+  <script id="sudDevPageFlag">document.documentElement.setAttribute("data-sud-device-page","1");</script>
+  <script src="/static/js/core/sud_edge_guard.js?v=v60"></script>
+  <script src="/static/js/core/sud_opak_modal.js?v=v15"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudeloji — Doğrulanmış Kullanıcı Yorumları &amp; 5 Yıldız Puanlama</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
+  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v83" />
+  <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v82" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-rad); color: var(--ink);
+    }
+    .rev-shell {
+      min-height: 100%; flex: 1 1 auto;
+      display: grid; grid-template-columns: minmax(340px, 430px) 1fr;
+      gap: 12px; padding: 6px 10px 14px; overflow: visible;
+    }
+    .rev-shell.is-wall-only {
+      grid-template-columns: 1fr;
+    }
+    .rev-shell.is-write-only {
+      grid-template-columns: minmax(0, 740px);
+      justify-content: center;
+    }
+    @media (max-width: 920px) { .rev-shell { grid-template-columns: 1fr; overflow-y: auto; } }
+
+    .rev-panel {
+      border-radius: 12px; padding: 14px 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 10px;
+      min-height: 0; overflow: visible;
+    }
+    .rev-incentive {
+      padding: 8px 10px; border-radius: 9px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(99, 102, 241, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      font-size: 10.9px; line-height: 1.38;
+    }
+    .rev-incentive strong { color: #7dd3fc; }
+    [data-theme="light"] .rev-incentive strong, [data-theme="pastel"] .rev-incentive strong { color: #1d5b79; }
+
+    .rev-stars {
+      display: inline-flex; gap: 6px; align-items: center;
+    }
+    .rev-star-btn {
+      background: var(--panel); border: 1px solid var(--border); color: #64748b;
+      width: 34px; height: 34px; border-radius: 8px; font-size: 19px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: transform 0.1s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+    .rev-star-btn.lit { color: #fbbf24; border-color: rgba(251, 191, 36, 0.65); background: rgba(251, 191, 36, 0.14); }
+    .rev-star-btn:hover { transform: scale(1.08); }
+
+    .rev-f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .rev-inp, .rev-sel, .rev-ta {
+      width: 100%; padding: 7px 9px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--panel); color: var(--ink);
+      font-family: inherit; font-size: 11.8px; outline: none;
+    }
+    .rev-inp:focus, .rev-sel:focus, .rev-ta:focus { border-color: #38bdf8; }
+    .rev-ta { resize: none; height: 78px; }
+
+    .rev-consent {
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 7px 9px; border-radius: 8px;
+      background: rgba(34, 197, 94, 0.10); border: 1px solid rgba(52, 211, 153, 0.38);
+      font-size: 10.6px; line-height: 1.35; cursor: pointer;
+    }
+    .rev-submit {
+      width: 100%; padding: 9px 12px; border-radius: 9px;
+      border: 1px solid #7dd3fc; background: linear-gradient(180deg, #0284c7, #0369a1);
+      color: #ffffff; font-size: 12.2px; font-weight: 800; cursor: pointer;
+    }
+    .rev-submit:hover { filter: brightness(1.08); }
+
+    /* Sag Sutun: Herkese Acik Yorum Duvari */
+    .rev-wall-head {
+      flex: 0 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .rev-kpi-strip { display: flex; align-items: center; gap: 8px; }
+    .rev-avg-box {
+      padding: 4px 11px; border-radius: 9px;
+      background: rgba(251, 191, 36, 0.16); border: 1px solid rgba(251, 191, 36, 0.5);
+      font-family: ui-monospace, Consolas, monospace; font-size: 14px; font-weight: 900; color: #fbbf24;
+    }
+    [data-theme="light"] .rev-avg-box, [data-theme="pastel"] .rev-avg-box { color: #b45309; }
+    .rev-filter-row { display: flex; gap: 5px; flex-wrap: wrap; }
+    .rev-fpill {
+      padding: 4px 9px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--ink); font-size: 10.8px; font-weight: 700; cursor: pointer;
+    }
+    .rev-fpill.active { background: #0284c7; border-color: #7dd3fc; color: #fff; }
+
+    .rev-list {
+      flex: 1 1 0%; min-height: 0; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 8px; padding-right: 4px;
+    }
+    .rev-card {
+      padding: 10px 12px; border-radius: 10px;
+      background: var(--panel); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .rev-card.is-academic { border-left: 3px solid #f59e0b; }
+    .rev-card.is-expert { border-left: 3px solid #38bdf8; }
+    .rev-card.is-student { border-left: 3px solid #34d399; }
+    .rev-card-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .rev-author { font-size: 12.8px; font-weight: 800; }
+    .rev-meta { font-size: 10.8px; color: var(--muted); }
+    .rev-role-tag {
+      padding: 2px 7px; border-radius: 999px; font-size: 9.8px; font-weight: 800;
+      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.42); color: #7dd3fc;
+    }
+    .rev-card.is-academic .rev-role-tag { background: rgba(245, 158, 11, 0.18); border-color: rgba(251, 191, 36, 0.55); color: #fcd34d; }
+    [data-theme="light"] .rev-role-tag, [data-theme="pastel"] .rev-role-tag { color: #1d5b79; }
+    .rev-txt { font-size: 12px; line-height: 1.45; color: var(--ink); }
+    .rev-stamp-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
+      font-family: ui-monospace, Consolas, monospace; font-size: 9.6px; color: var(--muted);
+      padding-top: 4px; border-top: 1px dashed rgba(148, 163, 184, 0.22);
+    }
+    .rev-withdraw-btn {
+      padding: 2px 7px; border-radius: 5px; border: 1px solid rgba(239, 68, 68, 0.5);
+      background: rgba(239, 68, 68, 0.14); color: #fca5a5; font-size: 9.6px; cursor: pointer;
+    }
+  </style>
+  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v92" />
+</head>
+<body data-page-brief="Değerlendirme Yaz &amp; Yayınla">
+  <div class="sud-dev-chassis">
+    <main class="rev-shell is-write-only">
+      <!-- Sol: 5 Yildiz + HES & Zaman Damgali Onayli Yorum Formu -->
+      <section class="rev-panel" style="">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:14.5px;">⭐ Değerlendirme &amp; Yorum Bırak</strong>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-family:ui-monospace,Consolas,monospace;font-size:10px;color:var(--muted);">HES: FC63-0C3B</span>
+            <a class="rev-fpill" href="/yorumlar" style="text-decoration:none;">← Yorumlar Duvarı</a>
+          </div>
+        </div>
+
+        <div class="rev-incentive">
+          <strong>🏆 Kalıcı Bilim &amp; Meslek Vitrini Teşviki:</strong>
+          Akademisyen ve Odyolog görüşleri ünvan, kurum/üniversite ve şehir bilgisiyle <strong>Kurucu Danışma Duvarında</strong> kalıcı olarak sergilenir; öğrencilerimiz <strong>Öncü Odyoloji Öğrencisi</strong> rozetiyle alanda kalıcı görünürlük kazanır.
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:11.4px;font-weight:700;">Puanınız:</span>
+          <div class="rev-stars" id="revStars">
+            <button type="button" class="rev-star-btn lit" data-star="1">★</button>
+            <button type="button" class="rev-star-btn lit" data-star="2">★</button>
+            <button type="button" class="rev-star-btn lit" data-star="3">★</button>
+            <button type="button" class="rev-star-btn lit" data-star="4">★</button>
+            <button type="button" class="rev-star-btn lit" data-star="5">★</button>
+            <span id="revStarLbl" style="font-size:12px;font-weight:800;color:#fbbf24;margin-left:4px;">5 / 5</span>
+          </div>
+        </div>
+
+        <div class="rev-f2">
+          <select id="revRoleBadge" class="rev-sel" title="Kullanıcı Rolü">
+            <option value="academic">Akademisyen</option>
+            <option value="expert" selected>Odyolog / Klinik Uzmanı</option>
+            <option value="student">Odyoloji Öğrencisi</option>
+            <option value="parent">Veli / Danışan Yakını</option>
+          </select>
+          <input id="revTitle" class="rev-inp" placeholder="Ünvan (örn. Dr. Öğr. Üyesi / Uzm. Ody.) *" />
+        </div>
+
+        <input id="revName" class="rev-inp" placeholder="Ad Soyad *" />
+
+        <div class="rev-f2">
+          <input id="revInst" class="rev-inp" placeholder="Üniversite / Kurum / Klinik *" />
+          <input id="revCity" class="rev-inp" placeholder="Şehir / Yer (örn. Ankara) *" />
+        </div>
+
+        <textarea id="revText" class="rev-ta" placeholder="Sudeloji cihazları, K1 çocuk stüdyosu veya eğitim deneyiminiz hakkında değerlendirmenizi yazın (en az 12 karakter)..."></textarea>
+
+        <label class="rev-consent">
+          <input id="revConsent" type="checkbox" style="margin-top:2px;" />
+          <span><strong>Açık Yayın Onayı:</strong> Adım, ünvanım, kurum/üniversite, şehir, tarih ve yorumumun Sudeloji'de herkese açık yayınlanmasını onaylıyorum. Onayım <strong>zaman ve HES cihaz damgasıyla</strong> kaydedilecektir (dilediğimde yayından kaldırabilirim).</span>
+        </label>
+
+        <button type="button" id="revSubmitBtn" class="rev-submit">✓ HES &amp; Zaman Damgalı Olarak Yayınla</button>
+        <div id="revMsg" style="font-size:11px;min-height:15px;"></div>
+      </section>
+
+      <!-- Sag: Herkese Acik Yorum Duvari -->
+      <section class="rev-panel" style="display:none;">
+        <div class="rev-wall-head">
+          <div class="rev-kpi-strip">
+            <span class="rev-avg-box" id="revAvgBox">— ★</span>
+            <div>
+              <div style="font-size:13.5px;font-weight:800;">Herkese Açık Onaylı Değerlendirmeler</div>
+              <div id="revCountLbl" style="font-size:10.8px;color:var(--muted);">Yükleniyor...</div>
+            </div>
+          </div>
+          <div class="rev-filter-row" id="revFilters">
+            <button type="button" class="rev-fpill active" data-rf="all">Tümü</button>
+            <button type="button" class="rev-fpill" data-rf="academic">🎓 Akademisyen</button>
+            <button type="button" class="rev-fpill" data-rf="expert">🩺 Odyolog</button>
+            <button type="button" class="rev-fpill" data-rf="student">📚 Öğrenci</button>
+            <button type="button" class="rev-fpill" id="revRoadmapToggleBtn" style="border-color:rgba(168,85,247,0.55);color:#d8b4fe;">🗳️ Fikir &amp; Oylama</button>
+            <a class="rev-fpill active" href="/yorumlar/yaz" style="text-decoration:none;border-color:#38bdf8;">+ ⭐ Yorum Bırak</a>
+          </div>
+        </div>
+
+        <div id="revList" class="rev-list"></div>
+
+        <!-- Odyolog Fikir & Ozellik Oylama Panosu (HES basina 1 oy) -->
+        <div id="revRoadmapPane" style="display:none;flex:1;min-height:0;flex-direction:column;gap:8px;overflow:hidden;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;padding:8px;border-radius:9px;border:1px solid rgba(168,85,247,0.34);background:rgba(168,85,247,0.08);flex-shrink:0;">
+            <input id="rmTitleIn" class="rev-inp" style="flex:1.5;min-width:170px;" placeholder="Yeni özellik fikrinizi yazın (örn. Pediatrik SISI Testi)..." />
+            <select id="rmCatSel" class="rev-inp" style="width:130px;">
+              <option value="Klinik Cihaz">Klinik Cihaz</option>
+              <option value="Pediatrik">Pediatrik</option>
+              <option value="Akustik Ar-Ge">Akustik Ar-Ge</option>
+              <option value="Üniversite">Üniversite</option>
+            </select>
+            <button type="button" id="rmProposeBtn" class="rev-fpill active" style="padding:6px 12px;border-radius:8px;">+ Fikir Ekle</button>
+          </div>
+          <div id="rmVoteList" class="rev-list" style="flex:1;"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/js/core/sud_edge_shell.js?v=v92"></script>
+  <script src="/static/js/core/sud_tactile_fx.js?v=v81"></script>
+  <script src="/static/js/core/sud_i18n_online.js?v=v95"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v92"></script>
+  <script>
+  (function () {
+    "use strict";
+    let rating = 5;
+    let roleFilter = "all";
+    const ROLE_NAMES = {
+      academic: "🎓 Kurucu Akademisyen",
+      expert: "🩺 Doğrulanmış Odyolog",
+      student: "📚 Öncü Odyoloji Öğrencisi",
+      parent: "👨‍👩‍👧 Veli / Aile",
+    };
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    document.querySelectorAll("#revStars [data-star]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        rating = Number(btn.dataset.star);
+        document.querySelectorAll("#revStars [data-star]").forEach((b) => {
+          b.classList.toggle("lit", Number(b.dataset.star) <= rating);
+        });
+        document.getElementById("revStarLbl").textContent = `${rating} / 5`;
+      });
+    });
+
+    document.querySelectorAll("#revFilters [data-rf]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        roleFilter = btn.dataset.rf;
+        document.querySelectorAll("#revFilters .rev-fpill").forEach((x) => x.classList.toggle("active", x === btn));
+        document.getElementById("revList").style.display = "flex";
+        document.getElementById("revRoadmapPane").style.display = "none";
+        loadReviews();
+      });
+    });
+
+    async function loadRoadmapVotes() {
+      const listEl = document.getElementById("rmVoteList");
+      try {
+        const r = await fetch("/api/roadmap/votes", { cache: "no-store" });
+        const d = await r.json();
+        const items = d.items || [];
+        listEl.innerHTML = items.map((it) => `
+          <article class="rev-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <div style="min-width:0;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="rev-role-tag" style="background:rgba(168,85,247,0.18);color:#e9d5ff;">${esc(it.category)}</span>
+                <strong style="font-size:12.5px;">${esc(it.title)}</strong>
+              </div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px;">${esc(it.description || "Odyoloji topluluğu önerisi · " + it.proposer_name)}</div>
+            </div>
+            <button type="button" data-vote-id="${it.id}" style="flex-shrink:0;padding:7px 12px;border-radius:9px;border:1px solid ${it.voted_by_me ? "#10b981" : "#38bdf8"};background:${it.voted_by_me ? "rgba(16,185,129,0.22)" : "rgba(14,165,233,0.14)"};color:${it.voted_by_me ? "#6ee7b7" : "#7dd3fc"};font-weight:800;font-size:11.5px;cursor:pointer;">
+              ${it.voted_by_me ? "✓ Oylandı" : "👍 Oy Ver"} (${it.votes})
+            </button>
+          </article>
+        `).join("");
+        listEl.querySelectorAll("[data-vote-id]").forEach((b) => {
+          b.addEventListener("click", async () => {
+            await fetch("/api/roadmap/vote", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ proposal_id: Number(b.dataset.voteId) }),
+            });
+            loadRoadmapVotes();
+          });
+        });
+      } catch {
+        listEl.innerHTML = `<div style="padding:16px;color:#fb7185;">Oylama panosu yüklenemedi.</div>`;
+      }
+    }
+
+    document.getElementById("revRoadmapToggleBtn")?.addEventListener("click", (e) => {
+      document.querySelectorAll("#revFilters .rev-fpill").forEach((x) => x.classList.toggle("active", x === e.currentTarget));
+      document.getElementById("revList").style.display = "none";
+      document.getElementById("revRoadmapPane").style.display = "flex";
+      loadRoadmapVotes();
+    });
+
+    document.getElementById("rmProposeBtn")?.addEventListener("click", async () => {
+      const inp = document.getElementById("rmTitleIn");
+      const title = (inp.value || "").trim();
+      if (title.length < 5) return;
+      const r = await fetch("/api/roadmap/propose", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title,
+          category: document.getElementById("rmCatSel").value,
+          proposer_name: (document.getElementById("revName")?.value || "Odyoloji Kullanıcısı").trim(),
+        }),
+      });
+      if (r.ok) {
+        inp.value = "";
+        loadRoadmapVotes();
+      }
+    });
+
+    async function loadReviews() {
+      const listEl = document.getElementById("revList");
+      try {
+        const r = await fetch(`/api/public-reviews?role=${encodeURIComponent(roleFilter)}`, { cache: "no-store" });
+        const d = await r.json();
+        document.getElementById("revAvgBox").textContent = d.total_count ? `${d.avg_rating.toFixed(1)} ★` : "5.0 ★";
+        document.getElementById("revCountLbl").textContent =
+          `${d.total_count} onaylı değerlendirme · ${d.role_counts.academic} Akademisyen · ${d.role_counts.expert} Odyolog · ${d.role_counts.student} Öğrenci`;
+
+        if (!d.reviews || !d.reviews.length) {
+          listEl.innerHTML = `<div style="padding:28px;text-align:center;color:var(--muted);font-size:12px;">Bu kategoride henüz yayınlanmış değerlendirme yok. İlk kalıcı yorumu soldaki formdan HES &amp; zaman damgasıyla bırakabilirsiniz!</div>`;
+          return;
+        }
+        listEl.innerHTML = d.reviews.map((it) => {
+          const stars = "★".repeat(it.rating) + "☆".repeat(5 - it.rating);
+          const dateStr = (it.consent_ts_utc || "").slice(0, 10);
+          const rmBtn = it.is_own_device
+            ? `<button type="button" class="rev-withdraw-btn" data-wd="${it.id}">✕ Yayından Kaldır (KVKK)</button>`
+            : "";
+          return `
+            <article class="rev-card is-${esc(it.role_badge)}">
+              <div class="rev-card-top">
+                <div>
+                  <span class="rev-author">${esc(it.title_role)} ${esc(it.full_name)}</span>
+                  <div class="rev-meta">${esc(it.institution)} · ${esc(it.city)} · ${esc(dateStr)}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="color:#fbbf24;font-size:13px;letter-spacing:1px;">${stars}</span>
+                  <span class="rev-role-tag">${ROLE_NAMES[it.role_badge] || "Kullanıcı"}</span>
+                </div>
+              </div>
+              <div class="rev-txt">${esc(it.comment_text)}</div>
+              <div class="rev-stamp-row">
+                <span>✓ Açık Yayın Onayı · HES …${esc(it.hes_short)} · ${esc(it.consent_ts_utc)} · #${esc((it.consent_hash || "").slice(0, 10))}</span>
+                ${rmBtn}
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll("[data-wd]").forEach((b) => {
+          b.addEventListener("click", async () => {
+            const resp = await fetch(`/api/public-reviews/${b.dataset.wd}/withdraw`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: "{}",
+            });
+            if (resp.ok) loadReviews();
+          });
+        });
+      } catch {
+        listEl.innerHTML = `<div style="padding:16px;color:#fb7185;">Yorumlar yüklenemedi.</div>`;
+      }
+    }
+
+    document.getElementById("revSubmitBtn").addEventListener("click", async () => {
+      const msg = document.getElementById("revMsg");
+      msg.style.color = "#7dd3fc";
+      msg.textContent = "HES ve zaman damgası oluşturuluyor...";
+      try {
+        const r = await fetch("/api/public-reviews", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            rating,
+            role_badge: document.getElementById("revRoleBadge").value,
+            title_role: document.getElementById("revTitle").value.trim(),
+            full_name: document.getElementById("revName").value.trim(),
+            institution: document.getElementById("revInst").value.trim(),
+            city: document.getElementById("revCity").value.trim(),
+            comment_text: document.getElementById("revText").value.trim(),
+            public_consent: document.getElementById("revConsent").checked,
+          }),
+        });
+        const d = await r.json();
+        if (!r.ok) { msg.style.color = "#fb7185"; msg.textContent = d.error || "Gönderilemedi."; return; }
+        msg.style.color = "#4ade80";
+        msg.textContent = `Yayınlandı! HES Damga: #${d.consent_hash.slice(0, 12)} (${d.consent_ts_utc})`;
+        document.getElementById("revText").value = "";
+        document.getElementById("revConsent").checked = false;
+        loadReviews();
+      } catch {
+        msg.style.color = "#fb7185";
+        msg.textContent = "Sunucu bağlantı hatası.";
+      }
+    });
+
+    loadReviews();
+  })();
+  </script>
+</body>
+</html>

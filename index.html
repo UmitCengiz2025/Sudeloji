@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="tr" class="sud-noflow" data-theme="panel" data-owner="Ody. Ogr. Sude CENĞİZ & Umit Cengiz (Nextr-Sudeloji-2026)">
+<html lang="tr" data-sud-home="1" class="sud-noflow" data-theme="panel" data-owner="Ody. Ogr. Sude CENĞİZ & Umit Cengiz (Nextr-Sudeloji-2026)">
 <head>
   <script src="/static/js/core/sud_static_api_shim.js?v=v75"></script>
-  <script src="/static/js/core/sud_edge_guard.js?v=v60"></script>
+  <script src="/static/js/core/sud_edge_guard.js?v=v98"></script>
   <script src="/static/js/core/sud_opak_modal.js?v=v15"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,10 +11,12 @@
   <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
   <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v83" />
   <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v82" />
+  <link rel="stylesheet" href="/static/css/sud_mobile_responsive.css?v=v84" />
+  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v98" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
-      margin: 0; padding: 0; width: 100%; min-height: 100dvh; overflow-x: hidden;
+      margin: 0; padding: 0; width: 100%; min-height: 100dvh; overflow-x: clip;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background: var(--bg-rad); color: var(--ink);
       user-select: none; -webkit-user-select: none;
@@ -22,225 +24,145 @@
     img { -webkit-user-drag: none; user-drag: none; }
 
     .vitrin-shell {
-      height: 100dvh; min-height: 100dvh;
-      display: flex; flex-direction: column;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
     }
-    @media (max-width: 959px) { .vitrin-shell { height: auto; } }
-
     .vitrin-main {
-      max-width: 100%; width: 100%; margin: 0 auto;
-      padding: 6px 24px 12px;
-      display: flex; flex-direction: column; gap: 7px;
-      flex: 1 1 auto; min-height: 0;
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1 1 auto;
+      justify-content: space-between;
     }
 
     .identity-strip {
-      border-radius: 12px;
-      padding: 8px 14px;
+      border-radius: 14px;
+      padding: 12px 18px;
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 14px;
+      gap: 16px;
       align-items: center;
-      flex: 0 0 auto;
-    }
-    @media (max-width: 720px) {
-      .identity-strip { grid-template-columns: 1fr; }
     }
     .id-left {
-      display: flex; align-items: center; gap: 14px; min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
     }
     .id-brand-medallion {
-      flex: 0 0 72px;
-      width: 72px; height: 72px;
+      flex: 0 0 64px;
+      width: 64px; height: 64px;
       border-radius: 14px;
       padding: 6px;
       display: flex; align-items: center; justify-content: center;
-      background:
-        radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.22), rgba(15, 23, 42, 0.88) 72%);
+      background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.22), rgba(15, 23, 42, 0.88) 72%);
       border: 1.5px solid rgba(74, 168, 194, 0.52);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.36);
       text-decoration: none;
     }
-    .id-brand-medallion img {
-      width: 100%; height: 100%;
-      object-fit: contain; display: block;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
-    }
+    .id-brand-medallion img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .id-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
     .id-eyebrow {
-      display: inline-flex; align-items: center; gap: 7px;
-      font-size: 10.5px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.65px; text-transform: uppercase;
       color: var(--copper);
     }
-    .id-title { margin: 0; font-size: clamp(16px, 1.45vw, 19px); font-weight: 700; line-height: 1.18; }
-    .id-sub { margin: 0; font-size: 12px; color: var(--muted); }
-
-    /* Kartlar uzerinde lazer/metalik oyma Sudeloji koklea deseni */
-    .device-rack .dev-btn {
-      position: relative;
-      overflow: hidden;
+    .id-title {
+      margin: 0;
+      font-size: clamp(18px, 1.5vw, 23px);
+      font-weight: 700;
+      line-height: 1.2;
     }
-    .device-rack .dev-btn::after {
-      content: "";
-      position: absolute;
-      right: 10px;
-      bottom: 8px;
-      width: 76px;
-      height: 76px;
-      background: url("/static/img/sudeloji_koklea.svg?v=logo9") center / contain no-repeat;
-      opacity: 0.11;
-      pointer-events: none;
-      filter: grayscale(100%) brightness(1.35) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.22)) drop-shadow(0 -1px 1px rgba(0, 0, 0, 0.72));
-      transition: opacity 0.18s ease, transform 0.22s ease;
-    }
-    .device-rack .dev-btn:hover::after {
-      opacity: 0.19;
-      transform: scale(1.04);
-    }
-    [data-theme="light"] .device-rack .dev-btn::after,
-    [data-theme="pastel"] .device-rack .dev-btn::after,
-    [data-theme="metallic"] .device-rack .dev-btn::after {
-      opacity: 0.09;
-      filter: grayscale(100%) brightness(0.45) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.85));
-    }
-    .device-rack .dev-btn > * {
-      position: relative;
-      z-index: 1;
+    .id-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
     }
 
     .id-student-link {
       text-decoration: none; color: inherit;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .id-student-link:hover {
-      border-color: var(--dev-hover-border) !important;
-      transform: translateY(-1px);
-    }
+    .id-student-link:hover { border-color: var(--dev-hover-border) !important; transform: translateY(-1px); }
     .id-avatar-fallback {
-      width: 100%; height: 100%;
-      display: none; align-items: center; justify-content: center;
-      font-size: 22px; font-weight: 700; color: #fff;
+      width: 100%; height: 100%; display: none; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 700; color: #fff;
       background: linear-gradient(135deg, var(--baskent-red), var(--teal));
     }
 
-    .rack-head {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 0 2px; flex: 0 0 auto;
-      font-size: 10.5px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .device-rack {
+    /* SADE 6 ANA PORTAL KARTI (3x2 PC, 2x3 Tablet, 1x6 / 2x3 Mobil) */
+    .v3-home-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-template-rows: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
       flex: 1 1 auto;
-      min-height: 0;
+      align-content: center;
     }
-    @media (max-width: 1020px) { .device-rack { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; } }
-    @media (max-width: 720px)  { .device-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 460px)  { .device-rack { grid-template-columns: 1fr; } }
+    .v3-home-grid .dev-btn {
+      position: relative;
+      overflow: hidden;
+      min-height: 148px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      justify-content: space-between;
+    }
+    .v3-home-grid .dev-btn::after {
+      content: "";
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      width: 82px;
+      height: 82px;
+      background: url("/static/img/sudeloji_koklea.svg?v=logo9") center / contain no-repeat;
+      opacity: 0.11;
+      pointer-events: none;
+      filter: grayscale(100%) brightness(1.35);
+      transition: opacity 0.18s ease, transform 0.22s ease;
+    }
+    .v3-home-grid .dev-btn:hover::after { opacity: 0.19; transform: scale(1.05); }
+    [data-theme="light"] .v3-home-grid .dev-btn::after,
+    [data-theme="pastel"] .v3-home-grid .dev-btn::after,
+    [data-theme="metallic"] .v3-home-grid .dev-btn::after {
+      opacity: 0.09; filter: grayscale(100%) brightness(0.45);
+    }
+    .v3-home-grid .dev-code { font-size: 10.5px; }
+    .v3-home-grid .dev-name { font-size: clamp(16px, 1.25vw, 19px); font-weight: 800; margin-top: 8px; }
+    .v3-home-grid .dev-sub { font-size: 12.2px; line-height: 1.42; margin-top: 6px; }
 
     .legal-strip {
-      margin-top: 2px; flex: 0 0 auto;
-      background: rgba(212, 146, 56, 0.10);
-      border: 1px solid rgba(212, 146, 56, 0.42);
-      border-radius: 9px; padding: 6px 12px;
-      font-size: 11px; line-height: 1.32; color: var(--ink);
+      background: rgba(212, 146, 56, 0.08);
+      border: 1px solid rgba(212, 146, 56, 0.34);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 11px;
+      line-height: 1.38;
+      color: var(--ink);
     }
     .legal-strip strong { color: #eab668; }
     [data-theme="light"] .legal-strip strong,
     [data-theme="metallic"] .legal-strip strong { color: #8c5508; }
 
-    .id-left {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      grid-template-areas:
-        "logo eyebrow"
-        "logo title"
-        "logo sub";
-      align-items: center;
-      column-gap: 14px;
-      row-gap: 3px;
-      min-width: 0;
+    @media (max-width: 1060px) {
+      .v3-home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .vitrin-main { padding: 12px 16px 18px; }
     }
-    .id-brand-medallion { grid-area: logo; }
-    .id-eyebrow { grid-area: eyebrow; }
-    .id-title { grid-area: title; text-wrap: balance; font-size: clamp(17px, 0.8vw + 13px, 23px); }
-    .id-sub { grid-area: sub; text-wrap: pretty; font-size: clamp(11.8px, 0.25vw + 10.6px, 13.4px); line-height: 1.45; }
-
-    /* Anasayfa hizli aksiyon butonlari: masaustunde ve mobilde guclu, net, degerli gorunum */
-    .vitrin-quick-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 2px;
-    }
-    .vitrin-act-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 36px;
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-size: clamp(12px, 0.28vw + 11px, 13.5px);
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      text-decoration: none;
-      text-transform: none;
-      cursor: pointer;
-      transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
-    .vitrin-act-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
-    .vitrin-act-btn.is-install { color: #ecfdf5; border: 1.5px solid #10b981; background: linear-gradient(180deg, #059669, #047857); }
-    .vitrin-act-btn.is-tanitim { color: #e0f2fe; border: 1.5px solid #38bdf8; background: linear-gradient(180deg, #0284c7, #0369a1); }
-    .vitrin-act-btn.is-lisans  { color: #dcfce7; border: 1.5px solid #22c55e; background: linear-gradient(180deg, #15803d, #166534); }
-    .vitrin-act-btn.is-yorum   { color: #fef3c7; border: 1.5px solid #f59e0b; background: linear-gradient(180deg, #b45309, #92400e); }
-    .vitrin-act-btn.is-akad    { color: #ede9fe; border: 1.5px solid #a78bfa; background: linear-gradient(180deg, #6d28d9, #5b21b6); }
-
-    .chassis-engrave {
-      flex: 0 0 auto; border-radius: 9px; padding: 5px 14px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-      font-family: ui-monospace, Consolas, monospace; font-size: 10px; letter-spacing: 0.45px;
-      color: var(--muted);
+    @media (max-width: 720px) {
+      .identity-strip { grid-template-columns: 1fr; padding: 10px 12px; gap: 10px; }
+      .v3-home-grid { grid-template-columns: 1fr; gap: 10px; }
+      .v3-home-grid .dev-btn { min-height: 104px; padding: 14px 15px; }
     }
   </style>
 </head>
 <body data-owner-name="Ody. Öğr. Sude CENĞİZ"
       data-owner-no="22395057"
       data-owner-term="2026–2027 Akademik Dönemi"
-      data-page-brief="Ana Sayfa (Vitrin)">
+      data-page-brief="Odyoloji Cihaz &amp; Rehabilitasyon Konsolu">
   <div class="vitrin-shell">
-    <header class="sud-portal-header console-chassis-surface" id="sudPortalHeaderV50">
-  <div class="sud-portal-inner">
-    <a class="sud-portal-brand" href="/" title="Sudeloji Ana Sayfa">
-      <span class="sud-portal-logo-box" aria-hidden="true">
-        <img src="/static/img/logo_sudeloji.png?v=logo9" alt="Sudeloji" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/static/img/sudeloji_koklea.svg?v=logo9';}" />
-      </span>
-      <span class="sud-portal-titles">
-        <span class="sud-portal-name">Sudeloji</span>
-        <span class="sud-portal-sub">İşitsel Rehabilitasyon &amp; Klinik Odyoloji Platformu</span>
-      </span>
-    </a>
-    <nav class="sud-portal-nav" aria-label="Hızlı Gezinme">
-      <a class="sud-btn is-teal" href="/konsol?mod=ac40&amp;dev=ac40">AC40 Konsol</a>
-      <a class="sud-btn" href="/konsol?mod=k1">K1 Stüdyo</a>
-      <a class="sud-btn" href="/kalibrasyon">Kalibrasyon</a>
-      <a class="sud-btn" href="/frekanslar">Frekanslar</a>
-      <a class="sud-btn" href="/gelisim">Gelişim</a>
-      <a class="sud-btn" href="/ayarlar">Ayarlar</a>
-      <button type="button" class="sud-btn" data-sud-cycle-theme>Tema</button>
-      <button type="button" class="sud-btn" data-sud-f11>F11</button>
-    </nav>
-  </div>
-</header>
-
-    
-
     <main class="vitrin-main">
       <section class="identity-strip flat-surface">
         <div class="id-left">
@@ -248,13 +170,13 @@
             <img src="/static/img/logo_sudeloji.png?v=logo9" alt="Sudeloji Logo"
                  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/static/img/sudeloji_koklea.svg?v=logo9';}" />
           </a>
-          <div class="id-eyebrow">
-            <span>Sudeloji · Akademik &amp; Klinik Odyoloji Platformu · Yerel KVKK</span>
+          <div class="id-copy">
+            <div class="id-eyebrow">Sudeloji · Akademik &amp; Klinik Odyoloji Platformu</div>
+            <h1 class="id-title">Odyoloji Cihaz Simülasyon &amp; Rehabilitasyon Konsolu</h1>
+            <p class="id-sub">Her bölüm kendi özel ekranında, sade ve dikkati dağıtmayan medikal cihaz düzeninde çalışır.</p>
           </div>
-          <h1 class="id-title">Odyoloji Cihaz Simülasyon &amp; Rehabilitasyon Konsolu</h1>
-          <p class="id-sub">Klinik odyoloji cihaz simülatörleri, pediatrik/yetişkin işitsel rehabilitasyon ve akustik Ar-Ge modülleri.</p>
         </div>
-        <a class="id-student-link sud-student-card-v39" href="/profil" title="Öğrenci profil sayfasını ve büyük fotoğrafı aç">
+        <a class="id-student-link sud-student-card-v39" href="/profil" title="Öğrenci profil sayfasını aç">
           <div class="sud-sc-meta">
             <span class="sud-sc-kicker">Stajyer Odyolog</span>
             <div class="sud-sc-name">Ody. Öğr. Sude CENĞİZ</div>
@@ -270,108 +192,56 @@
         </a>
       </section>
 
-      <div class="rack-head">
-        <span>Medikal Cihaz Simülasyonları, Rehabilitasyon Üniteleri &amp; Akademik Modüller</span>
-        <div class="vitrin-quick-actions">
-          <button type="button" data-sud-install-btn="1" id="vitrinInstallBtn" class="vitrin-act-btn is-install">📲 Uygulama İndir / Kur</button>
-          <a href="/tanitim" class="vitrin-act-btn is-tanitim">✨ Platform Tanıtımı</a>
-          <a href="/lisans" class="vitrin-act-btn is-lisans">💳 Lisans &amp; Fiyat</a>
-          <a href="/yorumlar" class="vitrin-act-btn is-yorum">⭐ Yorumlar</a>
-          <a href="/akademisyen" class="vitrin-act-btn is-akad">🎓 Akademisyen &amp; OSCE</a>
-        </div>
-      </div>
-
-      <section class="device-rack" aria-label="Sudeloji Cihaz ve Modül Kartları">
-        <!-- Satir 1: Klinik Is Akisi Baslangici (Oda -> K1 -> AC40 -> Ling 6) -->
-        <a class="dev-btn" href="/konsol?mod=setup">
-          <div class="dev-top"><span class="dev-code">01 · SYS-01</span><span class="dev-led"></span></div>
-          <div class="dev-name">Vaka &amp; Çift Ekran Odası</div>
-          <div class="dev-sub">KVKK Anonim Kod &amp; QR Kiosk</div>
+      <section class="v3-home-grid" aria-label="Sudeloji Ana Modüller">
+        <a class="dev-btn" href="/cihaz">
+          <div class="dev-top"><span class="dev-code">01 · KLİNİK CİHAZLAR</span><span class="dev-led teal"></span></div>
+          <div class="dev-name">Klinik Cihaz Simülatörleri</div>
+          <div class="dev-sub">15 klinik ünite: AC40, Konuşma, Ling 6, Vokoder, RT60, Hood, RGDT, SNR-50, Tinnitus, Timpanometri, OAE, ABR, Vestibüler, SISI ve HIT</div>
         </a>
 
-        <a class="dev-btn is-copper" href="/konsol?mod=k1">
-          <div class="dev-top"><span class="dev-code">02 · SYS-K1</span><span class="dev-led copper"></span></div>
-          <div class="dev-name">İşitsel Oyun Stüdyosu</div>
-          <div class="dev-sub">75 Ses · 6 Oyun · 4 Sembol Tarzı</div>
+        <a class="dev-btn is-copper" href="/studyo">
+          <div class="dev-top"><span class="dev-code">02 · OYUN STÜDYOSU</span><span class="dev-led copper"></span></div>
+          <div class="dev-name">K1 İşitsel Oyun Stüdyosu</div>
+          <div class="dev-sub">6 pediatrik işitsel oyun, 3B hologram kartlar, Aile Sesi kaydı ve DSP kontrolü</div>
         </a>
 
-        <a class="dev-btn" href="/konsol?mod=ac40&dev=ac40">
-          <div class="dev-top"><span class="dev-code">03 · SYS-AC40</span><span class="dev-led teal"></span></div>
-          <div class="dev-name">Klinik AC40 Odyometre</div>
-          <div class="dev-sub">Saf Ses &amp; Konuşma Odyometresi</div>
+        <a class="dev-btn" href="/oda">
+          <div class="dev-top"><span class="dev-code">03 · ÇİFT EKRAN &amp; QR</span><span class="dev-led"></span></div>
+          <div class="dev-name">Vaka &amp; Çocuk Tablet Odası</div>
+          <div class="dev-sub">KVKK anonim vaka oturumu, SPL bekçisi ve tablet QR kiosk eşleştirme</div>
         </a>
 
-        <a class="dev-btn" href="/konsol?mod=ling6&dev=ling6">
-          <div class="dev-top"><span class="dev-code">04 · SYS-LNG6</span><span class="dev-led"></span></div>
-          <div class="dev-name">Ling 6 Ses Üreteci</div>
-          <div class="dev-sub">Altı Ses Algı Doğrulaması</div>
+        <a class="dev-btn is-baskent" href="/akademi">
+          <div class="dev-top"><span class="dev-code">04 · AKADEMİ &amp; AR-GE</span><span class="dev-led red"></span></div>
+          <div class="dev-name">Akademi, OSCE &amp; Ar-Ge</div>
+          <div class="dev-sub">Öğrenci arşivi, OSCE pratik sınav, REM Mercek, BEP analizi, ODY372 &amp; Pasif Akustik</div>
         </a>
 
-        <!-- Satir 2: Ileri Klinik Cihaz Simulatorleri (K2 Sirasi) -->
-        <a class="dev-btn" href="/konsol?mod=vocoder&dev=vocoder">
-          <div class="dev-top"><span class="dev-code">05 · SYS-VOC</span><span class="dev-led teal"></span></div>
-          <div class="dev-name">CI Vokoder Simülatörü</div>
-          <div class="dev-sub">Çok Kanallı Koklear İmplant</div>
+        <a class="dev-btn" href="/kalibrasyon">
+          <div class="dev-top"><span class="dev-code">05 · KALİBRASYON</span><span class="dev-led teal"></span></div>
+          <div class="dev-name">Kalibrasyon &amp; Vaka Gelişim</div>
+          <div class="dev-sub">Ortam dBA ölçer, RETSPL transdüser kilidi, 11 frekans matrisi ve gelişim raporları</div>
         </a>
 
-        <a class="dev-btn" href="/konsol?mod=rt60&dev=rt60">
-          <div class="dev-top"><span class="dev-code">06 · SYS-RT60</span><span class="dev-led"></span></div>
-          <div class="dev-name">RT60 Akustik Ölçer</div>
-          <div class="dev-sub">Oda Yankılanma &amp; SPL Analizi</div>
-        </a>
-
-        <a class="dev-btn" href="/konsol?mod=hood&dev=hood">
-          <div class="dev-top"><span class="dev-code">07 · SYS-HOOD</span><span class="dev-led teal"></span></div>
-          <div class="dev-name">Hood Maskeleme Ünitesi</div>
-          <div class="dev-sub">Klinik Plato &amp; Maske Simülatörü</div>
-        </a>
-
-        <a class="dev-btn" href="/konsol?mod=rgdt&dev=rgdt">
-          <div class="dev-top"><span class="dev-code">08 · SYS-RGDT</span><span class="dev-led"></span></div>
-          <div class="dev-name">RGDT Boşluk Algı Testi</div>
-          <div class="dev-sub">İşitsel Zamansal Çözünürlük</div>
-        </a>
-
-        <!-- Satir 3: Ar-Ge, Akademik Analiz & Ders Sunumlari -->
-        <a class="dev-btn is-copper" href="/konsol?mod=k4">
-          <div class="dev-top"><span class="dev-code">09 · SYS-K4</span><span class="dev-led copper"></span></div>
-          <div class="dev-name">REM &amp; Kulak İçi Ölçüm</div>
-          <div class="dev-sub">Gerçek Kulak Akustik Ar-Ge</div>
-        </a>
-
-        <a class="dev-btn" href="/konsol?mod=k5">
-          <div class="dev-top"><span class="dev-code">10 · SYS-K5</span><span class="dev-led teal"></span></div>
-          <div class="dev-name">Akademik Analiz &amp; BEP</div>
-          <div class="dev-sub">Konfüzyon Matrisi &amp; SPSS CSV</div>
-        </a>
-
-        <a class="dev-btn is-baskent" href="/sunum/ody372">
-          <div class="dev-top"><span class="dev-code">11 · ODY372</span><span class="dev-led red"></span></div>
-          <div class="dev-name">ODY372 Ders Sunumu</div>
-          <div class="dev-sub">Başkent Üniv. Araştırma Önerisi</div>
-        </a>
-
-        <a class="dev-btn is-copper" href="/sunum/pasif-akustik">
-          <div class="dev-top"><span class="dev-code">12 · AR-GE</span><span class="dev-led copper"></span></div>
-          <div class="dev-name">Pasif Akustik Mercek</div>
-          <div class="dev-sub">Helmholtz &amp; Horn Simülatörü</div>
+        <a class="dev-btn is-copper" href="/sistem">
+          <div class="dev-top"><span class="dev-code">06 · SİSTEM &amp; PLATFORM</span><span class="dev-led copper"></span></div>
+          <div class="dev-name">Ayarlar, Lisans &amp; Platform</div>
+          <div class="dev-sub">Site &amp; ses ayarları, lisans paketleri, platform tanıtımı, yorumlar, yasal ve admin</div>
         </a>
       </section>
 
       <section class="legal-strip">
-        <strong>Resmi Medikal & Tıbbi Feragatname:</strong>
-        Bu platform eğitim, akademik ödev sunumu ve rehabilitasyon destek prototipidir; medikal / tıbbi cihaz (MDR / CE) veya ANSI S3.6 / IEC 60645 klinik kalibrasyon sertifikasına sahip değildir ve tanı/cihaz programlama amacıyla kullanılamaz. Vaka verileri yalnızca yerel cihazda saklanır (KVKK).
+        <strong>Resmi Medikal &amp; Fikri Mülkiyet Bildirimi:</strong>
+        Bu platform eğitim, akademik ödev sunumu ve rehabilitasyon destek prototipidir; MDR/CE veya ANSI S3.6 / IEC 60645 tıbbi tanı cihazı yerine geçmez. Tüm yazılım, tasarım ve akustik Ar-Ge modülleri (TÜRKPATENT 2026/018596 dahil) FSEK &amp; patent/marka tescil süreci kapsamında kopya korumalıdır (<a href="/yasal" style="color:#38bdf8;font-weight:700;text-decoration:none;">Yasal &amp; Patent Merkezi →</a>).
       </section>
-
-      <footer class="flat-footer">
-        <span>SUDELOJİ · BAŞKENT ÜNİVERSİTESİ ODYOLOJİ · Ody. Öğr. Sude CENĞİZ · 2026</span>
-        <span>Üretici: Ümit CENGİZ &amp; Gemini NEON · © Tüm Hakları Saklıdır</span>
-      </footer>
     </main>
   </div>
 
-  <script src="/static/js/core/sud_edge_shell.js?v=v82"></script>
+  <script src="/static/js/core/sud_edge_shell.js?v=v98"></script>
   <script src="/static/js/core/sud_tactile_fx.js?v=v81"></script>
-  <script src="/static/js/core/sud_command_lcd.js?v=v84"></script>
+  <script src="/static/js/core/sud_i18n_online.js?v=v95"></script>
+  <script src="/static/js/core/sud_audio_watchdog.js?v=v98"></script>
+  <script src="/static/js/core/sud_maestro_coach.js?v=v98"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v98"></script>
 </body>
 </html>

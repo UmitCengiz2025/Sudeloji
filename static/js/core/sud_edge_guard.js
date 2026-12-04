@@ -2,6 +2,15 @@
 "use strict";
 if (global.__sudEdgeGuardV53) return;
 global.__sudEdgeGuardV53 = true;
+try {
+const cm = localStorage.getItem("sudeloji_card_motion_v1") === "on" ? "on" : "off";
+document.documentElement.dataset.cardMotion = cm;
+const fs = Number(localStorage.getItem("sudeloji_font_scale_v1") || "100");
+if (fs && fs !== 100) document.documentElement.style.fontSize = `${Math.max(90, Math.min(115, fs))}%`;
+if (localStorage.getItem("sudeloji_high_contrast_v1") === "1") {
+document.documentElement.dataset.highContrast = "1";
+}
+} catch {}
 const DRAWER_SEL = [
 ".sud-edge-unified",
 ".sud-v-drawer",

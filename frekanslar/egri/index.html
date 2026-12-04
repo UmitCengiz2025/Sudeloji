@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="tr" class="sud-noflow" data-theme="panel" data-owner="Ody. Ogr. Sude CENĞİZ & Umit Cengiz (Nextr-Sudeloji-2026)">
+<head>
+  <script src="/static/js/core/sud_static_api_shim.js?v=v75"></script>
+  <script id="sudDevPageFlag">document.documentElement.setAttribute("data-sud-device-page","1");</script>
+  <script src="/static/js/core/sud_edge_guard.js?v=v60"></script>
+  <script src="/static/js/core/sud_opak_modal.js?v=v15"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>11 Frekans Ofset &amp; RETSPL Matrisi — Sudeloji</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
+  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v83" />
+  <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v82" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100dvh; overflow-x: hidden;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-rad); color: var(--ink);
+    }
+    .frq-shell { min-height: 100%; flex: 1 1 auto; display: flex; flex-direction: column; overflow: visible; }
+    @media (max-width: 959px) { .frq-shell { height: auto; overflow: visible; } }
+
+    .frq-main {
+      max-width: 100%; width: 100%; margin: 0 auto;
+      padding: 4px 8px 12px;
+      display: flex; flex-direction: column; gap: 8px;
+      flex: 1 1 auto; min-height: 0; overflow: visible;
+    }
+
+    .bezel-top {
+      flex: 0 0 auto; border-radius: 10px; padding: 6px 13px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .bezel-id {
+      display: flex; align-items: center; gap: 8px;
+      font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; font-weight: 700; letter-spacing: 0.6px;
+    }
+    .bezel-led {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.9);
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .frq-grid {
+      flex: 1 1 auto; min-height: 0;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 11px; align-items: stretch;
+    }
+    @media (max-width: 960px) { .frq-grid { grid-template-columns: 1fr; } }
+
+    .frq-panel {
+      border-radius: 12px; padding: 10px 13px;
+      display: flex; flex-direction: column; gap: 8px; min-height: 0;
+    }
+    .panel-head {
+      flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18); padding-bottom: 5px;
+    }
+    .panel-head h2 { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--copper); text-transform: uppercase; letter-spacing: 0.4px; }
+
+    .tbl-wrap {
+      flex: 1 1 auto; min-height: 0; overflow-y: auto;
+      border: 1px solid var(--border); border-radius: 9px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 11.8px; }
+    th {
+      position: sticky; top: 0; background: var(--panel); color: var(--muted);
+      text-align: center; padding: 6px 5px; border-bottom: 1px solid var(--border);
+      font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.35px;
+    }
+    th:first-child, td:first-child { text-align: left; padding-left: 10px; font-weight: 700; }
+    td { padding: 4px 5px; text-align: center; border-bottom: 1px solid rgba(148, 163, 184, 0.14); }
+    .num-in {
+      width: 64px; padding: 3px 5px; text-align: center; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--oled-bg); color: var(--oled-val);
+      font-family: ui-monospace, Consolas, monospace; font-size: 11.8px; font-weight: 700;
+    }
+    .num-in.warn { border-color: #f59e0b; color: #f59e0b; }
+    .mini-play { padding: 2px 7px; font-size: 10.5px; }
+
+    .f-sel {
+      padding: 5px 9px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--panel); color: var(--ink);
+      font-family: inherit; font-size: 12px;
+    }
+    .screen-wrap {
+      flex: 1 1 auto; min-height: 190px;
+      background: var(--oled-bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px; box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.6);
+      display: flex; flex-direction: column;
+    }
+    .screen-wrap canvas { width: 100%; height: 100%; min-height: 180px; display: block; }
+
+    .kpi-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; flex: 0 0 auto; }
+    .kpi-cell {
+      background: var(--oled-bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 8px; text-align: center;
+    }
+    .kpi-cell span { display: block; font-size: 9.5px; color: #8da4bc; text-transform: uppercase; }
+    .kpi-cell strong { font-family: ui-monospace, Consolas, monospace; font-size: 14px; color: var(--oled-val); }
+
+    .audit-box {
+      flex: 0 0 auto; background: var(--panel); border: 1px solid var(--border);
+      border-left: 3px solid #38bdf8; border-radius: 8px;
+      padding: 7px 10px; font-size: 11.5px; line-height: 1.4;
+    }
+  </style>
+  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v92" />
+</head>
+<body data-owner-name="Ody. Öğr. Sude CENĞİZ"
+      data-owner-no="22395057"
+      data-owner-term="2026–2027 Akademik Dönemi"
+      data-active-topic="egri"
+      data-page-brief="Canlı Sağ / Sol Kalibrasyon Eğrisi">
+  <div class="frq-shell">
+    <header class="baskent-portal-header">
+      <div class="baskent-portal-inner">
+        <a class="portal-brand" href="/">
+          <div class="portal-diamond-logo" aria-hidden="true"><svg viewBox="0 0 120 98" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="60,2.8 117.2,49 60,95.2 2.8,49" fill="#FFFFFF"/>
+  <polygon points="60.0,5.8 85.3,26.2 77.4,32.5 66.2,23.5 60.0,48.0 53.8,23.5 42.6,32.5 34.7,26.2" fill="#CC0000"/>
+  <polygon points="113.5,49.0 88.2,69.4 80.4,63.0 91.6,54.0 61.2,49.0 91.6,44.0 80.4,35.0 88.2,28.6" fill="#CC0000"/>
+  <polygon points="60.0,92.2 34.7,71.8 42.6,65.5 53.8,74.5 60.0,50.0 66.2,74.5 77.4,65.5 85.3,71.8" fill="#CC0000"/>
+  <polygon points="6.5,49.0 31.8,28.6 39.6,35.0 28.4,44.0 58.8,49.0 28.4,54.0 39.6,63.0 31.8,69.4" fill="#CC0000"/>
+</svg></div>
+          <div class="portal-titles">
+            <div class="portal-uni-row">
+              <span class="portal-uni">BAŞKENT ÜNİVERSİTESİ</span>
+              <span class="portal-motto">bilim bizde toplanır bizden yayılır</span>
+            </div>
+            <span class="portal-faculty">Sağlık Bilimleri Fakültesi · Odyoloji Bölümü</span>
+          </div>
+        </a>
+        <div class="portal-right-group">
+          <a class="sud-pill-brand" href="/konsol">
+            <img src="/static/img/logo_sudeloji.png?v=logo9" alt="Sudeloji" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/static/img/sudeloji_koklea.svg?v=logo9';}" />
+            <span>Sudeloji</span>
+          </a>
+          <div class="portal-right-tag">11 Frekans Matrisi</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="frq-main">
+      <section class="bezel-top console-chassis-surface" style="display:none;">
+        <div class="bezel-id">
+          <span class="bezel-led"></span>
+          <span>SUDELOJİ CAL-11 · SAĞ / SOL 11 FREKANS OFSET &amp; RETSPL MATRİSİ (125 – 8000 Hz)</span>
+        </div>
+        <div class="btn-row">
+          <a class="sud-btn" href="/ayarlar">⚙ Ayarlar</a>
+          <a class="sud-btn is-copper" href="/kalibrasyon">🎚 Kalibrasyon Sihirbazı</a>
+          <a class="sud-btn is-teal" href="/konsol?mod=ac40&dev=ac40">AC40 Konsol</a>
+          <a class="sud-btn" href="/">Ana Sayfa</a>
+        </div>
+      </section>
+
+      <section class="frq-grid" style="grid-template-columns:1fr;">
+        <!-- SOL: 11 FREKANS TABLOSU -->
+        <article class="frq-panel flat-surface" style="display:none;">
+          <div class="panel-head">
+            <h2>Frekans Bazlı Sağ (R) &amp; Sol (L) Ofset Tablosu</h2>
+            <div class="btn-row">
+              <button type="button" class="sud-btn" id="btnShiftMinus">-1 dB Tümü</button>
+              <button type="button" class="sud-btn" id="btnShiftPlus">+1 dB Tümü</button>
+              <button type="button" class="sud-btn is-baskent" id="btnZeroAll">Sıfırla</button>
+              <button type="button" class="sud-btn is-baskent" id="btnStopToneTable" data-stop-tone>■ Sustur</button>
+              <button type="button" class="sud-btn is-teal" id="btnSaveMatrix">Kaydet &amp; Aktifleştir</button>
+              <a class="sud-btn is-copper" href="/frekanslar/egri" style="text-decoration:none;">📈 Kalibrasyon Eğrisi →</a>
+            </div>
+          </div>
+          <div class="tbl-wrap" style="">
+            <table>
+              <thead>
+                <tr>
+                  <th>Frekans</th>
+                  <th>RETSPL (dB SPL)</th>
+                  <th>Sağ (R) Ofset</th>
+                  <th>Sol (L) Ofset</th>
+                  <th>R–L Fark</th>
+                  <th>Test Tonu</th>
+                </tr>
+              </thead>
+              <tbody id="frqTbody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- SAG: CANLI R/L KALIBRASYON EGRISI & TRANSDUSER -->
+        <article class="frq-panel console-chassis-surface" style="">
+          <div class="panel-head">
+            <h2>Canlı Sağ / Sol Kalibrasyon Eğrisi</h2>
+            <div class="btn-row">
+              <select id="selTrans" class="f-sel">
+                <option value="custom_pc">Özel PC Kulaklığı</option>
+                <option value="tdh39">Telephonics TDH-39</option>
+                <option value="dd45">RadioEar DD45</option>
+                <option value="er3a">Etymotic ER-3A</option>
+                <option value="hda200">Sennheiser HDA-200</option>
+              </select>
+              <a class="sud-btn" href="/frekanslar" style="text-decoration:none;">← 11 Frekans Tablosu</a>
+            </div>
+          </div>
+
+          <div class="kpi-3">
+            <div class="kpi-cell"><span>Sağ (R) Ortalama</span><strong id="kAvgR">0.0 dB</strong></div>
+            <div class="kpi-cell"><span>Sol (L) Ortalama</span><strong id="kAvgL">0.0 dB</strong></div>
+            <div class="kpi-cell"><span>Maks R–L Fark</span><strong id="kMaxDiff">0.0 dB</strong></div>
+          </div>
+
+          <div class="screen-wrap">
+            <canvas id="frqCanvas"></canvas>
+          </div>
+
+          <div class="audit-box" id="frqAudit">
+            Kırmızı çizgi Sağ (R), mavi çizgi Sol (L) ofset eğrisidir. Kaydedilen değerler AC40 Odyometre ve K1 DSP çıkışlarına otomatik uygulanır.
+          </div>
+
+          <div class="btn-row" style="justify-content:space-between;">
+            <button type="button" class="sud-btn is-baskent" id="btnStopTone">■ Test Tonunu Sustur</button>
+            <a class="sud-btn is-copper" href="/kalibrasyon">← Kalibrasyon Sihirbazına Dön</a>
+          </div>
+        </article>
+      </section>
+
+      <footer class="flat-footer">
+        <span>SUDELOJİ CAL-11 · 11 FREKANS KALİBRASYON MATRİSİ · Ody. Öğr. Sude CENĞİZ</span>
+        <span>ANSI S3.6 / IEC 60318 Referans Yazılım Tablosu</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/static/js/core/sud_edge_shell.js?v=v92"></script>
+  <script>
+    (function () {
+      "use strict";
+      const CAL_KEY = "sudeloji_calibration_v1";
+      const FREQS = [125, 250, 500, 750, 1000, 1500, 2000, 3000, 4000, 6000, 8000];
+      const RETSPL_MAP = {
+        custom_pc: { 125: 45.0, 250: 25.5, 500: 11.5, 750: 8.0, 1000: 7.0, 1500: 6.5, 2000: 9.0, 3000: 10.0, 4000: 9.5, 6000: 15.5, 8000: 13.0 },
+        tdh39:     { 125: 45.0, 250: 25.5, 500: 11.5, 750: 8.0, 1000: 7.0, 1500: 6.5, 2000: 9.0, 3000: 10.0, 4000: 9.5, 6000: 15.5, 8000: 13.0 },
+        dd45:      { 125: 47.5, 250: 27.0, 500: 13.0, 750: 6.5, 1000: 6.0, 1500: 8.0, 2000: 8.0, 3000: 8.0, 4000: 9.0, 6000: 20.5, 8000: 12.0 },
+        er3a:      { 125: 26.0, 250: 14.0, 500: 5.5, 750: 2.0, 1000: 0.0, 1500: 2.0, 2000: 3.0, 3000: 3.5, 4000: 5.5, 6000: 2.0, 8000: 0.0 },
+        hda200:    { 125: 30.5, 250: 18.0, 500: 11.0, 750: 6.0, 1000: 5.5, 1500: 5.5, 2000: 4.5, 3000: 2.5, 4000: 9.5, 6000: 17.0, 8000: 17.5 },
+      };
+
+      let calState = {"ambient_dba": null, "clinical_ref_l": {"1000": 0.0, "125": 0.0, "1500": 0.0, "2000": 0.0, "250": 0.0, "3000": 0.0, "4000": 0.0, "500": 0.0, "6000": 0.0, "750": 0.0, "8000": 0.0}, "clinical_ref_r": {"1000": 0.0, "125": 0.0, "1500": 0.0, "2000": 0.0, "250": 0.0, "3000": 0.0, "4000": 0.0, "500": 0.0, "6000": 0.0, "750": 0.0, "8000": 0.0}, "method": "none", "mic_ref_offset_db": 0.0, "offsets_l": {"1000": 0.0, "125": 0.0, "1500": 0.0, "2000": 0.0, "250": 0.0, "3000": 0.0, "4000": 0.0, "500": 0.0, "6000": 0.0, "750": 0.0, "8000": 0.0}, "offsets_r": {"1000": 0.0, "125": 0.0, "1500": 0.0, "2000": 0.0, "250": 0.0, "3000": 0.0, "4000": 0.0, "500": 0.0, "6000": 0.0, "750": 0.0, "8000": 0.0}, "reference_note": "", "status": "kalibrasyonsuz", "transducer": "custom_pc", "transducer_label": "\u00d6zel PC Kulakl\u0131\u011f\u0131", "updated_utc": "", "windows_vol_pct": 50};
+      let actx = null, osc = null, gainNode = null, panNode = null;
+
+      function stopTone() {
+        if (osc) { try { osc.stop(); osc.disconnect(); } catch {} osc = null; }
+        if (gainNode) { try { gainNode.disconnect(); } catch {} gainNode = null; }
+        if (panNode) { try { panNode.disconnect(); } catch {} panNode = null; }
+      }
+
+      function playTestTone(freq, ear) {
+        stopTone();
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!actx) actx = new AC();
+        if (actx.state === "suspended") actx.resume().catch(() => {});
+        osc = actx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.value = Number(freq) || 1000;
+        const off = Number((ear === "L" ? calState.offsets_l : calState.offsets_r)[String(freq)] || 0);
+        const lin = Math.max(0.001, Math.min(0.45, Math.pow(10, (60 + off - 80) / 20)));
+        gainNode = actx.createGain();
+        gainNode.gain.setValueAtTime(0.0001, actx.currentTime);
+        gainNode.gain.linearRampToValueAtTime(lin, actx.currentTime + 0.025);
+        if (typeof actx.createStereoPanner === "function") {
+          panNode = actx.createStereoPanner();
+          panNode.pan.value = ear === "L" ? -1 : 1;
+          osc.connect(gainNode).connect(panNode).connect(actx.destination);
+        } else {
+          osc.connect(gainNode).connect(actx.destination);
+        }
+        osc.start();
+        setTimeout(stopTone, 950);
+      }
+
+      function drawCurve() {
+        const canvas = document.getElementById("frqCanvas");
+        const dpr = window.devicePixelRatio || 1;
+        const w = canvas.clientWidth || 460;
+        const h = canvas.clientHeight || 200;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const padL = 40, padR = 16, padT = 16, padB = 26;
+        const pw = w - padL - padR, ph = h - padT - padB;
+        const minDb = -20, maxDb = 20;
+        const xAt = (i) => padL + (i / (FREQS.length - 1)) * pw;
+        const yAt = (db) => padT + ((maxDb - Math.max(minDb, Math.min(maxDb, db))) / (maxDb - minDb)) * ph;
+
+        ctx.strokeStyle = "rgba(148,163,184,0.16)";
+        ctx.font = "10px ui-monospace, Consolas, monospace";
+        ctx.fillStyle = "#8aa0b8";
+        [-20, -10, 0, 10, 20].forEach((db) => {
+          const y = yAt(db);
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + pw, y); ctx.stroke();
+          ctx.fillText(`${db > 0 ? "+" : ""}${db}`, 4, y + 3);
+        });
+        ctx.strokeStyle = "rgba(255,255,255,0.34)";
+        ctx.beginPath(); ctx.moveTo(padL, yAt(0)); ctx.lineTo(padL + pw, yAt(0)); ctx.stroke();
+
+        FREQS.forEach((f, i) => {
+          const x = xAt(i);
+          ctx.strokeStyle = "rgba(148,163,184,0.12)";
+          ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + ph); ctx.stroke();
+          if (i % 2 === 0 || i === FREQS.length - 1) {
+            ctx.fillStyle = "#8aa0b8";
+            ctx.fillText(f >= 1000 ? `${f / 1000}k` : `${f}`, x - 10, h - 7);
+          }
+        });
+
+        const drawEar = (mapObj, color) => {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          FREQS.forEach((f, i) => {
+            const x = xAt(i), y = yAt(Number(mapObj[String(f)] || 0));
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+          ctx.fillStyle = color;
+          FREQS.forEach((f, i) => {
+            const x = xAt(i), y = yAt(Number(mapObj[String(f)] || 0));
+            ctx.beginPath(); ctx.arc(x, y, 3.6, 0, Math.PI * 2); ctx.fill();
+          });
+        };
+
+        drawEar(calState.offsets_r || {}, "#f87171");
+        drawEar(calState.offsets_l || {}, "#38bdf8");
+      }
+
+      function renderAll() {
+        const trans = document.getElementById("selTrans").value || "custom_pc";
+        const retspl = RETSPL_MAP[trans] || RETSPL_MAP.custom_pc;
+        const tbody = document.getElementById("frqTbody");
+        tbody.innerHTML = "";
+
+        let sumR = 0, sumL = 0, maxDiff = 0;
+        FREQS.forEach((f) => {
+          const k = String(f);
+          const rv = Number((calState.offsets_r || {})[k] || 0);
+          const lv = Number((calState.offsets_l || {})[k] || 0);
+          const diff = Math.abs(rv - lv);
+          sumR += rv; sumL += lv;
+          if (diff > maxDiff) maxDiff = diff;
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${f >= 1000 ? `${f / 1000} kHz` : `${f} Hz`}</td>
+            <td style="font-family:ui-monospace,Consolas,monospace; color:var(--muted);">${retspl[f].toFixed(1)}</td>
+            <td><input type="number" step="0.5" class="num-in ${Math.abs(rv) > 25 ? "warn" : ""}" data-ear="R" data-f="${k}" value="${rv.toFixed(1)}" /></td>
+            <td><input type="number" step="0.5" class="num-in ${Math.abs(lv) > 25 ? "warn" : ""}" data-ear="L" data-f="${k}" value="${lv.toFixed(1)}" /></td>
+            <td style="font-family:ui-monospace,Consolas,monospace; color:${diff >= 8 ? "#f59e0b" : "var(--muted)"};">${diff.toFixed(1)} dB</td>
+            <td>
+              <button type="button" class="sud-btn mini-play" data-pt="${k}" data-pe="R">R ▶</button>
+              <button type="button" class="sud-btn mini-play" data-pt="${k}" data-pe="L">L ▶</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        tbody.querySelectorAll(".num-in").forEach((inp) => {
+          inp.addEventListener("change", () => {
+            const v = Math.max(-40, Math.min(40, Number(inp.value) || 0));
+            const rounded = Math.round(v * 10) / 10;
+            if (inp.dataset.ear === "R") calState.offsets_r[inp.dataset.f] = rounded;
+            else calState.offsets_l[inp.dataset.f] = rounded;
+            renderAll();
+          });
+        });
+
+        tbody.querySelectorAll("[data-pt]").forEach((b) => {
+          b.addEventListener("click", () => playTestTone(Number(b.dataset.pt), b.dataset.pe));
+        });
+
+        const avgR = sumR / FREQS.length;
+        const avgL = sumL / FREQS.length;
+        document.getElementById("kAvgR").textContent = `${avgR > 0 ? "+" : ""}${avgR.toFixed(1)} dB`;
+        document.getElementById("kAvgL").textContent = `${avgL > 0 ? "+" : ""}${avgL.toFixed(1)} dB`;
+        document.getElementById("kMaxDiff").textContent = `${maxDiff.toFixed(1)} dB`;
+        document.getElementById("frqAudit").textContent = maxDiff >= 8
+          ? `Uyarı: Sağ ve Sol kulak arasında ${maxDiff.toFixed(1)} dB fark tespit edildi; kulaklık kablosu ve ped dengesini kontrol edin.`
+          : "Sağ (kırmızı) ve Sol (mavi) 11 frekans kalibrasyon eğrisi dengeli. Kaydettiğinizde AC40 ve K1 DSP çıkışları anında güncellenir.";
+
+        drawCurve();
+      }
+
+      function shiftAll(delta) {
+        FREQS.forEach((f) => {
+          const k = String(f);
+          calState.offsets_r[k] = Math.round(Math.max(-40, Math.min(40, Number(calState.offsets_r[k] || 0) + delta)) * 10) / 10;
+          calState.offsets_l[k] = Math.round(Math.max(-40, Math.min(40, Number(calState.offsets_l[k] || 0) + delta)) * 10) / 10;
+        });
+        renderAll();
+      }
+
+      document.getElementById("btnShiftPlus").addEventListener("click", () => shiftAll(1.0));
+      document.getElementById("btnShiftMinus").addEventListener("click", () => shiftAll(-1.0));
+      document.getElementById("btnStopTone")?.addEventListener("click", stopTone);
+      document.getElementById("btnStopToneTable")?.addEventListener("click", stopTone);
+      document.getElementById("selTrans").addEventListener("change", renderAll);
+
+      document.getElementById("btnZeroAll").addEventListener("click", async () => {
+        const yes = await window.SudOpakModal.confirm("Tüm 11 frekansın Sağ ve Sol ofsetleri 0.0 dB olarak sıfırlansın mı?", { title: "Matrisi Sıfırla", okText: "Sıfırla" });
+        if (!yes) return;
+        FREQS.forEach((f) => { calState.offsets_r[String(f)] = 0; calState.offsets_l[String(f)] = 0; });
+        calState.method = "none";
+        calState.status = "kalibrasyonsuz";
+        renderAll();
+      });
+
+      document.getElementById("btnSaveMatrix").addEventListener("click", async () => {
+        stopTone();
+        const sel = document.getElementById("selTrans");
+        calState.transducer = sel.value;
+        calState.transducer_label = sel.options[sel.selectedIndex]?.text || sel.value;
+        const anyVal = FREQS.some((f) => Math.abs(calState.offsets_r[String(f)] || 0) > 0.05 || Math.abs(calState.offsets_l[String(f)] || 0) > 0.05);
+        if (anyVal && (!calState.method || calState.method === "none")) {
+          calState.method = "slm_coupler";
+          calState.status = "slm_coupler";
+        }
+        const r = await fetch("/api/calibration", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(calState),
+        });
+        const d = await r.json();
+        if (r.ok && d.ok) {
+          calState = d.calibration;
+          localStorage.setItem(CAL_KEY, JSON.stringify(calState));
+          renderAll();
+          window.SudOpakModal.alert("11 frekanslı Sağ/Sol ofset matrisi kaydedildi ve AC40 / K1 DSP çıkışlarına aktarıldı.", { title: "Frekans Matrisi Kaydedildi", tone: "ok" });
+        }
+      });
+
+      document.getElementById("selTrans").value = calState.transducer || "custom_pc";
+      window.addEventListener("resize", drawCurve);
+      window.addEventListener("pagehide", stopTone);
+      renderAll();
+    })();
+  </script>
+  <script src="/static/js/core/sud_tactile_fx.js?v=v81"></script>
+  <script src="/static/js/core/sud_subpage_chassis.js?v=v84"></script>
+  <script src="/static/js/core/sud_i18n_online.js?v=v95"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v92"></script>
+</body>
+</html>

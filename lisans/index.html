@@ -163,11 +163,28 @@
       padding: 9px 14px; background: var(--panel); border-top: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
+    .lic-inline-4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 6px;
+      align-items: center;
+    }
+    .lic-inline-4 > * { min-width: 0; }
+    @media (max-width: 960px) {
+      .lic-inline-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .lic-inline-4 { grid-template-columns: 1fr; }
+    }
   </style>
+  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v92" />
 </head>
-<body data-page-brief="Sudeloji Lisans &amp; Fiyatlandırma">
+<body data-page-brief="Sudeloji Lisans &amp; Fiyatlandırma" data-active-topic="paketler">
   <div class="sud-dev-chassis">
     <main class="lic-shell">
+      
+
+      
       <section class="lic-hero">
         <div>
           <h1>Sudeloji Eğitim &amp; Klinik Simülasyon Yazılımı — Şeffaf Lisans Tarifesi</h1>
@@ -279,24 +296,22 @@
       <section class="lic-bottom-row">
         <div class="lic-legal-card">
           <strong>KVKK, HES &amp; Lisans Sınırı Beyanı:</strong>
-          Sunucularımızda <strong>yalnızca anonim HES lisans kimliği</strong>, paket durumu ve açık rızalı kullanıcı yorumları tutulur. Tüm hasta/danışan verileri, odyogramlar, ses kayıtları ve kasa verileri <strong>%100 yalnızca kendi cihazınızda</strong> kalır. Cihaz devri ve vaka aktarımı tamamen <strong>kullanıcının kendi yetki ve sorumluluğundadır</strong>. Faturalama <strong>Eğitim / SaaS Yazılım Lisansı</strong> kapsamında kesilir; ürün MDR/CE medikal / tıbbi tanı cihazı değildir.
+          Sunucularımızda <strong>yalnızca anonim HES lisans kimliği</strong>, paket durumu ve açık rızalı kullanıcı yorumları tutulur. Tüm hasta/danışan verileri, odyogramlar, ses kayıtları ve kasa verileri <strong>%100 yalnızca kendi cihazınızda</strong> kalır.
         </div>
-        <div class="lic-act-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span style="font-size:11px; font-weight:800;">🔑 Mevcut HES Lisans Anahtarını Etkinleştir</span>
-            <div style="display:flex;gap:5px;flex-wrap:wrap;">
-              <button type="button" id="openPaytrEinvBtn" class="lic-btn-sm" style="background:rgba(16,185,129,0.20);border-color:#34d399;font-size:10.3px;padding:3px 8px;">🧾 PayTR &amp; E-Fatura</button>
-              <button type="button" id="openUniProformaBtn" class="lic-btn-sm" style="background:rgba(168,85,247,0.18);border-color:#c084fc;font-size:10.3px;padding:3px 8px;">🏛️ Üniversite Kodu &amp; Proforma</button>
-              <a href="/yasal" class="lic-btn-sm" style="text-decoration:none;font-size:10.3px;padding:3px 8px;display:inline-flex;align-items:center;">⚖️ Yasal &amp; KVKK</a>
-            </div>
+        <div class="lic-act-card" style="display:flex;flex-direction:column;justify-content:center;gap:8px;">
+          <span style="font-size:11.5px; font-weight:800;">Diğer Lisans İşlemleri (Ayrı Sade Sayfalar)</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="/lisans/aktivasyon" class="lic-btn-sm" style="text-decoration:none;background:rgba(2,132,199,0.22);border-color:#38bdf8;">🔑 Anahtar Aktivasyonu &amp; Cihaz Devri →</a>
+            <a href="/lisans/proforma" class="lic-btn-sm" style="text-decoration:none;background:rgba(168,85,247,0.20);border-color:#c084fc;">🏛️ Üniversite Kodu &amp; Proforma PDF →</a>
+            <a href="/yasal" class="lic-btn-sm" style="text-decoration:none;">⚖️ Yasal &amp; KVKK</a>
           </div>
-          <div class="lic-act-row">
-            <input id="licTokenInput" class="lic-inp" placeholder="SUD-LIC-... lisans anahtarınızı yapıştırın" />
-            <button type="button" id="licActivateBtn" class="lic-btn-sm">Etkinleştir</button>
-          </div>
-          <div id="licActMsg" style="font-size:10.3px; color:var(--muted);">Lisans anahtarınız bu cihazın HES koduyla doğrulanır.</div>
         </div>
       </section>
+      
+
+      
+
+      
     </main>
   </div>
 
@@ -363,7 +378,7 @@
             <strong style="font-size:12px;color:#d8b4fe;">1. Üniversite Bölüm Kodu Kullan (Yıllık 50 Öğrenci Kotası)</strong>
             <span id="uniQuotaBadge" style="font-size:10.5px;font-family:ui-monospace,Consolas,monospace;color:#7dd3fc;">Kontenjan yükleniyor...</span>
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;">
+          <div class="lic-inline-4">
             <input id="uniCodeIn" class="lic-inp" value="UNI-BASKENT-2026" placeholder="Bölüm Kodu (UNI-BASKENT-2026)" />
             <input id="uniStuName" class="lic-inp" placeholder="Öğrenci Ad Soyad *" />
             <input id="uniStuEmail" class="lic-inp" type="email" placeholder="Üniversite E-posta (.edu.tr) *" />
@@ -395,7 +410,7 @@
         <!-- 3. Kurumsal Teklif PDF (Proforma) Olusturucu -->
         <div style="border:1px solid rgba(245,158,11,0.36);border-radius:10px;padding:10px;background:rgba(245,158,11,0.08);">
           <strong style="font-size:12px;color:#fcd34d;display:block;margin-bottom:6px;">4. 📄 Anında Kurumsal Teklif / Proforma PDF Oluşturucu (A4 Antetli)</strong>
-          <div style="display:grid;grid-template-columns:1.3fr 1fr 0.6fr auto;gap:6px;">
+          <div class="lic-inline-4">
             <input id="profInstIn" class="lic-inp" placeholder="Kurum / Üniversite Adı (Örn: Başkent Üniv. SBF)" />
             <select id="profPlanSel" class="lic-inp">
               <option value="university">Üniversite Lab (40–50 Koltuk · 95.000 ₺/yıl)</option>
@@ -411,7 +426,7 @@
         <!-- 5. Self-Servis HES Cihaz Devri (QR ile Yeni Cihaza Lisans Aktarimi) -->
         <div style="border:1px solid rgba(56,189,248,0.38);border-radius:10px;padding:10px;background:rgba(14,165,233,0.08);">
           <strong style="font-size:12px;color:#7dd3fc;display:block;margin-bottom:6px;">5. 🔄 Self-Servis HES Cihaz Devri (Eski Cihazdan Yeni Cihaza QR Aktarımı)</strong>
-          <div style="display:grid;grid-template-columns:1fr auto 1fr auto;gap:6px;align-items:center;">
+          <div class="lic-inline-4">
             <input id="xferTargetHesIn" class="lic-inp" placeholder="Hedef Yeni Cihaz HES (HES-SUD-XXXX-XXXX)" />
             <button type="button" id="xferInitBtn" class="lic-btn-sm" style="background:#0369a1;border-color:#7dd3fc;">📲 Devir Kodu Üret</button>
             <input id="xferCodeIn" class="lic-inp" placeholder="Gelen SUDXFER1-... Devir Kodu" />
@@ -511,9 +526,10 @@
     </div>
   </div>
 
-  <script src="/static/js/core/sud_edge_shell.js?v=v82"></script>
+  <script src="/static/js/core/sud_edge_shell.js?v=v92"></script>
   <script src="/static/js/core/sud_tactile_fx.js?v=v81"></script>
-  <script src="/static/js/core/sud_command_lcd.js?v=v84"></script>
+  <script src="/static/js/core/sud_i18n_online.js?v=v95"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v92"></script>
   <script>
   (function () {
     "use strict";
@@ -618,11 +634,11 @@
       }
     });
 
-    document.getElementById("licActivateBtn").addEventListener("click", async () => {
-      const tok = document.getElementById("licTokenInput").value.trim();
+    document.getElementById("licActivateBtn")?.addEventListener("click", async () => {
+      const tok = (document.getElementById("licTokenInput")?.value || "").trim();
       const out = document.getElementById("licActMsg");
-      if (!tok) { out.textContent = "Lütfen lisans anahtarınızı yapıştırın."; return; }
-      out.textContent = "Doğrulanıyor...";
+      if (!tok) { if (out) out.textContent = "Lütfen lisans anahtarınızı yapıştırın."; return; }
+      if (out) out.textContent = "Doğrulanıyor...";
       try {
         const r = await fetch("/api/license/activate", {
           method: "POST",
@@ -630,13 +646,12 @@
           body: JSON.stringify({ license_token: tok }),
         });
         const d = await r.json();
-        if (!r.ok) { out.style.color = "#fb7185"; out.textContent = d.error || "Geçersiz anahtar."; return; }
-        out.style.color = "#4ade80";
-        out.textContent = "Lisans etkinleştirildi! Durum: " + (d.status || "ACTIVE");
-        document.getElementById("licCurStat").textContent = String(d.status || "ACTIVE").toUpperCase();
+        if (!r.ok) { if (out) { out.style.color = "#fb7185"; out.textContent = d.error || "Geçersiz anahtar."; } return; }
+        if (out) { out.style.color = "#4ade80"; out.textContent = "Lisans etkinleştirildi! Durum: " + (d.status || "ACTIVE"); }
+        const stEl = document.getElementById("licCurStat");
+        if (stEl) stEl.textContent = String(d.status || "ACTIVE").toUpperCase();
       } catch {
-        out.style.color = "#fb7185";
-        out.textContent = "Doğrulama hatası.";
+        if (out) { out.style.color = "#fb7185"; out.textContent = "Doğrulama hatası."; }
       }
     });
     // Universite Bolum Kodu, Mezuniyet, Referans & Kurumsal Proforma PDF
@@ -650,17 +665,21 @@
         if (r1.ok) {
           const d1 = await r1.json();
           const bsk = (d1.codes || []).find((c) => c.code === "UNI-BASKENT-2026") || (d1.codes || [])[0];
-          if (bsk) {
-            document.getElementById("uniQuotaBadge").textContent = `${bsk.code}: ${bsk.remaining} / ${bsk.annual_quota} koltuk açık (${bsk.term_year})`;
+          const uq = document.getElementById("uniQuotaBadge");
+          if (bsk && uq) {
+            uq.textContent = `${bsk.code}: ${bsk.remaining} / ${bsk.annual_quota} koltuk açık (${bsk.term_year})`;
           }
         }
         if (r2.ok) {
           const d2 = await r2.json();
-          document.getElementById("refCodeVal").textContent = d2.referral_code || "REF-SUD";
-          document.getElementById("gradCodeVal").textContent = d2.graduation_code || "MEZUN40-SUD";
+          const rc = document.getElementById("refCodeVal");
+          const gc = document.getElementById("gradCodeVal");
+          if (rc) rc.textContent = d2.referral_code || "REF-SUD";
+          if (gc) gc.textContent = d2.graduation_code || "MEZUN40-SUD";
         }
       } catch {}
     }
+    if ((document.body.dataset.activeTopic || "") === "proforma") loadUniAndReferral();
 
     document.getElementById("openUniProformaBtn")?.addEventListener("click", () => {
       uniBd.classList.add("open");

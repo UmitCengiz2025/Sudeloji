@@ -46,7 +46,8 @@ a.style.setProperty("display", "none", "important");
 }
 function buildDeviceChassis() {
 const path = (global.location.pathname || "").replace(/\/+$/, "") || "/";
-const meta = PAGE_META[path];
+const metaKey = PAGE_META[path] ? path : Object.keys(PAGE_META).find((k) => path.startsWith(k + "/"));
+const meta = metaKey ? PAGE_META[metaKey] : null;
 if (!meta || document.getElementById("sudDevChassisV42")) return;
 document.documentElement.setAttribute("data-sud-device-page", "1");
 hideAllRedBannersAndDupButtons(document.body);
@@ -83,7 +84,7 @@ contentNodes[0].parentNode.insertBefore(shell, contentNodes[0]);
 contentNodes.forEach((node) => bodySlot.appendChild(node));
 hideAllRedBannersAndDupButtons(bodySlot);
 global.setTimeout(() => hideAllRedBannersAndDupButtons(bodySlot), 150);
-if (path === "/gelisim") {
+if (path === "/gelisim" || path.startsWith("/gelisim/")) {
 const syncGelisimEmptyBox = () => {
 const txtAll = bodySlot.textContent || "";
 const mOturum = txtAll.match(/(\d+)\s*Oturum/i);

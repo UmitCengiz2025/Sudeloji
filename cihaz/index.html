@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="tr" class="sud-noflow" data-theme="panel" data-owner="Ody. Ogr. Sude CENĞİZ & Umit Cengiz (Nextr-Sudeloji-2026)">
+<head>
+  <script src="/static/js/core/sud_static_api_shim.js?v=v75"></script>
+  <script src="/static/js/core/sud_edge_guard.js?v=v98"></script>
+  <script src="/static/js/core/sud_opak_modal.js?v=v15"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Sudeloji — Klinik Cihaz Simülatörleri</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
+  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v83" />
+  <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v82" />
+  <link rel="stylesheet" href="/static/css/sud_mobile_responsive.css?v=v84" />
+  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v98" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100dvh; overflow-x: hidden;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-rad); color: var(--ink);
+      user-select: none; -webkit-user-select: none;
+    }
+    .hub-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    html[data-sud-lcd="1"] .hub-shell {
+      padding-top: calc(var(--sud-lcd-h, 36px) + 18px);
+      padding-bottom: calc(var(--sud-bot-rail-h, 22px) + 8px);
+    }
+    .hub-main {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px 24px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1 1 auto;
+    }
+    .hub-hero {
+      border-radius: 13px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hub-hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .hub-code {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--copper);
+    }
+    .hub-title {
+      margin: 0;
+      font-size: clamp(18px, 1.8vw, 24px);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .hub-sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .hub-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hub-rack {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 12px;
+      flex: 1 1 auto;
+      align-content: start;
+    }
+    .hub-rack .dev-btn {
+      position: relative;
+      overflow: hidden;
+      min-height: 112px;
+      padding: 14px 16px;
+      justify-content: space-between;
+    }
+    .hub-rack .dev-btn::after {
+      content: "";
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      width: 72px;
+      height: 72px;
+      background: url("/static/img/sudeloji_koklea.svg?v=logo9") center / contain no-repeat;
+      opacity: 0.10;
+      pointer-events: none;
+      filter: grayscale(100%) brightness(1.35);
+      transition: opacity 0.18s ease, transform 0.22s ease;
+    }
+    .hub-rack .dev-btn:hover::after {
+      opacity: 0.18;
+      transform: scale(1.04);
+    }
+    [data-theme="light"] .hub-rack .dev-btn::after,
+    [data-theme="pastel"] .hub-rack .dev-btn::after,
+    [data-theme="metallic"] .hub-rack .dev-btn::after {
+      opacity: 0.08;
+      filter: grayscale(100%) brightness(0.45);
+    }
+    .hub-rack .dev-name {
+      font-size: 15px;
+      margin-top: 6px;
+    }
+    .hub-rack .dev-sub {
+      font-size: 12px;
+      line-height: 1.38;
+      margin-top: 4px;
+    }
+    @media (max-width: 720px) {
+      .hub-main { padding: 10px 12px 18px; }
+      .hub-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .hub-rack .dev-btn { min-height: 94px; padding: 10px 11px; }
+    }
+    @media (max-width: 460px) {
+      .hub-rack { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-owner-name="Ody. Öğr. Sude CENĞİZ"
+      data-owner-no="22395057"
+      data-owner-term="2026–2027 Akademik Dönemi"
+      data-page-brief="Klinik Cihaz Simülatörleri">
+  <div class="hub-shell">
+    <header class="sud-portal-header console-chassis-surface" id="sudPortalHeaderV50">
+      <div class="sud-portal-inner">
+        <a class="sud-portal-brand" href="/" title="Sudeloji Ana Sayfa">
+          <span class="sud-portal-logo-box" aria-hidden="true">
+            <img src="/static/img/logo_sudeloji.png?v=logo9" alt="Sudeloji" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/static/img/sudeloji_koklea.svg?v=logo9';}" />
+          </span>
+          <span class="sud-portal-titles">
+            <span class="sud-portal-name">Sudeloji</span>
+            <span class="sud-portal-sub">Klinik Cihaz Simülatörleri</span>
+          </span>
+        </a>
+        <nav class="sud-portal-nav" aria-label="Hızlı Gezinme">
+          <a class="sud-btn is-teal" href="/">← Ana Sayfa</a>
+          
+          <button type="button" class="sud-btn" data-sud-cycle-theme>Tema</button>
+          <button type="button" class="sud-btn" data-sud-f11>F11</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="hub-main">
+      <section class="hub-hero flat-surface">
+        <div class="hub-hero-copy">
+          <span class="hub-code">SUDELOJİ · K2 KLİNİK CİHAZLAR</span>
+          <h1 class="hub-title">Klinik Cihaz Simülatörleri</h1>
+          <p class="hub-sub">Çalıştırmak istediğiniz cihazı seçin; yalnızca seçili cihaz ve ilgili ses motoru yüklenir.</p>
+        </div>
+        <div class="hub-hero-actions">
+          <a class="sud-btn is-teal" href="/">← Ana Sayfa</a>
+        </div>
+      </section>
+
+      <section class="hub-rack" aria-label="Klinik Cihaz Simülatörleri Alt Modülleri">
+        
+        <a class="dev-btn " href="/cihaz/ac40">
+          <div class="dev-top">
+            <span class="dev-code">01 · AC40</span>
+            <span class="dev-led teal"></span>
+          </div>
+          <div class="dev-name">Klinik AC40 Odyometre</div>
+          <div class="dev-sub">Saf ses hava/kemik yolu, maskeleme ve canlı odyogram</div>
+        </a>
+        
+        <a class="dev-btn " href="/cihaz/konusma">
+          <div class="dev-top">
+            <span class="dev-code">02 · SPEECH</span>
+            <span class="dev-led teal"></span>
+          </div>
+          <div class="dev-name">Konuşma Odyometresi (SRT/WRS)</div>
+          <div class="dev-sub">SRT eşiği, PB-25 kelime tanıma ve MCL/UCL dinamik aralık</div>
+        </a>
+        
+        <a class="dev-btn " href="/cihaz/ling6">
+          <div class="dev-top">
+            <span class="dev-code">03 · LNG6</span>
+            <span class="dev-led "></span>
+          </div>
+          <div class="dev-name">Ling 6 Doğrulama</div>
+          <div class="dev-sub">/m/, /u/, /a/, /i/, /ş/, /s/ konuşma bandı erişim kontrolü</div>
+        </a>
+        
+        <a class="dev-btn " href="/cihaz/vokoder">
+          <div class="dev-top">
+            <span class="dev-code">04 · VOC</span>
+            <span class="dev-led teal"></span>
+          </div>
+          <div class="dev-name">CI Vokoder Simülatörü</div>
+          <div class="dev-sub">4–16 kanallı koklear implant spektral çözünürlük demosu</div>
+        </a>
+        
+        <a class="dev-btn " href="/cihaz/rt60">
+          <div class="dev-top">
+            <span class="dev-code">05 · RT60</span>
+            <span class="dev-led "></span>
+          </div>
+          <div class="dev-name">RT60 Akustik Ölçer</div>
+          <div class="dev-sub">Kabin, sınıf ve salon yankılanma süresi simülatörü</div>
+        </a>
+        
+        <a class="dev-btn " href="/cihaz/hood">
+          <div class="dev-top">
+            <span class="dev-code">06 · HOOD</span>
+            <span class="dev-led teal"></span>
+          </div>
+          <div class="dev-name">Hood Maskeleme Ünitesi</div>
+          <div class="dev-sub">Plato arayıcı, oklüzyon etkisi ve vaka simülasyonu</div>
+        </a>
+        
+        <a class="dev-btn " href="/cihaz/rgdt">
+          <div class="dev-top">
+            <span class="dev-code">07 · RGDT</span>
+            <span class="dev-led "></span>
+          </div>
+          <div class="dev-name">RGDT Boşluk Algı Testi</div>
+          <div class="dev-sub">0–40 ms işitsel zamansal çözünürlük eşiği testi</div>
+        </a>
+        
+        <a class="dev-btn is-copper" href="/cihaz/snr">
+          <div class="dev-top">
+            <span class="dev-code">08 · SNR-50</span>
+            <span class="dev-led copper"></span>
+          </div>
+          <div class="dev-name">SNR-50 &amp; Kayıp Simülatörü</div>
+          <div class="dev-sub">Odyograma göre gerçekçi işitme kaybı ve gürültüde konuşma</div>
+        </a>
+        
+        <a class="dev-btn is-copper" href="/cihaz/tinnitus">
+          <div class="dev-top">
+            <span class="dev-code">09 · TİN</span>
+            <span class="dev-led copper"></span>
+          </div>
+          <div class="dev-name">Tinnitus Eşleştirme &amp; Notch</div>
+          <div class="dev-sub">Çınlama frekansı eşleştirme, çentik filtresi ve THI skoru</div>
+        </a>
+        
+        <a class="dev-btn " href="/cihaz/timpanometri">
+          <div class="dev-top">
+            <span class="dev-code">10 · TİMPANO</span>
+            <span class="dev-led teal"></span>
+          </div>
+          <div class="dev-name">Timpanometri &amp; Akustik Refleks</div>
+          <div class="dev-sub">226/1000 Hz prob tonu, Jerger Tip A/B/C ve İpsi/Kontra refleks</div>
+        </a>
+        
+        <a class="dev-btn " href="/cihaz/oae">
+          <div class="dev-top">
+            <span class="dev-code">11 · OAE</span>
+            <span class="dev-led teal"></span>
+          </div>
+          <div class="dev-name">OAE Otoakustik Emisyon</div>
+          <div class="dev-sub">DPOAE (2f1−f2) ve TEOAE yenidoğan taraması &amp; OHC SNR matrisi</div>
+        </a>
+        
+        <a class="dev-btn " href="/cihaz/abr">
+          <div class="dev-top">
+            <span class="dev-code">12 · ABR/BERA</span>
+            <span class="dev-led teal"></span>
+          </div>
+          <div class="dev-name">ABR / BERA Beyinsapı Cevabı</div>
+          <div class="dev-sub">80→10 dB nHL şelale izi, Dalga I–III–V ve I–V interpeak analizi</div>
+        </a>
+        
+        <a class="dev-btn is-copper" href="/cihaz/vestibuler">
+          <div class="dev-top">
+            <span class="dev-code">13 · VESTİB</span>
+            <span class="dev-led copper"></span>
+          </div>
+          <div class="dev-name">Vestibüler Lab (vHIT / VNG)</div>
+          <div class="dev-sub">VOR kazancı, covert/overt sakkad, VNG SPV ve kalorik asimetri</div>
+        </a>
+        
+        <a class="dev-btn " href="/cihaz/sisi">
+          <div class="dev-top">
+            <span class="dev-code">14 · SISI/TD</span>
+            <span class="dev-led "></span>
+          </div>
+          <div class="dev-name">SISI · Tone Decay · ABLB</div>
+          <div class="dev-sub">Koklear rekrütman vs. retrokoklear VIII. sinir adaptasyon bataryası</div>
+        </a>
+        
+        <a class="dev-btn is-copper" href="/cihaz/hit">
+          <div class="dev-top">
+            <span class="dev-code">15 · HIT-BOX</span>
+            <span class="dev-led copper"></span>
+          </div>
+          <div class="dev-name">HIT Test Kutusu (IEC 60118)</div>
+          <div class="dev-sub">2 cc coupler OSPL90, FOG, EIN gürültü ve THD doğrulama kutusu</div>
+        </a>
+        
+      </section>
+
+      <footer class="flat-footer">
+        <span>SUDELOJİ · KLINIK CIHAZ SIMÜLATÖRLERI · Ody. Öğr. Sude CENĞİZ</span>
+        <span>Tek Ekran · Tek Sayfa · Tek Konu</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/static/js/core/sud_edge_shell.js?v=v92"></script>
+  <script src="/static/js/core/sud_tactile_fx.js?v=v81"></script>
+  <script src="/static/js/core/sud_i18n_online.js?v=v95"></script>
+  <script src="/static/js/core/sud_audio_watchdog.js?v=v98"></script>
+  <script src="/static/js/core/sud_maestro_coach.js?v=v98"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v98"></script>
+</body>
+</html>

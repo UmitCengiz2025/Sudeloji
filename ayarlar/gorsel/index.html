@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="panel" data-owner="Ody. Ogr. Sude CENĞİZ & Umit Cengiz (Nextr-Sudeloji-2026)">
+<head>
+  <script src="/static/js/core/sud_static_api_shim.js?v=v75"></script>
+  <script id="sudDevPageFlag">document.documentElement.setAttribute("data-sud-device-page","1");</script>
+  <script src="/static/js/core/sud_edge_guard.js?v=v98"></script>
+  <script src="/static/js/core/sud_opak_modal.js?v=v15"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Görsel Ayarlar &amp; Kart Hareketi — Sudeloji Odyoloji Portalı</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
+  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v83" />
+  <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v82" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100dvh; overflow-x: hidden;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-rad); color: var(--ink);
+    }
+    .set-main {
+      max-width: 100%; width: 100%; margin: 0 auto;
+      padding: 4px 6px 18px; display: flex; flex-direction: column; gap: 10px;
+      height: auto; min-height: 0; overflow: visible;
+    }
+    .set-head {
+      border-radius: 10px; padding: 8px 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .set-head h1 { margin: 0; font-size: 16px; font-weight: 700; }
+    .set-head span { display: block; font-size: 11.5px; color: var(--muted); }
+
+    .set-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+      align-items: start; height: auto; min-height: 0; overflow: visible;
+    }
+    @media (max-width: 880px) { .set-grid { grid-template-columns: 1fr; } }
+
+    .set-card {
+      border-radius: 12px; padding: 13px 15px; display: flex; flex-direction: column; gap: 9px;
+      height: auto; min-height: 0; overflow: visible;
+    }
+    .set-card.set-pane-hidden { display: none !important; }
+    .set-card h2 {
+      margin: 0; font-size: 12.5px; font-weight: 700; color: var(--copper);
+      text-transform: uppercase; letter-spacing: 0.45px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18); padding-bottom: 6px;
+    }
+    .f-row { display: grid; gap: 4px; }
+    .f-row label { font-size: 11.5px; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; gap: 8px; }
+    .f-input, .f-select, .f-area {
+      width: 100%; padding: 6px 10px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--panel); color: var(--ink);
+      font-family: inherit; font-size: 12.5px; outline: none;
+    }
+    .f-input:focus, .f-select:focus { border-color: #4aa8c2; }
+    .f-row input[type="range"] { width: 100%; accent-color: #38bdf8; cursor: pointer; }
+    .two-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 560px) { .two-cols { grid-template-columns: 1fr; } }
+    .btn-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .theme-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+    @media (max-width: 640px) { .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .chk-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 8px 11px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border);
+    }
+    .chk-row label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 12.5px; margin: 0; color: var(--ink); font-weight: 500; }
+
+    .status-pill {
+      font-family: ui-monospace, Consolas, monospace; font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px;
+      background: var(--panel); border: 1px solid var(--border); color: var(--ink);
+    }
+    .status-pill.ok { color: #34d399; border-color: rgba(52, 211, 153, 0.5); }
+    .status-pill.warn { color: #f59e0b; border-color: rgba(245, 158, 11, 0.5); }
+    .status-pill.bad { color: #ef4444; border-color: rgba(239, 68, 68, 0.5); }
+    .kv-list { display: grid; gap: 5px; font-size: 12.5px; }
+    .kv-row {
+      display: flex; justify-content: space-between; gap: 10px;
+      padding-bottom: 4px; border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .kv-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .kv-row span { color: var(--muted); }
+    .meter-track { height: 10px; border-radius: 999px; background: rgba(148,163,184,0.18); overflow: hidden; }
+    .meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg,#22c55e,#eab308,#ef4444); transition: width 0.08s linear; }
+    .preview-box {
+      padding: 10px 12px; border-radius: 9px; border: 1px solid rgba(56,189,248,0.35);
+      background: rgba(56,189,248,0.08); font-size: 12.5px; line-height: 1.5;
+    }
+  </style>
+  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v98" />
+</head>
+<body data-owner-name="Ody. Öğr. Sude CENĞİZ"
+      data-owner-no="22395057"
+      data-owner-term="2026–2027 Akademik Dönemi"
+      data-page-brief="Görsel Ayarlar &amp; Kart Hareketi">
+
+  <main class="set-main" data-active-topic="gorsel">
+    
+      <style id="sud-topic-bar-style">
+  .sud-topic-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 7px 12px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background: var(--panel, #19212c);
+    border: 1px solid var(--border, #263242);
+    flex: 0 0 auto;
+  }
+  @media (max-width: 640px) {
+    .sud-topic-bar { padding: 6px 8px; gap: 6px; }
+    .sud-topic-back { padding: 4px 8px !important; font-size: 11px !important; }
+    .sud-topic-title { font-size: 11.5px !important; }
+  }
+  .sud-topic-bar-l, .sud-topic-bar-r {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .sud-topic-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border, #2c3848);
+    background: var(--surface, #141a23);
+    color: var(--ink, #eef4fa);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.14s ease, filter 0.14s ease;
+  }
+  .sud-topic-back:hover {
+    border-color: #38bdf8;
+    filter: brightness(1.08);
+  }
+  .sud-topic-back.is-pri {
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+  .sud-topic-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink, #eef4fa);
+  }
+  .sud-topic-code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.36);
+    color: #7dd3fc;
+  }
+  [data-theme="light"] .sud-topic-code,
+  [data-theme="pastel"] .sud-topic-code,
+  [data-theme="metallic"] .sud-topic-code {
+    color: #1d5b79;
+  }
+</style>
+<div class="sud-topic-bar" id="sudTopicBar">
+  <div class="sud-topic-bar-l">
+    
+    <a class="sud-topic-back is-pri" href="/ayarlar">← Ayarlar Merkezi</a>
+    
+    
+    <a class="sud-topic-back" href="/">🏠 Ana Sayfa</a>
+    
+    <span class="sud-topic-title">Görsel Ayarlar &amp; Kart Hareketi</span>
+  </div>
+  
+  <div class="sud-topic-bar-r">
+    <span class="sud-topic-code">SYS-SET · GÖRSEL</span>
+  </div>
+  
+</div>
+    
+
+    <section class="set-grid" id="sudTactileSettingsCard" style="grid-template-columns:minmax(0,820px);justify-content:center;">
+      <!-- 1. GORSEL AYARLAR & KART HAREKETI -->
+      <article class="set-card flat-surface" data-set-topic="gorsel">
+        <h2>1. Görsel Ayarlar, Tema &amp; Kart Hareketi <span class="status-pill ok" id="stThemePill">PANEL</span></h2>
+
+        <div class="f-row">
+          <label><span>Cihaz &amp; Arayüz Teması</span></label>
+          <div class="theme-grid" id="setThemeGrid">
+            <button type="button" class="sud-btn" data-t="panel">Panel</button>
+            <button type="button" class="sud-btn" data-t="metallic">Metalik</button>
+            <button type="button" class="sud-btn" data-t="dark">Koyu</button>
+            <button type="button" class="sud-btn" data-t="light">Aydınlık</button>
+            <button type="button" class="sud-btn" data-t="pastel">Pastel</button>
+          </div>
+        </div>
+
+        <div class="chk-row">
+          <label for="setCardMotionChk">
+            <input id="setCardMotionChk" type="checkbox" />
+            <span>Oyun &amp; Vitrin Kart Hareketleri / 3B Eğim (Varsayılan: Kapalı)</span>
+          </label>
+          <span class="status-pill" id="setCardMotionPill">KAPALI</span>
+        </div>
+
+        <div class="two-cols">
+          <div class="f-row">
+            <label><span>Yazı &amp; Etiket Ölçeği</span><strong id="setFontScaleLbl">%100</strong></label>
+            <input id="setFontScale" type="range" min="90" max="115" step="5" value="100" />
+          </div>
+          <div class="chk-row">
+            <label for="setHighContrastChk">
+              <input id="setHighContrastChk" type="checkbox" />
+              <span>Yüksek Kenar Kontrastı</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="btn-wrap">
+          <button type="button" class="sud-btn is-teal" id="btnSaveVisual">Görsel Ayarları Kaydet</button>
+          <a class="sud-btn" href="/ayarlar/isitsel">İşitsel Ayarlara Geç →</a>
+        </div>
+      </article>
+
+      <!-- 2. ISITSEL CIKIS, TTS, TIK SESI & OTOMATIK MIKROFON BEKCISI -->
+      <article class="set-card flat-surface" data-set-topic="isitsel">
+        <h2>2. İşitsel Ayarlar, Ses Çıkışı &amp; Otomatik Mikrofon Bekçisi <span class="status-pill ok" id="audDevBadge">Bekçi Hazır</span></h2>
+
+        <div class="two-cols">
+          <div class="f-row">
+            <label><span>Ana Çıkış Ses Üst Sınırı</span><strong id="setVolLbl">%85</strong></label>
+            <input id="setVol" type="range" min="10" max="100" step="5" value="85" />
+          </div>
+          <div class="f-row">
+            <label><span>Maksimum Efekt Süresi</span><strong id="setDurLbl">2.5 sn</strong></label>
+            <input id="setDur" type="range" min="1.2" max="5.0" step="0.1" value="2.5" />
+          </div>
+        </div>
+
+        <div class="two-cols">
+          <div class="f-row">
+            <label for="setVoiceSel"><span>Seslendirme Profili (TTS)</span></label>
+            <select id="setVoiceSel" class="f-select"></select>
+          </div>
+          <div class="f-row">
+            <label><span>Varsayılan Kulak / Stereo</span><strong id="setPanLbl">Çift Kulak</strong></label>
+            <div class="btn-wrap">
+              <button type="button" class="sud-btn" data-pan="-1">◀ Sol</button>
+              <button type="button" class="sud-btn" data-pan="0">◉ Çift</button>
+              <button type="button" class="sud-btn" data-pan="1">Sağ ▶</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-cols">
+          <div class="chk-row">
+            <label for="audLimiterChk"><input id="audLimiterChk" type="checkbox" checked /><span>Tepe Ses Limiter Koruması</span></label>
+          </div>
+          <div class="chk-row">
+            <label for="audAgcOffChk"><input id="audAgcOffChk" type="checkbox" checked /><span>Mikrofon Otomatik Kazanç (AGC) Kapalı</span></label>
+          </div>
+        </div>
+
+        <div class="two-cols">
+          <div class="chk-row">
+            <label for="setClickSoundChk"><input id="setClickSoundChk" type="checkbox" checked /><span>Medikal Tik Sesi</span></label>
+            <button type="button" class="sud-btn" id="btnTestClickSound">Dene</button>
+          </div>
+          <div class="chk-row">
+            <label for="setHapticChk"><input id="setHapticChk" type="checkbox" checked /><span>Titreşim</span></label>
+            <span class="status-pill" id="setHapticSupportPill">Kontrol</span>
+            <button type="button" class="sud-btn" id="btnTestHaptic">Dene</button>
+          </div>
+        </div>
+
+        <div class="two-cols">
+          <div class="f-row">
+            <label><span>Tik Sesi Şiddeti</span><strong id="setClickVolLbl">%45</strong></label>
+            <input id="setClickVol" type="range" min="10" max="100" step="5" value="45" />
+          </div>
+          <div class="f-row">
+            <label><span>Mikrofon Hassasiyet Trim</span><strong id="audTrimLbl">0 dB</strong></label>
+            <input id="audMicTrimRange" type="range" min="-12" max="18" step="1" value="0" />
+          </div>
+        </div>
+
+        <div class="f-row">
+          <label for="setMicSel"><span>Aktif Mikrofon &amp; Canlı Hassasiyet İzleme</span><span class="status-pill" id="setMicPermPill">Mikrofon: Kontrol</span></label>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <select id="setMicSel" class="f-select" style="flex:1 1 210px;"></select>
+            <button type="button" class="sud-btn" id="btnReqMicPerm">İzin İste</button>
+            <button type="button" class="sud-btn is-teal" id="audMonBtn">🎤 Mikrofonu İzle</button>
+            <button type="button" class="sud-btn is-copper" id="audLoopCheckBtn">⚡ 1-Tık Kontrol</button>
+          </div>
+        </div>
+
+        <div class="f-row">
+          <label><span id="audMonState">Beklemede — Kulaklık/mikrofon değiştiğinde otomatik algılanır</span><strong id="audDbaLbl">— dBFS · — dBA</strong></label>
+          <div class="meter-track"><div class="meter-fill" id="audDbfsBar"></div></div>
+        </div>
+
+        <div class="btn-wrap">
+          <button type="button" class="sud-btn is-teal" id="btnTestVoice">▶ TTS Sesini Dene</button>
+          <button type="button" class="sud-btn is-teal" id="btnSaveAudio">İşitsel Ayarları Kaydet</button>
+          <a class="sud-btn" href="/kalibrasyon">Kalibrasyon Merkezi →</a>
+        </div>
+      </article>
+
+      <!-- 3. KONUSMA TARZI, YEREL LEHCE / SIVE & HICIV (YOLLAR STILI) -->
+      <article class="set-card flat-surface" data-set-topic="uslup">
+        <h2>3. Konuşma Tarzı, Yerel Lehçe &amp; Hiciv (Yollar Motoru) <span class="status-pill ok" id="uslStatusPill">Klinik Nötr</span></h2>
+
+        <div class="two-cols">
+          <div class="f-row">
+            <label for="uslDialectSel"><span>Türkçe Yerel Şive / Lehçe</span></label>
+            <select id="uslDialectSel" class="f-select">
+              <option value="standart">Standart İstanbul Türkçesi</option>
+              <option value="trakya">Rumeli / Trakya Şivesi ("be ya / kızanım")</option>
+              <option value="ege">Ege / İzmir Ağzı ("gari / şindik")</option>
+              <option value="karadeniz">Karadeniz Ağzı ("uşağum / haçan")</option>
+              <option value="ic_anadolu">İç Anadolu / Ankara Ağzı</option>
+              <option value="guneydogu">Güneydoğu / Sıcak Anadolu</option>
+            </select>
+          </div>
+          <div class="f-row">
+            <label for="uslSatireSel"><span>Hiciv &amp; Üslup Modu</span></label>
+            <select id="uslSatireSel" class="f-select">
+              <option value="kapali">Kapalı (Saf Klinik Ciddiyet)</option>
+              <option value="samimi">Samimi &amp; Motive Edici</option>
+              <option value="ince">İnce Esprili (Hiciv)</option>
+              <option value="babacan">Babacan &amp; Meydan Okuyan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two-cols">
+          <div class="f-row">
+            <label><span>Şive &amp; Hiciv Dozu</span><strong id="uslDoseLbl">%35</strong></label>
+            <input id="uslDoseRange" type="range" min="0" max="100" step="5" value="35" />
+          </div>
+          <div class="f-row">
+            <label for="uslForeignSel"><span>Diğer Diller İçin Üslup (24 Dil)</span></label>
+            <select id="uslForeignSel" class="f-select">
+              <option value="neutral">Klinik Nötr (Önerilen — Kültürel Risk Sıfır)</option>
+              <option value="warm">Sıcak Samimi Koçluk</option>
+              <option value="light_wit">Hafif Nükte (İncitmeden)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="chk-row">
+          <label for="uslClinLockChk">
+            <input id="uslClinLockChk" type="checkbox" checked />
+            <span>Klinik Güvenlik Kilidi (Tanı / dB / Hz uyarılarında şive-hiciv otomatik devreden çıkar)</span>
+          </label>
+        </div>
+
+        <div class="preview-box" id="uslPreviewBox">Önizleme hazırlanıyor...</div>
+
+        <div class="btn-wrap">
+          <button type="button" class="sud-btn is-teal" id="btnTestUslup">▶ Üslubu Sesli Dene</button>
+          <button type="button" class="sud-btn is-copper" id="btnSaveUslup">Konuşma Tarzını Kaydet</button>
+        </div>
+      </article>
+
+      <!-- 4. DONANIM: KAMERA (K3 VRA) & HITAP -->
+      <article class="set-card flat-surface" data-set-topic="donanim">
+        <h2>4. Kamera (K3 Gözlem) &amp; Çocuk Hitap Tercihi <span class="status-pill" id="setCamPermPill">Kamera: Kontrol</span></h2>
+
+        <div class="chk-row">
+          <label for="setChildHitapChk">
+            <input id="setChildHitapChk" type="checkbox" />
+            <span>Çocuğa İsimle Hitap Et (K1 Oyun Stüdyosu TTS)</span>
+          </label>
+          <span class="status-pill" id="setChildHitapPill">Kapalı</span>
+        </div>
+
+        <div class="f-row">
+          <label for="setCamSel"><span>Çalışma Kamerası (K3 Optik VRA — Bellek İçi / 0 Kayıt)</span></label>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <select id="setCamSel" class="f-select" style="flex:1 1 200px;"></select>
+            <button type="button" class="sud-btn" id="btnReqCamPerm">İzin İste</button>
+            <button type="button" class="sud-btn is-teal" id="btnCamPreviewToggle">Kamerayı Önizle</button>
+          </div>
+        </div>
+
+        <video id="setCamPreviewVideo" playsinline muted style="display:none; width:100%; max-height:170px; object-fit:cover; border-radius:8px; border:1px solid var(--border); background:#000;"></video>
+
+        <div class="btn-wrap">
+          <button type="button" class="sud-btn is-teal" id="btnSaveDevices">Kamera ve Hitap Ayarlarını Kaydet</button>
+        </div>
+      </article>
+
+      <!-- 5. AKADEMIK PROFIL & MEZUNIYET -->
+      <article class="set-card flat-surface" data-set-topic="profil">
+        <h2>5. Akademik Profil &amp; Mezuniyet Geçişi <span class="status-pill">Öğrenci</span></h2>
+
+        <div class="two-cols">
+          <div class="f-row">
+            <label for="pDurum"><span>Statü</span></label>
+            <select id="pDurum" class="f-select">
+              <option value="ogrenci" selected>Odyoloji Öğrencisi</option>
+              <option value="mezun" >Mezun — Odyolog</option>
+            </select>
+          </div>
+          <div class="f-row">
+            <label for="pUnvan"><span>Ünvan</span></label>
+            <input id="pUnvan" class="f-input" value="Ody. Öğr." />
+          </div>
+        </div>
+
+        <div class="two-cols">
+          <div class="f-row">
+            <label for="pAd"><span>Ad Soyad</span></label>
+            <input id="pAd" class="f-input" value="Sude CENĞİZ" />
+          </div>
+          <div class="f-row">
+            <label for="pNo"><span>Öğrenci No</span></label>
+            <input id="pNo" class="f-input" value="22395057" />
+          </div>
+        </div>
+
+        <div class="f-row">
+          <label for="pRozet"><span>Durum Rozeti</span></label>
+          <input id="pRozet" class="f-input" value="Odyoloji Son Sınıf Öğrencisi · Klinik Stajyer" />
+        </div>
+
+        <div class="f-row">
+          <label for="pDonem"><span>Dönem / Üst Etiket</span></label>
+          <input id="pDonem" class="f-input" value="2026–2027 Akademik Dönemi" />
+        </div>
+
+        <div class="btn-wrap">
+          <button type="button" class="sud-btn is-teal" id="btnSaveProfil">Profili Kaydet</button>
+          <button type="button" class="sud-btn is-copper" id="btnGradPreset">Mezuniyet Şablonu Doldur</button>
+        </div>
+      </article>
+
+      <!-- 6. KVKK YEREL VERI YEDEKLEME -->
+      <article class="set-card flat-surface" data-set-topic="kvkk">
+        <h2>6. KVKK Yerel Veri, Yedekleme &amp; Güvenlik <span class="status-pill ok">Yerel Mod</span></h2>
+        <p style="margin:0; font-size:12.2px; color:var(--muted); line-height:1.48;">
+          Tüm vaka geçmişi, kalibrasyon ofsetleri ve ses tercihleri yalnızca bu cihazda tutulur.
+        </p>
+
+        <div class="kv-list">
+          <div class="kv-row"><span>Aktif Transdüser</span><strong id="calTransLbl">Özel PC Kulaklığı</strong></div>
+          <div class="kv-row"><span>Kalibrasyon Durumu</span><strong>Kalibrasyonsuz</strong></div>
+        </div>
+
+        <div class="btn-wrap">
+          <button type="button" class="sud-btn is-teal" id="btnExportBackup">Yerel Yedeği İndir (.json)</button>
+          <label class="sud-btn" style="cursor:pointer;">
+            Yedek İçe Aktar (.json)
+            <input id="inpImportBackup" type="file" accept=".json" style="display:none;" />
+          </label>
+          <button type="button" class="sud-btn is-baskent" id="btnResetLocal">Yerel Tarayıcı Ayarlarını Sıfırla</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/static/js/core/sud_edge_shell.js?v=v98"></script>
+  <script src="/static/js/core/sud_tactile_fx.js?v=v81"></script>
+  <script src="/static/js/core/sud_audio_watchdog.js?v=v98"></script>
+  <script src="/static/js/core/sud_maestro_coach.js?v=v98"></script>
+  <script>
+    (function () {
+      "use strict";
+      const activeTopic = document.querySelector(".set-main")?.dataset?.activeTopic || "";
+      if (activeTopic) {
+        document.querySelectorAll("#sudTactileSettingsCard [data-set-topic]").forEach((c) => {
+          c.classList.toggle("set-pane-hidden", c.dataset.setTopic !== activeTopic);
+        });
+      }
+
+      // 1) GORSEL AYARLAR (KART HAREKETI VARSAYILAN KAPALI)
+      const CM_KEY = "sudeloji_card_motion_v1";
+      const FS_KEY = "sudeloji_font_scale_v1";
+      const HC_KEY = "sudeloji_high_contrast_v1";
+      const chkMotion = document.getElementById("setCardMotionChk");
+      const pillMotion = document.getElementById("setCardMotionPill");
+      const rngFont = document.getElementById("setFontScale");
+      const lblFont = document.getElementById("setFontScaleLbl");
+      const chkContrast = document.getElementById("setHighContrastChk");
+
+      function syncVisualUI() {
+        const curTheme = document.documentElement.getAttribute("data-theme") || "panel";
+        const stPill = document.getElementById("stThemePill");
+        if (stPill) stPill.textContent = curTheme.toUpperCase();
+        document.querySelectorAll("#setThemeGrid [data-t]").forEach((b) => b.classList.toggle("is-active", b.dataset.t === curTheme));
+
+        const cmOn = localStorage.getItem(CM_KEY) === "on";
+        document.documentElement.dataset.cardMotion = cmOn ? "on" : "off";
+        if (chkMotion) chkMotion.checked = cmOn;
+        if (pillMotion) {
+          pillMotion.textContent = cmOn ? "AÇIK" : "KAPALI";
+          pillMotion.className = `status-pill ${cmOn ? "ok" : ""}`;
+        }
+
+        const fs = Number(localStorage.getItem(FS_KEY) || "100");
+        document.documentElement.style.fontSize = fs === 100 ? "" : `${fs}%`;
+        if (rngFont) rngFont.value = String(fs);
+        if (lblFont) lblFont.textContent = `%${fs}`;
+
+        const hc = localStorage.getItem(HC_KEY) === "1";
+        document.documentElement.dataset.highContrast = hc ? "1" : "0";
+        if (chkContrast) chkContrast.checked = hc;
+      }
+
+      document.querySelectorAll("#setThemeGrid [data-t]").forEach((b) => b.addEventListener("click", () => {
+        window.SudEdgeShell?.applyTheme(b.dataset.t);
+        syncVisualUI();
+      }));
+      chkMotion?.addEventListener("change", () => {
+        localStorage.setItem(CM_KEY, chkMotion.checked ? "on" : "off");
+        syncVisualUI();
+      });
+      rngFont?.addEventListener("input", () => {
+        localStorage.setItem(FS_KEY, String(rngFont.value));
+        syncVisualUI();
+      });
+      chkContrast?.addEventListener("change", () => {
+        localStorage.setItem(HC_KEY, chkContrast.checked ? "1" : "0");
+        syncVisualUI();
+      });
+      document.getElementById("btnSaveVisual")?.addEventListener("click", () => {
+        syncVisualUI();
+        window.SudOpakModal.alert("Tema, yazı ölçeği ve kart hareketi tercihi kaydedildi.", { title: "Görsel Ayarlar", tone: "ok" });
+      });
+
+      // 2) ISITSEL & WATCHDOG
+      const AUDIO_KEY = "sudeloji_k1_audio_cfg_v1";
+      const CAL_KEY = "sudeloji_calibration_v1";
+      const HIST_KEY = "sudeloji_k1_history_v1";
+      let audioCfg = { volume: 0.85, bassDb: 0, trebleDb: 0, pan: 0, maxClipSec: 2.5, voiceProfile: "cocuk_abla" };
+      try { Object.assign(audioCfg, JSON.parse(localStorage.getItem(AUDIO_KEY) || "{}")); } catch {}
+
+      function syncAudioUI() {
+        const volEl = document.getElementById("setVol");
+        const durEl = document.getElementById("setDur");
+        if (volEl) volEl.value = String(Math.round((audioCfg.volume || 0.85) * 100));
+        if (document.getElementById("setVolLbl")) document.getElementById("setVolLbl").textContent = `%${Math.round((audioCfg.volume || 0.85) * 100)}`;
+        if (durEl) durEl.value = Number(audioCfg.maxClipSec || 2.5).toFixed(1);
+        if (document.getElementById("setDurLbl")) document.getElementById("setDurLbl").textContent = `${Number(audioCfg.maxClipSec || 2.5).toFixed(1)} sn`;
+        const p = Number(audioCfg.pan || 0);
+        if (document.getElementById("setPanLbl")) document.getElementById("setPanLbl").textContent = p <= -0.9 ? "Sol Kulak (L)" : (p >= 0.9 ? "Sağ Kulak (R)" : "Çift Kulak");
+        document.querySelectorAll("[data-pan]").forEach((b) => b.classList.toggle("is-active", Math.abs(p - Number(b.dataset.pan)) < 0.1));
+        const sel = document.getElementById("setVoiceSel");
+        if (sel && sel.options.length) sel.value = audioCfg.voiceProfile || "cocuk_abla";
+      }
+
+      document.getElementById("setVol")?.addEventListener("input", (e) => {
+        const v = Number(e.target.value);
+        audioCfg.volume = Math.max(0.1, Math.min(1, v / 100));
+        window.SudAudioWatchdog?.saveCfg({ masterGainPct: v });
+        syncAudioUI();
+      });
+      document.getElementById("setDur")?.addEventListener("input", (e) => {
+        audioCfg.maxClipSec = Math.max(1.2, Math.min(5, Number(e.target.value)));
+        syncAudioUI();
+      });
+      document.querySelectorAll("[data-pan]").forEach((b) => b.addEventListener("click", () => {
+        audioCfg.pan = Number(b.dataset.pan);
+        syncAudioUI();
+      }));
+
+      const wd = window.SudAudioWatchdog;
+      const chkLim = document.getElementById("audLimiterChk");
+      const chkAgc = document.getElementById("audAgcOffChk");
+      const rngTrim = document.getElementById("audMicTrimRange");
+      const lblTrim = document.getElementById("audTrimLbl");
+      const badgeDev = document.getElementById("audDevBadge");
+      const barDbfs = document.getElementById("audDbfsBar");
+      const lblDba = document.getElementById("audDbaLbl");
+      const lblMon = document.getElementById("audMonState");
+
+      function syncWatchdogUI() {
+        if (!wd) return;
+        const c = wd.cfg;
+        if (chkLim) chkLim.checked = Boolean(c.limiterEnabled);
+        if (chkAgc) chkAgc.checked = Boolean(c.autoAgcOff);
+        if (rngTrim) rngTrim.value = String(c.micTrimDb || 0);
+        if (lblTrim) lblTrim.textContent = `${c.micTrimDb >= 0 ? "+" : ""}${c.micTrimDb || 0} dB`;
+        if (badgeDev) {
+          badgeDev.textContent = wd.deviceChangedWarning ? "⚠ Cihaz Değişti" : `Bekçi Hazır (${wd.devices.inputs.length} Mik / ${wd.devices.outputs.length} Çıkış)`;
+          badgeDev.className = `status-pill ${wd.deviceChangedWarning ? "warn" : "ok"}`;
+        }
+      }
+      chkLim?.addEventListener("change", () => { wd?.saveCfg({ limiterEnabled: chkLim.checked }); });
+      chkAgc?.addEventListener("change", () => { wd?.saveCfg({ autoAgcOff: chkAgc.checked }); });
+      rngTrim?.addEventListener("input", () => { wd?.saveCfg({ micTrimDb: Number(rngTrim.value) }); syncWatchdogUI(); });
+      window.addEventListener("sudeloji:audio-device-changed", syncWatchdogUI);
+
+      let monOn = false;
+      const btnMon = document.getElementById("audMonBtn");
+      btnMon?.addEventListener("click", async () => {
+        if (!wd) return;
+        if (monOn) {
+          wd.stopMonitor(); monOn = false; btnMon.textContent = "🎤 Mikrofonu İzle";
+          if (lblMon) lblMon.textContent = "Mikrofon izleme durduruldu.";
+          return;
+        }
+        try {
+          monOn = true; btnMon.textContent = "■ İzlemeyi Durdur";
+          await wd.startMonitor((m) => {
+            if (lblDba) lblDba.textContent = `${m.dbfs.toFixed(1)} dBFS · ~${m.estDba.toFixed(0)} dBA`;
+            if (lblMon) lblMon.textContent = m.healthText;
+            if (barDbfs) barDbfs.style.width = `${Math.max(2, Math.min(100, (m.dbfs + 80) * 1.25))}%`;
+          });
+        } catch (err) {
+          monOn = false; btnMon.textContent = "🎤 Mikrofonu İzle";
+          if (lblMon) lblMon.textContent = err?.message || "Mikrofon izni alınamadı.";
+        }
+      });
+
+      document.getElementById("audLoopCheckBtn")?.addEventListener("click", async () => {
+        if (!wd) return;
+        const res = await wd.runQuickLoopbackCheck((msg) => { if (lblMon) lblMon.textContent = msg; });
+        if (lblMon) lblMon.textContent = res.ok ? `✓ ${res.note}` : `⚠ ${res.reason}`;
+        syncWatchdogUI();
+      });
+
+      document.getElementById("btnSaveAudio")?.addEventListener("click", () => {
+        const sel = document.getElementById("setVoiceSel");
+        if (sel && sel.value) audioCfg.voiceProfile = sel.value;
+        localStorage.setItem(AUDIO_KEY, JSON.stringify(audioCfg));
+        wd?.lockCurrentHardwareFingerprint();
+        window.SudOpakModal.alert("İşitsel çıkış, limiter ve mikrofon bekçisi ayarları kaydedildi.", { title: "İşitsel Ayarlar", tone: "ok" });
+      });
+
+      let testAudio = null;
+      document.getElementById("btnTestVoice")?.addEventListener("click", async () => {
+        if (testAudio) { try { testAudio.pause(); } catch {} testAudio = null; }
+        const vp = document.getElementById("setVoiceSel")?.value || audioCfg.voiceProfile || "cocuk_abla";
+        audioCfg.voiceProfile = vp;
+        localStorage.setItem(AUDIO_KEY, JSON.stringify(audioCfg));
+        try {
+          const r = await fetch("/api/ai/tts/speak", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: "Merhaba! Sudeloji ses ayarları hazır. Şimdi birlikte çok güzel sesler dinleyeceğiz.", voice_profile: vp, stage_id: "ayarlar_test" }),
+          });
+          const d = await r.json();
+          if (d.ready && d.audio_url) {
+            testAudio = new Audio(d.audio_url);
+            testAudio.volume = wd ? wd.getEffectiveGainMultiplier() : (audioCfg.volume || 0.85);
+            testAudio.play().catch(() => {});
+          }
+        } catch {}
+      });
+
+      fetch("/api/ai/tts/profiles", { cache: "no-store" })
+        .then((r) => r.json())
+        .then((d) => {
+          const sel = document.getElementById("setVoiceSel");
+          if (!sel) return;
+          sel.innerHTML = (d.profiles || []).map((p) => `<option value="${p.id}">${p.label}</option>`).join("");
+          sel.value = audioCfg.voiceProfile || d.default || "cocuk_abla";
+        }).catch(() => {});
+
+      // 3) KONUSMA TARZI / YEREL SIVE & HICIV
+      const coach = window.SudMaestroCoach;
+      const selDia = document.getElementById("uslDialectSel");
+      const selSat = document.getElementById("uslSatireSel");
+      const rngDose = document.getElementById("uslDoseRange");
+      const lblDose = document.getElementById("uslDoseLbl");
+      const selFor = document.getElementById("uslForeignSel");
+      const chkLock = document.getElementById("uslClinLockChk");
+      const boxPrev = document.getElementById("uslPreviewBox");
+      const pillUsl = document.getElementById("uslStatusPill");
+
+      function syncUslupUI() {
+        if (!coach) return;
+        const st = coach.style;
+        if (selDia) selDia.value = st.dialect;
+        if (selSat) selSat.value = st.satireMode;
+        if (rngDose) rngDose.value = String(st.satireDose);
+        if (lblDose) lblDose.textContent = `%${st.satireDose}`;
+        if (selFor) selFor.value = st.foreignStyle;
+        if (chkLock) chkLock.checked = Boolean(st.clinicalLock);
+        if (pillUsl) pillUsl.textContent = `${st.dialect} · ${st.satireMode}`;
+        if (boxPrev) {
+          const sample = coach.formatCoachingText("Şimdi AC40 cihazında 1000 Hz ve 30 dB HL ile eşik aramaya başlayın; lütfen yanıtı kontrol edin.");
+          boxPrev.textContent = `Canlı Önizleme: ${sample}`;
+        }
+      }
+
+      [selDia, selSat, selFor].forEach((el) => el?.addEventListener("change", () => {
+        coach?.saveSpeechStyle({
+          dialect: selDia?.value || "standart",
+          satireMode: selSat?.value || "kapali",
+          foreignStyle: selFor?.value || "neutral",
+        });
+        syncUslupUI();
+      }));
+      rngDose?.addEventListener("input", () => {
+        coach?.saveSpeechStyle({ satireDose: Number(rngDose.value) });
+        syncUslupUI();
+      });
+      chkLock?.addEventListener("change", () => {
+        coach?.saveSpeechStyle({ clinicalLock: chkLock.checked });
+        syncUslupUI();
+      });
+      document.getElementById("btnTestUslup")?.addEventListener("click", () => {
+        if (!coach) return;
+        const sample = coach.formatCoachingText("Şimdi 1000 Hz ile temiz bir ölçüm alalım.");
+        coach.speakStep(sample);
+      });
+      document.getElementById("btnSaveUslup")?.addEventListener("click", () => {
+        syncUslupUI();
+        window.SudOpakModal.alert("Yerel şive, hiciv ve klinik güvenlik kilidi kaydedildi.", { title: "Üslup Kaydedildi", tone: "ok" });
+      });
+
+      // 4) PROFIL & KVKK
+      document.getElementById("btnGradPreset")?.addEventListener("click", () => {
+        document.getElementById("pDurum").value = "mezun";
+        document.getElementById("pUnvan").value = "Odyolog";
+        document.getElementById("pRozet").value = "Odyolog · Başkent Üniversitesi Odyoloji Mezunu";
+        document.getElementById("pDonem").value = "Klinik Odyoloji Portalı";
+      });
+      document.getElementById("btnSaveProfil")?.addEventListener("click", async () => {
+        const body = {
+          durum: document.getElementById("pDurum").value,
+          unvan: document.getElementById("pUnvan").value,
+          ad_soyad: document.getElementById("pAd").value,
+          ogrenci_no: document.getElementById("pNo").value,
+          durum_rozeti: document.getElementById("pRozet").value,
+          donem: document.getElementById("pDonem").value,
+        };
+        const r = await fetch("/api/settings/profile", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+        window.SudOpakModal.alert(r.ok ? "Profil bilgileri güncellendi." : "Profil kaydedilirken hata oluştu.", { title: r.ok ? "Profil Güncellendi" : "Hata", tone: r.ok ? "ok" : "err" });
+      });
+
+      document.getElementById("btnExportBackup")?.addEventListener("click", () => {
+        const pack = {
+          exported_utc: new Date().toISOString(),
+          theme: localStorage.getItem("sudeloji_theme") || "panel",
+          card_motion: localStorage.getItem(CM_KEY) || "off",
+          speech_style: coach ? coach.style : {},
+          audio_cfg: JSON.parse(localStorage.getItem(AUDIO_KEY) || "{}"),
+          calibration: JSON.parse(localStorage.getItem(CAL_KEY) || "{}"),
+          k1_history: JSON.parse(localStorage.getItem(HIST_KEY) || "{}"),
+        };
+        const blob = new Blob([JSON.stringify(pack, null, 2)], { type: "application/json;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `sudeloji_yerel_yedek_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+      });
+
+      document.getElementById("inpImportBackup")?.addEventListener("change", async (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        try {
+          const obj = JSON.parse(await f.text());
+          if (obj.theme) localStorage.setItem("sudeloji_theme", obj.theme);
+          if (obj.card_motion) localStorage.setItem(CM_KEY, obj.card_motion);
+          if (obj.audio_cfg) localStorage.setItem(AUDIO_KEY, JSON.stringify(obj.audio_cfg));
+          if (obj.calibration) localStorage.setItem(CAL_KEY, JSON.stringify(obj.calibration));
+          if (obj.k1_history) localStorage.setItem(HIST_KEY, JSON.stringify(obj.k1_history));
+          window.SudOpakModal.alert("Yerel yedek geri yüklendi. Sayfa yenileniyor.", { title: "Yedek Yüklendi", tone: "ok" }).then(() => location.reload());
+        } catch {
+          window.SudOpakModal.alert("Geçersiz yedek JSON dosyası.", { title: "Hata", tone: "err" });
+        }
+      });
+
+      document.getElementById("btnResetLocal")?.addEventListener("click", async () => {
+        const ok = await window.SudOpakModal.confirm("Tarayıcıdaki yerel ses ve kalibrasyon tercihleri varsayılana sıfırlansın mı?", { title: "Ayarları Sıfırla", okText: "Sıfırla" });
+        if (!ok) return;
+        localStorage.removeItem(AUDIO_KEY);
+        localStorage.removeItem(CAL_KEY);
+        localStorage.removeItem(CM_KEY);
+        location.reload();
+      });
+
+      syncVisualUI();
+      syncAudioUI();
+      syncWatchdogUI();
+      syncUslupUI();
+      window.addEventListener("pagehide", () => { wd?.stopMonitor(); });
+    })();
+  </script>
+  <script src="/static/js/core/sud_subpage_chassis.js?v=v98"></script>
+  <script src="/static/js/core/sud_i18n_online.js?v=v95"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v98"></script>
+</body>
+</html>

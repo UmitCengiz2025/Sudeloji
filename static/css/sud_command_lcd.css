@@ -85,29 +85,33 @@ html[data-child-fullscreen="1"] #sudCommandBackdrop {
   display: none !important;
 }
 
-/* 2) Sayfa iceriklerinin 36px Ince Ust Sasi + 22px Alt Ray arasina sifir tasma ile oturmasi */
+/* 2) Sayfa iceriklerinin 36px Ince Ust Sasi + 15px Kulakcik + 22px Alt Ray arasina sifir tasma ile oturmasi */
 html[data-sud-lcd="1"] .views {
   top: var(--sud-lcd-h) !important;
   bottom: var(--sud-bot-rail-h) !important;
-  padding-top: 8px !important;
+  padding-top: 18px !important;
   padding-bottom: 6px !important;
 }
 html[data-sud-lcd="1"] .views > .view.active,
 html[data-sud-lcd="1"] .views > section.active {
-  height: calc(100dvh - var(--sud-lcd-h) - var(--sud-bot-rail-h) - 14px) !important;
-  max-height: calc(100dvh - var(--sud-lcd-h) - var(--sud-bot-rail-h) - 14px) !important;
-  min-height: calc(100dvh - var(--sud-lcd-h) - var(--sud-bot-rail-h) - 14px) !important;
+  height: calc(100dvh - var(--sud-lcd-h) - var(--sud-bot-rail-h) - 24px) !important;
+  max-height: calc(100dvh - var(--sud-lcd-h) - var(--sud-bot-rail-h) - 24px) !important;
+  min-height: calc(100dvh - var(--sud-lcd-h) - var(--sud-bot-rail-h) - 24px) !important;
 }
 html[data-sud-lcd="1"] .sud-dev-chassis {
-  top: calc(var(--sud-lcd-h) + 4px) !important;
+  top: calc(var(--sud-lcd-h) + 16px) !important;
   bottom: calc(var(--sud-bot-rail-h) + 4px) !important;
 }
 html[data-sud-lcd="1"] .vitrin-shell {
-  padding-top: calc(var(--sud-lcd-h) + 4px) !important;
+  padding-top: calc(var(--sud-lcd-h) + 16px) !important;
   padding-bottom: var(--sud-bot-rail-h) !important;
 }
+html[data-sud-lcd="1"] .hub-shell {
+  padding-top: calc(var(--sud-lcd-h) + 18px) !important;
+  padding-bottom: calc(var(--sud-bot-rail-h) + 8px) !important;
+}
 html[data-sud-lcd="1"] .vitrin-shell .vitrin-main {
-  padding-top: 8px !important;
+  padding-top: 2px !important;
   padding-bottom: 8px !important;
 }
 
@@ -508,9 +512,10 @@ html[data-sud-lcd="1"] textarea {
   color: #475569;
 }
 
+#sudCommandDeck .sud-deck-grid,
 .sud-deck-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
   gap: 6px;
 }
 
@@ -553,9 +558,9 @@ html[data-sud-lcd="1"] textarea {
   color: #ffffff;
 }
 .sud-deck-btn.is-tool {
-  min-height: 25px;
-  padding: 2px 8px;
-  font-size: 10.6px;
+  min-height: 24px;
+  padding: 2px 7px;
+  font-size: 10.4px;
   font-weight: 600;
 }
 .sud-deck-btn svg {

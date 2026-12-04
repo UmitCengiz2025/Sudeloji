@@ -2236,6 +2236,14 @@ const token = this.playToken;
 this.playbackStatus = "tts";
 this._updateTransportUI();
 try {
+if (global.SudI18n && global.SudI18n.getLang() !== "tr") {
+const okLang = await global.SudI18n.speak(text, { autoTranslate: true, volume: this.audioCfg.volume });
+if (token === this.playToken && this.playbackStatus === "tts") {
+this.playbackStatus = "idle";
+this._updateTransportUI();
+}
+if (okLang) return token === this.playToken;
+}
 const r = await fetch("/api/ai/tts/speak", {
 method: "POST",
 headers: { "Content-Type": "application/json" },

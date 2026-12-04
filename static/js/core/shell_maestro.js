@@ -266,7 +266,9 @@ if (!this.prefs.voiceOn) this.stopSpeech();
 this._savePrefs();
 });
 }
-const botDrawer = document.createElement("div");
+let botDrawer = null;
+if (bnav) {
+botDrawer = document.createElement("div");
 botDrawer.className = "nx-bot-drawer";
 botDrawer.id = "nxBotDrawer";
 shell.appendChild(botDrawer);
@@ -279,10 +281,11 @@ pinBot.dataset.nxIpucu = "Alt modül çubuğunu sabitle / gizlenebilir yap";
 pinBot.innerHTML = PIN_SVG;
 pinBot.addEventListener("click", () => { this.pins.bottom = !this.pins.bottom; this._savePins(); });
 bnav.appendChild(pinBot);
+}
 this.drawers.top = topDrawer;
 this.drawers.bottom = botDrawer;
 this._attachAutoHide("top", topDrawer);
-this._attachAutoHide("bottom", botDrawer);
+if (botDrawer) this._attachAutoHide("bottom", botDrawer);
 }
 _updateSplVu(detail) {
 const numEl = document.getElementById("nxSplNum");
@@ -908,6 +911,8 @@ message: q,
 context: "/konsol#" + this.getActiveView(),
 role: this.getRole(),
 allow_tts: Boolean(this.prefs.voiceOn),
+speech_style: global.SudMaestroCoach ? global.SudMaestroCoach.loadSpeechStyle() : undefined,
+screen_context: global.SudMaestroCoach ? global.SudMaestroCoach.detectScreenKey() : "",
 };
 let res;
 if (global.SudMaestroAPI && typeof global.SudMaestroAPI.ask === "function") {

@@ -11,16 +11,16 @@ const THEMES = [
 { id: "metallic", label: "Metalik" },
 ];
 const MAIN_MODULES = [
-{ id: "home",    href: "/",                         view: null,      label: "Ana Sayfa",         svg: '<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>' },
-{ id: "setup",   href: "/konsol?mod=oda",           view: "setup",   label: "Oda & Kurulum",     svg: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/></svg>' },
-{ id: "control", href: "/konsol?mod=k1",            view: "control", label: "K1 Rehabilitasyon", svg: '<svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>' },
-{ id: "media",   href: "/konsol?mod=aile",          view: "media",   label: "Aile Sesi",         svg: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/></svg>' },
-{ id: "k2",      href: "/konsol?mod=ac40&dev=ac40", view: "k2",      label: "K2 Cihazlar",       svg: '<svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15l4-5 4 3 4-6"/></svg>' },
-{ id: "k3",      href: "/konsol?mod=k3",            view: "k3",      label: "K3 Gözlem",         svg: '<svg viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.6"/></svg>' },
-{ id: "k4",      href: "/konsol?mod=k4",            view: "k4",      label: "K4 Mercek",         svg: '<svg viewBox="0 0 24 24"><path d="M12 4L4 19h16L12 4z"/></svg>' },
-{ id: "report",  href: "/konsol?mod=k5",            view: "report",  label: "K5 Akademik",       svg: '<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="1.5"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/></svg>' },
-{ id: "k6",      href: "/konsol?mod=k6",            view: "k6",      label: "K6 Kasa",           svg: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' },
-{ id: "admin",   href: "/konsol?mod=admin",         view: "admin",   label: "Admin",             svg: '<svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/><path d="M9.5 12.2l1.8 1.8 3.5-3.8"/></svg>' },
+{ id: "home",    href: "/",              view: null,      label: "Ana Sayfa",         svg: '<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>' },
+{ id: "setup",   href: "/oda",           view: "setup",   label: "Oda & Kurulum",     svg: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/></svg>' },
+{ id: "control", href: "/studyo",        view: "control", label: "K1 Rehabilitasyon", svg: '<svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>' },
+{ id: "media",   href: "/studyo/medya",  view: "media",   label: "Aile Sesi",         svg: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/></svg>' },
+{ id: "k2",      href: "/cihaz",         view: "k2",      label: "K2 Cihazlar",       svg: '<svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15l4-5 4 3 4-6"/></svg>' },
+{ id: "k3",      href: "/gozlem",        view: "k3",      label: "K3 Gözlem",         svg: '<svg viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.6"/></svg>' },
+{ id: "k4",      href: "/arge/rem",      view: "k4",      label: "K4 Mercek",         svg: '<svg viewBox="0 0 24 24"><path d="M12 4L4 19h16L12 4z"/></svg>' },
+{ id: "report",  href: "/analiz/bep",    view: "report",  label: "K5 Akademik",       svg: '<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="1.5"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/></svg>' },
+{ id: "k6",      href: "/kasa",          view: "k6",      label: "K6 Kasa",           svg: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' },
+{ id: "admin",   href: "/admin",         view: "admin",   label: "Admin",             svg: '<svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/><path d="M9.5 12.2l1.8 1.8 3.5-3.8"/></svg>' },
 ];
 const SYS_PAGES = [
 { href: "/ayarlar",     label: "Ayarlar",        svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>' },
@@ -28,23 +28,23 @@ const SYS_PAGES = [
 { href: "/frekanslar",  label: "Frekanslar",     svg: '<svg viewBox="0 0 24 24"><path d="M2 12h3l2.5-6.5L11 18.5l3-11 2.5 7.5 2-3H22"/></svg>' },
 { href: "/gelisim",     label: "Gelişim",        svg: '<svg viewBox="0 0 24 24"><line x1="4" y1="20" x2="20" y2="20"/><rect x="5.5" y="13" width="3" height="7" rx="0.8"/><rect x="10.5" y="9" width="3" height="11" rx="0.8"/><rect x="15.5" y="5" width="3" height="15" rx="0.8"/></svg>' },
 { href: "/profil",      label: "Profil",         svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>' },
-{ href: "/akademisyen", label: "Akademisyen & QR", svg: '<svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>' },
+{ href: "/akademi",     label: "Akademi & QR",   svg: '<svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>' },
 { href: "/tanitim",     label: "Tanıtım",        svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.8"/></svg>' },
 { href: "/lisans",      label: "Lisans & Fiyat", svg: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' },
 { href: "/yorumlar",    label: "Yorumlar ★",     svg: '<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' },
 { href: "/yasal",       label: "Yasal & KVKK",   svg: '<svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>' },
 ];
-const PAGE_CYCLE = ["/", "/tanitim", "/ayarlar", "/kalibrasyon", "/frekanslar", "/gelisim", "/profil", "/akademisyen", "/lisans", "/yorumlar", "/yasal"];
+const PAGE_CYCLE = ["/", "/cihaz", "/studyo", "/tanitim", "/ayarlar", "/kalibrasyon", "/frekanslar", "/gelisim", "/profil", "/akademi", "/lisans", "/yorumlar", "/yasal"];
 const VIEW_CYCLE = ["setup", "control", "media", "k2", "k3", "k4", "report", "k6"];
 const MAESTRO_HINTS = {
 "/":            "Ana Vitrin: 12 klinik modüle tek tıkla geçebilir, üst kenardan aşağı kaydırarak Komut Panelini veya ortadan sağa/sola kaydırarak diğer sayfaları açabilirsiniz.",
+"/cihaz":       "Klinik Cihazlar: Her klinik simülatör kendi sade sayfasında açılır; çalışmak istediğiniz cihazı seçin.",
 "/profil":      "Akademik Profil: Portreye tıklayarak tam boyut inceleyebilir, Ayarlar sayfasından öğrenci/mezun ünvanını güncelleyebilirsiniz.",
 "/ayarlar":     "Site & Cihaz Ayarları: Tema, çocuk seslendirme (TTS), kamera/mikrofon izinleri ve KVKK yerel yedeği tüm modüllerle anlık eşitlenir.",
 "/kalibrasyon": "Kalibrasyon Merkezi: Coupler/SLM, AC40 biyolojik aktarım veya iki adımlı mikrofon kalibrasyonu ile tüm klinik çıkışları referanslayın.",
 "/frekanslar":  "11 Frekans Matrisi: 125–8000 Hz aralığında Sağ/Sol RETSPL ofsetlerini dengeleyip kaydederek AC40 ve K1 çıkışına yansıtın.",
 "/gelisim":     "Vaka Gelişim Takibi: K1 oyun doğruluk/tepki eğrisini ve LittlEARS, IT-MAIS, PEACH pediatrik ölçeklerini boylamsal olarak izleyin.",
-"/akademisyen": "Akademisyen Modu: Öğrenci QR kodlarını okutarak yerel öğrenci arşivinize ekleyin, pratik skorlarını ve OSCE sınavlarını değerlendirin.",
-"/hoca":        "Akademisyen Modu: Öğrenci QR kodlarını okutarak yerel öğrenci arşivinize ekleyin, pratik skorlarını ve OSCE sınavlarını değerlendirin.",
+"/akademi":     "Akademi Modu: Öğrenci QR kodlarını okutarak yerel öğrenci arşivinize ekleyin, pratik skorlarını ve OSCE sınavlarını değerlendirin.",
 "/tanitim":     "Sudeloji Platform Tanıtımı: 9 medikal cihaz simülatörü, K1 3B Hologram Stüdyo, Akademisyen OSCE Modu ve %100 Yerel KVKK mimarisini keşfedin.",
 "/lisans":      "Lisans & Fiyatlandırma: Değer bazlı klinik ve üniversite (yıllık 50 öğrenci) lisans paketleri; yalnızca HES sunucuda, tüm vaka verisi yerel cihazda tutulur.",
 "/yorumlar":    "Herkese Açık Yorumlar: Akademisyen, odyolog ve öğrenci görüşleri ünvan/kurum/şehir bilgisi ve HES + zaman damgalı açık rıza onayıyla kalıcı olarak yayınlanır.",
@@ -61,6 +61,12 @@ const MAESTRO_HINTS = {
 "k2:speech":    "Konuşma Odyometrisi: 1. SRT eşiği → 2. WRS/SDS (SRT+35 dB, PB-25) → 3. MCL/UCL dinamik aralık sırasıyla manuel geçiş yapın.",
 "k2:snr":       "Gürültüde Konuşma (SNR-50) & Kayıp Simülasyonu: Aktif AC40 odyogramını senkronize ederek ailelere gerçekçi işitme kaybı deneyimi sunun.",
 "k2:tinnitus":  "Tinnitus Eşleştirme & Notch Terapisi: Çınlama frekansını eşleştirip çentik (notch) filtresi ile canlı ses maskeleme ve THI skoru kaydedin.",
+"k2:tymp":      "Klinik Timpanometri & Akustik Refleks: 226/1000 Hz prob tonu ile +200 → -400 daPa basınç taraması yapın, Jerger sınıflandırmasını ve İpsi/Kontra refleks eşiklerini inceleyin.",
+"k2:oae":       "OAE Otoakustik Emisyon: DPOAE ve TEOAE modlarında SNR ≥ 6 dB kriteriyle dış tüy hücresi (OHC) yanıtını ve ortam gürültüsü etkisini doğrulayın.",
+"k2:abr":       "ABR / BERA: 80→10 dB nHL şelale izi üzerinde Dalga I–III–V latanslarını ve I–V ≤ 4.4 ms santral iletim süresini analiz edin.",
+"k2:vestibular":"Vestibüler Lab (vHIT / VNG): Baş savurma VOR kazancını, covert/overt catch-up sakkadları ve VNG nistagmus SPV hızını inceleyin.",
+"k2:sisi":      "Ayırıcı Batarya (SISI · Tone Decay · ABLB): Koklear rekrütman ile retrokoklear sinir adaptasyonunu eşik üstü testlerle ayırt edin.",
+"k2:hit":       "HIT İşitme Cihazı Test Kutusu (IEC 60118-7): 2 cc coupler üzerinde OSPL90, FOG, EIN ve THD elektroakustik toleranslarını test edin.",
 "k3":           "K3 Optik Gözlem & VRA: Kamera akışı yalnızca bellekte işlenir (0 kayıt / KVKK); baş yönelimi algılandığında görsel ödül tetiklenir.",
 "k4":           "K4 Pasif Akustik Mercek (REM): 41A/41B Helmholtz parametreleriyle NAL-NL2 veya DSL v5 ±5 dB hedef koridor uyumunu optimize edin.",
 "report":       "K5 Akademik Analiz & BEP: Oturum özetini, konfüzyon matrisini ve SPSS uyumlu CSV çıktısını tek tıkla oluşturun.",
@@ -364,7 +370,7 @@ const stored = (sessionStorage.getItem("sudeloji_active_role") || localStorage.g
 if (ROLE_OPTIONS.some((r) => r.id === stored)) return stored;
 const badge = (document.getElementById("activeRoleBadgeText")?.textContent || "").toLowerCase();
 if (badge.includes("admin") || badge.includes("yönet")) return "admin";
-if (badge.includes("hoca") || badge.includes("akadem")) return "academic";
+if (badge.includes("akadem")) return "academic";
 if (badge.includes("öğren")) return "student";
 if (badge.includes("veli") || badge.includes("çocuk")) return "parent";
 return "expert";
@@ -414,7 +420,7 @@ if (deck) deck.classList.toggle("open", deckOpen);
 if (bd) bd.classList.toggle("open", deckOpen);
 if (trig) {
 trig.classList.toggle("is-active", deckOpen);
-trig.textContent = deckOpen ? "⌃ Kapat" : "⌄ Panel";
+trig.textContent = deckOpen ? "⌃ Kapat" : "☰ Menü";
 }
 if (ear) {
 ear.textContent = deckOpen ? "⌃ Üst Paneli Kapat" : "⌄ Üst Panel";
@@ -781,10 +787,17 @@ const clean = String(text || "").trim();
 const currentlySpeaking = Boolean(activeTtsSource || activeAudio || (global.speechSynthesis && global.speechSynthesis.speaking));
 if (currentlySpeaking) {
 stopLcdSpeech();
+global.SudI18n?.stopSpeaking?.();
 return;
 }
 if (!clean) return;
 speechMuted = false;
+setSpeakBtnState("speaking");
+if (global.SudI18n && typeof global.SudI18n.speak === "function") {
+global.SudI18n.speak(clean.slice(0, 320), { autoTranslate: true })
+.finally(() => setSpeakBtnState(speechMuted ? "muted" : "idle"));
+return;
+}
 const tap = ensureGlobalAudioTap();
 fetch("/api/ai/tts/speak", {
 method: "POST",
@@ -864,19 +877,20 @@ document.body.dataset.ownerNo ||
 if (!isKonsol) {
 const map = {
 "/":            { code: "SUD-VTR", name: "Akademik & Klinik Vitrin", big: "12 ÜNİTE", sub: "3B Konsol Hazır" },
+"/cihaz":       { code: "SUD-K2",  name: "Klinik Cihazlar Merkezi", big: "9 CİHAZ", sub: "Tek-Konu Seçimi" },
 "/profil":      { code: "SUD-PRO", name: "Öğrenci & Odyolog Profili", big: document.body.dataset.ownerNo || "22395057", sub: document.body.dataset.ownerName || "Ody. Öğr. Sude CENĞİZ" },
 "/ayarlar":     { code: "SUD-SET", name: "Merkezi Site & Cihaz Ayarları", big: (document.documentElement.getAttribute("data-theme") || "PANEL").toUpperCase(), sub: calOk ? "Kalibreli" : "Yerel Mod" },
 "/kalibrasyon": { code: "SUD-CAL", name: "Kablosuz Kalibrasyon Merkezi", big: calOk ? "KALİBRELİ" : "REFERANS", sub: "SPL · SLM · AC40" },
 "/frekanslar":  { code: "SUD-FRQ", name: "11 Frekans Ofset Matrisi", big: "125–8000 Hz", sub: "Sağ / Sol RETSPL" },
 "/gelisim":     { code: "SUD-DEV", name: "Vaka Gelişim & Pediatrik Ölçekler", big: document.getElementById("kAcc")?.textContent || "BOYLAMSAL", sub: "K1 · LittlEARS · IT-MAIS · PEACH" },
-"/akademisyen": { code: "SUD-EDU", name: "Akademisyen Modu & QR Öğrenci Arşivi", big: document.getElementById("hCountBadge")?.textContent || "AKADEMİSYEN", sub: "QR Öğrenci Takibi & OSCE" },
-"/hoca":        { code: "SUD-EDU", name: "Akademisyen Modu & QR Öğrenci Arşivi", big: document.getElementById("hCountBadge")?.textContent || "AKADEMİSYEN", sub: "QR Öğrenci Takibi & OSCE" },
+"/akademi":     { code: "SUD-EDU", name: "Akademi & QR Öğrenci Arşivi", big: document.getElementById("hCountBadge")?.textContent || "AKADEMİ", sub: "QR Öğrenci Takibi & OSCE" },
 "/tanitim":     { code: "SUD-PRO", name: "Platform Tanıtımı & Özellikler",   big: "9 CİHAZ", sub: "Medikal Simülasyon · KVKK" },
 "/lisans":      { code: "SUD-LIC", name: "Lisanslama & Üniversite Programı",   big: document.getElementById("licCurStat")?.textContent || "LİSANS", sub: "HES Korumalı · Yerel KVKK" },
 "/yorumlar":    { code: "SUD-REV", name: "Doğrulanmış Yorumlar & 5 Yıldız",    big: document.getElementById("revAvgBox")?.textContent || "5.0 ★", sub: "HES & Zaman Damgalı Açık Onay" },
 "/yasal":       { code: "SUD-LAW", name: "Yasal Merkez & KVKK Güvencesi",      big: "KVKK 6698", sub: "MDR Feragatname · Mesafeli Satış" },
 };
-const m = map[p] || { code: "SUD-SYS", name: document.body.dataset.pageBrief || "Sudeloji", big: "HAZIR", sub: "Odyoloji Platformu" };
+const baseKey = map[p] ? p : Object.keys(map).find((k) => k !== "/" && p.startsWith(k + "/"));
+const m = (baseKey ? map[baseKey] : null) || { code: "SUD-SYS", name: document.body.dataset.pageBrief || "Sudeloji", big: "HAZIR", sub: "Odyoloji Platformu" };
 return {
 code: m.code,
 name: m.name,
@@ -887,7 +901,7 @@ earCls: "is-ok",
 calTag: calOk ? "KALİBRELİ" : "KVKK YEREL",
 calCls: calOk ? "is-ok" : "is-wn",
 caseTxt,
-hintKey: p,
+hintKey: baseKey || p,
 };
 }
 const v = getActiveConsoleView();
@@ -918,6 +932,42 @@ sub = "Gürültüde Konuşma & Kayıp Sim.";
 } else if (subId === "tinnitus") {
 big = (document.getElementById("tinFreqLbl")?.textContent || "4000 Hz").trim();
 sub = "Tinnitus & Çift-Kaskad Notch";
+} else if (subId === "tymp") {
+const typ = (document.getElementById("tympKpiType")?.textContent || "Tip A").trim();
+const tpp = (document.getElementById("tympKpiTpp")?.textContent || "-10 daPa").trim();
+const comp = (document.getElementById("tympKpiComp")?.textContent || "0.85 ml").trim();
+big = `${typ} · ${tpp}`;
+sub = `Kompliyans ${comp} · İmitansmetre`;
+const isLeft = document.getElementById("tympEarL")?.classList.contains("active");
+if (isLeft) { earTag = "SOL · L"; earCls = "is-l"; }
+} else if (subId === "oae") {
+const res = (document.getElementById("oaeKpiResult")?.textContent || "GEÇTİ").trim();
+const bands = (document.getElementById("oaeKpiBands")?.textContent || "6 / 6").trim();
+big = `${res} · ${bands}`;
+sub = `Ort. SNR ${(document.getElementById("oaeKpiSnr")?.textContent || "21.5 dB").trim()}`;
+if (document.getElementById("oaeEarL")?.classList.contains("active")) { earTag = "SOL · L"; earCls = "is-l"; }
+} else if (subId === "abr") {
+const w5 = (document.getElementById("abrKpiW5")?.textContent || "5.50 ms").trim();
+const iv = (document.getElementById("abrKpiIv")?.textContent || "3.95 ms").trim();
+big = `V: ${w5}`;
+sub = `I–V: ${iv} · Şelale`;
+if (document.getElementById("abrEarL")?.classList.contains("active")) { earTag = "SOL · L"; earCls = "is-l"; }
+} else if (subId === "vestibular") {
+const gain = (document.getElementById("vestKpiGain")?.textContent || "0.98").trim();
+const sac = (document.getElementById("vestKpiSaccade")?.textContent || "Yok").trim();
+big = `VOR ${gain}`;
+sub = `Sakkad: ${sac}`;
+} else if (subId === "sisi") {
+const mode = (document.getElementById("sisiKpiMode")?.textContent || "SISI").trim();
+const score = (document.getElementById("sisiKpiScore")?.textContent || "%90").trim();
+big = `${mode} · ${score}`;
+sub = (document.getElementById("sisiKpiSite")?.textContent || "Koklear").trim();
+if (document.getElementById("sisiEarL")?.classList.contains("active")) { earTag = "SOL · L"; earCls = "is-l"; }
+} else if (subId === "hit") {
+const st = (document.getElementById("hitKpiStatus")?.textContent || "GEÇTİ").trim();
+const ospl = (document.getElementById("hitKpiOspl")?.textContent || "115.7 dB").trim();
+big = `${st} · ${ospl}`;
+sub = `FOG ${(document.getElementById("hitKpiFog")?.textContent || "46.7 dB").trim()} · 2cc`;
 } else if (subId === "rt60") {
 big = (document.getElementById("k2RtLbl")?.textContent || "0.65 sn").trim();
 sub = "Oda Yankılanma & SPL";
@@ -991,122 +1041,55 @@ hintKey: v,
 }
 function renderDeckSubRow() {
 const wrap = document.getElementById("sudDeckSubWrap");
-const lbl = document.getElementById("sudDeckSubLbl");
-const host = document.getElementById("sudDeckSubGrid");
-if (!wrap || !host) return;
-const sub = getContextSubButtons();
-const hasGroups = Array.isArray(sub.groups) && sub.groups.length > 0;
-if (!hasGroups && !sub.items.length) {
-wrap.classList.add("is-empty");
-host.innerHTML = "";
+if (wrap) wrap.classList.add("is-empty");
 return;
 }
-wrap.classList.remove("is-empty");
-if (lbl) lbl.textContent = sub.title;
-host.innerHTML = "";
-const buildTile = (it) => {
-const b = document.createElement("button");
-b.type = "button";
-b.className = "sud-tile-btn" + (it.active ? " active" : "") + (it.okTone ? " is-ok" : "");
-b.title = it.label;
-const ico = it.icon || (it.active ? "●" : "◉");
-b.innerHTML = `
-<span class="sud-tile-cap"><span>${ico}</span><span class="sud-tile-led" aria-hidden="true"></span></span>
-<span class="sud-tile-lbl">${it.label}</span>
-`;
-b.addEventListener("click", () => {
-if (typeof it.onClick === "function") it.onClick();
-else if (it.el) it.el.click();
-if (it.closeOnClick !== false) {
-setDeckOpen(false);
-} else {
-global.setTimeout(() => { if (deckOpen) renderDeckSubRow(); }, 60);
-}
-scheduleSync();
-});
-return b;
-};
-if (hasGroups) {
-host.className = "sud-deck-sub-groups";
-sub.groups.forEach((grp) => {
-const gEl = document.createElement("div");
-gEl.className = "sud-deck-sub-group";
-const tEl = document.createElement("div");
-tEl.className = "sud-deck-sub-group-title";
-tEl.textContent = grp.title;
-const gridEl = document.createElement("div");
-gridEl.className = "sud-deck-sub-grid";
-grp.items.forEach((it) => gridEl.appendChild(buildTile(it)));
-gEl.appendChild(tEl);
-gEl.appendChild(gridEl);
-host.appendChild(gEl);
-});
+function setTranslatableText(el, val) {
+if (!el) return;
+const raw = String(val || "").trim();
+if (global.SudI18n && typeof global.SudI18n.setSourceText === "function") {
+global.SudI18n.setSourceText(el, raw);
 return;
 }
-host.className = "sud-deck-sub-grid";
-sub.items.forEach((it) => host.appendChild(buildTile({ ...it, icon: "🎛️", closeOnClick: true })));
+if (el.dataset.sudSrcText !== raw) {
+el.dataset.sudSrcText = raw;
+if (el.textContent !== raw) el.textContent = raw;
+}
 }
 function syncLcdAndDeck() {
 const t = computeLiveTelemetry();
 setTextIfChanged("sudLcdUnitCode", t.code);
-setTextIfChanged("sudLcdUnitName", t.name);
-setTextIfChanged("sudLcdBigNum", t.big);
-setTextIfChanged("sudLcdSubMeta", t.sub);
-setTextIfChanged("sudLcdCaseLbl", `Vaka: ${t.caseTxt}`);
-const earEl = document.getElementById("sudLcdEarTag");
-if (earEl) {
-if (earEl.textContent !== t.earTag) earEl.textContent = t.earTag;
-earEl.className = `sud-lcd-tag ${t.earCls}`;
-}
+const titleEl = document.getElementById("sudLcdV3Title");
+const preferredTitle = (document.body.dataset.pageBrief || "").trim();
+const titleVal = (preferredTitle && curPath() !== "/" && curPath() !== "/vitrin") ? preferredTitle : t.name;
+setTranslatableText(titleEl, titleVal);
 const calEl = document.getElementById("sudLcdCalTag");
 if (calEl) {
-let calTxt = t.calTag;
-let calCls = t.calCls;
-let calTitle = "Kalibrasyon & Transdüser Ayarlarına Git";
+let calTxt = "Yerel";
+let isOk = false;
 if (global.SudCalibration && typeof global.SudCalibration.getCalibrationAgeInfo === "function") {
 const info = global.SudCalibration.getCalibrationAgeInfo();
 if (info.status === "ok") {
-calTxt = `🟢 ${info.label}`;
-calCls = "is-ok";
+calTxt = "Kalibreli";
+isOk = true;
 } else if (info.status === "due") {
-calTxt = `🟠 ${info.label}`;
-calCls = "is-wn";
+calTxt = "Yenile";
+isOk = false;
 } else {
-calTxt = `⚪ CAL (${info.iaDb}dB IA)`;
-calCls = "is-wn";
-}
-calTitle = `${info.transducerLabel} · IA: ${info.iaDb} dB · Kalibrasyon sayfasını aç`;
-}
-if (calEl.textContent !== calTxt) calEl.textContent = calTxt;
-calEl.className = `sud-lcd-tag ${calCls}`;
-calEl.title = calTitle;
-if (!calEl.dataset.calNavBound) {
-calEl.dataset.calNavBound = "1";
-calEl.style.cursor = "pointer";
-calEl.addEventListener("click", () => { global.location.href = "/kalibrasyon"; });
+calTxt = `Referans`;
+isOk = false;
 }
 }
-const hintText = lastMaestroMsg || MAESTRO_HINTS[t.hintKey] || MAESTRO_HINTS["/"];
-setTextIfChanged("sudLcdAiText", hintText);
-const sub = getContextSubButtons();
-const stepLbl = document.getElementById("sudLcdStepLbl");
-if (stepLbl) {
-let lbl = t.name;
-if (sub.items.length) {
-const cur = sub.items.find((x) => x.active) || sub.items[0];
-lbl = cur.label;
+calEl.className = `sud-v3-pill ${isOk ? "is-cal-ok" : "is-cal-wn"}`;
+const calTxtEl = calEl.querySelector(".sud-v3-cal-txt");
+setTranslatableText(calTxtEl, calTxt);
 }
-if (stepLbl.textContent !== lbl) stepLbl.textContent = lbl;
-}
-const activeView = isKonsol ? getActiveConsoleView() : null;
 const p = curPath();
 document.querySelectorAll("#sudCommandDeck [data-deck-mod]").forEach((el) => {
-const mView = el.dataset.deckView || "";
 const mHref = (el.getAttribute("href") || "").split("?")[0];
-const act = isKonsol ? (mView && mView === activeView) : (mHref === p);
+const act = mHref === "/" ? (p === "/" || p === "/vitrin") : (mHref === p || p.startsWith(mHref + "/"));
 el.classList.toggle("active", Boolean(act));
 });
-if (deckOpen) renderDeckSubRow();
 syncRoleUI();
 }
 function scheduleSync() {
@@ -1268,155 +1251,147 @@ if (e.pointerType === "touch" || !tracking) return;
 onEnd(lastX, lastY);
 }, { passive: true, capture: true });
 }
+function getSmartBackTarget(path) {
+if (!path || path === "/" || path === "/vitrin") return null;
+if (path.startsWith("/cihaz/")) return { href: "/cihaz", label: "← Cihazlar" };
+if (path.startsWith("/studyo/")) return { href: "/studyo", label: "← Stüdyo" };
+if (path.startsWith("/akademi/") || path.startsWith("/arge/") || path.startsWith("/analiz/") || path.startsWith("/sunum/")) {
+return { href: "/akademi", label: "← Akademi" };
+}
+if (path === "/gelisim/karsilastirma") return { href: "/gelisim", label: "← Gelişim" };
+if (path === "/frekanslar/egri") return { href: "/frekanslar", label: "← 11 Frekans" };
+if (path.startsWith("/kalibrasyon/") || path === "/frekanslar" || path === "/gelisim" || path.startsWith("/gelisim/")) {
+return { href: "/kalibrasyon", label: "← Kalibrasyon" };
+}
+if (path === "/yorumlar/yaz") return { href: "/yorumlar", label: "← Yorumlar" };
+if (path === "/admin/uye-ekle") return { href: "/admin/uyeler", label: "← Üyeler" };
+if (path.startsWith("/kasa/")) return { href: "/kasa", label: "← Kasa" };
+if (path.startsWith("/ayarlar/") || path === "/ayarlar" || path.startsWith("/lisans/") || path === "/lisans" ||
+path === "/tanitim" || path === "/yorumlar" || path === "/yasal" || path.startsWith("/profil") ||
+path.startsWith("/admin/") || path === "/admin" || path === "/kasa") {
+return { href: "/sistem", label: "← Sistem" };
+}
+return { href: "/", label: "← Ana Sayfa" };
+}
 function mountCommandLcd() {
 if (document.getElementById("sudInstrumentLcd")) return;
-isKonsol = curPath() === "/konsol";
+const pNow = curPath();
+if (pNow === "/" || pNow === "/vitrin") {
+document.documentElement.setAttribute("data-sud-home", "1");
+}
+isKonsol = pNow === "/konsol" || pNow === "/konsol/tumu" || document.body?.dataset?.sudConsolePage === "1";
 document.documentElement.setAttribute("data-sud-lcd", "1");
 const curTheme = document.documentElement.getAttribute("data-theme") || "panel";
-const vuSegs = Array.from({ length: 8 }, (_, i) =>
-`<span class="sud-lcd-vu-seg${i < 2 ? " on-ok" : ""}"></span>`
-).join("");
+const backInfo = getSmartBackTarget(pNow);
+const backHtml = backInfo ? `<a class="sud-v3-back" href="${backInfo.href}">${backInfo.label}</a>` : "";
+const curLangCode = (global.SudI18n?.getLang?.() || localStorage.getItem("sudeloji_lang") || "tr").toUpperCase();
 const lcd = document.createElement("header");
 lcd.id = "sudInstrumentLcd";
-lcd.setAttribute("aria-label", "Sudeloji İnce Cihaz Üst Şasisi ve Canlı Maestro Ekranı");
+lcd.setAttribute("aria-label", "Sudeloji Medikal Üst Çubuk");
 lcd.innerHTML = `
-<div class="sud-lcd-glass">
-<div class="sud-lcd-sec">
-<a class="sud-lcd-logo" href="/" title="Sudeloji Ana Sayfa">
+<div class="sud-v3-bar">
+<div class="sud-v3-left">
+${backHtml}
+<a class="sud-v3-brand" href="/" title="Sudeloji Ana Sayfa">
 <img src="/static/img/logo_sudeloji.png?v=logo9" alt="Sudeloji" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/static/img/sudeloji_koklea.svg?v=logo9';}" />
+<span class="sud-v3-brand-name" data-no-translate="1">Sudeloji</span>
 </a>
-<span class="sud-lcd-unit-code" id="sudLcdUnitCode">SUD-SYS</span>
-<span class="sud-lcd-big-num" id="sudLcdBigNum">HAZIR</span>
-<span class="sud-lcd-tag is-ok" id="sudLcdEarTag">ÇİFT</span>
-<span class="sud-lcd-tag is-wn" id="sudLcdCalTag">KVKK</span>
+<span class="sud-v3-sep" aria-hidden="true"></span>
+<span class="sud-v3-title" id="sudLcdV3Title">Sudeloji</span>
+<span class="sud-v3-code" id="sudLcdUnitCode" data-no-translate="1">SUD-OS</span>
 </div>
-<div class="sud-lcd-sec mid">
-<span class="sud-lcd-ai-dot" aria-hidden="true"></span>
-<div class="sud-lcd-ai-text" id="sudLcdAiText">Sistem hazır. Üst kulakçıktan veya ortadan sağa/sola kaydırarak geçebilirsiniz.</div>
-<span class="sud-lcd-vu-bars" id="sudLcdVuBars">${vuSegs}</span>
-<span class="sud-lcd-spl-txt" id="sudLcdSplTxt">SPL</span>
-<button type="button" class="sud-lcd-btn" id="sudLcdSpeakBtn" title="Maestro yorumunu sesli oku / sustur">🔊</button>
-<button type="button" class="sud-lcd-btn" id="sudLcdAiOpenBtn" title="Maestro AI sohbet panelini aç">AI</button>
-</div>
-<div class="sud-lcd-sec">
-<span class="sud-lcd-tag is-l" id="sudLcdRoleTag" title="Aktif rol (Üst Panelden değiştir)">ODYOLOG</span>
-<button type="button" class="sud-lcd-btn" id="sudLcdPrevBtn" title="Önceki cihaz / sekme">‹</button>
-<span class="sud-lcd-step-lbl" id="sudLcdStepLbl">Modül</span>
-<button type="button" class="sud-lcd-btn" id="sudLcdNextBtn" title="Sonraki cihaz / sekme">›</button>
-<button type="button" class="sud-lcd-btn is-primary" id="sudLcdDeckBtn" title="Üst Komut Panelini aç / kapat">⌄ Panel</button>
+<div class="sud-v3-right">
+<a class="sud-v3-pill is-cal-wn" id="sudLcdCalTag" href="/kalibrasyon" title="Kalibrasyon Durumu"><span class="sud-v3-dot"></span><span class="sud-v3-cal-txt">Referans</span></a>
+<button type="button" class="sud-v3-pill" id="sudLcdLangBtn" data-no-translate="1" title="Dil Seçimi / Google Translate (25+ Dil)">🌐 ${curLangCode} ▾</button>
+<button type="button" class="sud-v3-pill" id="sudLcdSpeakBtn" data-no-translate="1" title="Seçili dilde sesli oku / sustur">🔊</button>
+<button type="button" class="sud-v3-pill" id="sudLcdAiOpenBtn" data-no-translate="1" title="Maestro AI Odyolog Paneli">AI</button>
+<button type="button" class="sud-v3-pill is-primary" id="sudLcdDeckBtn" title="Menü">☰ Menü</button>
 </div>
 </div>
 `;
-const topEar = document.createElement("button");
-topEar.type = "button";
-topEar.id = "sudTopEarTab";
-topEar.title = "Üst Komut Panelini aç / kapat (aşağı kaydırarak da açılır)";
-topEar.textContent = "⌄ Üst Panel";
 const backdrop = document.createElement("div");
 backdrop.id = "sudCommandBackdrop";
 const deck = document.createElement("section");
 deck.id = "sudCommandDeck";
-deck.setAttribute("aria-label", "Sudeloji Üst Komut Paneli");
+deck.setAttribute("aria-label", "Sudeloji Hızlı Menü");
 const themeHtml = THEMES.map(
 (th) => `<button type="button" class="sud-deck-btn is-tool${th.id === curTheme ? " active" : ""}" data-deck-th="${th.id}">${th.label}</button>`
 ).join("");
-const roleHtml = ROLE_OPTIONS.map(
-(r) => `<button type="button" class="sud-deck-btn is-tool is-role${r.id === getActiveRoleId() ? " active" : ""}" data-deck-role="${r.id}">${r.label}</button>`
-).join("");
-const modHtml = MAIN_MODULES.map((m) =>
-`<a class="sud-deck-btn" href="${m.href}" data-deck-mod="${m.id}" data-deck-view="${m.view || ""}">${m.svg}<span>${m.label}</span></a>`
-).join("");
-const sysHtml = SYS_PAGES.map((s) =>
-`<a class="sud-deck-btn" href="${s.href}" data-deck-mod="${s.href}">${s.svg}<span>${s.label}</span></a>`
+const V3_MENU_ROUTES = [
+{ id: "home",    href: "/",            label: "Ana Sayfa",             svg: MAIN_MODULES[0].svg },
+{ id: "k2",      href: "/cihaz",       label: "Klinik Cihazlar",       svg: MAIN_MODULES[4].svg },
+{ id: "control", href: "/studyo",      label: "Oyun Stüdyosu",         svg: MAIN_MODULES[2].svg },
+{ id: "setup",   href: "/oda",         label: "Vaka & QR Odası",       svg: MAIN_MODULES[1].svg },
+{ id: "akademi", href: "/akademi",     label: "Akademi & Ar-Ge",       svg: SYS_PAGES[5].svg },
+{ id: "cal",     href: "/kalibrasyon", label: "Kalibrasyon & Gelişim", svg: SYS_PAGES[1].svg },
+{ id: "sistem",  href: "/sistem",      label: "Sistem & Platform",     svg: SYS_PAGES[0].svg },
+];
+const menuHtml = V3_MENU_ROUTES.map((m) =>
+`<a class="sud-deck-btn" href="${m.href}" data-deck-mod="${m.id}">${m.svg}<span>${m.label}</span></a>`
 ).join("");
 deck.innerHTML = `
-<div class="sud-deck-row is-top">
+<div class="sud-deck-row is-top" style="justify-content:space-between;width:100%;">
+<strong style="font-size:13px;">Sudeloji Menü</strong>
 <div class="sud-deck-row">
-<a class="sud-lcd-logo" href="/" title="Ana Sayfa" style="width:26px;height:26px;flex:0 0 26px;">
-<img src="/static/img/logo_sudeloji.png?v=logo9" alt="Sudeloji" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/static/img/sudeloji_koklea.svg?v=logo9';}" />
-</a>
-<strong style="font-size:13.5px;">Sudeloji Komut Paneli</strong>
-<span style="font-size:11px;opacity:0.72;">Odyoloji Platformu</span>
-</div>
-<div class="sud-deck-row">
-${themeHtml}
-<button type="button" class="sud-deck-btn is-tool" id="sudDeckInstallBtn" data-sud-install-btn="1" title="Sudeloji uygulamasını cihaza indir ve kur">📲 Uygulama İndir / Kur</button>
-<button type="button" class="sud-deck-btn is-tool" id="sudDeckSensorBtn" title="Pusula, Jiroskop, Titreşim Motoru, Mikrofon ve Kamera izinlerini yönet">📡 Sensör &amp; İzinler</button>
-<button type="button" class="sud-deck-btn is-tool" id="sudDeckPdfBtn" title="HES & tarih filigranlı A4 klinik özet raporu aç">📄 PDF Rapor</button>
-<button type="button" class="sud-deck-btn is-tool" id="sudDeckHwQrBtn" title="Veliye özel K1 Ev Ödevi QR kartı üret">🏡 Ev Ödevi QR</button>
-<button type="button" class="sud-deck-btn is-tool" id="sudTourBtn" title="30 saniyelik etkileşimli hızlı başlangıç turu">🧭 30 sn Tur</button>
-<button type="button" class="sud-deck-btn is-tool" id="sudLangToggleBtn" title="Arayüz Dili: Türkçe / English">🌐 TR/EN</button>
-<button type="button" class="sud-deck-btn is-tool" id="sudDeckSplBtn">SPL</button>
-<button type="button" class="sud-deck-btn is-tool" id="sudDeckHesBtn" style="font-family:ui-monospace,Consolas,monospace;">HES: —</button>
-<button type="button" class="sud-deck-btn is-tool" id="sudDeckKvkkBtn">KVKK</button>
-<button type="button" class="sud-deck-btn is-tool" id="sudDeckContactBtn">İletişim</button>
-<button type="button" class="sud-deck-btn is-tool" id="sudDeckFsBtn">F11</button>
-<button type="button" class="sud-deck-btn is-tool" id="sudDeckAiBtn">Maestro AI</button>
-<button type="button" class="sud-deck-btn is-tool" id="sudDeckUserBtn">Kullanıcı</button>
-<button type="button" class="sud-deck-btn is-tool" id="sudDeckCloseBtn">✕ Kapat</button>
+<button type="button" class="sud-deck-btn is-tool" id="sudDeckFsBtn">⛶ F11</button>
+<button type="button" class="sud-deck-btn is-tool" id="sudDeckCloseBtn">✕</button>
 </div>
 </div>
-<div class="sud-deck-role-bar">
-<span class="sud-deck-role-lbl">Aktif Rol Geçişi:</span>
-${roleHtml}
-</div>
-<div>
-<div class="sud-deck-sec-lbl">
-<span>Klinik Modüller &amp; Sistem Sayfaları</span>
-<span>Seçim sonrası panel otomatik kapanır · ESC ile kapat</span>
-</div>
+<div class="sud-deck-row">${themeHtml}</div>
 <div class="sud-deck-grid">
-${modHtml}
-${sysHtml}
+${menuHtml}
 </div>
+<div class="sud-deck-row" style="justify-content:space-between;padding-top:4px;border-top:1px solid rgba(148,163,184,0.16);">
+<button type="button" class="sud-deck-btn is-tool" id="sudDeckUserBtn">👤 Profil &amp; Rol</button>
+<button type="button" class="sud-deck-btn is-tool" id="sudDeckInstallBtn" data-sud-install-btn="1">📲 Uygulama Kur</button>
 </div>
-<div class="sud-deck-sub-wrap is-empty" id="sudDeckSubWrap">
-<div class="sud-deck-sec-lbl">
-<span id="sudDeckSubLbl">Aktif Sayfa Alt Modülleri</span>
-<span>Ortadan sağa/sola kaydırarak da geçebilirsiniz</span>
-</div>
-<div class="sud-deck-sub-grid" id="sudDeckSubGrid"></div>
-</div>
-<div class="sud-deck-grabber" id="sudDeckGrabber" title="Yukarı kaydırarak veya tıklayarak kapat"></div>
 `;
 const rail = document.createElement("div");
 rail.id = "sudBottomRail";
 rail.innerHTML = `
-<span>SUDELOJİ · BAŞKENT ÜNİVERSİTESİ ODYOLOJİ · KVKK YEREL</span>
-<span class="sud-rail-hint">Üst/Yan kenardan kaydır: Panel Aç/Kapa · Ortadan sağa/sola kaydır: Cihaz &amp; Sayfa Geçişi</span>
-<span>Ümit CENGİZ &amp; Gemini NEON · © Tüm Hakları Saklıdır</span>
+<span>SUDELOJİ · BAŞKENT ÜNİVERSİTESİ ODYOLOJİ · EĞİTİM &amp; REHABİLİTASYON SİMÜLATÖRÜ</span>
+<span>Ümit CENGİZ &amp; Ody. Öğr. Sude CENĞİZ · © 2026</span>
 `;
 const toast = document.createElement("div");
 toast.id = "sudSwipeToast";
 document.body.appendChild(lcd);
-document.body.appendChild(topEar);
 document.body.appendChild(backdrop);
 document.body.appendChild(deck);
+if (pNow === "/" || pNow === "/vitrin") {
 document.body.appendChild(rail);
+}
 document.body.appendChild(toast);
 mountTopSpeechWaveBar();
-document.getElementById("sudLcdDeckBtn").addEventListener("click", () => setDeckOpen(!deckOpen));
-topEar.addEventListener("click", () => setDeckOpen(!deckOpen));
-document.getElementById("sudLcdRoleTag").addEventListener("click", () => setDeckOpen(true));
-document.getElementById("sudLcdRoleTag").style.cursor = "pointer";
-deck.querySelectorAll("[data-deck-role]").forEach((b) => {
-b.addEventListener("click", () => switchRoleFromDeck(b.dataset.deckRole));
+document.getElementById("sudLcdDeckBtn")?.addEventListener("click", () => setDeckOpen(!deckOpen));
+document.getElementById("sudLcdLangBtn")?.addEventListener("click", () => {
+if (global.SudI18n && typeof global.SudI18n.openLanguageModal === "function") {
+global.SudI18n.openLanguageModal();
+} else {
+showToast("Dil menüsü yükleniyor...");
+}
+});
+global.addEventListener("sudeloji:lang-changed", (e) => {
+const code = String(e?.detail?.lang || "tr").toUpperCase();
+const b = document.getElementById("sudLcdLangBtn");
+if (b) b.textContent = `🌐 ${code} ▾`;
+const titleEl = document.getElementById("sudLcdV3Title");
+if (titleEl) setTranslatableText(titleEl, titleEl.dataset.sudSrcText || titleEl.textContent);
+const calTxtEl = document.querySelector("#sudLcdCalTag .sud-v3-cal-txt");
+if (calTxtEl) setTranslatableText(calTxtEl, calTxtEl.dataset.sudSrcText || calTxtEl.textContent);
 });
 backdrop.addEventListener("click", () => setDeckOpen(false));
-document.getElementById("sudDeckCloseBtn").addEventListener("click", () => setDeckOpen(false));
-document.getElementById("sudDeckGrabber").addEventListener("click", () => setDeckOpen(false));
-document.getElementById("sudLcdPrevBtn").addEventListener("click", () => stepContext(-1));
-document.getElementById("sudLcdNextBtn").addEventListener("click", () => stepContext(1));
-document.getElementById("sudLcdAiOpenBtn").addEventListener("click", () => toggleSideDrawer("right"));
-document.getElementById("sudLcdSpeakBtn").addEventListener("click", () => {
-speakText(document.getElementById("sudLcdAiText")?.textContent || "");
+document.getElementById("sudDeckCloseBtn")?.addEventListener("click", () => setDeckOpen(false));
+document.getElementById("sudLcdAiOpenBtn")?.addEventListener("click", () => toggleSideDrawer("right"));
+document.getElementById("sudLcdSpeakBtn")?.addEventListener("click", () => {
+const t = computeLiveTelemetry();
+const spoken = lastMaestroMsg || MAESTRO_HINTS[t.hintKey] || document.getElementById("sudLcdV3Title")?.textContent || "Sudeloji";
+speakText(spoken);
 });
 deck.querySelectorAll("[data-deck-th]").forEach((b) => {
 b.addEventListener("click", () => applyThemeAll(b.dataset.deckTh));
 });
-document.getElementById("sudDeckFsBtn").addEventListener("click", () => { toggleFullscreen(); setDeckOpen(false); });
-document.getElementById("sudDeckAiBtn").addEventListener("click", () => { setDeckOpen(false); toggleSideDrawer("right", true); });
-document.getElementById("sudDeckUserBtn").addEventListener("click", () => { setDeckOpen(false); toggleSideDrawer("left", true); });
+document.getElementById("sudDeckFsBtn")?.addEventListener("click", () => { toggleFullscreen(); setDeckOpen(false); });
+document.getElementById("sudDeckUserBtn")?.addEventListener("click", () => { setDeckOpen(false); toggleSideDrawer("left", true); });
 document.getElementById("sudDeckPdfBtn")?.addEventListener("click", () => {
 setDeckOpen(false);
 if (global.SudClinicalReport && typeof global.SudClinicalReport.open === "function") {
@@ -1481,7 +1456,7 @@ if (p && p.bandLabel) band = p.bandLabel;
 const code = ov.querySelector("#hwChildCode").value.trim() || "VK-2026-001";
 const age = ov.querySelector("#hwAgeGrp").value;
 const note = ov.querySelector("#hwNote").value.trim() || band;
-const url = `${global.location.origin}/konsol?mod=k1&age=${encodeURIComponent(age)}&vaka=${encodeURIComponent(code)}&hw=1`;
+const url = `${global.location.origin}/studyo?age=${encodeURIComponent(age)}&vaka=${encodeURIComponent(code)}&hw=1`;
 const m = ov.querySelector("#hwQrMount");
 ensureQrLib(() => {
 if (global.SudelojiQR && typeof global.SudelojiQR.mount === "function") {
@@ -1539,7 +1514,7 @@ if (target === "en" && EN_MAP[cur]) sp.textContent = EN_MAP[cur];
 else if (target === "tr" && TR_REV[cur]) sp.textContent = TR_REV[cur];
 });
 const deckBtn = document.getElementById("sudLcdDeckBtn");
-if (deckBtn) deckBtn.textContent = target === "en" ? "▾ Command" : "▾ Üst Panel";
+if (deckBtn && !deckOpen) deckBtn.textContent = "☰ Menü";
 }
 document.getElementById("sudLangToggleBtn")?.addEventListener("click", () => {
 const cur = (localStorage.getItem(LANG_KEY) || "tr") === "en" ? "tr" : "en";
@@ -1615,6 +1590,17 @@ ml.rel = "stylesheet";
 ml.href = "/static/css/sud_mobile_responsive.css?v=v84";
 document.head.appendChild(ml);
 }
+if (!document.querySelector('link[href*="sud_medical_v3.css"]')) {
+const v3 = document.createElement("link");
+v3.rel = "stylesheet";
+v3.href = "/static/css/sud_medical_v3.css?v=v92";
+document.head.appendChild(v3);
+}
+if (!global.SudI18n && !document.querySelector('script[src*="sud_i18n_online.js"]')) {
+const is = document.createElement("script");
+is.src = "/static/js/core/sud_i18n_online.js?v=v95";
+document.head.appendChild(is);
+}
 if (!global.SudOpakModal && !document.querySelector('script[src*="sud_opak_modal.js"]')) {
 const os = document.createElement("script");
 os.src = "/static/js/core/sud_opak_modal.js?v=v15";
@@ -1626,12 +1612,12 @@ ps.src = "/static/js/core/sud_pwa_install.js?v=v75";
 ps.defer = true;
 document.head.appendChild(ps);
 }
-document.getElementById("sudDeckSplBtn").addEventListener("click", () => {
+document.getElementById("sudDeckSplBtn")?.addEventListener("click", () => {
 const btn = document.getElementById("toggleSplBtn");
 if (btn) btn.click();
 else showToast("SPL ölçümü Konsol ekranında aktif edilir.");
 });
-document.getElementById("sudDeckKvkkBtn").addEventListener("click", () => {
+document.getElementById("sudDeckKvkkBtn")?.addEventListener("click", () => {
 setDeckOpen(false);
 if (global.sudelojiShellMaestro && typeof global.sudelojiShellMaestro.openInfoModal === "function") {
 global.sudelojiShellMaestro.openInfoModal("contract");
@@ -1640,7 +1626,7 @@ return;
 const msg = "Sudeloji eğitim, akademik ödev sunumu ve işitsel rehabilitasyon destek prototipidir; MDR/CE tıbbi cihaz sertifikasına sahip değildir ve tanı amaçlı kullanılamaz. Tüm vaka verileri yalnızca yerel cihazda saklanır (KVKK).";
 if (global.SudOpakModal) global.SudOpakModal.alert(msg, { title: "KVKK & Resmi Medikal & Tıbbi Feragatname" });
 });
-document.getElementById("sudDeckContactBtn").addEventListener("click", () => {
+document.getElementById("sudDeckContactBtn")?.addEventListener("click", () => {
 setDeckOpen(false);
 if (global.sudelojiShellMaestro && typeof global.sudelojiShellMaestro.openInfoModal === "function") {
 global.sudelojiShellMaestro.openInfoModal("contact");
@@ -1654,12 +1640,14 @@ a.addEventListener("click", (e) => {
 const view = a.dataset.deckView || "";
 const href = a.getAttribute("href") || "/";
 if (isKonsol && view) {
-e.preventDefault();
 const navBtn = document.querySelector(`.bottom-nav .nav-btn[data-view="${view}"]`);
-if (navBtn) navBtn.click();
+if (navBtn) {
+e.preventDefault();
+navBtn.click();
 setDeckOpen(false);
 scheduleSync();
 return;
+}
 }
 setDeckOpen(false);
 if (href === curPath()) e.preventDefault();

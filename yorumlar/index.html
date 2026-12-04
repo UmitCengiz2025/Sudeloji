@@ -19,17 +19,24 @@
       background: var(--bg-rad); color: var(--ink);
     }
     .rev-shell {
-      height: 100%; min-height: 0; flex: 1 1 0%;
+      min-height: 100%; flex: 1 1 auto;
       display: grid; grid-template-columns: minmax(340px, 430px) 1fr;
-      gap: 12px; padding: 4px 6px; overflow: hidden;
+      gap: 12px; padding: 6px 10px 14px; overflow: visible;
+    }
+    .rev-shell.is-wall-only {
+      grid-template-columns: 1fr;
+    }
+    .rev-shell.is-write-only {
+      grid-template-columns: minmax(0, 740px);
+      justify-content: center;
     }
     @media (max-width: 920px) { .rev-shell { grid-template-columns: 1fr; overflow-y: auto; } }
 
     .rev-panel {
-      border-radius: 12px; padding: 12px 14px;
+      border-radius: 12px; padding: 14px 16px;
       background: var(--surface); border: 1px solid var(--border);
-      display: flex; flex-direction: column; gap: 8px;
-      min-height: 0; height: 100%; overflow: hidden;
+      display: flex; flex-direction: column; gap: 10px;
+      min-height: 0; overflow: visible;
     }
     .rev-incentive {
       padding: 8px 10px; border-radius: 9px;
@@ -128,15 +135,19 @@
       background: rgba(239, 68, 68, 0.14); color: #fca5a5; font-size: 9.6px; cursor: pointer;
     }
   </style>
+  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v92" />
 </head>
-<body data-page-brief="Sudeloji Herkese Açık Doğrulanmış Yorumlar">
+<body data-page-brief="Sudeloji Doğrulanmış Yorumlar Duvarı">
   <div class="sud-dev-chassis">
-    <main class="rev-shell">
+    <main class="rev-shell is-wall-only">
       <!-- Sol: 5 Yildiz + HES & Zaman Damgali Onayli Yorum Formu -->
-      <section class="rev-panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:14px;">⭐ Değerlendirme &amp; Yorum Bırak</strong>
-          <span style="font-family:ui-monospace,Consolas,monospace;font-size:10px;color:var(--muted);">HES: FC63-0C3B</span>
+      <section class="rev-panel" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:14.5px;">⭐ Değerlendirme &amp; Yorum Bırak</strong>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-family:ui-monospace,Consolas,monospace;font-size:10px;color:var(--muted);">HES: FC63-0C3B</span>
+            <a class="rev-fpill" href="/yorumlar" style="text-decoration:none;">← Yorumlar Duvarı</a>
+          </div>
         </div>
 
         <div class="rev-incentive">
@@ -185,7 +196,7 @@
       </section>
 
       <!-- Sag: Herkese Acik Yorum Duvari -->
-      <section class="rev-panel">
+      <section class="rev-panel" style="">
         <div class="rev-wall-head">
           <div class="rev-kpi-strip">
             <span class="rev-avg-box" id="revAvgBox">— ★</span>
@@ -200,6 +211,7 @@
             <button type="button" class="rev-fpill" data-rf="expert">🩺 Odyolog</button>
             <button type="button" class="rev-fpill" data-rf="student">📚 Öğrenci</button>
             <button type="button" class="rev-fpill" id="revRoadmapToggleBtn" style="border-color:rgba(168,85,247,0.55);color:#d8b4fe;">🗳️ Fikir &amp; Oylama</button>
+            <a class="rev-fpill active" href="/yorumlar/yaz" style="text-decoration:none;border-color:#38bdf8;">+ ⭐ Yorum Bırak</a>
           </div>
         </div>
 
@@ -223,9 +235,10 @@
     </main>
   </div>
 
-  <script src="/static/js/core/sud_edge_shell.js?v=v82"></script>
+  <script src="/static/js/core/sud_edge_shell.js?v=v92"></script>
   <script src="/static/js/core/sud_tactile_fx.js?v=v81"></script>
-  <script src="/static/js/core/sud_command_lcd.js?v=v84"></script>
+  <script src="/static/js/core/sud_i18n_online.js?v=v95"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v92"></script>
   <script>
   (function () {
     "use strict";

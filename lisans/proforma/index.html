@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="tr" class="sud-noflow" data-theme="panel" data-owner="Sudeloji — Lisans, Piyasa Kıyaslı Fiyatlandırma & KVKK Sorumluluk Merkezi">
+<head>
+  <script src="/static/js/core/sud_static_api_shim.js?v=v75"></script>
+  <script id="sudDevPageFlag">document.documentElement.setAttribute("data-sud-device-page","1");</script>
+  <script src="/static/js/core/sud_edge_guard.js?v=v60"></script>
+  <script src="/static/js/core/sud_opak_modal.js?v=v15"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudeloji — Lisans, Fiyatlandırma &amp; Üniversite Lab Programı</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
+  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v83" />
+  <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v82" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-rad); color: var(--ink);
+    }
+    .lic-shell {
+      height: 100%; min-height: 0; flex: 1 1 0%;
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 4px 6px; overflow: hidden;
+    }
+    .lic-hero {
+      flex: 0 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 13px; border-radius: 11px;
+      background: var(--panel); border: 1px solid var(--border);
+    }
+    .lic-hero h1 { margin: 0; font-size: 15.2px; font-weight: 800; letter-spacing: 0.2px; }
+    .lic-hero p { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+    .lic-hero-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+
+    .lic-seg {
+      display: inline-flex; padding: 2px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--border); gap: 2px;
+    }
+    .lic-seg button {
+      border: none; background: transparent; color: var(--muted);
+      padding: 4px 9px; border-radius: 6px; font-size: 10.6px; font-weight: 700; cursor: pointer;
+    }
+    .lic-seg button.active { background: #0284c7; color: #ffffff; }
+
+    .lic-hes-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 8px;
+      background: rgba(14, 165, 233, 0.14); border: 1px solid rgba(56, 189, 248, 0.45);
+      font-family: ui-monospace, Consolas, monospace; font-size: 10.6px; font-weight: 700;
+    }
+
+    .lic-grid {
+      flex: 1 1 0%; min-height: 0;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px; overflow: hidden;
+    }
+    @media (max-width: 1040px) { .lic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); overflow-y: auto; } }
+    .lic-card {
+      position: relative; min-height: 0;
+      border-radius: 12px; padding: 11px 13px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 7px;
+      overflow: hidden;
+    }
+    .lic-card.is-featured {
+      border-color: #38bdf8;
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
+    }
+    .lic-card.is-uni {
+      border-color: #c81e32;
+      box-shadow: inset 0 0 0 1px rgba(200, 30, 50, 0.42);
+    }
+    .lic-badge {
+      display: inline-flex; align-items: center; gap: 5px; width: fit-content;
+      padding: 2px 8px; border-radius: 999px;
+      font-size: 9.6px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc;
+    }
+    .lic-card.is-uni .lic-badge { background: rgba(200, 30, 50, 0.16); border-color: rgba(244, 63, 94, 0.5); color: #fda4af; }
+    .lic-card.is-pro .lic-badge { background: rgba(34, 197, 94, 0.16); border-color: rgba(52, 211, 153, 0.5); color: #86efac; }
+    [data-theme="light"] .lic-badge, [data-theme="pastel"] .lic-badge { color: #1d5b79; }
+
+    .lic-title { margin: 3px 0 1px; font-size: 13.6px; font-weight: 800; }
+    .lic-sub { font-size: 10.2px; color: var(--muted); line-height: 1.25; }
+    .lic-price-box {
+      padding: 5px 8px; border-radius: 8px;
+      background: var(--panel); border: 1px solid var(--border);
+    }
+    .lic-list-val {
+      font-size: 9.6px; color: var(--muted);
+      font-family: ui-monospace, Consolas, monospace;
+    }
+    .lic-now-val {
+      font-size: 18.5px; font-weight: 900; color: var(--ink);
+      font-variant-numeric: tabular-nums; line-height: 1.12; margin-top: 1px;
+    }
+    .lic-now-val small { font-size: 10.2px; font-weight: 600; color: var(--muted); }
+    .lic-note { font-size: 9.5px; color: #38bdf8; font-weight: 700; margin-top: 1px; }
+    [data-theme="light"] .lic-note, [data-theme="pastel"] .lic-note { color: #0369a1; }
+
+    .lic-feats {
+      list-style: none; margin: 0; padding: 0;
+      display: flex; flex-direction: column; gap: 2.5px;
+      font-size: 10.2px; color: var(--ink); line-height: 1.24;
+    }
+    .lic-feats li::before { content: "✓ "; color: #34d399; font-weight: 900; }
+
+    .lic-cta {
+      width: 100%; border-radius: 7px; padding: 6px 8px;
+      border: 1px solid #38bdf8;
+      background: linear-gradient(180deg, #0284c7, #0369a1);
+      color: #ffffff; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .lic-cta:hover { filter: brightness(1.08); }
+    .lic-card.is-uni .lic-cta { background: linear-gradient(180deg, #c81e32, #991b1b); border-color: #fda4af; }
+
+    .lic-bottom-row {
+      flex: 0 0 auto;
+      display: grid; grid-template-columns: 1.55fr 1fr; gap: 8px;
+    }
+    @media (max-width: 960px) { .lic-bottom-row { grid-template-columns: 1fr; } }
+    .lic-legal-card {
+      padding: 6px 10px; border-radius: 9px;
+      background: rgba(180, 83, 9, 0.12); border: 1px solid rgba(245, 158, 11, 0.45);
+      font-size: 9.9px; line-height: 1.32; color: var(--ink);
+    }
+    .lic-legal-card strong { color: #fbbf24; }
+    [data-theme="light"] .lic-legal-card strong, [data-theme="pastel"] .lic-legal-card strong { color: #b45309; }
+
+    .lic-act-card {
+      padding: 6px 10px; border-radius: 9px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: center; gap: 4px;
+    }
+    .lic-act-row { display: flex; gap: 6px; }
+    .lic-inp {
+      flex: 1; min-width: 0; padding: 6px 9px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--panel); color: var(--ink); font-size: 11.4px;
+    }
+    .lic-btn-sm {
+      padding: 6px 11px; border-radius: 7px; border: 1px solid #34d399;
+      background: #15803d; color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+
+    .lic-modal-bd {
+      position: fixed; inset: 0; z-index: 8400; background: #070c14; opacity: 1;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .lic-modal-bd.open { display: flex; }
+    .lic-modal {
+      width: min(520px, 95vw); border-radius: 13px; overflow: hidden;
+      background: var(--som-bg, #151c26); border: 1.5px solid var(--som-border, #334559); color: var(--ink);
+      opacity: 1; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    }
+    .lic-modal-hd {
+      padding: 10px 14px; background: var(--panel); border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 13px;
+    }
+    .lic-modal-body { padding: 12px 14px; display: grid; gap: 8px; }
+    .lic-f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .lic-modal-ft {
+      padding: 9px 14px; background: var(--panel); border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .lic-inline-4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 6px;
+      align-items: center;
+    }
+    .lic-inline-4 > * { min-width: 0; }
+    @media (max-width: 960px) {
+      .lic-inline-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .lic-inline-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v92" />
+</head>
+<body data-page-brief="Üniversite Kodu, Mezuniyet &amp; Proforma PDF" data-active-topic="proforma">
+  <div class="sud-dev-chassis">
+    <main class="lic-shell">
+      
+        <style id="sud-topic-bar-style">
+  .sud-topic-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 7px 12px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background: var(--panel, #19212c);
+    border: 1px solid var(--border, #263242);
+    flex: 0 0 auto;
+  }
+  @media (max-width: 640px) {
+    .sud-topic-bar { padding: 6px 8px; gap: 6px; }
+    .sud-topic-back { padding: 4px 8px !important; font-size: 11px !important; }
+    .sud-topic-title { font-size: 11.5px !important; }
+  }
+  .sud-topic-bar-l, .sud-topic-bar-r {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .sud-topic-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border, #2c3848);
+    background: var(--surface, #141a23);
+    color: var(--ink, #eef4fa);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.14s ease, filter 0.14s ease;
+  }
+  .sud-topic-back:hover {
+    border-color: #38bdf8;
+    filter: brightness(1.08);
+  }
+  .sud-topic-back.is-pri {
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+  .sud-topic-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink, #eef4fa);
+  }
+  .sud-topic-code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.36);
+    color: #7dd3fc;
+  }
+  [data-theme="light"] .sud-topic-code,
+  [data-theme="pastel"] .sud-topic-code,
+  [data-theme="metallic"] .sud-topic-code {
+    color: #1d5b79;
+  }
+</style>
+<div class="sud-topic-bar" id="sudTopicBar">
+  <div class="sud-topic-bar-l">
+    
+    <a class="sud-topic-back is-pri" href="/lisans">← Lisans Paketleri</a>
+    
+    
+    <a class="sud-topic-back" href="/">🏠 Ana Sayfa</a>
+    
+    <span class="sud-topic-title">Üniversite Kodu, Mezuniyet &amp; Proforma PDF</span>
+  </div>
+  
+  <div class="sud-topic-bar-r">
+    <span class="sud-topic-code">SYS-LIC · PROFORMA</span>
+  </div>
+  
+</div>
+      
+
+      
+
+      
+
+      
+      <section style="display:grid;grid-template-columns:minmax(0,820px);justify-content:center;gap:12px;">
+        <div class="lic-act-card" style="padding:14px;gap:8px;border-color:rgba(168,85,247,0.38);background:rgba(168,85,247,0.08);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:13px;color:#d8b4fe;">1. Üniversite Bölüm Kodu Kullan (Yıllık 50 Öğrenci Kotası)</strong>
+            <span id="uniQuotaBadge" style="font-size:11px;font-family:ui-monospace,Consolas,monospace;color:#7dd3fc;">Kontenjan yükleniyor...</span>
+          </div>
+          <div class="lic-inline-4">
+            <input id="uniCodeIn" class="lic-inp" value="UNI-BASKENT-2026" placeholder="Bölüm Kodu (UNI-BASKENT-2026)" />
+            <input id="uniStuName" class="lic-inp" placeholder="Öğrenci Ad Soyad *" />
+            <input id="uniStuEmail" class="lic-inp" type="email" placeholder="Üniversite E-posta (.edu.tr) *" />
+            <button type="button" id="uniRedeemBtn" class="lic-btn-sm" style="background:#7e22ce;border-color:#d8b4fe;">Kotayı Kullan</button>
+          </div>
+          <div id="uniRedeemMsg" style="font-size:11px;color:var(--muted);">Örnek aktif kod: <code>UNI-BASKENT-2026</code> · Cihaz HES kimliğinizle yıllık öğrenci kotasına işlenir.</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;">
+          <div class="lic-act-card" style="padding:12px;border-color:rgba(16,185,129,0.34);background:rgba(16,185,129,0.08);">
+            <strong style="font-size:12px;color:#6ee7b7;">2. 🎓 Mezuniyet Geçiş Köprüsü (%40 İndirim)</strong>
+            <div style="font-size:11px;color:var(--muted);">Öğrenci lisansından Uzman Pro'ya geçerken ilk yıl %40 indirim kodunuz:</div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <code id="gradCodeVal" style="flex:1;padding:5px 8px;border-radius:6px;background:rgba(2,6,23,0.45);color:#6ee7b7;font-weight:800;font-size:12px;">MEZUN40-…</code>
+              <button type="button" class="lic-btn-sm" id="copyGradCodeBtn">Kopyala</button>
+            </div>
+          </div>
+          <div class="lic-act-card" style="padding:12px;border-color:rgba(56,189,248,0.34);background:rgba(14,165,233,0.08);">
+            <strong style="font-size:12px;color:#7dd3fc;">3. 🤝 Odyolog Davet / Referans Kodu</strong>
+            <div style="font-size:11px;color:var(--muted);">Davet edilen her onaylı Uzman/Klinik lisansında +1 ay ek süre:</div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <code id="refCodeVal" style="flex:1;padding:5px 8px;border-radius:6px;background:rgba(2,6,23,0.45);color:#7dd3fc;font-weight:800;font-size:12px;">REF-…</code>
+              <button type="button" class="lic-btn-sm" id="copyRefCodeBtn">Kopyala</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lic-act-card" style="padding:14px;gap:8px;border-color:rgba(245,158,11,0.36);background:rgba(245,158,11,0.08);">
+          <strong style="font-size:13px;color:#fcd34d;">4. 📄 Anında Kurumsal Teklif / Proforma PDF Oluşturucu (A4 Antetli)</strong>
+          <div class="lic-inline-4">
+            <input id="profInstIn" class="lic-inp" placeholder="Kurum / Üniversite Adı (Örn: Başkent Üniv. SBF)" />
+            <select id="profPlanSel" class="lic-inp">
+              <option value="university">Üniversite Lab (40–50 Koltuk · 95.000 ₺/yıl)</option>
+              <option value="clinic">İşitme Merkezi (5 Koltuk · 19.500 ₺/yıl)</option>
+              <option value="pro">Uzman Pro (1 Koltuk · 7.490 ₺/yıl)</option>
+              <option value="student">Öğrenci (1 Koltuk · 2.490 ₺/yıl)</option>
+            </select>
+            <input id="profQtyIn" class="lic-inp" type="number" min="1" max="50" value="1" title="Paket Adedi" />
+            <button type="button" id="profGenPdfBtn" class="lic-btn-sm" style="background:#b45309;border-color:#fcd34d;">🖨️ Proforma PDF Aç</button>
+          </div>
+        </div>
+      </section>
+      
+    </main>
+  </div>
+
+  <!-- Siparis / Kurumsal Teklif Modali -->
+  <div id="licModalBd" class="lic-modal-bd" role="dialog" aria-modal="true" aria-label="Lisans Sipariş ve Teklif Talebi">
+    <div class="lic-modal">
+      <div class="lic-modal-hd">
+        <span id="licModalTitle">Lisans Talebi</span>
+        <button type="button" id="licModalClose" style="background:none;border:1px solid var(--border);color:var(--ink);border-radius:6px;padding:3px 9px;cursor:pointer;">✕</button>
+      </div>
+      <div class="lic-modal-body">
+        <div id="licModalPlanInfo" style="padding:7px 10px;border-radius:8px;background:var(--panel);font-size:11.6px;font-weight:700;"></div>
+        <div class="lic-f2">
+          <input id="ordName" class="lic-inp" placeholder="Ad Soyad & Ünvan *" />
+          <input id="ordInst" class="lic-inp" placeholder="Üniversite / Klinik / Kurum" />
+        </div>
+        <div class="lic-f2">
+          <input id="ordEmail" class="lic-inp" type="email" placeholder="E-posta (.edu.tr / kurumsal) *" />
+          <input id="ordPhone" class="lic-inp" placeholder="Telefon / WhatsApp" />
+        </div>
+        <div class="lic-f2">
+          <input id="ordSeats" class="lic-inp" type="number" min="1" max="500" value="1" placeholder="Koltuk / Öğrenci Sayısı" />
+          <input id="ordNote" class="lic-inp" placeholder="Ek not (örn. yıllık peşin / 50 öğrenci)" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 0.9fr;gap:6px;">
+          <input id="ordTcVkn" class="lic-inp" placeholder="Fatura TCKN (11) / VKN (10)" />
+          <input id="ordTaxOff" class="lic-inp" placeholder="Vergi Dairesi (Kurumsal)" />
+          <select id="ordDocType" class="lic-inp">
+            <option value="e_arsiv">E-Arşiv Fatura</option>
+            <option value="e_fatura">Ticari E-Fatura</option>
+            <option value="e_smm">E-SMM Makbuzu</option>
+          </select>
+        </div>
+        <label style="display:flex;align-items:flex-start;gap:7px;font-size:10.6px;line-height:1.35;cursor:pointer;">
+          <input id="ordKvkk" type="checkbox" style="margin-top:2px;" />
+          <span>Yalnızca HES lisans kimliğimin sunucuda tutulacağını; tüm hasta/vaka verilerinin cihazımda kalacağını ve cihaz/vaka aktarımlarının kendi sorumluluğumda olduğunu okudum, onaylıyorum.</span>
+        </label>
+        <div id="ordMsg" style="font-size:11px;color:#38bdf8;min-height:16px;"></div>
+        <div id="paytrIframeWrap" style="display:none;border:1px solid rgba(16,185,129,0.45);border-radius:10px;overflow:hidden;background:#fff;">
+          <iframe id="paytrIframe" style="width:100%;height:340px;border:0;" allow="payment"></iframe>
+        </div>
+      </div>
+      <div class="lic-modal-ft">
+        <span style="font-size:10.4px;color:var(--muted);">HES: HES-SUD-FC63-0C3B</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" id="ordPaytrBtn" class="lic-btn-sm" style="background:#059669;border-color:#6ee7b7;">💳 PayTR ile Online Öde</button>
+          <button type="button" id="ordSubmitBtn" class="lic-btn-sm" style="background:#0284c7;border-color:#7dd3fc;">HES Damgalı Talep Oluştur</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Universite Bolum Kodu, Mezuniyet Koprusu, Referans & Kurumsal Proforma PDF Modali -->
+  <div id="licUniProformaBd" class="lic-modal-bd" role="dialog" aria-modal="true" aria-label="Üniversite Bölüm Kodu ve Kurumsal Teklif PDF">
+    <div class="lic-modal" style="width:min(760px,95vw);">
+      <div class="lic-modal-hd">
+        <span>🏛️ Üniversite Bölüm Kodu · Mezuniyet &amp; Referans · Kurumsal Proforma PDF</span>
+        <button type="button" id="licUniProformaClose" style="background:none;border:1px solid var(--border);color:var(--ink);border-radius:6px;padding:3px 9px;cursor:pointer;">✕</button>
+      </div>
+      <div class="lic-modal-body" style="gap:10px;">
+        <!-- 1. Universite Bolum Kodu -->
+        <div style="border:1px solid rgba(168,85,247,0.38);border-radius:10px;padding:10px;background:rgba(168,85,247,0.08);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+            <strong style="font-size:12px;color:#d8b4fe;">1. Üniversite Bölüm Kodu Kullan (Yıllık 50 Öğrenci Kotası)</strong>
+            <span id="uniQuotaBadge" style="font-size:10.5px;font-family:ui-monospace,Consolas,monospace;color:#7dd3fc;">Kontenjan yükleniyor...</span>
+          </div>
+          <div class="lic-inline-4">
+            <input id="uniCodeIn" class="lic-inp" value="UNI-BASKENT-2026" placeholder="Bölüm Kodu (UNI-BASKENT-2026)" />
+            <input id="uniStuName" class="lic-inp" placeholder="Öğrenci Ad Soyad *" />
+            <input id="uniStuEmail" class="lic-inp" type="email" placeholder="Üniversite E-posta (.edu.tr) *" />
+            <button type="button" id="uniRedeemBtn" class="lic-btn-sm" style="background:#7e22ce;border-color:#d8b4fe;">Kotayı Kullan</button>
+          </div>
+          <div id="uniRedeemMsg" style="font-size:10.8px;color:#cbd5e1;margin-top:5px;">Örnek aktif kod: <code>UNI-BASKENT-2026</code> · Cihaz HES kimliğinizle yıllık öğrenci kotasına işlenir.</div>
+        </div>
+
+        <!-- 2. Mezuniyet Gecis Koprusu & Davet Kodu -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div style="border:1px solid rgba(16,185,129,0.34);border-radius:10px;padding:9px;background:rgba(16,185,129,0.08);">
+            <strong style="font-size:11.5px;color:#6ee7b7;">2. 🎓 Mezuniyet Geçiş Köprüsü (%40 İndirim)</strong>
+            <div style="font-size:10.5px;color:var(--muted);margin:4px 0;">Öğrenci lisansından Uzman Pro'ya geçerken ilk yıl %40 indirim kodunuz:</div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <code id="gradCodeVal" style="flex:1;padding:4px 7px;border-radius:6px;background:rgba(2,6,23,0.45);color:#6ee7b7;font-weight:800;font-size:11.5px;">MEZUN40-…</code>
+              <button type="button" class="lic-btn-sm" id="copyGradCodeBtn" style="font-size:10.5px;">Kopyala</button>
+            </div>
+          </div>
+          <div style="border:1px solid rgba(56,189,248,0.34);border-radius:10px;padding:9px;background:rgba(14,165,233,0.08);">
+            <strong style="font-size:11.5px;color:#7dd3fc;">3. 🤝 Odyolog Davet / Referans Kodu</strong>
+            <div style="font-size:10.5px;color:var(--muted);margin:4px 0;">Davet edilen her onaylı Uzman/Klinik lisansında +1 ay ek süre:</div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <code id="refCodeVal" style="flex:1;padding:4px 7px;border-radius:6px;background:rgba(2,6,23,0.45);color:#7dd3fc;font-weight:800;font-size:11.5px;">REF-…</code>
+              <button type="button" class="lic-btn-sm" id="copyRefCodeBtn" style="font-size:10.5px;">Kopyala</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Kurumsal Teklif PDF (Proforma) Olusturucu -->
+        <div style="border:1px solid rgba(245,158,11,0.36);border-radius:10px;padding:10px;background:rgba(245,158,11,0.08);">
+          <strong style="font-size:12px;color:#fcd34d;display:block;margin-bottom:6px;">4. 📄 Anında Kurumsal Teklif / Proforma PDF Oluşturucu (A4 Antetli)</strong>
+          <div class="lic-inline-4">
+            <input id="profInstIn" class="lic-inp" placeholder="Kurum / Üniversite Adı (Örn: Başkent Üniv. SBF)" />
+            <select id="profPlanSel" class="lic-inp">
+              <option value="university">Üniversite Lab (40–50 Koltuk · 95.000 ₺/yıl)</option>
+              <option value="clinic">İşitme Merkezi (5 Koltuk · 19.500 ₺/yıl)</option>
+              <option value="pro">Uzman Pro (1 Koltuk · 7.490 ₺/yıl)</option>
+              <option value="student">Öğrenci (1 Koltuk · 2.490 ₺/yıl)</option>
+            </select>
+            <input id="profQtyIn" class="lic-inp" type="number" min="1" max="50" value="1" title="Paket Adedi" />
+            <button type="button" id="profGenPdfBtn" class="lic-btn-sm" style="background:#b45309;border-color:#fcd34d;">🖨️ Proforma PDF Aç</button>
+          </div>
+        </div>
+
+        <!-- 5. Self-Servis HES Cihaz Devri (QR ile Yeni Cihaza Lisans Aktarimi) -->
+        <div style="border:1px solid rgba(56,189,248,0.38);border-radius:10px;padding:10px;background:rgba(14,165,233,0.08);">
+          <strong style="font-size:12px;color:#7dd3fc;display:block;margin-bottom:6px;">5. 🔄 Self-Servis HES Cihaz Devri (Eski Cihazdan Yeni Cihaza QR Aktarımı)</strong>
+          <div class="lic-inline-4">
+            <input id="xferTargetHesIn" class="lic-inp" placeholder="Hedef Yeni Cihaz HES (HES-SUD-XXXX-XXXX)" />
+            <button type="button" id="xferInitBtn" class="lic-btn-sm" style="background:#0369a1;border-color:#7dd3fc;">📲 Devir Kodu Üret</button>
+            <input id="xferCodeIn" class="lic-inp" placeholder="Gelen SUDXFER1-... Devir Kodu" />
+            <button type="button" id="xferAcceptBtn" class="lic-btn-sm" style="background:#059669;border-color:#6ee7b7;">✓ Cihaza Devral</button>
+          </div>
+          <div id="xferMsg" style="font-size:10.6px;color:#cbd5e1;margin-top:5px;">Mevcut cihazınız (HES-SUD-FC63-0C3B) üzerindeki aktif lisansı destek beklemeden yeni cihazınıza aktarabilirsiniz.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PayTR Tahsilat & GİB UBL-TR 1.2 E-Fatura / E-Arsiv Yonetim Modali -->
+  <div id="licBillingModalBd" class="lic-modal-bd" role="dialog" aria-modal="true" aria-label="PayTR Tahsilat ve E-Fatura Yönetim Paneli">
+    <div class="lic-modal" style="width:min(820px,96vw);">
+      <div class="lic-modal-hd">
+        <span>🧾 PayTR Tahsilat (iFrame API v2) &amp; GİB UBL-TR 1.2 E-Fatura / E-Arşiv Paneli</span>
+        <button type="button" id="licBillingClose" style="background:none;border:1px solid var(--border);color:var(--ink);border-radius:6px;padding:3px 9px;cursor:pointer;">✕</button>
+      </div>
+      <div class="lic-modal-body" style="gap:10px;max-height:76vh;overflow:auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="lic-btn-sm" id="bilTabCfgBtn" style="background:#0284c7;border-color:#7dd3fc;">⚙️ 1. PayTR &amp; E-Fatura Ayarları</button>
+            <button type="button" class="lic-btn-sm" id="bilTabInvBtn">🧾 2. E-Fatura Kes &amp; UBL-TR Arşivi</button>
+          </div>
+          <span id="bilLiveBadges" style="font-size:10.5px;font-family:ui-monospace,Consolas,monospace;color:#7dd3fc;">Durum yükleniyor...</span>
+        </div>
+
+        <!-- TAB 1: PAYTR & E-FATURA AYARLARI -->
+        <div id="bilPaneCfg" style="display:flex;flex-direction:column;gap:9px;">
+          <div style="border:1px solid rgba(16,185,129,0.35);border-radius:10px;padding:10px;background:rgba(16,185,129,0.07);">
+            <strong style="font-size:11.8px;color:#6ee7b7;display:block;margin-bottom:6px;">PayTR Mağaza API Bilgileri (Callback URL: <code>https://odyoloji.nextr.tr/api/paytr/callback</code>)</strong>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr 0.7fr;gap:6px;">
+              <input id="cfgPaytrId" class="lic-inp" placeholder="PayTR Merchant ID" />
+              <input id="cfgPaytrKey" class="lic-inp" type="password" placeholder="Merchant Key" />
+              <input id="cfgPaytrSalt" class="lic-inp" type="password" placeholder="Merchant Salt" />
+              <select id="cfgPaytrMode" class="lic-inp">
+                <option value="1">Test Modu</option>
+                <option value="0">Canlı Tahsilat</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="border:1px solid rgba(56,189,248,0.35);border-radius:10px;padding:10px;background:rgba(14,165,233,0.07);">
+            <strong style="font-size:11.8px;color:#7dd3fc;display:block;margin-bottom:6px;">E-Fatura / E-Arşiv Entegratör &amp; Satıcı Bilgileri (GİB UBL-TR 1.2)</strong>
+            <div style="display:grid;grid-template-columns:1.2fr 0.9fr 1fr;gap:6px;margin-bottom:6px;">
+              <input id="cfgIssuerTitle" class="lic-inp" placeholder="Satıcı / Şirket Ünvanı" />
+              <input id="cfgIssuerVkn" class="lic-inp" placeholder="Satıcı VKN / TCKN" />
+              <input id="cfgIssuerTaxOff" class="lic-inp" placeholder="Vergi Dairesi" />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:6px;">
+              <select id="cfgEinvProv" class="lic-inp">
+                <option value="gib_ubl_local">GİB UBL-TR 1.2 Yerel XML (Ücretsiz)</option>
+                <option value="parasut">Paraşüt E-Fatura / E-Arşiv API</option>
+                <option value="bizimhesap">BizimHesap Entegratör API</option>
+                <option value="logo_isbasi">Logo İşbaşı / eLogo API</option>
+                <option value="foriba">Foriba / Sovos E-Fatura API</option>
+                <option value="custom_rest">Özel REST Webhook Entegratörü</option>
+              </select>
+              <input id="cfgEinvUrl" class="lic-inp" placeholder="Entegratör Webhook / API URL (opsiyonel)" />
+              <input id="cfgEinvKey" class="lic-inp" type="password" placeholder="Entegratör Bearer / API Key" />
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <input id="cfgAdminPin" class="lic-inp" type="password" style="width:190px;" placeholder="Yönetici (Admin) PIN *" />
+            <span id="cfgSaveMsg" style="font-size:11px;color:#94a3b8;flex:1;">Canlı yayında anahtarları sunucu ortam değişkeni (.env) olarak tanımlamanız önerilir.</span>
+            <button type="button" id="cfgSaveBtn" class="lic-btn-sm" style="background:#059669;border-color:#6ee7b7;">💾 Ayarları Kaydet</button>
+          </div>
+        </div>
+
+        <!-- TAB 2: E-FATURA KES & UBL-TR ARSIVI -->
+        <div id="bilPaneInv" style="display:none;flex-direction:column;gap:9px;">
+          <div style="border:1px solid rgba(245,158,11,0.35);border-radius:10px;padding:10px;background:rgba(245,158,11,0.07);">
+            <strong style="font-size:11.8px;color:#fcd34d;display:block;margin-bottom:6px;">Anında E-Arşiv / E-Fatura Kes (GİB UBL-TR 1.2 XML + A4 PDF)</strong>
+            <div style="display:grid;grid-template-columns:1.2fr 0.9fr 0.9fr 0.8fr;gap:6px;margin-bottom:6px;">
+              <input id="invBuyerIn" class="lic-inp" placeholder="Alıcı Ad Soyad / Kurum *" />
+              <input id="invTcVknIn" class="lic-inp" placeholder="TCKN (11) / VKN (10)" />
+              <input id="invTaxOffIn" class="lic-inp" placeholder="Vergi Dairesi" />
+              <select id="invDocTypeSel" class="lic-inp">
+                <option value="e_arsiv">E-Arşiv Fatura</option>
+                <option value="e_fatura">Ticari E-Fatura</option>
+                <option value="e_smm">E-SMM Makbuzu</option>
+              </select>
+            </div>
+            <div style="display:grid;grid-template-columns:1.4fr 0.7fr 0.7fr auto;gap:6px;">
+              <input id="invDescIn" class="lic-inp" value="Sudeloji Uzman Pro Yıllık Yazılım Lisansı" placeholder="Hizmet / Lisans Açıklaması" />
+              <input id="invNetIn" class="lic-inp" type="number" min="1" step="1" value="7490" placeholder="KDV Hariç ₺" />
+              <input id="invAdminPin" class="lic-inp" type="password" placeholder="Admin PIN *" />
+              <button type="button" id="invIssueBtn" class="lic-btn-sm" style="background:#b45309;border-color:#fcd34d;">🧾 Fatura Kes (UBL-TR)</button>
+            </div>
+            <div id="invIssueMsg" style="font-size:11px;color:#cbd5e1;margin-top:5px;">KDV (%20) otomatik hesaplanır; UUID ETTN ile GİB UBL-TR 1.2 XML anında indirilebilir.</div>
+          </div>
+
+          <div id="invListWrap" style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/core/sud_edge_shell.js?v=v92"></script>
+  <script src="/static/js/core/sud_tactile_fx.js?v=v81"></script>
+  <script src="/static/js/core/sud_i18n_online.js?v=v95"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v92"></script>
+  <script>
+  (function () {
+    "use strict";
+    const PLANS = {
+      student:    { label: "Öğrenci / Stajyer (1 Koltuk)",       mNet: 249,  yNet: 2490,  seats: 1,  usd: "$9/ay" },
+      pro:        { label: "Uzman / Odyolog Pro (1 Koltuk)",     mNet: 749,  yNet: 7490,  seats: 1,  usd: "$19/ay" },
+      clinic:     { label: "İşitme Merkezi / Klinik (5 Koltuk)", mNet: 1950, yNet: 19500, seats: 5,  usd: "$49/ay" },
+      university: { label: "Üniversite / Bölüm Lab (40–50 Koltuk)", mNet: 9500, yNet: 95000, seats: 50, usd: "$249/ay" },
+    };
+
+    let billing = "monthly"; // monthly | annual
+    let taxMode = "net";     // net | gross
+    let selPlanKey = "pro";
+
+    function fmtTry(n) {
+      return Math.round(n).toLocaleString("tr-TR") + " ₺";
+    }
+
+    function renderPrices() {
+      const mul = taxMode === "gross" ? 1.20 : 1.0;
+      const taxTxt = taxMode === "gross" ? "KDV Dahil" : "KDV Hariç";
+      Object.entries(PLANS).forEach(([k, p]) => {
+        const valEl = document.querySelector(`[data-p-val="${k}"]`);
+        const subEl = document.querySelector(`[data-p-sub="${k}"]`);
+        if (!valEl || !subEl) return;
+        if (billing === "monthly") {
+          const cur = p.mNet * mul;
+          const yr = p.yNet * mul;
+          valEl.innerHTML = `${fmtTry(cur)} <small>/ ay (${taxTxt})</small>`;
+          subEl.textContent = `Yıllık peşin: ${fmtTry(yr)} (2 ay ücretsiz) · Global: ${p.usd}`;
+        } else {
+          const yr = p.yNet * mul;
+          const effMo = yr / 12;
+          valEl.innerHTML = `${fmtTry(yr)} <small>/ yıl (${taxTxt})</small>`;
+          subEl.textContent = `Efektif: ${fmtTry(effMo)} / ay (%16,7 indirim) · Global: ${p.usd}`;
+        }
+      });
+    }
+
+    document.querySelectorAll("#licBillingSeg [data-bill]").forEach((b) => {
+      b.addEventListener("click", () => {
+        billing = b.dataset.bill;
+        document.querySelectorAll("#licBillingSeg [data-bill]").forEach((x) => x.classList.toggle("active", x === b));
+        renderPrices();
+      });
+    });
+    document.querySelectorAll("#licTaxSeg [data-tax]").forEach((b) => {
+      b.addEventListener("click", () => {
+        taxMode = b.dataset.tax;
+        document.querySelectorAll("#licTaxSeg [data-tax]").forEach((x) => x.classList.toggle("active", x === b));
+        renderPrices();
+      });
+    });
+    renderPrices();
+
+    const bd = document.getElementById("licModalBd");
+    document.querySelectorAll("[data-plan]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selPlanKey = btn.dataset.plan;
+        const p = PLANS[selPlanKey];
+        const mul = taxMode === "gross" ? 1.20 : 1.0;
+        const taxTxt = taxMode === "gross" ? "KDV Dahil" : "KDV Hariç";
+        const priceStr = billing === "monthly" ? `${fmtTry(p.mNet * mul)} / Ay (${taxTxt})` : `${fmtTry(p.yNet * mul)} / Yıl (${taxTxt})`;
+        document.getElementById("licModalTitle").textContent = "Lisans & Teklif Talebi — " + p.label;
+        document.getElementById("licModalPlanInfo").textContent = `${p.label} · ${priceStr}`;
+        document.getElementById("ordSeats").value = String(p.seats);
+        document.getElementById("ordMsg").textContent = "";
+        bd.classList.add("open");
+      });
+    });
+    document.getElementById("licModalClose").addEventListener("click", () => bd.classList.remove("open"));
+    bd.addEventListener("click", (e) => { if (e.target === bd) bd.classList.remove("open"); });
+
+    document.getElementById("ordSubmitBtn").addEventListener("click", async () => {
+      const msg = document.getElementById("ordMsg");
+      const p = PLANS[selPlanKey];
+      msg.textContent = "Gönderiliyor...";
+      try {
+        const r = await fetch("/api/license/order-request", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            plan_id: `${selPlanKey}_${billing}_${taxMode}`,
+            plan_label: p.label,
+            price_label: document.getElementById("licModalPlanInfo").textContent,
+            full_name: document.getElementById("ordName").value.trim(),
+            institution: document.getElementById("ordInst").value.trim(),
+            email: document.getElementById("ordEmail").value.trim(),
+            phone: document.getElementById("ordPhone").value.trim(),
+            seat_count: Number(document.getElementById("ordSeats").value || p.seats),
+            note: document.getElementById("ordNote").value.trim(),
+            kvkk_consent: document.getElementById("ordKvkk").checked,
+          }),
+        });
+        const d = await r.json();
+        if (!r.ok) { msg.style.color = "#fb7185"; msg.textContent = d.error || "Hata oluştu."; return; }
+        msg.style.color = "#4ade80";
+        msg.textContent = `Talep kaydedildi! Kod: ${d.order_code} · HES Damga: #${d.consent_hash.slice(0, 12)} (${d.consent_ts_utc})`;
+      } catch {
+        msg.style.color = "#fb7185";
+        msg.textContent = "Sunucuya erişilemedi.";
+      }
+    });
+
+    document.getElementById("licActivateBtn")?.addEventListener("click", async () => {
+      const tok = (document.getElementById("licTokenInput")?.value || "").trim();
+      const out = document.getElementById("licActMsg");
+      if (!tok) { if (out) out.textContent = "Lütfen lisans anahtarınızı yapıştırın."; return; }
+      if (out) out.textContent = "Doğrulanıyor...";
+      try {
+        const r = await fetch("/api/license/activate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ license_token: tok }),
+        });
+        const d = await r.json();
+        if (!r.ok) { if (out) { out.style.color = "#fb7185"; out.textContent = d.error || "Geçersiz anahtar."; } return; }
+        if (out) { out.style.color = "#4ade80"; out.textContent = "Lisans etkinleştirildi! Durum: " + (d.status || "ACTIVE"); }
+        const stEl = document.getElementById("licCurStat");
+        if (stEl) stEl.textContent = String(d.status || "ACTIVE").toUpperCase();
+      } catch {
+        if (out) { out.style.color = "#fb7185"; out.textContent = "Doğrulama hatası."; }
+      }
+    });
+    // Universite Bolum Kodu, Mezuniyet, Referans & Kurumsal Proforma PDF
+    const uniBd = document.getElementById("licUniProformaBd");
+    async function loadUniAndReferral() {
+      try {
+        const [r1, r2] = await Promise.all([
+          fetch("/api/university-codes", { cache: "no-store" }),
+          fetch("/api/referral/code", { cache: "no-store" }),
+        ]);
+        if (r1.ok) {
+          const d1 = await r1.json();
+          const bsk = (d1.codes || []).find((c) => c.code === "UNI-BASKENT-2026") || (d1.codes || [])[0];
+          const uq = document.getElementById("uniQuotaBadge");
+          if (bsk && uq) {
+            uq.textContent = `${bsk.code}: ${bsk.remaining} / ${bsk.annual_quota} koltuk açık (${bsk.term_year})`;
+          }
+        }
+        if (r2.ok) {
+          const d2 = await r2.json();
+          const rc = document.getElementById("refCodeVal");
+          const gc = document.getElementById("gradCodeVal");
+          if (rc) rc.textContent = d2.referral_code || "REF-SUD";
+          if (gc) gc.textContent = d2.graduation_code || "MEZUN40-SUD";
+        }
+      } catch {}
+    }
+    if ((document.body.dataset.activeTopic || "") === "proforma") loadUniAndReferral();
+
+    document.getElementById("openUniProformaBtn")?.addEventListener("click", () => {
+      uniBd.classList.add("open");
+      loadUniAndReferral();
+    });
+    document.getElementById("licUniProformaClose")?.addEventListener("click", () => uniBd.classList.remove("open"));
+    uniBd?.addEventListener("click", (e) => { if (e.target === uniBd) uniBd.classList.remove("open"); });
+
+    document.getElementById("uniRedeemBtn")?.addEventListener("click", async () => {
+      const msg = document.getElementById("uniRedeemMsg");
+      msg.style.color = "#7dd3fc";
+      msg.textContent = "Üniversite kotası doğrulanıyor...";
+      try {
+        const r = await fetch("/api/university-codes/redeem", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            code: document.getElementById("uniCodeIn").value.trim(),
+            student_name: document.getElementById("uniStuName").value.trim(),
+            student_email: document.getElementById("uniStuEmail").value.trim(),
+          }),
+        });
+        const d = await r.json();
+        if (!r.ok) { msg.style.color = "#fb7185"; msg.textContent = d.error || "Kota tanımlanamadı."; return; }
+        msg.style.color = "#4ade80";
+        msg.textContent = d.message || "Üniversite öğrenci kotası tanımlandı.";
+        loadUniAndReferral();
+      } catch {
+        msg.style.color = "#fb7185";
+        msg.textContent = "Sunucu bağlantı hatası.";
+      }
+    });
+
+    const copyText = (elId, btn) => {
+      const val = (document.getElementById(elId)?.textContent || "").trim();
+      try { navigator.clipboard?.writeText(val); } catch {}
+      const old = btn.textContent;
+      btn.textContent = "✓ Kopyalandı";
+      setTimeout(() => { btn.textContent = old; }, 1400);
+    };
+    document.getElementById("copyRefCodeBtn")?.addEventListener("click", (e) => copyText("refCodeVal", e.currentTarget));
+    document.getElementById("copyGradCodeBtn")?.addEventListener("click", (e) => copyText("gradCodeVal", e.currentTarget));
+
+    document.getElementById("profGenPdfBtn")?.addEventListener("click", () => {
+      const inst = (document.getElementById("profInstIn").value || "Kurumsal / Üniversite Müşterisi").trim();
+      const pk = document.getElementById("profPlanSel").value;
+      const qty = Math.max(1, Number(document.getElementById("profQtyIn").value || 1));
+      const p = PLANS[pk] || PLANS.university;
+      const net = p.yNet * qty;
+      const kdv = Math.round(net * 0.20);
+      const gross = net + kdv;
+      const today = new Date().toLocaleDateString("tr-TR");
+      const hes = "HES-SUD-FC63-0C3B";
+      const html = `<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Sudeloji Kurumsal Teklif (Proforma) — ${inst}</title>
+        <style>@page{size:A4;margin:16mm;}body{font-family:"Segoe UI",Arial,sans-serif;color:#0f172a;padding:20px;}
+        .hd{display:flex;justify-content:space-between;border-bottom:2px solid #0284c7;padding-bottom:10px;margin-bottom:16px;}
+        table{width:100%;border-collapse:collapse;margin:14px 0;}th,td{border:1px solid #cbd5e1;padding:9px 10px;font-size:12.5px;text-align:left;}
+        th{background:#f1f5f9;} .tot{text-align:right;font-size:14px;line-height:1.7;margin-top:10px;}
+        .ft{margin-top:24px;border-top:1px solid #cbd5e1;padding-top:10px;font-size:10.5px;color:#475569;line-height:1.5;}
+        @media print{.np{display:none;}}</style></head><body>
+        <div class="np" style="text-align:right;margin-bottom:10px;"><button onclick="window.print()" style="padding:8px 14px;background:#0284c7;color:#fff;border:none;border-radius:7px;font-weight:700;cursor:pointer;">🖨️ Proforma PDF Yazdır / Kaydet</button></div>
+        <div class="hd"><div><h1 style="margin:0;font-size:19px;">SUDELOJİ — KURUMSAL LİSANS TEKLİFİ (PROFORMA)</h1><div style="font-size:11.5px;color:#475569;">Odyoloji Eğitim, Simülasyon ve İşitsel Rehabilitasyon Yazılım Platformu · https://odyoloji.nextr.tr</div></div>
+        <div style="text-align:right;font-size:11.5px;font-family:Consolas,monospace;"><div><strong>Tarih:</strong> ${today}</div><div><strong>Geçerlilik:</strong> 30 Gün</div><div><strong>Ref HES:</strong> ${hes}</div></div></div>
+        <p style="font-size:13px;"><strong>Sayın Yetkili / Kurum:</strong> ${inst}</p>
+        <table><thead><tr><th>Yazılım Lisans Paketi</th><th>Koltuk / Kapsam</th><th>Adet</th><th>Yıllık Birim (KDV Hariç)</th><th>Tutar (KDV Hariç)</th></tr></thead>
+        <tbody><tr><td><strong>Sudeloji ${p.label}</strong><br><small>Yıllık Peşin (10 ay fiyatına 12 ay kullanım · 2 ay ücretsiz)</small></td><td>${p.seats * qty} koltuk</td><td>${qty}</td><td>${fmtTry(p.yNet)}</td><td><strong>${fmtTry(net)}</strong></td></tr></tbody></table>
+        <div class="tot"><div>Ara Toplam (KDV Hariç): <strong>${fmtTry(net)}</strong></div><div>KDV (%20): <strong>${fmtTry(kdv)}</strong></div><div style="font-size:16px;color:#0369a1;">GENEL TOPLAM (KDV Dahil): <strong>${fmtTry(gross)}</strong></div></div>
+        <div class="ft"><strong>Kapsam &amp; Yasal Not:</strong> Faturalama "Eğitim / SaaS Yazılım Lisansı" kapsamında yapılır. Tüm hasta/öğrenci verileri %100 yerel cihazda kalır (KVKK); sunucuda yalnızca HES lisans kimliği tutulur. Sudeloji, MDR/CE medikal veya tıbbi tanı cihazı değildir. · Ümit CENGİZ &amp; Ody. Öğr. Sude CENĞİZ · © Sudeloji</div>
+      </body></html>`;
+      if (window.SudOpakModal && typeof window.SudOpakModal.openDocument === "function") {
+        window.SudOpakModal.openDocument(html, { title: `Sudeloji Kurumsal Teklif (Proforma PDF) — ${inst}` });
+      } else {
+        window.print();
+      }
+    });
+
+    // Self-Servis HES Cihaz Devri (#18)
+    document.getElementById("xferInitBtn")?.addEventListener("click", async () => {
+      const msg = document.getElementById("xferMsg");
+      const targetHes = (document.getElementById("xferTargetHesIn")?.value || "").trim().toUpperCase();
+      if (!/^HES-SUD-[0-9A-F]{4}-[0-9A-F]{4}$/.test(targetHes)) {
+        msg.style.color = "#fb7185";
+        msg.textContent = "Geçerli hedef HES formatı girin (örn. HES-SUD-A1B2-C3D4).";
+        return;
+      }
+      msg.style.color = "#7dd3fc";
+      msg.textContent = "Cihaz devir paketi hazırlanıyor...";
+      try {
+        const r = await fetch("/api/license/transfer/initiate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ target_hes: targetHes }),
+        });
+        const d = await r.json();
+        if (!r.ok) { msg.style.color = "#fb7185"; msg.textContent = d.error || "Devir kodu üretilemedi."; return; }
+        const code = d.transfer_code || d.token || "";
+        document.getElementById("xferCodeIn").value = code;
+        msg.style.color = "#4ade80";
+        msg.textContent = `✓ Devir kodu hazır (${targetHes} · 15 dk geçerli). Kodu yeni cihaza yapıştırıp 'Cihaza Devral' tıklayın.`;
+      } catch { msg.style.color = "#fb7185"; msg.textContent = "Bağlantı hatası."; }
+    });
+
+    document.getElementById("xferAcceptBtn")?.addEventListener("click", async () => {
+      const msg = document.getElementById("xferMsg");
+      const code = (document.getElementById("xferCodeIn")?.value || "").trim();
+      if (!code) { msg.style.color = "#fb7185"; msg.textContent = "Önce SUDXFER1-... devir kodunu girin."; return; }
+      msg.style.color = "#7dd3fc"; msg.textContent = "Lisans bu cihaza devralınıyor...";
+      try {
+        const r = await fetch("/api/license/transfer/accept", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ transfer_code: code }),
+        });
+        const d = await r.json();
+        if (!r.ok) { msg.style.color = "#fb7185"; msg.textContent = d.error || "Devir kabul edilemedi."; return; }
+        msg.style.color = "#4ade80";
+        msg.textContent = d.message || "✓ Lisans bu cihaza başarıyla devralındı!";
+      } catch { msg.style.color = "#fb7185"; msg.textContent = "Bağlantı hatası."; }
+    });
+
+    // PayTR Online Checkout (iFrame API v2) & E-Fatura Yonetim Paneli
+    document.getElementById("ordPaytrBtn")?.addEventListener("click", async () => {
+      const msg = document.getElementById("ordMsg");
+      const wrap = document.getElementById("paytrIframeWrap");
+      const ifr = document.getElementById("paytrIframe");
+      if (!document.getElementById("ordKvkk").checked) {
+        msg.style.color = "#fb7185";
+        msg.textContent = "Devam etmek için KVKK & HES onay kutusunu işaretleyin.";
+        return;
+      }
+      msg.style.color = "#7dd3fc";
+      msg.textContent = "PayTR güvenli ödeme oturumu hazırlanıyor...";
+      wrap.style.display = "none";
+      try {
+        const r = await fetch("/api/paytr/license-checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            plan_key: selPlanKey,
+            billing_cycle: billing,
+            buyer_name: document.getElementById("ordName").value.trim(),
+            buyer_inst: document.getElementById("ordInst").value.trim(),
+            buyer_email: document.getElementById("ordEmail").value.trim(),
+            buyer_phone: document.getElementById("ordPhone").value.trim(),
+            buyer_tc_vkn: document.getElementById("ordTcVkn").value.trim(),
+            buyer_tax_office: document.getElementById("ordTaxOff").value.trim(),
+            doc_type: document.getElementById("ordDocType").value,
+          }),
+        });
+        const d = await r.json();
+        if (!r.ok) { msg.style.color = "#fb7185"; msg.textContent = d.error || "Ödeme başlatılamadı."; return; }
+        if (d.mode === "iframe_ready" && d.iframe_url) {
+          msg.style.color = "#4ade80";
+          msg.textContent = `PayTR Güvenli Ödeme Hazır (${d.merchant_oid} · KDV Dahil ${fmtTry(d.total_amount)})`;
+          ifr.src = d.iframe_url;
+          wrap.style.display = "block";
+        } else if (d.mode === "config_required") {
+          msg.style.color = "#fcd34d";
+          msg.textContent = `Sipariş #${d.merchant_oid} (${fmtTry(d.total_amount)} KDV Dahil) kaydedildi. ${d.message}`;
+        } else {
+          msg.style.color = "#fb7185";
+          msg.textContent = d.error || "PayTR yanıtı alınamadı.";
+        }
+      } catch {
+        msg.style.color = "#fb7185";
+        msg.textContent = "Sunucu bağlantı hatası.";
+      }
+    });
+
+    const bilBd = document.getElementById("licBillingModalBd");
+    async function refreshBillingStatus() {
+      try {
+        const r = await fetch("/api/billing/status", { cache: "no-store" });
+        if (!r.ok) return;
+        const d = await r.json();
+        const ptTxt = d.paytr_configured ? (d.paytr_test_mode ? "PayTR: TEST HAZIR" : "PayTR: CANLI") : "PayTR: ANAHTAR BEKLİYOR";
+        document.getElementById("bilLiveBadges").textContent = `${ptTxt} · E-Fatura: ${d.einvoice_provider} · Kesilen: ${d.stats?.einvoices_issued || 0}`;
+        document.getElementById("cfgPaytrId").value = d.paytr_merchant_id || "";
+        document.getElementById("cfgPaytrKey").value = d.paytr_merchant_key_masked || "";
+        document.getElementById("cfgPaytrSalt").value = d.paytr_merchant_salt_masked || "";
+        document.getElementById("cfgPaytrMode").value = d.paytr_test_mode ? "1" : "0";
+        document.getElementById("cfgIssuerTitle").value = d.issuer_title || "";
+        document.getElementById("cfgIssuerVkn").value = d.issuer_vkn || "";
+        document.getElementById("cfgIssuerTaxOff").value = d.issuer_tax_office || "";
+        document.getElementById("cfgEinvProv").value = d.einvoice_provider || "gib_ubl_local";
+        document.getElementById("cfgEinvUrl").value = d.einvoice_api_url || "";
+        document.getElementById("cfgEinvKey").value = d.einvoice_api_key_masked || "";
+      } catch {}
+    }
+
+    async function refreshEinvoiceList() {
+      const box = document.getElementById("invListWrap");
+      try {
+        const r = await fetch("/api/einvoice/list", { cache: "no-store" });
+        const d = await r.json();
+        const docs = d.documents || [];
+        if (!docs.length) {
+          box.innerHTML = `<div style="padding:14px;text-align:center;font-size:11.5px;color:var(--muted);">Henüz kesilmiş E-Arşiv / E-Fatura belgesi yok. Yukarıdan anında GİB UBL-TR 1.2 faturası kesebilirsiniz.</div>`;
+          return;
+        }
+        box.innerHTML = docs.map((it) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;border:1px solid rgba(148,163,184,0.22);background:var(--panel);font-size:11px;">
+            <div>
+              <strong>${it.invoice_no}</strong> · ${it.buyer_title} <span style="opacity:0.7;">(${it.doc_type.toUpperCase()} · ${it.dispatch_status})</span>
+              <div style="font-size:10px;color:var(--muted);">${it.line_desc} · ETTN: ${it.ettn.slice(0, 18)}…</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              <strong style="color:#34d399;">${fmtTry(it.total_amount)}</strong>
+              <a href="${it.xml_url}" download="${it.invoice_no}.xml" class="lic-btn-sm" style="text-decoration:none;font-size:10px;padding:3px 7px;">⬇ XML</a>
+              <button type="button" data-inv-prev="${it.preview_url}" data-inv-no="${it.invoice_no}" class="lic-btn-sm" style="font-size:10px;padding:3px 7px;">🖨️ Önizle</button>
+            </div>
+          </div>
+        `).join("");
+        box.querySelectorAll("[data-inv-prev]").forEach((b) => {
+          b.addEventListener("click", () => {
+            if (window.SudOpakModal && typeof window.SudOpakModal.openDocument === "function") {
+              window.SudOpakModal.openDocument(b.dataset.invPrev, { title: `${b.dataset.invNo} — GİB UBL-TR 1.2 Fatura`, isUrl: true });
+            }
+          });
+        });
+      } catch {
+        box.innerHTML = `<div style="color:#fb7185;font-size:11px;">Fatura arşivi yüklenemedi.</div>`;
+      }
+    }
+
+    document.getElementById("openPaytrEinvBtn")?.addEventListener("click", () => {
+      bilBd.classList.add("open");
+      refreshBillingStatus();
+      refreshEinvoiceList();
+    });
+    document.getElementById("licBillingClose")?.addEventListener("click", () => bilBd.classList.remove("open"));
+    bilBd?.addEventListener("click", (e) => { if (e.target === bilBd) bilBd.classList.remove("open"); });
+
+    document.getElementById("bilTabCfgBtn")?.addEventListener("click", () => {
+      document.getElementById("bilPaneCfg").style.display = "flex";
+      document.getElementById("bilPaneInv").style.display = "none";
+      document.getElementById("bilTabCfgBtn").style.background = "#0284c7";
+      document.getElementById("bilTabInvBtn").style.background = "";
+    });
+    document.getElementById("bilTabInvBtn")?.addEventListener("click", () => {
+      document.getElementById("bilPaneCfg").style.display = "none";
+      document.getElementById("bilPaneInv").style.display = "flex";
+      document.getElementById("bilTabInvBtn").style.background = "#0284c7";
+      document.getElementById("bilTabCfgBtn").style.background = "";
+      refreshEinvoiceList();
+    });
+
+    document.getElementById("cfgSaveBtn")?.addEventListener("click", async () => {
+      const msg = document.getElementById("cfgSaveMsg");
+      msg.style.color = "#7dd3fc"; msg.textContent = "Kaydediliyor...";
+      try {
+        const r = await fetch("/api/billing/settings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            admin_pin: document.getElementById("cfgAdminPin").value.trim(),
+            paytr_merchant_id: document.getElementById("cfgPaytrId").value.trim(),
+            paytr_merchant_key: document.getElementById("cfgPaytrKey").value.trim(),
+            paytr_merchant_salt: document.getElementById("cfgPaytrSalt").value.trim(),
+            paytr_test_mode: document.getElementById("cfgPaytrMode").value === "1",
+            issuer_title: document.getElementById("cfgIssuerTitle").value.trim(),
+            issuer_vkn: document.getElementById("cfgIssuerVkn").value.trim(),
+            issuer_tax_office: document.getElementById("cfgIssuerTaxOff").value.trim(),
+            einvoice_provider: document.getElementById("cfgEinvProv").value,
+            einvoice_api_url: document.getElementById("cfgEinvUrl").value.trim(),
+            einvoice_api_key: document.getElementById("cfgEinvKey").value.trim(),
+          }),
+        });
+        const d = await r.json();
+        if (!r.ok) { msg.style.color = "#fb7185"; msg.textContent = d.error || "Kaydedilemedi."; return; }
+        msg.style.color = "#4ade80"; msg.textContent = "✓ PayTR ve E-Fatura ayarları kaydedildi.";
+        refreshBillingStatus();
+      } catch { msg.style.color = "#fb7185"; msg.textContent = "Bağlantı hatası."; }
+    });
+
+    document.getElementById("invIssueBtn")?.addEventListener("click", async () => {
+      const msg = document.getElementById("invIssueMsg");
+      msg.style.color = "#7dd3fc"; msg.textContent = "GİB UBL-TR 1.2 faturası üretiliyor...";
+      try {
+        const r = await fetch("/api/einvoice/issue", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            admin_pin: document.getElementById("invAdminPin").value.trim(),
+            buyer_title: document.getElementById("invBuyerIn").value.trim(),
+            buyer_tc_vkn: document.getElementById("invTcVknIn").value.trim(),
+            buyer_tax_office: document.getElementById("invTaxOffIn").value.trim(),
+            doc_type: document.getElementById("invDocTypeSel").value,
+            line_desc: document.getElementById("invDescIn").value.trim(),
+            net_amount: Number(document.getElementById("invNetIn").value || 0),
+            vat_rate: 20,
+          }),
+        });
+        const d = await r.json();
+        if (!r.ok) { msg.style.color = "#fb7185"; msg.textContent = d.error || "Fatura kesilemedi."; return; }
+        msg.style.color = "#4ade80";
+        msg.textContent = `✓ ${d.invoice_no} (ETTN: ${d.ettn.slice(0, 14)}…) kesildi! KDV Dahil: ${fmtTry(d.total_amount)}`;
+        refreshBillingStatus();
+        refreshEinvoiceList();
+      } catch { msg.style.color = "#fb7185"; msg.textContent = "Bağlantı hatası."; }
+    });
+  })();
+  </script>
+</body>
+</html>

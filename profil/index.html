@@ -23,24 +23,23 @@
     img { -webkit-user-drag: none; user-drag: none; }
 
     .prof-shell {
-      height: 100%; min-height: 0; flex: 1 1 0%;
-      display: flex; flex-direction: column; overflow: hidden;
+      min-height: 100%; flex: 1 1 auto;
+      display: flex; flex-direction: column; overflow: visible;
     }
-    @media (max-width: 959px) { .prof-shell { height: auto; overflow: visible; } }
 
     .prof-main {
       max-width: 100%; width: 100%; margin: 0 auto;
-      padding: 2px 4px;
-      display: flex; flex-direction: column; gap: 8px;
-      flex: 1 1 0%; min-height: 0; height: 100%; overflow: hidden;
+      padding: 6px 10px 14px;
+      display: flex; flex-direction: column; gap: 10px;
+      flex: 1 1 auto; min-height: 0; overflow: visible;
     }
 
     .prof-grid {
       display: grid;
       grid-template-columns: minmax(270px, 340px) 1fr;
       gap: 14px;
-      flex: 1 1 0%; min-height: 0; height: 100%;
-      align-items: stretch;
+      flex: 1 1 auto; min-height: 0;
+      align-items: start;
     }
     @media (max-width: 860px) {
       .prof-shell, .prof-main, .prof-grid, .portrait-card, .info-col {
@@ -61,10 +60,10 @@
     .portrait-card {
       border-radius: 12px; padding: 10px;
       display: flex; flex-direction: column; align-items: center; gap: 8px;
-      min-height: 0; height: 100%; overflow: hidden;
+      min-height: 0; overflow: visible;
     }
     .portrait-frame {
-      width: 100%; flex: 1 1 0%; min-height: 0;
+      width: 100%; aspect-ratio: 3 / 4; max-height: min(440px, 56dvh); min-height: 220px;
       border-radius: 10px; overflow: hidden;
       border: 2px solid var(--baskent-red);
       background: #0d131c;
@@ -105,7 +104,7 @@
 
     .info-col {
       display: flex; flex-direction: column; gap: 8px;
-      min-height: 0; height: 100%; overflow: hidden;
+      min-height: 0; overflow: visible;
     }
     .info-card {
       border-radius: 11px; padding: 9px 14px;
@@ -155,6 +154,7 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
     }
   </style>
+  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v92" />
 </head>
 <body data-owner-name="Ody. Öğr. Sude CENĞİZ"
       data-owner-no="22395057"
@@ -301,7 +301,7 @@
     <img id="lightboxImg" src="" alt="Tam Boyut Portre" />
   </div>
 
-  <script src="/static/js/core/sud_edge_shell.js?v=v82"></script>
+  <script src="/static/js/core/sud_edge_shell.js?v=v92"></script>
   <script>
     (function () {
       "use strict";
@@ -320,6 +320,7 @@
   </script>
   <script src="/static/js/core/sud_tactile_fx.js?v=v81"></script>
   <script src="/static/js/core/sud_subpage_chassis.js?v=v84"></script>
-  <script src="/static/js/core/sud_command_lcd.js?v=v84"></script>
+  <script src="/static/js/core/sud_i18n_online.js?v=v95"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v92"></script>
 </body>
 </html>

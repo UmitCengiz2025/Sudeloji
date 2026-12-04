@@ -9,7 +9,9 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <title>Pasif Akustik Mercek — Ar-Ge &amp; Kavramsal Çalışma Portalı</title>
   <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
-  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v49" />
+  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v83" />
+  <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v82" />
+  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v92" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
@@ -18,7 +20,9 @@
       background: var(--bg-rad); color: var(--ink);
       user-select: none; -webkit-user-select: none;
     }
-    .shell { height: 100dvh; min-height: 100dvh; display: flex; flex-direction: column; }
+    .shell { min-height: 100dvh; display: flex; flex-direction: column; }
+    html[data-sud-lcd="1"] .hdr { display: none !important; }
+    html[data-sud-lcd="1"] .shell { padding-top: 46px !important; height: auto !important; }
     @media (max-width: 959px) { .shell { height: auto; } }
 
     .hdr {
@@ -215,7 +219,9 @@
     </main>
   </div>
 
-  <script src="/static/js/core/sud_edge_shell.js?v=v49"></script>
+  <script src="/static/js/core/sud_edge_shell.js?v=v92"></script>
   <script src="/static/js/core/sud_tactile_fx.js?v=v37"></script>
+  <script src="/static/js/core/sud_i18n_online.js?v=v95"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v92"></script>
 </body>
 </html>

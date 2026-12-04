@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sudeloji — Yasal Merkez, KVKK, Mesafeli Satış &amp; Medikal Feragatname</title>
   <script id="sudDevPageFlag">document.documentElement.setAttribute("data-sud-device-page","1");</script>
-  <script src="/static/js/core/sud_edge_guard.js?v=v60"></script>
+  <script src="/static/js/core/sud_edge_guard.js?v=v98"></script>
   <script src="/static/js/core/sud_opak_modal.js?v=v15"></script>
   <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
   <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v83" />
@@ -32,6 +32,7 @@
     .yl-foot a { color:#38bdf8; text-decoration:none; font-weight:700; }
     @media (max-width: 900px) { .yl-pane.active { grid-template-columns:1fr; } }
   </style>
+  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v98" />
 </head>
 <body data-theme="studio" data-sud-page="yasal">
   <main class="yl-shell">
@@ -50,7 +51,7 @@
       <button type="button" class="yl-tab active" data-yt="medical">1. Medikal / Tıbbi Cihaz Feragatnamesi</button>
       <button type="button" class="yl-tab" data-yt="kvkk">2. KVKK &amp; Sıfır-Sunucu Yerel Veri</button>
       <button type="button" class="yl-tab" data-yt="sales">3. Mesafeli Satış &amp; İade Politikası</button>
-      <button type="button" class="yl-tab" data-yt="ip">4. Fikri Mülkiyet &amp; Lisans Sınırları</button>
+      <button type="button" class="yl-tab" data-yt="ip">4. Fikri Mülkiyet, Patent &amp; Marka Tescili</button>
     </nav>
 
     <section class="yl-body">
@@ -127,23 +128,27 @@
 
       <div class="yl-pane" data-yp="ip">
         <article class="yl-card">
-          <h2>Telif Hakkı ve Kaynak Kodu Koruması</h2>
-          <p>Sudeloji yazılımı, akustik DSP algoritmaları, 3B hologram kart bileşenleri, Türkçe Matrix cümle motoru, görsel tasarım ve dokümantasyonun tüm hakları <strong>Ümit CENGİZ &amp; Ody. Öğr. Sude CENĞİZ</strong>'e aittir.</p>
+          <h2>Telif Hakkı, FSEK Eser &amp; Kaynak Kodu Koruması</h2>
+          <p>Sudeloji yazılımı, akustik DSP algoritmaları, 15 klinik cihaz simülatörü, 3B hologram kart bileşenleri, Türkçe Matrix cümle motoru, görsel tasarım ve dokümantasyonun tüm hakları <strong>Ümit CENGİZ &amp; Ody. Öğr. Sude CENĞİZ</strong>'e aittir.</p>
+          <p>Platform, <strong>5846 sayılı FSEK kapsamında Yazılım Eser Tescili</strong> ve zaman damgalı kaynak koruma sürecine tabidir.</p>
         </article>
         <article class="yl-card">
           <h2>Kopyalama, Tersine Mühendislik ve İzinsiz Dağıtım Yasağı</h2>
           <ul>
-            <li>Yazılımın kaynak kodlarının kopyalanması, çoğaltılması, lisanssız yeniden dağıtılması veya başka ticari platformlara gömülmesi yasaktır.</li>
-            <li>Üretim sürümünde kopya koruma, güvenlik başlıkları (CSP, X-Frame-Options, Rate Limit) ve HES doğrulama katmanları aktiftir.</li>
+            <li>Yazılımın kaynak kodlarının kopyalanması, çoğaltılması, lisanssız yeniden dağıtılması, ekran/veri kazınması veya başka ticari platformlara gömülmesi yasaktır.</li>
+            <li>Üretim sürümünde kopya koruma, kod küçültme (minify), sağ-tık / kaynak görüntüleme engeli, güvenlik başlıkları (CSP, X-Frame-Options, Rate Limit) ve donanım HES doğrulama katmanları aktiftir.</li>
+          </ul>
+        </article>
+        <article class="yl-card">
+          <h2>TÜRKPATENT Marka &amp; Yeni Buluş Patent Başvuru Süreci</h2>
+          <ul>
+            <li><strong>Pasif Akustik Mercek Patent Başvurusu:</strong> K4 modülündeki Helmholtz + Horn + Vent mimarisi <strong>TÜRKPATENT 2026/018596</strong> başvuru kapsamındadır.</li>
+            <li><strong>Sudeloji Marka &amp; Yazılım/Cihaz Patenti:</strong> <code>Sudeloji</code> markası için <strong>Sınıf 9, 10, 41, 42 ve 44</strong> marka tescili ile donanım-kilitli tablet odyometre/kalibrasyon mimarisi için yeni buluş patent başvuru süreci yürütülmektedir.</li>
           </ul>
         </article>
         <article class="yl-card">
           <h2>Marka ve Cihaz İsimleri Hakkında</h2>
-          <p>Eğitim simülasyon modüllerinde atıf yapılan akustik metodolojiler (Hood platosu, Ling 6, RGDT, NAL-NL2, DSL v5, VRA) evrensel odyoloji literatürüne dayanmaktadır; üçüncü taraf donanım üreticilerinin lisanslı ekranları birebir kopyalanmaz.</p>
-        </article>
-        <article class="yl-card">
-          <h2>Pasif Akustik Mercek Patent Başvurusu</h2>
-          <p>K4 modülünde yer alan Pasif Akustik Mercek (Helmholtz rezonatör + Horn + Vent mimarisi) akademik Ar-Ge çalışması <strong>TÜRKPATENT 2026/018596</strong> başvuru kapsamındadır.</p>
+          <p>Eğitim simülasyon modüllerinde atıf yapılan akustik metodolojiler (Hood platosu, Ling 6, RGDT, NAL-NL2, DSL v5, Jerger Timpanometri, OAE/ABR, VRA) evrensel odyoloji literatürüne dayanmaktadır; üçüncü taraf donanım üreticilerinin lisanslı ekranları birebir kopyalanmaz.</p>
         </article>
       </div>
     </section>
@@ -154,9 +159,12 @@
     </footer>
   </main>
 
-  <script src="/static/js/core/sud_edge_shell.js?v=v82"></script>
+  <script src="/static/js/core/sud_edge_shell.js?v=v98"></script>
   <script src="/static/js/core/sud_tactile_fx.js?v=v81"></script>
-  <script src="/static/js/core/sud_command_lcd.js?v=v84"></script>
+  <script src="/static/js/core/sud_i18n_online.js?v=v95"></script>
+  <script src="/static/js/core/sud_audio_watchdog.js?v=v98"></script>
+  <script src="/static/js/core/sud_maestro_coach.js?v=v98"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v98"></script>
   <script>
     document.querySelectorAll("#ylTabs [data-yt]").forEach((btn) => {
       btn.addEventListener("click", () => {
