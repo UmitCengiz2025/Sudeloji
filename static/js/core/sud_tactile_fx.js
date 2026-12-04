@@ -82,8 +82,9 @@ ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.012);
 noise.connect(hp).connect(ng).connect(ctx.destination);
 noise.start(now);
 [
-[2850, vol * 0.55, 0.015],
-[5300, vol * 0.28, 0.011],
+[1250, vol * 0.36, 0.018],
+[2850, vol * 0.58, 0.016],
+[5300, vol * 0.30, 0.011],
 ].forEach(([freq, g0, dur]) => {
 const o = ctx.createOscillator();
 const g = ctx.createGain();
@@ -144,7 +145,13 @@ if (btn.disabled || btn.getAttribute("aria-disabled") === "true") return;
 const now = performance.now();
 if (now - lastTriggerMs < 45) return;
 lastTriggerMs = now;
-const isPrimary = btn.classList.contains("primary") || btn.classList.contains("ok") || btn.classList.contains("cs-card") || btn.classList.contains("sud-holo-card") || btn.classList.contains("vitrin-act-btn");
+btn.classList.add("is-pressed");
+const clearPress = () => btn.classList.remove("is-pressed");
+btn.addEventListener("pointerup", clearPress, { once: true });
+btn.addEventListener("pointercancel", clearPress, { once: true });
+btn.addEventListener("pointerleave", clearPress, { once: true });
+global.setTimeout(clearPress, 190);
+const isPrimary = btn.classList.contains("primary") || btn.classList.contains("ok") || btn.classList.contains("cs-card") || btn.classList.contains("sud-holo-card") || btn.classList.contains("vitrin-act-btn") || btn.classList.contains("dev-btn");
 triggerHaptic(isPrimary ? 22 : 14);
 if (!isPureToneStimulusTrigger(btn)) {
 playMedicalClick();

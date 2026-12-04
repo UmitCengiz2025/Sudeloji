@@ -1595,8 +1595,22 @@ document.head.appendChild(ml);
 if (!document.querySelector('link[href*="sud_medical_v3.css"]')) {
 const v3 = document.createElement("link");
 v3.rel = "stylesheet";
-v3.href = "/static/css/sud_medical_v3.css?v=v92";
+v3.href = "/static/css/sud_medical_v3.css?v=v102";
 document.head.appendChild(v3);
+}
+if (!document.querySelector('link[href*="sud_card_engrave.css"]')) {
+const ceCss = document.createElement("link");
+ceCss.rel = "stylesheet";
+ceCss.href = "/static/css/sud_card_engrave.css?v=v102";
+document.head.appendChild(ceCss);
+}
+if (global.SudCardEngrave && typeof global.SudCardEngrave.mountPageSymbol === "function") {
+global.SudCardEngrave.mountPageSymbol();
+} else if (!document.querySelector('script[src*="sud_card_engrave.js"]')) {
+const ceJs = document.createElement("script");
+ceJs.src = "/static/js/core/sud_card_engrave.js?v=v102";
+ceJs.onload = () => global.SudCardEngrave?.mountPageSymbol?.();
+document.head.appendChild(ceJs);
 }
 if (!global.SudI18n && !document.querySelector('script[src*="sud_i18n_online.js"]')) {
 const is = document.createElement("script");

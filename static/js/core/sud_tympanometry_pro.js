@@ -173,16 +173,6 @@ color: var(--muted, #94a3b8);
 .sud-tymp-badge-ok { color: #22c55e; font-weight: 700; }
 .sud-tymp-badge-warn { color: #f59e0b; font-weight: 700; }
 .sud-tymp-badge-crit { color: #ef4444; font-weight: 700; }
-.sud-tymp-ear-btn.active[data-val="R"] {
-border-color: #ef4444;
-background: rgba(239,68,68,0.18);
-color: #fecaca;
-}
-.sud-tymp-ear-btn.active[data-val="L"] {
-border-color: #38bdf8;
-background: rgba(56,189,248,0.18);
-color: #bae6fd;
-}
 `;
 document.head.appendChild(st);
 }
@@ -450,6 +440,7 @@ this._render();
 this._bind();
 this._refreshUI();
 this._drawTympCanvas();
+global.SudLcdCanvas?.observe(this.host?.querySelector("#tympCanvas"), () => this._drawTympCanvas());
 }
 _render() {
 const presetBtns = Object.values(JERGER_PRESETS).map((p) =>
@@ -544,7 +535,7 @@ this.host.innerHTML = `
 <div id="tympClinicalNote" class="ai-note" style="margin-top:8px;"></div>
 <div id="tympSweepStatus" class="ai-note" style="margin-top:6px;">+200 → -400 daPa basınç taraması veya akustik refleks uyaranı başlatabilirsiniz.</div>
 <div class="btn-row" style="margin-top:8px;">
-<button type="button" class="btn primary" id="tympSaveBtn" style="flex:1;">💾 Ölçümü Kaydet</button>
+<button type="button" class="btn primary" id="tympSaveBtn">💾 Ölçümü Kaydet</button>
 <button type="button" class="btn" id="tympPrintBtn">🖨 Yazdır / PDF</button>
 </div>
 </div>
@@ -705,16 +696,22 @@ tbody.innerHTML = `
 _drawTympCanvas() {
 const canvas = this.host?.querySelector("#tympCanvas");
 if (!canvas) return;
-const dpr = global.devicePixelRatio || 1;
-const w = canvas.clientWidth || 500;
-const h = canvas.clientHeight || 245;
-if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-canvas.width = Math.round(w * dpr);
-canvas.height = Math.round(h * dpr);
-}
-const ctx = canvas.getContext("2d");
+let ctx, w, h;
+if (global.SudLcdCanvas) {
+const prep = global.SudLcdCanvas.prepare(canvas);
+if (!prep) return;
+ctx = prep.ctx; w = prep.w; h = prep.h;
+} else {
+const rect = canvas.getBoundingClientRect();
+w = rect.width || canvas.clientWidth || 0;
+h = rect.height || canvas.clientHeight || 0;
+if (w < 20 || h < 20) return;
+const dpr = Math.min(3, global.devicePixelRatio || 1);
+canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+ctx = canvas.getContext("2d");
 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 ctx.clearRect(0, 0, w, h);
+}
 const padL = 42, padR = 16, padT = 24, padB = 28;
 const pw = w - padL - padR;
 const ph = h - padT - padB;

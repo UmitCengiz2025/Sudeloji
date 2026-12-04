@@ -482,3 +482,456 @@ body[data-k6-sub="taksitler"] #k6UpcomingList,
 body[data-k6-sub="hareketler"] #k6EntriesList {
   max-height: 460px !important;
 }
+
+/* 10) K2 KLINIK CIHAZLAR — TEK OLÇÜ, %50/%50 ESIT BOLUNME, NET HIDPI LCD & BUTON UYUMU */
+#view-k2 .k2-disclaimer {
+  display: none !important;
+}
+
+#view-k2 .card > h3 {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-wrap: nowrap !important;
+  gap: 5px !important;
+  margin: 0 0 7px 0 !important;
+  font-size: 13.5px !important;
+  line-height: 1.25 !important;
+}
+
+#view-k2 .card > h3 .card-badge-pair,
+#view-k2 .card > h3 > span:last-child:not(.sud-panel-sym) {
+  margin-left: auto !important;
+}
+
+/* Sağ panel LCD ekranları tüm cihazlarda tek ölçü & net cam görünüm */
+#view-k2 .k2-canvas,
+#view-k2 .sud-tin-canvas,
+#view-k2 .sud-tymp-canvas,
+#view-k2 .sud-oae-canvas,
+#view-k2 .sud-abr-canvas,
+#view-k2 .sud-vest-canvas,
+#view-k2 .sud-sisi-canvas,
+#view-k2 .sud-hit-canvas,
+#view-k2 .k2-svg-box {
+  width: 100% !important;
+  height: 246px !important;
+  min-height: 246px !important;
+  max-height: 246px !important;
+  flex: 0 0 246px !important;
+  display: block !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(56, 189, 248, 0.24) !important;
+  background: linear-gradient(180deg, #070e18 0%, #0b1524 100%) !important;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.55) !important;
+}
+
+#view-k2 .k2-svg-box {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 6px !important;
+}
+
+#view-k2 .k2-svg-box svg {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 234px !important;
+}
+
+/* Tüm cihazlarda tek tip buton ölçüsü (29px) ve 4 uyumlu sistem rengi */
+#view-k2 .btn,
+#view-k2 .sud-pro-btn {
+  min-height: 29px !important;
+  height: 29px !important;
+  padding: 0 10px !important;
+  border-radius: 7px !important;
+  font-size: 11.6px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  white-space: nowrap !important;
+  border: 1px solid rgba(148, 163, 184, 0.30) !important;
+  background: linear-gradient(180deg, rgba(35, 47, 64, 0.92), rgba(24, 33, 46, 0.96)) !important;
+  color: #e2e8f0 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+#view-k2 .btn.primary,
+#view-k2 .sud-pro-btn.is-accent {
+  border-color: rgba(56, 189, 248, 0.60) !important;
+  background: linear-gradient(180deg, #2584a8, #19627e) !important;
+  color: #f0f9ff !important;
+}
+
+#view-k2 .btn.ok,
+#view-k2 .sud-pro-btn.is-ok {
+  border-color: rgba(52, 211, 153, 0.48) !important;
+  background: linear-gradient(180deg, #227860, #175746) !important;
+  color: #ecfdf5 !important;
+}
+
+#view-k2 .btn.danger,
+#view-k2 .sud-pro-btn.is-risk {
+  border-color: rgba(248, 113, 113, 0.50) !important;
+  background: linear-gradient(180deg, #a63a3e, #81292d) !important;
+  color: #fef2f2 !important;
+}
+
+#view-k2 .k2-seg {
+  padding: 2px !important;
+  gap: 3px !important;
+  border-radius: 8px !important;
+  align-items: center !important;
+}
+
+#view-k2 .k2-seg button,
+#view-k2 .k2-freq-btn,
+#view-k2 .sud-tin-fbtn {
+  min-height: 27px !important;
+  height: 27px !important;
+  padding: 0 8px !important;
+  border-radius: 6px !important;
+  font-size: 11.4px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+}
+
+#view-k2 .k2-seg button.active,
+#view-k2 .k2-freq-btn.active,
+#view-k2 .sud-tin-fbtn.active {
+  border-color: rgba(56, 189, 248, 0.65) !important;
+  background: linear-gradient(180deg, #2584a8, #19627e) !important;
+  color: #f0f9ff !important;
+}
+
+#view-k2 .sud-tymp-pbtn,
+#view-k2 .sud-oae-pbtn,
+#view-k2 .sud-abr-pbtn,
+#view-k2 .sud-vest-pbtn,
+#view-k2 .sud-sisi-pbtn,
+#view-k2 .sud-hit-pbtn {
+  min-height: 28px !important;
+  height: 28px !important;
+  padding: 0 10px !important;
+  border-radius: 7px !important;
+  font-size: 11.4px !important;
+  font-weight: 600 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+#view-k2 .sud-tymp-pbtn.active,
+#view-k2 .sud-oae-pbtn.active,
+#view-k2 .sud-abr-pbtn.active,
+#view-k2 .sud-vest-pbtn.active,
+#view-k2 .sud-sisi-pbtn.active,
+#view-k2 .sud-hit-pbtn.active {
+  border-color: rgba(56, 189, 248, 0.62) !important;
+  background: rgba(30, 118, 152, 0.28) !important;
+  color: #e0f2fe !important;
+}
+
+[data-theme="light"] #view-k2 .btn:not(.primary):not(.ok):not(.danger),
+[data-theme="pastel"] #view-k2 .btn:not(.primary):not(.ok):not(.danger),
+[data-theme="metallic"] #view-k2 .btn:not(.primary):not(.ok):not(.danger) {
+  background: linear-gradient(180deg, #f8fafc, #e2e8f0) !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+[data-theme="light"] #view-k2 .sud-tymp-pbtn.active,
+[data-theme="light"] #view-k2 .sud-oae-pbtn.active,
+[data-theme="light"] #view-k2 .sud-abr-pbtn.active,
+[data-theme="light"] #view-k2 .sud-vest-pbtn.active,
+[data-theme="light"] #view-k2 .sud-sisi-pbtn.active,
+[data-theme="light"] #view-k2 .sud-hit-pbtn.active,
+[data-theme="pastel"] #view-k2 .sud-tymp-pbtn.active,
+[data-theme="metallic"] #view-k2 .sud-tymp-pbtn.active {
+  color: #0369a1 !important;
+  background: rgba(14, 165, 233, 0.14) !important;
+}
+
+@media (min-width: 960px) {
+  html[data-sud-lcd="1"]:not([data-sud-home="1"]) .views:has(#view-k2.active) {
+    padding: 10px 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  html[data-sud-lcd="1"]:not([data-sud-home="1"]) .views > #view-k2.active,
+  html[data-sud-lcd="1"]:not([data-sud-home="1"]) #view-k2 #k2MountPoint,
+  html[data-sud-lcd="1"]:not([data-sud-home="1"]) #view-k2 .k2-root,
+  html[data-sud-lcd="1"]:not([data-sud-home="1"]) #view-k2 .k2-panel.active,
+  html[data-sud-lcd="1"]:not([data-sud-home="1"]) #view-k2 .k2-panel.active > div[id$="PanelHost"],
+  html[data-sud-lcd="1"]:not([data-sud-home="1"]) #view-k2 .sud-sp-shell {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    gap: 0 !important;
+  }
+
+  /* Timpanometri sol panel kompakt sığdırma — 768px ekranda tüm çerçeve & düğmeler sığar */
+  #k2TympPanelHost .sud-tymp-presets {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    margin: 2px 0 4px !important;
+  }
+  #k2TympPanelHost .card > hr {
+    display: none !important;
+  }
+  #k2TympPanelHost .field {
+    margin-bottom: 2px !important;
+    gap: 1px !important;
+  }
+  #k2TympPanelHost .btn-row {
+    margin-bottom: 3px !important;
+  }
+  #k2TympPanelHost .sud-knob-row-safe {
+    gap: 10px !important;
+  }
+  #k2TympPanelHost .sud-knob-stage {
+    --v28-knob-scale: 1 !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    margin: 0 !important;
+  }
+  #k2TympPanelHost .sud-knob-scaler {
+    transform: scale(0.78) !important;
+  }
+
+  /* Konuşma Odyometresi dış kapsayıcı sığdırma */
+  html[data-sud-lcd="1"] #view-k2 #k2SpeechPanelHost .sud-sp-shell {
+    gap: 8px !important;
+  }
+  html[data-sud-lcd="1"] #view-k2 #k2SpeechPanelHost .sud-sp-pane.active > .card {
+    height: 100% !important;
+    padding: 9px 12px !important;
+    overflow: hidden !important;
+  }
+
+  /* 15 Cihazın Tamamında Eşit %50 / %50 İki Sütun ve Eşit Yükseklik */
+  #view-k2 .k2-grid,
+  #view-k2 .sud-tin-grid,
+  #view-k2 .sud-tymp-grid,
+  #view-k2 .sud-oae-grid,
+  #view-k2 .sud-abr-grid,
+  #view-k2 .sud-vest-grid,
+  #view-k2 .sud-sisi-grid,
+  #view-k2 .sud-hit-grid,
+  #view-k2 .sud-sp-two,
+  #view-k2 .sud-sp-mcl-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    flex: 1 1 auto !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    align-items: stretch !important;
+  }
+
+  #view-k2 .k2-grid > .card,
+  #view-k2 .sud-tin-grid > .card,
+  #view-k2 .sud-tymp-grid > .card,
+  #view-k2 .sud-oae-grid > .card,
+  #view-k2 .sud-abr-grid > .card,
+  #view-k2 .sud-vest-grid > .card,
+  #view-k2 .sud-sisi-grid > .card,
+  #view-k2 .sud-hit-grid > .card {
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    padding: 9px 12px !important;
+    overflow: hidden !important;
+  }
+
+  /* İç dikey yoğunluk ayarı (768px laptop ekranında alt taşma sıfır!) */
+  #view-k2 .field {
+    gap: 3px !important;
+    margin-bottom: 5px !important;
+  }
+  #view-k2 .field label {
+    font-size: 11px !important;
+  }
+  #view-k2 input[type="range"] {
+    margin: 2px 0 !important;
+  }
+  #view-k2 .k2-readout {
+    padding: 6px 10px !important;
+    margin-bottom: 6px !important;
+  }
+  #view-k2 .k2-big-num {
+    font-size: 21px !important;
+    line-height: 1.15 !important;
+  }
+  #view-k2 .kpi-grid,
+  #view-k2 .sud-tymp-kpis,
+  #view-k2 .sud-oae-kpis,
+  #view-k2 .sud-abr-kpis,
+  #view-k2 .sud-vest-kpis,
+  #view-k2 .sud-sisi-kpis,
+  #view-k2 .sud-hit-kpis {
+    gap: 7px !important;
+    margin-bottom: 6px !important;
+  }
+  #view-k2 .kpi-box {
+    padding: 5px 8px !important;
+  }
+  #view-k2 .kpi-label {
+    font-size: 10.5px !important;
+  }
+  #view-k2 .kpi-val {
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+  }
+  #view-k2 .ai-note {
+    padding: 5px 8px !important;
+    font-size: 11px !important;
+    line-height: 1.32 !important;
+    margin-top: 5px !important;
+  }
+  #view-k2 .sud-tymp-presets {
+    gap: 5px !important;
+    margin: 4px 0 6px !important;
+  }
+  #view-k2 .sud-oae-presets,
+  #view-k2 .sud-abr-presets,
+  #view-k2 .sud-vest-presets,
+  #view-k2 .sud-sisi-presets,
+  #view-k2 .sud-hit-presets {
+    gap: 4px !important;
+    margin: 4px 0 6px !important;
+  }
+  #view-k2 .sud-tymp-deflect-wrap {
+    margin-top: 6px !important;
+    padding: 5px 8px !important;
+  }
+  #view-k2 table.sud-tymp-table,
+  #view-k2 table.sud-oae-table,
+  #view-k2 table.sud-hit-table,
+  #view-k2 table.k2-rgdt-table {
+    margin-top: 6px !important;
+    font-size: 11px !important;
+  }
+  #view-k2 table.sud-tymp-table th,
+  #view-k2 table.sud-tymp-table td,
+  #view-k2 table.sud-oae-table th,
+  #view-k2 table.sud-oae-table td,
+  #view-k2 table.sud-hit-table th,
+  #view-k2 table.sud-hit-table td,
+  #view-k2 table.k2-rgdt-table th,
+  #view-k2 table.k2-rgdt-table td {
+    padding: 3.5px 5px !important;
+  }
+  #view-k2 .sud-tin-freq-row {
+    margin: 4px 0 5px !important;
+    gap: 4px !important;
+  }
+  #view-k2 .sud-tin-note {
+    height: 30px !important;
+    font-size: 11.8px !important;
+  }
+  #view-k2 .k2-ling-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    margin-top: 4px !important;
+  }
+  #view-k2 .k2-ling-card {
+    padding: 6px 7px !important;
+    gap: 4px !important;
+    border-radius: 9px !important;
+  }
+  #view-k2 .k2-ling-sym {
+    font-size: 19px !important;
+    line-height: 1.1 !important;
+  }
+  #view-k2 .k2-ling-card .k2-mini-row {
+    gap: 4px !important;
+  }
+  #view-k2 .k2-ling-card .k2-mini-btn,
+  #view-k2 .k2-ling-card .sud-l6-id-btn {
+    min-height: 24px !important;
+    height: 24px !important;
+    padding: 0 4px !important;
+    font-size: 10.5px !important;
+    border-radius: 6px !important;
+  }
+  #view-k2 .sud-l6-proto-bar {
+    padding: 5px 8px !important;
+    gap: 4px !important;
+    margin-bottom: 6px !important;
+  }
+  #view-k2 .sud-l6-catch-strip {
+    margin-top: 6px !important;
+    padding: 6px 8px !important;
+  }
+  #view-k2 .k2-choice-row {
+    margin-top: 6px !important;
+    gap: 8px !important;
+  }
+  #view-k2 .k2-choice-btn {
+    padding: 10px 10px !important;
+    font-size: 14px !important;
+  }
+
+  /* Sağ kart altındaki Kaydet / Yazdır çubuğunu alta hizala */
+  #view-k2 [data-k2-panel="ac40"] .k2-grid > .card:last-child > .btn-row:last-child,
+  #view-k2 .sud-tymp-grid > .card:last-child > .btn-row:last-child,
+  #view-k2 .sud-oae-grid > .card:last-child > .btn-row:last-child,
+  #view-k2 .sud-abr-grid > .card:last-child > .btn-row:last-child,
+  #view-k2 .sud-vest-grid > .card:last-child > .btn-row:last-child,
+  #view-k2 .sud-sisi-grid > .card:last-child > .btn-row:last-child,
+  #view-k2 .sud-hit-grid > .card:last-child > .btn-row:last-child,
+  #view-k2 .sud-tin-grid > .card:last-child > .btn-row:last-child {
+    margin-top: auto !important;
+    padding-top: 6px !important;
+    justify-content: flex-end !important;
+  }
+}
+
+@media (max-width: 959px) {
+  #view-k2 .k2-grid,
+  #view-k2 .sud-tin-grid,
+  #view-k2 .sud-tymp-grid,
+  #view-k2 .sud-oae-grid,
+  #view-k2 .sud-abr-grid,
+  #view-k2 .sud-vest-grid,
+  #view-k2 .sud-sisi-grid,
+  #view-k2 .sud-hit-grid,
+  #view-k2 .sud-sp-two,
+  #view-k2 .sud-sp-mcl-grid {
+    grid-template-columns: 1fr !important;
+    height: auto !important;
+  }
+  #view-k2 .k2-canvas,
+  #view-k2 .sud-tin-canvas,
+  #view-k2 .sud-tymp-canvas,
+  #view-k2 .sud-oae-canvas,
+  #view-k2 .sud-abr-canvas,
+  #view-k2 .sud-vest-canvas,
+  #view-k2 .sud-sisi-canvas,
+  #view-k2 .sud-hit-canvas,
+  #view-k2 .k2-svg-box {
+    height: 210px !important;
+    min-height: 210px !important;
+    max-height: 210px !important;
+    flex: 0 0 210px !important;
+  }
+  #view-k2 .k2-ling-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+

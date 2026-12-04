@@ -208,6 +208,7 @@ this._render();
 this._bind();
 this._refreshUI();
 this._drawCanvas();
+global.SudLcdCanvas?.observe(this.host?.querySelector("#oaeCanvas"), () => this._drawCanvas());
 }
 _render() {
 const presetsHtml = Object.values(OAE_PRESETS).map((p) =>
@@ -256,7 +257,7 @@ this.host.innerHTML = `
 <div id="oaeClinicalNote" class="ai-note" style="margin-top:8px;"></div>
 <div id="oaeStatus" class="ai-note" style="margin-top:6px;">DPOAE veya TEOAE protokolünü seçip tarama başlatabilirsiniz.</div>
 <div class="btn-row" style="margin-top:8px;">
-<button type="button" class="btn primary" id="oaeSaveBtn" style="flex:1;">💾 Ölçümü Kaydet</button>
+<button type="button" class="btn primary" id="oaeSaveBtn">💾 Ölçümü Kaydet</button>
 <button type="button" class="btn" id="oaePrintBtn">🖨 Yazdır / PDF</button>
 </div>
 </div>
@@ -348,15 +349,22 @@ body.innerHTML = `
 _drawCanvas() {
 const canvas = this.host?.querySelector("#oaeCanvas");
 if (!canvas) return;
-const dpr = global.devicePixelRatio || 1;
-const w = canvas.clientWidth || 500;
-const h = canvas.clientHeight || 250;
-if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+let ctx, w, h;
+if (global.SudLcdCanvas) {
+const prep = global.SudLcdCanvas.prepare(canvas);
+if (!prep) return;
+ctx = prep.ctx; w = prep.w; h = prep.h;
+} else {
+const rect = canvas.getBoundingClientRect();
+w = rect.width || canvas.clientWidth || 0;
+h = rect.height || canvas.clientHeight || 0;
+if (w < 20 || h < 20) return;
+const dpr = Math.min(3, global.devicePixelRatio || 1);
 canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-}
-const ctx = canvas.getContext("2d");
+ctx = canvas.getContext("2d");
 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 ctx.clearRect(0, 0, w, h);
+}
 const padL = 42, padR = 16, padT = 26, padB = 28;
 const pw = w - padL - padR, ph = h - padT - padB;
 const yMin = -20, yMax = 25;

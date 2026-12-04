@@ -268,16 +268,22 @@ this.rafId = global.requestAnimationFrame(tick);
 _drawSpectrumOnce(isLive) {
 const canvas = this.host?.querySelector("#tinSpecCanvas");
 if (!canvas) return;
-const dpr = global.devicePixelRatio || 1;
-const w = canvas.clientWidth || 460;
-const h = canvas.clientHeight || 190;
-if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-canvas.width = Math.round(w * dpr);
-canvas.height = Math.round(h * dpr);
-}
-const ctx = canvas.getContext("2d");
+let ctx, w, h;
+if (global.SudLcdCanvas) {
+const prep = global.SudLcdCanvas.prepare(canvas);
+if (!prep) return;
+ctx = prep.ctx; w = prep.w; h = prep.h;
+} else {
+const rect = canvas.getBoundingClientRect();
+w = rect.width || canvas.clientWidth || 0;
+h = rect.height || canvas.clientHeight || 0;
+if (w < 20 || h < 20) return;
+const dpr = Math.min(3, global.devicePixelRatio || 1);
+canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+ctx = canvas.getContext("2d");
 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 ctx.clearRect(0, 0, w, h);
+}
 const padL = 34, padR = 14, padT = 18, padB = 24;
 const pw = w - padL - padR, ph = h - padT - padB;
 const fMin = 200, fMax = 14000;
@@ -355,6 +361,9 @@ this._render();
 this._bind();
 this._refreshUI();
 this._drawSpectrumOnce(false);
+global.SudLcdCanvas?.observe(this.host?.querySelector("#tinSpecCanvas"), () => {
+if (!this.match.running && !this.notch.running) this._drawSpectrumOnce(false);
+});
 }
 _render() {
 const quickBtns = QUICK_FREQS.map((f) =>
@@ -374,7 +383,7 @@ this.host.innerHTML = `
 <button type="button" class="btn" id="tinSemiDownBtn" title="1/12 Oktav (yarım ton) düşür">−1/12 Okt</button>
 <button type="button" class="btn" id="tinSemiUpBtn" title="1/12 Oktav (yarım ton) yükselt">+1/12 Okt</button>
 <button type="button" class="btn" id="tinOctUpBtn" title="Oktav konfüzyon testi: iki kat frekans">×2</button>
-<button type="button" class="btn ok" id="tinOctVerifyBtn" title="Otomatik f/2 · f · 2f oktav karışıklığı doğrulama testi">🔁 f/2·f·2f Test</button>
+<button type="button" class="btn" id="tinOctVerifyBtn" title="Otomatik f/2 · f · 2f oktav karışıklığı doğrulama testi">🔁 f/2·f·2f Test</button>
 <div class="k2-seg" id="tinEarSeg" style="margin-left:auto;">
 <button type="button" data-val="R" class="active">Sağ</button>
 <button type="button" data-val="L">Sol</button>

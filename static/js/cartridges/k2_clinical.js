@@ -1,5 +1,47 @@
 (function (global) {
 "use strict";
+const _canvasObservers = new WeakMap();
+global.SudLcdCanvas = {
+prepare(canvas) {
+if (!canvas) return null;
+const rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : null;
+const w = rect && rect.width ? rect.width : (canvas.clientWidth || 0);
+const h = rect && rect.height ? rect.height : (canvas.clientHeight || 0);
+if (w < 20 || h < 20) return null;
+const dpr = Math.min(3, global.devicePixelRatio || 1);
+const pw = Math.round(w * dpr);
+const ph = Math.round(h * dpr);
+if (canvas.width !== pw || canvas.height !== ph) {
+canvas.width = pw;
+canvas.height = ph;
+}
+const ctx = canvas.getContext("2d");
+if (!ctx) return null;
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+ctx.clearRect(0, 0, w, h);
+return { ctx, w, h, dpr };
+},
+observe(canvas, drawFn) {
+if (!canvas || typeof drawFn !== "function") return;
+if (_canvasObservers.has(canvas)) return;
+let raf = 0;
+const trigger = () => {
+if (raf) return;
+raf = global.requestAnimationFrame(() => {
+raf = 0;
+drawFn();
+});
+};
+let ro = null;
+if (typeof global.ResizeObserver === "function") {
+ro = new global.ResizeObserver(trigger);
+ro.observe(canvas);
+}
+global.addEventListener("resize", trigger);
+global.addEventListener("sudeloji:k2-tab", trigger);
+_canvasObservers.set(canvas, ro || true);
+},
+};
 const AC40_FREQS = [125, 250, 500, 750, 1000, 1500, 2000, 3000, 4000, 6000, 8000];
 const PTA_FREQS = [500, 1000, 2000, 4000];
 const LING6_PHONEMES = [
@@ -673,6 +715,11 @@ this.host.querySelectorAll("[data-k2-panel]").forEach((p) => p.classList.toggle(
 if (this.activeSub === "rt60") this._drawRT60Curve();
 if (this.activeSub === "hood") this._renderHoodSVG();
 if (this.activeSub === "snr" && global.SudSnrHlSimPro) global.SudSnrHlSimPro.syncFromAc40Points();
+global.SudLcdCanvas.observe(this.host.querySelector("#k2RtCanvas"), () => this._drawRT60Curve());
+global.SudLcdCanvas.observe(this.host.querySelector("#k2RgdtCanvas"), () => this._drawRgdtWave());
+global.SudLcdCanvas.observe(this.host.querySelector("#k2VocCanvas"), () => { if (!this.vocoder?.running) { const c = this.host.querySelector("#k2VocCanvas"); if (c) this._clearBars(c); } });
+global.SudLcdCanvas.observe(this.host.querySelector("#k2LingSpectrum"), () => { const c = this.host.querySelector("#k2LingSpectrum"); if (c) this._clearBars(c); });
+global.dispatchEvent(new CustomEvent("sudeloji:k2-tab", { detail: { tab: this.activeSub } }));
 }
 unmount() {
 this.engine.stopAll();
@@ -834,17 +881,23 @@ Eğitim, simülasyon ve rehabilitasyon destek konsoludur. Standart kulaklıklar 
 </div>
 </section>
 <section class="k2-panel" data-k2-panel="ling6">
+<div class="k2-grid">
 <div class="card">
 <h3>Ling 6 Seans Başı Cihaz Doğrulama Protokolü</h3>
-<div class="btn-row" style="margin-bottom:12px;">
+<div class="btn-row" style="margin-bottom:8px;">
 <button id="k2LingShuffleBtn" class="btn primary" type="button">Rastgele Sıra Başlat</button>
 <button id="k2LingPlayNextBtn" class="btn" type="button">Sıradaki Sesi Çal</button>
 <button id="k2LingResetBtn" class="btn" type="button">Kartı Sıfırla</button>
-<span id="k2LingScore" style="margin-left:auto;font-size:13px;color:var(--muted);align-self:center;">Doğrulama: 0 / 6</span>
+<span id="k2LingScore" style="margin-left:auto;font-size:12.5px;color:var(--muted);align-self:center;">Doğrulama: 0 / 6</span>
 </div>
 <div id="k2LingGrid" class="k2-ling-grid"></div>
 </div>
-<div class="card"><h3>Canlı Frekans Bandı Spektrumu (250–8000 Hz)</h3><canvas id="k2LingSpectrum" class="k2-canvas"></canvas></div>
+<div class="card">
+<h3>Canlı Frekans Bandı Spektrumu (250–8000 Hz)</h3>
+<canvas id="k2LingSpectrum" class="k2-canvas"></canvas>
+<div class="ai-note" style="margin-top:8px;">/m/, /u/, /a/, /i/, /ş/, /s/ sesleri 250–8000 Hz konuşma bandında çalındığında canlı enerji dağılımı LCD ekranda izlenir.</div>
+</div>
+</div>
 </section>
 <section class="k2-panel" data-k2-panel="vocoder">
 <div class="k2-grid">
@@ -1001,7 +1054,9 @@ this.host.querySelectorAll("[data-k2-tab]").forEach((b) => b.classList.toggle("a
 this.host.querySelectorAll("[data-k2-panel]").forEach((p) => p.classList.toggle("active", p.dataset.k2Panel === this.activeSub));
 if (this.activeSub === "rt60") this._drawRT60Curve();
 if (this.activeSub === "hood") this._renderHoodSVG();
+if (this.activeSub === "rgdt") this._drawRgdtWave();
 if (this.activeSub === "snr" && global.SudSnrHlSimPro) global.SudSnrHlSimPro.syncFromAc40Points();
+global.dispatchEvent(new CustomEvent("sudeloji:k2-tab", { detail: { tab: this.activeSub } }));
 });
 });
 }
@@ -1328,10 +1383,9 @@ await this.engine.startReverb({ rt60Sec: this.rt60.seconds, wetPct: this.rt60.we
 }
 _drawRT60Curve() {
 const canvas = this.host.querySelector("#k2RtCanvas");
-if (!canvas) return;
-const dpr = global.devicePixelRatio || 1, w = canvas.clientWidth || 360, h = canvas.clientHeight || 156;
-canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-const ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+const prep = global.SudLcdCanvas?.prepare(canvas);
+if (!prep) return;
+const { ctx, w, h } = prep;
 const rt = this.rt60.seconds, pad = 22, pw = w - pad * 2, ph = h - pad * 2, y60 = pad + ph * 0.88;
 ctx.strokeStyle = "rgba(150,160,175,0.35)"; ctx.setLineDash([4, 4]);
 ctx.beginPath(); ctx.moveTo(pad, y60); ctx.lineTo(w - pad, y60); ctx.stroke(); ctx.setLineDash([]);
@@ -1342,8 +1396,8 @@ const t = (i / 100) * 3.0, x = pad + (t / 3.0) * pw, y = pad + (Math.min(72, (60
 if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
 }
 ctx.stroke();
-ctx.fillStyle = "rgba(150,160,175,0.85)"; ctx.font = "11px Segoe UI, sans-serif";
-ctx.fillText(`RT60: ${rt.toFixed(2)} sn`, Math.min(w - 92, xRt + 6), pad + 14);
+ctx.fillStyle = "rgba(203,213,225,0.88)"; ctx.font = "600 11px ui-monospace, Consolas, monospace";
+ctx.fillText(`RT60: ${rt.toFixed(2)} sn`, Math.min(w - 110, xRt + 6), pad + 14);
 }
 _getHoodCase() { return HOOD_CASES.find((c) => c.id === this.hood.caseId) || HOOD_CASES[0]; }
 _emitHoodState() {
@@ -1572,12 +1626,11 @@ tbody.appendChild(tr);
 }
 _drawRgdtWave() {
 const canvas = this.host.querySelector("#k2RgdtCanvas");
-if (!canvas) return;
-const dpr = global.devicePixelRatio || 1, w = canvas.clientWidth || 360, h = canvas.clientHeight || 156;
-canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-const ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+const prep = global.SudLcdCanvas?.prepare(canvas);
+if (!prep) return;
+const { ctx, w, h } = prep;
 if (!this.rgdt.showWave || !this.rgdt.lastBuffer) {
-ctx.fillStyle = "rgba(150,160,175,0.85)"; ctx.font = "12px Segoe UI, sans-serif";
+ctx.fillStyle = "rgba(150,160,175,0.85)"; ctx.font = "12px system-ui, sans-serif";
 ctx.fillText(this.rgdt.showWave ? "Deneme çalındığında 2–40 ms boşluk burada görünür." : "Yalın Test Modu — Dalga formu gizli.", 12, h / 2);
 return;
 }
@@ -1590,7 +1643,7 @@ for (let k = 0; k < step && idx + k < data.length; k++) { const v = data[idx + k
 ctx.moveTo(x, h / 2 - mx * (h * 0.38)); ctx.lineTo(x, h / 2 - mn * (h * 0.38));
 }
 ctx.stroke();
-ctx.fillStyle = "rgba(150,160,175,0.9)"; ctx.font = "11px Segoe UI, sans-serif";
+ctx.fillStyle = "rgba(203,213,225,0.9)"; ctx.font = "600 11px ui-monospace, Consolas, monospace";
 ctx.fillText(`Son Uyaran: ${gapMs} ms boşluk`, 10, 18);
 }
 _startSpectrumLoop() {
@@ -1620,20 +1673,12 @@ this.rafId = global.requestAnimationFrame(render);
 render();
 }
 _clearBars(canvas) {
-const dpr = global.devicePixelRatio || 1, w = canvas.clientWidth || 360, h = canvas.clientHeight || 156;
-if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-canvas.width = Math.round(w * dpr);
-canvas.height = Math.round(h * dpr);
-}
-const ctx = canvas.getContext("2d");
-if (!ctx) return;
-ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-ctx.clearRect(0, 0, w, h);
+global.SudLcdCanvas?.prepare(canvas);
 }
 _drawBars(canvas, barCount) {
-const dpr = global.devicePixelRatio || 1, w = canvas.clientWidth || 360, h = canvas.clientHeight || 156;
-if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
-const ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+const prep = global.SudLcdCanvas?.prepare(canvas);
+if (!prep) return;
+const { ctx, w, h } = prep;
 const an = this.engine.analyser, sr = this.engine.ctx.sampleRate;
 if (!this._specBins || this._specBins.length !== an.frequencyBinCount) {
 this._specBins = new Uint8Array(an.frequencyBinCount);

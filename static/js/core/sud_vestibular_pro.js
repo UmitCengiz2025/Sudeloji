@@ -167,6 +167,7 @@ this._render();
 this._bind();
 this._refreshUI();
 this._drawCanvas();
+global.SudLcdCanvas?.observe(this.host?.querySelector("#vestCanvas"), () => this._drawCanvas());
 }
 _render() {
 const presetsHtml = Object.values(VEST_PRESETS).map((p) =>
@@ -213,7 +214,7 @@ this.host.innerHTML = `
 <div id="vestClinicalNote" class="ai-note" style="margin-top:8px;"></div>
 <div id="vestStatus" class="ai-note" style="margin-top:6px;">vHIT veya VNG modu seçip vestibüler simülasyonu başlatabilirsiniz.</div>
 <div class="btn-row" style="margin-top:8px;">
-<button type="button" class="btn primary" id="vestSaveBtn" style="flex:1;">💾 Ölçümü Kaydet</button>
+<button type="button" class="btn primary" id="vestSaveBtn">💾 Ölçümü Kaydet</button>
 <button type="button" class="btn" id="vestPrintBtn">🖨 Yazdır / PDF</button>
 </div>
 </div>
@@ -285,15 +286,22 @@ if (q("#vestClinicalNote")) q("#vestClinicalNote").textContent = pr.note;
 _drawCanvas() {
 const canvas = this.host?.querySelector("#vestCanvas");
 if (!canvas) return;
-const dpr = global.devicePixelRatio || 1;
-const w = canvas.clientWidth || 500;
-const h = canvas.clientHeight || 270;
-if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+let ctx, w, h;
+if (global.SudLcdCanvas) {
+const prep = global.SudLcdCanvas.prepare(canvas);
+if (!prep) return;
+ctx = prep.ctx; w = prep.w; h = prep.h;
+} else {
+const rect = canvas.getBoundingClientRect();
+w = rect.width || canvas.clientWidth || 0;
+h = rect.height || canvas.clientHeight || 0;
+if (w < 20 || h < 20) return;
+const dpr = Math.min(3, global.devicePixelRatio || 1);
 canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-}
-const ctx = canvas.getContext("2d");
+ctx = canvas.getContext("2d");
 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 ctx.clearRect(0, 0, w, h);
+}
 const pr = VEST_PRESETS[this.state.presetId] || VEST_PRESETS.normal;
 const prog = this.state.running ? this.state.phase : 1;
 if (this.state.mode === "vhit") {

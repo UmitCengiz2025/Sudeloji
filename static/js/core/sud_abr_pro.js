@@ -207,6 +207,7 @@ this._render();
 this._bind();
 this._refreshUI();
 this._drawCanvas();
+global.SudLcdCanvas?.observe(this.host?.querySelector("#abrCanvas"), () => this._drawCanvas());
 }
 _render() {
 const presetsHtml = Object.values(ABR_PRESETS).map((p) =>
@@ -245,7 +246,7 @@ this.host.innerHTML = `
 <div class="sud-abr-presets" id="abrPresetBtns">${presetsHtml}</div>
 </div>
 <div class="btn-row" style="margin-top:8px;flex-wrap:wrap;gap:6px;">
-<button type="button" class="btn primary" id="abrAvgBtn" style="flex:1 1 170px;">▶ Ortalama Al (2000 Sweep)</button>
+<button type="button" class="btn primary" id="abrAvgBtn" style="flex:1 1 150px;">▶ Ortalama Al (2000)</button>
 <button type="button" class="btn" id="abrClearBtn">↺ İzleri Temizle</button>
 <button type="button" class="btn danger" id="abrStopBtn">■ Durdur</button>
 </div>
@@ -262,7 +263,7 @@ this.host.innerHTML = `
 <div id="abrClinicalNote" class="ai-note" style="margin-top:8px;"></div>
 <div id="abrStatus" class="ai-note" style="margin-top:6px;">80→10 dB nHL arası şiddet seçip ortalama alabilirsiniz (I, III, V işaretlidir).</div>
 <div class="btn-row" style="margin-top:8px;">
-<button type="button" class="btn primary" id="abrSaveBtn" style="flex:1;">💾 Ölçümü Kaydet</button>
+<button type="button" class="btn primary" id="abrSaveBtn">💾 Ölçümü Kaydet</button>
 <button type="button" class="btn" id="abrPrintBtn">🖨 Yazdır / PDF</button>
 </div>
 </div>
@@ -347,15 +348,22 @@ if (q("#abrClinicalNote")) q("#abrClinicalNote").textContent = p.note;
 _drawCanvas() {
 const canvas = this.host?.querySelector("#abrCanvas");
 if (!canvas) return;
-const dpr = global.devicePixelRatio || 1;
-const w = canvas.clientWidth || 500;
-const h = canvas.clientHeight || 295;
-if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+let ctx, w, h;
+if (global.SudLcdCanvas) {
+const prep = global.SudLcdCanvas.prepare(canvas);
+if (!prep) return;
+ctx = prep.ctx; w = prep.w; h = prep.h;
+} else {
+const rect = canvas.getBoundingClientRect();
+w = rect.width || canvas.clientWidth || 0;
+h = rect.height || canvas.clientHeight || 0;
+if (w < 20 || h < 20) return;
+const dpr = Math.min(3, global.devicePixelRatio || 1);
 canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-}
-const ctx = canvas.getContext("2d");
+ctx = canvas.getContext("2d");
 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 ctx.clearRect(0, 0, w, h);
+}
 const padL = 56, padR = 16, padT = 26, padB = 26;
 const pw = w - padL - padR, ph = h - padT - padB;
 const xOf = (ms) => padL + (ms / 12) * pw;

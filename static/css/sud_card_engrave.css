@@ -1,0 +1,292 @@
+/* ==========================================================================
+   SUDELOJI — ÇERÇEVESİZ KABARTMA SAĞ-ÜST İKONLAR, RENKLİ LED & SAYFA SEMBOLÜ (v102)
+   - Kart sembolleri SAĞ ÜST köşeye alındı; LED'ler sol üst kodun yanında sabitlendi.
+   - Kartın LED rengi + sol şerit rengi + sembol rengi + açılan sayfadaki sembol rengi
+     birebir aynı 12-ton renk değişkeninden beslenir.
+   ========================================================================== */
+
+.v3-home-grid .dev-btn::after,
+.hub-rack .dev-btn::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+
+.v3-home-grid .dev-btn,
+.hub-rack .dev-btn {
+  position: relative;
+  overflow: hidden;
+  border-left-width: 3px !important;
+  transition: transform 0.08s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.08s ease, filter 0.08s ease, border-color 0.14s ease !important;
+}
+
+/* Kart üst satırı: LED her zaman sol üstte kodun yanında, sembol sağ üst köşede */
+.v3-home-grid .dev-top,
+.hub-rack .dev-top {
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding-right: 60px !important;
+}
+
+.v3-home-grid .dev-led,
+.hub-rack .dev-led {
+  order: -1;
+  margin: 0 1px 0 0;
+  flex: 0 0 auto;
+}
+
+.v3-home-grid .dev-name {
+  padding-right: 62px !important;
+}
+
+.hub-rack .dev-name {
+  padding-right: 54px !important;
+}
+
+.v3-home-grid .dev-sub,
+.hub-rack .dev-sub {
+  padding-right: 4px !important;
+}
+
+/* Çerçevesiz kabartma ince çizgili SVG konteyneri — SAĞ ÜST KÖŞE */
+.sud-engrave-plate {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  bottom: auto;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: transform 0.08s ease, opacity 0.15s ease;
+}
+
+.sud-engrave-plate::before,
+.sud-engrave-plate::after {
+  content: none !important;
+  display: none !important;
+}
+
+.hub-rack .sud-engrave-plate {
+  top: 9px;
+  right: 11px;
+  bottom: auto;
+  width: 46px;
+  height: 46px;
+}
+
+.sud-engrave-plate svg,
+.sud-v3-page-sym svg,
+.sud-panel-sym svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--sud-hue-color, #5ce1f6);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.94;
+  filter:
+    drop-shadow(0 2px 3px rgba(0, 0, 0, 0.88))
+    drop-shadow(0 -1px 0.6px rgba(255, 255, 255, 0.34));
+  transition: transform 0.08s ease, filter 0.12s ease, opacity 0.12s ease;
+}
+
+.dev-btn:hover .sud-engrave-plate svg {
+  opacity: 1;
+  filter:
+    drop-shadow(0 3px 5px rgba(0, 0, 0, 0.92))
+    drop-shadow(0 -1px 0.8px rgba(255, 255, 255, 0.44));
+}
+
+/* Açık / Pastel / Metalik temalarda belirgin kabartma gölgesi */
+[data-theme="light"] .sud-engrave-plate svg,
+[data-theme="pastel"] .sud-engrave-plate svg,
+[data-theme="metallic"] .sud-engrave-plate svg,
+[data-theme="light"] .sud-v3-page-sym svg,
+[data-theme="pastel"] .sud-v3-page-sym svg,
+[data-theme="metallic"] .sud-v3-page-sym svg,
+[data-theme="light"] .sud-panel-sym svg,
+[data-theme="pastel"] .sud-panel-sym svg,
+[data-theme="metallic"] .sud-panel-sym svg {
+  opacity: 0.96;
+  filter:
+    drop-shadow(0 1.5px 2px rgba(15, 23, 42, 0.30))
+    drop-shadow(0 -1px 0.5px rgba(255, 255, 255, 0.96));
+}
+
+/* 12 Farklı Zengin Renk Tonu (Sol şerit + Sembol + LED + Sayfa Sembolü birebir aynı renk) */
+[data-engrave-hue="cyan"]    { --sud-hue-color: #5ce1f6; --sud-hue-glow: rgba(92, 225, 246, 0.92); }
+[data-engrave-hue="copper"]  { --sud-hue-color: #ee9b54; --sud-hue-glow: rgba(238, 155, 84, 0.92); }
+[data-engrave-hue="cobalt"]  { --sud-hue-color: #6fa8ff; --sud-hue-glow: rgba(111, 168, 255, 0.92); }
+[data-engrave-hue="crimson"] { --sud-hue-color: #f27488; --sud-hue-glow: rgba(242, 116, 136, 0.92); }
+[data-engrave-hue="emerald"] { --sud-hue-color: #4ee0a8; --sud-hue-glow: rgba(78, 224, 168, 0.92); }
+[data-engrave-hue="gold"]    { --sud-hue-color: #f4c452; --sud-hue-glow: rgba(244, 196, 82, 0.92); }
+[data-engrave-hue="violet"]  { --sud-hue-color: #b892ff; --sud-hue-glow: rgba(184, 146, 255, 0.92); }
+[data-engrave-hue="mint"]    { --sud-hue-color: #52e5d2; --sud-hue-glow: rgba(82, 229, 210, 0.92); }
+[data-engrave-hue="amber"]   { --sud-hue-color: #f5a742; --sud-hue-glow: rgba(245, 167, 66, 0.92); }
+[data-engrave-hue="sky"]     { --sud-hue-color: #7dc9ff; --sud-hue-glow: rgba(125, 201, 255, 0.92); }
+[data-engrave-hue="rose"]    { --sud-hue-color: #f48fb1; --sud-hue-glow: rgba(244, 143, 177, 0.92); }
+[data-engrave-hue="silver"]  { --sud-hue-color: #cbd8e6; --sud-hue-glow: rgba(203, 216, 230, 0.88); }
+
+[data-theme="light"] [data-engrave-hue="cyan"],
+[data-theme="pastel"] [data-engrave-hue="cyan"],
+[data-theme="metallic"] [data-engrave-hue="cyan"]    { --sud-hue-color: #0b6477; --sud-hue-glow: rgba(11, 100, 119, 0.55); }
+
+[data-theme="light"] [data-engrave-hue="copper"],
+[data-theme="pastel"] [data-engrave-hue="copper"],
+[data-theme="metallic"] [data-engrave-hue="copper"]  { --sud-hue-color: #9c4a0d; --sud-hue-glow: rgba(156, 74, 13, 0.55); }
+
+[data-theme="light"] [data-engrave-hue="cobalt"],
+[data-theme="pastel"] [data-engrave-hue="cobalt"],
+[data-theme="metallic"] [data-engrave-hue="cobalt"]  { --sud-hue-color: #1d4f9c; --sud-hue-glow: rgba(29, 79, 156, 0.55); }
+
+[data-theme="light"] [data-engrave-hue="crimson"],
+[data-theme="pastel"] [data-engrave-hue="crimson"],
+[data-theme="metallic"] [data-engrave-hue="crimson"] { --sud-hue-color: #961a32; --sud-hue-glow: rgba(150, 26, 50, 0.55); }
+
+[data-theme="light"] [data-engrave-hue="emerald"],
+[data-theme="pastel"] [data-engrave-hue="emerald"],
+[data-theme="metallic"] [data-engrave-hue="emerald"] { --sud-hue-color: #0c6e4b; --sud-hue-glow: rgba(12, 110, 75, 0.55); }
+
+[data-theme="light"] [data-engrave-hue="gold"],
+[data-theme="pastel"] [data-engrave-hue="gold"],
+[data-theme="metallic"] [data-engrave-hue="gold"]    { --sud-hue-color: #9a6507; --sud-hue-glow: rgba(154, 101, 7, 0.55); }
+
+[data-theme="light"] [data-engrave-hue="violet"],
+[data-theme="pastel"] [data-engrave-hue="violet"],
+[data-theme="metallic"] [data-engrave-hue="violet"]  { --sud-hue-color: #5b2ea6; --sud-hue-glow: rgba(91, 46, 166, 0.55); }
+
+[data-theme="light"] [data-engrave-hue="mint"],
+[data-theme="pastel"] [data-engrave-hue="mint"],
+[data-theme="metallic"] [data-engrave-hue="mint"]    { --sud-hue-color: #0b6e66; --sud-hue-glow: rgba(11, 110, 102, 0.55); }
+
+[data-theme="light"] [data-engrave-hue="amber"],
+[data-theme="pastel"] [data-engrave-hue="amber"],
+[data-theme="metallic"] [data-engrave-hue="amber"]   { --sud-hue-color: #9e5808; --sud-hue-glow: rgba(158, 88, 8, 0.55); }
+
+[data-theme="light"] [data-engrave-hue="sky"],
+[data-theme="pastel"] [data-engrave-hue="sky"],
+[data-theme="metallic"] [data-engrave-hue="sky"]     { --sud-hue-color: #135c94; --sud-hue-glow: rgba(19, 92, 148, 0.55); }
+
+[data-theme="light"] [data-engrave-hue="rose"],
+[data-theme="pastel"] [data-engrave-hue="rose"],
+[data-theme="metallic"] [data-engrave-hue="rose"]    { --sud-hue-color: #98234f; --sud-hue-glow: rgba(152, 35, 79, 0.55); }
+
+[data-theme="light"] [data-engrave-hue="silver"],
+[data-theme="pastel"] [data-engrave-hue="silver"],
+[data-theme="metallic"] [data-engrave-hue="silver"]  { --sud-hue-color: #475569; --sud-hue-glow: rgba(71, 85, 105, 0.45); }
+
+.dev-btn[data-engrave-hue],
+.hub-hero[data-engrave-hue] {
+  border-left-color: var(--sud-hue-color) !important;
+}
+
+.dev-btn[data-engrave-hue] .dev-led,
+.dev-btn[data-engrave-hue] .dev-led.teal,
+.dev-btn[data-engrave-hue] .dev-led.copper,
+.dev-btn[data-engrave-hue] .dev-led.red {
+  background: var(--sud-hue-color) !important;
+  box-shadow: 0 0 7px var(--sud-hue-glow) !important;
+}
+
+/* Sayfa Üst Çubuk & Cihaz Başlık Sembolü (kartın sembolünün sayfaya taşınmış hali) */
+.sud-v3-page-sym {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  margin-right: 2px;
+}
+
+.sud-panel-sym {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  margin-right: 6px;
+}
+
+.sud-v3-page-sym svg,
+.sud-panel-sym svg {
+  stroke-width: 1.45;
+}
+
+/* Hub ekran başlık madalyonu (çerçevesiz kabartma) */
+.hub-hero-headwrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+.hub-hero-badge {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  flex: 0 0 54px;
+  width: 54px !important;
+  height: 54px !important;
+}
+
+/* BELİRGİN MEKANİK ÇÖKME HİSSİ (Kart Hareketi kapalı olsa bile basılınca net çöker) */
+html .dev-btn:active,
+html[data-card-motion="off"] .dev-btn:active,
+html .dev-btn.is-pressed,
+html[data-card-motion="off"] .dev-btn.is-pressed {
+  transform: translateY(3px) scale(0.982) !important;
+  box-shadow:
+    inset 0 4px 14px rgba(0, 0, 0, 0.72),
+    inset 0 1px 2px rgba(0, 0, 0, 0.88),
+    0 0 0 rgba(0, 0, 0, 0) !important;
+  filter: brightness(0.88) !important;
+}
+
+html .dev-btn:active .sud-engrave-plate,
+html .dev-btn.is-pressed .sud-engrave-plate {
+  transform: translateY(1.5px) scale(0.97) !important;
+}
+
+html .sud-btn:active,
+html .sud-btn.is-pressed,
+html button.sud-lcd-btn:active,
+html button.sud-lcd-btn.is-pressed {
+  transform: translateY(2px) scale(0.97) !important;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.58) !important;
+  filter: brightness(0.90) !important;
+}
+
+[data-theme="light"] .dev-btn:active,
+[data-theme="light"] .dev-btn.is-pressed,
+[data-theme="pastel"] .dev-btn:active,
+[data-theme="pastel"] .dev-btn.is-pressed,
+[data-theme="metallic"] .dev-btn:active,
+[data-theme="metallic"] .dev-btn.is-pressed {
+  box-shadow:
+    inset 0 3px 10px rgba(15, 23, 42, 0.28),
+    inset 0 1px 2px rgba(15, 23, 42, 0.36) !important;
+  filter: brightness(0.94) !important;
+}
+
+@media (max-width: 540px) {
+  .v3-home-grid .dev-top,
+  .hub-rack .dev-top { padding-right: 44px !important; }
+  .v3-home-grid .dev-name,
+  .hub-rack .dev-name { padding-right: 46px !important; }
+  .sud-engrave-plate { top: 8px; right: 9px; bottom: auto; width: 38px; height: 38px; }
+  .hub-rack .sud-engrave-plate { top: 8px; right: 8px; bottom: auto; width: 36px; height: 36px; }
+  .hub-hero-badge { flex: 0 0 42px; width: 42px !important; height: 42px !important; }
+}

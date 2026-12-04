@@ -164,6 +164,7 @@ this._render();
 this._bind();
 this._refreshUI();
 this._drawCanvas();
+global.SudLcdCanvas?.observe(this.host?.querySelector("#sisiCanvas"), () => this._drawCanvas());
 }
 _render() {
 const profilesHtml = Object.values(SISI_PROFILES).map((p) =>
@@ -218,7 +219,7 @@ this.host.innerHTML = `
 <div id="sisiClinicalNote" class="ai-note" style="margin-top:8px;"></div>
 <div id="sisiStatus" class="ai-note" style="margin-top:6px;">SISI, Tone Decay ve ABLB sekmeleri arasında geçiş yapabilirsiniz.</div>
 <div class="btn-row" style="margin-top:8px;">
-<button type="button" class="btn primary" id="sisiSaveBtn" style="flex:1;">💾 Ölçümü Kaydet</button>
+<button type="button" class="btn primary" id="sisiSaveBtn">💾 Ölçümü Kaydet</button>
 <button type="button" class="btn" id="sisiPrintBtn">🖨 Yazdır / PDF</button>
 </div>
 </div>
@@ -310,15 +311,22 @@ actBtn.textContent = this.state.mode === "decay" ? "Duyulmaz Oldu (+5 dB)" : "�
 _drawCanvas() {
 const canvas = this.host?.querySelector("#sisiCanvas");
 if (!canvas) return;
-const dpr = global.devicePixelRatio || 1;
-const w = canvas.clientWidth || 500;
-const h = canvas.clientHeight || 265;
-if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+let ctx, w, h;
+if (global.SudLcdCanvas) {
+const prep = global.SudLcdCanvas.prepare(canvas);
+if (!prep) return;
+ctx = prep.ctx; w = prep.w; h = prep.h;
+} else {
+const rect = canvas.getBoundingClientRect();
+w = rect.width || canvas.clientWidth || 0;
+h = rect.height || canvas.clientHeight || 0;
+if (w < 20 || h < 20) return;
+const dpr = Math.min(3, global.devicePixelRatio || 1);
 canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-}
-const ctx = canvas.getContext("2d");
+ctx = canvas.getContext("2d");
 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 ctx.clearRect(0, 0, w, h);
+}
 const pr = SISI_PROFILES[this.state.profileId] || SISI_PROFILES.cochlear;
 if (this.state.mode === "sisi") {
 const pct = Math.round((this.state.sisiHits / Math.max(1, this.state.sisiCount)) * 100);
