@@ -700,16 +700,19 @@ body[data-k6-sub="hareketler"] #k6EntriesList {
   #k2TympPanelHost .sud-knob-row-safe {
     gap: 10px !important;
   }
+  #k2TympPanelHost .sim3d-knob-val {
+    display: none !important;
+  }
   #k2TympPanelHost .sud-knob-stage {
     --v28-knob-scale: 1 !important;
-    width: 34px !important;
-    height: 34px !important;
-    min-width: 34px !important;
-    min-height: 34px !important;
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
     margin: 0 !important;
   }
   #k2TympPanelHost .sud-knob-scaler {
-    transform: scale(0.78) !important;
+    transform: scale(0.68) !important;
   }
 
   /* Konuşma Odyometresi dış kapsayıcı sığdırma */
