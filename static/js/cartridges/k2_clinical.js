@@ -851,7 +851,12 @@ Eğitim, simülasyon ve rehabilitasyon destek konsoludur. Standart kulaklıklar 
 <div style="text-align:right;"><div style="font-size:11px;color:var(--muted);">Göreceli Seviye</div><div id="k2AcDbRead" class="k2-big-num">25 dB</div></div>
 </div>
 <div class="field"><label>Frekans Seçimi (Hz)</label><div id="k2FreqStrip" class="k2-freq-strip"></div></div>
-<div class="field"><label><span>Şiddet (-10 .. 100 dB)</span><span id="k2DbStepLbl">25 dB</span></label><input id="k2DbRange" type="range" min="-10" max="100" step="5" value="25" /></div>
+<div class="k2-intensity-tone-row">
+<div class="k2-intensity-col">
+<div class="field" style="margin-bottom:0;"><label><span>Şiddet (-10 .. 100 dB)</span><span id="k2DbStepLbl">25 dB</span></label><input id="k2DbRange" type="range" min="-10" max="100" step="5" value="25" /></div>
+</div>
+<button id="k2ToneHoldBtn" class="k2-tone-circle-btn" type="button" title="Ton Ver / Durdur (Space)"><span class="k2-tone-ico">▶</span><span>TON</span></button>
+</div>
 <div class="field">
 <label>Kulak · Mod · Pasif Mercek (2026/018596)</label>
 <div class="btn-row">
@@ -864,7 +869,6 @@ Eğitim, simülasyon ve rehabilitasyon destek konsoludur. Standart kulaklıklar 
 <div class="field"><label><span>Maskeleme Seviyesi</span><span id="k2MaskDbLbl">30 dB</span></label><input id="k2MaskRange" type="range" min="0" max="80" step="5" value="30" /></div>
 <div class="field"><label><span>Biyolojik Ofset</span><span id="k2CalLbl">0 dB</span></label><input id="k2CalRange" type="range" min="-20" max="20" step="1" value="0" /></div>
 <div class="btn-row">
-<button id="k2ToneHoldBtn" class="btn primary" type="button">Ton Ver (Aç / Kapa)</button>
 <button id="k2SavePtBtn" class="btn ok" type="button">Eşiği İşaretle</button>
 <button id="k2ClearAgBtn" class="btn danger" type="button">Grafiği Temizle</button>
 </div>
@@ -1115,8 +1119,15 @@ if (this.ac40.toneActive) this._restartAcTone();
 const toneBtn = this.host.querySelector("#k2ToneHoldBtn");
 toneBtn.addEventListener("click", () => {
 this.ac40.toneActive = !this.ac40.toneActive;
-if (this.ac40.toneActive) { this._restartAcTone(); toneBtn.textContent = "Tonu Durdur (Aktif)"; toneBtn.className = "btn danger"; }
-else { this.engine.stopTone(); toneBtn.textContent = "Ton Ver (Aç / Kapa)"; toneBtn.className = "btn primary"; }
+if (this.ac40.toneActive) {
+this._restartAcTone();
+toneBtn.innerHTML = '<span class="k2-tone-ico">■</span><span>DUR</span>';
+toneBtn.className = "k2-tone-circle-btn is-active danger";
+} else {
+this.engine.stopTone();
+toneBtn.innerHTML = '<span class="k2-tone-ico">▶</span><span>TON</span>';
+toneBtn.className = "k2-tone-circle-btn";
+}
 });
 this.host.querySelector("#k2SavePtBtn").addEventListener("click", () => this._recordThresholdPoint());
 this.host.querySelector("#k2ClearAgBtn").addEventListener("click", () => {

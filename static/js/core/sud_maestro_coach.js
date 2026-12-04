@@ -376,63 +376,31 @@ const msg = `${g.current.label}. ${actionStyled} Neden? ${g.current.why}`;
 this.speakStep(msg);
 return msg;
 }
-_mountCardInto(containerEl) {
-if (!containerEl) return;
-let card = containerEl.querySelector("#sudLiveCoachCard");
-if (!card) {
-card = document.createElement("div");
-card.id = "sudLiveCoachCard";
-card.className = "sud-coach-card";
-containerEl.prepend(card);
-}
+prevStep(speak = true) {
 const g = this.getActiveGuide();
-const actionStyled = this.formatCoachingText(g.current.action, { isClinicalWarning: false });
-const styleTag = this.style.dialect === "standart" && this.style.satireMode === "kapali"
-? "Klinik Rehber"
-: `${(DIALECT_META[this.style.dialect]?.label || "Standart").split(" ")[0]} · ${this.style.satireMode}`;
-card.innerHTML = `
-<div class="sud-coach-head">
-<span>🎯 ${g.current.label}</span>
-<span class="sud-coach-pill">${g.idx + 1}/${g.steps.length} · ${styleTag}</span>
-</div>
-<div><strong>Şimdi ne yapmalı:</strong> ${actionStyled}</div>
-<div class="sud-coach-why"><strong>Neden?</strong> ${g.current.why}</div>
-<div class="sud-coach-nav">
-<button type="button" class="sud-coach-btn" data-coach-act="prev">◀ Önceki</button>
-<button type="button" class="sud-coach-btn is-replay" data-coach-act="replay">↺ Tekrar Oku</button>
-<button type="button" class="sud-coach-btn" data-coach-act="next">Sonraki Adım ▶</button>
-</div>
-`;
-card.querySelector('[data-coach-act="prev"]')?.addEventListener("click", (e) => {
-e.stopPropagation();
 this.stepIdx = (g.idx - 1 + g.steps.length) % g.steps.length;
 this.syncCoachWidgets();
-this.speakCurrentStep();
-});
-card.querySelector('[data-coach-act="next"]')?.addEventListener("click", (e) => {
-e.stopPropagation();
+if (speak) this.speakCurrentStep();
+return this.getActiveGuide();
+}
+nextStep(speak = true) {
+const g = this.getActiveGuide();
 this.stepIdx = (g.idx + 1) % g.steps.length;
 this.syncCoachWidgets();
-this.speakCurrentStep();
-});
-card.querySelector('[data-coach-act="replay"]')?.addEventListener("click", (e) => {
-e.stopPropagation();
-this.speakCurrentStep();
-});
+if (speak) this.speakCurrentStep();
+return this.getActiveGuide();
+}
+_mountCardInto(containerEl) {
+containerEl?.querySelector?.("#sudLiveCoachCard")?.remove();
 }
 syncCoachWidgets() {
 injectStyles();
-const target1 = document.querySelector("#sudDrRight .sud-u47-ai-body");
+document.querySelectorAll("#sudLiveCoachCard").forEach((el) => el.remove());
 const target2 = document.querySelector("#nxRightDrawer #maestroChat");
-if (target1) this._mountCardInto(target1);
-if (target2 && target2.parentElement) {
-let holder = target2.parentElement.querySelector("#sudNxCoachHolder");
-if (!holder) {
-holder = document.createElement("div");
+if (target2 && target2.parentElement && !target2.parentElement.querySelector("#sudNxCoachHolder")) {
+const holder = document.createElement("div");
 holder.id = "sudNxCoachHolder";
 target2.parentElement.insertBefore(holder, target2);
-}
-this._mountCardInto(holder);
 }
 if (global.SudCommandLcd && typeof global.SudCommandLcd.setMaestroNote === "function") {
 const g = this.getActiveGuide();

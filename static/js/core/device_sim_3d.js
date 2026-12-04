@@ -143,7 +143,7 @@ if (!panel || document.getElementById("ac40AuxBackdrop")) return;
 const maskDd = panel.querySelector("#k2MaskDd");
 const maskRange = panel.querySelector("#k2MaskRange");
 const calRange = panel.querySelector("#k2CalRange");
-const actionRow = panel.querySelector("#k2ToneHoldBtn")?.closest(".btn-row");
+const actionRow = panel.querySelector("#k2SavePtBtn")?.closest(".btn-row");
 if (!maskDd || !maskRange || !calRange || !actionRow) return;
 const f1 = maskDd.closest(".field");
 const f2 = maskRange.closest(".field");

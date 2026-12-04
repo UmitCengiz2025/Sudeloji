@@ -149,6 +149,8 @@ leftSafe: leftPad,
 rightSafe: rightPad,
 pinnedLeftEdge: edges.pinnedLeftEdge,
 pinnedRightEdge: edges.pinnedRightEdge,
+pinnedLeftWidth: edges.pinnedLeftEdge > 0 ? Math.max(0, Math.ceil(edges.pinnedLeftEdge)) : 0,
+pinnedRightWidth: edges.pinnedRightEdge < vw ? Math.max(0, Math.ceil(vw - edges.pinnedRightEdge)) : 0,
 sidePushKey: `${edges.pinnedLeftEdge}:${edges.pinnedRightEdge}:${edges.pinnedTopEdge}:${edges.pinnedBottomEdge}`,
 headerPinned: edges.pinnedTopEdge > 0,
 extraTopPad,
@@ -884,7 +886,7 @@ const vh = global.innerHeight;
 document.querySelectorAll(
 "header, .topbar, .nx-topbar, .nx-top-bar, .nx-top-drawer, .nx-header, .nx-header-wrap, #topDrawer"
 ).forEach((el) => {
-if (el.closest(".views") || el.closest(".baskent-portal-header")) return;
+if (el.id === "sudInstrumentLcd" || el.closest(".views") || el.closest(".baskent-portal-header")) return;
 el.classList.add("sud-edge-unified", "sud-edge-top");
 });
 const k6 = Array.from(document.querySelectorAll("button, a")).find((el) => /k6\s*kasa/i.test((el.textContent || "").trim()));
@@ -949,12 +951,29 @@ rootStyle.setProperty("--sud-extra-top", `${m.extraTopPad}px`);
 document.documentElement.dataset.headerPinned = m.headerPinned ? "1" : "0";
 document.documentElement.dataset.fullscreen = m.isFullscreen ? "1" : "0";
 unifyAllEdgePanels();
+if (document.documentElement.getAttribute("data-sud-lcd") === "1") {
+views.style.removeProperty("padding-top");
+views.style.removeProperty("padding-left");
+views.style.removeProperty("padding-right");
+const pinR = m.pinnedRightWidth || 0;
+const pinL = m.pinnedLeftWidth || 0;
+rootStyle.setProperty("--sud-pin-right", `${pinR}px`);
+rootStyle.setProperty("--sud-pin-left", `${pinL}px`);
+if (pinR > 0 || pinL > 0) document.documentElement.setAttribute("data-sud-pinned-active", "1");
+else document.documentElement.removeAttribute("data-sud-pinned-active");
+} else {
 if (m.extraTopPad > 0) views.style.setProperty("padding-top", `${m.extraTopPad}px`, "important");
 else views.style.removeProperty("padding-top");
 views.style.setProperty("padding-left", `${m.leftSafe}px`, "important");
 views.style.setProperty("padding-right", `${m.rightSafe}px`, "important");
+}
 const vwNow = global.innerWidth;
 document.querySelectorAll(".sud-edge-top, .sud-edge-bottom").forEach((bar) => {
+if (bar.id === "sudInstrumentLcd") {
+bar.style.removeProperty("padding-left");
+bar.style.removeProperty("padding-right");
+return;
+}
 const br = bar.getBoundingClientRect();
 const ovL = m.pinnedLeftEdge > 0 ? Math.max(0, Math.ceil(m.pinnedLeftEdge - br.left)) : 0;
 const ovR = m.pinnedRightEdge < vwNow ? Math.max(0, Math.ceil(br.right - m.pinnedRightEdge)) : 0;

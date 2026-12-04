@@ -61,7 +61,7 @@ return Number(global.SudCalibration.getCalibrationAgeInfo().iaDb || 40);
 return 40;
 }
 function evaluateMaskingGuard() {
-const hostBtnRow = document.getElementById("k2ToneHoldBtn")?.parentElement;
+const hostBtnRow = document.getElementById("k2SavePtBtn")?.parentElement;
 if (!hostBtnRow) return;
 let guard = document.getElementById("sudAc40MaskGuard");
 if (!guard) {

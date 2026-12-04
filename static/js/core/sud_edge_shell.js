@@ -91,13 +91,13 @@ function savePins(pins) {
 try { localStorage.setItem(PIN_STORE_KEY, JSON.stringify(pins)); } catch {}
 }
 function syncPinnedInsetsAndViewportFit() {
-const drL = document.querySelector(".sud-v-drawer.left.pinned");
-const drR = document.querySelector(".sud-v-drawer.right.pinned");
+const drL = document.querySelector(".sud-v-drawer.left.pinned, .nx-left-drawer.pinned");
+const drR = document.querySelector(".sud-v-drawer.right.pinned, .nx-right-drawer.pinned");
 const drT = document.querySelector(".sud-v-drawer.top.pinned");
 const drB = document.querySelector(".sud-v-drawer.bottom.pinned");
 const anyPinned = !!(drL || drR || drT || drB);
-const lW = drL ? Math.ceil(drL.getBoundingClientRect().width) : 0;
-const rW = drR ? Math.ceil(drR.getBoundingClientRect().width) : 0;
+const lW = drL ? Math.ceil(drL.getBoundingClientRect().width) + 12 : 0;
+const rW = drR ? Math.ceil(drR.getBoundingClientRect().width) + 12 : 0;
 const tH = drT ? Math.ceil(drT.getBoundingClientRect().height) : 0;
 const bH = drB ? Math.ceil(drB.getBoundingClientRect().height) : 0;
 const root = document.documentElement;
@@ -110,12 +110,17 @@ else root.removeAttribute("data-sud-pinned-active");
 const chassis = document.getElementById("sudDevChassisV42") || document.querySelector(".sud-dev-chassis");
 if (chassis) {
 const lcdOn = root.getAttribute("data-sud-lcd") === "1";
-chassis.style.setProperty("left", (lW > 0 ? lW + 8 : (lcdOn ? 16 : 26)) + "px", "important");
-chassis.style.setProperty("right", (rW > 0 ? rW + 8 : (lcdOn ? 16 : 26)) + "px", "important");
-chassis.style.setProperty("top", (lcdOn ? 48 : (tH > 0 ? tH + 6 : 26)) + "px", "important");
+chassis.style.setProperty("left", (lW > 0 ? lW + 8 : (lcdOn ? 14 : 26)) + "px", "important");
+chassis.style.setProperty("right", (rW > 0 ? rW + 8 : (lcdOn ? 14 : 26)) + "px", "important");
+chassis.style.setProperty("top", (lcdOn ? 62 : (tH > 0 ? tH + 6 : 26)) + "px", "important");
 chassis.style.setProperty("bottom", (lcdOn ? 8 : (bH > 0 ? bH + 6 : 28)) + "px", "important");
 }
 document.querySelectorAll(".sud-v-drawer.top, .sud-v-drawer.bottom").forEach((bar) => {
+if (bar.id === "sudInstrumentLcd") {
+bar.style.removeProperty("padding-left");
+bar.style.removeProperty("padding-right");
+return;
+}
 if (lW > 0) bar.style.setProperty("padding-left", (lW + 8) + "px", "important");
 else bar.style.removeProperty("padding-left");
 if (rW > 0) bar.style.setProperty("padding-right", (rW + 8) + "px", "important");
@@ -424,28 +429,22 @@ root.innerHTML = `
 <span class="sud-brand-logo-slot sud-logo-24" aria-hidden="true">${SUD_LOGO_IMG}</span>
 <span>Maestro Odyolog AI</span>
 </span>
-<button type="button" class="sud-u47-pin" data-pin="right" title="Maestro AI panelini sabitle">${CLEAN_PIN_SVG}</button>
 </div>
 <div class="sud-u47-ai-body">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:5px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.20);background:rgba(15,23,35,0.45);font-size:11px;">
-<span id="sudU47AiStatus" style="opacity:0.86;font-variant-numeric:tabular-nums;">Canlı AI · Hazır</span>
-<div style="display:inline-flex;align-items:center;gap:4px;">
-<button type="button" id="sudU47AiTtsBtn" style="height:24px;padding:0 8px;border-radius:5px;border:1px solid rgba(148,163,184,0.28);background:transparent;color:inherit;font-size:11px;cursor:pointer;">${ttsOn ? "Ses: Açık" : "Ses: Kapalı"}</button>
-<button type="button" id="sudU47AiStopBtn" style="height:24px;padding:0 7px;border-radius:5px;border:1px solid rgba(148,163,184,0.28);background:transparent;color:inherit;font-size:11px;cursor:pointer;" title="Seslendirmeyi durdur">Dur</button>
+<div class="sud-ai-media-bar" id="sudAiMediaBar" role="toolbar" aria-label="AI Seslendirme Kontrolleri">
+<button type="button" class="sud-ai-mbtn" data-ai-act="prev" title="Önceki Adım">⏮</button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="play" title="Oynat / Seslendir">▶</button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="pause" title="Duraklat / Devam">⏸</button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="stop" title="Durdur">■</button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="replay" title="Tekrar Oynat">↺</button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="next" title="Sonraki Adım">⏭</button>
 </div>
-</div>
-<canvas id="sudU50AiWave" class="sud-u47-ai-wave"></canvas>
 <div class="sud-u47-ai-log" id="sudU47AiLog">
-<div class="sud-u47-ai-msg">Merhaba, ben Maestro Odyolog AI. Kalibrasyon, AC40, Ling-6, RGDT veya pediatrik rehabilitasyon hakkında soru sorabilir ya da hızlı modül geçişi yapabilirsiniz.</div>
-</div>
-<div class="sud-u47-ai-quick">
-<a href="/konsol?mod=ac40&dev=ac40">AC40 Aç</a>
-<a href="/konsol?mod=k1">K1 Stüdyo</a>
-<a href="/kalibrasyon">Kalibrasyon</a>
-<a href="/gelisim">Gelişim</a>
+<div class="sud-u47-ai-msg">Bu sayfadaki klinik adımlar veya ölçümler hakkında soru sorabilirsiniz.</div>
 </div>
 <form class="sud-u47-ai-form" id="sudU47AiForm">
-<input type="text" id="sudU47AiInp" maxlength="2000" placeholder="Sorun veya komut yazın..." autocomplete="off" />
+<input type="text" id="sudU47AiInp" maxlength="2000" placeholder="Bu ekran hakkında yazın..." autocomplete="off" />
+<button type="button" id="sudU47AiMicBtn" class="sud-ai-mic-inline" title="Türkçe Sesli Komut (Mikrofon)" aria-label="Mikrofon">🎙</button>
 <button type="submit" id="sudU47AiSendBtn">Gönder</button>
 </form>
 </div>
@@ -525,7 +524,7 @@ root.querySelectorAll("[data-sud-dr]").forEach((btn) => {
 btn.addEventListener("click", () => toggleDrawer(btn.dataset.sudDr));
 });
 document.addEventListener("click", (e) => {
-if (e.target?.closest?.(".sud-v-drawer, .sud-edge-tab, #sudLcdAiOpenBtn, #sudLcdSpeakBtn")) return;
+if (e.target?.closest?.(".sud-v-drawer, .sud-edge-tab, #sudLcdAiOpenBtn, #sudLcdSpeakBtn, #sudLcdDeckBtn, #sudLcdHelpBtn, #sudLcdAuthBtn, #sudLcdPrevDeviceBtn, #sudLcdNextDeviceBtn")) return;
 let changed = false;
 Object.values(drawers).forEach((el) => {
 if (el && el.classList.contains("open") && !el.classList.contains("pinned")) {
@@ -639,12 +638,74 @@ const ttsBtn = root.querySelector("#sudU47AiTtsBtn");
 const stopBtn = root.querySelector("#sudU47AiStopBtn");
 const form = root.querySelector("#sudU47AiForm");
 const inp = root.querySelector("#sudU47AiInp");
+const micBtn = root.querySelector("#sudU47AiMicBtn");
 const sendBtn = root.querySelector("#sudU47AiSendBtn");
 const log = root.querySelector("#sudU47AiLog");
 const waveCv = root.querySelector("#sudU50AiWave");
-drawIdleWaveLine(waveCv);
+if (waveCv) drawIdleWaveLine(waveCv);
 let activeAudio = null;
 let busy = false;
+let edgeRec = null;
+let edgeListening = false;
+const getSpeakSummary = () => {
+const evalTxt = document.getElementById("sudEvalAutoTxt")?.textContent?.trim();
+const step = global.SudMaestroCoach?.getActiveGuide?.()?.current;
+if (evalTxt) return evalTxt;
+if (step) return `${step.label}. ${step.action} ${step.why || ""}`;
+return document.getElementById("sudLcdV3Title")?.textContent || "Sudeloji";
+};
+root.querySelector("#sudAiMediaBar")?.addEventListener("click", (e) => {
+const btn = e.target?.closest?.("[data-ai-act]");
+if (!btn) return;
+e.stopPropagation();
+const act = btn.dataset.aiAct;
+const coach = global.SudMaestroCoach;
+const lcd = global.SudCommandLcd;
+if (act === "prev") {
+coach?.prevStep?.(true);
+} else if (act === "next") {
+coach?.nextStep?.(true);
+} else if (act === "play") {
+if (lcd?.isPaused?.()) lcd.resumeSpeech?.();
+else lcd?.speakForced?.(getSpeakSummary());
+} else if (act === "pause") {
+lcd?.togglePauseSpeech?.();
+} else if (act === "stop") {
+stopAudio();
+lcd?.stopSpeech?.();
+} else if (act === "replay") {
+if (lcd?.replaySpeech && lcd.replaySpeech()) return;
+lcd?.speakForced?.(getSpeakSummary());
+}
+});
+micBtn?.addEventListener("click", () => {
+const SR = global.SpeechRecognition || global.webkitSpeechRecognition;
+if (!SR) {
+appendMsg("Bu tarayıcıda sesli komut tanıma desteklenmiyor.", { isErr: true });
+return;
+}
+if (edgeListening && edgeRec) {
+try { edgeRec.stop(); } catch {}
+return;
+}
+global.SudCommandLcd?.stopSpeech?.();
+const rec = new SR();
+rec.lang = "tr-TR";
+rec.interimResults = false;
+rec.maxAlternatives = 1;
+edgeRec = rec;
+rec.onstart = () => { edgeListening = true; micBtn.classList.add("is-listening"); };
+rec.onend = () => { edgeListening = false; micBtn.classList.remove("is-listening"); };
+rec.onerror = () => { edgeListening = false; micBtn.classList.remove("is-listening"); };
+rec.onresult = (ev) => {
+const transcript = ev.results?.[0]?.[0]?.transcript || "";
+if (transcript && inp) {
+inp.value = transcript;
+form?.requestSubmit?.();
+}
+};
+try { rec.start(); } catch { edgeListening = false; micBtn.classList.remove("is-listening"); }
+});
 const stopAudio = () => {
 if (activeAudio) {
 try { activeAudio.pause(); activeAudio.currentTime = 0; } catch {}

@@ -554,8 +554,8 @@ if (!card) {
 card = document.createElement("div");
 card.id = "sudClinicalEvalCard";
 card.className = "sud-eval-card";
-const coachCard = host.querySelector("#sudLiveCoachCard");
-if (coachCard && coachCard.nextSibling) host.insertBefore(card, coachCard.nextSibling);
+const mediaBar = host.querySelector("#sudAiMediaBar");
+if (mediaBar && mediaBar.nextSibling) host.insertBefore(card, mediaBar.nextSibling);
 else host.prepend(card);
 }
 const trendTxt = ev.trend === "iyilesme" ? "📈 İyileşme" : (ev.trend === "takip_gerekli" ? "⚠ Yakın Takip" : (ev.trend === "stabil" ? "● Stabil" : "★ Baz Ölçüm"));
@@ -572,28 +572,15 @@ card.innerHTML = `
 <textarea class="sud-eval-inp" id="sudEvalNoteInp" placeholder="Öğrenci / Odyolog klinik gözlem notu ekle..."></textarea>
 <div class="sud-eval-actions">
 <button type="button" class="sud-eval-btn is-teal" data-eval-act="analyze">📊 Yorumla</button>
-<button type="button" class="sud-eval-btn is-teal" data-eval-act="speak">🔊 Seslendir</button>
-<button type="button" class="sud-eval-btn" data-eval-act="replay">↺ Tekrar</button>
 <button type="button" class="sud-eval-btn is-ok" data-eval-act="save">💾 Kaydet</button>
 <button type="button" class="sud-eval-btn" data-eval-act="report">📋 Rapor &amp; İnceleme</button>
 <button type="button" class="sud-eval-btn" data-eval-act="video">🎥 Video/Ses</button>
-<a class="sud-eval-btn is-next" href="${escHtml(ev.nextHref)}">→ ${escHtml(ev.nextLabel)}</a>
 </div>
 <div id="sudEvalSaveStat" style="font-size:10.5px;color:#94a3b8;"></div>
 `;
 card.querySelector('[data-eval-act="analyze"]')?.addEventListener("click", (e) => {
 e.stopPropagation();
 this.refreshLiveWidget(Boolean(global.SudCommandLcd?.isSpeakerEnabled?.()));
-});
-card.querySelector('[data-eval-act="speak"]')?.addEventListener("click", (e) => {
-e.stopPropagation();
-const uNote = (card.querySelector("#sudEvalNoteInp")?.value || "").trim();
-this.speak(`${ev.autoCommentary} Sonraki adım tavsiyesi: ${ev.nextAdvice}${uNote ? " Not: " + uNote : ""}`);
-});
-card.querySelector('[data-eval-act="replay"]')?.addEventListener("click", (e) => {
-e.stopPropagation();
-const uNote = (card.querySelector("#sudEvalNoteInp")?.value || "").trim();
-this.speak(`${ev.autoCommentary} Sonraki adım tavsiyesi: ${ev.nextAdvice}${uNote ? " Not: " + uNote : ""}`);
 });
 card.querySelector('[data-eval-act="save"]')?.addEventListener("click", async (e) => {
 e.stopPropagation();

@@ -7,7 +7,9 @@
    ========================================================================== */
 
 :root {
+  --sud-wave-h: 14px;
   --sud-v3-bar-h: 42px;
+  --sud-v3-total-h: 56px;
 }
 
 /* 1) FOOTER YALNIZCA ANA SAYFADA (/) GOSTERILIR */
@@ -63,25 +65,85 @@ html[data-sud-lcd="1"] .nx-right-drawer.open,
 html[data-sud-lcd="1"] .nx-right-drawer.pinned,
 html[data-sud-lcd="1"] .sud-v-drawer.right.open,
 html[data-sud-lcd="1"] .sud-v-drawer.right.pinned {
-  top: var(--sud-v3-bar-h) !important;
-  bottom: 0 !important;
-  height: calc(100dvh - var(--sud-v3-bar-h)) !important;
+  top: calc(var(--sud-v3-total-h) + 6px) !important;
+  bottom: 8px !important;
+  right: 12px !important;
+  height: calc(100dvh - var(--sud-v3-total-h) - 14px) !important;
+  max-height: calc(100dvh - var(--sud-v3-total-h) - 14px) !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(56, 189, 248, 0.24) !important;
+  background-color: var(--surface, #101721) !important;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.026) 0px, rgba(255, 255, 255, 0.026) 1px, rgba(0, 0, 0, 0.20) 1px, rgba(0, 0, 0, 0.20) 2px),
+    linear-gradient(180deg, rgba(20, 28, 40, 0.96) 0%, rgba(13, 19, 28, 0.98) 100%) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
   z-index: 6400 !important;
   overflow-y: auto !important;
+  padding: 10px 12px !important;
+}
+html[data-sud-lcd="1"] .nx-left-drawer.open,
+html[data-sud-lcd="1"] .nx-left-drawer.pinned,
+html[data-sud-lcd="1"] .sud-v-drawer.left.open,
+html[data-sud-lcd="1"] .sud-v-drawer.left.pinned {
+  top: calc(var(--sud-v3-total-h) + 6px) !important;
+  bottom: 8px !important;
+  left: 12px !important;
+  height: calc(100dvh - var(--sud-v3-total-h) - 14px) !important;
+  max-height: calc(100dvh - var(--sud-v3-total-h) - 14px) !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(56, 189, 248, 0.24) !important;
+  z-index: 6450 !important;
+}
+[data-theme="light"] .nx-right-drawer.open,
+[data-theme="light"] .nx-right-drawer.pinned,
+[data-theme="light"] .sud-v-drawer.right.open,
+[data-theme="light"] .sud-v-drawer.right.pinned,
+[data-theme="pastel"] .nx-right-drawer.open,
+[data-theme="pastel"] .nx-right-drawer.pinned,
+[data-theme="pastel"] .sud-v-drawer.right.open,
+[data-theme="pastel"] .sud-v-drawer.right.pinned {
+  background-color: #f4f7fb !important;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.45) 0px, rgba(255, 255, 255, 0.45) 1px, rgba(15, 23, 42, 0.04) 1px, rgba(15, 23, 42, 0.04) 2px),
+    linear-gradient(180deg, #f8fafc 0%, #eaf0f7 100%) !important;
+  border-color: rgba(29, 91, 121, 0.24) !important;
+  color: #0f172a !important;
+}
+[data-theme="metallic"] .nx-right-drawer.open,
+[data-theme="metallic"] .nx-right-drawer.pinned,
+[data-theme="metallic"] .sud-v-drawer.right.open,
+[data-theme="metallic"] .sud-v-drawer.right.pinned {
+  background-color: #d6dfe9 !important;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.28) 0px, rgba(255, 255, 255, 0.28) 1px, rgba(15, 23, 42, 0.07) 1px, rgba(15, 23, 42, 0.07) 2px),
+    linear-gradient(180deg, #e2e8f0 0%, #c5d0dc 100%) !important;
+  border-color: rgba(15, 23, 42, 0.22) !important;
+  color: #0f172a !important;
 }
 
-/* 3) TEK 42px SADE MEDIKAL UST BAR (#sudInstrumentLcd) */
+/* 3) DEDICATED 14px KONUSAN CIZGI SERIDI + TEK 42px SADE MEDIKAL UST BAR (#sudInstrumentLcd) */
 html[data-sud-lcd="1"] #sudSpeechWaveBar {
-  height: 3px !important;
-  z-index: 7600 !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100vw !important;
+  height: var(--sud-wave-h) !important;
+  min-height: var(--sud-wave-h) !important;
+  max-height: var(--sud-wave-h) !important;
+  background: rgba(6, 11, 20, 0.96) !important;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.24) !important;
+  z-index: 6600 !important;
 }
 html[data-sud-lcd="1"] #sudSpeechWaveBar.is-speaking {
-  height: 12px !important;
+  height: var(--sud-wave-h) !important;
+  background: rgba(4, 10, 20, 0.98) !important;
+  border-bottom-color: rgba(56, 189, 248, 0.58) !important;
+  box-shadow: 0 2px 12px rgba(56, 189, 248, 0.36) !important;
 }
 
 html[data-sud-lcd="1"] #sudInstrumentLcd {
   position: fixed !important;
-  top: 0 !important;
+  top: var(--sud-wave-h) !important;
   left: 0 !important;
   right: 0 !important;
   width: 100% !important;
@@ -251,8 +313,81 @@ html[data-sud-lcd="1"] #sudInstrumentLcd {
   color: #ffffff !important;
   border-color: #0284c7 !important;
 }
-.sud-v3-pill.is-cal-ok { border-color: rgba(34, 197, 94, 0.50); color: #86efac; }
+.sud-v3-pill.is-cal-ok,
+.sud-v3-pill.is-auth-on { border-color: rgba(34, 197, 94, 0.58) !important; background: rgba(22, 163, 74, 0.24) !important; color: #86efac !important; }
 .sud-v3-pill.is-cal-wn { border-color: rgba(245, 158, 11, 0.45); color: #fde68a; }
+.sud-v3-pill.is-icon-only {
+  width: 29px;
+  min-width: 29px;
+  padding: 0 !important;
+}
+.sud-v3-pill.is-icon-only svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sud-v3-owner {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 197, 94, 0.38);
+  background: rgba(22, 163, 74, 0.14);
+  color: #bbf7d0;
+  white-space: nowrap;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 0 1 auto;
+}
+[data-theme="light"] .sud-v3-owner,
+[data-theme="pastel"] .sud-v3-owner,
+[data-theme="metallic"] .sud-v3-owner {
+  color: #166534;
+  background: rgba(34, 197, 94, 0.12);
+}
+.sud-v3-speak-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 35, 0.45);
+}
+.sud-v3-speak-grp .sud-v3-navbtn {
+  height: 24px;
+  width: 22px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 10px;
+  font-weight: 800;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sud-v3-speak-grp .sud-v3-navbtn:hover {
+  background: rgba(56, 189, 248, 0.18);
+  color: #f0f9ff;
+}
+[data-theme="light"] .sud-v3-speak-grp,
+[data-theme="pastel"] .sud-v3-speak-grp,
+[data-theme="metallic"] .sud-v3-speak-grp {
+  background: rgba(255, 255, 255, 0.8);
+}
+[data-theme="light"] .sud-v3-speak-grp .sud-v3-navbtn,
+[data-theme="pastel"] .sud-v3-speak-grp .sud-v3-navbtn,
+[data-theme="metallic"] .sud-v3-speak-grp .sud-v3-navbtn {
+  color: #0f172a;
+}
 [data-theme="light"] .sud-v3-pill:not(.is-primary),
 [data-theme="pastel"] .sud-v3-pill:not(.is-primary),
 [data-theme="metallic"] .sud-v3-pill:not(.is-primary) {
@@ -265,13 +400,13 @@ html[data-sud-lcd="1"] #sudInstrumentLcd {
 }
 .sud-v3-pill.is-cal-wn .sud-v3-dot { background: #f59e0b; }
 
-/* 4) SADE MEDIKAL MENU CEKMECESI (#sudCommandDeck) */
+/* 4) SADE MEDIKAL MENU CEKMECESI (#sudCommandDeck — EN SOLDA ACILIR) */
 html[data-sud-lcd="1"] #sudCommandDeck {
-  top: var(--sud-v3-bar-h) !important;
-  left: auto !important;
-  right: 12px !important;
-  width: min(360px, calc(100vw - 24px)) !important;
-  max-height: calc(100dvh - 58px) !important;
+  top: var(--sud-v3-total-h) !important;
+  left: 10px !important;
+  right: auto !important;
+  width: min(350px, calc(100vw - 20px)) !important;
+  max-height: calc(100dvh - var(--sud-v3-total-h) - 16px) !important;
   border-radius: 0 0 14px 14px !important;
   border: 1px solid rgba(56, 189, 248, 0.35) !important;
   border-top: none !important;
@@ -310,20 +445,29 @@ html[data-sud-lcd="1"]:not([data-sud-home="1"]) .app-shell {
   overflow: hidden !important;
 }
 html[data-sud-lcd="1"]:not([data-sud-home="1"]) .views {
-  top: calc(var(--sud-v3-bar-h) + 6px) !important;
+  top: calc(var(--sud-v3-total-h) + 6px) !important;
   bottom: 8px !important;
-  left: 16px !important;
-  right: 16px !important;
+  left: 14px !important;
+  right: 14px !important;
   width: auto !important;
-  height: calc(100dvh - var(--sud-v3-bar-h) - 14px) !important;
-  max-height: calc(100dvh - var(--sud-v3-bar-h) - 14px) !important;
-  padding: 12px 16px 26px !important;
+  height: calc(100dvh - var(--sud-v3-total-h) - 14px) !important;
+  max-height: calc(100dvh - var(--sud-v3-total-h) - 14px) !important;
+  padding: 12px 16px 22px !important;
   border-radius: 14px !important;
   border: 1px solid rgba(56, 189, 248, 0.22) !important;
-  background: var(--surface, rgba(16, 23, 33, 0.92)) !important;
+  background-color: var(--surface, #101721) !important;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.022) 0px, rgba(255, 255, 255, 0.022) 1px, rgba(0, 0, 0, 0.18) 1px, rgba(0, 0, 0, 0.18) 2px) !important;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28) !important;
   overflow-y: auto !important;
   overflow-x: clip !important;
+  transition: left 0.18s ease, right 0.18s ease !important;
+}
+html[data-sud-lcd="1"][data-sud-pinned-active="1"]:not([data-sud-home="1"]) .views {
+  right: calc(var(--sud-pin-right, 0px) + 14px) !important;
+  left: calc(var(--sud-pin-left, 0px) + 14px) !important;
+  padding-right: 14px !important;
+  padding-left: 14px !important;
 }
 html[data-sud-lcd="1"]:not([data-sud-home="1"]) .views > .view.active,
 html[data-sud-lcd="1"]:not([data-sud-home="1"]) .views > section.active,
@@ -339,17 +483,21 @@ html[data-sud-lcd="1"]:not([data-sud-home="1"]) .cal-main {
   overflow: visible !important;
 }
 html[data-sud-lcd="1"]:not([data-sud-home="1"]) .sud-dev-chassis {
-  top: calc(var(--sud-v3-bar-h) + 6px) !important;
-  left: 16px !important;
-  right: 16px !important;
+  top: calc(var(--sud-v3-total-h) + 6px) !important;
+  left: 14px !important;
+  right: 14px !important;
   bottom: 8px !important;
-  height: calc(100dvh - var(--sud-v3-bar-h) - 14px) !important;
-  max-height: calc(100dvh - var(--sud-v3-bar-h) - 14px) !important;
+  height: calc(100dvh - var(--sud-v3-total-h) - 14px) !important;
+  max-height: calc(100dvh - var(--sud-v3-total-h) - 14px) !important;
   border-radius: 14px !important;
   border: 1px solid rgba(56, 189, 248, 0.22) !important;
   padding-bottom: 18px !important;
   overflow-y: auto !important;
   overflow-x: clip !important;
+}
+html[data-sud-lcd="1"][data-sud-pinned-active="1"]:not([data-sud-home="1"]) .sud-dev-chassis {
+  right: calc(var(--sud-pin-right, 0px) + 14px) !important;
+  left: calc(var(--sud-pin-left, 0px) + 14px) !important;
 }
 html[data-sud-lcd="1"]:not([data-sud-home="1"]) .sud-dev-body {
   padding: 12px 16px 26px !important;
@@ -358,7 +506,7 @@ html[data-sud-lcd="1"]:not([data-sud-home="1"]) .sud-dev-body {
   overflow: visible !important;
 }
 html[data-sud-lcd="1"] .hub-shell {
-  padding-top: calc(var(--sud-v3-bar-h) + 12px) !important;
+  padding-top: calc(var(--sud-v3-total-h) + 12px) !important;
   padding-bottom: 24px !important;
 }
 html[data-card-motion="off"] .sud-holo-card,
@@ -379,7 +527,7 @@ html[data-high-contrast="1"] {
   --border: rgba(125, 211, 252, 0.55) !important;
 }
 html[data-sud-lcd="1"][data-sud-home="1"] .vitrin-shell {
-  padding-top: calc(var(--sud-v3-bar-h) + 6px) !important;
+  padding-top: calc(var(--sud-v3-total-h) + 6px) !important;
   padding-bottom: 24px !important;
 }
 html[data-sud-lcd="1"][data-sud-home="1"] .vitrin-shell .vitrin-main {
@@ -414,13 +562,14 @@ body[data-pure-cards="1"] .k1-ex-grid {
     --sud-lcd-h: 42px !important;
   }
   html[data-sud-lcd="1"] #sudInstrumentLcd {
-    top: 0 !important;
+    top: var(--sud-wave-h) !important;
     height: 42px !important;
     padding: 3px 8px !important;
   }
   .sud-v3-brand-name,
   .sud-v3-code,
-  .sud-v3-cal-txt {
+  .sud-v3-cal-txt,
+  .sud-v3-owner {
     display: none !important;
   }
   .sud-v3-back {
@@ -442,14 +591,15 @@ body[data-pure-cards="1"] .k1-ex-grid {
     position: static !important;
     height: auto !important;
     max-height: none !important;
-    padding-top: 48px !important;
+    padding-top: 62px !important;
     padding-bottom: 18px !important;
   }
   html[data-sud-lcd="1"][data-sud-home="1"] .vitrin-shell {
     padding-bottom: 30px !important;
   }
   html[data-sud-lcd="1"] #sudCommandDeck {
-    right: 6px !important;
+    left: 6px !important;
+    right: auto !important;
     width: calc(100vw - 12px) !important;
   }
 }
@@ -962,5 +1112,210 @@ body[data-k6-sub="hareketler"] #k6EntriesList {
   #view-k2 .k2-ling-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
+}
+
+/* 11) AC40 FREKANS SONRASI YUVARLAK START/STOP TON BUTONU & AI MEDYA BAR */
+.k2-intensity-tone-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.k2-intensity-col {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.k2-tone-circle-btn {
+  width: 54px !important;
+  min-width: 54px !important;
+  height: 54px !important;
+  min-height: 54px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  flex: 0 0 54px !important;
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  font-size: 9.8px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.03em !important;
+  text-transform: uppercase !important;
+  cursor: pointer;
+  border: 2px solid rgba(56, 189, 248, 0.72) !important;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(56, 189, 248, 0.36), rgba(14, 116, 144, 0.92) 72%, rgba(8, 47, 73, 0.98) 100%) !important;
+  color: #f0f9ff !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.28) !important;
+  transition: transform 0.1s ease, box-shadow 0.14s ease, border-color 0.14s ease !important;
+}
+.k2-tone-circle-btn:hover {
+  filter: brightness(1.08);
+}
+.k2-tone-circle-btn:active {
+  transform: translateY(1px) scale(0.96);
+}
+.k2-tone-circle-btn.is-active,
+.k2-tone-circle-btn.danger {
+  border-color: #f87171 !important;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(248, 113, 113, 0.48), rgba(185, 28, 28, 0.94) 72%, rgba(127, 29, 29, 0.98) 100%) !important;
+  color: #fef2f2 !important;
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.52), inset 0 1px 1px rgba(255, 255, 255, 0.32) !important;
+}
+.k2-tone-circle-btn .k2-tone-ico {
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* AC40 sol panel sifir tasma sıkılastirmasi (1366x768) */
+#view-k2 [data-k2-panel="ac40"] .card {
+  gap: 4px !important;
+}
+#view-k2 [data-k2-panel="ac40"] .sud-knob-row-safe {
+  gap: 8px !important;
+}
+#view-k2 [data-k2-panel="ac40"] .sud-knob-stage {
+  --v28-knob-scale: 1 !important;
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+}
+#view-k2 [data-k2-panel="ac40"] .sud-knob-scaler {
+  transform: scale(0.68) !important;
+}
+#view-k2 [data-k2-panel="ac40"] .sim3d-knob-val {
+  display: none !important;
+}
+#view-k2 [data-k2-panel="ac40"] .btn-row {
+  gap: 5px !important;
+  margin-bottom: 2px !important;
+}
+#sudAc40MaskGuard {
+  margin-top: 2px !important;
+  padding: 4px 8px !important;
+  font-size: 10.4px !important;
+  line-height: 1.25 !important;
+}
+
+/* AI Panel Ortak Medya Kontrol Cubugu & Satir Ikonlari */
+.sud-ai-media-bar {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  background: rgba(15, 23, 35, 0.56);
+  margin-bottom: 8px;
+}
+[data-theme="light"] .sud-ai-media-bar,
+[data-theme="pastel"] .sud-ai-media-bar,
+[data-theme="metallic"] .sud-ai-media-bar {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(15, 23, 42, 0.16);
+}
+.sud-ai-mbtn {
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(25, 36, 52, 0.85);
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease, transform 0.08s ease;
+}
+.sud-ai-mbtn:hover {
+  border-color: #38bdf8;
+  background: rgba(14, 165, 233, 0.22);
+}
+.sud-ai-mbtn.is-active {
+  border-color: #22c55e;
+  background: rgba(22, 163, 74, 0.26);
+  color: #bbf7d0;
+}
+[data-theme="light"] .sud-ai-mbtn,
+[data-theme="pastel"] .sud-ai-mbtn,
+[data-theme="metallic"] .sud-ai-mbtn {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+.sud-ai-mic-inline {
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(148, 163, 184, 0.34) !important;
+  background: rgba(25, 36, 52, 0.9) !important;
+  color: #e2e8f0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer;
+  flex: 0 0 34px !important;
+}
+.sud-ai-mic-inline.is-listening {
+  border-color: #22c55e !important;
+  background: rgba(22, 163, 74, 0.3) !important;
+  color: #86efac !important;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.42);
+}
+[data-theme="light"] .sud-ai-mic-inline,
+[data-theme="pastel"] .sud-ai-mic-inline,
+[data-theme="metallic"] .sud-ai-mic-inline {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* Opak Sayfa Bilgi & Rehber Modali (#sudPageInfoOverlay) */
+#sudPageInfoOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99992;
+  background: rgba(4, 9, 18, 0.90);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.sud-pinfo-dialog {
+  width: min(640px, 95vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  background: #0f1724;
+  color: #f1f5f9;
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+  display: grid;
+  gap: 10px;
+}
+[data-theme="light"] .sud-pinfo-dialog,
+[data-theme="pastel"] .sud-pinfo-dialog,
+[data-theme="metallic"] .sud-pinfo-dialog {
+  background: #f8fafc;
+  color: #0f172a;
+}
+.sud-pinfo-step {
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 10px;
+  padding: 9px 11px;
+  background: rgba(15, 23, 42, 0.65);
+  font-size: 12px;
+  line-height: 1.45;
+}
+[data-theme="light"] .sud-pinfo-step,
+[data-theme="pastel"] .sud-pinfo-step,
+[data-theme="metallic"] .sud-pinfo-step {
+  background: #ffffff;
 }
 

@@ -597,53 +597,60 @@ el.innerHTML = `
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a4 4 0 0 1 4 4v5a4 4 0 1 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg>
 <span>Maestro Odyolog AI</span>
 </div>
-<button type="button" class="nx-pin-btn" id="pinBtnRight" data-nx-ipucu="Maestro AI panelini sabitle">${PIN_SVG}</button>
 </div>
-<div class="maestro-toolbar">
-<button type="button" id="maestroVoiceBtn" class="maestro-icon-btn nx-led-host" data-nx-ipucu="Konuşan AI Seslendirmeyi Aç/Kapat">
-<svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>
-<span>Konuşan AI</span>
-<span class="nx-btn-led" id="maestroVoiceLed" data-led="on"></span>
-</button>
-<button type="button" id="maestroLineBtn" class="maestro-icon-btn nx-led-host" data-nx-ipucu="Konuşan Çizgiyi Aç/Kapat">
-<svg viewBox="0 0 24 24"><path d="M2 12h3l2-6 3 12 3-9 2 5 2-2h5"/></svg>
-<span>Çizgi</span>
-<span class="nx-btn-led" id="maestroLineLed" data-led="on"></span>
-</button>
-<button type="button" id="maestroMicBtn" class="maestro-icon-btn nx-led-host" data-nx-ipucu="Türkçe Sesli Komut Ver">
-<svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/></svg>
-<span>Mikrofon</span>
-<span class="nx-btn-led" id="maestroMicLed" data-led="off"></span>
-</button>
-<button type="button" id="maestroStopBtn" class="maestro-icon-btn" data-nx-ipucu="Seslendirmeyi Durdur">Durdur</button>
+<div class="sud-ai-media-bar" id="sudAiMediaBar" role="toolbar" aria-label="AI Seslendirme Kontrolleri">
+<button type="button" class="sud-ai-mbtn" data-ai-act="prev" title="Önceki Adım">⏮</button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="play" title="Oynat / Seslendir">▶</button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="pause" title="Duraklat / Devam">⏸</button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="stop" title="Durdur">■</button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="replay" title="Tekrar Oynat">↺</button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="next" title="Sonraki Adım">⏭</button>
 </div>
-<div id="maestroLineBox" class="maestro-line-box"><canvas id="maestroLineCanvas"></canvas></div>
-<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-<span id="maestroStageTitle" style="font-size:12px; font-weight:600;">Aşama Rehberi</span>
-<button type="button" id="maestroPrewarmBtn" class="btn" style="padding:3px 8px !important; font-size:11px !important; min-height:25px;">Sunucu Ses Önbelleği</button>
-</div>
-<div id="maestroStageSteps" class="maestro-stage-box"></div>
+<div id="sudNxCoachHolder"></div>
 <div id="maestroChat" class="maestro-chat">
-<div class="maestro-msg ai">Merhaba, ben Maestro Odyolog AI. Aşama adımlarına dokunarak sesli rehberlik alabilir veya mikrofonla "AC40 aç", "metalik tema", "yeni ses çal" gibi komutlar verebilirsiniz.</div>
+<div class="maestro-msg ai">Bu sayfadaki klinik adımlar ve ölçümler hakkında soru sorabilirsiniz.</div>
 </div>
 <div class="maestro-input-row">
-<input id="maestroInput" class="text-input" placeholder="Sorun veya komut yazın..." />
+<input id="maestroInput" class="text-input" placeholder="Bu ekran hakkında yazın..." />
+<button type="button" id="maestroMicBtn" class="sud-ai-mic-inline" data-nx-ipucu="Türkçe Sesli Komut Ver" title="Mikrofon" aria-label="Mikrofon">🎙</button>
 <button id="maestroSendBtn" class="btn primary" type="button">Gönder</button>
 </div>
 `;
 document.body.appendChild(el);
-el.querySelector("#pinBtnRight").addEventListener("click", () => { this.pins.right = !this.pins.right; this._savePins(); });
-el.querySelector("#maestroVoiceBtn").addEventListener("click", () => {
-this.prefs.voiceOn = !this.prefs.voiceOn;
-if (!this.prefs.voiceOn) this.stopSpeech();
-this._savePrefs();
+const getSpeakSummary = () => {
+const evalTxt = document.getElementById("sudEvalAutoTxt")?.textContent?.trim();
+const step = global.SudMaestroCoach?.getActiveGuide?.()?.current;
+if (evalTxt) return evalTxt;
+if (step) return `${step.label}. ${step.action} ${step.why || ""}`;
+return document.getElementById("sudLcdV3Title")?.textContent || "Sudeloji";
+};
+el.querySelector("#sudAiMediaBar")?.addEventListener("click", (e) => {
+const btn = e.target?.closest?.("[data-ai-act]");
+if (!btn) return;
+e.stopPropagation();
+const act = btn.dataset.aiAct;
+const coach = global.SudMaestroCoach;
+const lcd = global.SudCommandLcd;
+if (act === "prev") {
+coach?.prevStep?.(true);
+} else if (act === "next") {
+coach?.nextStep?.(true);
+} else if (act === "play") {
+if (lcd?.isPaused?.()) lcd.resumeSpeech?.();
+else lcd?.speakForced?.(getSpeakSummary());
+} else if (act === "pause") {
+lcd?.togglePauseSpeech?.();
+} else if (act === "stop") {
+this.stopSpeech();
+lcd?.stopSpeech?.();
+} else if (act === "replay") {
+if (lcd?.replaySpeech && lcd.replaySpeech()) return;
+lcd?.speakForced?.(getSpeakSummary());
+}
 });
-el.querySelector("#maestroLineBtn").addEventListener("click", () => { this.prefs.lineOn = !this.prefs.lineOn; this._savePrefs(); });
-el.querySelector("#maestroStopBtn").addEventListener("click", () => this.stopSpeech());
-el.querySelector("#maestroMicBtn").addEventListener("click", () => this._toggleMicCommand());
-el.querySelector("#maestroSendBtn").addEventListener("click", () => this._submitPrompt());
-el.querySelector("#maestroInput").addEventListener("keydown", (e) => { if (e.key === "Enter") this._submitPrompt(); });
-el.querySelector("#maestroPrewarmBtn").addEventListener("click", () => this._prewarmServerTts());
+el.querySelector("#maestroMicBtn")?.addEventListener("click", () => this._toggleMicCommand());
+el.querySelector("#maestroSendBtn")?.addEventListener("click", () => this._submitPrompt());
+el.querySelector("#maestroInput")?.addEventListener("keydown", (e) => { if (e.key === "Enter") this._submitPrompt(); });
 this.drawers.right = el;
 this._syncMaestroControls();
 }
@@ -728,21 +735,30 @@ if (pb) pb.classList.toggle("pinned", pinned);
 });
 const topH = this.pins.top && this.drawers.top ? Math.ceil(this.drawers.top.getBoundingClientRect().height) : 0;
 const botH = this.pins.bottom && this.drawers.bottom ? Math.ceil(this.drawers.bottom.getBoundingClientRect().height) : 0;
-const leftW = this.pins.left ? 268 : 0;
-const rightW = this.pins.right ? Math.min(370, Math.round(window.innerWidth * 0.92)) : 0;
+const leftW = this.pins.left ? 280 : 0;
+const rightW = this.pins.right ? Math.min(370, Math.round(window.innerWidth * 0.92)) + 12 : 0;
 root.style.setProperty("--top-pinned-h", `${topH}px`);
 root.style.setProperty("--bot-pinned-h", `${botH}px`);
 root.style.setProperty("--left-pinned-w", `${leftW}px`);
 root.style.setProperty("--right-pinned-w", `${rightW}px`);
+root.style.setProperty("--sud-pin-left", `${leftW}px`);
+root.style.setProperty("--sud-pin-right", `${rightW}px`);
+if (this.pins.left || this.pins.right || this.pins.top || this.pins.bottom) {
+root.setAttribute("data-sud-pinned-active", "1");
+} else {
+root.removeAttribute("data-sud-pinned-active");
+}
 }
 _syncMaestroControls() {
 const vLed = document.getElementById("maestroVoiceLed");
 const lLed = document.getElementById("maestroLineLed");
 const mLed = document.getElementById("maestroMicLed");
+const mBtn = document.getElementById("maestroMicBtn");
 const lBox = document.getElementById("maestroLineBox");
 if (vLed) vLed.dataset.led = this.prefs.voiceOn ? "on" : "off";
 if (lLed) lLed.dataset.led = this.prefs.lineOn ? "on" : "off";
 if (mLed) mLed.dataset.led = this.listening ? "on" : "off";
+if (mBtn) mBtn.classList.toggle("is-listening", Boolean(this.listening));
 if (lBox) lBox.classList.toggle("hidden", !this.prefs.lineOn);
 const spkBtn = document.getElementById("nxTopSpeakerBtn");
 const spkSvg = document.getElementById("nxTopSpeakerSvg");
