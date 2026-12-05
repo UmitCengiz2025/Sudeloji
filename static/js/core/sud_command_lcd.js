@@ -491,7 +491,6 @@ if (global.innerWidth <= 860) toggleSideDrawer("right", false);
 const deck = document.getElementById("sudCommandDeck");
 const bd = document.getElementById("sudCommandBackdrop");
 const trig = document.getElementById("sudLcdDeckBtn");
-const ear = document.getElementById("sudTopEarTab");
 if (deck) deck.classList.toggle("open", deckOpen);
 if (bd) bd.classList.toggle("open", deckOpen);
 if (trig) {
@@ -500,9 +499,6 @@ trig.classList.toggle("is-selected", deckOpen);
 trig.setAttribute("aria-expanded", deckOpen ? "true" : "false");
 trig.innerHTML = deckOpen ? CLOSE_SVG : HAMBURGER_SVG;
 trig.title = deckOpen ? "Menüyü Kapat" : "Menü";
-}
-if (ear) {
-ear.textContent = deckOpen ? "⌃ Üst Paneli Kapat" : "⌄ Üst Panel";
 }
 if (deckOpen) {
 syncRoleUI();
@@ -1294,23 +1290,105 @@ syncLcdAndDeck();
 }, 65);
 }
 function updateLcdVu(detail) {
+const widget = document.getElementById("sudLcdSplWidget");
 const bars = document.querySelectorAll("#sudLcdVuBars .sud-lcd-vu-seg");
 const numEl = document.getElementById("sudLcdSplTxt");
 if (!detail || !detail.active || detail.db === null || detail.db === undefined) {
 liveSplActive = false;
 liveSplDb = null;
-if (numEl) numEl.textContent = "SPL: Hazır";
+if (widget) {
+widget.classList.remove("is-spl-active", "is-spl-ok", "is-spl-warn", "is-spl-hi");
+widget.setAttribute("aria-pressed", "false");
+}
+if (numEl) numEl.textContent = "SPL";
 bars.forEach((b, i) => { b.className = i < 2 ? "sud-lcd-vu-seg on-ok" : "sud-lcd-vu-seg"; });
 return;
 }
 liveSplActive = true;
 liveSplDb = Number(detail.db);
+if (widget) {
+widget.classList.add("is-spl-active");
+widget.classList.toggle("is-spl-ok", liveSplDb <= 35);
+widget.classList.toggle("is-spl-warn", liveSplDb > 35 && liveSplDb <= 45);
+widget.classList.toggle("is-spl-hi", liveSplDb > 45);
+widget.setAttribute("aria-pressed", "true");
+}
 if (numEl) numEl.textContent = `${liveSplDb.toFixed(0)} dBA`;
-const lit = Math.max(1, Math.min(12, Math.round(((liveSplDb - 24) / 62) * 12)));
+const lit = Math.max(1, Math.min(bars.length || 10, Math.round(((liveSplDb - 22) / 60) * (bars.length || 10))));
 bars.forEach((b, i) => {
-if (i < lit) b.className = "sud-lcd-vu-seg " + (i >= 10 ? "on-hi" : (i >= 7 ? "on-warn" : "on-ok"));
+if (i < lit) b.className = "sud-lcd-vu-seg " + (i >= 8 ? "on-hi" : (i >= 6 ? "on-warn" : "on-ok"));
 else b.className = "sud-lcd-vu-seg";
 });
+}
+let fallbackSplCtx = null;
+let fallbackSplStream = null;
+let fallbackSplRaf = 0;
+function stopHeaderSplMonitor() {
+if (fallbackSplRaf) { global.cancelAnimationFrame(fallbackSplRaf); fallbackSplRaf = 0; }
+if (fallbackSplStream) {
+try { fallbackSplStream.getTracks().forEach((t) => t.stop()); } catch {}
+fallbackSplStream = null;
+}
+if (fallbackSplCtx) {
+try { fallbackSplCtx.close(); } catch {}
+fallbackSplCtx = null;
+}
+try { global.SudAudioWatchdog?.stopMonitor?.(); } catch {}
+updateLcdVu({ active: false, db: null });
+global.dispatchEvent(new CustomEvent("sudeloji:spl-reading", { detail: { active: false, db: null } }));
+}
+async function toggleHeaderSplMonitor() {
+if (liveSplActive) {
+stopHeaderSplMonitor();
+return;
+}
+if (global.SudAudioWatchdog && typeof global.SudAudioWatchdog.startMonitor === "function") {
+try {
+await global.SudAudioWatchdog.startMonitor((m) => {
+const detail = { active: true, db: Number(m.estDba || 0) };
+updateLcdVu(detail);
+global.dispatchEvent(new CustomEvent("sudeloji:spl-reading", { detail }));
+});
+return;
+} catch (err) {
+showToast(err?.message || "Mikrofon izni alınamadı — Ortam SPL başlatılamadı.");
+stopHeaderSplMonitor();
+return;
+}
+}
+if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+global.location.assign("/kalibrasyon/ortam");
+return;
+}
+try {
+const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+const AC = global.AudioContext || global.webkitAudioContext;
+const ctx = new AC();
+const src = ctx.createMediaStreamSource(stream);
+const an = ctx.createAnalyser();
+an.fftSize = 1024;
+src.connect(an);
+fallbackSplStream = stream;
+fallbackSplCtx = ctx;
+const td = new Float32Array(an.fftSize);
+const tick = () => {
+if (!fallbackSplStream) return;
+an.getFloatTimeDomainData(td);
+let sum = 0;
+for (let i = 0; i < td.length; i += 1) sum += td[i] * td[i];
+const rms = Math.sqrt(sum / td.length);
+const dbfs = 20 * Math.log10(Math.max(rms, 1e-6));
+const estDba = Math.max(20, Math.min(100, dbfs + 96));
+const detail = { active: true, db: estDba };
+updateLcdVu(detail);
+global.dispatchEvent(new CustomEvent("sudeloji:spl-reading", { detail }));
+fallbackSplRaf = global.requestAnimationFrame(tick);
+};
+fallbackSplRaf = global.requestAnimationFrame(tick);
+} catch {
+showToast("Mikrofon izni verilmedi veya cihaz bulunamadı.");
+stopHeaderSplMonitor();
+}
 }
 function bindSwipeGestures() {
 let startX = 0, startY = 0, lastX = 0, lastY = 0, startT = 0;
@@ -1487,6 +1565,18 @@ const curTheme = document.documentElement.getAttribute("data-theme") || "panel";
 const backInfo = getSmartBackTarget(pNow);
 const backHtml = backInfo ? `<a class="sud-v3-back" href="${backInfo.href}">${backInfo.label}</a>` : "";
 const curLangCode = (global.SudI18n?.getLang?.() || localStorage.getItem("sudeloji_lang") || "tr").toUpperCase();
+const ACOUSTIC_SPL_PATHS = new Set([
+"/cihaz/ac40", "/cihaz/konusma", "/cihaz/ling6", "/cihaz/vokoder", "/cihaz/rt60",
+"/cihaz/hood", "/cihaz/rgdt", "/cihaz/snr", "/cihaz/tinnitus", "/cihaz/timpanometri",
+"/cihaz/oae", "/cihaz/sisi", "/cihaz/hit", "/kalibrasyon", "/kalibrasyon/ortam",
+"/oda", "/konsol",
+]);
+const showSplWidget = ACOUSTIC_SPL_PATHS.has(pNow);
+const splHtml = showSplWidget ? `
+<button type="button" class="sud-v3-pill sud-v3-spl" id="sudLcdSplWidget" data-no-translate="1" aria-pressed="false" aria-label="Canlı Ortam Gürültüsü Ölçer (dBA / SPL)">
+<span class="sud-spl-vu" id="sudLcdVuBars" aria-hidden="true">${Array.from({ length: 10 }, (_, idx) => `<i class="sud-lcd-vu-seg${idx < 2 ? " on-ok" : ""}"></i>`).join("")}</span>
+<span class="sud-v3-spl-txt" id="sudLcdSplTxt">SPL</span>
+</button>` : "";
 const lcd = document.createElement("header");
 lcd.id = "sudInstrumentLcd";
 lcd.setAttribute("aria-label", "Sudeloji Medikal Üst Çubuk");
@@ -1511,6 +1601,7 @@ ${backHtml}
 </div>
 <span class="sud-v3-mbreak" aria-hidden="true"></span>
 <div class="sud-v3-right">
+${splHtml}
 <a class="sud-v3-pill is-cal-wn" id="sudLcdCalTag" href="/kalibrasyon" aria-label="Kalibrasyon Durumu"><span class="sud-v3-dot"></span><span class="sud-v3-cal-txt">Referans</span></a>
 <button type="button" class="sud-v3-pill is-icon-only" id="sudLcdSpeakBtn" data-no-translate="1" aria-label="Sesli Rehber Aç veya Sustur">${SPEAKER_OFF_SVG}</button>
 <button type="button" class="sud-v3-pill is-icon-only" id="sudLcdAuthBtn" data-no-translate="1" aria-label="Oturum ve Çıkış">${AUTH_SVG}</button>
@@ -1574,6 +1665,10 @@ document.body.appendChild(rail);
 document.body.appendChild(toast);
 mountTopSpeechWaveBar();
 document.getElementById("sudLcdDeckBtn")?.addEventListener("click", () => setDeckOpen(!deckOpen));
+document.getElementById("sudLcdSplWidget")?.addEventListener("click", (e) => {
+e.stopPropagation();
+toggleHeaderSplMonitor();
+});
 global.addEventListener("sudeloji:lang-changed", (e) => {
 const titleEl = document.getElementById("sudLcdV3Title");
 if (titleEl) setTranslatableText(titleEl, titleEl.dataset.sudSrcText || titleEl.textContent);
@@ -1962,13 +2057,13 @@ showToast("Sensör & İzin Merkezi yükleniyor...");
 if (!document.querySelector('link[href*="sud_mobile_responsive.css"]')) {
 const ml = document.createElement("link");
 ml.rel = "stylesheet";
-ml.href = "/static/css/sud_mobile_responsive.css?v=v111";
+ml.href = "/static/css/sud_mobile_responsive.css?v=v112";
 document.head.appendChild(ml);
 }
 if (!document.querySelector('link[href*="sud_medical_v3.css"]')) {
 const v3 = document.createElement("link");
 v3.rel = "stylesheet";
-v3.href = "/static/css/sud_medical_v3.css?v=v111";
+v3.href = "/static/css/sud_medical_v3.css?v=v112";
 document.head.appendChild(v3);
 }
 if (!document.querySelector('link[href*="sud_card_engrave.css"]')) {
@@ -1981,13 +2076,13 @@ if (global.SudCardEngrave && typeof global.SudCardEngrave.mountPageSymbol === "f
 global.SudCardEngrave.mountPageSymbol();
 } else if (!document.querySelector('script[src*="sud_card_engrave.js"]')) {
 const ceJs = document.createElement("script");
-ceJs.src = "/static/js/core/sud_card_engrave.js?v=v111";
+ceJs.src = "/static/js/core/sud_card_engrave.js?v=v112";
 ceJs.onload = () => global.SudCardEngrave?.mountPageSymbol?.();
 document.head.appendChild(ceJs);
 }
 if (!global.SudClinicalCommentary && !document.querySelector('script[src*="sud_clinical_commentary.js"]')) {
 const ccJs = document.createElement("script");
-ccJs.src = "/static/js/core/sud_clinical_commentary.js?v=v111";
+ccJs.src = "/static/js/core/sud_clinical_commentary.js?v=v112";
 document.head.appendChild(ccJs);
 }
 const DEVICE_HARDWARE_SPEC = {
@@ -2023,30 +2118,16 @@ strip.innerHTML = `${HW_PROBE_SVG}<span>${spec.text}</span>`;
 if (h3) h3.insertAdjacentElement("afterend", strip);
 else hostCard.prepend(strip);
 }
-function mountPanelEdgeCues() {
-document.querySelectorAll(".sud-edge-cue").forEach((el) => el.remove());
-const hostCard =
-document.querySelector("#view-k2.active .k2-panel.active .card:first-child") ||
-document.querySelector("#view-k2.active #k2SpeechPanelHost .sud-sp-pane.active > .card");
-if (!hostCard) return;
-hostCard.style.position = "relative";
-const mkCue = (side, polyPoints) => {
-const cue = document.createElement("span");
-cue.className = `sud-edge-cue ${side}`;
-cue.setAttribute("aria-hidden", "true");
-cue.innerHTML = `<svg viewBox="0 0 12 20" width="8" height="14" aria-hidden="true"><polygon points="${polyPoints}" fill="currentColor"/></svg>`;
-return cue;
-};
-hostCard.appendChild(mkCue("left", "2,2 10,10 2,18"));
-hostCard.appendChild(mkCue("right", "10,2 2,10 10,18"));
+function clearAllEdgeTabsAndCues() {
+document.querySelectorAll(".sud-edge-cue, .sud-edge-tab, .edge-tab, .sud-edge-tab-unified").forEach((el) => el.remove());
 }
-mountPanelEdgeCues();
+clearAllEdgeTabsAndCues();
 mountDeviceHardwareStrip();
-global.setTimeout(() => { mountPanelEdgeCues(); mountDeviceHardwareStrip(); }, 450);
-global.addEventListener("sudeloji:k2-tab", () => global.setTimeout(() => { mountPanelEdgeCues(); mountDeviceHardwareStrip(); }, 60));
+global.setTimeout(() => { clearAllEdgeTabsAndCues(); mountDeviceHardwareStrip(); }, 450);
+global.addEventListener("sudeloji:k2-tab", () => global.setTimeout(() => { clearAllEdgeTabsAndCues(); mountDeviceHardwareStrip(); }, 60));
 if (!global.SudI18n && !document.querySelector('script[src*="sud_i18n_online.js"]')) {
 const is = document.createElement("script");
-is.src = "/static/js/core/sud_i18n_online.js?v=v111";
+is.src = "/static/js/core/sud_i18n_online.js?v=v112";
 document.head.appendChild(is);
 }
 if (!global.SudOpakModal && !document.querySelector('script[src*="sud_opak_modal.js"]')) {

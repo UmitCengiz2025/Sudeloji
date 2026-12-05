@@ -304,8 +304,11 @@ const isAct = (href) => href.split("?")[0] === curPath ? " active" : "";
 let curTheme = "panel";
 try { curTheme = localStorage.getItem(THEME_KEY) || "panel"; } catch {}
 if (!THEMES.includes(curTheme)) curTheme = "panel";
-let ttsOn = false;
-try { ttsOn = localStorage.getItem(TTS_PREF_KEY) === "1"; } catch {}
+let ttsOn = true;
+try {
+const savedTts = localStorage.getItem(TTS_PREF_KEY);
+ttsOn = savedTts === null ? true : savedTts === "1";
+} catch { ttsOn = true; }
 const renderDockItem = (it) => {
 const pOnly = it.href.split("?")[0];
 const act = pOnly === curPath;
@@ -319,10 +322,6 @@ return (
 const root = document.createElement("div");
 root.id = "sudEdgeShellRoot";
 root.innerHTML = `
-<button type="button" class="sud-edge-tab top" data-sud-dr="top">⌄ Üst Panel</button>
-<button type="button" class="sud-edge-tab left" data-sud-dr="left">« Kullanıcı</button>
-<button type="button" class="sud-edge-tab right" data-sud-dr="right">» Maestro AI</button>
-<button type="button" class="sud-edge-tab bottom" data-sud-dr="bottom">⌃ Modüller</button>
 <aside class="sud-v-drawer top" id="sudDrTop" data-drawer="top">
 <div class="sud-u47-topbar">
 <div class="sud-u47-top-l">
@@ -678,10 +677,13 @@ if (lcd?.replaySpeech && lcd.replaySpeech()) return;
 lcd?.speakForced?.(getSpeakSummary());
 }
 });
+const defaultPlaceholder = inp?.getAttribute("placeholder") || "Bu ekran hakkında yazın...";
+let edgeSubmitted = false;
+let edgeLatestTranscript = "";
 micBtn?.addEventListener("click", () => {
 const SR = global.SpeechRecognition || global.webkitSpeechRecognition;
 if (!SR) {
-appendMsg("Bu tarayıcıda sesli komut tanıma desteklenmiyor.", { isErr: true });
+appendMsg("Bu tarayıcıda sesli komut tanıma desteklenmiyor (Chrome / Edge önerilir).", { isErr: true });
 return;
 }
 if (edgeListening && edgeRec) {
@@ -689,22 +691,75 @@ try { edgeRec.stop(); } catch {}
 return;
 }
 global.SudCommandLcd?.stopSpeech?.();
+try { global.SudI18n?.stopSpeaking?.(); } catch {}
+stopAudio();
 const rec = new SR();
-rec.lang = "tr-TR";
-rec.interimResults = false;
+rec.lang = global.SudI18n?.getBcp47?.() || "tr-TR";
+rec.interimResults = true;
+rec.continuous = false;
 rec.maxAlternatives = 1;
 edgeRec = rec;
-rec.onstart = () => { edgeListening = true; micBtn.classList.add("is-listening"); };
-rec.onend = () => { edgeListening = false; micBtn.classList.remove("is-listening"); };
-rec.onerror = () => { edgeListening = false; micBtn.classList.remove("is-listening"); };
+edgeSubmitted = false;
+edgeLatestTranscript = "";
+rec.onstart = () => {
+edgeListening = true;
+micBtn.classList.add("is-listening");
+if (inp) inp.placeholder = "🎤 Dinleniyor...";
+setStatus(`Dinleniyor (${rec.lang})...`, "muted");
+};
 rec.onresult = (ev) => {
-const transcript = ev.results?.[0]?.[0]?.transcript || "";
-if (transcript && inp) {
-inp.value = transcript;
-form?.requestSubmit?.();
+let fullText = "";
+let hasFinal = false;
+for (let i = 0; i < (ev.results?.length || 0); i += 1) {
+const item = ev.results[i];
+if (item && item[0] && item[0].transcript) {
+fullText += (fullText ? " " : "") + item[0].transcript.trim();
+}
+if (item && item.isFinal) hasFinal = true;
+}
+fullText = fullText.replace(/\s+/g, " ").trim();
+edgeLatestTranscript = fullText;
+if (inp && fullText) inp.value = fullText;
+if (hasFinal && fullText && !edgeSubmitted) {
+edgeSubmitted = true;
+try { rec.stop(); } catch {}
+submitAiQuery(fullText, { fromVoice: true });
 }
 };
-try { rec.start(); } catch { edgeListening = false; micBtn.classList.remove("is-listening"); }
+rec.onerror = (ev) => {
+edgeListening = false;
+micBtn.classList.remove("is-listening");
+if (inp) inp.placeholder = defaultPlaceholder;
+const code = String(ev?.error || "unknown");
+if (code === "aborted") return;
+const errMap = {
+"not-allowed": "Mikrofon izni reddedildi. Tarayıcı adres çubuğundan izin verin.",
+"service-not-allowed": "Mikrofon ses tanıma servisi engellendi.",
+"no-speech": "Ses algılanamadı; lütfen mikrofona yakın konuşun.",
+"audio-capture": "Mikrofon donanımı bulunamadı veya başka bir uygulama tarafından kullanılıyor.",
+network: "Ses tanıma ağına bağlanılamadı.",
+};
+const msg = errMap[code] || `Mikrofon hatası (${code}).`;
+appendMsg(msg, { isErr: true });
+setStatus("Mikrofon hatası", "err");
+};
+rec.onend = () => {
+edgeListening = false;
+micBtn.classList.remove("is-listening");
+if (inp) inp.placeholder = defaultPlaceholder;
+if (!edgeSubmitted && edgeLatestTranscript.trim()) {
+edgeSubmitted = true;
+submitAiQuery(edgeLatestTranscript.trim(), { fromVoice: true });
+}
+};
+try {
+rec.start();
+} catch {
+edgeListening = false;
+micBtn.classList.remove("is-listening");
+if (inp) inp.placeholder = defaultPlaceholder;
+appendMsg("Mikrofon başlatılamadı.", { isErr: true });
+}
 });
 const stopAudio = () => {
 if (activeAudio) {
@@ -800,18 +855,19 @@ ttsBtn.textContent = ttsOn ? "Ses: Açık" : "Ses: Kapalı";
 if (!ttsOn) stopAudio();
 });
 stopBtn?.addEventListener("click", stopAudio);
-form?.addEventListener("submit", async (e) => {
-e.preventDefault();
+async function submitAiQuery(rawText, { fromVoice = false } = {}) {
 if (busy) return;
-const q = (inp?.value || "").trim();
+const q = String(rawText || "").trim();
 if (!q) return;
 if (q.length > 2000) {
 setStatus("Mesaj en fazla 2000 karakter olabilir", "err");
 return;
 }
-inp.value = "";
+const activeLang = (global.SudI18n?.getLang?.() || "tr").trim() || "tr";
+if (inp) inp.value = "";
 appendMsg(q, { isUser: true });
 stopAudio();
+try { global.SudI18n?.stopSpeaking?.(); } catch {}
 busy = true;
 if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = "..."; }
 setStatus("Maestro AI yanıtlıyor...", "muted");
@@ -820,7 +876,8 @@ const res = global.SudMaestroAPI
 ? await global.SudMaestroAPI.ask({
 message: q,
 context: global.location.pathname || "/",
-allow_tts: Boolean(ttsOn),
+allow_tts: false,
+lang: activeLang,
 speech_style: global.SudMaestroCoach ? global.SudMaestroCoach.loadSpeechStyle() : undefined,
 screen_context: global.SudMaestroCoach ? global.SudMaestroCoach.detectScreenKey() : "",
 })
@@ -828,8 +885,9 @@ screen_context: global.SudMaestroCoach ? global.SudMaestroCoach.detectScreenKey(
 if (res.ok && res.data) {
 const d = res.data;
 let ans = d.reply || d.answer || "Klinik rehber şu anda hazır; ölçüm değerleriniz ve ekran adımları hakkında soru sorabilirsiniz.";
-if (global.SudI18n && typeof global.SudI18n.getLang === "function" && global.SudI18n.getLang() !== "tr" && typeof global.SudI18n.translateText === "function") {
-ans = await global.SudI18n.translateText(ans, global.SudI18n.getLang());
+const needsTr = activeLang !== "tr" && Boolean(d.fallback || d.provider === "maestro_local_guide" || d.provider === "maestro_command");
+if (needsTr && global.SudI18n && typeof global.SudI18n.translateText === "function") {
+ans = await global.SudI18n.translateText(ans, activeLang);
 }
 const prov = d.provider === "gemini" ? "Gemini"
 : d.provider === "groq" ? "Groq"
@@ -843,13 +901,14 @@ const metaText = metaParts.join(" · ");
 appendMsg(ans, { meta: metaText });
 setStatus(metaText, "ok");
 if (d.action && d.action.type) handleSubpageAction(d.action);
-if (ttsOn && (!d.action || d.action.type !== "stop_speech")) {
+const shouldSpeak = fromVoice || Boolean(global.SudCommandLcd?.isSpeakerEnabled?.()) || ttsOn;
+if (shouldSpeak && (!d.action || d.action.type !== "stop_speech")) {
 if (d.tts && d.tts.ready && d.tts.audio_url) {
 playAudioWithWave(d.tts.audio_url);
 } else if (global.SudI18n && typeof global.SudI18n.speak === "function") {
-global.SudI18n.speak(ans, { autoTranslate: false, mode: "dynamic" });
-} else if (global.SudCommandLCD && typeof global.SudCommandLCD.speakForced === "function") {
-global.SudCommandLCD.speakForced(ans, { mode: "dynamic", autoTranslate: false });
+global.SudI18n.speak(ans, { autoTranslate: false, mode: "dynamic", lang: activeLang });
+} else if (global.SudCommandLcd && typeof global.SudCommandLcd.speakForced === "function") {
+global.SudCommandLcd.speakForced(ans, { mode: "dynamic", autoTranslate: false });
 }
 }
 } else {
@@ -860,6 +919,10 @@ setStatus("Hata · " + (res.code || "ERR"), "err");
 busy = false;
 if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = "Gönder"; }
 }
+}
+form?.addEventListener("submit", async (e) => {
+e.preventDefault();
+await submitAiQuery(inp?.value || "", { fromVoice: false });
 });
 const toast = document.getElementById("sudCopyToast");
 let toastTimer = null;

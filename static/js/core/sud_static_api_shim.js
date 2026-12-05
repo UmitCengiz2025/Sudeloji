@@ -657,6 +657,7 @@ answer: reply,
 provider: "maestro_local_guide",
 model: "Sudeloji Klinik AI",
 latency_ms: 14,
+fallback: true,
 action,
 tts: { ready: false },
 }, 200);

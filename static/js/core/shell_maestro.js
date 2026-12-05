@@ -915,18 +915,21 @@ this._appendChat("ai", "Sunucu ses önbelleği güncellenemedi; yerel tarayıcı
 if (btn) { btn.disabled = false; btn.textContent = "Sunucu Ses Önbelleği"; }
 }
 }
-async _submitPrompt(overrideText) {
+async _submitPrompt(overrideText, opts = {}) {
+const fromVoice = Boolean(opts.fromVoice);
 const inp = document.getElementById("maestroInput");
 const q = (overrideText !== undefined ? overrideText : (inp ? inp.value : "")).trim();
 if (!q) return;
-if (inp && overrideText === undefined) inp.value = "";
+if (inp) inp.value = "";
 this._appendChat("user", q);
+const activeLang = (global.SudI18n?.getLang?.() || "tr").trim() || "tr";
 try {
 const payload = {
 message: q,
 context: "/konsol#" + this.getActiveView(),
 role: this.getRole(),
-allow_tts: Boolean(this.prefs.voiceOn),
+allow_tts: false,
+lang: activeLang,
 speech_style: global.SudMaestroCoach ? global.SudMaestroCoach.loadSpeechStyle() : undefined,
 screen_context: global.SudMaestroCoach ? global.SudMaestroCoach.detectScreenKey() : "",
 };
@@ -947,15 +950,20 @@ res = r.ok && d && d.ok
 if (res && res.ok && res.data) {
 const d = res.data;
 let ans = d.reply || d.answer || "Klinik rehber şu anda hazır; mevcut ekran üzerinden ölçüm parametrelerini ayarlayabilirsiniz.";
-if (global.SudI18n && typeof global.SudI18n.getLang === "function" && global.SudI18n.getLang() !== "tr" && typeof global.SudI18n.translateText === "function") {
-ans = await global.SudI18n.translateText(ans, global.SudI18n.getLang());
+const needsTr = activeLang !== "tr" && Boolean(d.fallback || d.provider === "maestro_local_guide" || d.provider === "maestro_command");
+if (needsTr && global.SudI18n && typeof global.SudI18n.translateText === "function") {
+ans = await global.SudI18n.translateText(ans, activeLang);
 }
 this._appendChat("ai", ans);
 if (d.action && d.action.type) {
 this._executeAction(d.action);
 }
-if (this.prefs.voiceOn && ans && (!d.action || d.action.type !== "stop_speech")) {
-this.speakText(ans, d.action ? "ask" : "maestro_live", d.tts && d.tts.ready ? d.tts.audio_url : null);
+if ((this.prefs.voiceOn || fromVoice) && ans && (!d.action || d.action.type !== "stop_speech")) {
+if (global.SudI18n && typeof global.SudI18n.speak === "function") {
+global.SudI18n.speak(ans, { autoTranslate: false, mode: "dynamic", lang: activeLang });
+} else {
+this.speakText(ans, "ask", d.tts && d.tts.ready ? d.tts.audio_url : null);
+}
 }
 return;
 }
@@ -1013,23 +1021,76 @@ this._stopMicTap();
 return;
 }
 this.stopSpeech();
+try { global.SudI18n?.stopSpeaking?.(); } catch {}
 await this._startMicTap();
+const inp = document.getElementById("maestroInput");
+const defaultPh = inp?.getAttribute("placeholder") || "Maestro'ya sor...";
 const rec = new SR();
-rec.lang = "tr-TR"; rec.interimResults = false; rec.maxAlternatives = 1;
+rec.lang = global.SudI18n?.getBcp47?.() || "tr-TR";
+rec.interimResults = true;
+rec.continuous = false;
+rec.maxAlternatives = 1;
 this.recognition = rec;
-rec.onstart = () => { this.listening = true; this._syncMaestroControls(); };
-rec.onend = () => { this.listening = false; this._stopMicTap(); this._syncMaestroControls(); };
-rec.onerror = () => { this.listening = false; this._stopMicTap(); this._syncMaestroControls(); };
+let submitted = false;
+let latest = "";
+rec.onstart = () => {
+this.listening = true;
+if (inp) inp.placeholder = "🎤 Dinleniyor...";
+this._syncMaestroControls();
+};
+rec.onend = () => {
+this.listening = false;
+this._stopMicTap();
+if (inp) inp.placeholder = defaultPh;
+this._syncMaestroControls();
+if (!submitted && latest.trim()) {
+submitted = true;
+this._submitPrompt(latest.trim(), { fromVoice: true });
+}
+};
+rec.onerror = (ev) => {
+this.listening = false;
+this._stopMicTap();
+if (inp) inp.placeholder = defaultPh;
+this._syncMaestroControls();
+const code = String(ev?.error || "");
+if (code && code !== "aborted") {
+const map = {
+"not-allowed": "Mikrofon izni reddedildi. Tarayıcı adres çubuğundan izin verin.",
+"no-speech": "Ses algılanamadı; lütfen mikrofona yakın konuşun.",
+"audio-capture": "Mikrofon bulunamadı veya meşgul.",
+network: "Ses tanıma ağına bağlanılamadı.",
+};
+this._appendChat("ai", map[code] || `Mikrofon hatası (${code}).`);
+}
+};
 rec.onresult = (ev) => {
-const transcript = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
-if (transcript) this._submitPrompt(transcript);
+let fullText = "";
+let hasFinal = false;
+for (let i = 0; i < (ev.results?.length || 0); i += 1) {
+const item = ev.results[i];
+if (item && item[0] && item[0].transcript) {
+fullText += (fullText ? " " : "") + item[0].transcript.trim();
+}
+if (item && item.isFinal) hasFinal = true;
+}
+fullText = fullText.replace(/\s+/g, " ").trim();
+latest = fullText;
+if (inp && fullText) inp.value = fullText;
+if (hasFinal && fullText && !submitted) {
+submitted = true;
+try { rec.stop(); } catch {}
+this._submitPrompt(fullText, { fromVoice: true });
+}
 };
 try {
 rec.start();
 } catch {
 this.listening = false;
 this._stopMicTap();
+if (inp) inp.placeholder = defaultPh;
 this._syncMaestroControls();
+this._appendChat("ai", "Mikrofon başlatılamadı.");
 }
 }
 _drawWaveOn(canvas, defaultW, defaultH, snap) {

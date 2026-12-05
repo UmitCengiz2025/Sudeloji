@@ -41,6 +41,9 @@ html[data-sud-lcd="1"] .nx-handle.right,
 html[data-sud-lcd="1"] #nxLeftEar,
 html[data-sud-lcd="1"] #nxRightEar,
 .sud-edge-tab,
+.edge-tab,
+.sud-edge-tab-unified,
+.sud-edge-cue,
 .nx-handle,
 #nxLeftEar,
 #nxRightEar {
@@ -704,8 +707,23 @@ body[data-pure-cards="1"] .k1-ex-grid {
     min-width: 26px !important;
     padding: 0 !important;
   }
-  .sud-edge-cue {
-    display: inline-flex !important;
+  .sud-edge-cue,
+  .sud-edge-tab,
+  .edge-tab,
+  .sud-edge-tab-unified {
+    display: none !important;
+  }
+  #sudLcdSplWidget {
+    order: 15 !important;
+    height: 24px !important;
+    padding: 0 6px !important;
+    gap: 4px !important;
+  }
+  #sudLcdSplWidget .sud-lcd-vu-seg:nth-child(n+7) {
+    display: none !important;
+  }
+  #sudLcdSplTxt {
+    font-size: 9.5px !important;
   }
 
   /* Mobilde 15 cihaz disindaki sayfalar */
@@ -1855,5 +1873,70 @@ select optgroup {
 [data-theme="pastel"] .sud-lang-dl-track,
 [data-theme="metallic"] .sud-lang-dl-track {
   background: #e2e8f0;
+}
+
+/* ==========================================================================
+   V112 — CANLI ORTAM GURULTUSU VUMETRE ROZETI (SPL / dBA) + AI MIKROFON DURUMU
+   ========================================================================== */
+.sud-v3-spl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.sud-spl-vu {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.sud-lcd-vu-seg {
+  display: block;
+  width: 2.5px;
+  height: 5px;
+  border-radius: 1px;
+  background: rgba(148, 163, 184, 0.28);
+  transition: background 0.1s ease, height 0.1s ease;
+}
+.sud-lcd-vu-seg:nth-child(2) { height: 6px; }
+.sud-lcd-vu-seg:nth-child(3) { height: 7px; }
+.sud-lcd-vu-seg:nth-child(4) { height: 8px; }
+.sud-lcd-vu-seg:nth-child(5) { height: 9px; }
+.sud-lcd-vu-seg:nth-child(6) { height: 10px; }
+.sud-lcd-vu-seg:nth-child(7) { height: 11px; }
+.sud-lcd-vu-seg:nth-child(8) { height: 12px; }
+.sud-lcd-vu-seg:nth-child(9) { height: 13px; }
+.sud-lcd-vu-seg:nth-child(10) { height: 14px; }
+.sud-lcd-vu-seg.on-ok { background: #22c55e; box-shadow: 0 0 4px rgba(34, 197, 94, 0.55); }
+.sud-lcd-vu-seg.on-warn { background: #f59e0b; box-shadow: 0 0 5px rgba(245, 158, 11, 0.6); }
+.sud-lcd-vu-seg.on-hi { background: #ef4444; box-shadow: 0 0 6px rgba(239, 68, 68, 0.72); }
+.sud-v3-spl-txt {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+.sud-v3-spl.is-spl-active { border-color: rgba(34, 197, 94, 0.68); }
+.sud-v3-spl.is-spl-warn { border-color: rgba(245, 158, 11, 0.78); color: #fcd34d; }
+.sud-v3-spl.is-spl-hi { border-color: rgba(239, 68, 68, 0.85); color: #fca5a5; }
+[data-theme="light"] .sud-v3-spl.is-spl-warn,
+[data-theme="pastel"] .sud-v3-spl.is-spl-warn,
+[data-theme="metallic"] .sud-v3-spl.is-spl-warn { color: #b45309; }
+[data-theme="light"] .sud-v3-spl.is-spl-hi,
+[data-theme="pastel"] .sud-v3-spl.is-spl-hi,
+[data-theme="metallic"] .sud-v3-spl.is-spl-hi { color: #b91c1c; }
+
+.sud-ai-mic-inline.is-listening,
+#maestroMicBtn.is-listening {
+  background: rgba(239, 68, 68, 0.22) !important;
+  border-color: #ef4444 !important;
+  color: #fecaca !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.28), 0 0 12px rgba(239, 68, 68, 0.55) !important;
+  animation: sudMicPulseV112 1.1s ease-in-out infinite;
+}
+@keyframes sudMicPulseV112 {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
 }
 

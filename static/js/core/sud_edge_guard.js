@@ -309,8 +309,11 @@ message,
 context,
 role: resolveRole(opts.role),
 allow_tts: Boolean(opts.allow_tts),
+lang: String(opts.lang || global.SudI18n?.getLang?.() || "tr").trim(),
 };
 if (typeof opts.strict_live === "boolean") payload.strict_live = opts.strict_live;
+if (opts.speech_style && typeof opts.speech_style === "object") payload.speech_style = opts.speech_style;
+if (opts.screen_context) payload.screen_context = String(opts.screen_context).slice(0, 120);
 try {
 const resp = await fetch("/api/ai/maestro", {
 method: "POST",

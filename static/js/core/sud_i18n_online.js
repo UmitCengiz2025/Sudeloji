@@ -145,6 +145,8 @@ let activeAudio = null;
 let lastSpokenAudioUrl = "";
 let activeSpeechSeq = 0;
 let lastSpokenMode = "";
+const activePrefetchCtrls = new Set();
+const tempBlobUrls = new Set();
 function resolveLangMeta(code) {
 const raw = String(code || "tr").trim().toLowerCase();
 return languages.find((l) => l.code.toLowerCase() === raw) ||
@@ -587,6 +589,8 @@ try { localStorage.setItem(LANG_KEY, currentLang); } catch {}
 }
 document.documentElement.lang = currentLang;
 document.documentElement.dir = meta.rtl ? "rtl" : "ltr";
+const homeCodeEl = document.getElementById("sudHomeLangCode");
+if (homeCodeEl) homeCodeEl.textContent = meta.code.toUpperCase();
 if (langActuallyChanged) {
 global.dispatchEvent(new CustomEvent("sudeloji:lang-changed", {
 detail: { lang: currentLang, prevLang, meta, userInitiated: Boolean(savePref) },
@@ -933,6 +937,10 @@ renderLangModalItems("");
 modal.classList.add("open");
 }
 function abortActiveAudio() {
+activePrefetchCtrls.forEach((ctrl) => {
+try { ctrl.abort(); } catch {}
+});
+activePrefetchCtrls.clear();
 if (activeAudio) {
 try {
 activeAudio.onended = null;
@@ -943,17 +951,23 @@ activeAudio.load();
 } catch {}
 activeAudio = null;
 }
+tempBlobUrls.forEach((u) => {
+try { URL.revokeObjectURL(u); } catch {}
+});
+tempBlobUrls.clear();
 }
-function playStreamingAudio(streamUrl, vol, seq) {
-const cleanUrl = String(streamUrl || "");
-if (!cleanUrl || (seq !== undefined && seq !== activeSpeechSeq)) return Promise.resolve(false);
-lastSpokenAudioUrl = cleanUrl;
-lastSpokenMode = "dynamic-stream";
+function playRawAudioSrc(srcUrl, displayUrl, vol, seq, revokeAfter = false) {
+const src = String(srcUrl || "");
+if (!src || (seq !== undefined && seq !== activeSpeechSeq)) {
+if (revokeAfter && src) { try { URL.revokeObjectURL(src); } catch {} tempBlobUrls.delete(src); }
+return Promise.resolve(false);
+}
+lastSpokenAudioUrl = String(displayUrl || src);
 return new Promise((resolve) => {
 const a = new Audio();
 a.preload = "none";
 a.volume = Math.max(0.05, Math.min(1, vol));
-a.src = cleanUrl;
+a.src = src;
 activeAudio = a;
 let done = false;
 const fin = (ok) => {
@@ -962,6 +976,10 @@ done = true;
 a.onended = null;
 a.onerror = null;
 if (activeAudio === a) activeAudio = null;
+if (revokeAfter && src) {
+try { URL.revokeObjectURL(src); } catch {}
+tempBlobUrls.delete(src);
+}
 resolve(ok);
 };
 a.onended = () => fin(true);
@@ -973,6 +991,100 @@ return;
 }
 a.play().catch(() => fin(false));
 });
+}
+function playStreamingAudio(streamUrl, vol, seq) {
+lastSpokenMode = "dynamic-stream";
+return playRawAudioSrc(streamUrl, streamUrl, vol, seq, false);
+}
+function splitIntoStreamChunks(text) {
+const clean = String(text || "").replace(/\s+/g, " ").trim();
+if (!clean) return [];
+const rawParts = clean.split(/(?<=[.!?؛。！？])\s+/).map((s) => s.trim()).filter(Boolean);
+const expanded = [];
+rawParts.forEach((part) => {
+if (part.length <= 180) {
+expanded.push(part);
+return;
+}
+const subLimit = expanded.length === 0 ? 130 : 180;
+const words = part.split(/\s+/);
+let buf = "";
+words.forEach((w) => {
+const next = buf ? `${buf} ${w}` : w;
+if (buf && next.length > subLimit) {
+expanded.push(buf);
+buf = w;
+} else {
+buf = next;
+}
+});
+if (buf) expanded.push(buf);
+});
+const merged = [];
+expanded.forEach((seg) => {
+if (merged.length && seg.length < 24 && (merged[merged.length - 1].length + 1 + seg.length) <= 180) {
+merged[merged.length - 1] += " " + seg;
+} else {
+merged.push(seg);
+}
+});
+return merged.length ? merged : [clean];
+}
+async function prefetchStreamBlob(streamUrl, seq) {
+if (!streamUrl || (seq !== undefined && seq !== activeSpeechSeq)) return null;
+const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+if (ctrl) activePrefetchCtrls.add(ctrl);
+try {
+const resp = await fetch(streamUrl, { signal: ctrl ? ctrl.signal : undefined, cache: "no-store" });
+if (!resp.ok || (seq !== undefined && seq !== activeSpeechSeq)) return null;
+const blob = await resp.blob();
+if (!blob || blob.size < 64 || (seq !== undefined && seq !== activeSpeechSeq)) return null;
+const blobUrl = URL.createObjectURL(blob);
+tempBlobUrls.add(blobUrl);
+return { blobUrl, streamUrl };
+} catch {
+return null;
+} finally {
+if (ctrl) activePrefetchCtrls.delete(ctrl);
+}
+}
+async function speakDynamicPipelined(clean, lang, autoTranslate, vol, seq) {
+const chunks = splitIntoStreamChunks(clean.slice(0, 600));
+if (!chunks.length) return false;
+const urls = chunks.map((chunk) => {
+const q = new URLSearchParams({
+text: chunk,
+lang,
+auto_translate: autoTranslate ? "1" : "0",
+});
+return "/api/ai/tts/stream?" + q.toString();
+});
+if (urls.length === 1) {
+lastSpokenMode = "dynamic-stream";
+return await playRawAudioSrc(urls[0], urls[0], vol, seq, false);
+}
+lastSpokenMode = "dynamic-stream-pipelined";
+let nextPromise = prefetchStreamBlob(urls[1], seq);
+const firstOk = await playRawAudioSrc(urls[0], urls[0], vol, seq, false);
+if (!firstOk || seq !== activeSpeechSeq) return firstOk;
+for (let i = 1; i < urls.length; i += 1) {
+if (seq !== activeSpeechSeq) return false;
+const curPromise = nextPromise;
+nextPromise = (i + 1 < urls.length) ? prefetchStreamBlob(urls[i + 1], seq) : null;
+const prefetched = curPromise ? await curPromise : null;
+if (seq !== activeSpeechSeq) {
+if (prefetched && prefetched.blobUrl) {
+try { URL.revokeObjectURL(prefetched.blobUrl); } catch {}
+tempBlobUrls.delete(prefetched.blobUrl);
+}
+return false;
+}
+const playOk = (prefetched && prefetched.blobUrl)
+? await playRawAudioSrc(prefetched.blobUrl, urls[i], vol, seq, true)
+: await playRawAudioSrc(urls[i], urls[i], vol, seq, false);
+if (!playOk || seq !== activeSpeechSeq) return playOk;
+}
+return true;
 }
 async function playAudioUrl(url, vol, seq) {
 const cleanUrl = String(url || "");
@@ -1068,13 +1180,7 @@ if (ok || seq !== activeSpeechSeq) return ok;
 }
 if (!global.__sudStaticApiShimV75) {
 if (seq !== activeSpeechSeq) return false;
-const q = new URLSearchParams({
-text: clean.slice(0, 600),
-lang,
-auto_translate: autoTranslate ? "1" : "0",
-});
-const streamUrl = "/api/ai/tts/stream?" + q.toString();
-const ok = await playStreamingAudio(streamUrl, vol, seq);
+const ok = await speakDynamicPipelined(clean, lang, autoTranslate, vol, seq);
 if (ok || seq !== activeSpeechSeq) return ok;
 }
 const bcp47 = getBcp47(lang);
@@ -1124,6 +1230,8 @@ applyLanguage(currentLang, false);
 } else {
 document.documentElement.lang = "tr";
 document.documentElement.dir = "ltr";
+const hCode = document.getElementById("sudHomeLangCode");
+if (hCode) hCode.textContent = "TR";
 }
 const mountHost = document.getElementById("sudSettingsLangMount");
 if (mountHost) mountSettingsLanguagePanel(mountHost);
