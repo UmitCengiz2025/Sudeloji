@@ -106,6 +106,31 @@ tone: "clinical",
 hue: "cobalt",
 svg: '<path d="M7 9a5 5 0 0 1 10 0c0 4-3 5-3 8h-4c0-3-3-4-3-8z"/><rect x="14" y="13" width="6" height="4" rx="1"/><line x1="10" y1="20" x2="14" y2="20"/>',
 },
+"/cihaz/assr": {
+tone: "clinical",
+hue: "teal",
+svg: '<path d="M3 16l3-8 3 10 3-12 3 11 3-7 3 6"/><circle cx="12" cy="5" r="1.2"/>',
+},
+"/cihaz/rem-fit": {
+tone: "clinical",
+hue: "copper",
+svg: '<path d="M4 17c3-7 7-11 11-11 3 0 5 2 5 5"/><path d="M4 13h16"/><circle cx="15" cy="9" r="1.5"/>',
+},
+"/cihaz/vemp": {
+tone: "clinical",
+hue: "teal",
+svg: '<path d="M2 14h4l3-7 4 11 3-6 2 4h4"/><circle cx="12" cy="5" r="1.5"/>',
+},
+"/cihaz/capd": {
+tone: "clinical",
+hue: "cobalt",
+svg: '<circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/><path d="M12 5v14"/>',
+},
+"/cihaz/ten": {
+tone: "clinical",
+hue: "copper",
+svg: '<path d="M4 17h16"/><path d="M6 17v-5h3v5m3 0V9h3v8m3 0v-7h2v7"/>',
+},
 "/vakalar/liste": {
 tone: "cases",
 hue: "cobalt",

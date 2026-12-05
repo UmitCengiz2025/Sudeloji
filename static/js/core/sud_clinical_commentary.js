@@ -42,6 +42,11 @@ tinnitus: { label: "Tinnitus Eşleştirme & Notch", href: "/cihaz/tinnitus", pre
 vestibular: { label: "Vestibüler Lab (vHIT / VNG)", href: "/cihaz/vestibuler", prev: "Boyun ve oküler mobilite taraması yapılmış olmalıdır.", nextHref: "/cihaz/abr", nextLabel: "ABR / BERA" },
 sisi: { label: "SISI · Tone Decay · ABLB Bataryası", href: "/cihaz/sisi", prev: "AC40 eşiklerinin en az 20 dB üstü sunum gerektirir.", nextHref: "/cihaz/abr", nextLabel: "ABR / BERA" },
 hit: { label: "HIT Test Kutusu (IEC 60118)", href: "/cihaz/hit", prev: "2 cc coupler kalibrasyonu doğrulanmış olmalıdır.", nextHref: "/cihaz/ling6", nextLabel: "Ling 6 Doğrulama" },
+assr: { label: "ASSR Çoklu-Frekans Analizi", href: "/cihaz/assr", prev: "Timpanometri (Tip A) ve elektrot empedansı ≤ 5 kΩ doğrulanmalıdır.", nextHref: "/cihaz/abr", nextLabel: "ABR / BERA" },
+rem_fit: { label: "REM-FIT Gerçek Kulak Ölçümü", href: "/cihaz/rem-fit", prev: "Otoskopi temizliği, AC40 eşikleri ve HIT kutu doğrulaması yapılmış olmalıdır.", nextHref: "/cihaz/ling6", nextLabel: "Ling 6 Doğrulama" },
+vemp: { label: "cVEMP · oVEMP & ECochG", href: "/cihaz/vemp", prev: "İletim tipi patoloji (A-B gap) ve EMG elektrot yerleşimi kontrol edilmelidir.", nextHref: "/cihaz/vestibuler", nextLabel: "Vestibüler Lab" },
+capd: { label: "CAPD Merkezi İşitsel Batarya", href: "/cihaz/capd", prev: "Periferik AC40 saf ses eşikleri ve WRS normal simetride olmalıdır.", nextHref: "/gelisim", nextLabel: "Gelişim Raporu" },
+ten: { label: "TEN (HL) Koklear Ölü Bölge", href: "/cihaz/ten", prev: "AC40 hava yolu eşikleri yüksek frekanslı kayıp bölgesinde ölçülmüş olmalıdır.", nextHref: "/cihaz/rem-fit", nextLabel: "REM-FIT Uygulama" },
 };
 function escHtml(v) {
 return String(v ?? "")
@@ -78,7 +83,7 @@ if (activeTab && DEVICE_NAV[activeTab]) return activeTab;
 const p = (global.location.pathname || "").replace(/\/+$/, "");
 if (p.startsWith("/cihaz/")) {
 const s = p.split("/")[2] || "";
-const m = { timpanometri: "tymp", konusma: "speech", vokoder: "vocoder", vestibuler: "vestibular" };
+const m = { timpanometri: "tymp", konusma: "speech", vokoder: "vocoder", vestibuler: "vestibular", "rem-fit": "rem_fit" };
 const k = m[s] || s;
 if (DEVICE_NAV[k]) return k;
 }
@@ -128,6 +133,27 @@ metrics["IEC Durumu"] = qTxt("#hitKpiStatus") || "—";
 metrics["HFA-OSPL90"] = qTxt("#hitKpiOspl") || "—";
 metrics["HFA-FOG"] = qTxt("#hitKpiFog") || "—";
 metrics["EIN Gürültü"] = qTxt("#hitKpiEin") || "—";
+} else if (key === "assr") {
+metrics["Ort. eHL"] = qTxt("#assrKpiEhl") || "—";
+metrics["Faz Tutarlılığı"] = qTxt("#assrKpiCoh") || "—";
+metrics["Durum"] = qTxt("#assrKpiStatus") || "—";
+} else if (key === "rem_fit") {
+metrics["Hedef Uyumu"] = qTxt("#remfKpiMatch") || "—";
+metrics["Ort. Sapma"] = qTxt("#remfKpiErr") || "—";
+metrics["REUG Tepe"] = qTxt("#remfKpiReug") || "—";
+} else if (key === "vemp") {
+metrics["P13 / N23"] = qTxt("#vempKpiLat") || "—";
+metrics["IAR Asimetri"] = qTxt("#vempKpiIar") || "—";
+metrics["ECochG SP/AP"] = qTxt("#vempKpiSpAp") || "—";
+} else if (key === "capd") {
+metrics["GIN Eşiği"] = qTxt("#capdKpiGin") || "—";
+metrics["FPT Patern"] = qTxt("#capdKpiFpt") || "—";
+metrics["DDT Sağ/Sol"] = qTxt("#capdKpiDdt") || "—";
+metrics["REA"] = qTxt("#capdKpiRea") || "—";
+} else if (key === "ten") {
+metrics["TEN Seviyesi"] = qTxt("#tenKpiLvl") || "—";
+metrics["Ölü Bölge"] = qTxt("#tenKpiDead") || "—";
+metrics["Sonuç"] = qTxt("#tenKpiRes") || "—";
 } else if (key === "ling6") {
 metrics["Doğrulama"] = qTxt("#k2LingScore") || "0 / 6";
 metrics["Özet"] = qTxt("#sudLing6SummaryV45") || "";

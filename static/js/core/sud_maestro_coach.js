@@ -182,6 +182,26 @@ oda: [
 { label: "2 cc Coupler Giriş Seviyesi", action: "OSPL90, RTG ve FOG eğrilerini karşılaştırıp elektroakustik tarama başlatın.", why: "İşitme cihazının maksimum çıkışı IEC 60118-7 sınırında kalmalıdır." },
 { label: "THD & EIN Kontrolü", action: "Alt tablodaki EIN ≤ 26 dB ve THD ≤ %3 değerlerinin 'GEÇTİ' olduğunu doğrulayın.", why: "Yüksek THD hoparlör arızasını veya filtre tıkanıklığını gösterir." },
 ],
+"k2:assr": [
+{ label: "Çoklu-Frekans Taşıyıcılar", action: "500, 1000, 2000 ve 4000 Hz AM/FM taşıyıcılarını aktif edip faz-kilitli (PC) tarama başlatın.", why: "Pediatrik ve uyuyan hastalarda frekansa özgü tahmini davranışsal eşikler elde edilir." },
+{ label: "Düzeltme & Odyogram Aktarımı", action: "Ölçüm tamamlanınca tahmini eHL (estimated HL) tablosunu ve AC40 referans farkını doğrulayın.", why: "Frekansa göre değişen ABR→eHL düzeltme faktörleri aşırı amplifikasyonu önler." },
+],
+"k2:rem_fit": [
+{ label: "REUG & Prob Yerleşimi", action: "Kulak zarına ~5 mm mesafede (28–31 mm) açık kulak kazancını (REUG) ölçüp NAL-NL2 hedefini seçin.", why: "Yanlış prob derinliği 4–6 kHz'de yapay çökme üreterek yanlış kazanç ayarına yol açar." },
+{ label: "REAR / REIG Doğrulama", action: "50, 65 ve 80 dB ISTS konuşma girişlerinde REAR eğrisini ±5 dB NAL-NL2 koridoruna oturtun.", why: "Gerçek kulak kazancı üreticinin ilk-uygulama tahmininden belirgin şekilde sapabilir." },
+],
+"k2:vemp": [
+{ label: "cVEMP vs. oVEMP & EMG", action: "500 Hz tone-burst uyaranda SCM kas EMG normalizasyonunu kontrol edin; oVEMP için yukarı bakışı sabitleyin.", why: "Asimetri oranı > %35 sakküler (cVEMP) veya utriküler (oVEMP) vestibüler zayıflığı düşündürür." },
+{ label: "ECochG SP/AP Oranı", action: "90 dB nHL klik uyaranda SP/AP genlik oranını ölçün (normal < 0.35–0.40).", why: "Artmış SP/AP oranı endolenfatik hidrops / Ménière hastalığını destekler." },
+],
+"k2:capd": [
+{ label: "Dikotik Rakamlar & REA", action: "İki kulaktan eşzamanlı sunulan çift rakam testinde sağ/sol kulak yüzdelerini ve kulak asimetrisini hesaplayın.", why: "Klasik periferik odyogram normal olsa bile işitsel ayırma/bütünleme bozukluğu saptanabilir." },
+{ label: "FPT & GDT Zamansal Tarama", action: "Frekans Örüntü (FPT) ve Boşluk Algısı (GDT ≤ 8 ms) alt testlerini tamamlayın.", why: "Mülazeme, korpus kallozum aktarımı ve zamansal çözünürlük merkezi işlemleme profilini belirler." },
+],
+"k2:ten": [
+{ label: "TEN (HL) Seviye Seçimi", action: "Test frekansındaki mutlak eşikten ~10 dB daha yüksek TEN gürültü seviyesi seçin (ör. eşik +10 dB).", why: "Çok düşük TEN gürültüsü maskelemeyi yetersiz bırakır; gereksiz yüksek seviye rahatsızlık verir." },
+{ label: "Ölü Bölge Kriteri", action: "Maskeli eşiğin hem TEN seviyesinden ≥10 dB yüksek hem de mutlak eşikten ≥10 dB sapma gösterdiğini doğrulayın.", why: "İç tüy hücresi (IHC) ölü bölgesinde aşırı kazanç konuşma netliğini bozabilir (dead-region yönetimi)." },
+],
 control: [
 { label: "Yaş, Kategori & Kartlar", action: "Oyun & Dünya bölümünden ses kategorisi seçin; yetişkin veya çocuk modunda rahatça uygulayın.", why: "Görsel karmaşa olmadan saf işitsel ayırt etmeye odaklanılır." },
 { label: "Yeni Ses Çal", action: "'Yeni Ses Çal' butonuna basın; ses bitince doğru kart seçilmesini bekleyin.", why: "Tepki süresi ve konfüzyon matrisi Gelişim ekranına kaydedilir." },

@@ -40,6 +40,7 @@ const DEVICE_CYCLE = [
 "/cihaz/ac40", "/cihaz/konusma", "/cihaz/ling6", "/cihaz/vokoder", "/cihaz/rt60",
 "/cihaz/hood", "/cihaz/rgdt", "/cihaz/snr", "/cihaz/tinnitus", "/cihaz/timpanometri",
 "/cihaz/oae", "/cihaz/abr", "/cihaz/vestibuler", "/cihaz/sisi", "/cihaz/hit",
+"/cihaz/assr", "/cihaz/rem-fit", "/cihaz/vemp", "/cihaz/capd", "/cihaz/ten",
 ];
 const VIEW_CYCLE = ["setup", "control", "media", "k2", "k3", "k4", "report", "k6"];
 const HAMBURGER_SVG = '<svg viewBox="0 0 24 24" stroke-width="1.35"><line x1="4" y1="6.5" x2="20" y2="6.5"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17.5" x2="20" y2="17.5"/></svg>';
@@ -84,6 +85,11 @@ const MAESTRO_HINTS = {
 "k2:vestibular":"Vestibüler Lab (vHIT / VNG): Baş savurma VOR kazancını, covert/overt catch-up sakkadları ve VNG nistagmus SPV hızını inceleyin.",
 "k2:sisi":      "Ayırıcı Batarya (SISI · Tone Decay · ABLB): Koklear rekrütman ile retrokoklear sinir adaptasyonunu eşik üstü testlerle ayırt edin.",
 "k2:hit":       "HIT İşitme Cihazı Test Kutusu (IEC 60118-7): 2 cc coupler üzerinde OSPL90, FOG, EIN ve THD elektroakustik toleranslarını test edin.",
+"k2:assr":      "ASSR Çoklu-Frekans Eşik Analizi: 500–4000 Hz AM/FM faz-kilitli taşıyıcılarla nesnel tahmini odyogram (dB eHL) elde edin.",
+"k2:rem_fit":   "REM-FIT Gerçek Kulak Ölçümü: Prob mikrofonla REUG/REAR kaydedin ve 50/65/80 dB ISTS çıkışını NAL-NL2 hedefine ±5 dB içinde eşleyin.",
+"k2:vemp":      "cVEMP · oVEMP & ECochG: SCM EMG tonusunu 50–150 µV tutarak P13/N23 asimetrisi ile SP/AP endolenfatik hidrops oranını analiz edin.",
+"k2:capd":      "CAPD Merkezi İşlemleme: GIN boşluk algısı, Frekans Örüntü (FPT) ve Dikotik Rakam (DDT) testleriyle santral işitsel işlemlemeyi değerlendirin.",
+"k2:ten":       "TEN (HL) Ölü Bölge Testi: Moore kriterine göre TEN gürültü seviyesinden ≥10 dB sapan eşiklerde koklear ölü bölgeyi doğrulayın.",
 "k3":           "K3 Optik Gözlem & VRA: Kamera akışı yalnızca bellekte işlenir (0 kayıt / KVKK); baş yönelimi algılandığında görsel ödül tetiklenir.",
 "k4":           "K4 Pasif Akustik Mercek (REM): 41A/41B Helmholtz parametreleriyle NAL-NL2 veya DSL v5 ±5 dB hedef koridor uyumunu optimize edin.",
 "report":       "K5 Akademik Analiz & BEP: Oturum özetini, konfüzyon matrisini ve SPSS uyumlu CSV çıktısını tek tıkla oluşturun.",
@@ -1158,6 +1164,31 @@ const st = (document.getElementById("hitKpiStatus")?.textContent || "GEÇTİ").t
 const ospl = (document.getElementById("hitKpiOspl")?.textContent || "115.7 dB").trim();
 big = `${st} · ${ospl}`;
 sub = `FOG ${(document.getElementById("hitKpiFog")?.textContent || "46.7 dB").trim()} · 2cc`;
+} else if (subId === "assr") {
+const ehl = (document.getElementById("assrKpiEhl")?.textContent || "17.5 dB").trim();
+const coh = (document.getElementById("assrKpiCoh")?.textContent || "0.89").trim();
+big = `${ehl} · PC ${coh}`;
+sub = `ASSR · ${(document.getElementById("assrKpiStatus")?.textContent || "ANLAMLI").trim()}`;
+} else if (subId === "rem_fit") {
+const m = (document.getElementById("remfKpiMatch")?.textContent || "%100").trim();
+const err = (document.getElementById("remfKpiErr")?.textContent || "1.6 dB").trim();
+big = `${m} · ±${err}`;
+sub = `REM · ${(document.getElementById("remfKpiIn")?.textContent || "65 SPL").trim()}`;
+} else if (subId === "vemp") {
+const lat = (document.getElementById("vempKpiLat")?.textContent || "13.4 / 22.8").trim();
+const sp = (document.getElementById("vempKpiSpAp")?.textContent || "0.24").trim();
+big = `P13/N23 · SP/AP ${sp}`;
+sub = `${lat} ms · IAR ${(document.getElementById("vempKpiIar")?.textContent || "%12").trim()}`;
+} else if (subId === "capd") {
+const gin = (document.getElementById("capdKpiGin")?.textContent || "6 ms").trim();
+const ddt = (document.getElementById("capdKpiDdt")?.textContent || "92 / 86").trim();
+big = `GIN ${gin} · DDT ${ddt}`;
+sub = `FPT ${(document.getElementById("capdKpiFpt")?.textContent || "%80").trim()} · REA ${(document.getElementById("capdKpiRea")?.textContent || "+%6").trim()}`;
+} else if (subId === "ten") {
+const res = (document.getElementById("tenKpiRes")?.textContent || "NEGATİF").trim();
+const dead = (document.getElementById("tenKpiDead")?.textContent || "0 Bant").trim();
+big = `${res} · ${dead}`;
+sub = `TEN ${(document.getElementById("tenKpiLvl")?.textContent || "60 dB").trim()}`;
 } else if (subId === "rt60") {
 big = (document.getElementById("k2RtLbl")?.textContent || "0.65 sn").trim();
 sub = "Oda Yankılanma & SPL";
@@ -1568,8 +1599,9 @@ const curLangCode = (global.SudI18n?.getLang?.() || localStorage.getItem("sudelo
 const ACOUSTIC_SPL_PATHS = new Set([
 "/cihaz/ac40", "/cihaz/konusma", "/cihaz/ling6", "/cihaz/vokoder", "/cihaz/rt60",
 "/cihaz/hood", "/cihaz/rgdt", "/cihaz/snr", "/cihaz/tinnitus", "/cihaz/timpanometri",
-"/cihaz/oae", "/cihaz/sisi", "/cihaz/hit", "/kalibrasyon", "/kalibrasyon/ortam",
-"/oda", "/konsol",
+"/cihaz/oae", "/cihaz/sisi", "/cihaz/hit",
+"/cihaz/assr", "/cihaz/rem-fit", "/cihaz/vemp", "/cihaz/capd", "/cihaz/ten",
+"/kalibrasyon", "/kalibrasyon/ortam", "/oda", "/konsol",
 ]);
 const showSplWidget = ACOUSTIC_SPL_PATHS.has(pNow);
 const splHtml = showSplWidget ? `
@@ -2057,13 +2089,13 @@ showToast("Sensör & İzin Merkezi yükleniyor...");
 if (!document.querySelector('link[href*="sud_mobile_responsive.css"]')) {
 const ml = document.createElement("link");
 ml.rel = "stylesheet";
-ml.href = "/static/css/sud_mobile_responsive.css?v=v112";
+ml.href = "/static/css/sud_mobile_responsive.css?v=v114";
 document.head.appendChild(ml);
 }
 if (!document.querySelector('link[href*="sud_medical_v3.css"]')) {
 const v3 = document.createElement("link");
 v3.rel = "stylesheet";
-v3.href = "/static/css/sud_medical_v3.css?v=v112";
+v3.href = "/static/css/sud_medical_v3.css?v=v114";
 document.head.appendChild(v3);
 }
 if (!document.querySelector('link[href*="sud_card_engrave.css"]')) {
@@ -2076,13 +2108,13 @@ if (global.SudCardEngrave && typeof global.SudCardEngrave.mountPageSymbol === "f
 global.SudCardEngrave.mountPageSymbol();
 } else if (!document.querySelector('script[src*="sud_card_engrave.js"]')) {
 const ceJs = document.createElement("script");
-ceJs.src = "/static/js/core/sud_card_engrave.js?v=v112";
+ceJs.src = "/static/js/core/sud_card_engrave.js?v=v114";
 ceJs.onload = () => global.SudCardEngrave?.mountPageSymbol?.();
 document.head.appendChild(ceJs);
 }
 if (!global.SudClinicalCommentary && !document.querySelector('script[src*="sud_clinical_commentary.js"]')) {
 const ccJs = document.createElement("script");
-ccJs.src = "/static/js/core/sud_clinical_commentary.js?v=v112";
+ccJs.src = "/static/js/core/sud_clinical_commentary.js?v=v114";
 document.head.appendChild(ccJs);
 }
 const DEVICE_HARDWARE_SPEC = {
@@ -2101,6 +2133,11 @@ const DEVICE_HARDWARE_SPEC = {
 "/cihaz/vestibuler":   { probe: true,  multi: true,  text: "Sadece kulaklık yetmez: vHIT İvmeölçer Gözlüğü, VNG Kamera & Kalorik Su/Hava Ünitesi" },
 "/cihaz/sisi":         { probe: false, multi: true,  text: "Gerekli Donanım: Tek/Çift Kulaklık + Opsiyonel B71 Kemik Vibratörü" },
 "/cihaz/hit":          { probe: true,  multi: true,  text: "Sadece kulaklık yetmez: IEC 60118 Akustik Test Kutusu + 2 cc Coupler + Ölçüm Mikrofonu" },
+"/cihaz/assr":         { probe: true,  multi: true,  text: "Sadece kulaklık yetmez: Çoklu-Frekans ASSR EEG Elektrotları + ER-3A İnsert Kulaklık" },
+"/cihaz/rem-fit":      { probe: true,  multi: true,  text: "Sadece kulaklık yetmez: Gerçek Kulak Prob Mikrofon Tüpü + Referans Mikrofon + ISTS Hoparlör" },
+"/cihaz/vemp":         { probe: true,  multi: true,  text: "Sadece kulaklık yetmez: SCM/Oküler Yüzey EMG Elektrotları + İnsert Prob / ECochG TM Elektrot" },
+"/cihaz/capd":         { probe: false, multi: true,  text: "Gerekli Donanım: İki Kanallı Dikotik Kalibre Kulaklık + Hastaya Özgü Yanıt Mikrofonu" },
+"/cihaz/ten":          { probe: false, multi: false, text: "Gerekli Donanım: TDH-39 / HDA-200 Kalibre Hava Yolu Kulaklık + Hasta Yanıt Butonu" },
 };
 const HW_PROBE_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l2-5 4 10 2-5h4"/><circle cx="19" cy="12" r="2"/></svg>';
 function mountDeviceHardwareStrip() {
@@ -2127,7 +2164,7 @@ global.setTimeout(() => { clearAllEdgeTabsAndCues(); mountDeviceHardwareStrip();
 global.addEventListener("sudeloji:k2-tab", () => global.setTimeout(() => { clearAllEdgeTabsAndCues(); mountDeviceHardwareStrip(); }, 60));
 if (!global.SudI18n && !document.querySelector('script[src*="sud_i18n_online.js"]')) {
 const is = document.createElement("script");
-is.src = "/static/js/core/sud_i18n_online.js?v=v112";
+is.src = "/static/js/core/sud_i18n_online.js?v=v114";
 document.head.appendChild(is);
 }
 if (!global.SudOpakModal && !document.querySelector('script[src*="sud_opak_modal.js"]')) {

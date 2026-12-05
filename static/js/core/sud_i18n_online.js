@@ -131,6 +131,7 @@ localCache = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}") || {};
 localCache = {};
 }
 const origTextMap = new WeakMap();
+const appliedTextMap = new WeakMap();
 const origAttrMap = new WeakMap();
 const loadedPacks = {};
 const packPromises = {};
@@ -370,9 +371,14 @@ detail: { code: c, version: ver, stringsCount, totalFiles: total, okAudio },
 return { ok: true, code: c, version: ver, stringsCount, totalFiles: total, okAudio };
 }
 function lookupTranslation(code, text) {
+const raw = String(text || "");
+const norm = raw.replace(/\s+/g, " ").trim();
 const pk = loadedPacks[code];
-if (pk && pk.strings && pk.strings[text]) return pk.strings[text];
-return localCache[`${code}::${text}`] || "";
+if (pk && pk.strings) {
+if (pk.strings[raw]) return pk.strings[raw];
+if (norm && pk.strings[norm]) return pk.strings[norm];
+}
+return localCache[`${code}::${raw}`] || (norm ? localCache[`${code}::${norm}`] : "") || "";
 }
 function saveLocalCache() {
 try {
@@ -554,7 +560,12 @@ return NodeFilter.FILTER_ACCEPT;
 });
 let n;
 while ((n = walker.nextNode())) {
-if (!origTextMap.has(n)) origTextMap.set(n, n.nodeValue);
+if (!origTextMap.has(n)) {
+origTextMap.set(n, n.nodeValue);
+} else if (appliedTextMap.has(n) && n.nodeValue !== appliedTextMap.get(n)) {
+origTextMap.set(n, n.nodeValue);
+appliedTextMap.delete(n);
+}
 const origRaw = origTextMap.get(n);
 const origTrim = origRaw.trim();
 if (!shouldSkipText(origTrim)) {
@@ -579,6 +590,49 @@ items.push({ kind: "attr", el, attr, trimmed: origVal });
 });
 return items;
 }
+function applyLanguageSync(langCode) {
+const meta = resolveLangMeta(langCode || currentLang || "tr");
+const c = meta.code;
+const items = collectTranslatables();
+if (!items.length) return { unique: [], missingItems: [], itemsCount: 0 };
+if (c === "tr") {
+items.forEach((it) => {
+if (it.kind === "text") {
+it.node.nodeValue = it.raw;
+appliedTextMap.delete(it.node);
+} else {
+it.el.setAttribute(it.attr, it.trimmed);
+}
+});
+return { unique: [], missingItems: [], itemsCount: items.length };
+}
+if (!loadedPacks[c]) restoreSyncSnapshot(c);
+const unique = [];
+const seen = new Set();
+const missingItems = [];
+items.forEach((it) => {
+const tr = lookupTranslation(c, it.trimmed);
+if (tr) {
+if (it.kind === "text") {
+const lead = (it.raw.match(/^\s*/) || [""])[0];
+const trail = (it.raw.match(/\s*$/) || [""])[0];
+const nextVal = `${lead}${tr}${trail}`;
+it.node.nodeValue = nextVal;
+appliedTextMap.set(it.node, nextVal);
+} else {
+it.el.setAttribute(it.attr, tr);
+}
+} else {
+missingItems.push(it);
+const ak = `${c}::${it.trimmed}`;
+if (!attemptedKeys.has(ak) && !seen.has(it.trimmed)) {
+seen.add(it.trimmed);
+unique.push(it.trimmed);
+}
+}
+});
+return { unique, missingItems, itemsCount: items.length };
+}
 async function applyLanguage(langCode, savePref = true) {
 const prevLang = currentLang;
 const meta = resolveLangMeta(langCode || "tr");
@@ -596,15 +650,8 @@ global.dispatchEvent(new CustomEvent("sudeloji:lang-changed", {
 detail: { lang: currentLang, prevLang, meta, userInitiated: Boolean(savePref) },
 }));
 }
-const items = collectTranslatables();
-if (!items.length) return;
-if (currentLang === "tr") {
-items.forEach((it) => {
-if (it.kind === "text") it.node.nodeValue = it.raw;
-else it.el.setAttribute(it.attr, it.trimmed);
-});
-return;
-}
+const syncPre = applyLanguageSync(currentLang);
+if (!syncPre.itemsCount || currentLang === "tr") return;
 if (translating) {
 pendingRetranslate = true;
 return;
@@ -614,31 +661,10 @@ try {
 const pack = await loadLanguagePack(currentLang);
 pack.strings = pack.strings || {};
 saveActiveSnapshot(currentLang, pack);
-const unique = [];
-const seen = new Set();
-const missingItems = [];
-items.forEach((it) => {
-const tr = lookupTranslation(currentLang, it.trimmed);
-if (tr) {
-if (it.kind === "text") {
-const lead = (it.raw.match(/^\s*/) || [""])[0];
-const trail = (it.raw.match(/\s*$/) || [""])[0];
-it.node.nodeValue = `${lead}${tr}${trail}`;
-} else {
-it.el.setAttribute(it.attr, tr);
-}
-} else {
-missingItems.push(it);
-const ak = `${currentLang}::${it.trimmed}`;
-if (!attemptedKeys.has(ak) && !seen.has(it.trimmed)) {
-seen.add(it.trimmed);
-unique.push(it.trimmed);
-}
-}
-});
-const packReady = isPackDownloaded(currentLang) || Object.keys(pack.strings).length >= 500;
+const pass = applyLanguageSync(currentLang);
+const unique = pass.unique;
 let packUpdated = false;
-if (!packReady && unique.length && Date.now() >= batchCooldownUntil) {
+if (unique.length && Date.now() >= batchCooldownUntil) {
 for (let i = 0; i < unique.length; i += 80) {
 if (Date.now() < batchCooldownUntil) break;
 const chunk = unique.slice(i, i + 80);
@@ -683,24 +709,15 @@ if (tid) global.clearTimeout(tid);
 }
 }
 if (packUpdated) {
-savePackToCacheStorage(currentLang, pack);
-missingItems.forEach((it) => {
-const tr = lookupTranslation(currentLang, it.trimmed);
-if (!tr) return;
-if (it.kind === "text") {
-const lead = (it.raw.match(/^\s*/) || [""])[0];
-const trail = (it.raw.match(/\s*$/) || [""])[0];
-it.node.nodeValue = `${lead}${tr}${trail}`;
-} else {
-it.el.setAttribute(it.attr, tr);
-}
-});
+saveActiveSnapshot(currentLang, pack);
+await savePackToCacheStorage(currentLang, pack);
+applyLanguageSync(currentLang);
 }
 } finally {
 translating = false;
 if (pendingRetranslate) {
 pendingRetranslate = false;
-global.setTimeout(() => applyLanguage(currentLang, false), 60);
+global.setTimeout(() => applyLanguage(currentLang, false), 40);
 }
 }
 }
@@ -1251,24 +1268,40 @@ applyLanguage(currentLang, false);
 }
 });
 if (typeof MutationObserver === "function" && document.body) {
+let mutRaf = 0;
 const obs = new MutationObserver((mutations) => {
-if (currentLang === "tr" || translating) return;
+if (currentLang === "tr") return;
 const hasRelevant = mutations.some((m) => {
 const t = m.target;
 if (!t || (t.closest && (t.closest("#sudTopWaveBar") || t.closest("#sudLangDlBarWrap") || t.closest(".osc-canvas")))) return false;
 return true;
 });
 if (!hasRelevant) return;
+if (!mutRaf) {
+const sched = typeof global.requestAnimationFrame === "function" ? global.requestAnimationFrame : (fn) => global.setTimeout(fn, 16);
+mutRaf = sched(() => {
+mutRaf = 0;
+const res = applyLanguageSync(currentLang);
+if (!translating && res.unique.length) {
 global.clearTimeout(mutTimer);
-mutTimer = global.setTimeout(() => applyLanguage(currentLang, false), 320);
+mutTimer = global.setTimeout(() => applyLanguage(currentLang, false), 120);
+}
+});
+}
 });
 obs.observe(document.body, { childList: true, subtree: true });
 }
+const triggerImmediateSync = () => {
+if (currentLang === "tr") return;
+const res = applyLanguageSync(currentLang);
+if (res.unique.length) applyLanguage(currentLang, false);
+};
 global.addEventListener("offline", () => updateOfflineLock(false));
 global.addEventListener("online", () => checkOnline(true));
-global.addEventListener("sudeloji:view-changed", () => {
-if (currentLang !== "tr") global.setTimeout(() => applyLanguage(currentLang, false), 60);
-});
+global.addEventListener("sudeloji:view-changed", triggerImmediateSync);
+global.addEventListener("sudeloji:k2-tab", triggerImmediateSync);
+global.addEventListener("pageshow", triggerImmediateSync);
+global.addEventListener("load", triggerImmediateSync);
 document.addEventListener("visibilitychange", () => {
 if (document.visibilityState === "visible") checkOnline(false);
 });
@@ -1286,6 +1319,12 @@ mountSettingsLanguagePanel,
 isOnline: () => isOnlineState,
 checkOnline,
 applyLanguage,
+applyNow: () => {
+if (currentLang !== "tr") {
+const res = applyLanguageSync(currentLang);
+if (res.unique.length) applyLanguage(currentLang, false);
+}
+},
 setLang: (code) => downloadLanguagePack(code, { force: false }),
 setSourceText,
 openLanguageModal,

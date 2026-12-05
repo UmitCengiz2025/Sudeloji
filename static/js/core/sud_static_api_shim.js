@@ -643,7 +643,7 @@ reply = `OAE Otoakustik Emisyon (Akustik Prob): Dış ve orta kulak normal (Tip 
 reply = `ABR / BERA (EEG Elektrot + ER-3A Prob): Klik uyaranlı 80→10 dB nHL şelale izinde I, III ve V. dalga mutlak latansları ile I–III, III–V ve I–V interpeak aralıkları analiz edilir. 4.0 ms üzerinde I–V uzaması retrokoklear inceleme gerektirir.`;
 } else if (/vestib|vhit|vng|vor|kalorik|sakkad/.test(scope)) {
 reply = `Vestibüler Lab (vHIT Gözlük + VNG + Kalorik): Normal VOR kazancı ~0.80–1.20 arasındadır; düşük kazanç ile gizli/açık yakalama sakkadları periferik vestibülopatiyi işaret eder. Kalorik asimetride %25 üzeri kanal parezisi klinik olarak anlamlıdır.`;
-} else if (/ling6|vokoder|rt60|rgdt|snr|tinnitus|sisi|hit|coupler/.test(scope)) {
+} else if (/ling6|vokoder|rt60|rgdt|snr|tinnitus|sisi|hit|coupler|assr|rem-fit|rem_fit|nal-nl2|vemp|ecochg|capd|dikotik|ten\b|dead/.test(scope)) {
 reply = `${title} klinik ölçüm rehberi: Önce vakanın aktif kalibrasyon/referans durumunu ve gereken dönüştürücü donanımı (prob, mikrofon, coupler veya serbest saha hoparlörü) doğrulayın; ardından paneldeki uyaran parametrelerini uygulayıp ölçüm yorumunu vaka dosyasına kaydedin.`;
 } else if (/kalibr|spl|kvkk|rapor|yedek|video/.test(q)) {
 reply = `Tüm hasta verileri, klinik notlar, ses ve video kayıtları KVKK gereği yalnızca yerel tarayıcı ve cihaz belleğinde saklanır. Rapor & İnceleme penceresinden yazdırabilir veya lisans sahibi sorumluluğunda dışarı yedekleyebilirsiniz; gerçek dB HL doğruluğu için Kalibrasyon ekranından kulaklık/prob ofsetini ayarlayın.`;
