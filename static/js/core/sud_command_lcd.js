@@ -54,7 +54,7 @@ const AUTH_SVG = '<svg viewBox="0 0 24 24" stroke-width="1.35"><path d="M9 20H5a
 const HELP_SVG = '<svg viewBox="0 0 24 24" stroke-width="1.35"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.1-2.4 3.4"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>';
 const AI_NODE_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4.5" width="15" height="15" rx="3"/><circle cx="12" cy="12" r="2.5"/><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/></svg>';
 const MAESTRO_HINTS = {
-"/":            "Ana Vitrin: 12 klinik modüle tek tıkla geçebilir, üst kenardan aşağı kaydırarak Komut Panelini veya ortadan sağa/sola kaydırarak diğer sayfaları açabilirsiniz.",
+"/":            "Ana Vitrin: 12 ana platform bölümüne (20 klinik cihaz dahil) tek tıkla geçebilir, üst kenardan aşağı kaydırarak Komut Panelini veya ortadan sağa/sola kaydırarak diğer sayfaları açabilirsiniz.",
 "/cihaz":       "Klinik Cihazlar: Her klinik simülatör kendi sade sayfasında açılır; çalışmak istediğiniz cihazı seçin.",
 "/profil":      "Akademik Profil: Portreye tıklayarak tam boyut inceleyebilir, Ayarlar sayfasından öğrenci/mezun ünvanını güncelleyebilirsiniz.",
 "/ayarlar":     "Site & Cihaz Ayarları: Tema, çocuk seslendirme (TTS), kamera/mikrofon izinleri ve KVKK yerel yedeği tüm modüllerle anlık eşitlenir.",
@@ -63,7 +63,7 @@ const MAESTRO_HINTS = {
 "/frekanslar":  "11 Frekans Matrisi: 125–8000 Hz aralığında Sağ/Sol RETSPL ofsetlerini dengeleyip kaydederek AC40 ve K1 çıkışına yansıtın.",
 "/gelisim":     "Vaka Gelişim Takibi: K1 oyun doğruluk/tepki eğrisini ve LittlEARS, IT-MAIS, PEACH pediatrik ölçeklerini boylamsal olarak izleyin.",
 "/akademi":     "Akademi Modu: Öğrenci QR kodlarını okutarak yerel öğrenci arşivinize ekleyin, pratik skorlarını ve OSCE sınavlarını değerlendirin.",
-"/tanitim":     "Sudeloji Platform Tanıtımı: 9 medikal cihaz simülatörü, K1 3B Hologram Stüdyo, Akademisyen OSCE Modu ve %100 Yerel KVKK mimarisini keşfedin.",
+"/tanitim":     "Sudeloji Platform Tanıtımı: 20 klinik odyoloji cihaz simülatörü, K1 3B Hologram Stüdyo, Akademisyen OSCE Modu ve %100 Yerel KVKK mimarisini keşfedin.",
 "/lisans":      "Lisans & Fiyatlandırma: Değer bazlı klinik ve üniversite (yıllık 50 öğrenci) lisans paketleri; yalnızca HES sunucuda, tüm vaka verisi yerel cihazda tutulur.",
 "/yorumlar":    "Herkese Açık Yorumlar: Akademisyen, odyolog ve öğrenci görüşleri ünvan/kurum/şehir bilgisi ve HES + zaman damgalı açık rıza onayıyla kalıcı olarak yayınlanır.",
 "/yasal":       "Yasal & KVKK Merkezi: Medikal/tıbbi cihaz feragatnamesi, sıfır-sunucu yerel KVKK politikası, mesafeli satış ve fikri mülkiyet hakları.",
@@ -1072,15 +1072,15 @@ document.body.dataset.ownerNo ||
 ).trim();
 if (!isKonsol) {
 const map = {
-"/":            { code: "SUD-VTR", name: "Akademik & Klinik Vitrin", big: "12 ÜNİTE", sub: "3B Konsol Hazır" },
-"/cihaz":       { code: "SUD-K2",  name: "Klinik Cihazlar Merkezi", big: "9 CİHAZ", sub: "Tek-Konu Seçimi" },
+"/":            { code: "SUD-VTR", name: "Akademik & Klinik Vitrin", big: "12 BÖLÜM", sub: "20 Cihaz · 3B Konsol" },
+"/cihaz":       { code: "SUD-K2",  name: "Klinik Cihazlar Merkezi", big: "20 CİHAZ", sub: "5 Klinik Batarya" },
 "/profil":      { code: "SUD-PRO", name: "Öğrenci & Odyolog Profili", big: document.body.dataset.ownerNo || "22395057", sub: document.body.dataset.ownerName || "Ody. Öğr. Sude CENĞİZ" },
 "/ayarlar":     { code: "SUD-SET", name: "Merkezi Site & Cihaz Ayarları", big: (document.documentElement.getAttribute("data-theme") || "PANEL").toUpperCase(), sub: calOk ? "Kalibreli" : "Yerel Mod" },
 "/kalibrasyon": { code: "SUD-CAL", name: "Kablosuz Kalibrasyon Merkezi", big: calOk ? "KALİBRELİ" : "REFERANS", sub: "SPL · SLM · AC40" },
 "/frekanslar":  { code: "SUD-FRQ", name: "11 Frekans Ofset Matrisi", big: "125–8000 Hz", sub: "Sağ / Sol RETSPL" },
 "/gelisim":     { code: "SUD-DEV", name: "Vaka Gelişim & Pediatrik Ölçekler", big: document.getElementById("kAcc")?.textContent || "BOYLAMSAL", sub: "K1 · LittlEARS · IT-MAIS · PEACH" },
 "/akademi":     { code: "SUD-EDU", name: "Akademi & QR Öğrenci Arşivi", big: document.getElementById("hCountBadge")?.textContent || "AKADEMİ", sub: "QR Öğrenci Takibi & OSCE" },
-"/tanitim":     { code: "SUD-PRO", name: "Platform Tanıtımı & Özellikler",   big: "9 CİHAZ", sub: "Medikal Simülasyon · KVKK" },
+"/tanitim":     { code: "SUD-PRO", name: "Platform Tanıtımı & Özellikler",   big: "20 CİHAZ", sub: "Medikal Simülasyon · KVKK" },
 "/lisans":      { code: "SUD-LIC", name: "Lisanslama & Üniversite Programı",   big: document.getElementById("licCurStat")?.textContent || "LİSANS", sub: "HES Korumalı · Yerel KVKK" },
 "/yorumlar":    { code: "SUD-REV", name: "Doğrulanmış Yorumlar & 5 Yıldız",    big: document.getElementById("revAvgBox")?.textContent || "5.0 ★", sub: "HES & Zaman Damgalı Açık Onay" },
 "/yasal":       { code: "SUD-LAW", name: "Yasal Merkez & KVKK Güvencesi",      big: "KVKK 6698", sub: "MDR Feragatname · Mesafeli Satış" },
@@ -2025,7 +2025,7 @@ showToast(cur === "en" ? "Interface Language: English" : "Arayüz Dili: Türkçe
 });
 try { if (localStorage.getItem(LANG_KEY) === "en") applyLanguage("en"); } catch {}
 const TOUR_STEPS = [
-{ title: "1 / 5 · Ana Vitrin & 12 Medikal Konsol", body: "Ana sayfadaki 12 metalik konsol kartıyla AC40, Ling 6, CI Vokoder, Hood Maskeleme, K1 3B Hologram Stüdyo ve Pasif Akustik Mercek modüllerine tek tıkla geçebilirsiniz." },
+{ title: "1 / 5 · Ana Vitrin & 20 Klinik Cihaz", body: "Ana sayfadaki 12 bölüm kartıyla 20 klinik odyoloji cihazına (AC40, ABR, ASSR, REM-FIT, VEMP, CAPD, TEN vb.), K1 3B Hologram Stüdyoya ve Pasif Akustik Merceğe tek tıkla geçebilirsiniz." },
 { title: "2 / 5 · Tek Satır Üst Şasi & Rol Geçişi", body: "Üst kenardaki kulakçıktan Komut Panelini açarak Veli, Öğrenci, Akademisyen, Odyolog ve Admin rolleri arasında anında geçiş yapabilir; 30 günlük kalibrasyon LED durumunu izleyebilirsiniz." },
 { title: "3 / 5 · AC40 Klavye Kısayolları & TR-Matrix SNR-50", body: "AC40 ekranında Space (Ton), ↑/↓ (±5 dB), ←/→ (Hz) kısayolları, otomatik Plateau Guard maskeleme asistanı, Önce/Sonra odyogram karşılaştırması ve Türkçe Matrix gürültüde cümle testi hazırdır." },
 { title: "4 / 5 · K1 3B Hologram Kartlar & Veli QR", body: "K1 Çocuk Stüdyosu altın oranlı 3B hologram kartlar, 6 pediatrik oyun, 75 gerçek ses, 4 ikon stili ve Veli Ev Ödevi QR kartı ile hem ölçer hem öğretir." },
@@ -2089,13 +2089,13 @@ showToast("Sensör & İzin Merkezi yükleniyor...");
 if (!document.querySelector('link[href*="sud_mobile_responsive.css"]')) {
 const ml = document.createElement("link");
 ml.rel = "stylesheet";
-ml.href = "/static/css/sud_mobile_responsive.css?v=v114";
+ml.href = "/static/css/sud_mobile_responsive.css?v=v115";
 document.head.appendChild(ml);
 }
 if (!document.querySelector('link[href*="sud_medical_v3.css"]')) {
 const v3 = document.createElement("link");
 v3.rel = "stylesheet";
-v3.href = "/static/css/sud_medical_v3.css?v=v114";
+v3.href = "/static/css/sud_medical_v3.css?v=v115";
 document.head.appendChild(v3);
 }
 if (!document.querySelector('link[href*="sud_card_engrave.css"]')) {
@@ -2108,13 +2108,13 @@ if (global.SudCardEngrave && typeof global.SudCardEngrave.mountPageSymbol === "f
 global.SudCardEngrave.mountPageSymbol();
 } else if (!document.querySelector('script[src*="sud_card_engrave.js"]')) {
 const ceJs = document.createElement("script");
-ceJs.src = "/static/js/core/sud_card_engrave.js?v=v114";
+ceJs.src = "/static/js/core/sud_card_engrave.js?v=v115";
 ceJs.onload = () => global.SudCardEngrave?.mountPageSymbol?.();
 document.head.appendChild(ceJs);
 }
 if (!global.SudClinicalCommentary && !document.querySelector('script[src*="sud_clinical_commentary.js"]')) {
 const ccJs = document.createElement("script");
-ccJs.src = "/static/js/core/sud_clinical_commentary.js?v=v114";
+ccJs.src = "/static/js/core/sud_clinical_commentary.js?v=v115";
 document.head.appendChild(ccJs);
 }
 const DEVICE_HARDWARE_SPEC = {
@@ -2164,7 +2164,7 @@ global.setTimeout(() => { clearAllEdgeTabsAndCues(); mountDeviceHardwareStrip();
 global.addEventListener("sudeloji:k2-tab", () => global.setTimeout(() => { clearAllEdgeTabsAndCues(); mountDeviceHardwareStrip(); }, 60));
 if (!global.SudI18n && !document.querySelector('script[src*="sud_i18n_online.js"]')) {
 const is = document.createElement("script");
-is.src = "/static/js/core/sud_i18n_online.js?v=v114";
+is.src = "/static/js/core/sud_i18n_online.js?v=v115";
 document.head.appendChild(is);
 }
 if (!global.SudOpakModal && !document.querySelector('script[src*="sud_opak_modal.js"]')) {
@@ -2174,7 +2174,7 @@ document.head.appendChild(os);
 }
 if (!global.__sudPwaInstallV75 && !document.querySelector('script[src*="sud_pwa_install.js"]')) {
 const ps = document.createElement("script");
-ps.src = "/static/js/core/sud_pwa_install.js?v=v75";
+ps.src = "/static/js/core/sud_pwa_install.js?v=v115";
 ps.defer = true;
 document.head.appendChild(ps);
 }

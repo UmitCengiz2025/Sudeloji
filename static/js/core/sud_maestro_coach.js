@@ -110,7 +110,7 @@ home: [
 { label: "Kalibrasyon & Hoparlör", action: "Ölçüme geçmeden önce kalibrasyon durumunu ve üstteki Hoparlör / AI anahtarlarını ayarlayın.", why: "Seçtiğiniz hoparlör ve AI ayarları tüm sayfalarda korunur." },
 ],
 cihaz_hub: [
-{ label: "Test Bataryası Seçimi", action: "Vakanın yaşına ve şikayetine göre 15 klinik cihazdan ilgili olanı açın.", why: "Orta kulak için Timpanometri veya OAE, davranışsal eşik için AC40 ile başlamak standarttır." },
+{ label: "Test Bataryası Seçimi", action: "Vakanın yaşına ve şikayetine göre 5 klinik gruptaki 20 cihazdan ilgili olanı açın.", why: "Orta kulak için Timpanometri veya OAE, davranışsal eşik için AC40 ile başlamak standarttır." },
 { label: "Sıralı Klinik Akış", action: "Her cihaz ekranında ölçümü tamamladıktan sonra AI panelindeki yorum ve sonraki adım butonunu kullanın.", why: "Geçmiş bulgular sonraki cihaz yorumuna otomatik taşınır." },
 ],
 studyo_hub: [

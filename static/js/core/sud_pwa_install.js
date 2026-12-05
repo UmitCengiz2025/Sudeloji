@@ -89,7 +89,7 @@ ov.innerHTML = `
 </div>
 </div>
 <div style="padding:9px 12px;border-radius:9px;border:1px solid var(--som-border,#334559);background:var(--som-foot,#111720);font-size:11px;color:var(--som-muted,#9eb2c7);line-height:1.45;">
-<strong style="color:var(--som-ink,#eef4fa);">KVKK &amp; Çevrimdışı Güvence:</strong> Kurulum sonrası tüm hasta/vaka verileriniz yalnızca kendi cihazınızda kalır; 12 medikal simülasyon ünitesi ve K1 3B Hologram ses arşivi hızla açılır.
+<strong style="color:var(--som-ink,#eef4fa);">KVKK &amp; Çevrimdışı Güvence:</strong> Kurulum sonrası tüm hasta/vaka verileriniz yalnızca kendi cihazınızda kalır; 20 klinik cihaz simülatörü ve K1 3B Hologram ses arşivi hızla açılır.
 </div>
 </div>
 <div style="background:var(--som-foot,#111720);border-top:1px solid var(--som-border,#334559);padding:11px 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
