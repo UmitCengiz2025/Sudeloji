@@ -432,19 +432,19 @@ root.innerHTML = `
 </div>
 <div class="sud-u47-ai-body">
 <div class="sud-ai-media-bar" id="sudAiMediaBar" role="toolbar" aria-label="AI Seslendirme Kontrolleri">
-<button type="button" class="sud-ai-mbtn" data-ai-act="prev" title="Önceki Adım">⏮</button>
-<button type="button" class="sud-ai-mbtn" data-ai-act="play" title="Oynat / Seslendir">▶</button>
-<button type="button" class="sud-ai-mbtn" data-ai-act="pause" title="Duraklat / Devam">⏸</button>
-<button type="button" class="sud-ai-mbtn" data-ai-act="stop" title="Durdur">■</button>
-<button type="button" class="sud-ai-mbtn" data-ai-act="replay" title="Tekrar Oynat">↺</button>
-<button type="button" class="sud-ai-mbtn" data-ai-act="next" title="Sonraki Adım">⏭</button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="prev" aria-label="Önceki Adım"><svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="6" y2="18"/><polygon points="18 6 9 12 18 18"/></svg></button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="play" aria-label="Oynat"><svg viewBox="0 0 24 24"><polygon points="7 5 19 12 7 19"/></svg></button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="pause" aria-label="Duraklat"><svg viewBox="0 0 24 24"><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg></button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="stop" aria-label="Durdur"><svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1"/></svg></button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="replay" aria-label="Tekrar Oynat"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><polyline points="4 4 4 8.5 8.5 8.5"/></svg></button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="next" aria-label="Sonraki Adım"><svg viewBox="0 0 24 24"><polygon points="6 6 15 12 6 18"/><line x1="18" y1="6" x2="18" y2="18"/></svg></button>
 </div>
 <div class="sud-u47-ai-log" id="sudU47AiLog">
 <div class="sud-u47-ai-msg">Bu sayfadaki klinik adımlar veya ölçümler hakkında soru sorabilirsiniz.</div>
 </div>
 <form class="sud-u47-ai-form" id="sudU47AiForm">
 <input type="text" id="sudU47AiInp" maxlength="2000" placeholder="Bu ekran hakkında yazın..." autocomplete="off" />
-<button type="button" id="sudU47AiMicBtn" class="sud-ai-mic-inline" title="Türkçe Sesli Komut (Mikrofon)" aria-label="Mikrofon">🎙</button>
+<button type="button" id="sudU47AiMicBtn" class="sud-ai-mic-inline" aria-label="Mikrofon"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M6 11a6 6 0 0 0 12 0"/><line x1="12" y1="17" x2="12" y2="21"/></svg></button>
 <button type="submit" id="sudU47AiSendBtn">Gönder</button>
 </form>
 </div>
@@ -648,10 +648,10 @@ let busy = false;
 let edgeRec = null;
 let edgeListening = false;
 const getSpeakSummary = () => {
-const evalTxt = document.getElementById("sudEvalAutoTxt")?.textContent?.trim();
-const step = global.SudMaestroCoach?.getActiveGuide?.()?.current;
-if (evalTxt) return evalTxt;
-if (step) return `${step.label}. ${step.action} ${step.why || ""}`;
+const commTxt = global.SudClinicalCommentary?.getSpokenSummary?.();
+if (commTxt) return commTxt;
+const coachTxt = global.SudMaestroCoach?.composeStepSpeech?.("detail");
+if (coachTxt) return coachTxt;
 return document.getElementById("sudLcdV3Title")?.textContent || "Sudeloji";
 };
 root.querySelector("#sudAiMediaBar")?.addEventListener("click", (e) => {

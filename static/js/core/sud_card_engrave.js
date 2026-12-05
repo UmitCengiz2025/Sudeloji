@@ -482,24 +482,31 @@ wrap.appendChild(copy);
 }
 function mountPageSymbol() {
 const path = (global.location.pathname || "/").replace(/\/+$/, "") || "/";
+const devNav = document.getElementById("sudV3DevNav");
 if (path === "/" || path === "/vitrin") {
 document.getElementById("sudV3PageSym")?.remove();
+if (devNav) devNav.style.display = "none";
 return;
 }
+if (devNav) devNav.style.display = "";
 const route = getCurrentPageRoute();
 const meta = resolveMeta(route);
 const hue = meta.hue || TONE_DEFAULT_HUE[meta.tone] || "cyan";
 const svgHtml = makeSvg(meta.svg);
+const symSlot = document.getElementById("sudV3PageSymSlot");
 const leftBar = document.querySelector("#sudInstrumentLcd .sud-v3-left");
 const titleEl = document.getElementById("sudLcdV3Title");
-if (leftBar && titleEl) {
+if (symSlot || (leftBar && titleEl)) {
 let sym = document.getElementById("sudV3PageSym");
 if (!sym) {
 sym = document.createElement("span");
 sym.id = "sudV3PageSym";
 sym.className = "sud-v3-page-sym";
 sym.setAttribute("aria-hidden", "true");
-leftBar.insertBefore(sym, titleEl);
+if (symSlot) symSlot.appendChild(sym);
+else leftBar.insertBefore(sym, titleEl);
+} else if (symSlot && sym.parentElement !== symSlot) {
+symSlot.appendChild(sym);
 }
 if (sym.getAttribute("data-engrave-hue") !== hue) {
 sym.setAttribute("data-engrave-hue", hue);

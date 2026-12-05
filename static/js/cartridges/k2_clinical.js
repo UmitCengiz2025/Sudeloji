@@ -39,6 +39,10 @@ ro.observe(canvas);
 }
 global.addEventListener("resize", trigger);
 global.addEventListener("sudeloji:k2-tab", trigger);
+global.addEventListener("sud:sideLayoutChanged", () => {
+trigger();
+global.setTimeout(trigger, 230);
+});
 _canvasObservers.set(canvas, ro || true);
 },
 };
@@ -855,7 +859,7 @@ Eğitim, simülasyon ve rehabilitasyon destek konsoludur. Standart kulaklıklar 
 <div class="k2-intensity-col">
 <div class="field" style="margin-bottom:0;"><label><span>Şiddet (-10 .. 100 dB)</span><span id="k2DbStepLbl">25 dB</span></label><input id="k2DbRange" type="range" min="-10" max="100" step="5" value="25" /></div>
 </div>
-<button id="k2ToneHoldBtn" class="k2-tone-circle-btn" type="button" title="Ton Ver / Durdur (Space)"><span class="k2-tone-ico">▶</span><span>TON</span></button>
+<button id="k2ToneHoldBtn" class="k2-tone-circle-btn" type="button" aria-label="Ton Ver veya Durdur"><span class="k2-tone-ico"><svg viewBox="0 0 24 24"><path d="M2 12c2.2-5 4.4-5 6.6 0s4.4 5 6.6 0 4.4-5 6.8 0"/></svg></span><span>TON</span></button>
 </div>
 <div class="field">
 <label>Kulak · Mod · Pasif Mercek (2026/018596)</label>
@@ -1121,11 +1125,11 @@ toneBtn.addEventListener("click", () => {
 this.ac40.toneActive = !this.ac40.toneActive;
 if (this.ac40.toneActive) {
 this._restartAcTone();
-toneBtn.innerHTML = '<span class="k2-tone-ico">■</span><span>DUR</span>';
+toneBtn.innerHTML = '<span class="k2-tone-ico"><svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1"/></svg></span><span>DUR</span>';
 toneBtn.className = "k2-tone-circle-btn is-active danger";
 } else {
 this.engine.stopTone();
-toneBtn.innerHTML = '<span class="k2-tone-ico">▶</span><span>TON</span>';
+toneBtn.innerHTML = '<span class="k2-tone-ico"><svg viewBox="0 0 24 24"><path d="M2 12c2.2-5 4.4-5 6.6 0s4.4 5 6.6 0 4.4-5 6.8 0"/></svg></span><span>TON</span>';
 toneBtn.className = "k2-tone-circle-btn";
 }
 });

@@ -316,30 +316,9 @@ if (this.drawers.top) ro.observe(this.drawers.top);
 if (this.drawers.bottom) ro.observe(this.drawers.bottom);
 }
 _buildGlobalTooltip() {
-let tip = document.getElementById("nx-global-tip");
-if (!tip) {
-tip = document.createElement("div");
-tip.id = "nx-global-tip";
-document.body.appendChild(tip);
-}
-document.addEventListener("mousemove", (e) => {
-if (!this.tipsEnabled) { tip.classList.remove("show"); return; }
-const target = e.target && e.target.closest ? e.target.closest("[data-nx-ipucu], [title]") : null;
-if (!target) { tip.classList.remove("show"); return; }
-if (target.hasAttribute("title") && !target.dataset.nxIpucu) {
-target.dataset.nxIpucu = target.getAttribute("title") || "";
-target.removeAttribute("title");
-}
-const text = (target.dataset.nxIpucu || "").trim();
-if (!text) { tip.classList.remove("show"); return; }
-tip.textContent = text;
-tip.classList.add("show");
-const tw = tip.offsetWidth || 220, th = tip.offsetHeight || 36;
-const x = Math.min(window.innerWidth - tw - 12, Math.max(10, e.clientX + 14));
-const y = e.clientY + 20 + th > window.innerHeight ? Math.max(10, e.clientY - th - 12) : e.clientY + 18;
-tip.style.left = `${x}px`;
-tip.style.top = `${y}px`;
-});
+this.tipsEnabled = false;
+try { localStorage.setItem(TIP_KEY, "0"); } catch {}
+document.getElementById("nx-global-tip")?.remove();
 }
 _buildGlobalModals() {
 const bd = document.createElement("div");
@@ -599,12 +578,12 @@ el.innerHTML = `
 </div>
 </div>
 <div class="sud-ai-media-bar" id="sudAiMediaBar" role="toolbar" aria-label="AI Seslendirme Kontrolleri">
-<button type="button" class="sud-ai-mbtn" data-ai-act="prev" title="Önceki Adım">⏮</button>
-<button type="button" class="sud-ai-mbtn" data-ai-act="play" title="Oynat / Seslendir">▶</button>
-<button type="button" class="sud-ai-mbtn" data-ai-act="pause" title="Duraklat / Devam">⏸</button>
-<button type="button" class="sud-ai-mbtn" data-ai-act="stop" title="Durdur">■</button>
-<button type="button" class="sud-ai-mbtn" data-ai-act="replay" title="Tekrar Oynat">↺</button>
-<button type="button" class="sud-ai-mbtn" data-ai-act="next" title="Sonraki Adım">⏭</button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="prev" aria-label="Önceki Adım"><svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="6" y2="18"/><polygon points="18 6 9 12 18 18"/></svg></button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="play" aria-label="Oynat"><svg viewBox="0 0 24 24"><polygon points="7 5 19 12 7 19"/></svg></button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="pause" aria-label="Duraklat"><svg viewBox="0 0 24 24"><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg></button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="stop" aria-label="Durdur"><svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1"/></svg></button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="replay" aria-label="Tekrar Oynat"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><polyline points="4 4 4 8.5 8.5 8.5"/></svg></button>
+<button type="button" class="sud-ai-mbtn" data-ai-act="next" aria-label="Sonraki Adım"><svg viewBox="0 0 24 24"><polygon points="6 6 15 12 6 18"/><line x1="18" y1="6" x2="18" y2="18"/></svg></button>
 </div>
 <div id="sudNxCoachHolder"></div>
 <div id="maestroChat" class="maestro-chat">
@@ -612,16 +591,16 @@ el.innerHTML = `
 </div>
 <div class="maestro-input-row">
 <input id="maestroInput" class="text-input" placeholder="Bu ekran hakkında yazın..." />
-<button type="button" id="maestroMicBtn" class="sud-ai-mic-inline" data-nx-ipucu="Türkçe Sesli Komut Ver" title="Mikrofon" aria-label="Mikrofon">🎙</button>
+<button type="button" id="maestroMicBtn" class="sud-ai-mic-inline" aria-label="Mikrofon"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M6 11a6 6 0 0 0 12 0"/><line x1="12" y1="17" x2="12" y2="21"/></svg></button>
 <button id="maestroSendBtn" class="btn primary" type="button">Gönder</button>
 </div>
 `;
 document.body.appendChild(el);
 const getSpeakSummary = () => {
-const evalTxt = document.getElementById("sudEvalAutoTxt")?.textContent?.trim();
-const step = global.SudMaestroCoach?.getActiveGuide?.()?.current;
-if (evalTxt) return evalTxt;
-if (step) return `${step.label}. ${step.action} ${step.why || ""}`;
+const commTxt = global.SudClinicalCommentary?.getSpokenSummary?.();
+if (commTxt) return commTxt;
+const coachTxt = global.SudMaestroCoach?.composeStepSpeech?.("detail");
+if (coachTxt) return coachTxt;
 return document.getElementById("sudLcdV3Title")?.textContent || "Sudeloji";
 };
 el.querySelector("#sudAiMediaBar")?.addEventListener("click", (e) => {

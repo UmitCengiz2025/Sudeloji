@@ -42,10 +42,16 @@ const DEVICE_CYCLE = [
 "/cihaz/oae", "/cihaz/abr", "/cihaz/vestibuler", "/cihaz/sisi", "/cihaz/hit",
 ];
 const VIEW_CYCLE = ["setup", "control", "media", "k2", "k3", "k4", "report", "k6"];
-const HAMBURGER_SVG = '<svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>';
-const CLOSE_SVG = '<svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
-const AUTH_SVG = '<svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>';
-const HELP_SVG = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 3.6"/><circle cx="12" cy="17.2" r="0.8" fill="currentColor"/></svg>';
+const HAMBURGER_SVG = '<svg viewBox="0 0 24 24" stroke-width="1.35"><line x1="4" y1="6.5" x2="20" y2="6.5"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17.5" x2="20" y2="17.5"/></svg>';
+const CLOSE_SVG = '<svg viewBox="0 0 24 24" stroke-width="1.35"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
+const PREV_CHEVRON_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"/></svg>';
+const NEXT_CHEVRON_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>';
+const GLOBE_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.8" ry="9"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/><line x1="3.5" y1="14.5" x2="20.5" y2="14.5"/></svg>';
+const SPEAKER_ON_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5.5 6.5 9 3 9 3 15 6.5 15 11 18.5 11 5.5"/><path d="M15 9a4.5 4.5 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></svg>';
+const SPEAKER_OFF_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5.5 6.5 9 3 9 3 15 6.5 15 11 18.5 11 5.5"/><line x1="16" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="16" y2="15"/></svg>';
+const AUTH_SVG = '<svg viewBox="0 0 24 24" stroke-width="1.35"><path d="M9 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4"/><polyline points="15 16.5 20 12 15 7.5"/><line x1="20" y1="12" x2="9" y2="12"/></svg>';
+const HELP_SVG = '<svg viewBox="0 0 24 24" stroke-width="1.35"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.1-2.4 3.4"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>';
+const AI_NODE_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4.5" width="15" height="15" rx="3"/><circle cx="12" cy="12" r="2.5"/><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/></svg>';
 const MAESTRO_HINTS = {
 "/":            "Ana Vitrin: 12 klinik modüle tek tıkla geçebilir, üst kenardan aşağı kaydırarak Komut Panelini veya ortadan sağa/sola kaydırarak diğer sayfaları açabilirsiniz.",
 "/cihaz":       "Klinik Cihazlar: Her klinik simülatör kendi sade sayfasında açılır; çalışmak istediğiniz cihazı seçin.",
@@ -115,17 +121,19 @@ if (sb) {
 sb.classList.toggle("is-selected", spOn);
 sb.setAttribute("aria-pressed", spOn ? "true" : "false");
 if (!spOn && !sb.classList.contains("is-speaking")) {
-sb.textContent = "🔇";
-sb.title = "Hoparlör kapalı — tüm sayfalarda sesli rehberi açmak için tıkla";
+sb.innerHTML = SPEAKER_OFF_SVG;
+sb.setAttribute("aria-label", "Hoparlör kapalı — tüm sayfalarda sesli rehberi aç");
 } else {
-sb.textContent = "🔊";
-sb.title = spOn ? "Hoparlör aktif (seçili kalır) — kapatmak için tıkla" : "Seçili dilde sesli oku / aç";
+sb.innerHTML = SPEAKER_ON_SVG;
+sb.setAttribute("aria-label", spOn ? "Hoparlör aktif (seçili kalır)" : "Seçili dilde sesli oku / aç");
 }
+sb.removeAttribute("title");
 }
 if (ab) {
 ab.classList.toggle("is-selected", aiOn);
 ab.setAttribute("aria-pressed", aiOn ? "true" : "false");
-ab.title = aiOn ? "Maestro AI paneli açık (seçili kalır)" : "Maestro AI Odyolog Paneli";
+ab.setAttribute("aria-label", aiOn ? "Maestro AI paneli açık (seçili kalır)" : "Maestro AI Odyolog Paneli");
+ab.removeAttribute("title");
 }
 }
 function setSpeakerEnabled(on) {
@@ -504,10 +512,6 @@ const dr = sm.drawers && sm.drawers[side];
 if (!dr) return;
 const isOpen = dr.classList.contains("open") || dr.classList.contains("pinned");
 const want = typeof forceOpen === "boolean" ? forceOpen : !isOpen;
-if (side === "right" && sm.pins) {
-sm.pins.right = want;
-try { if (typeof sm._applyPinLayout === "function") sm._applyPinLayout(); } catch {}
-}
 if (want) {
 if (typeof sm.openDrawer === "function") sm.openDrawer(side);
 dr.classList.add("open");
@@ -517,7 +521,18 @@ if (side === "right") dr.classList.remove("pinned");
 if (typeof sm.closeDrawer === "function") sm.closeDrawer(side);
 dr.classList.remove("open", "pinned");
 }
-if (side === "right") setAiOpenPreferred(want);
+if (side === "right" && sm.pins) {
+sm.pins.right = want;
+try { if (typeof sm._applyPinLayout === "function") sm._applyPinLayout(); } catch {}
+}
+if (side === "right") {
+setAiOpenPreferred(want);
+const notifyLayout = () => {
+try { if (global.SudViewportFit && typeof global.SudViewportFit.sync === "function") global.SudViewportFit.sync(); } catch {}
+try { global.dispatchEvent(new CustomEvent("sud:sideLayoutChanged")); } catch {}
+};
+global.setTimeout(notifyLayout, 220);
+}
 return;
 }
 const dr = document.querySelector(`.sud-v-drawer.${side}`);
@@ -894,8 +909,17 @@ if (!txt) return false;
 speakForced(txt);
 return true;
 }
+function sanitizeSpokenText(raw) {
+let s = String(raw || "").trim();
+if (!s) return "";
+const pat = /(^|[.!?]\s+)(?:\d+[.)]\s*|(?:birinci|ikinci|üçüncü)(?:\s+adım)?\s*[:.\-]?\s*|önce\s+)/gi;
+s = s.replace(pat, (_, sep) => sep || "");
+s = s.replace(/(^|[.!?]\s+)([a-zçğıöşü])/g, (_, sep, ch) => (sep || "") + ch.toLocaleUpperCase("tr-TR"));
+s = s.replace(/\s*\bNeden\?\s*/g, " ");
+return s.replace(/\s+/g, " ").trim();
+}
 function speakForced(text) {
-const clean = String(text || "").trim();
+const clean = sanitizeSpokenText(text);
 if (!clean) return;
 lastSpokenText = clean;
 stopLcdSpeech();
@@ -1330,7 +1354,7 @@ return;
 }
 if (mode === "edge-left" && dx >= 36 && Math.abs(dx) > Math.abs(dy) * 1.1) {
 markSwipeDone();
-toggleSideDrawer("left", true);
+setDeckOpen(true);
 return;
 }
 if (mode === "close-left" && dx <= -36 && Math.abs(dx) > Math.abs(dy) * 1.1) {
@@ -1349,6 +1373,14 @@ toggleSideDrawer("right", false);
 return;
 }
 if (mode === "center" && Math.abs(dx) >= 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+const cur = curPath();
+const dIdx = DEVICE_CYCLE.indexOf(cur);
+if (dIdx !== -1) {
+const targetHref = DEVICE_CYCLE[(dIdx + (dx < 0 ? 1 : -1) + DEVICE_CYCLE.length) % DEVICE_CYCLE.length];
+markSwipeDone();
+global.location.assign(targetHref);
+return;
+}
 stepContext(dx < 0 ? 1 : -1);
 markSwipeDone();
 }
@@ -1431,28 +1463,30 @@ lcd.setAttribute("aria-label", "Sudeloji Medikal Üst Çubuk");
 lcd.innerHTML = `
 <div class="sud-v3-bar">
 <div class="sud-v3-left">
-<button type="button" class="sud-v3-pill is-primary is-icon-only" id="sudLcdDeckBtn" data-no-translate="1" aria-label="Menü" aria-expanded="false" title="Menü">${HAMBURGER_SVG}</button>
+<button type="button" class="sud-v3-pill is-primary is-icon-only" id="sudLcdDeckBtn" data-no-translate="1" aria-label="Menü" aria-expanded="false">${HAMBURGER_SVG}</button>
 ${backHtml}
-<a class="sud-v3-brand" href="/" title="Sudeloji Ana Sayfa">
+<a class="sud-v3-brand" href="/" aria-label="Sudeloji Ana Sayfa">
 <img src="/static/img/logo_sudeloji.png?v=logo9" alt="Sudeloji" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/static/img/sudeloji_koklea.svg?v=logo9';}" />
 <span class="sud-v3-brand-name" data-no-translate="1">Sudeloji</span>
 </a>
+<span class="sud-v3-devnav" id="sudV3DevNav" role="group" aria-label="Cihazlar Arası Geçiş">
+<button type="button" class="sud-v3-navbtn" id="sudLcdPrevDeviceBtn" data-no-translate="1" aria-label="Önceki Cihaz">${PREV_CHEVRON_SVG}</button>
+<span class="sud-v3-sym-slot" id="sudV3PageSymSlot" aria-hidden="true"></span>
+<button type="button" class="sud-v3-navbtn" id="sudLcdNextDeviceBtn" data-no-translate="1" aria-label="Sonraki Cihaz">${NEXT_CHEVRON_SVG}</button>
+</span>
 <span class="sud-v3-sep" aria-hidden="true"></span>
 <span class="sud-v3-title" id="sudLcdV3Title">Sudeloji</span>
 <span class="sud-v3-code" id="sudLcdUnitCode" data-no-translate="1">SUD-OS</span>
 <span class="sud-v3-owner" id="sudLcdOwnerTag" data-no-translate="1" hidden></span>
 </div>
+<span class="sud-v3-mbreak" aria-hidden="true"></span>
 <div class="sud-v3-right">
-<a class="sud-v3-pill is-cal-wn" id="sudLcdCalTag" href="/kalibrasyon" title="Kalibrasyon Durumu"><span class="sud-v3-dot"></span><span class="sud-v3-cal-txt">Referans</span></a>
-<button type="button" class="sud-v3-pill" id="sudLcdLangBtn" data-no-translate="1" title="Dil Seçimi / Google Translate (25+ Dil)">🌐 ${curLangCode} ▾</button>
-<span class="sud-v3-speak-grp" role="group" aria-label="Sesli Rehber ve Cihaz Geçişi">
-<button type="button" class="sud-v3-navbtn" id="sudLcdPrevDeviceBtn" data-no-translate="1" title="Önceki Cihaz / Sayfa" aria-label="Önceki">◀</button>
-<button type="button" class="sud-v3-pill" id="sudLcdSpeakBtn" data-no-translate="1" title="Seçili dilde sesli oku / sustur">🔊</button>
-<button type="button" class="sud-v3-navbtn" id="sudLcdNextDeviceBtn" data-no-translate="1" title="Sonraki Cihaz / Sayfa" aria-label="Sonraki">▶</button>
-</span>
-<button type="button" class="sud-v3-pill is-icon-only" id="sudLcdAuthBtn" data-no-translate="1" title="Oturum Durumu / Çıkış" aria-label="Oturum / Çıkış">${AUTH_SVG}</button>
-<button type="button" class="sud-v3-pill is-icon-only" id="sudLcdHelpBtn" data-no-translate="1" title="Sayfa Rehberi ve Kısayollar" aria-label="Yardım ve Bilgi">${HELP_SVG}</button>
-<button type="button" class="sud-v3-pill" id="sudLcdAiOpenBtn" data-no-translate="1" title="Maestro AI Odyolog Paneli">AI</button>
+<a class="sud-v3-pill is-cal-wn" id="sudLcdCalTag" href="/kalibrasyon" aria-label="Kalibrasyon Durumu"><span class="sud-v3-dot"></span><span class="sud-v3-cal-txt">Referans</span></a>
+<button type="button" class="sud-v3-pill" id="sudLcdLangBtn" data-no-translate="1" aria-label="Dil Seçimi">${GLOBE_SVG}<span>${curLangCode}</span></button>
+<button type="button" class="sud-v3-pill is-icon-only" id="sudLcdSpeakBtn" data-no-translate="1" aria-label="Sesli Rehber Aç veya Sustur">${SPEAKER_OFF_SVG}</button>
+<button type="button" class="sud-v3-pill is-icon-only" id="sudLcdAuthBtn" data-no-translate="1" aria-label="Oturum ve Çıkış">${AUTH_SVG}</button>
+<button type="button" class="sud-v3-pill is-icon-only" id="sudLcdHelpBtn" data-no-translate="1" aria-label="Sayfa Rehberi ve Bilgi">${HELP_SVG}</button>
+<button type="button" class="sud-v3-pill" id="sudLcdAiOpenBtn" data-no-translate="1" aria-label="Maestro AI Paneli">${AI_NODE_SVG}<span>AI</span></button>
 </div>
 </div>
 `;
@@ -1520,7 +1554,7 @@ showToast("Dil menüsü yükleniyor...");
 global.addEventListener("sudeloji:lang-changed", (e) => {
 const code = String(e?.detail?.lang || "tr").toUpperCase();
 const b = document.getElementById("sudLcdLangBtn");
-if (b) b.textContent = `🌐 ${code} ▾`;
+if (b) b.innerHTML = `${GLOBE_SVG}<span>${code}</span>`;
 const titleEl = document.getElementById("sudLcdV3Title");
 if (titleEl) setTranslatableText(titleEl, titleEl.dataset.sudSrcText || titleEl.textContent);
 const calTxtEl = document.querySelector("#sudLcdCalTag .sud-v3-cal-txt");
@@ -1586,7 +1620,7 @@ document.body.appendChild(ov);
 ov.querySelector("#sudPinfoCloseBtn")?.addEventListener("click", () => ov.remove());
 ov.addEventListener("click", (ev) => { if (ev.target === ov) ov.remove(); });
 ov.querySelector("#sudPinfoSpeakBtn")?.addEventListener("click", () => {
-const msg = guide?.current ? `${guide.current.label}. ${guide.current.action} ${guide.current.why || ""}` : hintTxt;
+const msg = global.SudMaestroCoach?.composeStepSpeech?.("detail") || hintTxt;
 speakForced(msg);
 });
 }
@@ -1614,9 +1648,8 @@ ownerEl.textContent = "";
 if (authBtn) {
 authBtn.classList.toggle("is-auth-on", isLogged);
 authBtn.classList.toggle("is-selected", isLogged);
-authBtn.title = isLogged
-? `Oturum Açık (${label || "Aktif"}) — Çıkış için tıklayın`
-: "Oturum Kapalı — Giriş için tıklayın";
+authBtn.setAttribute("aria-label", isLogged ? `Oturum Açık (${label || "Aktif"}) — Çıkış` : "Oturum Kapalı — Giriş");
+authBtn.removeAttribute("title");
 }
 };
 const bodyOwner = (
@@ -1661,11 +1694,9 @@ document.getElementById("sudLcdSpeakBtn")?.addEventListener("click", (e) => {
 e.stopPropagation();
 const next = setSpeakerEnabled(!isSpeakerEnabled());
 if (next) {
-const coachStep = global.SudMaestroCoach?.getActiveGuide?.()?.current;
+const composed = global.SudMaestroCoach?.composeStepSpeech?.("intro");
 const t = computeLiveTelemetry();
-const spoken = coachStep
-? `${coachStep.label}. ${coachStep.action} ${coachStep.why || ""}`
-: (lastMaestroMsg || MAESTRO_HINTS[t.hintKey] || document.getElementById("sudLcdV3Title")?.textContent || "Sudeloji");
+const spoken = composed || lastMaestroMsg || MAESTRO_HINTS[t.hintKey] || document.getElementById("sudLcdV3Title")?.textContent || "Sudeloji";
 speakForced(spoken);
 }
 });
@@ -1681,11 +1712,9 @@ speechMuted = false;
 syncTopTogglePills();
 const autoSpeakPage = () => {
 if (!isSpeakerEnabled()) return;
-const coachStep = global.SudMaestroCoach?.getActiveGuide?.()?.current;
+const composed = global.SudMaestroCoach?.composeStepSpeech?.("intro");
 const t = computeLiveTelemetry();
-const spoken = coachStep
-? `${coachStep.label}. ${coachStep.action}`
-: (lastMaestroMsg || MAESTRO_HINTS[t.hintKey] || document.getElementById("sudLcdV3Title")?.textContent || "");
+const spoken = composed || lastMaestroMsg || MAESTRO_HINTS[t.hintKey] || document.getElementById("sudLcdV3Title")?.textContent || "";
 if (spoken) speakForced(spoken);
 };
 global.setTimeout(autoSpeakPage, 460);
@@ -1901,13 +1930,13 @@ showToast("Sensör & İzin Merkezi yükleniyor...");
 if (!document.querySelector('link[href*="sud_mobile_responsive.css"]')) {
 const ml = document.createElement("link");
 ml.rel = "stylesheet";
-ml.href = "/static/css/sud_mobile_responsive.css?v=v84";
+ml.href = "/static/css/sud_mobile_responsive.css?v=v108";
 document.head.appendChild(ml);
 }
 if (!document.querySelector('link[href*="sud_medical_v3.css"]')) {
 const v3 = document.createElement("link");
 v3.rel = "stylesheet";
-v3.href = "/static/css/sud_medical_v3.css?v=v106";
+v3.href = "/static/css/sud_medical_v3.css?v=v108";
 document.head.appendChild(v3);
 }
 if (!document.querySelector('link[href*="sud_card_engrave.css"]')) {
@@ -1920,15 +1949,35 @@ if (global.SudCardEngrave && typeof global.SudCardEngrave.mountPageSymbol === "f
 global.SudCardEngrave.mountPageSymbol();
 } else if (!document.querySelector('script[src*="sud_card_engrave.js"]')) {
 const ceJs = document.createElement("script");
-ceJs.src = "/static/js/core/sud_card_engrave.js?v=v102";
+ceJs.src = "/static/js/core/sud_card_engrave.js?v=v108";
 ceJs.onload = () => global.SudCardEngrave?.mountPageSymbol?.();
 document.head.appendChild(ceJs);
 }
 if (!global.SudClinicalCommentary && !document.querySelector('script[src*="sud_clinical_commentary.js"]')) {
 const ccJs = document.createElement("script");
-ccJs.src = "/static/js/core/sud_clinical_commentary.js?v=v106";
+ccJs.src = "/static/js/core/sud_clinical_commentary.js?v=v108";
 document.head.appendChild(ccJs);
 }
+function mountPanelEdgeCues() {
+document.querySelectorAll(".sud-edge-cue").forEach((el) => el.remove());
+const hostCard =
+document.querySelector("#view-k2.active .k2-panel.active .card:first-child") ||
+document.querySelector("#view-k2.active #k2SpeechPanelHost .sud-sp-pane.active > .card");
+if (!hostCard) return;
+hostCard.style.position = "relative";
+const mkCue = (side, polyPoints) => {
+const cue = document.createElement("span");
+cue.className = `sud-edge-cue ${side}`;
+cue.setAttribute("aria-hidden", "true");
+cue.innerHTML = `<svg viewBox="0 0 12 20" width="8" height="14" aria-hidden="true"><polygon points="${polyPoints}" fill="currentColor"/></svg>`;
+return cue;
+};
+hostCard.appendChild(mkCue("left", "2,2 10,10 2,18"));
+hostCard.appendChild(mkCue("right", "10,2 2,10 10,18"));
+}
+mountPanelEdgeCues();
+global.setTimeout(mountPanelEdgeCues, 450);
+global.addEventListener("sudeloji:k2-tab", () => global.setTimeout(mountPanelEdgeCues, 60));
 if (!global.SudI18n && !document.querySelector('script[src*="sud_i18n_online.js"]')) {
 const is = document.createElement("script");
 is.src = "/static/js/core/sud_i18n_online.js?v=v95";

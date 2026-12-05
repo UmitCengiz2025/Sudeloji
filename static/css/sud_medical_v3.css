@@ -278,10 +278,11 @@ html[data-sud-lcd="1"] #sudInstrumentLcd {
   padding: 0 9px;
   border-radius: 7px;
   border: 1px solid rgba(148, 163, 184, 0.28);
-  background: rgba(25, 33, 44, 0.85);
-  color: #e2e8f0;
-  font-size: 11.5px;
-  font-weight: 700;
+  background: linear-gradient(180deg, rgba(30, 41, 56, 0.92), rgba(19, 27, 38, 0.96));
+  color: #dbe7f3;
+  font-size: 11.2px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -289,36 +290,48 @@ html[data-sud-lcd="1"] #sudInstrumentLcd {
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
-  transition: border-color 0.12s ease, filter 0.12s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 0.12s ease, filter 0.12s ease, transform 0.08s ease;
 }
-.sud-v3-pill:hover { border-color: #38bdf8; filter: brightness(1.1); }
+.sud-v3-pill:hover { border-color: rgba(56, 189, 248, 0.72); filter: brightness(1.08); }
+.sud-v3-pill:active { transform: translateY(1px); }
+.sud-v3-pill svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: 0 0 auto;
+}
 .sud-v3-pill.is-primary {
-  border-color: rgba(56, 189, 248, 0.55);
-  background: linear-gradient(180deg, #0284c7, #0369a1);
-  color: #ffffff;
+  border-color: rgba(56, 189, 248, 0.48);
+  background: linear-gradient(180deg, rgba(24, 52, 74, 0.96), rgba(14, 34, 50, 0.98));
+  color: #bae6fd;
 }
 .sud-v3-pill.is-selected {
-  border-color: #38bdf8 !important;
-  background: linear-gradient(180deg, rgba(14, 165, 233, 0.34), rgba(2, 132, 199, 0.44)) !important;
-  color: #f0f9ff !important;
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45), 0 0 10px rgba(56, 189, 248, 0.25) !important;
+  border-color: rgba(56, 189, 248, 0.85) !important;
+  background: linear-gradient(180deg, rgba(14, 74, 110, 0.85), rgba(12, 54, 84, 0.94)) !important;
+  color: #e0f2fe !important;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
 }
 .sud-v3-pill.is-muted {
-  opacity: 0.84;
+  opacity: 0.78;
 }
 [data-theme="light"] .sud-v3-pill.is-selected,
 [data-theme="pastel"] .sud-v3-pill.is-selected,
 [data-theme="metallic"] .sud-v3-pill.is-selected {
-  background: linear-gradient(180deg, #0ea5e9, #0369a1) !important;
+  background: linear-gradient(180deg, #0369a1, #075985) !important;
   color: #ffffff !important;
   border-color: #0284c7 !important;
 }
 .sud-v3-pill.is-cal-ok,
-.sud-v3-pill.is-auth-on { border-color: rgba(34, 197, 94, 0.58) !important; background: rgba(22, 163, 74, 0.24) !important; color: #86efac !important; }
-.sud-v3-pill.is-cal-wn { border-color: rgba(245, 158, 11, 0.45); color: #fde68a; }
+.sud-v3-pill.is-auth-on { border-color: rgba(34, 197, 94, 0.56) !important; background: rgba(20, 83, 45, 0.42) !important; color: #86efac !important; }
+.sud-v3-pill.is-cal-wn { border-color: rgba(245, 158, 11, 0.42); color: #fde68a; }
 .sud-v3-pill.is-icon-only {
-  width: 29px;
-  min-width: 29px;
+  width: 28px;
+  min-width: 28px;
   padding: 0 !important;
 }
 .sud-v3-pill.is-icon-only svg {
@@ -326,16 +339,56 @@ html[data-sud-lcd="1"] #sudInstrumentLcd {
   height: 15px;
   stroke: currentColor;
   fill: none;
-  stroke-width: 2;
+  stroke-width: 1.35;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.sud-v3-mbreak {
+  display: none;
+}
+.sud-v3-devnav {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 3px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 35, 0.55);
+  flex: 0 0 auto;
+}
+.sud-v3-devnav .sud-v3-navbtn {
+  width: 20px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  border-radius: 5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sud-v3-devnav .sud-v3-navbtn:hover {
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+}
+.sud-v3-sym-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sud-v3-sym-slot .sud-v3-page-sym {
+  margin-right: 0 !important;
+  width: 22px !important;
+  height: 22px !important;
+}
 .sud-v3-owner {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px solid rgba(34, 197, 94, 0.38);
+  border-radius: 6px;
+  border: 1px solid rgba(34, 197, 94, 0.36);
   background: rgba(22, 163, 74, 0.14);
   color: #bbf7d0;
   white-space: nowrap;
@@ -350,43 +403,24 @@ html[data-sud-lcd="1"] #sudInstrumentLcd {
   color: #166534;
   background: rgba(34, 197, 94, 0.12);
 }
-.sud-v3-speak-grp {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 1px;
-  border-radius: 8px;
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  background: rgba(15, 23, 35, 0.45);
+[data-theme="light"] .sud-v3-devnav,
+[data-theme="pastel"] .sud-v3-devnav,
+[data-theme="metallic"] .sud-v3-devnav {
+  background: rgba(255, 255, 255, 0.85);
 }
-.sud-v3-speak-grp .sud-v3-navbtn {
-  height: 24px;
-  width: 22px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: #cbd5e1;
-  font-size: 10px;
-  font-weight: 800;
-  border-radius: 6px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.sud-v3-speak-grp .sud-v3-navbtn:hover {
-  background: rgba(56, 189, 248, 0.18);
-  color: #f0f9ff;
-}
-[data-theme="light"] .sud-v3-speak-grp,
-[data-theme="pastel"] .sud-v3-speak-grp,
-[data-theme="metallic"] .sud-v3-speak-grp {
-  background: rgba(255, 255, 255, 0.8);
-}
-[data-theme="light"] .sud-v3-speak-grp .sud-v3-navbtn,
-[data-theme="pastel"] .sud-v3-speak-grp .sud-v3-navbtn,
-[data-theme="metallic"] .sud-v3-speak-grp .sud-v3-navbtn {
+[data-theme="light"] .sud-v3-devnav .sud-v3-navbtn,
+[data-theme="pastel"] .sud-v3-devnav .sud-v3-navbtn,
+[data-theme="metallic"] .sud-v3-devnav .sud-v3-navbtn {
   color: #0f172a;
+}
+/* Floating black tooltip tamamen iptal */
+#nx-global-tip,
+.nx-tooltip,
+.sud-tooltip {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 [data-theme="light"] .sud-v3-pill:not(.is-primary),
 [data-theme="pastel"] .sud-v3-pill:not(.is-primary),
@@ -556,51 +590,249 @@ body[data-pure-cards="1"] .k1-ex-grid {
   min-height: 360px !important;
 }
 
-/* 7) MOBIL TEK SATIR 42px UST BAR (80px yerine yalnızca 42px!) */
+/* 7) MOBIL 2-SATIRLI SIFIR CAKISMA UST BAR & TAM EKRAN 2-PANEL KAYDIRMA */
+/* Kenar cekme gostergesi (yalnizca mobil/dokunmatikta gorunur, ici dolu ucgen, tiklanmaz) */
+.sud-edge-cue {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 28px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: rgba(56, 189, 248, 0.56);
+  background: rgba(15, 23, 36, 0.55);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  pointer-events: none !important;
+  user-select: none !important;
+  z-index: 45;
+}
+.sud-edge-cue.left {
+  left: 0;
+  border-left: none;
+  border-radius: 0 7px 7px 0;
+}
+.sud-edge-cue.right {
+  right: 0;
+  border-right: none;
+  border-radius: 7px 0 0 7px;
+}
+
 @media (max-width: 860px) {
   :root {
-    --sud-lcd-h: 42px !important;
+    --sud-wave-h: 14px !important;
+    --sud-mob-bar-h: 68px !important;
+    --sud-mob-total-h: 82px !important;
+    --sud-lcd-h: 68px !important;
   }
   html[data-sud-lcd="1"] #sudInstrumentLcd {
     top: var(--sud-wave-h) !important;
-    height: 42px !important;
-    padding: 3px 8px !important;
+    height: var(--sud-mob-bar-h) !important;
+    min-height: var(--sud-mob-bar-h) !important;
+    padding: 4px 8px !important;
   }
+  .sud-v3-bar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    align-content: center !important;
+    justify-content: flex-start !important;
+    row-gap: 4px !important;
+    column-gap: 5px !important;
+  }
+  .sud-v3-left,
+  .sud-v3-right {
+    display: contents !important;
+  }
+  #sudLcdDeckBtn { order: 1; }
+  .sud-v3-back { order: 2; padding: 0 7px !important; font-size: 11px !important; height: 26px !important; }
+  #sudLcdSpeakBtn { order: 3; margin-left: auto !important; }
+  #sudLcdAuthBtn { order: 4; }
+  #sudLcdHelpBtn { order: 5; }
+  #sudLcdAiOpenBtn { order: 6; }
+
+  .sud-v3-mbreak {
+    display: block !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    height: 1px !important;
+    background: rgba(56, 189, 248, 0.16) !important;
+    order: 10 !important;
+  }
+
+  .sud-v3-brand {
+    order: 11 !important;
+    position: static !important;
+    transform: none !important;
+    margin-right: 2px !important;
+  }
+  .sud-v3-brand img {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  #sudV3DevNav {
+    order: 12 !important;
+    height: 24px !important;
+  }
+  #sudLcdV3Title {
+    order: 13 !important;
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    font-size: 11.5px !important;
+  }
+  #sudLcdLangBtn {
+    order: 14 !important;
+    height: 24px !important;
+    padding: 0 6px !important;
+    font-size: 10.5px !important;
+  }
+  #sudLcdCalTag {
+    order: 15 !important;
+    height: 24px !important;
+    padding: 0 6px !important;
+  }
+
   .sud-v3-brand-name,
   .sud-v3-code,
   .sud-v3-cal-txt,
-  .sud-v3-owner {
+  .sud-v3-owner,
+  .sud-v3-sep {
     display: none !important;
   }
-  .sud-v3-back {
-    padding: 0 7px !important;
-    font-size: 11px !important;
-  }
-  .sud-v3-title {
-    font-size: 12px !important;
-  }
   .sud-v3-pill {
+    height: 26px !important;
     padding: 0 7px !important;
     font-size: 11px !important;
   }
+  .sud-v3-pill.is-icon-only {
+    width: 26px !important;
+    min-width: 26px !important;
+    padding: 0 !important;
+  }
+  .sud-edge-cue {
+    display: inline-flex !important;
+  }
+
+  /* Mobilde 15 cihaz disindaki sayfalar */
   html[data-sud-lcd="1"]:not([data-sud-home="1"]) .app-shell,
-  html[data-sud-lcd="1"]:not([data-sud-home="1"]) .views,
   html[data-sud-lcd="1"] .hub-shell,
   html[data-sud-lcd="1"] .sud-dev-chassis,
   html[data-sud-lcd="1"][data-sud-home="1"] .vitrin-shell {
     position: static !important;
     height: auto !important;
     max-height: none !important;
-    padding-top: 62px !important;
+    padding-top: calc(var(--sud-mob-total-h) + 6px) !important;
     padding-bottom: 18px !important;
   }
   html[data-sud-lcd="1"][data-sud-home="1"] .vitrin-shell {
     padding-bottom: 30px !important;
   }
+
+  /* Mobilde 15 klinik cihazda 2 tam ekran snap panel */
+  html[data-sud-lcd="1"]:not([data-sud-home="1"]) .views:has(#view-k2.active) {
+    position: fixed !important;
+    top: var(--sud-mob-total-h) !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: calc(100dvh - var(--sud-mob-total-h)) !important;
+    max-height: calc(100dvh - var(--sud-mob-total-h)) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scroll-snap-type: y mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  html[data-sud-lcd="1"]:not([data-sud-home="1"]) .views:has(#view-k2.active) > #view-k2.active,
+  html[data-sud-lcd="1"]:not([data-sud-home="1"]) #view-k2 #k2MountPoint,
+  html[data-sud-lcd="1"]:not([data-sud-home="1"]) #view-k2 .k2-root,
+  html[data-sud-lcd="1"]:not([data-sud-home="1"]) #view-k2 .k2-panel.active,
+  html[data-sud-lcd="1"]:not([data-sud-home="1"]) #view-k2 .k2-panel.active > div[id$="PanelHost"] {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  #view-k2 .k2-grid,
+  #view-k2 .sud-tin-grid,
+  #view-k2 .sud-tymp-grid,
+  #view-k2 .sud-oae-grid,
+  #view-k2 .sud-abr-grid,
+  #view-k2 .sud-vest-grid,
+  #view-k2 .sud-sisi-grid,
+  #view-k2 .sud-hit-grid,
+  #view-k2 .sud-sp-two,
+  #view-k2 .sud-sp-mcl-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: auto !important;
+  }
+  #view-k2 .k2-grid > .card,
+  #view-k2 .sud-tin-grid > .card,
+  #view-k2 .sud-tymp-grid > .card,
+  #view-k2 .sud-oae-grid > .card,
+  #view-k2 .sud-abr-grid > .card,
+  #view-k2 .sud-vest-grid > .card,
+  #view-k2 .sud-sisi-grid > .card,
+  #view-k2 .sud-hit-grid > .card,
+  #view-k2 #k2SpeechPanelHost .sud-sp-pane.active > .card {
+    width: 100% !important;
+    height: calc(100dvh - var(--sud-mob-total-h)) !important;
+    min-height: calc(100dvh - var(--sud-mob-total-h)) !important;
+    max-height: calc(100dvh - var(--sud-mob-total-h)) !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    padding: 10px 14px 14px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+    scroll-snap-align: start !important;
+    scroll-snap-stop: always !important;
+    position: relative !important;
+  }
+  #view-k2 .card:last-child .k2-canvas,
+  #view-k2 .card:last-child .sud-tin-canvas,
+  #view-k2 .card:last-child .sud-tymp-canvas,
+  #view-k2 .card:last-child .sud-oae-canvas,
+  #view-k2 .card:last-child .sud-abr-canvas,
+  #view-k2 .card:last-child .sud-vest-canvas,
+  #view-k2 .card:last-child .sud-sisi-canvas,
+  #view-k2 .card:last-child .sud-hit-canvas,
+  #view-k2 .card:last-child .k2-svg-box {
+    flex: 1 1 250px !important;
+    height: auto !important;
+    min-height: 240px !important;
+    max-height: none !important;
+  }
+
   html[data-sud-lcd="1"] #sudCommandDeck {
+    top: var(--sud-mob-total-h) !important;
+    max-height: calc(100dvh - var(--sud-mob-total-h) - 8px) !important;
     left: 6px !important;
     right: auto !important;
     width: calc(100vw - 12px) !important;
+  }
+  html[data-sud-lcd="1"] .nx-right-drawer.open,
+  html[data-sud-lcd="1"] .nx-right-drawer.pinned,
+  html[data-sud-lcd="1"] .sud-v-drawer.right.open,
+  html[data-sud-lcd="1"] .sud-v-drawer.right.pinned {
+    top: calc(var(--sud-mob-total-h) + 4px) !important;
+    height: calc(100dvh - var(--sud-mob-total-h) - 8px) !important;
+    max-height: calc(100dvh - var(--sud-mob-total-h) - 8px) !important;
   }
 }
 
@@ -670,6 +902,9 @@ body[data-k6-sub="hareketler"] #k6EntriesList {
   justify-content: flex-start !important;
   flex-wrap: nowrap !important;
   gap: 5px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
   margin: 0 0 7px 0 !important;
   font-size: 13.5px !important;
   line-height: 1.25 !important;
@@ -678,6 +913,13 @@ body[data-k6-sub="hareketler"] #k6EntriesList {
 #view-k2 .card > h3 .card-badge-pair,
 #view-k2 .card > h3 > span:last-child:not(.sud-panel-sym) {
   margin-left: auto !important;
+  min-width: 0 !important;
+  max-width: 44% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  flex-shrink: 1 !important;
+  font-size: 10.5px !important;
 }
 
 /* Sağ panel LCD ekranları tüm cihazlarda tek ölçü & net cam görünüm */
@@ -691,6 +933,8 @@ body[data-k6-sub="hareketler"] #k6EntriesList {
 #view-k2 .sud-hit-canvas,
 #view-k2 .k2-svg-box {
   width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
   height: 246px !important;
   min-height: 246px !important;
   max-height: 246px !important;
@@ -852,7 +1096,10 @@ body[data-k6-sub="hareketler"] #k6EntriesList {
     display: flex !important;
     flex-direction: column !important;
     flex: 1 1 0% !important;
+    width: 100% !important;
+    max-width: 100% !important;
     height: 100% !important;
+    min-width: 0 !important;
     min-height: 0 !important;
     gap: 0 !important;
   }
@@ -916,7 +1163,10 @@ body[data-k6-sub="hareketler"] #k6EntriesList {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 12px !important;
     flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
     height: 100% !important;
+    min-width: 0 !important;
     min-height: 0 !important;
     align-items: stretch !important;
   }
@@ -929,11 +1179,15 @@ body[data-k6-sub="hareketler"] #k6EntriesList {
   #view-k2 .sud-vest-grid > .card,
   #view-k2 .sud-sisi-grid > .card,
   #view-k2 .sud-hit-grid > .card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
     height: 100% !important;
     display: flex !important;
     flex-direction: column !important;
     min-height: 0 !important;
     padding: 9px 12px !important;
+    box-sizing: border-box !important;
     overflow: hidden !important;
   }
 
@@ -968,6 +1222,33 @@ body[data-k6-sub="hareketler"] #k6EntriesList {
   }
   #view-k2 .kpi-box {
     padding: 5px 8px !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  html[data-sud-pinned-active="1"] #view-k2 .kpi-grid,
+  html[data-sud-pinned-active="1"] #view-k2 .sud-tymp-kpis,
+  html[data-sud-pinned-active="1"] #view-k2 .sud-oae-kpis,
+  html[data-sud-pinned-active="1"] #view-k2 .sud-abr-kpis,
+  html[data-sud-pinned-active="1"] #view-k2 .sud-vest-kpis,
+  html[data-sud-pinned-active="1"] #view-k2 .sud-sisi-kpis,
+  html[data-sud-pinned-active="1"] #view-k2 .sud-hit-kpis {
+    gap: 5px !important;
+  }
+  html[data-sud-pinned-active="1"] #view-k2 .kpi-box {
+    padding: 4px 6px !important;
+  }
+  html[data-sud-pinned-active="1"] #view-k2 .kpi-label {
+    font-size: 9.8px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  html[data-sud-pinned-active="1"] #view-k2 .kpi-val {
+    font-size: 14px !important;
+    white-space: nowrap !important;
+  }
+  html[data-sud-pinned-active="1"] #view-k2 .card > h3 {
+    font-size: 12.2px !important;
   }
   #view-k2 .kpi-label {
     font-size: 10.5px !important;
@@ -1002,6 +1283,8 @@ body[data-k6-sub="hareketler"] #k6EntriesList {
   #view-k2 table.sud-oae-table,
   #view-k2 table.sud-hit-table,
   #view-k2 table.k2-rgdt-table {
+    width: 100% !important;
+    table-layout: fixed !important;
     margin-top: 6px !important;
     font-size: 11px !important;
   }
@@ -1138,35 +1421,47 @@ body[data-k6-sub="hareketler"] #k6EntriesList {
   align-items: center !important;
   justify-content: center !important;
   gap: 2px !important;
-  font-size: 9.8px !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.03em !important;
+  font-size: 9.2px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
   text-transform: uppercase !important;
   cursor: pointer;
-  border: 2px solid rgba(56, 189, 248, 0.72) !important;
+  border: 1.5px solid rgba(148, 163, 184, 0.44) !important;
   background:
-    radial-gradient(circle at 35% 28%, rgba(56, 189, 248, 0.36), rgba(14, 116, 144, 0.92) 72%, rgba(8, 47, 73, 0.98) 100%) !important;
-  color: #f0f9ff !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.28) !important;
+    radial-gradient(circle at 35% 28%, rgba(56, 189, 248, 0.16), rgba(24, 34, 48, 0.96) 72%, rgba(12, 18, 28, 0.98) 100%) !important;
+  color: #cbd5e1 !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.16) !important;
   transition: transform 0.1s ease, box-shadow 0.14s ease, border-color 0.14s ease !important;
 }
 .k2-tone-circle-btn:hover {
-  filter: brightness(1.08);
+  border-color: rgba(56, 189, 248, 0.72) !important;
+  color: #e0f2fe !important;
 }
 .k2-tone-circle-btn:active {
   transform: translateY(1px) scale(0.96);
 }
 .k2-tone-circle-btn.is-active,
 .k2-tone-circle-btn.danger {
-  border-color: #f87171 !important;
+  border-color: rgba(248, 113, 113, 0.85) !important;
   background:
-    radial-gradient(circle at 35% 28%, rgba(248, 113, 113, 0.48), rgba(185, 28, 28, 0.94) 72%, rgba(127, 29, 29, 0.98) 100%) !important;
-  color: #fef2f2 !important;
-  box-shadow: 0 0 14px rgba(239, 68, 68, 0.52), inset 0 1px 1px rgba(255, 255, 255, 0.32) !important;
+    radial-gradient(circle at 35% 28%, rgba(239, 68, 68, 0.24), rgba(127, 29, 29, 0.94) 72%, rgba(69, 10, 10, 0.98) 100%) !important;
+  color: #fecaca !important;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.18) !important;
 }
 .k2-tone-circle-btn .k2-tone-ico {
-  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   line-height: 1;
+}
+.k2-tone-circle-btn .k2-tone-ico svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* AC40 sol panel sifir tasma sıkılastirmasi (1366x768) */
@@ -1222,14 +1517,24 @@ body[data-k6-sub="hareketler"] #k6EntriesList {
   border-radius: 7px;
   border: 1px solid rgba(148, 163, 184, 0.28);
   background: rgba(25, 36, 52, 0.85);
-  color: #e2e8f0;
+  color: #cbd5e1;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: border-color 0.12s ease, background 0.12s ease, transform 0.08s ease;
+}
+.sud-ai-mbtn svg,
+.sud-ai-mic-inline svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .sud-ai-mbtn:hover {
   border-color: #38bdf8;

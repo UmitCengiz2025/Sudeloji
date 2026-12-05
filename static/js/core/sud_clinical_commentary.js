@@ -4,19 +4,41 @@ if (global.__sudClinicalCommentaryV105) return;
 global.__sudClinicalCommentaryV105 = true;
 const STYLE_ID = "sud-clinical-commentary-css";
 const CASE_STORAGE_KEY = "sudeloji_active_case_code_v1";
+const COMM_VAR_KEY = "sudeloji_commentary_variety_v1";
+function pickCommentaryPhrase(bucket, options) {
+if (!Array.isArray(options) || !options.length) return "";
+let st = {};
+try { st = JSON.parse(sessionStorage.getItem(COMM_VAR_KEY) || "{}"); } catch {}
+const recent = Array.isArray(st[bucket]) ? st[bucket] : [];
+const avail = options.map((v, i) => ({ v, i })).filter((x) => !recent.includes(x.i));
+const chosen = (avail.length ? avail[0] : { v: options[0], i: 0 });
+st[bucket] = [chosen.i, ...recent.filter((x) => x !== chosen.i)].slice(0, Math.min(options.length - 1, 2));
+try { sessionStorage.setItem(COMM_VAR_KEY, JSON.stringify(st)); } catch {}
+return chosen.v;
+}
+function joinAdvice(bridge, advice) {
+let a = String(advice || "").trim().replace(/^\s*(?:\d+[.)]\s*|birinci\s+|ikinci\s+|önce\s+)/i, "");
+if (!a) return "";
+const b = String(bridge || "").trim();
+if (!b) return a;
+if (/[:.!?]$/.test(b)) return `${b} ${a}`;
+const keepUpper = /^([A-ZÇĞİÖŞÜ]{2,}|\/|\d|KBB|AC40|OAE|ABR|SRT|SISI)/.test(a);
+if (!keepUpper) a = a.charAt(0).toLocaleLowerCase("tr-TR") + a.slice(1);
+return `${b} ${a}`;
+}
 const DEVICE_NAV = {
-ac40: { label: "AC40 Saf Ses Odyometri", href: "/cihaz/ac40", prev: "Önce dış kulak/orta kulak kontrolü (Timpanometri) önerilir.", nextHref: "/cihaz/konusma", nextLabel: "Konuşma (SRT/WRS)" },
-speech: { label: "Konuşma Odyometrisi (SRT/WRS)", href: "/cihaz/konusma", prev: "Önce AC40 saf ses ortalaması (SSO) ölçülmüş olmalıdır.", nextHref: "/cihaz/snr", nextLabel: "SNR-50 & Kayıp Sim." },
+ac40: { label: "AC40 Saf Ses Odyometri", href: "/cihaz/ac40", prev: "Dış ve orta kulak kontrolünün (Timpanometri) yapılmış olması önerilir.", nextHref: "/cihaz/konusma", nextLabel: "Konuşma (SRT/WRS)" },
+speech: { label: "Konuşma Odyometrisi (SRT/WRS)", href: "/cihaz/konusma", prev: "AC40 saf ses ortalaması (SSO) ölçülmüş olmalıdır.", nextHref: "/cihaz/snr", nextLabel: "SNR-50 & Kayıp Sim." },
 tymp: { label: "Timpanometri & Akustik Refleks", href: "/cihaz/timpanometri", prev: "Otoskopik kulak kanalı açıklığı doğrulanmış olmalıdır.", nextHref: "/cihaz/oae", nextLabel: "OAE Otoakustik" },
-oae: { label: "OAE Otoakustik Emisyon", href: "/cihaz/oae", prev: "Orta kulak efüzyonunu dışlamak için öncelikle Timpanometri önerilir.", nextHref: "/cihaz/abr", nextLabel: "ABR / BERA" },
-abr: { label: "ABR / BERA Beyinsapı Cevabı", href: "/cihaz/abr", prev: "OAE + Timpanometri tarama sonucuyla birlikte yorumlanmalıdır.", nextHref: "/cihaz/ac40", nextLabel: "AC40 Odyometre" },
+oae: { label: "OAE Otoakustik Emisyon", href: "/cihaz/oae", prev: "Orta kulak efüzyonunu dışlamak için Timpanometri bulgusu önerilir.", nextHref: "/cihaz/abr", nextLabel: "ABR / BERA" },
+abr: { label: "ABR / BERA Beyinsapı Cevabı", href: "/cihaz/abr", prev: "OAE ve Timpanometri tarama sonucuyla birlikte yorumlanmalıdır.", nextHref: "/cihaz/ac40", nextLabel: "AC40 Odyometre" },
 ling6: { label: "Ling 6 Doğrulama", href: "/cihaz/ling6", prev: "Cihaz/implant pil ve bağlantı kontrolü yapılmış olmalıdır.", nextHref: "/studyo", nextLabel: "K1 Oyun Stüdyosu" },
-vocoder: { label: "CI Vokoder Simülatörü", href: "/cihaz/vokoder", prev: "Aile danışmanlığı öncesi temel AC40 / Ling 6 verisi hazır olmalıdır.", nextHref: "/cihaz/snr", nextLabel: "SNR-50 & Kayıp Sim." },
+vocoder: { label: "CI Vokoder Simülatörü", href: "/cihaz/vokoder", prev: "Aile danışmanlığı için temel AC40 / Ling 6 verisi hazır olmalıdır.", nextHref: "/cihaz/snr", nextLabel: "SNR-50 & Kayıp Sim." },
 rt60: { label: "RT60 Akustik Ölçer", href: "/cihaz/rt60", prev: "Terapi odası veya sınıf ortam gürültüsü kontrol edilmiş olmalıdır.", nextHref: "/cihaz/snr", nextLabel: "SNR-50 & Kayıp Sim." },
 hood: { label: "Hood Maskeleme Ünitesi", href: "/cihaz/hood", prev: "AC40 maskesiz hava-kemik farkı (≥15 dB) belirlenmiş olmalıdır.", nextHref: "/cihaz/ac40", nextLabel: "AC40 Odyometre" },
 rgdt: { label: "RGDT Zamansal Boşluk Algısı", href: "/cihaz/rgdt", prev: "Periferik işitme eşikleri AC40 ile doğrulanmış olmalıdır.", nextHref: "/gelisim", nextLabel: "Gelişim Raporu" },
 snr: { label: "SNR-50 & Kayıp Simülatörü", href: "/cihaz/snr", prev: "AC40 eşikleri ve Konuşma SRT verisi ile entegre çalışır.", nextHref: "/cihaz/hit", nextLabel: "HIT Test Kutusu" },
-tinnitus: { label: "Tinnitus Eşleştirme & Notch", href: "/cihaz/tinnitus", prev: "Önce AC40 ile çınlama frekans bandındaki işitme eşiği belirlenmelidir.", nextHref: "/gelisim", nextLabel: "Gelişim Raporu" },
+tinnitus: { label: "Tinnitus Eşleştirme & Notch", href: "/cihaz/tinnitus", prev: "AC40 ile çınlama frekans bandındaki işitme eşiği belirlenmiş olmalıdır.", nextHref: "/gelisim", nextLabel: "Gelişim Raporu" },
 vestibular: { label: "Vestibüler Lab (vHIT / VNG)", href: "/cihaz/vestibuler", prev: "Boyun ve oküler mobilite taraması yapılmış olmalıdır.", nextHref: "/cihaz/abr", nextLabel: "ABR / BERA" },
 sisi: { label: "SISI · Tone Decay · ABLB Bataryası", href: "/cihaz/sisi", prev: "AC40 eşiklerinin en az 20 dB üstü sunum gerektirir.", nextHref: "/cihaz/abr", nextLabel: "ABR / BERA" },
 hit: { label: "HIT Test Kutusu (IEC 60118)", href: "/cihaz/hit", prev: "2 cc coupler kalibrasyonu doğrulanmış olmalıdır.", nextHref: "/cihaz/ling6", nextLabel: "Ling 6 Doğrulama" },
@@ -250,7 +272,12 @@ if (otherTests.length) {
 const lastOther = otherTests[0];
 clinicalText += ` Vakanın önceki ${lastOther.device_label} kaydı da (${lastOther.history_trend || "mevcut"}) bütünsel takipte dikkate alınmıştır.`;
 } else {
-clinicalText += " Bu vaka için ilk çok-cihazlı temel referans kaydı oluşturuluyor.";
+clinicalText += " " + pickCommentaryPhrase("baseline_tail", [
+"Bu ölçüm vakanın çok-cihazlı temel referansını oluşturuyor.",
+"Başlangıç klinik tablosu için referans verisi kaydedilebilir.",
+"Çok-cihazlı izlem için başlangıç eşiği hazır.",
+"İlk değerlendirme verisi karşılaştırma zemini sunar.",
+]);
 }
 return {
 autoCommentary: clinicalText,
@@ -261,6 +288,19 @@ nextLabel: snap.meta.nextLabel,
 trend,
 prevCount: sameDevicePast.length,
 };
+}
+function composeSpokenCommentary(ev, userNote = "") {
+if (!ev) return "";
+const bridge = pickCommentaryPhrase("next_advice", [
+"Sıradaki aşama olarak",
+"Devamında",
+"Takip açısından",
+"Önerilen adım:",
+"",
+]);
+const nextPart = joinAdvice(bridge, ev.nextAdvice);
+const notePart = userNote ? ` Eklenen gözlem: ${userNote}` : "";
+return `${ev.autoCommentary} ${nextPart}${notePart}`.trim();
 }
 function injectStyles() {
 if (document.getElementById(STYLE_ID)) return;
@@ -522,6 +562,15 @@ return list;
 } catch {}
 return [];
 }
+composeSpokenCommentary(ev, userNote = "") {
+return composeSpokenCommentary(ev, userNote);
+}
+getSpokenSummary() {
+if (!this._currentEval || !this._currentEval.ev) return "";
+const noteEl = document.getElementById("sudEvalNoteInp");
+const uNote = (noteEl && noteEl.value ? noteEl.value : "").trim();
+return composeSpokenCommentary(this._currentEval.ev, uNote);
+}
 speak(text) {
 const clean = String(text || "").trim();
 if (!clean) return;
@@ -558,23 +607,28 @@ const mediaBar = host.querySelector("#sudAiMediaBar");
 if (mediaBar && mediaBar.nextSibling) host.insertBefore(card, mediaBar.nextSibling);
 else host.prepend(card);
 }
-const trendTxt = ev.trend === "iyilesme" ? "📈 İyileşme" : (ev.trend === "takip_gerekli" ? "⚠ Yakın Takip" : (ev.trend === "stabil" ? "● Stabil" : "★ Baz Ölçüm"));
+const trendTxt = ev.trend === "iyilesme" ? "İyileşme" : (ev.trend === "takip_gerekli" ? "Yakın Takip" : (ev.trend === "stabil" ? "Stabil" : "Baz Ölçüm"));
+const icoSvg = (d) => `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICO_EVAL = icoSvg('<path d="M4 19V5"/><path d="M4 19h16"/><polyline points="7 14 11 10 15 13 19 7"/>');
+const ICO_SAVE = icoSvg('<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><rect x="8" y="14" width="8" height="6"/>');
+const ICO_REP = icoSvg('<rect x="5" y="4" width="14" height="16" rx="1.5"/><line x1="8.5" y1="9" x2="15.5" y2="9"/><line x1="8.5" y1="13" x2="15.5" y2="13"/><line x1="8.5" y1="17" x2="12.5" y2="17"/>');
+const ICO_VID = icoSvg('<rect x="3" y="7" width="13" height="10" rx="1.5"/><polygon points="16 10 21 7.5 21 16.5 16 14"/>');
 card.innerHTML = `
 <div class="sud-eval-head">
-<span>📊 Ölçüm Yorumu · ${escHtml(cc)}</span>
+<span style="display:inline-flex;align-items:center;gap:5px;">${ICO_EVAL}<span>Ölçüm Yorumu · ${escHtml(cc)}</span></span>
 <span class="sud-eval-pill">${trendTxt}</span>
 </div>
 <div class="sud-eval-box" id="sudEvalAutoTxt">${escHtml(ev.autoCommentary)}</div>
 <div style="font-size:11px;opacity:.88;">
-<strong>⏮ Önceki Adım:</strong> ${escHtml(ev.prevAdvice)}<br/>
-<strong>⏭ Sonraki Tavsiye:</strong> ${escHtml(ev.nextAdvice)}
+<strong>Önceki Durum:</strong> ${escHtml(ev.prevAdvice)}<br/>
+<strong>Sonraki Tavsiye:</strong> ${escHtml(ev.nextAdvice)}
 </div>
 <textarea class="sud-eval-inp" id="sudEvalNoteInp" placeholder="Öğrenci / Odyolog klinik gözlem notu ekle..."></textarea>
 <div class="sud-eval-actions">
-<button type="button" class="sud-eval-btn is-teal" data-eval-act="analyze">📊 Yorumla</button>
-<button type="button" class="sud-eval-btn is-ok" data-eval-act="save">💾 Kaydet</button>
-<button type="button" class="sud-eval-btn" data-eval-act="report">📋 Rapor &amp; İnceleme</button>
-<button type="button" class="sud-eval-btn" data-eval-act="video">🎥 Video/Ses</button>
+<button type="button" class="sud-eval-btn is-teal" data-eval-act="analyze">${ICO_EVAL}<span>Yorumla</span></button>
+<button type="button" class="sud-eval-btn is-ok" data-eval-act="save">${ICO_SAVE}<span>Kaydet</span></button>
+<button type="button" class="sud-eval-btn" data-eval-act="report">${ICO_REP}<span>Rapor</span></button>
+<button type="button" class="sud-eval-btn" data-eval-act="video">${ICO_VID}<span>Video/Ses</span></button>
 </div>
 <div id="sudEvalSaveStat" style="font-size:10.5px;color:#94a3b8;"></div>
 `;
@@ -614,7 +668,7 @@ if (res.ok) {
 this._cachedNotesByCase.delete(cc);
 if (stEl) stEl.textContent = `✓ ${cc} · ${freshSnap.deviceLabel} yorumu kaydedildi (Akademisyen/Rapor ekranında görünür).`;
 if (global.SudCommandLcd?.isSpeakerEnabled?.()) {
-this.speak(`${freshSnap.deviceLabel} ölçüm yorumu kaydedildi. ${freshEv.nextAdvice}`);
+this.speak(`${freshSnap.deviceLabel} ölçüm yorumu kaydedildi. ${joinAdvice(pickCommentaryPhrase("save_next", ["Devamında", "Şimdi", ""]), freshEv.nextAdvice)}`);
 }
 } else {
 if (stEl) stEl.textContent = "Kaydedilemedi — vaka kodunu kontrol edin.";
@@ -630,7 +684,7 @@ this.openReportModal({ caseCode: cc, tab: "video" });
 });
 }
 if (speakAfter) {
-this.speak(`${ev.autoCommentary} Sonraki adım tavsiyesi: ${ev.nextAdvice}`);
+this.speak(composeSpokenCommentary(ev));
 }
 }
 async openReportModal(opts = {}) {
@@ -771,7 +825,8 @@ ${n.clinician_note ? `<div style="padding:5px 8px;border-left:3px solid #38bdf8;
 bodyEl.querySelectorAll(".sud-cj-note[data-note-id]").forEach((cardEl) => {
 const nid = cardEl.dataset.noteId;
 const noteObj = notes.find((x) => x.note_id === nid);
-const fullSpeech = `${noteObj.device_label}. ${noteObj.auto_commentary}${noteObj.clinician_note ? " Klinik not: " + noteObj.clinician_note : ""} Sonraki tavsiye: ${noteObj.next_step_advice}${noteObj.academician_comment ? " Akademisyen yorumu: " + noteObj.academician_comment : ""}`;
+const bridge = pickCommentaryPhrase("modal_next", ["Devamında", "Takiben", "Önerilen adım:"]);
+const fullSpeech = `${noteObj.device_label}. ${noteObj.auto_commentary}${noteObj.clinician_note ? " Gözlem notu: " + noteObj.clinician_note : ""} ${joinAdvice(bridge, noteObj.next_step_advice)}${noteObj.academician_comment ? " Akademisyen notu: " + noteObj.academician_comment : ""}`;
 cardEl.querySelector("[data-note-speak]")?.addEventListener("click", () => this.speak(fullSpeech));
 cardEl.querySelector("[data-note-replay]")?.addEventListener("click", () => this.speak(fullSpeech));
 cardEl.querySelector("[data-note-del]")?.addEventListener("click", async () => {
