@@ -1,6 +1,6 @@
 {
-  "version": "v3-20261204003911",
-  "generated_utc": "2026-12-04T00:39:12Z",
+  "version": "v3-20261205095846",
+  "generated_utc": "2026-12-05T10:18:53Z",
   "count": 25,
   "languages": [
     {
@@ -9,9 +9,9 @@
       "flag": "🇹🇷",
       "rtl": false,
       "voice": "tr-TR-EmelNeural",
-      "version": "v3-20261204003911",
+      "version": "v3-20261205095846",
       "strings_count": 0,
-      "tts_count": 41,
+      "tts_count": 83,
       "pack_url": "/static/i18n/tr/pack.json"
     },
     {
@@ -20,9 +20,9 @@
       "flag": "🇬🇧",
       "rtl": false,
       "voice": "en-US-JennyNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 1391,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1860,
+      "tts_count": 50,
       "pack_url": "/static/i18n/en/pack.json"
     },
     {
@@ -31,9 +31,9 @@
       "flag": "🇩🇪",
       "rtl": false,
       "voice": "de-DE-KatjaNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 1507,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1974,
+      "tts_count": 48,
       "pack_url": "/static/i18n/de/pack.json"
     },
     {
@@ -42,9 +42,9 @@
       "flag": "🇫🇷",
       "rtl": false,
       "voice": "fr-FR-DeniseNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 1343,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1843,
+      "tts_count": 48,
       "pack_url": "/static/i18n/fr/pack.json"
     },
     {
@@ -53,9 +53,9 @@
       "flag": "🇪🇸",
       "rtl": false,
       "voice": "es-ES-ElviraNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 1343,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1843,
+      "tts_count": 48,
       "pack_url": "/static/i18n/es/pack.json"
     },
     {
@@ -64,9 +64,9 @@
       "flag": "🇸🇦",
       "rtl": true,
       "voice": "ar-SA-ZariyahNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 1343,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1843,
+      "tts_count": 48,
       "pack_url": "/static/i18n/ar/pack.json"
     },
     {
@@ -75,9 +75,9 @@
       "flag": "🇷🇺",
       "rtl": false,
       "voice": "ru-RU-SvetlanaNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 1343,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1843,
+      "tts_count": 46,
       "pack_url": "/static/i18n/ru/pack.json"
     },
     {
@@ -86,9 +86,9 @@
       "flag": "🇨🇳",
       "rtl": false,
       "voice": "zh-CN-XiaoxiaoNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 1343,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1843,
+      "tts_count": 48,
       "pack_url": "/static/i18n/zh-CN/pack.json"
     },
     {
@@ -97,9 +97,9 @@
       "flag": "🇯🇵",
       "rtl": false,
       "voice": "ja-JP-NanamiNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 1347,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 2051,
+      "tts_count": 52,
       "pack_url": "/static/i18n/ja/pack.json"
     },
     {
@@ -108,9 +108,9 @@
       "flag": "🇰🇷",
       "rtl": false,
       "voice": "ko-KR-SunHiNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 1343,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1843,
+      "tts_count": 48,
       "pack_url": "/static/i18n/ko/pack.json"
     },
     {
@@ -119,9 +119,9 @@
       "flag": "🇮🇹",
       "rtl": false,
       "voice": "it-IT-ElsaNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 1343,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1843,
+      "tts_count": 48,
       "pack_url": "/static/i18n/it/pack.json"
     },
     {
@@ -130,9 +130,9 @@
       "flag": "🇧🇷",
       "rtl": false,
       "voice": "pt-BR-FranciscaNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 1343,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1843,
+      "tts_count": 48,
       "pack_url": "/static/i18n/pt/pack.json"
     },
     {
@@ -141,9 +141,9 @@
       "flag": "🇳🇱",
       "rtl": false,
       "voice": "nl-NL-ColetteNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 1343,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1843,
+      "tts_count": 48,
       "pack_url": "/static/i18n/nl/pack.json"
     },
     {
@@ -152,9 +152,9 @@
       "flag": "🇵🇱",
       "rtl": false,
       "voice": "pl-PL-ZofiaNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 1343,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1843,
+      "tts_count": 48,
       "pack_url": "/static/i18n/pl/pack.json"
     },
     {
@@ -163,9 +163,9 @@
       "flag": "🇦🇿",
       "rtl": false,
       "voice": "az-AZ-BanuNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 1324,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1841,
+      "tts_count": 48,
       "pack_url": "/static/i18n/az/pack.json"
     },
     {
@@ -174,9 +174,9 @@
       "flag": "🇮🇷",
       "rtl": true,
       "voice": "fa-IR-DilaraNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 1343,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1843,
+      "tts_count": 48,
       "pack_url": "/static/i18n/fa/pack.json"
     },
     {
@@ -185,9 +185,9 @@
       "flag": "🇺🇦",
       "rtl": false,
       "voice": "uk-UA-PolinaNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 1343,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1843,
+      "tts_count": 48,
       "pack_url": "/static/i18n/uk/pack.json"
     },
     {
@@ -196,8 +196,8 @@
       "flag": "🇬🇷",
       "rtl": false,
       "voice": "el-GR-AthinaNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 1343,
+      "version": "v3-20261205095846",
+      "strings_count": 1843,
       "tts_count": 40,
       "pack_url": "/static/i18n/el/pack.json"
     },
@@ -207,9 +207,9 @@
       "flag": "🇸🇪",
       "rtl": false,
       "voice": "sv-SE-SofieNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 1311,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1843,
+      "tts_count": 46,
       "pack_url": "/static/i18n/sv/pack.json"
     },
     {
@@ -218,9 +218,9 @@
       "flag": "🇮🇳",
       "rtl": false,
       "voice": "hi-IN-SwaraNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 892,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1808,
+      "tts_count": 48,
       "pack_url": "/static/i18n/hi/pack.json"
     },
     {
@@ -229,9 +229,9 @@
       "flag": "🇮🇩",
       "rtl": false,
       "voice": "id-ID-GadisNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 772,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1804,
+      "tts_count": 48,
       "pack_url": "/static/i18n/id/pack.json"
     },
     {
@@ -240,9 +240,9 @@
       "flag": "🇻🇳",
       "rtl": false,
       "voice": "vi-VN-HoaiMyNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 398,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1780,
+      "tts_count": 48,
       "pack_url": "/static/i18n/vi/pack.json"
     },
     {
@@ -251,9 +251,9 @@
       "flag": "🇷🇴",
       "rtl": false,
       "voice": "ro-RO-AlinaNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 398,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1780,
+      "tts_count": 48,
       "pack_url": "/static/i18n/ro/pack.json"
     },
     {
@@ -262,9 +262,9 @@
       "flag": "🇧🇬",
       "rtl": false,
       "voice": "bg-BG-KalinaNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 398,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1780,
+      "tts_count": 48,
       "pack_url": "/static/i18n/bg/pack.json"
     },
     {
@@ -273,9 +273,9 @@
       "flag": "🇮🇱",
       "rtl": true,
       "voice": "he-IL-HilaNeural",
-      "version": "v3-20261204003911",
-      "strings_count": 398,
-      "tts_count": 41,
+      "version": "v3-20261205095846",
+      "strings_count": 1780,
+      "tts_count": 48,
       "pack_url": "/static/i18n/he/pack.json"
     }
   ]

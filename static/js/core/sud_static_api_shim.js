@@ -661,7 +661,7 @@ action,
 tts: { ready: false },
 }, 200);
 }
-if (p === "/api/ai/tts/speak") return jsonResp({ ready: false, fallback: "speech_synthesis" });
+if (p === "/api/ai/tts/speak" || p === "/api/ai/tts/stream" || p === "/api/ai/tts/speak-lang") return jsonResp({ ready: false, fallback: "speech_synthesis" });
 if (p === "/api/settings") {
 if (method === "POST") saveJson(LS.SETTINGS, body);
 return jsonResp({ ok: true, settings: loadJson(LS.SETTINGS, {}) });

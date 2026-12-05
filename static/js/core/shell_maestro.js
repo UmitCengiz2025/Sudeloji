@@ -816,12 +816,13 @@ try { global.speechSynthesis.cancel(); } catch {}
 async speakText(text, stageId, cachedUrl) {
 if (!this.prefs.voiceOn || !text) return;
 this.stopSpeech();
-if (global.SudI18n && typeof global.SudI18n.speak === "function" && typeof global.SudI18n.getLang === "function" && global.SudI18n.getLang() !== "tr") {
+if (!cachedUrl && global.SudI18n && typeof global.SudI18n.speak === "function") {
 try {
 this.speaking = true;
-await global.SudI18n.speak(text, { autoTranslate: true });
+const mode = (stageId === "ask" || stageId === "maestro_live") ? "dynamic" : "auto";
+const ok = await global.SudI18n.speak(text, { autoTranslate: true, mode });
 this.speaking = false;
-return;
+if (ok) return;
 } catch {
 this.speaking = false;
 }

@@ -892,6 +892,7 @@ speechPaused = true;
 try { if (lcdTtsCtx && lcdTtsCtx.state === "running") lcdTtsCtx.suspend(); } catch {}
 try { if (activeAudio && !activeAudio.paused) activeAudio.pause(); } catch {}
 try { if (global.speechSynthesis && global.speechSynthesis.speaking) global.speechSynthesis.pause(); } catch {}
+try { global.SudI18n?.pauseSpeaking?.(); } catch {}
 setSpeakBtnState("idle");
 }
 function resumeSpeech() {
@@ -900,6 +901,7 @@ speechPaused = false;
 try { if (lcdTtsCtx && lcdTtsCtx.state === "suspended") lcdTtsCtx.resume(); } catch {}
 try { if (activeAudio && activeAudio.paused) activeAudio.play().catch(() => {}); } catch {}
 try { if (global.speechSynthesis && global.speechSynthesis.paused) global.speechSynthesis.resume(); } catch {}
+try { global.SudI18n?.resumeSpeaking?.(); } catch {}
 setSpeakBtnState("speaking");
 wakeOscilloscope();
 return true;
@@ -924,7 +926,8 @@ s = s.replace(/(^|[.!?]\s+)([a-zçğıöşü])/g, (_, sep, ch) => (sep || "") + 
 s = s.replace(/\s*\bNeden\?\s*/g, " ");
 return s.replace(/\s+/g, " ").trim();
 }
-function speakForced(text) {
+let langRespeakTimer = 0;
+function speakForced(text, packKeyOrOpts) {
 const clean = sanitizeSpokenText(text);
 if (!clean) return;
 lastSpokenText = clean;
@@ -933,8 +936,23 @@ try { global.SudI18n?.stopSpeaking?.(); } catch {}
 speechMuted = false;
 speechPaused = false;
 setSpeakBtnState("speaking");
+const opts = (packKeyOrOpts && typeof packKeyOrOpts === "object")
+? {
+mode: packKeyOrOpts.mode || (packKeyOrOpts.packKey ? "static" : "auto"),
+packKey: packKeyOrOpts.packKey || "",
+autoTranslate: packKeyOrOpts.autoTranslate,
+}
+: {
+mode: packKeyOrOpts ? "static" : "auto",
+packKey: String(packKeyOrOpts || ""),
+autoTranslate: true,
+};
 if (global.SudI18n && typeof global.SudI18n.speak === "function") {
-global.SudI18n.speak(clean.slice(0, 320), { autoTranslate: true })
+global.SudI18n.speak(clean.slice(0, 600), {
+autoTranslate: opts.autoTranslate !== false,
+mode: opts.mode,
+packKey: opts.packKey || "",
+})
 .catch(() => { pendingAutoSpeakText = clean; })
 .finally(() => setSpeakBtnState(speechMuted ? "muted" : "idle"));
 return;
@@ -1494,7 +1512,6 @@ ${backHtml}
 <span class="sud-v3-mbreak" aria-hidden="true"></span>
 <div class="sud-v3-right">
 <a class="sud-v3-pill is-cal-wn" id="sudLcdCalTag" href="/kalibrasyon" aria-label="Kalibrasyon Durumu"><span class="sud-v3-dot"></span><span class="sud-v3-cal-txt">Referans</span></a>
-<button type="button" class="sud-v3-pill" id="sudLcdLangBtn" data-no-translate="1" aria-label="Dil Seçimi">${GLOBE_SVG}<span>${curLangCode}</span></button>
 <button type="button" class="sud-v3-pill is-icon-only" id="sudLcdSpeakBtn" data-no-translate="1" aria-label="Sesli Rehber Aç veya Sustur">${SPEAKER_OFF_SVG}</button>
 <button type="button" class="sud-v3-pill is-icon-only" id="sudLcdAuthBtn" data-no-translate="1" aria-label="Oturum ve Çıkış">${AUTH_SVG}</button>
 <button type="button" class="sud-v3-pill is-icon-only" id="sudLcdHelpBtn" data-no-translate="1" aria-label="Sayfa Rehberi ve Bilgi">${HELP_SVG}</button>
@@ -1534,7 +1551,8 @@ deck.innerHTML = `
 <div class="sud-deck-grid">
 ${menuHtml}
 </div>
-<div class="sud-deck-row" style="justify-content:space-between;padding-top:4px;border-top:1px solid rgba(148,163,184,0.16);">
+<div class="sud-deck-row" style="justify-content:space-between;padding-top:4px;border-top:1px solid rgba(148,163,184,0.16);flex-wrap:wrap;">
+<a class="sud-deck-btn is-tool" href="/ayarlar/dil">${GLOBE_SVG}<span>Dil &amp; Paket</span></a>
 <button type="button" class="sud-deck-btn is-tool" id="sudDeckUserBtn">👤 Profil &amp; Rol</button>
 <button type="button" class="sud-deck-btn is-tool" id="sudDeckInstallBtn" data-sud-install-btn="1">📲 Uygulama Kur</button>
 </div>
@@ -1556,30 +1574,22 @@ document.body.appendChild(rail);
 document.body.appendChild(toast);
 mountTopSpeechWaveBar();
 document.getElementById("sudLcdDeckBtn")?.addEventListener("click", () => setDeckOpen(!deckOpen));
-document.getElementById("sudLcdLangBtn")?.addEventListener("click", () => {
-if (global.SudI18n && typeof global.SudI18n.openLanguageModal === "function") {
-global.SudI18n.openLanguageModal();
-} else {
-showToast("Dil menüsü yükleniyor...");
-}
-});
 global.addEventListener("sudeloji:lang-changed", (e) => {
-const code = String(e?.detail?.lang || "tr").toUpperCase();
-const b = document.getElementById("sudLcdLangBtn");
-if (b) b.innerHTML = `${GLOBE_SVG}<span>${code}</span>`;
 const titleEl = document.getElementById("sudLcdV3Title");
 if (titleEl) setTranslatableText(titleEl, titleEl.dataset.sudSrcText || titleEl.textContent);
 const calTxtEl = document.querySelector("#sudLcdCalTag .sud-v3-cal-txt");
 if (calTxtEl) setTranslatableText(calTxtEl, calTxtEl.dataset.sudSrcText || calTxtEl.textContent);
+if (!e?.detail?.userInitiated) return;
+global.clearTimeout(langRespeakTimer);
 stopLcdSpeech();
 try { global.SudI18n?.stopSpeaking?.(); } catch {}
 if (isSpeakerEnabled()) {
-global.setTimeout(() => {
+langRespeakTimer = global.setTimeout(() => {
 const composed = global.SudMaestroCoach?.composeStepSpeech?.("intro");
 const t = computeLiveTelemetry();
 const spoken = composed || lastSpokenText || lastMaestroMsg || MAESTRO_HINTS[t.hintKey] || document.getElementById("sudLcdV3Title")?.textContent || "Sudeloji";
-speakForced(spoken);
-}, 350);
+speakForced(spoken, MAESTRO_HINTS[t.hintKey] ? { mode: "static", packKey: MAESTRO_HINTS[t.hintKey] } : { mode: "auto" });
+}, 320);
 }
 });
 backdrop.addEventListener("click", () => setDeckOpen(false));
@@ -1719,7 +1729,7 @@ if (next) {
 const composed = global.SudMaestroCoach?.composeStepSpeech?.("intro");
 const t = computeLiveTelemetry();
 const spoken = composed || lastMaestroMsg || MAESTRO_HINTS[t.hintKey] || document.getElementById("sudLcdV3Title")?.textContent || "Sudeloji";
-speakForced(spoken);
+speakForced(spoken, MAESTRO_HINTS[t.hintKey] ? { mode: "static", packKey: MAESTRO_HINTS[t.hintKey] } : { mode: "auto" });
 }
 });
 syncTopTogglePills();
@@ -1737,7 +1747,7 @@ if (!isSpeakerEnabled()) return;
 const composed = global.SudMaestroCoach?.composeStepSpeech?.("intro");
 const t = computeLiveTelemetry();
 const spoken = composed || lastMaestroMsg || MAESTRO_HINTS[t.hintKey] || document.getElementById("sudLcdV3Title")?.textContent || "";
-if (spoken) speakForced(spoken);
+if (spoken) speakForced(spoken, MAESTRO_HINTS[t.hintKey] ? { mode: "static", packKey: MAESTRO_HINTS[t.hintKey] } : { mode: "auto" });
 };
 global.setTimeout(autoSpeakPage, 460);
 const unlockPending = () => {
@@ -1952,13 +1962,13 @@ showToast("Sensör & İzin Merkezi yükleniyor...");
 if (!document.querySelector('link[href*="sud_mobile_responsive.css"]')) {
 const ml = document.createElement("link");
 ml.rel = "stylesheet";
-ml.href = "/static/css/sud_mobile_responsive.css?v=v109";
+ml.href = "/static/css/sud_mobile_responsive.css?v=v111";
 document.head.appendChild(ml);
 }
 if (!document.querySelector('link[href*="sud_medical_v3.css"]')) {
 const v3 = document.createElement("link");
 v3.rel = "stylesheet";
-v3.href = "/static/css/sud_medical_v3.css?v=v109";
+v3.href = "/static/css/sud_medical_v3.css?v=v111";
 document.head.appendChild(v3);
 }
 if (!document.querySelector('link[href*="sud_card_engrave.css"]')) {
@@ -1971,13 +1981,13 @@ if (global.SudCardEngrave && typeof global.SudCardEngrave.mountPageSymbol === "f
 global.SudCardEngrave.mountPageSymbol();
 } else if (!document.querySelector('script[src*="sud_card_engrave.js"]')) {
 const ceJs = document.createElement("script");
-ceJs.src = "/static/js/core/sud_card_engrave.js?v=v109";
+ceJs.src = "/static/js/core/sud_card_engrave.js?v=v111";
 ceJs.onload = () => global.SudCardEngrave?.mountPageSymbol?.();
 document.head.appendChild(ceJs);
 }
 if (!global.SudClinicalCommentary && !document.querySelector('script[src*="sud_clinical_commentary.js"]')) {
 const ccJs = document.createElement("script");
-ccJs.src = "/static/js/core/sud_clinical_commentary.js?v=v109";
+ccJs.src = "/static/js/core/sud_clinical_commentary.js?v=v111";
 document.head.appendChild(ccJs);
 }
 const DEVICE_HARDWARE_SPEC = {
@@ -2036,7 +2046,7 @@ global.setTimeout(() => { mountPanelEdgeCues(); mountDeviceHardwareStrip(); }, 4
 global.addEventListener("sudeloji:k2-tab", () => global.setTimeout(() => { mountPanelEdgeCues(); mountDeviceHardwareStrip(); }, 60));
 if (!global.SudI18n && !document.querySelector('script[src*="sud_i18n_online.js"]')) {
 const is = document.createElement("script");
-is.src = "/static/js/core/sud_i18n_online.js?v=v109";
+is.src = "/static/js/core/sud_i18n_online.js?v=v111";
 document.head.appendChild(is);
 }
 if (!global.SudOpakModal && !document.querySelector('script[src*="sud_opak_modal.js"]')) {
@@ -2148,6 +2158,7 @@ setSpeakerEnabled,
 isAiOpenPreferred,
 setAiOpenPreferred,
 speakForced,
+speakDynamic: (text, opts = {}) => speakForced(text, { ...opts, mode: "dynamic" }),
 speakIfEnabled,
 stopSpeech: stopLcdSpeech,
 pauseSpeech,

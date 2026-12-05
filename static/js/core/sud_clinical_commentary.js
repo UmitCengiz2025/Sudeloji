@@ -575,7 +575,7 @@ speak(text) {
 const clean = String(text || "").trim();
 if (!clean) return;
 if (global.SudCommandLcd && typeof global.SudCommandLcd.speakForced === "function") {
-global.SudCommandLcd.speakForced(clean);
+global.SudCommandLcd.speakForced(clean, { mode: "dynamic" });
 } else if (global.SudMaestroCoach && typeof global.SudMaestroCoach.speakStep === "function") {
 global.SudMaestroCoach.speakStep(clean);
 }

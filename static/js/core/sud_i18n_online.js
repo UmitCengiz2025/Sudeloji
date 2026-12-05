@@ -4,8 +4,11 @@ if (global.__sudI18nOnlineV90) return;
 global.__sudI18nOnlineV90 = true;
 const LANG_KEY = "sudeloji_lang";
 const CACHE_KEY = "sudeloji_tr_cache_v1";
-const PACK_CACHE_NAME = "sudeloji-i18n-packs-v1";
-const MANIFEST_VER_KEY = "sudeloji_i18n_manifest_ver_v1";
+const PACK_CACHE_NAME = "sudeloji-i18n-packs-v2";
+const MANIFEST_VER_KEY = "sudeloji_i18n_manifest_ver_v2";
+const ACTIVE_SNAPSHOT_KEY = "sudeloji_active_pack_strings_v2";
+const READY_VER_PREFIX = "sudeloji_pack_ready_v2_";
+const blobUrlCache = new Map();
 const LOCALE_BCP47 = {
 tr: "tr-TR", en: "en-US", de: "de-DE", fr: "fr-FR", es: "es-ES",
 ar: "ar-SA", ru: "ru-RU", "zh-CN": "zh-CN", ja: "ja-JP", ko: "ko-KR",
@@ -140,6 +143,8 @@ let pendingRetranslate = false;
 let mutTimer = 0;
 let activeAudio = null;
 let lastSpokenAudioUrl = "";
+let activeSpeechSeq = 0;
+let lastSpokenMode = "";
 function resolveLangMeta(code) {
 const raw = String(code || "tr").trim().toLowerCase();
 return languages.find((l) => l.code.toLowerCase() === raw) ||
@@ -182,8 +187,51 @@ return manifestMap;
 })();
 return manifestPromise;
 }
+function saveActiveSnapshot(code, pack) {
+if (!code || !pack || typeof pack !== "object") return;
+try {
+const snap = {
+code,
+version: String(pack.version || "1"),
+strings: pack.strings || {},
+tts: pack.tts || {},
+};
+localStorage.setItem(ACTIVE_SNAPSHOT_KEY, JSON.stringify(snap));
+} catch {}
+}
+function restoreSyncSnapshot(code) {
+if (!code || code === "tr") return false;
+try {
+const raw = localStorage.getItem(ACTIVE_SNAPSHOT_KEY);
+if (!raw) return false;
+const snap = JSON.parse(raw);
+if (!snap || snap.code !== code || !snap.strings) return false;
+loadedPacks[code] = {
+...makeEmptyPack(code),
+version: String(snap.version || "1"),
+strings: snap.strings || {},
+tts: snap.tts || {},
+};
+return true;
+} catch {
+return false;
+}
+}
+function isPackDownloaded(code) {
+const meta = resolveLangMeta(code);
+if (meta.code === "tr") {
+try { return Boolean(localStorage.getItem(READY_VER_PREFIX + "tr")); } catch { return true; }
+}
+try {
+return Boolean(localStorage.getItem(READY_VER_PREFIX + meta.code));
+} catch {
+return false;
+}
+}
 async function savePackToCacheStorage(code, pack) {
-if (typeof caches === "undefined" || !pack) return;
+if (!pack) return;
+if (code === currentLang) saveActiveSnapshot(code, pack);
+if (typeof caches === "undefined") return;
 try {
 const cache = await caches.open(PACK_CACHE_NAME);
 const url = `/static/i18n/${encodeURIComponent(code)}/pack.json`;
@@ -192,16 +240,16 @@ headers: { "Content-Type": "application/json; charset=utf-8" },
 }));
 } catch {}
 }
-async function loadLanguagePack(code) {
+async function loadLanguagePack(code, forceNetwork = false) {
 const meta = resolveLangMeta(code);
 const c = meta.code;
-if (loadedPacks[c]) return loadedPacks[c];
-if (packPromises[c]) return packPromises[c];
+if (!forceNetwork && loadedPacks[c]) return loadedPacks[c];
+if (!forceNetwork && packPromises[c]) return packPromises[c];
 packPromises[c] = (async () => {
 const mMap = await ensureManifest();
 const expectedVer = mMap[c]?.version ? String(mMap[c].version) : null;
 const staticUrl = `/static/i18n/${encodeURIComponent(c)}/pack.json`;
-if (typeof caches !== "undefined") {
+if (!forceNetwork && typeof caches !== "undefined") {
 try {
 const cache = await caches.open(PACK_CACHE_NAME);
 const match = await cache.match(staticUrl);
@@ -211,6 +259,7 @@ if (pk && typeof pk === "object" && (!expectedVer || String(pk.version || "1") =
 pk.strings = pk.strings || {};
 pk.tts = pk.tts || {};
 loadedPacks[c] = pk;
+if (c === currentLang) saveActiveSnapshot(c, pk);
 return pk;
 }
 }
@@ -218,7 +267,7 @@ return pk;
 }
 for (const tryUrl of [staticUrl, `/api/i18n/pack/${encodeURIComponent(c)}`]) {
 try {
-const r = await fetch(tryUrl, { cache: "default" });
+const r = await fetch(tryUrl, { cache: forceNetwork ? "reload" : "default" });
 if (r.ok) {
 const pk = await r.json();
 if (pk && typeof pk === "object") {
@@ -238,6 +287,85 @@ return empty;
 delete packPromises[c];
 });
 return packPromises[c];
+}
+async function downloadLanguagePack(langCode, opts = {}) {
+const meta = resolveLangMeta(langCode || currentLang || "tr");
+const c = meta.code;
+const force = Boolean(opts.force);
+const onProgress = typeof opts.onProgress === "function" ? opts.onProgress : () => {};
+onProgress({ pct: 4, doneFiles: 0, totalFiles: 0, stringsCount: 0, phase: "manifest", label: `${meta.name} paketi kontrol ediliyor...` });
+if (force) {
+manifestMap = null;
+try { sessionStorage.removeItem(MANIFEST_VER_KEY); } catch {}
+delete loadedPacks[c];
+}
+const pk = await loadLanguagePack(c, force);
+const stringsCount = Object.keys(pk.strings || {}).length;
+const rawUrls = [];
+Object.values(pk.tts || {}).forEach((entry) => {
+const u = entry && entry.audio_url ? String(entry.audio_url).trim() : "";
+if (u && !rawUrls.includes(u)) rawUrls.push(u);
+});
+const total = rawUrls.length;
+onProgress({
+pct: total ? 15 : 92,
+doneFiles: 0,
+totalFiles: total,
+stringsCount,
+phase: "audio",
+label: `${stringsCount} metin yüklendi · ${total} ses dosyası indiriliyor...`,
+});
+let done = 0;
+let okAudio = 0;
+const cache = typeof caches !== "undefined" ? await caches.open(PACK_CACHE_NAME).catch(() => null) : null;
+if (total > 0) {
+const CONCURRENCY = 6;
+let cursor = 0;
+const worker = async () => {
+while (cursor < rawUrls.length) {
+const url = rawUrls[cursor++];
+try {
+let hit = (!force && cache) ? await cache.match(url) : null;
+if (!hit) {
+const resp = await fetch(url, { cache: force ? "reload" : "default" });
+if (resp && resp.ok) {
+if (cache) await cache.put(url, resp.clone());
+hit = resp;
+}
+}
+if (hit) okAudio += 1;
+} catch {}
+done += 1;
+const pct = Math.min(98, 15 + Math.round((done / total) * 83));
+onProgress({
+pct,
+doneFiles: done,
+totalFiles: total,
+stringsCount,
+phase: "audio",
+label: `Ses önbelleğe alınıyor: ${done} / ${total} (${stringsCount} yazı)`,
+});
+}
+};
+await Promise.all(Array.from({ length: Math.min(CONCURRENCY, rawUrls.length) }, () => worker()));
+}
+const ver = String(pk.version || "1");
+try { localStorage.setItem(READY_VER_PREFIX + c, ver); } catch {}
+saveActiveSnapshot(c, pk);
+await applyLanguage(c, true);
+onProgress({
+pct: 100,
+doneFiles: total,
+totalFiles: total,
+okAudio,
+stringsCount,
+phase: "done",
+label: `✓ ${meta.flag} ${meta.name} hazır (${stringsCount} yazı · ${okAudio}/${total} ses)`,
+});
+global.dispatchEvent(new CustomEvent("sudeloji:pack-downloaded", {
+detail: { code: c, version: ver, stringsCount, totalFiles: total, okAudio },
+}));
+return { ok: true, code: c, version: ver, stringsCount, totalFiles: total, okAudio };
 }
 function lookupTranslation(code, text) {
 const pk = loadedPacks[code];
@@ -450,14 +578,20 @@ items.push({ kind: "attr", el, attr, trimmed: origVal });
 return items;
 }
 async function applyLanguage(langCode, savePref = true) {
-const meta = languages.find((l) => l.code.toLowerCase() === String(langCode || "tr").toLowerCase()) || FALLBACK_LANGS[0];
+const prevLang = currentLang;
+const meta = resolveLangMeta(langCode || "tr");
 currentLang = meta.code;
+const langActuallyChanged = (prevLang !== currentLang) || Boolean(savePref);
 if (savePref) {
 try { localStorage.setItem(LANG_KEY, currentLang); } catch {}
 }
 document.documentElement.lang = currentLang;
 document.documentElement.dir = meta.rtl ? "rtl" : "ltr";
-global.dispatchEvent(new CustomEvent("sudeloji:lang-changed", { detail: { lang: currentLang, meta } }));
+if (langActuallyChanged) {
+global.dispatchEvent(new CustomEvent("sudeloji:lang-changed", {
+detail: { lang: currentLang, prevLang, meta, userInitiated: Boolean(savePref) },
+}));
+}
 const items = collectTranslatables();
 if (!items.length) return;
 if (currentLang === "tr") {
@@ -475,6 +609,7 @@ translating = true;
 try {
 const pack = await loadLanguagePack(currentLang);
 pack.strings = pack.strings || {};
+saveActiveSnapshot(currentLang, pack);
 const unique = [];
 const seen = new Set();
 const missingItems = [];
@@ -497,8 +632,9 @@ unique.push(it.trimmed);
 }
 }
 });
+const packReady = isPackDownloaded(currentLang) || Object.keys(pack.strings).length >= 500;
 let packUpdated = false;
-if (unique.length && Date.now() >= batchCooldownUntil) {
+if (!packReady && unique.length && Date.now() >= batchCooldownUntil) {
 for (let i = 0; i < unique.length; i += 80) {
 if (Date.now() < batchCooldownUntil) break;
 const chunk = unique.slice(i, i + 80);
@@ -658,9 +794,115 @@ grid.querySelectorAll("[data-pick-lang]").forEach((btn) => {
 btn.addEventListener("click", async () => {
 const code = btn.dataset.pickLang;
 document.getElementById("sudLangModal")?.classList.remove("open");
-await applyLanguage(code, true);
+if (global.location.pathname.startsWith("/ayarlar")) {
+const sel = document.getElementById("sudLangPackSelect");
+if (sel) { sel.value = code; sel.dispatchEvent(new Event("change")); }
+const dlBtn = document.getElementById("sudLangPackDownloadBtn");
+if (dlBtn) dlBtn.click();
+else await downloadLanguagePack(code, { force: false });
+} else {
+await downloadLanguagePack(code, { force: false });
+}
 });
 });
+}
+function mountSettingsLanguagePanel(hostEl, opts = {}) {
+if (!hostEl) return;
+const compact = Boolean(opts.compact || hostEl.dataset.compact === "1");
+hostEl.setAttribute("data-no-translate", "1");
+const curMeta = resolveLangMeta(currentLang);
+const readyNow = isPackDownloaded(curMeta.code);
+const optionsHtml = languages.map((l) => {
+const done = isPackDownloaded(l.code) ? " ✓" : "";
+return `<option value="${l.code}"${l.code === currentLang ? " selected" : ""}>${l.flag} ${l.name} (${l.code.toUpperCase()})${done}</option>`;
+}).join("");
+hostEl.innerHTML = `
+<div class="sud-lang-pack-box${compact ? " is-compact" : ""}" data-no-translate="1">
+<div class="sud-lang-pack-top">
+<div class="sud-lang-pack-title">
+<span class="sud-lang-pack-badge">${curMeta.flag} ${curMeta.name} (${curMeta.code.toUpperCase()})</span>
+<span class="status-pill ${readyNow ? "ok" : "warn"}" id="sudLangPackStatusPill">${readyNow ? "✓ Paket Önbellekte Hazır" : "İndirilmeye Hazır"}</span>
+</div>
+${compact ? '<a class="sud-btn" href="/ayarlar/dil">Tam Görünüm →</a>' : ""}
+</div>
+<div class="sud-lang-pack-controls">
+<select id="sudLangPackSelect" class="f-select" data-keep-select="1" aria-label="Dil Seçimi">${optionsHtml}</select>
+<button type="button" class="sud-btn is-teal" id="sudLangPackDownloadBtn">🌐 Seçili Paketi İndir &amp; Uygula</button>
+<button type="button" class="sud-btn" id="sudLangPackReDlBtn" title="Yazı ve ses paketini sıfırdan indir">↻ Yeniden İndir</button>
+<button type="button" class="sud-btn" id="sudLangOpenAllModalBtn">Tüm Diller (25)</button>
+</div>
+<div id="sudLangDlBarWrap" class="sud-lang-dl-wrap" data-no-translate="1">
+<div class="sud-lang-dl-meta">
+<span id="sudLangDlStatus">${readyNow ? `✓ ${curMeta.name} yazı ve ses paketi yerel önbellekte hazır` : "Seçilen dile ait yazı ve nöral ses paketi tek sefer indirilir."}</span>
+<strong id="sudLangDlPct">${readyNow ? "%100" : "%0"}</strong>
+</div>
+<div id="sudLangDlTrack" class="sud-lang-dl-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${readyNow ? 100 : 0}">
+<div id="sudLangDlFill" class="sud-lang-dl-fill" style="width:${readyNow ? 100 : 0}%;"></div>
+</div>
+</div>
+</div>
+`;
+const sel = hostEl.querySelector("#sudLangPackSelect");
+const dlBtn = hostEl.querySelector("#sudLangPackDownloadBtn");
+const reDlBtn = hostEl.querySelector("#sudLangPackReDlBtn");
+const modalBtn = hostEl.querySelector("#sudLangOpenAllModalBtn");
+const statusPill = hostEl.querySelector("#sudLangPackStatusPill");
+const badgeEl = hostEl.querySelector(".sud-lang-pack-badge");
+const dlStatus = hostEl.querySelector("#sudLangDlStatus");
+const dlPct = hostEl.querySelector("#sudLangDlPct");
+const dlTrack = hostEl.querySelector("#sudLangDlTrack");
+const dlFill = hostEl.querySelector("#sudLangDlFill");
+const setBar = (pct, msg) => {
+const p = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+if (dlFill) dlFill.style.width = `${p}%`;
+if (dlPct) dlPct.textContent = `%${p}`;
+if (dlTrack) dlTrack.setAttribute("aria-valuenow", String(p));
+if (dlStatus && msg) dlStatus.textContent = msg;
+};
+const runDownload = async (force) => {
+const code = sel ? sel.value : currentLang;
+const meta = resolveLangMeta(code);
+if (dlBtn) dlBtn.disabled = true;
+if (reDlBtn) reDlBtn.disabled = true;
+if (statusPill) {
+statusPill.className = "status-pill warn";
+statusPill.textContent = "İndiriliyor...";
+}
+setBar(4, `${meta.name} paketi indiriliyor...`);
+try {
+const res = await downloadLanguagePack(code, {
+force,
+onProgress: (info) => setBar(info.pct, info.label),
+});
+if (badgeEl) badgeEl.textContent = `${meta.flag} ${meta.name} (${meta.code.toUpperCase()})`;
+if (statusPill) {
+statusPill.className = "status-pill ok";
+statusPill.textContent = "✓ Paket Önbellekte Hazır";
+}
+if (sel) {
+const opt = Array.from(sel.options).find((o) => o.value === code);
+if (opt && !opt.textContent.includes("✓")) opt.textContent += " ✓";
+}
+setBar(100, `✓ ${meta.flag} ${meta.name} hazır (${res.stringsCount} yazı · ${res.okAudio}/${res.totalFiles} ses)`);
+} finally {
+if (dlBtn) dlBtn.disabled = false;
+if (reDlBtn) reDlBtn.disabled = false;
+}
+};
+sel?.addEventListener("change", () => {
+const code = sel.value;
+const meta = resolveLangMeta(code);
+const ok = isPackDownloaded(code);
+if (badgeEl) badgeEl.textContent = `${meta.flag} ${meta.name} (${meta.code.toUpperCase()})`;
+if (statusPill) {
+statusPill.className = `status-pill ${ok ? "ok" : "warn"}`;
+statusPill.textContent = ok ? "✓ Paket Önbellekte Hazır" : "İndirilmeye Hazır";
+}
+setBar(ok ? 100 : 0, ok ? `✓ ${meta.name} paketi önbellekte hazır — hemen uygulanabilir.` : `${meta.name} paketi indirilmek üzere seçildi.`);
+});
+dlBtn?.addEventListener("click", () => runDownload(false));
+reDlBtn?.addEventListener("click", () => runDownload(true));
+modalBtn?.addEventListener("click", () => openLanguageModal());
 }
 function openLanguageModal() {
 let modal = document.getElementById("sudLangModal");
@@ -690,23 +932,111 @@ if (inp) inp.value = "";
 renderLangModalItems("");
 modal.classList.add("open");
 }
-function playAudioUrl(url, vol) {
-lastSpokenAudioUrl = String(url || "");
+function abortActiveAudio() {
+if (activeAudio) {
+try {
+activeAudio.onended = null;
+activeAudio.onerror = null;
+activeAudio.pause();
+activeAudio.removeAttribute("src");
+activeAudio.load();
+} catch {}
+activeAudio = null;
+}
+}
+function playStreamingAudio(streamUrl, vol, seq) {
+const cleanUrl = String(streamUrl || "");
+if (!cleanUrl || (seq !== undefined && seq !== activeSpeechSeq)) return Promise.resolve(false);
+lastSpokenAudioUrl = cleanUrl;
+lastSpokenMode = "dynamic-stream";
 return new Promise((resolve) => {
-const a = new Audio(url);
+const a = new Audio();
+a.preload = "none";
+a.volume = Math.max(0.05, Math.min(1, vol));
+a.src = cleanUrl;
+activeAudio = a;
+let done = false;
+const fin = (ok) => {
+if (done) return;
+done = true;
+a.onended = null;
+a.onerror = null;
+if (activeAudio === a) activeAudio = null;
+resolve(ok);
+};
+a.onended = () => fin(true);
+a.onerror = () => fin(false);
+if (seq !== undefined && seq !== activeSpeechSeq) {
+abortActiveAudio();
+fin(false);
+return;
+}
+a.play().catch(() => fin(false));
+});
+}
+async function playAudioUrl(url, vol, seq) {
+const cleanUrl = String(url || "");
+if (!cleanUrl || (seq !== undefined && seq !== activeSpeechSeq)) return false;
+lastSpokenAudioUrl = cleanUrl;
+lastSpokenMode = "static-pack";
+let playSrc = blobUrlCache.get(cleanUrl) || "";
+if (!playSrc && typeof caches !== "undefined") {
+try {
+const cache = await caches.open(PACK_CACHE_NAME);
+const match = await cache.match(cleanUrl);
+if (match) {
+const blob = await match.blob();
+playSrc = URL.createObjectURL(blob);
+blobUrlCache.set(cleanUrl, playSrc);
+}
+} catch {}
+}
+if (seq !== undefined && seq !== activeSpeechSeq) return false;
+if (!playSrc) playSrc = cleanUrl;
+return new Promise((resolve) => {
+const a = new Audio(playSrc);
 a.volume = Math.max(0.05, Math.min(1, vol));
 activeAudio = a;
 let done = false;
 const fin = (ok) => {
 if (done) return;
 done = true;
+a.onended = null;
+a.onerror = null;
 if (activeAudio === a) activeAudio = null;
 resolve(ok);
 };
 a.onended = () => fin(true);
 a.onerror = () => fin(false);
+if (seq !== undefined && seq !== activeSpeechSeq) {
+abortActiveAudio();
+fin(false);
+return;
+}
 a.play().catch(() => fin(false));
 });
+}
+function findTtsEntry(pack, clean, packKey, allowPrefix) {
+const tts = pack && pack.tts;
+if (!tts || typeof tts !== "object") return null;
+if (tts[clean]) return tts[clean];
+const s320 = clean.slice(0, 320);
+if (tts[s320]) return tts[s320];
+if (packKey) {
+const pk = String(packKey).trim();
+if (tts[pk]) return tts[pk];
+if (tts[pk.slice(0, 320)]) return tts[pk.slice(0, 320)];
+}
+const norm = (s) => String(s || "").replace(/\s+/g, " ").trim();
+const nClean = norm(clean);
+for (const [k, v] of Object.entries(tts)) {
+const nk = norm(k);
+if (nk === nClean) return v;
+if (allowPrefix && nClean.length >= 24 && (nClean.startsWith(nk.slice(0, 28)) || nk.startsWith(nClean.slice(0, 28)))) {
+return v;
+}
+}
+return null;
 }
 async function speak(text, opts = {}) {
 const clean = String(text || "").trim();
@@ -715,47 +1045,41 @@ if (!isOnlineState) {
 updateOfflineLock(false);
 return false;
 }
+const seq = ++activeSpeechSeq;
 const meta = resolveLangMeta(opts.lang || currentLang || "tr");
 const lang = meta.code;
 const vol = typeof opts.volume === "number" ? opts.volume : 0.9;
 const autoTranslate = opts.autoTranslate !== false;
-if (activeAudio) {
-try { activeAudio.pause(); } catch {}
-activeAudio = null;
+const mode = opts.mode || (opts.packKey ? "static" : "auto");
+abortActiveAudio();
+if ("speechSynthesis" in global) {
+try { global.speechSynthesis.cancel(); } catch {}
 }
+if (mode !== "dynamic") {
 try {
 const pack = await loadLanguagePack(lang);
-const hit = (pack.tts && (pack.tts[clean] || pack.tts[clean.slice(0, 320)])) || null;
+if (seq !== activeSpeechSeq) return false;
+const hit = findTtsEntry(pack, clean, opts.packKey, Boolean(opts.packKey || mode === "static"));
 if (hit && hit.audio_url) {
-const ok = await playAudioUrl(hit.audio_url, vol);
-if (ok) return true;
+const ok = await playAudioUrl(hit.audio_url, vol, seq);
+if (ok || seq !== activeSpeechSeq) return ok;
 }
 } catch {}
-try {
-const r = await fetch("/api/ai/tts/speak-lang", {
-method: "POST",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ text: clean, lang, auto_translate: autoTranslate }),
+}
+if (!global.__sudStaticApiShimV75) {
+if (seq !== activeSpeechSeq) return false;
+const q = new URLSearchParams({
+text: clean.slice(0, 600),
+lang,
+auto_translate: autoTranslate ? "1" : "0",
 });
-if (r.status === 503) {
-updateOfflineLock(false);
-return false;
+const streamUrl = "/api/ai/tts/stream?" + q.toString();
+const ok = await playStreamingAudio(streamUrl, vol, seq);
+if (ok || seq !== activeSpeechSeq) return ok;
 }
-if (r.ok) {
-const d = await r.json();
-if (d.ready && d.audio_url) {
-try {
-const pk = await loadLanguagePack(lang);
-pk.tts = pk.tts || {};
-pk.tts[clean] = { text: d.text || clean, audio_url: d.audio_url };
-savePackToCacheStorage(lang, pk);
-} catch {}
-return await playAudioUrl(d.audio_url, vol);
-}
-}
-} catch {}
 const bcp47 = getBcp47(lang);
 const spokenText = (autoTranslate && lang !== "tr") ? await translateText(clean, lang) : clean;
+if (seq !== activeSpeechSeq) return false;
 if ("speechSynthesis" in global) {
 try {
 global.speechSynthesis.cancel();
@@ -764,17 +1088,28 @@ u.lang = bcp47;
 const v = pickBestVoice(bcp47);
 if (v) u.voice = v;
 u.volume = vol;
+lastSpokenMode = "browser-tts";
 global.speechSynthesis.speak(u);
 return true;
 } catch {}
 }
 return false;
 }
-function stopSpeaking() {
-if (activeAudio) {
-try { activeAudio.pause(); } catch {}
-activeAudio = null;
+function pauseSpeaking() {
+try { if (activeAudio && !activeAudio.paused) activeAudio.pause(); } catch {}
+if ("speechSynthesis" in global) {
+try { if (global.speechSynthesis.speaking) global.speechSynthesis.pause(); } catch {}
 }
+}
+function resumeSpeaking() {
+try { if (activeAudio && activeAudio.paused) activeAudio.play().catch(() => {}); } catch {}
+if ("speechSynthesis" in global) {
+try { if (global.speechSynthesis.paused) global.speechSynthesis.resume(); } catch {}
+}
+}
+function stopSpeaking() {
+activeSpeechSeq += 1;
+abortActiveAudio();
 if ("speechSynthesis" in global) {
 try { global.speechSynthesis.cancel(); } catch {}
 }
@@ -783,34 +1118,48 @@ function boot() {
 injectStyles();
 ensureOfflineOverlay();
 checkOnline(false);
+if (currentLang !== "tr") {
+restoreSyncSnapshot(currentLang);
+applyLanguage(currentLang, false);
+} else {
+document.documentElement.lang = "tr";
+document.documentElement.dir = "ltr";
+}
+const mountHost = document.getElementById("sudSettingsLangMount");
+if (mountHost) mountSettingsLanguagePanel(mountHost);
 fetch("/api/i18n/languages", { cache: "no-store" })
 .then((r) => (r.ok ? r.json() : null))
 .then((d) => {
 if (d && Array.isArray(d.languages) && d.languages.length) {
 languages = d.languages;
+const mHost = document.getElementById("sudSettingsLangMount");
+if (mHost) mountSettingsLanguagePanel(mHost);
 }
 })
 .catch(() => {})
 .finally(() => {
-if (currentLang !== "tr") {
-global.setTimeout(() => applyLanguage(currentLang, false), 180);
-} else {
-document.documentElement.lang = "tr";
-document.documentElement.dir = "ltr";
+if (currentLang !== "tr" && !loadedPacks[currentLang]) {
+applyLanguage(currentLang, false);
 }
 });
 if (typeof MutationObserver === "function" && document.body) {
-const obs = new MutationObserver(() => {
+const obs = new MutationObserver((mutations) => {
 if (currentLang === "tr" || translating) return;
+const hasRelevant = mutations.some((m) => {
+const t = m.target;
+if (!t || (t.closest && (t.closest("#sudTopWaveBar") || t.closest("#sudLangDlBarWrap") || t.closest(".osc-canvas")))) return false;
+return true;
+});
+if (!hasRelevant) return;
 global.clearTimeout(mutTimer);
-mutTimer = global.setTimeout(() => applyLanguage(currentLang, false), 220);
+mutTimer = global.setTimeout(() => applyLanguage(currentLang, false), 320);
 });
 obs.observe(document.body, { childList: true, subtree: true });
 }
 global.addEventListener("offline", () => updateOfflineLock(false));
 global.addEventListener("online", () => checkOnline(true));
 global.addEventListener("sudeloji:view-changed", () => {
-if (currentLang !== "tr") global.setTimeout(() => applyLanguage(currentLang, false), 120);
+if (currentLang !== "tr") global.setTimeout(() => applyLanguage(currentLang, false), 60);
 });
 document.addEventListener("visibilitychange", () => {
 if (document.visibilityState === "visible") checkOnline(false);
@@ -823,15 +1172,21 @@ getBcp47,
 pickBestVoice,
 translateText,
 getLanguages: () => languages,
+isPackDownloaded,
+downloadLanguagePack,
+mountSettingsLanguagePanel,
 isOnline: () => isOnlineState,
 checkOnline,
 applyLanguage,
-setLang: (code) => applyLanguage(code, true),
+setLang: (code) => downloadLanguagePack(code, { force: false }),
 setSourceText,
 openLanguageModal,
 speak,
+pauseSpeaking,
+resumeSpeaking,
 stopSpeaking,
 getLastSpokenUrl: () => lastSpokenAudioUrl,
+getLastSpokenMode: () => lastSpokenMode,
 };
 if (document.readyState === "loading") {
 document.addEventListener("DOMContentLoaded", boot);

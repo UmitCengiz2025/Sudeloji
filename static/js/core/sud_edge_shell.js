@@ -847,9 +847,9 @@ if (ttsOn && (!d.action || d.action.type !== "stop_speech")) {
 if (d.tts && d.tts.ready && d.tts.audio_url) {
 playAudioWithWave(d.tts.audio_url);
 } else if (global.SudI18n && typeof global.SudI18n.speak === "function") {
-global.SudI18n.speak(ans, { autoTranslate: false });
+global.SudI18n.speak(ans, { autoTranslate: false, mode: "dynamic" });
 } else if (global.SudCommandLCD && typeof global.SudCommandLCD.speakForced === "function") {
-global.SudCommandLCD.speakForced(ans);
+global.SudCommandLCD.speakForced(ans, { mode: "dynamic", autoTranslate: false });
 }
 }
 } else {
