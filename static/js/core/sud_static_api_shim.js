@@ -576,6 +576,91 @@ return jsonResp({ ok: true }, 201);
 return jsonResp({ points: loadJson(LS.AUDIOGRAMS, []) });
 }
 if (p === "/api/trials" && method === "POST") return jsonResp({ ok: true, trial_id: Date.now() }, 201);
+if (p === "/api/speech/lists") {
+return jsonResp({
+ok: true,
+version: "1.0",
+locale: "tr-TR",
+default_voice_profile: "emel_klinik",
+srt_lists: [
+{ id: "srt_a", name: "SRT Liste A (3 Heceli · 20 Kelime)", syllables: 3, words: ["araba","pencere","kelebek","sandalye","telefon","dondurma","portakal","patates","merdiven","bisiklet","arkadaş","kitaplık","gökyüzü","gözlükçü","çiçekçi","otobüs","domates","oyuncak","şemsiye","kalemlik"] },
+{ id: "srt_b", name: "SRT Liste B (3 Heceli · 20 Kelime)", syllables: 3, words: ["denizci","bahçeli","makara","kanepe","kapıcı","gecelik","tekerlek","çekirdek","karakol","pazarlık","çocuklar","sıcaklık","yemeklik","yazıcı","görüntü","bulutlu","şekerlik","karakış","eldiven","sabahlık"] },
+],
+wrs_lists: [
+{ id: "wrs_pb1", name: "WRS / SDS Liste 1 (PB-25 · Tek Heceli)", syllables: 1, step_pct: 4, words: ["at","ev","su","el","göz","baş","taş","kuş","kar","yol","ses","tuz","gün","bal","kol","diş","kış","gül","çam","bez","şal","toz","zar","fil","mum"] },
+{ id: "wrs_pb2", name: "WRS / SDS Liste 2 (PB-25 · Tek Heceli)", syllables: 1, step_pct: 4, words: ["ok","ip","ay","iş","söz","kaş","yaş","düş","nar","sol","kes","buz","dün","dal","bol","şiş","yaz","kül","cam","tez","çal","koz","dar","zil","kum"] },
+],
+mcl_ucl_phrases: [
+"Bugün hava oldukça açık ve güneşli; lütfen ses düzeyinin size ne kadar rahat geldiğini belirtin.",
+"Sabah yürüyüşünde parktaki kuş seslerini ve rüzgarın yapraklardaki hışırtısını dinledik.",
+"Klinik odyometri odasında konuşma sesini net, berrak ve rahatsız etmeden duyabiliyorum.",
+],
+snr_sentences: [
+{ id: "snr_01", text: "Mavi kalem masada duruyor.", keywords: ["mavi", "kalem", "masada"] },
+{ id: "snr_02", text: "Küçük kedi sıcak süt içti.", keywords: ["küçük", "kedi", "süt"] },
+{ id: "snr_03", text: "Yeni kitap rafta bekliyor.", keywords: ["yeni", "kitap", "rafta"] },
+{ id: "snr_04", text: "Kırmızı elma sepette kaldı.", keywords: ["kırmızı", "elma", "sepette"] },
+{ id: "snr_05", text: "Büyük vapur limana yanaştı.", keywords: ["büyük", "vapur", "limana"] },
+{ id: "snr_06", text: "Taze ekmek fırından çıktı.", keywords: ["taze", "ekmek", "fırından"] },
+],
+}, 200);
+}
+if (p === "/api/speech/prewarm" && method === "POST") {
+return jsonResp({ ok: true, profile: body.voice_profile || "emel_klinik", list_id: body.list_id || "srt_a", ready: 20, cached: 20, newly_generated: 0, failed: 0 }, 200);
+}
+if ((p === "/api/ai/maestro" || p === "/api/ai/ask") && method === "POST") {
+const qRaw = String(body.message || body.prompt || "").trim();
+const q = qRaw.toLowerCase();
+const path = String(body.context || global.location.pathname || "/").toLowerCase();
+const screenKey = String(body.screen_context || "").toLowerCase();
+const scope = `${path} ${screenKey} ${q}`;
+const title = (document.getElementById("sudLcdV3Title")?.textContent || "Sudeloji Klinik Konsolu").trim();
+let action = null;
+let reply = "";
+if (/\b(dur|sus|kapat|sustur|stop)\b/.test(q) && /ses|konuş|anlat|rehber|ai/.test(q)) {
+action = { type: "stop_speech" };
+reply = "Seslendirme durduruldu. Hazır olduğunuzda yeniden başlatabilirsiniz.";
+} else if (/tema|koyu|aydınlık|pastel|metalik|panel/.test(q) && /yap|geç|değiş|aç/.test(q)) {
+const th = /aydınlık|açık/.test(q) ? "light" : /koyu|dark/.test(q) ? "dark" : /pastel/.test(q) ? "pastel" : /metalik/.test(q) ? "metallic" : "panel";
+action = { type: "set_theme", value: th };
+reply = `Arayüz teması ${th} görünümüne geçirildi.`;
+} else if (/prob|donanım|kulaklık|elektrot|vibratör|coupler|ekipman|hangi cihaz/.test(q)) {
+reply = `${title} ekranında kullanılacak dönüştürücü donanım kritik önemdedir: Saf ses/maskeleme için TDH-39/ER-3A ve B71 kemik vibratörü gerekir. Timpanometri (226/1000 Hz immitans prob), OAE (akustik prob), ABR (EEG elektrotları + ER-3A), Vestibüler (vHIT/VNG gözlük + kalorik), RT60 (SPL mikrofon) ve HIT (2 cc coupler kutusu) testlerinde tek başına kulaklık yeterli değildir.`;
+} else if (/timpano|jerger|kompliyans|refleks|ecv|tpp|dapa/.test(scope)) {
+const jType = (document.getElementById("tympKpiType")?.textContent || "Tip A").trim();
+const ecv = (document.getElementById("tympKpiEcv")?.textContent || "1.10 ml").trim();
+const comp = (document.getElementById("tympKpiComp")?.textContent || "0.85 ml").trim();
+const tpp = (document.getElementById("tympKpiTpp")?.textContent || "-10 daPa").trim();
+reply = `Timpanometri (AT235) değerlendirmesi — Mevcut okuma: ${jType}, ECV ${ecv}, Ytm ${comp}, TPP ${tpp}. İncelenen prob modu (yetişkinde 226 Hz, 6 ay altında 1000 Hz) ile Tip A (0.30–1.60 ml, -100..+50 daPa) normal orta kulak ventilasyonunu, Tip B + yüksek ECV (≥2.0 ml) perforasyon/tüpü, Tip C ise Östaki disfonksiyonunu gösterir. İpsi ve kontra akustik refleksler 500–4000 Hz arasında eşik teyidi sağlar.`;
+} else if (/konusma|konuşma|speech|srt|wrs|pb-25|mcl|ucl|kelime/.test(scope)) {
+const pill = (document.getElementById("spSummaryPill")?.textContent || "SRT / WRS / MCL").trim();
+reply = `Konuşma Odyometresi (${pill}): 1) SRT aşamasında 3 heceli kelimelerde 5 dB adımlarla hastanın %50 tekrar ettiği en düşük düzey belirlenir ve SSO (±10 dB) ile uyumu kontrol edilir. 2) WRS/SDS aşamasında SRT + 35 dB düzeyinde 25 tek heceli PB-25 kelimesi sunularak her doğru kelime +%4 puanlanır. 3) MCL konfor ve UCL rahatsızlık eşiği dinamik aralığı belirler.`;
+} else if (/ac40|odyogram|maske|hood|plato|kemik|sso|hava/.test(scope)) {
+reply = `Saf Ses Odyometresi & Maskeleme: Hava ve kemik yolu (B71) arasında 15 dB ve üzeri hava-kemik aralığı veya kulaklar arası 40 dB (TDH-39) / 60 dB (ER-3A) fark oluştuğunda karşı kulağa dar bant gürültü (NBN) ile Hood plato maskelemesi uygulanmalıdır. 500–1000–2000–4000 Hz SSO ve WHO-2021 sınıflaması sağ panelde canlı güncellenir.`;
+} else if (/oae|dpoae|teoae|emisyon/.test(scope)) {
+reply = `OAE Otoakustik Emisyon (Akustik Prob): Dış ve orta kulak normal (Tip A) iken koklear dış tüy hücresi (OHC) fonksiyonunu değerlendirir. Geçti kriteri genellikle test bantlarında SNR ≥ 6 dB ve düşük gürültü tabanıdır; efüzyonda OAE alınamayabilir.`;
+} else if (/abr|bera|beyinsapı|dalga|interpeak|latans/.test(scope)) {
+reply = `ABR / BERA (EEG Elektrot + ER-3A Prob): Klik uyaranlı 80→10 dB nHL şelale izinde I, III ve V. dalga mutlak latansları ile I–III, III–V ve I–V interpeak aralıkları analiz edilir. 4.0 ms üzerinde I–V uzaması retrokoklear inceleme gerektirir.`;
+} else if (/vestib|vhit|vng|vor|kalorik|sakkad/.test(scope)) {
+reply = `Vestibüler Lab (vHIT Gözlük + VNG + Kalorik): Normal VOR kazancı ~0.80–1.20 arasındadır; düşük kazanç ile gizli/açık yakalama sakkadları periferik vestibülopatiyi işaret eder. Kalorik asimetride %25 üzeri kanal parezisi klinik olarak anlamlıdır.`;
+} else if (/ling6|vokoder|rt60|rgdt|snr|tinnitus|sisi|hit|coupler/.test(scope)) {
+reply = `${title} klinik ölçüm rehberi: Önce vakanın aktif kalibrasyon/referans durumunu ve gereken dönüştürücü donanımı (prob, mikrofon, coupler veya serbest saha hoparlörü) doğrulayın; ardından paneldeki uyaran parametrelerini uygulayıp ölçüm yorumunu vaka dosyasına kaydedin.`;
+} else if (/kalibr|spl|kvkk|rapor|yedek|video/.test(q)) {
+reply = `Tüm hasta verileri, klinik notlar, ses ve video kayıtları KVKK gereği yalnızca yerel tarayıcı ve cihaz belleğinde saklanır. Rapor & İnceleme penceresinden yazdırabilir veya lisans sahibi sorumluluğunda dışarı yedekleyebilirsiniz; gerçek dB HL doğruluğu için Kalibrasyon ekranından kulaklık/prob ofsetini ayarlayın.`;
+} else {
+reply = `${title} hakkında: ${qRaw ? `"${qRaw.slice(0, 90)}" sorunuz için ` : ""}bu ekranda sol panelden uyaran ve prob parametrelerini belirleyip sağ paneldeki canlı grafiği izleyebilirsiniz. Ölçümü tamamladıktan sonra "Yorumla" ve "Kaydet" ile vaka dosyanıza klinik değerlendirme ekleyebilirsiniz.`;
+}
+return jsonResp({
+ok: true,
+reply,
+answer: reply,
+provider: "maestro_local_guide",
+model: "Sudeloji Klinik AI",
+latency_ms: 14,
+action,
+tts: { ready: false },
+}, 200);
+}
 if (p === "/api/ai/tts/speak") return jsonResp({ ready: false, fallback: "speech_synthesis" });
 if (p === "/api/settings") {
 if (method === "POST") saveJson(LS.SETTINGS, body);

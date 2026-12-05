@@ -827,11 +827,14 @@ screen_context: global.SudMaestroCoach ? global.SudMaestroCoach.detectScreenKey(
 : { ok: false, error: "SudMaestroAPI yüklü değil.", code: "NO_API_HELPER" };
 if (res.ok && res.data) {
 const d = res.data;
-const ans = d.reply || d.answer || "Yanıt alındı.";
+let ans = d.reply || d.answer || "Klinik rehber şu anda hazır; ölçüm değerleriniz ve ekran adımları hakkında soru sorabilirsiniz.";
+if (global.SudI18n && typeof global.SudI18n.getLang === "function" && global.SudI18n.getLang() !== "tr" && typeof global.SudI18n.translateText === "function") {
+ans = await global.SudI18n.translateText(ans, global.SudI18n.getLang());
+}
 const prov = d.provider === "gemini" ? "Gemini"
 : d.provider === "groq" ? "Groq"
 : d.provider === "maestro_command" ? "Komut"
-: d.provider === "maestro_local_guide" ? "Yerel Rehber"
+: d.provider === "maestro_local_guide" ? "Klinik Rehber"
 : String(d.provider || "AI");
 const metaParts = [prov];
 if (d.model) metaParts.push(String(d.model));
@@ -840,8 +843,14 @@ const metaText = metaParts.join(" · ");
 appendMsg(ans, { meta: metaText });
 setStatus(metaText, "ok");
 if (d.action && d.action.type) handleSubpageAction(d.action);
-if (ttsOn && d.tts && d.tts.ready && d.tts.audio_url && (!d.action || d.action.type !== "stop_speech")) {
+if (ttsOn && (!d.action || d.action.type !== "stop_speech")) {
+if (d.tts && d.tts.ready && d.tts.audio_url) {
 playAudioWithWave(d.tts.audio_url);
+} else if (global.SudI18n && typeof global.SudI18n.speak === "function") {
+global.SudI18n.speak(ans, { autoTranslate: false });
+} else if (global.SudCommandLCD && typeof global.SudCommandLCD.speakForced === "function") {
+global.SudCommandLCD.speakForced(ans);
+}
 }
 } else {
 appendMsg(res.error || "İstek başarısız oldu.", { isErr: true, meta: "Kod: " + (res.code || "ERR") });

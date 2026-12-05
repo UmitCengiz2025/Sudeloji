@@ -484,6 +484,10 @@ setTextIfChanged("sudLcdRoleTag", rObj.short.toUpperCase());
 }
 function setDeckOpen(open) {
 deckOpen = Boolean(open);
+if (deckOpen) {
+toggleSideDrawer("left", false);
+if (global.innerWidth <= 860) toggleSideDrawer("right", false);
+}
 const deck = document.getElementById("sudCommandDeck");
 const bd = document.getElementById("sudCommandBackdrop");
 const trig = document.getElementById("sudLcdDeckBtn");
@@ -512,6 +516,7 @@ const dr = sm.drawers && sm.drawers[side];
 if (!dr) return;
 const isOpen = dr.classList.contains("open") || dr.classList.contains("pinned");
 const want = typeof forceOpen === "boolean" ? forceOpen : !isOpen;
+if (want && side === "left") setDeckOpen(false);
 if (want) {
 if (typeof sm.openDrawer === "function") sm.openDrawer(side);
 dr.classList.add("open");
@@ -539,6 +544,7 @@ const dr = document.querySelector(`.sud-v-drawer.${side}`);
 if (!dr) return;
 const isOpen = dr.classList.contains("open") || dr.classList.contains("pinned");
 const want = typeof forceOpen === "boolean" ? forceOpen : !isOpen;
+if (want && side === "left") setDeckOpen(false);
 if (want) {
 dr.classList.add("open");
 if (side === "right") dr.classList.add("pinned");
@@ -993,8 +999,11 @@ return;
 }
 if (global.speechSynthesis && typeof global.SpeechSynthesisUtterance === "function") {
 global.speechSynthesis.cancel();
+const bcp47 = global.SudI18n?.getBcp47?.() || "tr-TR";
 const u = new global.SpeechSynthesisUtterance(clean);
-u.lang = "tr-TR";
+u.lang = bcp47;
+const v = global.SudI18n?.pickBestVoice?.(bcp47);
+if (v) u.voice = v;
 u.onend = () => setSpeakBtnState(speechMuted ? "muted" : "idle");
 u.onerror = () => { pendingAutoSpeakText = clean; setSpeakBtnState(speechMuted ? "muted" : "idle"); };
 global.speechSynthesis.speak(u);
@@ -1002,8 +1011,11 @@ global.speechSynthesis.speak(u);
 })
 .catch(() => {
 if (global.speechSynthesis && typeof global.SpeechSynthesisUtterance === "function") {
+const bcp47 = global.SudI18n?.getBcp47?.() || "tr-TR";
 const u = new global.SpeechSynthesisUtterance(clean);
-u.lang = "tr-TR";
+u.lang = bcp47;
+const v = global.SudI18n?.pickBestVoice?.(bcp47);
+if (v) u.voice = v;
 u.onend = () => setSpeakBtnState(speechMuted ? "muted" : "idle");
 global.speechSynthesis.speak(u);
 }
@@ -1347,7 +1359,7 @@ markSwipeDone();
 setDeckOpen(true);
 return;
 }
-if (mode === "close-deck" && dy <= -36 && Math.abs(dy) > Math.abs(dx) * 1.1) {
+if (mode === "close-deck" && ((dy <= -36 && Math.abs(dy) > Math.abs(dx) * 1.1) || (dx <= -36 && Math.abs(dx) > Math.abs(dy) * 1.1))) {
 markSwipeDone();
 setDeckOpen(false);
 return;
@@ -1559,6 +1571,16 @@ const titleEl = document.getElementById("sudLcdV3Title");
 if (titleEl) setTranslatableText(titleEl, titleEl.dataset.sudSrcText || titleEl.textContent);
 const calTxtEl = document.querySelector("#sudLcdCalTag .sud-v3-cal-txt");
 if (calTxtEl) setTranslatableText(calTxtEl, calTxtEl.dataset.sudSrcText || calTxtEl.textContent);
+stopLcdSpeech();
+try { global.SudI18n?.stopSpeaking?.(); } catch {}
+if (isSpeakerEnabled()) {
+global.setTimeout(() => {
+const composed = global.SudMaestroCoach?.composeStepSpeech?.("intro");
+const t = computeLiveTelemetry();
+const spoken = composed || lastSpokenText || lastMaestroMsg || MAESTRO_HINTS[t.hintKey] || document.getElementById("sudLcdV3Title")?.textContent || "Sudeloji";
+speakForced(spoken);
+}, 350);
+}
 });
 backdrop.addEventListener("click", () => setDeckOpen(false));
 document.getElementById("sudDeckCloseBtn")?.addEventListener("click", () => setDeckOpen(false));
@@ -1930,13 +1952,13 @@ showToast("Sensör & İzin Merkezi yükleniyor...");
 if (!document.querySelector('link[href*="sud_mobile_responsive.css"]')) {
 const ml = document.createElement("link");
 ml.rel = "stylesheet";
-ml.href = "/static/css/sud_mobile_responsive.css?v=v108";
+ml.href = "/static/css/sud_mobile_responsive.css?v=v109";
 document.head.appendChild(ml);
 }
 if (!document.querySelector('link[href*="sud_medical_v3.css"]')) {
 const v3 = document.createElement("link");
 v3.rel = "stylesheet";
-v3.href = "/static/css/sud_medical_v3.css?v=v108";
+v3.href = "/static/css/sud_medical_v3.css?v=v109";
 document.head.appendChild(v3);
 }
 if (!document.querySelector('link[href*="sud_card_engrave.css"]')) {
@@ -1949,14 +1971,47 @@ if (global.SudCardEngrave && typeof global.SudCardEngrave.mountPageSymbol === "f
 global.SudCardEngrave.mountPageSymbol();
 } else if (!document.querySelector('script[src*="sud_card_engrave.js"]')) {
 const ceJs = document.createElement("script");
-ceJs.src = "/static/js/core/sud_card_engrave.js?v=v108";
+ceJs.src = "/static/js/core/sud_card_engrave.js?v=v109";
 ceJs.onload = () => global.SudCardEngrave?.mountPageSymbol?.();
 document.head.appendChild(ceJs);
 }
 if (!global.SudClinicalCommentary && !document.querySelector('script[src*="sud_clinical_commentary.js"]')) {
 const ccJs = document.createElement("script");
-ccJs.src = "/static/js/core/sud_clinical_commentary.js?v=v108";
+ccJs.src = "/static/js/core/sud_clinical_commentary.js?v=v109";
 document.head.appendChild(ccJs);
+}
+const DEVICE_HARDWARE_SPEC = {
+"/cihaz/ac40":         { probe: false, multi: true,  text: "Gerekli Donanım: TDH-39 / ER-3A Kulaklık + B71 Kemik Vibratörü (ABG için)" },
+"/cihaz/konusma":      { probe: false, multi: true,  text: "Gerekli Donanım: Kalibre Kulaklık + Klinik Mikrofon (Canlı Ses / TTS)" },
+"/cihaz/ling6":        { probe: false, multi: false, text: "Gerekli Donanım: Serbest Saha Hoparlörü (1m/2m/3m) veya Kalibre Kulaklık" },
+"/cihaz/vokoder":      { probe: false, multi: false, text: "Gerekli Donanım: Geniş Bant Kulaklık veya Klinik Monitör Hoparlörü" },
+"/cihaz/rt60":         { probe: true,  multi: true,  text: "Sadece kulaklık yetmez: Kalibre SPL Ölçüm Mikrofonu + Oda Hoparlörü gerekir" },
+"/cihaz/hood":         { probe: false, multi: true,  text: "Gerekli Donanım: Çift Kulak TDH-39/ER-3A + B71 Kemik Vibratörü (Kontra Maske)" },
+"/cihaz/rgdt":         { probe: false, multi: false, text: "Gerekli Donanım: Kalibre Hava Yolu Kulaklık (Binaural / Sağ-Sol)" },
+"/cihaz/snr":          { probe: false, multi: true,  text: "Gerekli Donanım: Çift Kulaklık veya Serbest Saha Ön + Arka Gürültü Hoparlörü" },
+"/cihaz/tinnitus":     { probe: false, multi: false, text: "Gerekli Donanım: Düşük Bozunumlu Referans Kulaklık (Eşleştirme & Notch)" },
+"/cihaz/timpanometri": { probe: true,  multi: true,  text: "Sadece kulaklık yetmez: 226/1000 Hz İmmitans Prob + Hava Pompası + Kontra Kulaklık" },
+"/cihaz/oae":          { probe: true,  multi: false, text: "Sadece kulaklık yetmez: OAE Akustik Prob (Mikrofonlu + Çift Alıcı) & Kulak Ucu" },
+"/cihaz/abr":          { probe: true,  multi: true,  text: "Sadece kulaklık yetmez: Yüzey EEG Elektrotları (Cz/M1/M2/Fpz) + ER-3A İnsert Prob" },
+"/cihaz/vestibuler":   { probe: true,  multi: true,  text: "Sadece kulaklık yetmez: vHIT İvmeölçer Gözlüğü, VNG Kamera & Kalorik Su/Hava Ünitesi" },
+"/cihaz/sisi":         { probe: false, multi: true,  text: "Gerekli Donanım: Tek/Çift Kulaklık + Opsiyonel B71 Kemik Vibratörü" },
+"/cihaz/hit":          { probe: true,  multi: true,  text: "Sadece kulaklık yetmez: IEC 60118 Akustik Test Kutusu + 2 cc Coupler + Ölçüm Mikrofonu" },
+};
+const HW_PROBE_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l2-5 4 10 2-5h4"/><circle cx="19" cy="12" r="2"/></svg>';
+function mountDeviceHardwareStrip() {
+const p = curPath();
+const spec = DEVICE_HARDWARE_SPEC[p];
+const hostCard =
+document.querySelector("#view-k2.active .k2-panel.active .card:first-child") ||
+document.querySelector("#view-k2.active #k2SpeechPanelHost .sud-sp-pane.active > .card");
+if (!hostCard || !spec) return;
+hostCard.querySelectorAll(".sud-hw-req-strip").forEach((el) => el.remove());
+const h3 = hostCard.querySelector("h3");
+const strip = document.createElement("div");
+strip.className = "sud-hw-req-strip" + (spec.probe ? " is-probe" : spec.multi ? " is-multi" : "");
+strip.innerHTML = `${HW_PROBE_SVG}<span>${spec.text}</span>`;
+if (h3) h3.insertAdjacentElement("afterend", strip);
+else hostCard.prepend(strip);
 }
 function mountPanelEdgeCues() {
 document.querySelectorAll(".sud-edge-cue").forEach((el) => el.remove());
@@ -1976,11 +2031,12 @@ hostCard.appendChild(mkCue("left", "2,2 10,10 2,18"));
 hostCard.appendChild(mkCue("right", "10,2 2,10 10,18"));
 }
 mountPanelEdgeCues();
-global.setTimeout(mountPanelEdgeCues, 450);
-global.addEventListener("sudeloji:k2-tab", () => global.setTimeout(mountPanelEdgeCues, 60));
+mountDeviceHardwareStrip();
+global.setTimeout(() => { mountPanelEdgeCues(); mountDeviceHardwareStrip(); }, 450);
+global.addEventListener("sudeloji:k2-tab", () => global.setTimeout(() => { mountPanelEdgeCues(); mountDeviceHardwareStrip(); }, 60));
 if (!global.SudI18n && !document.querySelector('script[src*="sud_i18n_online.js"]')) {
 const is = document.createElement("script");
-is.src = "/static/js/core/sud_i18n_online.js?v=v95";
+is.src = "/static/js/core/sud_i18n_online.js?v=v109";
 document.head.appendChild(is);
 }
 if (!global.SudOpakModal && !document.querySelector('script[src*="sud_opak_modal.js"]')) {

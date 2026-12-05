@@ -6,6 +6,91 @@ const LANG_KEY = "sudeloji_lang";
 const CACHE_KEY = "sudeloji_tr_cache_v1";
 const PACK_CACHE_NAME = "sudeloji-i18n-packs-v1";
 const MANIFEST_VER_KEY = "sudeloji_i18n_manifest_ver_v1";
+const LOCALE_BCP47 = {
+tr: "tr-TR", en: "en-US", de: "de-DE", fr: "fr-FR", es: "es-ES",
+ar: "ar-SA", ru: "ru-RU", "zh-CN": "zh-CN", ja: "ja-JP", ko: "ko-KR",
+it: "it-IT", pt: "pt-BR", nl: "nl-NL", pl: "pl-PL", az: "az-AZ",
+fa: "fa-IR", uk: "uk-UA", el: "el-GR", sv: "sv-SE", hi: "hi-IN",
+id: "id-ID", vi: "vi-VN", ro: "ro-RO", bg: "bg-BG", he: "he-IL",
+};
+function getBcp47(code) {
+const meta = resolveLangMeta(code || currentLang || "tr");
+return LOCALE_BCP47[meta.code] || (meta.code.includes("-") ? meta.code : `${meta.code}-${meta.code.toUpperCase()}`);
+}
+function pickBestVoice(bcp47) {
+if (!("speechSynthesis" in global) || typeof global.speechSynthesis.getVoices !== "function") return null;
+const voices = global.speechSynthesis.getVoices() || [];
+if (!voices.length) return null;
+const norm = String(bcp47 || "tr-TR").toLowerCase();
+const base = norm.split("-")[0];
+return (
+voices.find((v) => String(v.lang || "").toLowerCase() === norm && !v.localService) ||
+voices.find((v) => String(v.lang || "").toLowerCase() === norm) ||
+voices.find((v) => String(v.lang || "").toLowerCase().startsWith(base + "-") && !v.localService) ||
+voices.find((v) => String(v.lang || "").toLowerCase().startsWith(base)) ||
+null
+);
+}
+async function translateText(text, targetLang) {
+const clean = String(text || "").trim();
+const meta = resolveLangMeta(targetLang || currentLang || "tr");
+const lang = meta.code;
+if (!clean || lang === "tr") return clean;
+let cached = lookupTranslation(lang, clean);
+if (cached) return cached;
+try {
+const pk = await loadLanguagePack(lang);
+cached = (pk.strings && pk.strings[clean]) || lookupTranslation(lang, clean);
+if (cached) return cached;
+} catch {}
+if (Date.now() >= batchCooldownUntil) {
+try {
+const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+const tid = ctrl ? global.setTimeout(() => ctrl.abort(), 3500) : 0;
+const r = await fetch("/api/translate/batch", {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ target_lang: lang, source_lang: "tr", texts: [clean] }),
+signal: ctrl ? ctrl.signal : undefined,
+});
+if (tid) global.clearTimeout(tid);
+if (r.ok) {
+const d = await r.json().catch(() => null);
+const tr = d && d.translations && d.translations[clean];
+if (tr && tr !== clean) {
+localCache[`${lang}::${clean}`] = tr;
+saveLocalCache();
+return tr;
+}
+}
+} catch {}
+}
+if (isOnlineState) {
+try {
+const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=tr&tl=${encodeURIComponent(lang)}&dt=t&q=${encodeURIComponent(clean.slice(0, 750))}`;
+const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+const tid = ctrl ? global.setTimeout(() => ctrl.abort(), 4000) : 0;
+const gr = await fetch(gUrl, { signal: ctrl ? ctrl.signal : undefined });
+if (tid) global.clearTimeout(tid);
+if (gr.ok) {
+const gd = await gr.json();
+const tr = Array.isArray(gd && gd[0]) ? gd[0].map((seg) => (Array.isArray(seg) ? seg[0] || "" : "")).join("").trim() : "";
+if (tr && tr !== clean) {
+localCache[`${lang}::${clean}`] = tr;
+saveLocalCache();
+try {
+const pk = await loadLanguagePack(lang);
+pk.strings = pk.strings || {};
+pk.strings[clean] = tr;
+savePackToCacheStorage(lang, pk);
+} catch {}
+return tr;
+}
+}
+} catch {}
+}
+return clean;
+}
 const FALLBACK_LANGS = [
 { code: "tr",    name: "Türkçe",           flag: "🇹🇷", rtl: false },
 { code: "en",    name: "English",          flag: "🇬🇧", rtl: false },
@@ -669,11 +754,15 @@ return await playAudioUrl(d.audio_url, vol);
 }
 }
 } catch {}
+const bcp47 = getBcp47(lang);
+const spokenText = (autoTranslate && lang !== "tr") ? await translateText(clean, lang) : clean;
 if ("speechSynthesis" in global) {
 try {
 global.speechSynthesis.cancel();
-const u = new SpeechSynthesisUtterance(clean);
-u.lang = lang;
+const u = new SpeechSynthesisUtterance(spokenText);
+u.lang = bcp47;
+const v = pickBestVoice(bcp47);
+if (v) u.voice = v;
 u.volume = vol;
 global.speechSynthesis.speak(u);
 return true;
@@ -730,6 +819,9 @@ global.setInterval(() => checkOnline(false), 20000);
 }
 global.SudI18n = {
 getLang: () => currentLang,
+getBcp47,
+pickBestVoice,
+translateText,
 getLanguages: () => languages,
 isOnline: () => isOnlineState,
 checkOnline,

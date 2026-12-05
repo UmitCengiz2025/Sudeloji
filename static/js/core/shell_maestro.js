@@ -655,12 +655,14 @@ _attachAutoHide() {
 _bindTouchSwipes() {
 let sx = 0, sy = 0, edge = null;
 document.addEventListener("touchstart", (e) => {
+if (document.documentElement.getAttribute("data-sud-lcd") === "1") { edge = null; return; }
 if (!e.touches || !e.touches.length) return;
 sx = e.touches[0].clientX; sy = e.touches[0].clientY;
 const w = window.innerWidth, h = window.innerHeight;
 edge = sy < 24 ? "top" : sy > h - 24 ? "bottom" : sx < 24 ? "left" : sx > w - 24 ? "right" : null;
 }, { passive: true });
 document.addEventListener("touchend", (e) => {
+if (document.documentElement.getAttribute("data-sud-lcd") === "1") { edge = null; return; }
 if (!edge || !e.changedTouches || !e.changedTouches.length) return;
 const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
 if (edge === "top" && dy > 26) this.openDrawer("top");
@@ -814,6 +816,16 @@ try { global.speechSynthesis.cancel(); } catch {}
 async speakText(text, stageId, cachedUrl) {
 if (!this.prefs.voiceOn || !text) return;
 this.stopSpeech();
+if (global.SudI18n && typeof global.SudI18n.speak === "function" && typeof global.SudI18n.getLang === "function" && global.SudI18n.getLang() !== "tr") {
+try {
+this.speaking = true;
+await global.SudI18n.speak(text, { autoTranslate: true });
+this.speaking = false;
+return;
+} catch {
+this.speaking = false;
+}
+}
 let audioUrl = cachedUrl || null;
 if (!audioUrl) {
 try {
@@ -869,11 +881,19 @@ return;
 }
 this._speakBrowserFallback(text);
 }
-_speakBrowserFallback(text) {
+async _speakBrowserFallback(text) {
 if (!("speechSynthesis" in global)) return;
 try {
-const u = new SpeechSynthesisUtterance(text);
-u.lang = "tr-TR"; u.rate = 1.02;
+const lang = (global.SudI18n && typeof global.SudI18n.getLang === "function") ? global.SudI18n.getLang() : "tr";
+const bcp47 = (global.SudI18n && typeof global.SudI18n.getBcp47 === "function") ? global.SudI18n.getBcp47(lang) : "tr-TR";
+const spoken = (lang !== "tr" && global.SudI18n && typeof global.SudI18n.translateText === "function")
+? await global.SudI18n.translateText(text, lang)
+: text;
+const u = new SpeechSynthesisUtterance(spoken);
+u.lang = bcp47;
+const v = global.SudI18n?.pickBestVoice?.(bcp47);
+if (v) u.voice = v;
+u.rate = 1.02;
 u.onstart = () => { this.speaking = true; };
 u.onend = () => { this.speaking = false; };
 u.onerror = () => { this.speaking = false; };
@@ -925,7 +945,10 @@ res = r.ok && d && d.ok
 }
 if (res && res.ok && res.data) {
 const d = res.data;
-const ans = d.reply || d.answer || "Yanıt alındı.";
+let ans = d.reply || d.answer || "Klinik rehber şu anda hazır; mevcut ekran üzerinden ölçüm parametrelerini ayarlayabilirsiniz.";
+if (global.SudI18n && typeof global.SudI18n.getLang === "function" && global.SudI18n.getLang() !== "tr" && typeof global.SudI18n.translateText === "function") {
+ans = await global.SudI18n.translateText(ans, global.SudI18n.getLang());
+}
 this._appendChat("ai", ans);
 if (d.action && d.action.type) {
 this._executeAction(d.action);

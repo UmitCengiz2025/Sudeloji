@@ -93,14 +93,22 @@ if (pinned && r.bottom > 20) pinnedTopEdge = Math.max(pinnedTopEdge, Math.ceil(r
 const pinned = isDrawerPinned(el, "bottom");
 el.classList.toggle("sud-drawer-pinned", pinned);
 if (pinned && r.top < vh - 20) pinnedBottomEdge = Math.min(pinnedBottomEdge, Math.floor(r.top));
-} else if (isLeft && r.width >= 150 && r.width <= vw * 0.50 && r.right > 100) {
+} else if (isLeft && r.width >= 150 && r.width <= vw * 0.50) {
 const pinned = isDrawerPinned(el, "left");
-el.classList.toggle("sud-drawer-pinned", pinned);
-if (pinned) pinnedLeftEdge = Math.max(pinnedLeftEdge, Math.ceil(r.right));
-} else if (isRight && r.width >= 150 && r.width <= vw * 0.50 && r.left < vw - 100) {
+const visibleOrOpen = pinned && (el.classList.contains("open") || r.right > 80);
+el.classList.toggle("sud-drawer-pinned", visibleOrOpen);
+if (visibleOrOpen) {
+const edge = r.right > 80 ? Math.ceil(r.right) : Math.ceil(r.width) + 12;
+pinnedLeftEdge = Math.max(pinnedLeftEdge, edge);
+}
+} else if (isRight && r.width >= 150 && r.width <= vw * 0.50) {
 const pinned = isDrawerPinned(el, "right");
-el.classList.toggle("sud-drawer-pinned", pinned);
-if (pinned) pinnedRightEdge = Math.min(pinnedRightEdge, Math.floor(r.left));
+const visibleOrOpen = pinned && (el.classList.contains("open") || r.left < vw - 80);
+el.classList.toggle("sud-drawer-pinned", visibleOrOpen);
+if (visibleOrOpen) {
+const edge = r.left < vw - 80 ? Math.floor(r.left) : Math.max(0, vw - Math.ceil(r.width) - 12);
+pinnedRightEdge = Math.min(pinnedRightEdge, edge);
+}
 }
 });
 return { pinnedLeftEdge, pinnedRightEdge, pinnedTopEdge, pinnedBottomEdge };

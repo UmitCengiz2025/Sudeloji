@@ -1,6 +1,28 @@
 (function (global) {
 "use strict";
 const SPEECH_STYLE_ID = "sud-speech-audio-pro-css";
+const DEFAULT_SPEECH_LISTS = {
+version: "1.0",
+locale: "tr-TR",
+default_voice_profile: "emel_klinik",
+srt_lists: [
+{ id: "srt_a", name: "SRT Liste A (3 Heceli · 20 Kelime)", syllables: 3, words: ["araba","pencere","kelebek","sandalye","telefon","dondurma","portakal","patates","merdiven","bisiklet","arkadaş","kitaplık","gökyüzü","gözlükçü","çiçekçi","otobüs","domates","oyuncak","şemsiye","kalemlik"] },
+{ id: "srt_b", name: "SRT Liste B (3 Heceli · 20 Kelime)", syllables: 3, words: ["denizci","bahçeli","makara","kanepe","kapıcı","gecelik","tekerlek","çekirdek","karakol","pazarlık","çocuklar","sıcaklık","yemeklik","yazıcı","görüntü","bulutlu","şekerlik","karakış","eldiven","sabahlık"] },
+],
+wrs_lists: [
+{ id: "wrs_pb1", name: "WRS / SDS Liste 1 (PB-25 · Tek Heceli)", syllables: 1, step_pct: 4, words: ["at","ev","su","el","göz","baş","taş","kuş","kar","yol","ses","tuz","gün","bal","kol","diş","kış","gül","çam","bez","şal","toz","zar","fil","mum"] },
+{ id: "wrs_pb2", name: "WRS / SDS Liste 2 (PB-25 · Tek Heceli)", syllables: 1, step_pct: 4, words: ["ok","ip","ay","iş","söz","kaş","yaş","düş","nar","sol","kes","buz","dün","dal","bol","şiş","yaz","kül","cam","tez","çal","koz","dar","zil","kum"] },
+],
+mcl_ucl_phrases: [
+"Bugün hava oldukça açık ve güneşli; lütfen ses düzeyinin size ne kadar rahat geldiğini belirtin.",
+"Sabah yürüyüşünde parktaki kuş seslerini ve rüzgarın yapraklardaki hışırtısını dinledik.",
+"Klinik odyometri odasında konuşma sesini net, berrak ve rahatsız etmeden duyabiliyorum.",
+],
+snr_sentences: [],
+};
+function cloneDefaultLists() {
+return JSON.parse(JSON.stringify(DEFAULT_SPEECH_LISTS));
+}
 function injectStyles() {
 if (document.getElementById(SPEECH_STYLE_ID)) return;
 const st = document.createElement("style");
@@ -8,15 +30,28 @@ st.id = SPEECH_STYLE_ID;
 st.textContent = `
 .sud-sp-shell { display:flex; flex-direction:column; gap:8px; flex:1 1 0%; min-height:0; height:100%; overflow:hidden; }
 .sud-sp-subbar {
-display:flex; flex-wrap:wrap; align-items:center; gap:6px; flex:0 0 auto;
-padding:6px 10px; border-radius:10px; border:1px solid var(--border);
-background:rgba(15,23,35,0.45);
+display:flex; flex-wrap:wrap; align-items:center; gap:8px; flex:0 0 auto;
+padding:5px 8px; border-radius:10px; border:1px solid rgba(56,189,248,0.22);
+background:rgba(12,19,30,0.78);
+}
+.sud-sp-seg-group {
+display:inline-grid; grid-template-columns:repeat(3, minmax(0, 1fr));
+border-radius:8px; border:1px solid rgba(148,163,184,0.26);
+background:rgba(15,23,36,0.9); padding:2px; gap:3px; flex:1 1 460px; min-width:0;
+}
+.sud-sp-tab {
+margin:0 !important; width:100%; border:none !important; box-shadow:none !important;
+background:transparent !important; color:#94a3b8 !important; font-size:11.2px !important;
+padding:0 8px !important; height:27px !important; min-height:27px !important;
+white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 }
 .sud-sp-tab.active {
-background:var(--accent) !important; border-color:var(--accent) !important; color:#ffffff !important;
+background:linear-gradient(180deg, rgba(14,165,233,0.34), rgba(2,132,199,0.28)) !important;
+color:#e0f2fe !important; border-radius:6px !important;
+box-shadow:inset 0 0 0 1px rgba(56,189,248,0.52) !important;
 }
 .sud-sp-pill {
-margin-left:auto; font-size:11.5px; color:var(--muted);
+margin-left:auto; font-size:11px; color:var(--muted);
 font-family:ui-monospace, Consolas, monospace;
 padding:3px 9px; border-radius:999px; border:1px solid var(--border);
 background:rgba(15,23,35,0.55); white-space:nowrap;
@@ -62,7 +97,7 @@ class SudSpeechAudioPro {
 constructor() {
 this.host = null;
 this.k2 = null;
-this.lists = { srt_lists: [], wrs_lists: [], mcl_ucl_phrases: [], snr_sentences: [] };
+this.lists = cloneDefaultLists();
 this.audioCtx = null;
 this.activeSource = null;
 this.bufferCache = new Map();
@@ -165,9 +200,16 @@ src.start(0);
 return { ok: true, engine: "tr-TR-EmelNeural", cached: fromServer, audioUrl };
 }
 try {
+const lang = (global.SudI18n && typeof global.SudI18n.getLang === "function") ? global.SudI18n.getLang() : "tr";
+const bcp47 = (global.SudI18n && typeof global.SudI18n.getBcp47 === "function") ? global.SudI18n.getBcp47(lang) : "tr-TR";
 if (global.speechSynthesis && typeof global.SpeechSynthesisUtterance === "function") {
-const u = new global.SpeechSynthesisUtterance(clean);
-u.lang = "tr-TR";
+const spoken = (lang !== "tr" && !stageId.startsWith("speech_") && global.SudI18n && typeof global.SudI18n.translateText === "function")
+? await global.SudI18n.translateText(clean, lang)
+: clean;
+const u = new global.SpeechSynthesisUtterance(spoken);
+u.lang = bcp47;
+const v = global.SudI18n?.pickBestVoice?.(bcp47);
+if (v) u.voice = v;
 u.volume = Math.min(1, Math.max(0.08, (dbHl + 10) / 110));
 global.speechSynthesis.speak(u);
 return { ok: true, engine: "browser_tts", cached: false };
@@ -214,12 +256,23 @@ try {
 const resp = await fetch("/api/speech/lists", { cache: "no-store" });
 if (resp.ok) {
 const d = await resp.json();
-if (d && d.ok) this.lists = d;
+if (d && d.ok && Array.isArray(d.srt_lists) && d.srt_lists.length) {
+this.lists = {
+...cloneDefaultLists(),
+...d,
+srt_lists: d.srt_lists,
+wrs_lists: (Array.isArray(d.wrs_lists) && d.wrs_lists.length) ? d.wrs_lists : DEFAULT_SPEECH_LISTS.wrs_lists,
+mcl_ucl_phrases: (Array.isArray(d.mcl_ucl_phrases) && d.mcl_ucl_phrases.length) ? d.mcl_ucl_phrases : DEFAULT_SPEECH_LISTS.mcl_ucl_phrases,
+};
+}
 }
 } catch {}
 this._render();
 this._bind();
 this._refreshUI();
+if (global.SudViewportFit && typeof global.SudViewportFit.sync === "function") {
+global.setTimeout(() => global.SudViewportFit.sync(), 35);
+}
 }
 _render() {
 const srtOpts = (this.lists.srt_lists || []).map((l) => `<option value="${l.id}">${l.name}</option>`).join("");
@@ -227,9 +280,11 @@ const wrsOpts = (this.lists.wrs_lists || []).map((l) => `<option value="${l.id}"
 this.host.innerHTML = `
 <div class="sud-sp-shell">
 <div class="sud-sp-subbar" role="tablist" aria-label="Konuşma Odyometrisi Bölümleri">
-<button type="button" class="btn sud-sp-tab active" data-sp-sec="srt">1. SRT — Konuşmayı Alma Eşiği</button>
-<button type="button" class="btn sud-sp-tab" data-sp-sec="wrs">2. WRS / SDS — Kelime Ayırt Etme (PB-25)</button>
-<button type="button" class="btn sud-sp-tab" data-sp-sec="mcl">3. MCL / UCL — Rahat &amp; Rahatsız Düzey</button>
+<div class="sud-sp-seg-group">
+<button type="button" class="btn sud-sp-tab active" data-sp-sec="srt">1. SRT Eşiği</button>
+<button type="button" class="btn sud-sp-tab" data-sp-sec="wrs">2. WRS / SDS</button>
+<button type="button" class="btn sud-sp-tab" data-sp-sec="mcl">3. MCL / UCL</button>
+</div>
 <span class="sud-sp-pill" id="spSummaryPill">SRT: — · WRS: %0 · MCL/UCL: 55/95 dB</span>
 </div>
 <div class="sud-sp-pane active" data-sp-pane="srt">
@@ -381,6 +436,7 @@ if (!on) {
 p.classList.remove("sud-flex-col-fill", "sud-grow-fill");
 }
 });
+try { global.dispatchEvent(new CustomEvent("sudeloji:k2-tab", { detail: { tab: "speech", section: sec } })); } catch {}
 if (global.SudViewportFit && typeof global.SudViewportFit.sync === "function") {
 global.setTimeout(() => global.SudViewportFit.sync(), 30);
 }
