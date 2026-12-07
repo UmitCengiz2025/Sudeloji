@@ -44,24 +44,78 @@ b.classList.toggle("active", on);
 b.setAttribute("aria-pressed", on ? "true" : "false");
 });
 }
-const READING_KEY = "sudeloji_reading_mode";
 const BOOK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5A2.5 2.5 0 0 1 22 22z"/></svg>';
-function syncReadingModeUI(forced) {
-const on = typeof forced === "boolean" ? forced : (document.documentElement.getAttribute("data-reading-mode") === "1");
-document.documentElement.setAttribute("data-reading-mode", on ? "1" : "0");
-try { localStorage.setItem(READING_KEY, on ? "1" : "0"); } catch {}
+const FIHRIST_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const NEXTR_FIHRIST_CANLI = [
+{ name: "NexTR Ana Portal", url: "https://nextr.tr", desc: "NexTR dijital çözüm merkezi, kurumsal vitrin ve dış erişim kapısı." },
+{ name: "Kasa Defteri (PWA)", url: "https://kasa.nextr.tr", desc: "Çoklu döviz (TRY/USD/EUR) destekli, cihaz HES ve Google Drive kilitli mobil kasa." },
+{ name: "Sudeloji · Odyoloji Platformu", url: "https://odyoloji.nextr.tr", desc: "Medikal odyoloji simülasyon, 20 klinik cihaz konsolu ve akademik eğitim." },
+{ name: "Sudeloji · Klinik Cihazlar (K2)", url: "https://odyoloji.nextr.tr/cihaz/", desc: "AC40 odyometri, ABR, OAE, timpanometri, REM-FIT ve vestibüler modüller." },
+{ name: "Sudeloji · Akademi & OSCE (K5)", url: "https://odyoloji.nextr.tr/akademi/", desc: "Öğrenci arşivi, QR eşleştirme ve akademik değerlendirme merkezi." },
+{ name: "Sudeloji · Yedek Alan Adı", url: "https://sudeloji.nextr.tr", desc: "Sudeloji alternatif kurumsal web erişim noktası." }
+];
+const NEXTR_FIHRIST_YEREL = [
+{ name: "NexTR Yerel Komuta Merkezi", url: "http://127.0.0.1:5000", desc: "Ana Flask sunucusu, portföy, kasa ve ticaret/analitik motorları." },
+{ name: "Sudeloji Yerel Sunucu", url: "http://127.0.0.1:5055", desc: "Sudeloji yerel Flask geliştirme ve klinik test sunucusu." },
+{ name: "Maestro AI Köprüsü", url: "http://127.0.0.1:5077", desc: "Yerel ajansal CLI ve kod denetim köprüsü." }
+];
+function _fihristEsc(s) {
+return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+function _renderFihristRows(items) {
+return items.map((it) => {
+let aktif = false;
+try {
+const u = new URL(it.url);
+aktif = u.origin === global.location.origin && (u.pathname === "/" || global.location.pathname.startsWith(u.pathname));
+} catch {}
+const kisa = it.url.replace(/^https?:\/\//, "");
+return `<a class="sud-fihrist-row" href="${_fihristEsc(it.url)}" target="_blank" rel="noopener noreferrer">` +
+`<div><div class="sud-fihrist-name">${_fihristEsc(it.name)}${aktif ? ' <span class="sud-fihrist-tag">Aktif</span>' : ""}</div>` +
+`<div class="sud-fihrist-desc">${_fihristEsc(it.desc)}</div></div>` +
+`<span class="sud-fihrist-link">${_fihristEsc(kisa)}</span></a>`;
+}).join("");
+}
+function _syncFihristBtns(openState) {
 document.querySelectorAll("[data-sud-reading-toggle]").forEach((b) => {
-b.classList.toggle("active", on);
-b.setAttribute("aria-pressed", on ? "true" : "false");
+b.classList.toggle("active", openState);
+b.setAttribute("aria-expanded", openState ? "true" : "false");
 });
 }
-function toggleReadingModeAll() {
-const cur = document.documentElement.getAttribute("data-reading-mode") === "1";
-syncReadingModeUI(!cur);
-try {
-global.dispatchEvent(new CustomEvent("sudeloji:reading-mode-changed", { detail: { enabled: !cur } }));
-} catch {}
+function closeNextrFihristModal() {
+const bd = document.getElementById("sudNextrFihristBackdrop");
+if (bd) bd.classList.remove("is-open");
+_syncFihristBtns(false);
 }
+function openNextrFihristModal() {
+let bd = document.getElementById("sudNextrFihristBackdrop");
+if (!bd) {
+bd = document.createElement("div");
+bd.id = "sudNextrFihristBackdrop";
+bd.className = "sud-fihrist-backdrop";
+bd.setAttribute("role", "dialog");
+bd.setAttribute("aria-modal", "true");
+bd.setAttribute("aria-label", "NexTR Proje Fihristi");
+bd.innerHTML =
+`<div class="sud-fihrist-modal"><div class="sud-fihrist-head">` +
+`<div><h3 class="sud-fihrist-title">NexTR Proje Fihristi</h3>` +
+`<p class="sud-fihrist-sub">Aktif GitHub Pages, web portalları ve yerel komuta servisleri</p></div>` +
+`<button type="button" class="sud-fihrist-close" id="sudNextrFihristClose" aria-label="Kapat">${FIHRIST_CLOSE_SVG}</button></div>` +
+`<div class="sud-fihrist-grp">Yayınlanmış Web &amp; GitHub Pages Projeleri</div><div>${_renderFihristRows(NEXTR_FIHRIST_CANLI)}</div>` +
+`<div class="sud-fihrist-grp">Yerel Geliştirme / Komuta Servisleri</div><div>${_renderFihristRows(NEXTR_FIHRIST_YEREL)}</div></div>`;
+bd.addEventListener("click", (ev) => { if (ev.target === bd) closeNextrFihristModal(); });
+document.body.appendChild(bd);
+document.getElementById("sudNextrFihristClose")?.addEventListener("click", closeNextrFihristModal);
+document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && bd.classList.contains("is-open")) closeNextrFihristModal(); });
+}
+bd.classList.add("is-open");
+_syncFihristBtns(true);
+}
+function toggleNextrFihristModal() {
+const bd = document.getElementById("sudNextrFihristBackdrop");
+if (bd && bd.classList.contains("is-open")) closeNextrFihristModal(); else openNextrFihristModal();
+}
+global.SudNextrFihrist = { open: openNextrFihristModal, close: closeNextrFihristModal, toggle: toggleNextrFihristModal };
 const MAIN_MODULES = [
 { id: "home",    href: "/",              view: null,      label: "Ana Sayfa",         svg: '<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>' },
 { id: "setup",   href: "/oda",           view: "setup",   label: "Oda & Kurulum",     svg: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/></svg>' },
@@ -1699,7 +1753,7 @@ ${UI_ROLES.map((r) => `<option value="${r.id}">${r.label}</option>`).join("")}
 <button type="button" class="sud-v3-theme-btn" data-lcd-th="dark">Karanlık</button>
 <button type="button" class="sud-v3-theme-btn" data-lcd-th="pediatric">Pediatrik</button>
 </div>
-<button type="button" class="sud-v3-pill sud-v3-reading-btn" id="sudLcdReadingBtn" data-sud-reading-toggle="1" data-no-translate="1" aria-pressed="false" title="Fihrist / Okuma Modu">${BOOK_SVG}<span>Fihrist</span></button>
+<button type="button" class="sud-v3-pill sud-v3-reading-btn" id="sudLcdReadingBtn" data-sud-reading-toggle="1" data-no-translate="1" aria-expanded="false" title="NexTR Proje Fihristi / Rehberi">${BOOK_SVG}<span>Fihrist</span></button>
 ${splHtml}
 <a class="sud-v3-pill is-cal-wn" id="sudLcdCalTag" href="/kalibrasyon" aria-label="Kalibrasyon Durumu"><span class="sud-v3-dot"></span><span class="sud-v3-cal-txt">Referans</span></a>
 <button type="button" class="sud-v3-pill is-icon-only" id="sudLcdSpeakBtn" data-no-translate="1" aria-label="Sesli Rehber Aç veya Sustur">${SPEAKER_OFF_SVG}</button>
@@ -1969,14 +2023,10 @@ applyThemeAll(b.dataset.lcdTh);
 });
 });
 syncThemeSegUI(curTheme);
-const savedReading = (() => { try { return localStorage.getItem(READING_KEY) === "1"; } catch { return false; } })();
-syncReadingModeUI(savedReading);
+try { document.documentElement.removeAttribute("data-reading-mode"); } catch {}
 lcd.querySelector("#sudLcdReadingBtn")?.addEventListener("click", (e) => {
 e.stopPropagation();
-toggleReadingModeAll();
-});
-global.addEventListener("sudeloji:reading-mode-changed", (ev) => {
-syncReadingModeUI(!!(ev && ev.detail && ev.detail.enabled));
+toggleNextrFihristModal();
 });
 const roleSel = lcd.querySelector("#sudLcdRoleSel");
 if (roleSel) {

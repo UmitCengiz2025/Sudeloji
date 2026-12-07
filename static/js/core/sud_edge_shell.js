@@ -124,20 +124,10 @@ function cycleTheme() {
 const cur = document.documentElement.getAttribute("data-theme") || "panel";
 applyTheme(THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length]);
 }
-function applyReadingMode(on) {
-const aktif = !!on;
-document.documentElement.setAttribute("data-reading-mode", aktif ? "1" : "0");
-try { localStorage.setItem("sudeloji_reading_mode", aktif ? "1" : "0"); } catch {}
-document.querySelectorAll("[data-sud-reading-toggle]").forEach((b) => {
-b.classList.toggle("active", aktif);
-b.setAttribute("aria-pressed", aktif ? "true" : "false");
-});
-try {
-global.dispatchEvent(new CustomEvent("sudeloji:reading-mode-changed", { detail: { enabled: aktif } }));
-} catch {}
+function toggleNextrFihrist() {
+if (global.SudNextrFihrist && typeof global.SudNextrFihrist.toggle === "function") {
+global.SudNextrFihrist.toggle();
 }
-function toggleReadingMode() {
-applyReadingMode(document.documentElement.getAttribute("data-reading-mode") !== "1");
 }
 function toggleFullscreen() {
 if (!document.fullscreenElement) {
@@ -415,7 +405,7 @@ root.innerHTML = `
 <button type="button" class="sud-u47-tbtn${curTheme === "dark" ? " active" : ""}" data-v47-theme="dark">Koyu</button>
 <button type="button" class="sud-u47-tbtn${curTheme === "panel" ? " active" : ""}" data-v47-theme="panel">Panel</button>
 <button type="button" class="sud-u47-tbtn${curTheme === "metallic" ? " active" : ""}" data-v47-theme="metallic">Metalik</button>
-<button type="button" class="sud-u47-tbtn" data-sud-reading-toggle="1" aria-pressed="false" title="Fihrist / Okuma Modu">Fihrist</button>
+<button type="button" class="sud-u47-tbtn" data-sud-reading-toggle="1" aria-expanded="false" title="NexTR Proje Fihristi / Rehberi">Fihrist</button>
 <button type="button" class="sud-u47-tbtn" id="sudU47TopHesBtn" style="font-family:ui-monospace,Consolas,monospace;font-size:11px;" title="Cihaz Donanım HES Kimliği">HES: —</button>
 <button type="button" class="sud-u47-ibtn" id="sudU47TopContractBtn" title="KVKK ve Tıbbi Feragatname"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 12h6M9 16h5"/></svg></button>
 <button type="button" class="sud-u47-ibtn" id="sudU47TopContactBtn" title="İletişim Kanalları"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button>
@@ -542,8 +532,8 @@ applyTheme(curTheme);
 document.querySelectorAll("[data-sud-cycle-theme]").forEach((btn) => btn.addEventListener("click", cycleTheme));
 document.querySelectorAll("[data-sud-f11]").forEach((btn) => btn.addEventListener("click", toggleFullscreen));
 root.querySelectorAll("[data-v47-theme]").forEach((b) => b.addEventListener("click", () => applyTheme(b.dataset.v47Theme)));
-applyReadingMode((() => { try { return localStorage.getItem("sudeloji_reading_mode") === "1"; } catch { return false; } })());
-root.querySelectorAll("[data-sud-reading-toggle]").forEach((b) => b.addEventListener("click", toggleReadingMode));
+try { document.documentElement.removeAttribute("data-reading-mode"); } catch {}
+root.querySelectorAll("[data-sud-reading-toggle]").forEach((b) => b.addEventListener("click", toggleNextrFihrist));
 root.querySelector("#sudU47FsBtn")?.addEventListener("click", toggleFullscreen);
 root.querySelector("#sudU47TopFs")?.addEventListener("click", toggleFullscreen);
 root.querySelector("#sudU47TopAiBtn")?.addEventListener("click", () => toggleDrawer("right"));

@@ -2162,78 +2162,50 @@ html[data-theme="pediatric"] .sud-card,
 }
 
 /* ============================================================================
-   0xCF Fihrist / Okuma Modu (odyoloji.nextr.tr)
+   0xCF NexTR Proje Fihristi / Rehberi Modal Stilleri (odyoloji.nextr.tr)
    ============================================================================ */
-html[data-reading-mode="1"] {
-  --sud-read-bg: #fcfbf7;
-  --sud-read-fg: #111827;
-  --sud-read-muted: #4b5563;
-  --sud-read-rule: rgba(17, 24, 39, 0.14);
-  font-size: clamp(14.5px, 0.28vw + 13.8px, 16px);
-}
-
-html[data-reading-mode="1"][data-theme="dark"],
-html[data-reading-mode="1"][data-theme="panel"] {
-  --sud-read-bg: #0f1318;
-  --sud-read-fg: #edf2f7;
-  --sud-read-muted: #94a3b8;
-  --sud-read-rule: rgba(237, 242, 247, 0.14);
-}
-
-html[data-reading-mode="1"] body {
-  background: var(--sud-read-bg) !important;
-  color: var(--sud-read-fg) !important;
-  font-size: clamp(14.5px, 0.28vw + 13.8px, 16px) !important;
-  line-height: 1.68 !important;
-  text-wrap: pretty;
-  font-variant-numeric: tabular-nums;
-}
-
-html[data-reading-mode="1"] h1,
-html[data-reading-mode="1"] h2,
-html[data-reading-mode="1"] h3,
-html[data-reading-mode="1"] h4 {
-  text-wrap: balance;
-  text-transform: none !important;
-  letter-spacing: -0.01em !important;
-  color: var(--sud-read-fg) !important;
-}
-
-html[data-reading-mode="1"] .card,
-html[data-reading-mode="1"] .sud-card,
-html[data-reading-mode="1"] .set-card,
-html[data-reading-mode="1"] .cs-clin-row,
-html[data-reading-mode="1"] .sud-eval-card,
-html[data-reading-mode="1"] .sud-coach-card,
-html[data-reading-mode="1"] .sud-dev-chassis {
-  background: transparent !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--sud-read-rule) !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-}
-
-html[data-reading-mode="1"] .sud-shell-main,
-html[data-reading-mode="1"] main {
-  max-width: 82ch !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
-
 .sud-v3-reading-btn svg {
-  width: 14px;
-  height: 14px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  width: 14px; height: 14px; stroke: currentColor; fill: none;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
 }
-
 .sud-v3-reading-btn.active,
-.sud-u47-tbtn[data-sud-reading-toggle].active {
-  border-color: currentColor !important;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.sud-u47-tbtn[data-sud-reading-toggle].active { border-color: currentColor !important; }
+.sud-fihrist-backdrop {
+  position: fixed; inset: 0; z-index: 99980;
+  background: rgba(8, 12, 18, 0.58);
+  display: none; align-items: center; justify-content: center; padding: 16px;
 }
-
+.sud-fihrist-backdrop.is-open { display: flex; }
+.sud-fihrist-modal {
+  --sud-f-bg: #ffffff; --sud-f-fg: #111827; --sud-f-muted: #4b5563;
+  --sud-f-rule: rgba(17, 24, 39, 0.14); --sud-f-hover: rgba(17, 24, 39, 0.04);
+  width: 100%; max-width: 660px; max-height: 85vh; overflow-y: auto;
+  background: var(--sud-f-bg); color: var(--sud-f-fg);
+  border: 1px solid var(--sud-f-rule); border-radius: 10px; padding: 18px 20px;
+}
+html[data-theme="dark"] .sud-fihrist-modal,
+html[data-theme="panel"] .sud-fihrist-modal {
+  --sud-f-bg: #12171e; --sud-f-fg: #edf2f7; --sud-f-muted: #94a3b8;
+  --sud-f-rule: rgba(237, 242, 247, 0.14); --sud-f-hover: rgba(237, 242, 247, 0.05);
+}
+.sud-fihrist-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-bottom: 12px; border-bottom: 1px solid var(--sud-f-rule);
+}
+.sud-fihrist-title { margin: 0; font-size: 15px; font-weight: 600; }
+.sud-fihrist-sub { margin: 2px 0 0; font-size: 12px; color: var(--sud-f-muted); }
+.sud-fihrist-close {
+  width: 28px; height: 28px; border: 1px solid var(--sud-f-rule); border-radius: 6px;
+  background: transparent; color: var(--sud-f-fg); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.sud-fihrist-grp { margin: 14px 0 4px; font-size: 11px; font-weight: 600; color: var(--sud-f-muted); }
+.sud-fihrist-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 6px; border-bottom: 1px solid var(--sud-f-rule); text-decoration: none; color: inherit;
+}
+.sud-fihrist-row:hover { background: var(--sud-f-hover); }
+.sud-fihrist-name { font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 7px; }
+.sud-fihrist-desc { margin-top: 2px; font-size: 12px; color: var(--sud-f-muted); }
+.sud-fihrist-link { font-size: 11.5px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--sud-f-muted); white-space: nowrap; }
+.sud-fihrist-tag { font-size: 10.5px; padding: 1px 6px; border: 1px solid var(--sud-f-rule); border-radius: 4px; }
