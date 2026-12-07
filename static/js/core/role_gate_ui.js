@@ -437,6 +437,17 @@ b.classList.toggle("active", b.dataset.k1Sub === "child");
 }
 this.onApplyRole(def.id);
 if (switchDefaultView) {
+const rolePresetMap = {
+child: "pediatri",
+parent: "pediatri",
+student: "ogrenci",
+expert: "klinisyen",
+admin: "klasik",
+};
+const mappedPreset = rolePresetMap[def.id];
+if (mappedPreset && global.SudEdgeShell && typeof global.SudEdgeShell.applyUiRoleMode === "function") {
+global.SudEdgeShell.applyUiRoleMode(mappedPreset, { applyPreset: true });
+}
 const targetView = (def.id === "admin" && this.appMode === "academic") ? "setup" : def.defaultView;
 this.onSwitchView(targetView);
 }

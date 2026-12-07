@@ -104,7 +104,15 @@ html[data-sud-lcd="1"] .sud-v-drawer.left.pinned {
 [data-theme="pastel"] .nx-right-drawer.open,
 [data-theme="pastel"] .nx-right-drawer.pinned,
 [data-theme="pastel"] .sud-v-drawer.right.open,
-[data-theme="pastel"] .sud-v-drawer.right.pinned {
+[data-theme="pastel"] .sud-v-drawer.right.pinned,
+[data-theme="pediatric"] .nx-right-drawer.open,
+[data-theme="pediatric"] .nx-right-drawer.pinned,
+[data-theme="pediatric"] .sud-v-drawer.right.open,
+[data-theme="pediatric"] .sud-v-drawer.right.pinned,
+[data-theme="academy"] .nx-right-drawer.open,
+[data-theme="academy"] .nx-right-drawer.pinned,
+[data-theme="academy"] .sud-v-drawer.right.open,
+[data-theme="academy"] .sud-v-drawer.right.pinned {
   background-color: #f4f7fb !important;
   background-image:
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.45) 0px, rgba(255, 255, 255, 0.45) 1px, rgba(15, 23, 42, 0.04) 1px, rgba(15, 23, 42, 0.04) 2px),
@@ -163,12 +171,27 @@ html[data-sud-lcd="1"] #sudInstrumentLcd {
   display: flex !important;
   align-items: center !important;
 }
-[data-theme="light"] #sudInstrumentLcd,
-[data-theme="pastel"] #sudInstrumentLcd,
-[data-theme="metallic"] #sudInstrumentLcd {
+html[data-theme="light"] #sudInstrumentLcd,
+html[data-theme="light"][data-sud-lcd="1"] #sudInstrumentLcd,
+html[data-theme="pastel"] #sudInstrumentLcd,
+html[data-theme="pastel"][data-sud-lcd="1"] #sudInstrumentLcd,
+html[data-theme="metallic"] #sudInstrumentLcd,
+html[data-theme="metallic"][data-sud-lcd="1"] #sudInstrumentLcd {
   background: rgba(241, 245, 250, 0.95) !important;
   border-bottom-color: rgba(29, 91, 121, 0.22) !important;
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.10) !important;
+}
+html[data-theme="pediatric"] #sudInstrumentLcd,
+html[data-theme="pediatric"][data-sud-lcd="1"] #sudInstrumentLcd,
+html[data-theme="academy"] #sudInstrumentLcd,
+html[data-theme="academy"][data-sud-lcd="1"] #sudInstrumentLcd {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-bottom-color: #DCE6F0 !important;
+  box-shadow: 0 1px 3px rgba(30, 41, 59, 0.06) !important;
+}
+html[data-theme="pediatric"] .sud-v3-mbreak,
+html[data-theme="academy"] .sud-v3-mbreak {
+  background: #DCE6F0 !important;
 }
 
 .sud-v3-bar {
@@ -212,7 +235,9 @@ html[data-sud-lcd="1"] #sudInstrumentLcd {
 .sud-v3-back:hover { border-color: #38bdf8; filter: brightness(1.12); }
 [data-theme="light"] .sud-v3-back,
 [data-theme="pastel"] .sud-v3-back,
-[data-theme="metallic"] .sud-v3-back {
+[data-theme="metallic"] .sud-v3-back,
+[data-theme="pediatric"] .sud-v3-back,
+[data-theme="academy"] .sud-v3-back {
   color: #0369a1;
   background: rgba(2, 132, 199, 0.10);
 }
@@ -239,7 +264,9 @@ html[data-sud-lcd="1"] #sudInstrumentLcd {
 }
 [data-theme="light"] .sud-v3-brand-name,
 [data-theme="pastel"] .sud-v3-brand-name,
-[data-theme="metallic"] .sud-v3-brand-name { color: #0f172a; }
+[data-theme="metallic"] .sud-v3-brand-name,
+[data-theme="pediatric"] .sud-v3-brand-name,
+[data-theme="academy"] .sud-v3-brand-name { color: #1E293B; }
 
 .sud-v3-sep {
   width: 1px;
@@ -258,7 +285,9 @@ html[data-sud-lcd="1"] #sudInstrumentLcd {
 }
 [data-theme="light"] .sud-v3-title,
 [data-theme="pastel"] .sud-v3-title,
-[data-theme="metallic"] .sud-v3-title { color: #1e293b; }
+[data-theme="metallic"] .sud-v3-title,
+[data-theme="pediatric"] .sud-v3-title,
+[data-theme="academy"] .sud-v3-title { color: #1e293b; }
 
 .sud-v3-code {
   font-family: ui-monospace, Consolas, monospace;
@@ -274,7 +303,9 @@ html[data-sud-lcd="1"] #sudInstrumentLcd {
 }
 [data-theme="light"] .sud-v3-code,
 [data-theme="pastel"] .sud-v3-code,
-[data-theme="metallic"] .sud-v3-code { color: #0369a1; }
+[data-theme="metallic"] .sud-v3-code,
+[data-theme="pediatric"] .sud-v3-code,
+[data-theme="academy"] .sud-v3-code { color: #0369a1; }
 
 .sud-v3-pill {
   height: 28px;
@@ -328,6 +359,12 @@ html[data-sud-lcd="1"] #sudInstrumentLcd {
   background: linear-gradient(180deg, #0369a1, #075985) !important;
   color: #ffffff !important;
   border-color: #0284c7 !important;
+}
+[data-theme="pediatric"] .sud-v3-pill.is-selected {
+  background: #2B95D6 !important;
+  color: #ffffff !important;
+  border-color: #2B95D6 !important;
+  box-shadow: none !important;
 }
 .sud-v3-pill.is-cal-ok,
 .sud-v3-pill.is-auth-on { border-color: rgba(34, 197, 94, 0.56) !important; background: rgba(20, 83, 45, 0.42) !important; color: #86efac !important; }
@@ -402,19 +439,25 @@ html[data-sud-lcd="1"] #sudInstrumentLcd {
 }
 [data-theme="light"] .sud-v3-owner,
 [data-theme="pastel"] .sud-v3-owner,
-[data-theme="metallic"] .sud-v3-owner {
+[data-theme="metallic"] .sud-v3-owner,
+[data-theme="pediatric"] .sud-v3-owner,
+[data-theme="academy"] .sud-v3-owner {
   color: #166534;
-  background: rgba(34, 197, 94, 0.12);
+  background: rgba(43, 182, 115, 0.14);
 }
 [data-theme="light"] .sud-v3-devnav,
 [data-theme="pastel"] .sud-v3-devnav,
-[data-theme="metallic"] .sud-v3-devnav {
-  background: rgba(255, 255, 255, 0.85);
+[data-theme="metallic"] .sud-v3-devnav,
+[data-theme="pediatric"] .sud-v3-devnav,
+[data-theme="academy"] .sud-v3-devnav {
+  background: rgba(255, 255, 255, 0.92);
 }
 [data-theme="light"] .sud-v3-devnav .sud-v3-navbtn,
 [data-theme="pastel"] .sud-v3-devnav .sud-v3-navbtn,
-[data-theme="metallic"] .sud-v3-devnav .sud-v3-navbtn {
-  color: #0f172a;
+[data-theme="metallic"] .sud-v3-devnav .sud-v3-navbtn,
+[data-theme="pediatric"] .sud-v3-devnav .sud-v3-navbtn,
+[data-theme="academy"] .sud-v3-devnav .sud-v3-navbtn {
+  color: #1E293B;
 }
 /* Floating black tooltip tamamen iptal */
 #nx-global-tip,
@@ -427,10 +470,12 @@ html[data-sud-lcd="1"] #sudInstrumentLcd {
 }
 [data-theme="light"] .sud-v3-pill:not(.is-primary),
 [data-theme="pastel"] .sud-v3-pill:not(.is-primary),
-[data-theme="metallic"] .sud-v3-pill:not(.is-primary) {
+[data-theme="metallic"] .sud-v3-pill:not(.is-primary),
+[data-theme="pediatric"] .sud-v3-pill:not(.is-primary),
+[data-theme="academy"] .sud-v3-pill:not(.is-primary) {
   background: #ffffff;
-  color: #0f172a;
-  border-color: #cbd5e1;
+  color: #1E293B;
+  border-color: #DCE6F0;
 }
 .sud-v3-dot {
   width: 7px; height: 7px; border-radius: 50%; background: #22c55e; display: inline-block;
@@ -631,9 +676,9 @@ body[data-pure-cards="1"] .k1-ex-grid {
   }
   html[data-sud-lcd="1"] #sudInstrumentLcd {
     top: var(--sud-wave-h) !important;
-    height: var(--sud-mob-bar-h) !important;
+    height: auto !important;
     min-height: var(--sud-mob-bar-h) !important;
-    padding: 4px 8px !important;
+    padding: 5px 8px !important;
   }
   .sud-v3-bar {
     display: flex !important;
@@ -650,10 +695,11 @@ body[data-pure-cards="1"] .k1-ex-grid {
   }
   #sudLcdDeckBtn { order: 1; }
   .sud-v3-back { order: 2; padding: 0 7px !important; font-size: 11px !important; height: 26px !important; }
-  #sudLcdSpeakBtn { order: 3; margin-left: auto !important; }
-  #sudLcdAuthBtn { order: 4; }
-  #sudLcdHelpBtn { order: 5; }
-  #sudLcdAiOpenBtn { order: 6; }
+  #sudLcdThemeSeg { order: 3; }
+  #sudLcdSpeakBtn { order: 4; margin-left: auto !important; }
+  #sudLcdAuthBtn { order: 5; }
+  #sudLcdHelpBtn { order: 6; }
+  #sudLcdAiOpenBtn { order: 7; }
 
   .sud-v3-mbreak {
     display: block !important;
@@ -685,7 +731,7 @@ body[data-pure-cards="1"] .k1-ex-grid {
     font-size: 11.5px !important;
   }
   #sudLcdCalTag {
-    order: 14 !important;
+    order: 15 !important;
     height: 24px !important;
     padding: 0 6px !important;
   }
@@ -1076,7 +1122,8 @@ body[data-k6-sub="hareketler"] #k6EntriesList {
 
 [data-theme="light"] #view-k2 .btn:not(.primary):not(.ok):not(.danger),
 [data-theme="pastel"] #view-k2 .btn:not(.primary):not(.ok):not(.danger),
-[data-theme="metallic"] #view-k2 .btn:not(.primary):not(.ok):not(.danger) {
+[data-theme="metallic"] #view-k2 .btn:not(.primary):not(.ok):not(.danger),
+[data-theme="pediatric"] #view-k2 .btn:not(.primary):not(.ok):not(.danger) {
   background: linear-gradient(180deg, #f8fafc, #e2e8f0) !important;
   border-color: #cbd5e1 !important;
   color: #0f172a !important;
@@ -1089,9 +1136,15 @@ body[data-k6-sub="hareketler"] #k6EntriesList {
 [data-theme="light"] #view-k2 .sud-sisi-pbtn.active,
 [data-theme="light"] #view-k2 .sud-hit-pbtn.active,
 [data-theme="pastel"] #view-k2 .sud-tymp-pbtn.active,
-[data-theme="metallic"] #view-k2 .sud-tymp-pbtn.active {
+[data-theme="metallic"] #view-k2 .sud-tymp-pbtn.active,
+[data-theme="pediatric"] #view-k2 .sud-tymp-pbtn.active,
+[data-theme="pediatric"] #view-k2 .sud-oae-pbtn.active,
+[data-theme="pediatric"] #view-k2 .sud-abr-pbtn.active,
+[data-theme="pediatric"] #view-k2 .sud-vest-pbtn.active,
+[data-theme="pediatric"] #view-k2 .sud-sisi-pbtn.active,
+[data-theme="pediatric"] #view-k2 .sud-hit-pbtn.active {
   color: #0369a1 !important;
-  background: rgba(14, 165, 233, 0.14) !important;
+  background: rgba(43, 149, 214, 0.14) !important;
 }
 
 @media (min-width: 960px) {
@@ -1523,9 +1576,10 @@ body[data-k6-sub="hareketler"] #k6EntriesList {
 }
 [data-theme="light"] .sud-ai-media-bar,
 [data-theme="pastel"] .sud-ai-media-bar,
-[data-theme="metallic"] .sud-ai-media-bar {
-  background: rgba(255, 255, 255, 0.72);
-  border-color: rgba(15, 23, 42, 0.16);
+[data-theme="metallic"] .sud-ai-media-bar,
+[data-theme="pediatric"] .sud-ai-media-bar {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: #DCE6F0;
 }
 .sud-ai-mbtn {
   height: 28px;
@@ -1562,10 +1616,11 @@ body[data-k6-sub="hareketler"] #k6EntriesList {
 }
 [data-theme="light"] .sud-ai-mbtn,
 [data-theme="pastel"] .sud-ai-mbtn,
-[data-theme="metallic"] .sud-ai-mbtn {
+[data-theme="metallic"] .sud-ai-mbtn,
+[data-theme="pediatric"] .sud-ai-mbtn {
   background: #ffffff;
-  color: #0f172a;
-  border-color: #cbd5e1;
+  color: #1E293B;
+  border-color: #DCE6F0;
 }
 .sud-ai-mic-inline {
   width: 34px !important;
@@ -1590,9 +1645,10 @@ body[data-k6-sub="hareketler"] #k6EntriesList {
 }
 [data-theme="light"] .sud-ai-mic-inline,
 [data-theme="pastel"] .sud-ai-mic-inline,
-[data-theme="metallic"] .sud-ai-mic-inline {
+[data-theme="metallic"] .sud-ai-mic-inline,
+[data-theme="pediatric"] .sud-ai-mic-inline {
   background: #ffffff !important;
-  color: #0f172a !important;
+  color: #1E293B !important;
 }
 
 /* Opak Sayfa Bilgi & Rehber Modali (#sudPageInfoOverlay) */
@@ -1621,9 +1677,10 @@ body[data-k6-sub="hareketler"] #k6EntriesList {
 }
 [data-theme="light"] .sud-pinfo-dialog,
 [data-theme="pastel"] .sud-pinfo-dialog,
-[data-theme="metallic"] .sud-pinfo-dialog {
-  background: #f8fafc;
-  color: #0f172a;
+[data-theme="metallic"] .sud-pinfo-dialog,
+[data-theme="pediatric"] .sud-pinfo-dialog {
+  background: #FAFBFD;
+  color: #1E293B;
 }
 .sud-pinfo-step {
   border: 1px solid rgba(56, 189, 248, 0.24);
@@ -1635,7 +1692,8 @@ body[data-k6-sub="hareketler"] #k6EntriesList {
 }
 [data-theme="light"] .sud-pinfo-step,
 [data-theme="pastel"] .sud-pinfo-step,
-[data-theme="metallic"] .sud-pinfo-step {
+[data-theme="metallic"] .sud-pinfo-step,
+[data-theme="pediatric"] .sud-pinfo-step {
   background: #ffffff;
 }
 
@@ -1670,11 +1728,13 @@ select optgroup {
 }
 [data-theme="light"] select,
 [data-theme="pastel"] select,
-[data-theme="metallic"] select {
+[data-theme="metallic"] select,
+[data-theme="pediatric"] select,
+[data-theme="academy"] select {
   color-scheme: light;
   background-color: #ffffff !important;
-  color: #0f172a !important;
-  border-color: #cbd5e1 !important;
+  color: #1E293B !important;
+  border-color: #DCE6F0 !important;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23334155' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") !important;
 }
 [data-theme="light"] select option,
@@ -1682,9 +1742,13 @@ select optgroup {
 [data-theme="pastel"] select option,
 [data-theme="pastel"] select optgroup,
 [data-theme="metallic"] select option,
-[data-theme="metallic"] select optgroup {
+[data-theme="metallic"] select optgroup,
+[data-theme="pediatric"] select option,
+[data-theme="pediatric"] select optgroup,
+[data-theme="academy"] select option,
+[data-theme="academy"] select optgroup {
   background-color: #ffffff !important;
-  color: #0f172a !important;
+  color: #1E293B !important;
 }
 
 .sud-hw-req-strip {
@@ -1722,15 +1786,17 @@ select optgroup {
 }
 [data-theme="light"] .sud-hw-req-strip,
 [data-theme="pastel"] .sud-hw-req-strip,
-[data-theme="metallic"] .sud-hw-req-strip {
+[data-theme="metallic"] .sud-hw-req-strip,
+[data-theme="pediatric"] .sud-hw-req-strip {
   color: #0369a1;
-  background: rgba(14, 165, 233, 0.1);
+  background: rgba(43, 149, 214, 0.10);
 }
 [data-theme="light"] .sud-hw-req-strip.is-probe,
 [data-theme="pastel"] .sud-hw-req-strip.is-probe,
-[data-theme="metallic"] .sud-hw-req-strip.is-probe {
+[data-theme="metallic"] .sud-hw-req-strip.is-probe,
+[data-theme="pediatric"] .sud-hw-req-strip.is-probe {
   color: #92400e;
-  background: rgba(245, 158, 11, 0.14);
+  background: rgba(255, 138, 101, 0.16);
 }
 
 #k2SpeechPanelHost .sud-sp-log {
@@ -1740,30 +1806,35 @@ select optgroup {
 }
 [data-theme="light"] #k2SpeechPanelHost .sud-sp-subbar,
 [data-theme="pastel"] #k2SpeechPanelHost .sud-sp-subbar,
-[data-theme="metallic"] #k2SpeechPanelHost .sud-sp-subbar {
-  background: rgba(241, 245, 249, 0.92);
+[data-theme="metallic"] #k2SpeechPanelHost .sud-sp-subbar,
+[data-theme="pediatric"] #k2SpeechPanelHost .sud-sp-subbar {
+  background: rgba(241, 246, 250, 0.94);
 }
 [data-theme="light"] #k2SpeechPanelHost .sud-sp-seg-group,
 [data-theme="pastel"] #k2SpeechPanelHost .sud-sp-seg-group,
-[data-theme="metallic"] #k2SpeechPanelHost .sud-sp-seg-group {
+[data-theme="metallic"] #k2SpeechPanelHost .sud-sp-seg-group,
+[data-theme="pediatric"] #k2SpeechPanelHost .sud-sp-seg-group {
   background: #e2e8f0;
 }
 [data-theme="light"] #k2SpeechPanelHost .sud-sp-tab,
 [data-theme="pastel"] #k2SpeechPanelHost .sud-sp-tab,
-[data-theme="metallic"] #k2SpeechPanelHost .sud-sp-tab {
+[data-theme="metallic"] #k2SpeechPanelHost .sud-sp-tab,
+[data-theme="pediatric"] #k2SpeechPanelHost .sud-sp-tab {
   color: #334155 !important;
 }
 [data-theme="light"] #k2SpeechPanelHost .sud-sp-tab.active,
 [data-theme="pastel"] #k2SpeechPanelHost .sud-sp-tab.active,
-[data-theme="metallic"] #k2SpeechPanelHost .sud-sp-tab.active {
-  background: #0284c7 !important;
+[data-theme="metallic"] #k2SpeechPanelHost .sud-sp-tab.active,
+[data-theme="pediatric"] #k2SpeechPanelHost .sud-sp-tab.active {
+  background: #2B95D6 !important;
   color: #ffffff !important;
 }
 [data-theme="light"] #k2SpeechPanelHost .sud-sp-log,
 [data-theme="pastel"] #k2SpeechPanelHost .sud-sp-log,
-[data-theme="metallic"] #k2SpeechPanelHost .sud-sp-log {
-  background: #f8fafc !important;
-  color: #1e293b !important;
+[data-theme="metallic"] #k2SpeechPanelHost .sud-sp-log,
+[data-theme="pediatric"] #k2SpeechPanelHost .sud-sp-log {
+  background: #ffffff !important;
+  color: #1E293B !important;
 }
 @media (max-width: 860px) {
   #k2SpeechPanelHost .sud-sp-subbar {
@@ -1857,21 +1928,25 @@ select optgroup {
 }
 [data-theme="light"] .sud-lang-pack-box,
 [data-theme="pastel"] .sud-lang-pack-box,
-[data-theme="metallic"] .sud-lang-pack-box {
+[data-theme="metallic"] .sud-lang-pack-box,
+[data-theme="pediatric"] .sud-lang-pack-box {
   background: rgba(248, 250, 252, 0.94);
-  border-color: #cbd5e1;
+  border-color: #DCE6F0;
 }
 [data-theme="light"] .sud-lang-pack-badge,
 [data-theme="pastel"] .sud-lang-pack-badge,
 [data-theme="metallic"] .sud-lang-pack-badge,
+[data-theme="pediatric"] .sud-lang-pack-badge,
 [data-theme="light"] .sud-lang-dl-meta,
 [data-theme="pastel"] .sud-lang-dl-meta,
-[data-theme="metallic"] .sud-lang-dl-meta {
-  color: #0f172a;
+[data-theme="metallic"] .sud-lang-dl-meta,
+[data-theme="pediatric"] .sud-lang-dl-meta {
+  color: #1E293B;
 }
 [data-theme="light"] .sud-lang-dl-track,
 [data-theme="pastel"] .sud-lang-dl-track,
-[data-theme="metallic"] .sud-lang-dl-track {
+[data-theme="metallic"] .sud-lang-dl-track,
+[data-theme="pediatric"] .sud-lang-dl-track {
   background: #e2e8f0;
 }
 
@@ -1922,10 +1997,121 @@ select optgroup {
 .sud-v3-spl.is-spl-hi { border-color: rgba(239, 68, 68, 0.85); color: #fca5a5; }
 [data-theme="light"] .sud-v3-spl.is-spl-warn,
 [data-theme="pastel"] .sud-v3-spl.is-spl-warn,
-[data-theme="metallic"] .sud-v3-spl.is-spl-warn { color: #b45309; }
+[data-theme="metallic"] .sud-v3-spl.is-spl-warn,
+[data-theme="pediatric"] .sud-v3-spl.is-spl-warn { color: #b45309; }
 [data-theme="light"] .sud-v3-spl.is-spl-hi,
 [data-theme="pastel"] .sud-v3-spl.is-spl-hi,
-[data-theme="metallic"] .sud-v3-spl.is-spl-hi { color: #b91c1c; }
+[data-theme="metallic"] .sud-v3-spl.is-spl-hi,
+[data-theme="pediatric"] .sud-v3-spl.is-spl-hi { color: #b91c1c; }
+
+/* Ust bar 3'lu Tema Anahtari (Aydinlik | Karanlik | Pediatrik) */
+.sud-v3-theme-seg {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(148, 163, 184, 0.30);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+  background: rgba(15, 23, 35, 0.55);
+  flex: 0 0 auto;
+}
+.sud-v3-theme-btn {
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 10.6px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.sud-v3-theme-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+.sud-v3-theme-btn.active {
+  background: #2B95D6;
+  color: #ffffff;
+}
+[data-theme="light"] .sud-v3-theme-seg,
+[data-theme="pastel"] .sud-v3-theme-seg,
+[data-theme="metallic"] .sud-v3-theme-seg,
+[data-theme="pediatric"] .sud-v3-theme-seg,
+[data-theme="academy"] .sud-v3-theme-seg {
+  background: #F1F6FA;
+  border-color: #DCE6F0;
+}
+[data-theme="light"] .sud-v3-theme-btn,
+[data-theme="pastel"] .sud-v3-theme-btn,
+[data-theme="metallic"] .sud-v3-theme-btn,
+[data-theme="pediatric"] .sud-v3-theme-btn,
+[data-theme="academy"] .sud-v3-theme-btn {
+  color: #475569;
+}
+[data-theme="light"] .sud-v3-theme-btn:hover,
+[data-theme="pastel"] .sud-v3-theme-btn:hover,
+[data-theme="metallic"] .sud-v3-theme-btn:hover,
+[data-theme="pediatric"] .sud-v3-theme-btn:hover,
+[data-theme="academy"] .sud-v3-theme-btn:hover {
+  color: #1E293B;
+  background: rgba(43, 149, 214, 0.10);
+}
+[data-theme="light"] .sud-v3-theme-btn.active,
+[data-theme="pastel"] .sud-v3-theme-btn.active,
+[data-theme="metallic"] .sud-v3-theme-btn.active,
+[data-theme="pediatric"] .sud-v3-theme-btn.active,
+[data-theme="academy"] .sud-v3-theme-btn.active {
+  background: #2B95D6;
+  color: #ffffff;
+}
+@media (max-width: 760px) {
+  .sud-v3-theme-btn { padding: 0 5px; font-size: 10px; }
+}
+
+/* Ust Bar Rol & Arayuz Modu Secici */
+.sud-v3-role-sel {
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0 24px 0 8px !important;
+  border-radius: 7px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  max-width: 132px;
+  flex: 0 0 auto;
+}
+@media (max-width: 860px) {
+  .sud-v3-role-sel {
+    order: 14 !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    max-width: 98px;
+    font-size: 10px !important;
+  }
+}
+
+html[data-theme="pediatric"][data-sud-lcd="1"]:not([data-sud-home="1"]) .views,
+html[data-theme="pediatric"] .views,
+html[data-theme="academy"][data-sud-lcd="1"]:not([data-sud-home="1"]) .views,
+html[data-theme="academy"] .views {
+  background-color: #FAFBFD !important;
+  background-image: none !important;
+  border-color: #DCE6F0 !important;
+  box-shadow: 0 1px 4px rgba(30, 41, 59, 0.05) !important;
+}
+html[data-theme="pediatric"] #sudSpeechWaveBar,
+html[data-theme="pediatric"][data-sud-lcd="1"] #sudSpeechWaveBar,
+html[data-theme="academy"] #sudSpeechWaveBar,
+html[data-theme="academy"][data-sud-lcd="1"] #sudSpeechWaveBar {
+  background: #F1F6FA !important;
+  border-bottom-color: #DCE6F0 !important;
+  color: #1E293B !important;
+}
+html[data-theme="pediatric"] #sudBottomRail,
+html[data-theme="academy"] #sudBottomRail {
+  background: #FFFFFF !important;
+  color: #475569 !important;
+  border-top: 1px solid #DCE6F0 !important;
+}
 
 .sud-ai-mic-inline.is-listening,
 #maestroMicBtn.is-listening {
@@ -1938,5 +2124,116 @@ select optgroup {
 @keyframes sudMicPulseV112 {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.06); }
+}
+
+/* Pediatrik Canlı Tema (3. Tema) — Çağdaş Klinik SaaS Paleti & Tabüler Rakamlar */
+html[data-theme="pediatric"],
+[data-theme="pediatric"] {
+  --bg: #FAFBFD;
+  --bg-rad: #FAFBFD;
+  --surface: #FFFFFF;
+  --surface-2: #F1F6FA;
+  --panel: #F1F6FA;
+  --accent: #2B95D6;
+  --accent-secondary: #2BB673;
+  --clinic-green: #2BB673;
+  --accent-warm: #FF8A65;
+  --ink: #1E293B;
+  --border: #DCE6F0;
+  --radius-ped: 10px;
+}
+
+html[data-theme="pediatric"] .card,
+html[data-theme="pediatric"] .cs-clin-row,
+html[data-theme="pediatric"] .sud-card,
+[data-theme="pediatric"] .set-card {
+  background: #FFFFFF;
+  border: 1px solid #DCE6F0;
+  border-radius: 10px;
+  box-shadow: none;
+  color: #1E293B;
+}
+
+.tabular-nums,
+.cs-clin-col-freq,
+.cs-clin-col-dur,
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   0xCF Fihrist / Okuma Modu (odyoloji.nextr.tr)
+   ============================================================================ */
+html[data-reading-mode="1"] {
+  --sud-read-bg: #fcfbf7;
+  --sud-read-fg: #111827;
+  --sud-read-muted: #4b5563;
+  --sud-read-rule: rgba(17, 24, 39, 0.14);
+  font-size: clamp(14.5px, 0.28vw + 13.8px, 16px);
+}
+
+html[data-reading-mode="1"][data-theme="dark"],
+html[data-reading-mode="1"][data-theme="panel"] {
+  --sud-read-bg: #0f1318;
+  --sud-read-fg: #edf2f7;
+  --sud-read-muted: #94a3b8;
+  --sud-read-rule: rgba(237, 242, 247, 0.14);
+}
+
+html[data-reading-mode="1"] body {
+  background: var(--sud-read-bg) !important;
+  color: var(--sud-read-fg) !important;
+  font-size: clamp(14.5px, 0.28vw + 13.8px, 16px) !important;
+  line-height: 1.68 !important;
+  text-wrap: pretty;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-reading-mode="1"] h1,
+html[data-reading-mode="1"] h2,
+html[data-reading-mode="1"] h3,
+html[data-reading-mode="1"] h4 {
+  text-wrap: balance;
+  text-transform: none !important;
+  letter-spacing: -0.01em !important;
+  color: var(--sud-read-fg) !important;
+}
+
+html[data-reading-mode="1"] .card,
+html[data-reading-mode="1"] .sud-card,
+html[data-reading-mode="1"] .set-card,
+html[data-reading-mode="1"] .cs-clin-row,
+html[data-reading-mode="1"] .sud-eval-card,
+html[data-reading-mode="1"] .sud-coach-card,
+html[data-reading-mode="1"] .sud-dev-chassis {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--sud-read-rule) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-reading-mode="1"] .sud-shell-main,
+html[data-reading-mode="1"] main {
+  max-width: 82ch !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.sud-v3-reading-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sud-v3-reading-btn.active,
+.sud-u47-tbtn[data-sud-reading-toggle].active {
+  border-color: currentColor !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 

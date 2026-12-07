@@ -1,7 +1,20 @@
 <!DOCTYPE html>
-<html lang="tr" data-sud-home="1" class="sud-noflow" data-theme="panel" data-owner="Ody. Ogr. Sude CENĞİZ & Umit Cengiz (Nextr-Sudeloji-2026)">
+<html lang="tr" data-sud-home="1" data-theme="panel" data-show-profile-badge="0">
 <head>
   <script src="/static/js/core/sud_static_api_shim.js?v=v115"></script>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("sudeloji_theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+        var b = localStorage.getItem("sudeloji_show_profile_badge");
+        if (b === "1" || b === "true") document.documentElement.setAttribute("data-show-profile-badge", "1");
+        else document.documentElement.setAttribute("data-show-profile-badge", "0");
+        var r = localStorage.getItem("sudeloji_ui_role_mode") || "klinisyen";
+        document.documentElement.setAttribute("data-ui-role", r);
+      } catch (e) {}
+    })();
+  </script>
   <script src="/static/js/core/sud_edge_guard.js?v=v98"></script>
   <script src="/static/js/core/sud_opak_modal.js?v=v15"></script>
   <meta charset="UTF-8" />
@@ -9,10 +22,10 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <title>Sudeloji — İşitsel Rehabilitasyon &amp; Klinik Odyoloji</title>
   <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
-  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v83" />
+  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v118" />
   <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v82" />
   <link rel="stylesheet" href="/static/css/sud_mobile_responsive.css?v=v115" />
-  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v115" />
+  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v119" />
   <link rel="stylesheet" href="/static/css/sud_card_engrave.css?v=v102" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -33,12 +46,12 @@
       max-width: 1220px;
       width: 100%;
       margin: 0 auto;
-      padding: 16px 24px 20px;
+      padding: 16px 24px 28px;
       display: flex;
       flex-direction: column;
       gap: 16px;
       flex: 1 1 auto;
-      justify-content: space-between;
+      justify-content: flex-start;
     }
 
     .identity-strip {
@@ -119,9 +132,40 @@
     }
     [data-theme="light"] .sud-home-lang-code,
     [data-theme="pastel"] .sud-home-lang-code,
-    [data-theme="metallic"] .sud-home-lang-code {
+    [data-theme="metallic"] .sud-home-lang-code,
+    [data-theme="pediatric"] .sud-home-lang-code {
       color: #0369a1;
       background: rgba(14, 165, 233, 0.12);
+    }
+    [data-theme="pediatric"] .sud-home-lang-btn {
+      background: #FFFFFF;
+      color: #1E293B;
+      border-color: #DCE6F0;
+    }
+    .sud-theme-seg {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border, #DCE6F0);
+      border-radius: 7px;
+      overflow: hidden;
+      background: var(--surface-2, rgba(16, 30, 46, 0.45));
+    }
+    .sud-theme-seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted, #94a3b8);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .sud-theme-seg button + button {
+      border-left: 1px solid var(--border, rgba(148, 163, 184, 0.25));
+    }
+    .sud-theme-seg button.is-active {
+      background: #2B95D6;
+      color: #FFFFFF;
     }
     .id-eyebrow {
       font-size: 10.5px; font-weight: 700; letter-spacing: 0.65px; text-transform: uppercase;
@@ -145,6 +189,22 @@
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
     .id-student-link:hover { border-color: var(--dev-hover-border) !important; transform: translateY(-1px); }
+    .id-clinician-badge {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border, #DCE6F0);
+      background: var(--panel, #F1F6FA);
+      color: var(--ink, #1E293B);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    html[data-show-profile-badge="0"] .id-clinician-badge { display: inline-flex; }
+    .id-clinician-badge:hover { border-color: var(--teal, #2B95D6); }
     .id-avatar-fallback {
       width: 100%; height: 100%; display: none; align-items: center; justify-content: center;
       font-size: 20px; font-weight: 700; color: #fff;
@@ -212,14 +272,582 @@
       .v3-home-grid { grid-template-columns: 1fr; gap: 10px; }
       .v3-home-grid .dev-btn { min-height: 104px; padding: 14px 15px; }
     }
+
+    /* === SUDELOJI CAGDAS KLINIK GORUNUR FIHRIST (LINEAR / APPLE HEALTH DUZENI) === */
+    .sud-fihrist-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      flex-wrap: wrap;
+    }
+    .sud-fihrist-search-wrap {
+      flex: 1 1 320px;
+      min-width: 220px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+    }
+    .sud-fihrist-search-wrap svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--muted);
+      fill: none;
+      stroke-width: 1.7;
+      flex: 0 0 auto;
+    }
+    .sud-fihrist-search-wrap input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 13.5px;
+      outline: none;
+      font-family: inherit;
+    }
+    .sud-fihrist-search-wrap input::placeholder { color: var(--muted); }
+    .sud-fihrist-clear {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .sud-fihrist-clear:hover { color: var(--ink); }
+    .sud-fihrist-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sud-fihrist-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      padding: 0 6px;
+    }
+    .sud-ctl-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--ink);
+      font-size: 12.2px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .sud-ctl-btn:hover { border-color: var(--teal); }
+    .sud-ctl-btn.is-on {
+      border-color: var(--teal);
+      background: rgba(43, 149, 214, 0.12);
+      color: var(--teal);
+    }
+    .sud-view-seg {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      background: var(--panel);
+      gap: 2px;
+    }
+    .sud-view-seg button {
+      height: 30px;
+      padding: 0 11px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.2px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sud-view-seg button.is-active {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .sud-fihrist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sud-fihrist-cat {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .sud-fihrist-cat[hidden] { display: none !important; }
+    .sud-fihrist-cat-hdr {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+    .sud-fihrist-cat-hdr:hover { background: rgba(43, 149, 214, 0.05); }
+    .sud-fihrist-cat-l {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .sud-fihrist-cat-ico {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 32px;
+    }
+    .sud-fihrist-cat-ico svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .sud-fihrist-cat-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .sud-fihrist-cat-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .sud-fihrist-cat-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .sud-fihrist-cat-r {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+    .sud-fihrist-cat-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+    }
+    .sud-fihrist-chev {
+      width: 16px;
+      height: 16px;
+      stroke: var(--muted);
+      fill: none;
+      stroke-width: 1.8;
+      transition: transform 0.14s ease;
+    }
+    .sud-fihrist-cat.is-open .sud-fihrist-chev { transform: rotate(180deg); color: var(--teal); }
+    .sud-fihrist-cat-body {
+      display: none;
+      padding: 4px 16px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .sud-fihrist-cat.is-open .sud-fihrist-cat-body { display: block; }
+    .sud-fihrist-subhdr {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 12px 0 8px;
+    }
+    .sud-fihrist-items {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .sud-fihrist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--ink);
+      text-decoration: none;
+      transition: border-color 0.12s ease, background 0.12s ease;
+      min-width: 0;
+    }
+    .sud-fihrist-item[hidden] { display: none !important; }
+    .sud-fihrist-item:hover {
+      border-color: var(--teal);
+      background: rgba(43, 149, 214, 0.08);
+    }
+    .sud-fihrist-item-l {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .sud-fihrist-code {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--teal);
+      min-width: 34px;
+      flex: 0 0 auto;
+    }
+    .sud-fihrist-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sud-fihrist-tag {
+      font-size: 10.5px;
+      color: var(--muted);
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+    .sud-fihrist-empty {
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+    @media (max-width: 1020px) {
+      .sud-fihrist-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .sud-fihrist-toolbar { padding: 10px 12px; gap: 8px; }
+      .sud-fihrist-items { grid-template-columns: 1fr; }
+      .sud-fihrist-cat-hdr { padding: 11px 12px; }
+      .sud-fihrist-cat-body { padding: 4px 12px 12px; }
+    }
+
+    /* === ROL BAZLI SIDEBAR + COKLU CALISMA ALANI (3D LAB + AKADEMI) === */
+    .sud-vitrin-layout {
+      display: grid;
+      grid-template-columns: 205px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    html[data-ui-role="klasik"] .sud-vitrin-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    html[data-ui-role="klasik"] .sud-vitrin-side {
+      display: none !important;
+    }
+    .sud-vitrin-side {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: sticky;
+      top: 66px;
+    }
+    .sud-side-hdr {
+      font-size: 10.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      padding: 4px 8px 6px;
+    }
+    .sud-side-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      background: transparent;
+      text-align: left;
+      width: 100%;
+    }
+    .sud-side-link:hover {
+      background: rgba(43, 149, 214, 0.08);
+      border-color: var(--border);
+    }
+    .sud-side-link.is-active {
+      background: rgba(43, 149, 214, 0.14);
+      border-color: rgba(43, 149, 214, 0.40);
+      color: var(--teal);
+    }
+    .sud-side-link svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      flex: 0 0 auto;
+    }
+    .sud-vitrin-content {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .sud-role-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .sud-role-bar-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .sud-role-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sud-role-pill {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .sud-role-pill:hover { border-color: var(--teal); }
+    .sud-role-pill.is-active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+
+    /* KONSEPT 4: MUHENDIS 3D AKUSTIK LAB SPLIT GORUNUM */
+    .sud-3d-split {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    .sud-3d-split[hidden] { display: none !important; }
+    .sud-3d-nav, .sud-3d-work {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sud-3d-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12.2px;
+      font-weight: 600;
+    }
+    .sud-3d-nav-link:hover, .sud-3d-nav-link.is-hi {
+      border-color: var(--teal);
+      background: rgba(56, 189, 248, 0.12);
+    }
+    .sud-3d-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 235px;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .sud-3d-canvas-box {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--panel);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    #sud3dMoldCanvas {
+      width: 100%;
+      max-width: 440px;
+      height: 220px;
+      display: block;
+    }
+    .sud-3d-params {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--panel);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .sud-3d-kv {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+    .sud-3d-slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .sud-3d-slider-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.4px;
+      color: var(--muted);
+    }
+    .sud-3d-slider-row input[type="range"] { width: 100%; margin: 0; accent-color: var(--teal); }
+    .sud-3d-gain-box {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--panel);
+      padding: 10px 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .sud-3d-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .sud-3d-kpi {
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sud-academy-pane[hidden] { display: none !important; }
+
+    @media (max-width: 980px) {
+      .sud-vitrin-layout { grid-template-columns: minmax(0, 1fr); }
+      .sud-vitrin-side {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 8px;
+      }
+      .sud-side-hdr { display: none; }
+      .sud-side-link { width: auto; padding: 6px 10px; font-size: 12px; }
+      .sud-3d-split { grid-template-columns: minmax(0, 1fr); }
+      .sud-3d-stage { grid-template-columns: minmax(0, 1fr); }
+      .sud-3d-kpis { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body data-owner-name="Ody. Öğr. Sude CENĞİZ"
       data-owner-no="22395057"
       data-owner-term="2026–2027 Akademik Dönemi"
+      data-show-profile-badge="0"
       data-page-brief="Odyoloji Cihaz &amp; Rehabilitasyon Konsolu">
   <div class="vitrin-shell">
     <main class="vitrin-main">
+      <div class="sud-vitrin-layout">
+        <aside class="sud-vitrin-side flat-surface" id="sudVitrinSidebar" aria-label="Hızlı Gezinti">
+          <div class="sud-side-hdr">Sudeloji Çalışma Alanı</div>
+          <button type="button" class="sud-side-link is-active" data-side-view="fihrist">
+            <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+            <span>Görünür Fihrist</span>
+          </button>
+          <a class="sud-side-link" href="/cihaz">
+            <svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg>
+            <span>Klinik Cihazlar</span>
+          </a>
+          <a class="sud-side-link" href="/studyo/oyun">
+            <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span>K1 Ses Kütüphanesi</span>
+          </a>
+          <a class="sud-side-link" href="/vakalar">
+            <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <span>Vakalar &amp; Seanslar</span>
+          </a>
+          <button type="button" class="sud-side-link" data-side-view="split3d">
+            <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+            <span>3D Akustik Lab</span>
+          </button>
+          <button type="button" class="sud-side-link" data-side-view="akademi">
+            <svg viewBox="0 0 24 24"><path d="M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5"/></svg>
+            <span>Akademi Simülasyon</span>
+          </button>
+          <a class="sud-side-link" href="/ayarlar">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Ayarlar &amp; Tema</span>
+          </a>
+        </aside>
+
+        <div class="sud-vitrin-content">
       <section class="identity-strip flat-surface">
         <div class="id-left">
           <a class="id-brand-medallion" href="/" title="Sudeloji · Odyoloji Platformu">
@@ -236,6 +864,11 @@
                 <span class="sud-home-lang-code" id="sudHomeLangCode">TR</span>
                 <span>Dil / Language</span>
               </a>
+              <div class="sud-theme-seg" id="sudThemeToggle" role="group" aria-label="Hızlı Tema Seçimi">
+                <button type="button" data-theme-opt="light">Aydınlık</button>
+                <button type="button" data-theme-opt="dark">Karanlık</button>
+                <button type="button" data-theme-opt="pediatric">Pediatrik</button>
+              </div>
             </div>
           </div>
         </div>
@@ -253,9 +886,283 @@
             <div class="id-avatar-fallback" id="avFb">SC</div>
           </div>
         </a>
+        <a class="id-clinician-badge" href="/profil" title="Klinik Uygulayıcı · Profil Tercihleri">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+          <span>Klinik Uygulayıcı</span>
+        </a>
       </section>
 
-      <section class="v3-home-grid" aria-label="Sudeloji Ana Modüller">
+      <section class="sud-role-bar flat-surface" id="sudRoleBar" aria-label="Rol ve Arayüz Modu Seçimi">
+        <span class="sud-role-bar-lbl">Hedef Kullanıcı Rolü &amp; Arayüz Modu:</span>
+        <div class="sud-role-pills">
+          <button type="button" class="sud-role-pill" data-role-preset="klasik">Klasik (Kartlar)</button>
+          <button type="button" class="sud-role-pill is-active" data-role-preset="klinisyen">Klinisyen</button>
+          <button type="button" class="sud-role-pill" data-role-preset="pediatri">Pediatri</button>
+          <button type="button" class="sud-role-pill" data-role-preset="muhendis">Mühendis 3D</button>
+          <button type="button" class="sud-role-pill" data-role-preset="ogrenci">Öğrenci (Akademi)</button>
+        </div>
+      </section>
+
+      <section class="sud-fihrist-toolbar flat-surface" aria-label="Fihrist Arama ve Görünüm Kontrolleri">
+        <label class="sud-fihrist-search-wrap" for="sudFihristSearch">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="sudFihristSearch" type="search" autocomplete="off" placeholder="Modül, cihaz veya test ara (ör. AC40, ABR, K1, ODY372, kalibrasyon)..." aria-label="Anlık Fihrist Filtresi" />
+          <button type="button" class="sud-fihrist-clear" id="sudFihristClearBtn" hidden aria-label="Aramayı temizle">✕</button>
+        </label>
+        <div class="sud-fihrist-actions">
+          <span class="sud-fihrist-count" id="sudFihristCount">59 modül</span>
+          <button type="button" class="sud-ctl-btn is-on" id="sudFocusToggle" aria-pressed="true" title="Açık olan grup dışındakileri otomatik kapat">Odak Modu: Açık</button>
+          <div class="sud-view-seg" id="sudViewToggle" role="group" aria-label="Ana Ekran Görünümü">
+            <button type="button" class="is-active" data-view-mode="fihrist">Görünüm: Fihrist</button>
+            <button type="button" data-view-mode="split3d">3D Lab</button>
+            <button type="button" data-view-mode="akademi">Akademi</button>
+            <button type="button" data-view-mode="kartlar">Kartlar</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="sud-fihrist-list" id="sudFihristPane" aria-label="Sudeloji Görünür Fihrist">
+        <!-- 1. KLINIK & CIHAZLAR -->
+        <article class="sud-fihrist-cat is-open" data-fihrist-cat="klinik">
+          <button type="button" class="sud-fihrist-cat-hdr" aria-expanded="true">
+            <span class="sud-fihrist-cat-l">
+              <span class="sud-fihrist-cat-ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg></span>
+              <span class="sud-fihrist-cat-meta">
+                <span class="sud-fihrist-cat-title">1. Klinik &amp; Cihazlar</span>
+                <span class="sud-fihrist-cat-sub">20 klinik cihaz simülatörü, birleşik konsol ve kablosuz kalibrasyon</span>
+              </span>
+            </span>
+            <span class="sud-fihrist-cat-r">
+              <span class="sud-fihrist-cat-num" data-cat-count="klinik">20</span>
+              <svg class="sud-fihrist-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="sud-fihrist-cat-body">
+            <div class="sud-fihrist-subhdr">Klinik Çekirdek &amp; Hızlı Erişim</div>
+            <div class="sud-fihrist-items">
+              <a class="sud-fihrist-item" href="/cihaz" data-search="cihaz kokpiti 20 klinik unite merkezi"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">K2-00</span><span class="sud-fihrist-name">Tüm Klinik Cihazlar</span></span><span class="sud-fihrist-tag">Merkez</span></a>
+              <a class="sud-fihrist-item" href="/konsol" data-search="birlesik klinik konsol simulator"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">KNS</span><span class="sud-fihrist-name">Birleşik Klinik Konsol</span></span><span class="sud-fihrist-tag">Çalışma Alanı</span></a>
+              <a class="sud-fihrist-item" href="/cihaz/ac40" data-search="ac40 saf ses odyometre maskeleme esik"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">U-01</span><span class="sud-fihrist-name">AC40 Saf Ses Odyometresi</span></span><span class="sud-fihrist-tag">Odyometri</span></a>
+              <a class="sud-fihrist-item" href="/cihaz/konusma" data-search="konusma odyometrisi srt wrs ucl"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">U-02</span><span class="sud-fihrist-name">Konuşma Odyometrisi</span></span><span class="sud-fihrist-tag">SRT / WRS</span></a>
+              <a class="sud-fihrist-item" href="/cihaz/ling6" data-search="ling 6 altili ses dogrulama pediatrik"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">U-03</span><span class="sud-fihrist-name">Ling 6 Ses Testi</span></span><span class="sud-fihrist-tag">Doğrulama</span></a>
+              <a class="sud-fihrist-item" href="/cihaz/hood" data-search="hood stenger maskeleme platosu fonksiyonel"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">U-06</span><span class="sud-fihrist-name">Hood &amp; Stenger</span></span><span class="sud-fihrist-tag">Maskeleme</span></a>
+              <a class="sud-fihrist-item" href="/cihaz/rgdt" data-search="rgdt bosluk yakalama temporal cozunurluk"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">U-07</span><span class="sud-fihrist-name">RGDT Boşluk Yakalama</span></span><span class="sud-fihrist-tag">Temporal</span></a>
+              <a class="sud-fihrist-item" href="/cihaz/snr" data-search="snr 50 gurultude konusma spin"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">U-08</span><span class="sud-fihrist-name">SNR-50 Gürültüde Konuşma</span></span><span class="sud-fihrist-tag">Konuşma/SNR</span></a>
+              <a class="sud-fihrist-item" href="/cihaz/sisi" data-search="sisi ablb rekrutman koklear"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">U-14</span><span class="sud-fihrist-name">SISI &amp; ABLB</span></span><span class="sud-fihrist-tag">Rekrütman</span></a>
+            </div>
+            <div class="sud-fihrist-subhdr">Elektrofizyoloji, İmitans &amp; İleri Tanı</div>
+            <div class="sud-fihrist-items">
+              <a class="sud-fihrist-item" href="/cihaz/timpanometri" data-search="timpanometri imitans refleks 226hz 1000hz"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">U-10</span><span class="sud-fihrist-name">Timpanometri &amp; Refleks</span></span><span class="sud-fihrist-tag">Orta Kulak</span></a>
+              <a class="sud-fihrist-item" href="/cihaz/oae" data-search="oae dpoae teoae otoakustik emisyon"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">U-11</span><span class="sud-fihrist-name">OAE (DPOAE / TEOAE)</span></span><span class="sud-fihrist-tag">Koklear</span></a>
+              <a class="sud-fihrist-item" href="/cihaz/abr" data-search="abr bera isitsel beyin sapi potansiyeli"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">U-12</span><span class="sud-fihrist-name">ABR / BERA</span></span><span class="sud-fihrist-tag">Elektrofizyoloji</span></a>
+              <a class="sud-fihrist-item" href="/cihaz/assr" data-search="assr kararlI hal uyarilmis yanit"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">U-16</span><span class="sud-fihrist-name">ASSR</span></span><span class="sud-fihrist-tag">Frekans Özgü</span></a>
+              <a class="sud-fihrist-item" href="/cihaz/vestibuler" data-search="vestibuler vhit vng denge vor"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">U-13</span><span class="sud-fihrist-name">Vestibüler / vHIT</span></span><span class="sud-fihrist-tag">Denge</span></a>
+              <a class="sud-fihrist-item" href="/cihaz/vemp" data-search="cvemp ovemp vemp sakul utrikul"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">U-18</span><span class="sud-fihrist-name">cVEMP / oVEMP</span></span><span class="sud-fihrist-tag">Vestibüler</span></a>
+              <a class="sud-fihrist-item" href="/cihaz/hit" data-search="hit test kutusu 2cc coupler isitme cihazi"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">U-15</span><span class="sud-fihrist-name">HIT 2cc Test Kutusu</span></span><span class="sud-fihrist-tag">Cihaz Kontrol</span></a>
+              <a class="sud-fihrist-item" href="/cihaz/rem-fit" data-search="rem fit gercek kulak nal nl2 dsl v5"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">U-17</span><span class="sud-fihrist-name">REM-FIT Gerçek Kulak</span></span><span class="sud-fihrist-tag">Doğrulama</span></a>
+              <a class="sud-fihrist-item" href="/cihaz/tinnitus" data-search="tinnitus cinlama esleme noth terapi"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">U-09</span><span class="sud-fihrist-name">Tinnitus &amp; Çentik Terapi</span></span><span class="sud-fihrist-tag">Terapi</span></a>
+              <a class="sud-fihrist-item" href="/cihaz/capd" data-search="capd gin ddt fpt merkezi isitsel isleme"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">U-19</span><span class="sud-fihrist-name">CAPD Merkezi İşleme</span></span><span class="sud-fihrist-tag">İşitsel İşleme</span></a>
+              <a class="sud-fihrist-item" href="/cihaz/ten" data-search="ten olu bolge koklear dead region"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">U-20</span><span class="sud-fihrist-name">TEN Ölü Bölge Testi</span></span><span class="sud-fihrist-tag">Koklear Analiz</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. PEDIATRIK REHABILITASYON -->
+        <article class="sud-fihrist-cat" data-fihrist-cat="pediatrik">
+          <button type="button" class="sud-fihrist-cat-hdr" aria-expanded="false">
+            <span class="sud-fihrist-cat-l">
+              <span class="sud-fihrist-cat-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
+              <span class="sud-fihrist-cat-meta">
+                <span class="sud-fihrist-cat-title">2. Pediatrik Rehabilitasyon</span>
+                <span class="sud-fihrist-cat-sub">K1 İşitsel Oyun Stüdyosu, klinisyen ses listesi, aile sesi &amp; vaka yönetimi</span>
+              </span>
+            </span>
+            <span class="sud-fihrist-cat-r">
+              <span class="sud-fihrist-cat-num" data-cat-count="pediatrik">9</span>
+              <svg class="sud-fihrist-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="sud-fihrist-cat-body">
+            <div class="sud-fihrist-items">
+              <a class="sud-fihrist-item" href="/studyo" data-search="k1 isitsel oyun studyosu pediatrik"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">K1-00</span><span class="sud-fihrist-name">K1 Oyun Stüdyosu Ana Ekran</span></span><span class="sud-fihrist-tag">Stüdyo</span></a>
+              <a class="sud-fihrist-item" href="/studyo/oyun" data-search="k1 oyun klinisyen liste modu tek tikla ses"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">K1-01</span><span class="sud-fihrist-name">K1 Oyun &amp; Klinisyen Liste</span></span><span class="sud-fihrist-tag">Terapi Liste</span></a>
+              <a class="sud-fihrist-item" href="/studyo/dsp" data-search="aile sesi dsp mikrofon filtre"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">K1-02</span><span class="sud-fihrist-name">Aile Sesi &amp; DSP Düzenleyici</span></span><span class="sud-fihrist-tag">Ses Kayıt</span></a>
+              <a class="sud-fihrist-item" href="/studyo/medya" data-search="medya gorsel ses klip havuzu"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">K1-03</span><span class="sud-fihrist-name">Pediatrik Medya &amp; Klipler</span></span><span class="sud-fihrist-tag">Medya</span></a>
+              <a class="sud-fihrist-item" href="/kiosk" data-search="kiosk cocuk tablet tam ekran oyun"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">KSK</span><span class="sud-fihrist-name">Çocuk Kiosk Ekranı</span></span><span class="sud-fihrist-tag">Tablet</span></a>
+              <a class="sud-fihrist-item" href="/vakalar" data-search="vaka yonetimi arsiv merkezi"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">VK-00</span><span class="sud-fihrist-name">Vaka &amp; Ses Arşivi Merkezi</span></span><span class="sud-fihrist-tag">Vaka</span></a>
+              <a class="sud-fihrist-item" href="/vakalar/liste" data-search="vaka listesi kayitli hastalar"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">VK-01</span><span class="sud-fihrist-name">Vaka Listesi</span></span><span class="sud-fihrist-tag">Liste</span></a>
+              <a class="sud-fihrist-item" href="/vakalar/kayit" data-search="yeni vaka vasi kaydi kvkk"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">VK-02</span><span class="sud-fihrist-name">Yeni Vaka &amp; Vasi Kaydı</span></span><span class="sud-fihrist-tag">Kayıt</span></a>
+              <a class="sud-fihrist-item" href="/vakalar/ses-arsivi" data-search="sesli gelisim arsivi kayitlar"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">VK-03</span><span class="sud-fihrist-name">Sesli Gelişim Arşivi</span></span><span class="sud-fihrist-tag">Arşiv</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. AKUSTIK & 3D LABORATUVAR -->
+        <article class="sud-fihrist-cat" data-fihrist-cat="akustik">
+          <button type="button" class="sud-fihrist-cat-hdr" aria-expanded="false">
+            <span class="sud-fihrist-cat-l">
+              <span class="sud-fihrist-cat-ico"><svg viewBox="0 0 24 24"><path d="M12 3L4 19h16L12 3z"/><path d="M12 10v4"/></svg></span>
+              <span class="sud-fihrist-cat-meta">
+                <span class="sud-fihrist-cat-title">3. Akustik &amp; 3D Laboratuvar</span>
+                <span class="sud-fihrist-cat-sub">Kalibrasyon, RETSPL, 11 frekans, vokoder, RT60 &amp; pasif akustik kesitleri</span>
+              </span>
+            </span>
+            <span class="sud-fihrist-cat-r">
+              <span class="sud-fihrist-cat-num" data-cat-count="akustik">12</span>
+              <svg class="sud-fihrist-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="sud-fihrist-cat-body">
+            <div class="sud-fihrist-items">
+              <a class="sud-fihrist-item" href="/cihaz/rt60" data-search="rt60 oda yankilanma akustik sabine"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">U-05</span><span class="sud-fihrist-name">RT60 Oda Yankılanma</span></span><span class="sud-fihrist-tag">Oda Akustiği</span></a>
+              <a class="sud-fihrist-item" href="/cihaz/vokoder" data-search="vokoder koklear implant kanal benzetimi"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">U-04</span><span class="sud-fihrist-name">Koklear İmplant Vokoderi</span></span><span class="sud-fihrist-tag">Simülatör</span></a>
+              <a class="sud-fihrist-item" href="/kalibrasyon" data-search="kalibrasyon merkezi spl retspl"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">KAL-0</span><span class="sud-fihrist-name">Kalibrasyon Merkezi</span></span><span class="sud-fihrist-tag">SPL Referans</span></a>
+              <a class="sud-fihrist-item" href="/kalibrasyon/ortam" data-search="ortam dba gurultu olcer ansi"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">KAL-1</span><span class="sud-fihrist-name">Ortam dBA / Gürültü Ölçer</span></span><span class="sud-fihrist-tag">Canlı SPL</span></a>
+              <a class="sud-fihrist-item" href="/kalibrasyon/kulaklik" data-search="kulaklik transduser tdh39 hda200 retspl"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">KAL-2</span><span class="sud-fihrist-name">Transdüser &amp; Kulaklık Kilidi</span></span><span class="sud-fihrist-tag">RETSPL</span></a>
+              <a class="sud-fihrist-item" href="/kalibrasyon/sihirbaz" data-search="kalibrasyon sihirbazi adim adim"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">KAL-3</span><span class="sud-fihrist-name">Kalibrasyon Sihirbazı</span></span><span class="sud-fihrist-tag">Sihirbaz</span></a>
+              <a class="sud-fihrist-item" href="/frekanslar" data-search="11 frekans odyogram matrisi"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">FRQ-1</span><span class="sud-fihrist-name">11 Frekans Matrisi</span></span><span class="sud-fihrist-tag">125–8k Hz</span></a>
+              <a class="sud-fihrist-item" href="/frekanslar/egri" data-search="esit gurultululuk egrisi phon fletcher"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">FRQ-2</span><span class="sud-fihrist-name">Eşit Gürültülülük Eğrisi</span></span><span class="sud-fihrist-tag">Psikoakustik</span></a>
+              <a class="sud-fihrist-item" href="/arge/rem" data-search="rem mercek arge akustik"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">K4</span><span class="sud-fihrist-name">REM Mercek Analizi</span></span><span class="sud-fihrist-tag">Ar-Ge</span></a>
+              <a class="sud-fihrist-item" href="/sunum/pasif-akustik" data-search="pasif akustik rezonans kulak yolu sunum"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">LAB-1</span><span class="sud-fihrist-name">Pasif Akustik Laboratuvarı</span></span><span class="sud-fihrist-tag">3B Laboratuvar</span></a>
+              <a class="sud-fihrist-item" href="/sunum/pasif-akustik/simulator" data-search="pasif akustik simulator helmholtz"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">LAB-2</span><span class="sud-fihrist-name">Pasif Akustik Simülatör</span></span><span class="sud-fihrist-tag">Simülasyon</span></a>
+              <a class="sud-fihrist-item" href="/sunum/pasif-akustik/kesit" data-search="kulak kesiti 3d timpanik rezonator"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">LAB-3</span><span class="sud-fihrist-name">Kulak Kesiti 3D Görünüm</span></span><span class="sud-fihrist-tag">Anatomi 3D</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. EGITIM & DEGERLENDIRME -->
+        <article class="sud-fihrist-cat" data-fihrist-cat="egitim">
+          <button type="button" class="sud-fihrist-cat-hdr" aria-expanded="false">
+            <span class="sud-fihrist-cat-l">
+              <span class="sud-fihrist-cat-ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="14" y2="13"/></svg></span>
+              <span class="sud-fihrist-cat-meta">
+                <span class="sud-fihrist-cat-title">4. Eğitim &amp; Değerlendirme</span>
+                <span class="sud-fihrist-cat-sub">Akademi, OSCE pratik sınav, ODY372, BEP, gelişim ölçekleri &amp; oda eşleştirme</span>
+              </span>
+            </span>
+            <span class="sud-fihrist-cat-r">
+              <span class="sud-fihrist-cat-num" data-cat-count="egitim">16</span>
+              <svg class="sud-fihrist-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="sud-fihrist-cat-body">
+            <div class="sud-fihrist-items">
+              <a class="sud-fihrist-item" href="/akademi" data-search="akademi arge sinav merkezi"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">AKD-0</span><span class="sud-fihrist-name">Akademi &amp; Ar-Ge Merkezi</span></span><span class="sud-fihrist-tag">Akademi</span></a>
+              <a class="sud-fihrist-item" href="/akademi/osce" data-search="osce pratik sinav odyoloji"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">OSCE</span><span class="sud-fihrist-name">OSCE Pratik Sınavı</span></span><span class="sud-fihrist-tag">Sınav</span></a>
+              <a class="sud-fihrist-item" href="/analiz/bep" data-search="bep bireysel egitim plani analizi"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">BEP</span><span class="sud-fihrist-name">BEP Planlama &amp; Analiz</span></span><span class="sud-fihrist-tag">Rehabilitasyon</span></a>
+              <a class="sud-fihrist-item" href="/sunum/ody372" data-search="ody372 ders sunumu vaka"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">ODY372</span><span class="sud-fihrist-name">ODY372 Ders Sunumu</span></span><span class="sud-fihrist-tag">Sunum</span></a>
+              <a class="sud-fihrist-item" href="/gozlem" data-search="k3 klinik gozlem notu"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">K3</span><span class="sud-fihrist-name">Klinik Gözlem (K3)</span></span><span class="sud-fihrist-tag">Gözlem</span></a>
+              <a class="sud-fihrist-item" href="/oda" data-search="oda qr eslestirme hasta tablet"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">ODA</span><span class="sud-fihrist-name">Vaka &amp; Tablet QR Odası</span></span><span class="sud-fihrist-tag">Oda Bağlantı</span></a>
+              <a class="sud-fihrist-item" href="/akademi/gruplar" data-search="egitim gruplari donem sinif"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">AKD-1</span><span class="sud-fihrist-name">Eğitim Grupları</span></span><span class="sud-fihrist-tag">Gruplar</span></a>
+              <a class="sud-fihrist-item" href="/akademi/eslestirme" data-search="eslestirme vaka ogrenci"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">AKD-2</span><span class="sud-fihrist-name">Vaka Eşleştirme</span></span><span class="sud-fihrist-tag">Eşleştirme</span></a>
+              <a class="sud-fihrist-item" href="/akademi/qr-tara" data-search="qr tarama kamera ogrenci"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">AKD-3</span><span class="sud-fihrist-name">QR Kod Tarayıcı</span></span><span class="sud-fihrist-tag">QR</span></a>
+              <a class="sud-fihrist-item" href="/akademi/arsiv" data-search="ogrenci arsivi dosya portfolyo"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">AKD-4</span><span class="sud-fihrist-name">Öğrenci Arşivi</span></span><span class="sud-fihrist-tag">Arşiv</span></a>
+              <a class="sud-fihrist-item" href="/akademi/kimlik" data-search="akademik kimlik karti"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">AKD-5</span><span class="sud-fihrist-name">Akademik Kimlik</span></span><span class="sud-fihrist-tag">Kimlik</span></a>
+              <a class="sud-fihrist-item" href="/gelisim" data-search="gelisim raporlari takip"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">GLS-0</span><span class="sud-fihrist-name">Vaka Gelişim Raporları</span></span><span class="sud-fihrist-tag">Özet</span></a>
+              <a class="sud-fihrist-item" href="/gelisim/grafikler" data-search="gelisim grafikleri egri"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">GLS-1</span><span class="sud-fihrist-name">Gelişim Grafikleri</span></span><span class="sud-fihrist-tag">Grafik</span></a>
+              <a class="sud-fihrist-item" href="/gelisim/olcekler" data-search="olcekler littlesunny it mais"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">GLS-2</span><span class="sud-fihrist-name">Klinik Ölçekler</span></span><span class="sud-fihrist-tag">Ölçek</span></a>
+              <a class="sud-fihrist-item" href="/gelisim/karsilastirma" data-search="once sonra karsilastirma"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">GLS-3</span><span class="sud-fihrist-name">Karşılaştırma Analizi</span></span><span class="sud-fihrist-tag">Kıyas</span></a>
+              <a class="sud-fihrist-item" href="/gelisim/dokum" data-search="gelisim dokumu yazdir cikti"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">GLS-4</span><span class="sud-fihrist-name">Gelişim Dökümü</span></span><span class="sud-fihrist-tag">Döküm</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. SISTEM & PROFIL -->
+        <article class="sud-fihrist-cat" data-fihrist-cat="sistem">
+          <button type="button" class="sud-fihrist-cat-hdr" aria-expanded="false">
+            <span class="sud-fihrist-cat-l">
+              <span class="sud-fihrist-cat-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+              <span class="sud-fihrist-cat-meta">
+                <span class="sud-fihrist-cat-title">5. Sistem &amp; Profil</span>
+                <span class="sud-fihrist-cat-sub">Ayarlar, dil/tema, gizlilik rozeti, lisans, kasa &amp; yasal bildirimler</span>
+              </span>
+            </span>
+            <span class="sud-fihrist-cat-r">
+              <span class="sud-fihrist-cat-num" data-cat-count="sistem">15</span>
+              <svg class="sud-fihrist-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="sud-fihrist-cat-body">
+            <div class="sud-fihrist-items">
+              <a class="sud-fihrist-item" href="/sistem" data-search="sistem platform merkezi"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">SYS-0</span><span class="sud-fihrist-name">Sistem &amp; Platform Merkezi</span></span><span class="sud-fihrist-tag">Ana</span></a>
+              <a class="sud-fihrist-item" href="/ayarlar" data-search="ayarlar tema ses uslub donanim"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">AYR-0</span><span class="sud-fihrist-name">Tüm Ayarlar</span></span><span class="sud-fihrist-tag">Konfigürasyon</span></a>
+              <a class="sud-fihrist-item" href="/ayarlar/gorsel" data-search="gorsel tema pediatrik aydinlik karanlik"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">AYR-1</span><span class="sud-fihrist-name">Görsel &amp; Tema</span></span><span class="sud-fihrist-tag">Tema</span></a>
+              <a class="sud-fihrist-item" href="/ayarlar/dil" data-search="dil ses paketi ceviri offline"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">AYR-2</span><span class="sud-fihrist-name">Dil &amp; Ses Paketi</span></span><span class="sud-fihrist-tag">Çeviri</span></a>
+              <a class="sud-fihrist-item" href="/ayarlar/isitsel" data-search="isitsel ses ayarlari cikti"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">AYR-3</span><span class="sud-fihrist-name">İşitsel Ayarlar</span></span><span class="sud-fihrist-tag">Ses</span></a>
+              <a class="sud-fihrist-item" href="/ayarlar/donanim" data-search="donanim mikrofon ses karti usb"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">AYR-4</span><span class="sud-fihrist-name">Donanım &amp; Mikrofon</span></span><span class="sud-fihrist-tag">Donanım</span></a>
+              <a class="sud-fihrist-item" href="/ayarlar/kvkk" data-search="kvkk gizlilik veri temizlik"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">KVKK</span><span class="sud-fihrist-name">KVKK &amp; Veri Güvenliği</span></span><span class="sud-fihrist-tag">Güvenlik</span></a>
+              <a class="sud-fihrist-item" href="/profil" data-search="profil gizlilik rozet kimlik"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">PRF</span><span class="sud-fihrist-name">Profil &amp; Gizlilik Tercihi</span></span><span class="sud-fihrist-tag">Profil</span></a>
+              <a class="sud-fihrist-item" href="/lisans" data-search="lisans paket kurumsal"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">LIS-0</span><span class="sud-fihrist-name">Lisans Paketleri</span></span><span class="sud-fihrist-tag">Lisans</span></a>
+              <a class="sud-fihrist-item" href="/lisans/aktivasyon" data-search="lisans aktivasyon anahtar"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">LIS-1</span><span class="sud-fihrist-name">Lisans Aktivasyonu</span></span><span class="sud-fihrist-tag">Aktivasyon</span></a>
+              <a class="sud-fihrist-item" href="/kasa" data-search="kasa odeme tahsilat"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">K6-0</span><span class="sud-fihrist-name">Kasa Yönetimi (K6)</span></span><span class="sud-fihrist-tag">Finans</span></a>
+              <a class="sud-fihrist-item" href="/kasa/hareketler" data-search="kasa hareketleri rapor"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">K6-1</span><span class="sud-fihrist-name">Kasa Hareketleri</span></span><span class="sud-fihrist-tag">Döküm</span></a>
+              <a class="sud-fihrist-item" href="/tanitim" data-search="platform tanitim ozellikler"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">TNT</span><span class="sud-fihrist-name">Platform Tanıtımı</span></span><span class="sud-fihrist-tag">Tanıtım</span></a>
+              <a class="sud-fihrist-item" href="/yorumlar" data-search="kullanici yorumlari degerlendirme"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">YRM</span><span class="sud-fihrist-name">Klinik Yorumlar</span></span><span class="sud-fihrist-tag">Yorumlar</span></a>
+              <a class="sud-fihrist-item" href="/yasal" data-search="yasal patent fsek marka fikri mulkiyet"><span class="sud-fihrist-item-l"><span class="sud-fihrist-code">YSL</span><span class="sud-fihrist-name">Yasal &amp; Patent Merkezi</span></span><span class="sud-fihrist-tag">Hukuk</span></a>
+            </div>
+          </div>
+        </article>
+
+        <div class="sud-fihrist-empty" id="sudFihristEmpty" hidden>Arama ölçütüne uyan modül bulunamadı. Aramayı temizleyip tekrar deneyin.</div>
+      </section>
+
+      <!-- KONSEPT 4: MUHENDIS 3D AKUSTIK LAB BOLUNMUS CALISMA ALANI -->
+      <section class="sud-3d-split" id="sudSplit3dPane" hidden aria-label="3D Akustik Laboratuvar Bölünmüş Çalışma Alanı">
+        <aside class="sud-3d-nav">
+          <strong style="font-size:13px;">03. Akustik &amp; 3D Laboratuvar · Dizin</strong>
+          <a class="sud-3d-nav-link is-hi" href="/sunum/pasif-akustik/simulator"><span>Kulak Kalıbı &amp; 3D Simülatör</span><span>Aktif</span></a>
+          <a class="sud-3d-nav-link" href="/sunum/pasif-akustik/kesit"><span>3D Tarama &amp; Kulak Kesiti</span><span>Aç ↗</span></a>
+          <a class="sud-3d-nav-link" href="/arge/rem"><span>REM Akustik Mercek Analizi</span><span>Aç ↗</span></a>
+          <a class="sud-3d-nav-link" href="/cihaz/rem-fit"><span>REM-FIT Gerçek Kulak (NAL-NL2)</span><span>Aç ↗</span></a>
+          <a class="sud-3d-nav-link" href="/cihaz/rt60"><span>Oda Akustiği &amp; RT60</span><span>Aç ↗</span></a>
+          <a class="sud-3d-nav-link" href="/frekanslar/egri"><span>11 Frekans &amp; Eşit Gürültülülük</span><span>Aç ↗</span></a>
+        </aside>
+        <div class="sud-3d-work">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong style="font-size:14px;">3D Laboratuvarı › Kulak Kalıbı Tasarımı &amp; Vent Akustik Analizi</strong>
+            <a class="sud-ctl-btn" href="/sunum/pasif-akustik/simulator" style="text-decoration:none;height:30px;">Tam 3D Ekranı Aç ↗</a>
+          </div>
+          <div class="sud-3d-stage">
+            <div class="sud-3d-canvas-box">
+              <canvas id="sud3dMoldCanvas" width="440" height="220"></canvas>
+            </div>
+            <div class="sud-3d-params">
+              <div class="sud-3d-kv"><span>Vent Çapı:</span><strong id="moldVentVal">1.2 mm</strong></div>
+              <div class="sud-3d-kv"><span>Malzeme:</span><strong>Medikal Silikon</strong></div>
+              <div class="sud-3d-kv"><span>Hacim:</span><strong id="moldVolVal">1.14 cm³</strong></div>
+              <div class="sud-3d-slider-row">
+                <label for="moldVentSlider"><span>Vent Çapı</span><span id="moldVentLbl">1.2 mm</span></label>
+                <input id="moldVentSlider" type="range" min="0.8" max="3.0" step="0.2" value="1.2" />
+              </div>
+              <div class="sud-3d-slider-row">
+                <label for="moldTolSlider"><span>Tolerans</span><span id="moldTolLbl">48 µm</span></label>
+                <input id="moldTolSlider" type="range" min="20" max="80" step="2" value="48" />
+              </div>
+              <div class="sud-3d-slider-row">
+                <label for="moldRotSlider"><span>Açı X/Y</span><span id="moldRotLbl">28°</span></label>
+                <input id="moldRotSlider" type="range" min="-60" max="60" step="2" value="28" />
+              </div>
+            </div>
+          </div>
+          <div class="sud-3d-gain-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;">
+              <span>Akustik Kazanç (Gain) &amp; Hedef Eşik Matrisi (125 Hz – 8 kHz)</span>
+              <span><span style="color:#EF4444;">O Sağ</span> · <span style="color:#38BDF8;">X Sol</span> · <span style="color:#10B981;">--- Kazanç</span></span>
+            </div>
+            <svg id="sud3dGainSvg" viewBox="0 0 640 150" style="width:100%;height:auto;display:block;"></svg>
+            <div class="sud-3d-kpis">
+              <div class="sud-3d-kpi"><span>İşleme Derecesi:</span><strong style="color:#10B981;" id="moldStatusVal">Başarılı</strong></div>
+              <div class="sud-3d-kpi"><span>Vent Kaybı (250 Hz):</span><strong id="moldLossVal">-3.0 dB</strong></div>
+              <div class="sud-3d-kpi"><span>2 kHz Rezonans Kazancı:</span><strong id="moldGainVal">+12.4 dB</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KONSEPT 5: OGRENCI "SUDELOJI AKADEMI" REHBERLI SIMULASYON ALANI -->
+      <section class="sud-academy-pane" id="sudAcademyPane" hidden aria-label="Sudeloji Akademi İnteraktif Simülasyon"></section>
+
+      <section class="v3-home-grid" id="sudLegacyCardGrid" hidden aria-label="Sudeloji Ana Modüller (Kart Görünümü)">
         <a class="dev-btn" href="/cihaz">
           <div class="dev-top"><span class="dev-code">01 · KLİNİK CİHAZLAR</span><span class="dev-led teal"></span></div>
           <div class="dev-name">Klinik Cihaz Simülatörleri</div>
@@ -297,15 +1204,324 @@
         <strong>Resmi Medikal &amp; Fikri Mülkiyet Bildirimi:</strong>
         Bu platform eğitim, akademik ödev sunumu ve rehabilitasyon destek prototipidir; MDR/CE veya ANSI S3.6 / IEC 60645 tıbbi tanı cihazı yerine geçmez. Tüm yazılım, tasarım ve akustik Ar-Ge modülleri (TÜRKPATENT 2026/018596 dahil) FSEK &amp; patent/marka tescil süreci kapsamında kopya korumalıdır (<a href="/yasal" style="color:#38bdf8;font-weight:700;text-decoration:none;">Yasal &amp; Patent Merkezi →</a>).
       </section>
+        </div>
+      </div>
     </main>
   </div>
 
-  <script src="/static/js/core/sud_edge_shell.js?v=v115"></script>
+  <script src="/static/js/core/sud_edge_shell.js?v=v118"></script>
   <script src="/static/js/core/sud_tactile_fx.js?v=v101"></script>
   <script src="/static/js/core/sud_i18n_online.js?v=v115"></script>
   <script src="/static/js/core/sud_audio_watchdog.js?v=v98"></script>
   <script src="/static/js/core/sud_maestro_coach.js?v=v107"></script>
-  <script src="/static/js/core/sud_command_lcd.js?v=v115"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v118"></script>
   <script src="/static/js/core/sud_card_engrave.js?v=v115"></script>
+  <script src="/static/js/core/sud_academy_wizard.js?v=v118"></script>
+  <script>
+    (function () {
+      "use strict";
+      var VIEW_KEY = "sudeloji_view_mode";
+      var FOCUS_KEY = "sudeloji_focus_mode";
+      var OPEN_CAT_KEY = "sudeloji_open_cat_v1";
+
+      var fihristPane = document.getElementById("sudFihristPane");
+      var split3dPane = document.getElementById("sudSplit3dPane");
+      var academyPane = document.getElementById("sudAcademyPane");
+      var cardGrid = document.getElementById("sudLegacyCardGrid");
+      var viewBtns = Array.from(document.querySelectorAll("#sudViewToggle [data-view-mode]"));
+      var roleBtns = Array.from(document.querySelectorAll("#sudRoleBar [data-role-preset]"));
+      var sideViewBtns = Array.from(document.querySelectorAll("#sudVitrinSidebar [data-side-view]"));
+      var focusBtn = document.getElementById("sudFocusToggle");
+      var searchInp = document.getElementById("sudFihristSearch");
+      var clearBtn = document.getElementById("sudFihristClearBtn");
+      var countEl = document.getElementById("sudFihristCount");
+      var emptyEl = document.getElementById("sudFihristEmpty");
+      var cats = Array.from(document.querySelectorAll("#sudFihristPane .sud-fihrist-cat"));
+      var academyMounted = false;
+      var split3dDrawn = false;
+
+      function getViewMode() {
+        try {
+          var qMod = new URLSearchParams(window.location.search || "").get("mod");
+          if (qMod === "akademi") return "akademi";
+          if (qMod === "3d" || qMod === "split3d") return "split3d";
+          var v = localStorage.getItem(VIEW_KEY);
+          if (["kartlar", "split3d", "akademi", "fihrist"].indexOf(v) !== -1) return v;
+        } catch (e) {}
+        return "fihrist";
+      }
+
+      function render3dLabVisuals() {
+        var canvas = document.getElementById("sud3dMoldCanvas");
+        var svg = document.getElementById("sud3dGainSvg");
+        var vent = Number(document.getElementById("moldVentSlider")?.value || 1.2);
+        var tol = Number(document.getElementById("moldTolSlider")?.value || 48);
+        var rotDeg = Number(document.getElementById("moldRotSlider")?.value || 28);
+
+        var vol = (1.02 + (vent - 0.8) * 0.14 - (tol - 40) * 0.001).toFixed(2);
+        var ventLoss = (-1.2 - vent * 1.5).toFixed(1);
+        var resGain = (14.8 - Math.abs(vent - 1.2) * 1.8).toFixed(1);
+        var setTxt = function (id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; };
+        setTxt("moldVentVal", vent.toFixed(1) + " mm");
+        setTxt("moldVentLbl", vent.toFixed(1) + " mm");
+        setTxt("moldTolLbl", tol + " µm");
+        setTxt("moldRotLbl", rotDeg + "°");
+        setTxt("moldVolVal", vol + " cm³");
+        setTxt("moldLossVal", ventLoss + " dB");
+        setTxt("moldGainVal", "+" + resGain + " dB");
+
+        if (canvas && canvas.getContext) {
+          var ctx = canvas.getContext("2d");
+          var cw = canvas.width, ch = canvas.height;
+          ctx.clearRect(0, 0, cw, ch);
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.14)";
+          ctx.lineWidth = 1;
+          for (var gx = 20; gx < cw; gx += 28) {
+            ctx.beginPath(); ctx.moveTo(gx, 16); ctx.lineTo(gx, ch - 16); ctx.stroke();
+          }
+          for (var gy = 20; gy < ch; gy += 28) {
+            ctx.beginPath(); ctx.moveTo(20, gy); ctx.lineTo(cw - 20, gy); ctx.stroke();
+          }
+          var rad = (rotDeg * Math.PI) / 180;
+          var rx = Math.cos(rad);
+          var cx = cw * 0.48, cy = ch * 0.52;
+          ctx.strokeStyle = "#38BDF8";
+          ctx.lineWidth = 1.6;
+          for (var ring = 0; ring < 9; ring++) {
+            var depth = ring * 11 * Math.sin(rad) * 0.45;
+            var sx = (48 - ring * 2.4) * (0.65 + 0.35 * Math.abs(rx));
+            var sy = 64 - ring * 4.2;
+            ctx.beginPath();
+            ctx.ellipse(cx + ring * 7 + depth, cy, Math.max(10, sx), Math.max(14, sy), 0.15, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.fillStyle = "rgba(16, 185, 129, 0.25)";
+          ctx.strokeStyle = "#10B981";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(cx - 8, cy + 16, 5 + vent * 3.5, 5 + vent * 3.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        if (svg) {
+          var freqs = ["125Hz", "250Hz", "500Hz", "1kHz", "2kHz", "4kHz", "6kHz", "8kHz"];
+          var rightDbs = [20, 22, 18, 16, 28, 34, 30, 24];
+          var leftDbs = [22, 20, 14, 10, 14, 22, 18, 22];
+          var gainBase = [4, Math.max(0, 6 - vent * 2.2), 10, 16, Number(resGain) + 12, 22, 15, 10];
+          var x0 = 42, y0 = 16, pw = 576, ph = 104;
+          var xOf = function (i) { return x0 + (i / (freqs.length - 1)) * pw; };
+          var yOf = function (v) { return y0 + (Math.min(50, Math.max(0, v)) / 50) * ph; };
+          var out = "";
+          for (var d = 0; d <= 50; d += 10) {
+            var yy = yOf(d).toFixed(1);
+            out += '<line x1="' + x0 + '" y1="' + yy + '" x2="' + (x0 + pw) + '" y2="' + yy + '" stroke="rgba(148,163,184,0.22)"/>';
+            out += '<text x="' + (x0 - 6) + '" y="' + (Number(yy) + 3) + '" text-anchor="end" font-size="9" fill="#94A3B8">' + d + '</text>';
+          }
+          freqs.forEach(function (f, i) {
+            var xx = xOf(i).toFixed(1);
+            out += '<line x1="' + xx + '" y1="' + y0 + '" x2="' + xx + '" y2="' + (y0 + ph) + '" stroke="rgba(148,163,184,0.16)"/>';
+            out += '<text x="' + xx + '" y="140" text-anchor="middle" font-size="9" fill="#94A3B8">' + f + '</text>';
+          });
+          var makePts = function (arr) { return arr.map(function (v, i) { return xOf(i).toFixed(1) + "," + yOf(v).toFixed(1); }).join(" "); };
+          out += '<polyline fill="none" stroke="#EF4444" stroke-width="2" points="' + makePts(rightDbs) + '"/>';
+          out += '<polyline fill="none" stroke="#38BDF8" stroke-width="2" points="' + makePts(leftDbs) + '"/>';
+          out += '<polyline fill="none" stroke="#10B981" stroke-width="2.2" stroke-dasharray="5 4" points="' + makePts(gainBase) + '"/>';
+          svg.innerHTML = out;
+        }
+      }
+
+      function applyViewMode(mode) {
+        var m = ["kartlar", "split3d", "akademi", "fihrist"].indexOf(mode) !== -1 ? mode : "fihrist";
+        try { localStorage.setItem(VIEW_KEY, m); } catch (e) {}
+        if (fihristPane) fihristPane.hidden = m !== "fihrist";
+        if (split3dPane) split3dPane.hidden = m !== "split3d";
+        if (academyPane) academyPane.hidden = m !== "akademi";
+        if (cardGrid) cardGrid.hidden = m !== "kartlar";
+        viewBtns.forEach(function (b) {
+          b.classList.toggle("is-active", b.dataset.viewMode === m);
+        });
+        sideViewBtns.forEach(function (b) {
+          b.classList.toggle("is-active", b.dataset.sideView === m);
+        });
+        if (m === "split3d") {
+          render3dLabVisuals();
+          split3dDrawn = true;
+        }
+        if (m === "akademi" && !academyMounted && academyPane && window.SudAcademyWizard) {
+          window.SudAcademyWizard.mount(academyPane);
+          academyMounted = true;
+        }
+      }
+
+      function syncRoleBarUI() {
+        var cur = window.SudEdgeShell?.getUiRoleMode?.() || localStorage.getItem("sudeloji_ui_role_mode") || "klinisyen";
+        roleBtns.forEach(function (b) {
+          b.classList.toggle("is-active", b.dataset.rolePreset === cur);
+        });
+      }
+
+      function isFocusModeOn() {
+        try {
+          var f = localStorage.getItem(FOCUS_KEY);
+          return f !== "0";
+        } catch (e) { return true; }
+      }
+
+      function syncFocusBtn() {
+        var on = isFocusModeOn();
+        if (!focusBtn) return;
+        focusBtn.classList.toggle("is-on", on);
+        focusBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        focusBtn.textContent = on ? "Odak Modu: Açık" : "Odak Modu: Kapalı";
+      }
+
+      function setCatOpen(catEl, open) {
+        catEl.classList.toggle("is-open", open);
+        var hdr = catEl.querySelector(".sud-fihrist-cat-hdr");
+        if (hdr) hdr.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      function restoreDefaultOpenCats() {
+        var saved = "";
+        try { saved = localStorage.getItem(OPEN_CAT_KEY) || "klinik"; } catch (e) { saved = "klinik"; }
+        var focusOn = isFocusModeOn();
+        var anyOpen = false;
+        cats.forEach(function (cat) {
+          var id = cat.dataset.fihristCat || "";
+          var open = focusOn ? id === saved : (id === saved || id === "klinik");
+          if (open) anyOpen = true;
+          setCatOpen(cat, open);
+        });
+        if (!anyOpen && cats[0]) setCatOpen(cats[0], true);
+      }
+
+      function applyFilter() {
+        var raw = (searchInp ? searchInp.value : "").trim();
+        var q = raw.toLocaleLowerCase("tr-TR");
+        if (clearBtn) clearBtn.hidden = !raw;
+        var totalVisible = 0;
+        var totalAll = 0;
+
+        cats.forEach(function (cat) {
+          var items = Array.from(cat.querySelectorAll(".sud-fihrist-item"));
+          var catMatch = 0;
+          items.forEach(function (it) {
+            totalAll += 1;
+            var txt = (it.textContent + " " + (it.dataset.search || "")).toLocaleLowerCase("tr-TR");
+            var hit = !q || txt.indexOf(q) !== -1;
+            it.hidden = !hit;
+            if (hit) { catMatch += 1; totalVisible += 1; }
+          });
+          var badge = cat.querySelector("[data-cat-count]");
+          if (badge) badge.textContent = String(catMatch);
+          if (q) {
+            cat.hidden = catMatch === 0;
+            setCatOpen(cat, catMatch > 0);
+          } else {
+            cat.hidden = false;
+          }
+        });
+
+        if (!q) restoreDefaultOpenCats();
+        if (emptyEl) emptyEl.hidden = totalVisible > 0;
+        if (countEl) countEl.textContent = q ? (totalVisible + " / " + totalAll + " modül") : (totalAll + " modül");
+      }
+
+      cats.forEach(function (cat) {
+        var hdr = cat.querySelector(".sud-fihrist-cat-hdr");
+        if (!hdr) return;
+        hdr.addEventListener("click", function () {
+          var willOpen = !cat.classList.contains("is-open");
+          if (willOpen && isFocusModeOn()) {
+            cats.forEach(function (other) {
+              if (other !== cat) setCatOpen(other, false);
+            });
+          }
+          setCatOpen(cat, willOpen);
+          if (willOpen && cat.dataset.fihristCat) {
+            try { localStorage.setItem(OPEN_CAT_KEY, cat.dataset.fihristCat); } catch (e) {}
+          }
+        });
+      });
+
+      focusBtn?.addEventListener("click", function () {
+        var next = !isFocusModeOn();
+        try { localStorage.setItem(FOCUS_KEY, next ? "1" : "0"); } catch (e) {}
+        syncFocusBtn();
+        if (next) {
+          var firstOpen = cats.find(function (c) { return c.classList.contains("is-open"); }) || cats[0];
+          cats.forEach(function (c) { setCatOpen(c, c === firstOpen); });
+          if (firstOpen && firstOpen.dataset.fihristCat) {
+            try { localStorage.setItem(OPEN_CAT_KEY, firstOpen.dataset.fihristCat); } catch (e) {}
+          }
+        }
+      });
+
+      viewBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyViewMode(btn.dataset.viewMode);
+        });
+      });
+
+      sideViewBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyViewMode(btn.dataset.sideView);
+        });
+      });
+
+      roleBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (window.SudEdgeShell && typeof window.SudEdgeShell.applyUiRoleMode === "function") {
+            window.SudEdgeShell.applyUiRoleMode(btn.dataset.rolePreset, { applyPreset: true });
+          }
+        });
+      });
+
+      ["moldVentSlider", "moldTolSlider", "moldRotSlider"].forEach(function (id) {
+        document.getElementById(id)?.addEventListener("input", render3dLabVisuals);
+      });
+
+      var themeBtns = Array.from(document.querySelectorAll("#sudThemeToggle [data-theme-opt]"));
+      function syncThemeButtons() {
+        var curTheme = document.documentElement.getAttribute("data-theme") || "panel";
+        themeBtns.forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-theme-opt") === curTheme);
+        });
+      }
+      themeBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var t = btn.getAttribute("data-theme-opt") || "light";
+          document.documentElement.setAttribute("data-theme", t);
+          try { localStorage.setItem("sudeloji_theme", t); } catch (e) {}
+          syncThemeButtons();
+        });
+      });
+
+      window.addEventListener("sudeloji:role-mode-changed", function (e) {
+        var pr = e?.detail?.preset;
+        syncRoleBarUI();
+        syncThemeButtons();
+        if (e?.detail?.applyPreset !== false && pr) {
+          syncFocusBtn();
+          restoreDefaultOpenCats();
+          applyViewMode(pr.view || "fihrist");
+        }
+      });
+
+      searchInp?.addEventListener("input", applyFilter);
+      clearBtn?.addEventListener("click", function () {
+        if (searchInp) searchInp.value = "";
+        applyFilter();
+        searchInp?.focus();
+      });
+
+      syncThemeButtons();
+      syncRoleBarUI();
+      syncFocusBtn();
+      applyFilter();
+      applyViewMode(getViewMode());
+    })();
+  </script>
 </body>
 </html>

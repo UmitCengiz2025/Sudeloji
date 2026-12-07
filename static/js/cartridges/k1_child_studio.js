@@ -5,6 +5,17 @@ const DB_STORE = "media_cards";
 const HISTORY_KEY = "sudeloji_k1_history_v1";
 const AUDIO_CFG_KEY = "sudeloji_k1_audio_cfg_v1";
 const CLIN_QUEUE_KEY = "sudeloji_k1_clinician_queue_v1";
+const K1_VIEW_MODE_KEY = "sudeloji_k1_view_mode";
+const K1_FAV_KEY = "sudeloji_k1_favorites_v1";
+function loadK1Favorites() {
+try {
+const raw = JSON.parse(localStorage.getItem(K1_FAV_KEY) || "[]");
+return Array.isArray(raw) ? raw.map(String) : [];
+} catch { return []; }
+}
+function saveK1Favorites(ids) {
+try { localStorage.setItem(K1_FAV_KEY, JSON.stringify(ids || [])); } catch {}
+}
 const CATEGORIES = {
 tumu: "Tüm Sesler",
 hayvan: "Hayvanlar",
@@ -38,6 +49,10 @@ ids: ["kus_civilti", "makas_kesme", "cay_bardagi", "anahtar_sesi", "duduk_sesi",
 bas_alcak: {
 label: "Alçak / Bas Frekans (< 1 kHz)",
 ids: ["gok_gurultu", "davul_ritim", "kopek_sesi", "kurbaga_sesi", "kapi_tiklama", "adim_sesi", "supurge_sesi", "tren_dudugu"],
+},
+orta_konusma: {
+label: "Orta Konuşma (0.5–2 kHz)",
+ids: ["kedi_sesi", "ordek_sesi", "horoz_otusu", "kapi_zili", "telefon_cali", "zil_okul", "araba_kornasi", "alkis_sesi", "bebek_gulme", "piyano_nota"],
 },
 gunluk_ev: {
 label: "Günlük Ev & Yaşam Temeli",
@@ -943,6 +958,220 @@ font-size: 11.5px;
 .cs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: auto !important; }
 .cs-card { min-height: 112px; }
 }
+.cs-mode-seg {
+display: inline-flex;
+align-items: center;
+border: 1px solid var(--border);
+border-radius: 8px;
+padding: 2px;
+gap: 2px;
+background: var(--panel);
+}
+.cs-mode-seg .cs-pill {
+border: none !important;
+background: transparent !important;
+border-radius: 6px !important;
+padding: 3px 9px !important;
+}
+.cs-mode-seg .cs-pill.active {
+background: var(--teal, #2B95D6) !important;
+color: #ffffff !important;
+}
+.cs-clin-list-pane {
+border: 1px solid var(--border);
+border-radius: 10px;
+background: var(--surface);
+padding: 12px;
+display: grid;
+gap: 10px;
+}
+.cs-clin-list-pane[hidden] { display: none !important; }
+.cs-clin-bar {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+flex-wrap: wrap;
+}
+.cs-clin-bar-l, .cs-clin-bar-r {
+display: flex;
+align-items: center;
+gap: 8px;
+flex-wrap: wrap;
+}
+.cs-clin-input, .cs-clin-sel {
+height: 32px;
+padding: 0 10px;
+border-radius: 8px;
+border: 1px solid var(--border);
+background: var(--panel);
+color: var(--ink);
+font-size: 12px;
+}
+.cs-clin-input { min-width: 200px; }
+.cs-clin-table-wrap {
+max-height: 52dvh;
+overflow-y: auto;
+border: 1px solid var(--border);
+border-radius: 8px;
+}
+.cs-clin-table {
+width: 100%;
+border-collapse: collapse;
+font-size: 12.5px;
+}
+.cs-clin-table th {
+position: sticky;
+top: 0;
+background: var(--panel);
+color: var(--muted);
+font-size: 11px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.04em;
+text-align: left;
+padding: 8px 10px;
+border-bottom: 1px solid var(--border);
+z-index: 2;
+}
+.cs-clin-table td {
+padding: 7px 10px;
+border-bottom: 1px solid var(--border);
+color: var(--ink);
+vertical-align: middle;
+}
+.cs-clin-row { cursor: pointer; transition: background 0.1s ease; }
+.cs-clin-row:hover { background: rgba(43, 149, 214, 0.08); }
+.cs-clin-row.is-playing {
+background: rgba(43, 149, 214, 0.16);
+}
+.cs-clin-num {
+font-family: ui-monospace, Consolas, monospace;
+font-variant-numeric: tabular-nums;
+color: var(--muted);
+width: 38px;
+}
+.cs-clin-badge {
+display: inline-block;
+padding: 2px 7px;
+border-radius: 6px;
+border: 1px solid var(--border);
+background: var(--panel);
+font-size: 11px;
+color: var(--muted);
+white-space: nowrap;
+}
+.cs-clin-fav-btn {
+border: 1px solid var(--border);
+background: var(--panel);
+color: var(--muted);
+border-radius: 6px;
+width: 28px;
+height: 26px;
+cursor: pointer;
+font-size: 13px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+}
+.cs-clin-fav-btn.is-fav {
+color: #f59e0b;
+border-color: #f59e0b;
+background: rgba(245, 158, 11, 0.12);
+}
+.cs-clin-play-btn {
+height: 26px;
+padding: 0 10px;
+border-radius: 6px;
+border: 1px solid var(--teal, #2B95D6);
+background: rgba(43, 149, 214, 0.12);
+color: var(--teal, #2B95D6);
+font-size: 11.5px;
+font-weight: 700;
+cursor: pointer;
+white-space: nowrap;
+}
+.cs-clin-row.is-playing .cs-clin-play-btn {
+background: var(--teal, #2B95D6);
+color: #ffffff;
+}
+.cs-clin-chips {
+display: flex;
+align-items: center;
+gap: 6px;
+flex-wrap: wrap;
+}
+.cs-clin-chip {
+height: 26px;
+padding: 0 9px;
+border-radius: 6px;
+border: 1px solid var(--border);
+background: var(--panel);
+color: var(--ink);
+font-size: 11.2px;
+font-weight: 600;
+cursor: pointer;
+white-space: nowrap;
+}
+.cs-clin-chip.active {
+background: var(--teal, #2B95D6);
+border-color: var(--teal, #2B95D6);
+color: #FFFFFF;
+}
+.cs-clin-qbtn {
+height: 24px;
+padding: 0 8px;
+border-radius: 6px;
+border: 1px solid var(--border);
+background: var(--panel);
+color: var(--ink);
+font-size: 11px;
+font-weight: 600;
+cursor: pointer;
+white-space: nowrap;
+}
+.cs-clin-qbtn.in-q {
+border-color: #2BB673;
+color: #15803D;
+background: rgba(43, 182, 115, 0.12);
+}
+.cs-clin-transport {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+flex-wrap: wrap;
+padding: 8px 12px;
+border-radius: 8px;
+border: 1px solid var(--border);
+background: var(--panel);
+font-size: 12px;
+}
+.cs-clin-tr-l, .cs-clin-tr-r {
+display: flex;
+align-items: center;
+gap: 8px;
+flex-wrap: wrap;
+}
+.cs-clin-wave {
+display: inline-flex;
+align-items: center;
+gap: 2px;
+height: 18px;
+}
+.cs-clin-wave i {
+display: block;
+width: 2.5px;
+height: 6px;
+border-radius: 2px;
+background: var(--muted);
+opacity: 0.45;
+}
+.cs-clin-transport.is-playing .cs-clin-wave i {
+background: var(--teal, #2B95D6);
+opacity: 1;
+height: 14px;
+}
 `;
 document.head.appendChild(st);
 }
@@ -964,6 +1193,17 @@ this.audioMode = "real";
 this.evalMode = "random"; // random | clinician | ai
 this.realAudioMap = {};
 this.voiceFeedbackOn = true;
+this.k1ViewMode = (() => {
+try {
+const savedMode = localStorage.getItem(K1_VIEW_MODE_KEY) || localStorage.getItem("sudeloji_k1_view_mode_v1");
+return savedMode === "clinician" ? "clinician" : "card";
+} catch { return "card"; }
+})();
+this.clinFavIds = new Set(loadK1Favorites());
+this.clinFavOnly = false;
+this.clinBandFilter = "all";
+this.clinCatFilter = "tumu";
+this.clinSearchTerm = "";
 this.clinicianQueueIds = loadSavedClinicianQueue();
 this.clinicianCursor = 0;
 this.aiQueueIds = [];
@@ -1028,6 +1268,8 @@ this._bindEvents();
 this._bindVisibilityGuard();
 await this._loadAllCustomItems();
 this._renderPreviewCards();
+this._applyK1ViewMode(this.k1ViewMode);
+this._renderClinListPane();
 this._updateAudioBadge();
 this._updateEvalModeUI();
 this._updateTransportUI();
@@ -1038,6 +1280,16 @@ global.dispatchEvent(new CustomEvent("sudeloji:k1-mounted", { detail: { studio: 
 global.addEventListener("sudeloji:reload-archive", async () => {
 await this._loadAllCustomItems();
 this._renderPreviewCards();
+this._renderClinListPane();
+});
+global.addEventListener("sudeloji:k1-archive-ready", () => {
+this._renderClinListPane();
+});
+global.addEventListener("sudeloji:role-mode-changed", (e) => {
+const km = e?.detail?.preset?.k1Mode;
+if (km === "clinician" || km === "card") {
+this._applyK1ViewMode(km);
+}
 });
 }
 _template() {
@@ -1099,10 +1351,72 @@ return `
 </div>
 <div id="csFeedbackLine" class="cs-feedback-line">
 <span id="csPrompt">Keşif Modu: İstediğin 3B hologram karta dokun ve sesini dinle! Test için <strong>Yeni Ses Çal</strong> veya <strong>🎮 Oyun &amp; Dünya Seç</strong> kullan.</span>
-<div style="display:inline-flex; align-items:center; gap:8px;">
+<div style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
+<div class="cs-mode-seg" id="csViewModeSeg" role="group" aria-label="K1 Görünüm Modu">
+<button type="button" class="cs-pill ${this.k1ViewMode === "clinician" ? "active" : ""}" data-k1mode="clinician">Mod: Klinisyen Liste</button>
+<button type="button" class="cs-pill ${this.k1ViewMode === "card" ? "active" : ""}" data-k1mode="card">Çocuk Kart</button>
+</div>
 <button id="csShuffleCardsBtn" class="k1-shuffle-btn" type="button" title="Kısır döngü olmadan yeni ses kartları getir">🎲 Yeni Kartlar</button>
 <video id="csRewardVideo" class="cs-reward-video" style="display:none;" controls playsinline></video>
 <button id="csExitChildFsBtn" class="cs-pill cs-exit-fs-btn" type="button" style="display:none;">✕ Terapist Görünümü (ESC)</button>
+</div>
+</div>
+<div id="csClinListPane" class="cs-clin-list-pane" hidden aria-label="Klinisyen Liste Modu">
+<div class="cs-clin-bar">
+<div class="cs-clin-bar-l">
+<input id="csClinListSearch" class="cs-clin-input" type="search" placeholder="Ses dosyası veya kategori ara..." aria-label="Ses listesinde ara" />
+<select id="csClinCatSel" class="cs-clin-sel" aria-label="Kategori filtresi">
+${Object.entries(CATEGORIES).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}
+</select>
+<select id="csClinBandSel" class="cs-clin-sel" aria-label="Frekans bandı ve klinik grup filtresi">
+<option value="all">Frekans / Grup: Tümü</option>
+${Object.entries(CLINICAL_BUNDLES).map(([k, b]) => `<option value="${k}">${b.label}</option>`).join("")}
+</select>
+</div>
+<div class="cs-clin-bar-r">
+<button type="button" class="cs-pill" id="csClinFavOnlyBtn" aria-pressed="false">★ Favoriler (0)</button>
+<span id="csClinListCount" style="font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;">0 ses</span>
+</div>
+</div>
+<div class="cs-clin-chips" id="csClinFilterChips">
+<button type="button" class="cs-clin-chip active" data-clin-band="all">Tümü</button>
+<button type="button" class="cs-clin-chip" data-clin-band="bas_alcak">Alçak &lt;1 kHz</button>
+<button type="button" class="cs-clin-chip" data-clin-band="orta_konusma">Orta Konuşma</button>
+<button type="button" class="cs-clin-chip" data-clin-band="tiz_yuksek">Tiz 2–6 kHz</button>
+<button type="button" class="cs-clin-chip" data-clin-band="gunluk_ev">Günlük Ev</button>
+<button type="button" class="cs-clin-chip" data-clin-band="acil_guvenlik">Acil Siren</button>
+<button type="button" class="cs-clin-chip" data-clin-band="hayvan_klasik">Hayvanlar</button>
+</div>
+<div class="cs-clin-table-wrap">
+<table class="cs-clin-table">
+<thead>
+<tr>
+<th>Oynat</th>
+<th>Ses Dosyası Adı</th>
+<th>Kategori</th>
+<th>Frekans / Bant</th>
+<th>Süre</th>
+<th>Favori</th>
+<th>Aksiyon</th>
+</tr>
+</thead>
+<tbody id="csClinListBody"></tbody>
+</table>
+</div>
+<div class="cs-clin-transport" id="csClinTransportBar" aria-label="Klinisyen Liste Oynatıcı">
+<div class="cs-clin-tr-l">
+<button type="button" class="cs-clin-chip" id="csClinTrPrev" title="Önceki ses">⏮</button>
+<button type="button" class="cs-clin-play-btn" id="csClinTrPlay" title="Seçili sesi çal">▶ Çal</button>
+<button type="button" class="cs-clin-chip" id="csClinTrStop" title="Durdur">■</button>
+<button type="button" class="cs-clin-chip" id="csClinTrNext" title="Sonraki ses">⏭</button>
+<span class="cs-clin-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+<span id="csClinNowPlaying" style="font-weight:700;">Şu an Çalınan: Hazır</span>
+</div>
+<div class="cs-clin-tr-r">
+<span style="font-size:11px;color:var(--muted);">Ses:</span>
+<input id="csClinVolRange" type="range" min="10" max="100" step="5" value="${Math.round((this.audioCfg.volume || 0.85) * 100)}" style="width:92px;accent-color:var(--teal,#2B95D6);" aria-label="Klinisyen Ses Seviyesi" />
+<span id="csClinVolLbl" style="font-family:ui-monospace,Consolas,monospace;font-size:11px;font-variant-numeric:tabular-nums;">%${Math.round((this.audioCfg.volume || 0.85) * 100)}</span>
+</div>
 </div>
 </div>
 <div id="csGrid" class="cs-grid"></div>
@@ -2604,6 +2918,155 @@ if (this.voiceFeedbackOn) {
 await this._speakFeedback(`${picked.label}!`, "k1_explore", "cheer");
 }
 }
+_getClinBandTag(itemId) {
+const kisaEtiket = {
+bas_alcak: "Alçak <1 kHz",
+orta_konusma: "Orta Konuşma",
+tiz_yuksek: "Tiz 2–6 kHz",
+};
+for (const [key, b] of Object.entries(CLINICAL_BUNDLES)) {
+if (Array.isArray(b.ids) && b.ids.includes(itemId)) {
+return { key, label: kisaEtiket[key] || b.label };
+}
+}
+return { key: "", label: "Geniş Bant" };
+}
+_applyK1ViewMode(mode) {
+const m = mode === "clinician" ? "clinician" : "card";
+this.k1ViewMode = m;
+try { localStorage.setItem(K1_VIEW_MODE_KEY, m); } catch {}
+const listPane = this.host?.querySelector("#csClinListPane");
+const grid = this.host?.querySelector("#csGrid");
+const extra = this.host?.querySelector("#k1ExtraStage");
+if (listPane) listPane.hidden = m !== "clinician";
+if (grid) grid.hidden = m === "clinician";
+if (extra) extra.hidden = m === "clinician";
+this.host?.querySelectorAll("#csViewModeSeg [data-k1mode]").forEach((b) => {
+b.classList.toggle("active", b.dataset.k1mode === m);
+});
+if (m === "clinician") this._renderClinListPane();
+}
+_renderClinListPane() {
+const tbody = this.host?.querySelector("#csClinListBody");
+const countEl = this.host?.querySelector("#csClinListCount");
+const favBtn = this.host?.querySelector("#csClinFavOnlyBtn");
+if (!tbody) return;
+const allItems = [...this.localItems, ...this.sharedItems, ...BUILTIN_ITEMS];
+if (favBtn) {
+favBtn.textContent = `★ Favoriler (${this.clinFavIds.size})`;
+favBtn.classList.toggle("active", this.clinFavOnly);
+favBtn.setAttribute("aria-pressed", this.clinFavOnly ? "true" : "false");
+}
+const q = (this.clinSearchTerm || "").trim().toLocaleLowerCase("tr-TR");
+const bandIds = this.clinBandFilter !== "all" && CLINICAL_BUNDLES[this.clinBandFilter]
+? new Set(CLINICAL_BUNDLES[this.clinBandFilter].ids)
+: null;
+const filtered = allItems.filter((it) => {
+if (this.clinFavOnly && !this.clinFavIds.has(it.id)) return false;
+if (this.clinCatFilter !== "tumu" && it.category !== this.clinCatFilter) return false;
+if (bandIds && !bandIds.has(it.id)) return false;
+if (q) {
+const catTxt = CATEGORIES[it.category] || it.sub || "";
+const hay = `${it.label} ${catTxt} ${it.id}`.toLocaleLowerCase("tr-TR");
+if (!hay.includes(q)) return false;
+}
+return true;
+});
+if (countEl) countEl.textContent = `${filtered.length} / ${allItems.length} ses`;
+if (!filtered.length) {
+tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:16px;">Filtreye uygun ses kaydı bulunamadı.</td></tr>`;
+return;
+}
+this.clinFilteredItems = filtered;
+const esc = (s) => String(s ?? "")
+.replace(/&/g, "&amp;")
+.replace(/</g, "&lt;")
+.replace(/>/g, "&gt;")
+.replace(/"/g, "&quot;")
+.replace(/'/g, "&#39;");
+const durText = `${Number(this.audioCfg.maxClipSec || 2.6).toFixed(1)}s`;
+const qSet = new Set(this.clinicianQueueIds || []);
+this.host?.querySelectorAll("#csClinFilterChips [data-clin-band]").forEach((c) => {
+c.classList.toggle("active", c.dataset.clinBand === this.clinBandFilter);
+});
+const bandSel = this.host?.querySelector("#csClinBandSel");
+if (bandSel && bandSel.value !== this.clinBandFilter) bandSel.value = this.clinBandFilter;
+tbody.innerHTML = filtered.map((it) => {
+const band = this._getClinBandTag(it.id);
+const catName = CATEGORIES[it.category] || it.sub || "Genel";
+const isFav = this.clinFavIds.has(it.id);
+const inQ = qSet.has(it.id);
+const sid = esc(it.id);
+return `
+<tr class="cs-clin-row" data-clin-id="${sid}">
+<td><button type="button" class="cs-clin-play-btn" data-clin-play="${sid}">▶ Çal</button></td>
+<td><strong>${esc(it.label)}</strong></td>
+<td><span class="cs-clin-badge">${esc(catName)}</span></td>
+<td><span class="cs-clin-badge">${esc(band.label)}</span></td>
+<td class="cs-clin-num">${durText}</td>
+<td><button type="button" class="cs-clin-fav-btn ${isFav ? "is-fav" : ""}" data-fav-id="${sid}" aria-label="Favori">${isFav ? "★" : "☆"}</button></td>
+<td><button type="button" class="cs-clin-qbtn ${inQ ? "in-q" : ""}" data-queue-id="${sid}">${inQ ? "✓ Kuyrukta" : "+ Kuyruk"}</button></td>
+</tr>
+`;
+}).join("");
+const byId = new Map(filtered.map((x) => [x.id, x]));
+tbody.querySelectorAll(".cs-clin-row").forEach((row) => {
+const item = byId.get(row.dataset.clinId);
+if (!item) return;
+row.addEventListener("click", (e) => {
+if (e.target.closest("[data-fav-id]") || e.target.closest("[data-queue-id]")) return;
+this._playClinListItem(item, row);
+});
+});
+tbody.querySelectorAll("[data-fav-id]").forEach((btn) => {
+btn.addEventListener("click", (e) => {
+e.stopPropagation();
+const id = btn.dataset.favId;
+if (!id) return;
+if (this.clinFavIds.has(id)) this.clinFavIds.delete(id);
+else this.clinFavIds.add(id);
+saveK1Favorites([...this.clinFavIds]);
+this._renderClinListPane();
+});
+});
+tbody.querySelectorAll("[data-queue-id]").forEach((btn) => {
+btn.addEventListener("click", (e) => {
+e.stopPropagation();
+const id = btn.dataset.queueId;
+if (!id) return;
+const idx = this.clinicianQueueIds.indexOf(id);
+if (idx === -1) this.clinicianQueueIds.push(id);
+else this.clinicianQueueIds.splice(idx, 1);
+saveClinicianQueue(this.clinicianQueueIds);
+this._updateEvalModeUI();
+this._renderClinListPane();
+});
+});
+}
+async _playClinListItem(item, rowEl) {
+if (!item) return;
+this._stopAllAudio({ keepAutoTimer: false });
+const tok = this.playToken;
+this.activeTarget = item;
+this.host?.querySelectorAll(".cs-clin-row.is-playing").forEach((r) => r.classList.remove("is-playing"));
+if (rowEl) rowEl.classList.add("is-playing");
+const trBar = this.host?.querySelector("#csClinTransportBar");
+const nowLbl = this.host?.querySelector("#csClinNowPlaying");
+if (trBar) trBar.classList.add("is-playing");
+if (nowLbl) nowLbl.textContent = `Şu an Çalınan: ${item.label}`;
+const prompt = this.host?.querySelector("#csPrompt");
+if (prompt) {
+prompt.innerHTML = `🎧 <strong>Klinisyen Liste:</strong> <strong>${item.label}</strong> çalınıyor (${CATEGORIES[item.category] || item.sub || "Ses"}).`;
+}
+try {
+global.SudCommandLcd?.setMaestroNote?.(`Klinisyen Liste: ${item.label} seslendiriliyor.`);
+} catch {}
+await this._playItemSound(item, 0);
+if (tok === this.playToken) {
+if (rowEl) rowEl.classList.remove("is-playing");
+if (trBar) trBar.classList.remove("is-playing");
+}
+}
 async recordExternalTrial({ gameId, targetId, targetLabel, selectedId, selectedLabel, ok, rtMs, category }) {
 const safeRt = Math.max(80, Math.round(rtMs || 400));
 this._startClockIfNeeded();
@@ -2868,6 +3331,60 @@ document.exitFullscreen().catch(() => {});
 global.setTimeout(() => { try { global.dispatchEvent(new Event("resize")); } catch {} }, 120);
 }
 _bindEvents() {
+this.host.querySelectorAll("#csViewModeSeg [data-k1mode]").forEach((b) => {
+b.addEventListener("click", () => this._applyK1ViewMode(b.dataset.k1mode));
+});
+this.host.querySelector("#csClinListSearch")?.addEventListener("input", (e) => {
+this.clinSearchTerm = String(e.target.value || "");
+this._renderClinListPane();
+});
+this.host.querySelector("#csClinCatSel")?.addEventListener("change", (e) => {
+this.clinCatFilter = String(e.target.value || "tumu");
+this._renderClinListPane();
+});
+this.host.querySelector("#csClinBandSel")?.addEventListener("change", (e) => {
+this.clinBandFilter = String(e.target.value || "all");
+this._renderClinListPane();
+});
+this.host.querySelector("#csClinFavOnlyBtn")?.addEventListener("click", () => {
+this.clinFavOnly = !this.clinFavOnly;
+this._renderClinListPane();
+});
+this.host.querySelectorAll("#csClinFilterChips [data-clin-band]").forEach((b) => {
+b.addEventListener("click", () => {
+this.clinBandFilter = b.dataset.clinBand || "all";
+this._renderClinListPane();
+});
+});
+const stepClinTrack = (dir) => {
+const list = this.clinFilteredItems || [];
+if (!list.length) return;
+const curIdx = this.activeTarget ? list.findIndex((x) => x.id === this.activeTarget.id) : -1;
+const nextIdx = dir === 0
+? (curIdx >= 0 ? curIdx : 0)
+: (curIdx === -1 ? 0 : (curIdx + dir + list.length) % list.length);
+const item = list[nextIdx];
+const rowEl = this.host.querySelector(`.cs-clin-row[data-clin-id="${item.id}"]`);
+this._playClinListItem(item, rowEl);
+};
+this.host.querySelector("#csClinTrPlay")?.addEventListener("click", () => stepClinTrack(0));
+this.host.querySelector("#csClinTrPrev")?.addEventListener("click", () => stepClinTrack(-1));
+this.host.querySelector("#csClinTrNext")?.addEventListener("click", () => stepClinTrack(1));
+this.host.querySelector("#csClinTrStop")?.addEventListener("click", () => {
+this._stopAllAudio();
+this.host.querySelector("#csClinTransportBar")?.classList.remove("is-playing");
+const nowLbl = this.host.querySelector("#csClinNowPlaying");
+if (nowLbl) nowLbl.textContent = "Şu an Çalınan: Durduruldu";
+});
+this.host.querySelector("#csClinVolRange")?.addEventListener("input", (e) => {
+const pct = Math.max(10, Math.min(100, Number(e.target.value || 85)));
+this.audioCfg.volume = pct / 100;
+saveAudioCfg(this.audioCfg);
+this._applyAudioGraphParams();
+this._updateAudioBadge();
+const lbl = this.host.querySelector("#csClinVolLbl");
+if (lbl) lbl.textContent = `%${pct}`;
+});
 this.host.querySelector("#csOpenModalBtn").addEventListener("click", () => this._openModal());
 this.modalEl.querySelector("#csCloseModalBtn").addEventListener("click", () => this._closeModal());
 this.modalEl.querySelector("#csCancelModalBtn").addEventListener("click", () => this._closeModal());

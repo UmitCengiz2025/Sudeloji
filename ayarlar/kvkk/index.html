@@ -2,6 +2,17 @@
 <html lang="tr" data-theme="panel" data-owner="Ody. Ogr. Sude CENĞİZ & Umit Cengiz (Nextr-Sudeloji-2026)">
 <head>
   <script src="/static/js/core/sud_static_api_shim.js?v=v115"></script>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("sudeloji_theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+        var b = localStorage.getItem("sudeloji_show_profile_badge");
+        if (b === "1" || b === "true") document.documentElement.setAttribute("data-show-profile-badge", "1");
+        else document.documentElement.setAttribute("data-show-profile-badge", "0");
+      } catch (e) {}
+    })();
+  </script>
   <script id="sudDevPageFlag">document.documentElement.setAttribute("data-sud-device-page","1");</script>
   <script src="/static/js/core/sud_edge_guard.js?v=v98"></script>
   <script src="/static/js/core/sud_opak_modal.js?v=v15"></script>
@@ -10,7 +21,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <title>KVKK Yerel Veri &amp; Yedekleme — Sudeloji Odyoloji Portalı</title>
   <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
-  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v83" />
+  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v118" />
   <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v82" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -92,7 +103,7 @@
       background: rgba(56,189,248,0.08); font-size: 12.5px; line-height: 1.5;
     }
   </style>
-  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v115" />
+  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v119" />
 </head>
 <body data-owner-name="Ody. Öğr. Sude CENĞİZ"
       data-owner-no="22395057"
@@ -206,9 +217,22 @@
           <div class="theme-grid" id="setThemeGrid">
             <button type="button" class="sud-btn" data-t="panel">Panel</button>
             <button type="button" class="sud-btn" data-t="metallic">Metalik</button>
-            <button type="button" class="sud-btn" data-t="dark">Koyu</button>
+            <button type="button" class="sud-btn" data-t="dark">Karanlık</button>
             <button type="button" class="sud-btn" data-t="light">Aydınlık</button>
+            <button type="button" class="sud-btn" data-t="pediatric">Pediatrik</button>
+            <button type="button" class="sud-btn" data-t="academy">Akademi</button>
             <button type="button" class="sud-btn" data-t="pastel">Pastel</button>
+          </div>
+        </div>
+
+        <div class="f-row">
+          <label><span>Rol &amp; Arayüz Modu (Hızlı Ön Ayar)</span></label>
+          <div class="theme-grid" id="setRoleModeGrid">
+            <button type="button" class="sud-btn" data-role-mode="klasik">Klasik</button>
+            <button type="button" class="sud-btn" data-role-mode="klinisyen">Klinisyen</button>
+            <button type="button" class="sud-btn" data-role-mode="pediatri">Pediatri</button>
+            <button type="button" class="sud-btn" data-role-mode="muhendis">Mühendis 3D</button>
+            <button type="button" class="sud-btn" data-role-mode="ogrenci">Öğrenci (Akademi)</button>
           </div>
         </div>
 
@@ -447,6 +471,14 @@
           <input id="pDonem" class="f-input" value="2026–2027 Akademik Dönemi" />
         </div>
 
+        <label class="toggle-row" for="chkShowProfileBadge">
+          <span class="t-info">
+            <strong>Kişisel &amp; Akademik Kimlik Rozetini Vitrinde Göster</strong>
+            <small>Varsayılan olarak gizlidir. Açılırsa ana ekranda ve alt bantta geliştirici/öğrenci kimliği gösterilir.</small>
+          </span>
+          <input type="checkbox" id="chkShowProfileBadge"  />
+        </label>
+
         <div class="btn-wrap">
           <button type="button" class="sud-btn is-teal" id="btnSaveProfil">Profili Kaydet</button>
           <button type="button" class="sud-btn is-copper" id="btnGradPreset">Mezuniyet Şablonu Doldur</button>
@@ -477,7 +509,7 @@
     </section>
   </main>
 
-  <script src="/static/js/core/sud_edge_shell.js?v=v115"></script>
+  <script src="/static/js/core/sud_edge_shell.js?v=v118"></script>
   <script src="/static/js/core/sud_tactile_fx.js?v=v81"></script>
   <script src="/static/js/core/sud_audio_watchdog.js?v=v98"></script>
   <script src="/static/js/core/sud_maestro_coach.js?v=v107"></script>
@@ -506,6 +538,8 @@
         const stPill = document.getElementById("stThemePill");
         if (stPill) stPill.textContent = curTheme.toUpperCase();
         document.querySelectorAll("#setThemeGrid [data-t]").forEach((b) => b.classList.toggle("is-active", b.dataset.t === curTheme));
+        const curRole = window.SudEdgeShell?.getUiRoleMode?.() || localStorage.getItem("sudeloji_ui_role_mode") || "klinisyen";
+        document.querySelectorAll("#setRoleModeGrid [data-role-mode]").forEach((b) => b.classList.toggle("is-active", b.dataset.roleMode === curRole));
 
         const cmOn = localStorage.getItem(CM_KEY) === "on";
         document.documentElement.dataset.cardMotion = cmOn ? "on" : "off";
@@ -529,6 +563,12 @@
         window.SudEdgeShell?.applyTheme(b.dataset.t);
         syncVisualUI();
       }));
+      document.querySelectorAll("#setRoleModeGrid [data-role-mode]").forEach((b) => b.addEventListener("click", () => {
+        window.SudEdgeShell?.applyUiRoleMode?.(b.dataset.roleMode, { applyPreset: true });
+        syncVisualUI();
+      }));
+      window.addEventListener("sudeloji:theme-changed", syncVisualUI);
+      window.addEventListener("sudeloji:role-mode-changed", syncVisualUI);
       chkMotion?.addEventListener("change", () => {
         localStorage.setItem(CM_KEY, chkMotion.checked ? "on" : "off");
         syncVisualUI();
@@ -736,7 +776,34 @@
         document.getElementById("pRozet").value = "Odyolog · Başkent Üniversitesi Odyoloji Mezunu";
         document.getElementById("pDonem").value = "Klinik Odyoloji Portalı";
       });
+      (function syncPrivacyBadgeSetting() {
+        const chk = document.getElementById("chkShowProfileBadge");
+        if (!chk) return;
+        try {
+          const lsVal = localStorage.getItem("sudeloji_show_profile_badge");
+          if (lsVal === "1" || lsVal === "true") chk.checked = true;
+          else if (lsVal === "0" || lsVal === "false") chk.checked = false;
+        } catch {}
+        chk.addEventListener("change", () => {
+          const on = Boolean(chk.checked);
+          if (window.SudEdgeShell && typeof window.SudEdgeShell.setProfileBadgeVisible === "function") {
+            window.SudEdgeShell.setProfileBadgeVisible(on);
+          } else {
+            document.documentElement.setAttribute("data-show-profile-badge", on ? "1" : "0");
+            try { localStorage.setItem("sudeloji_show_profile_badge", on ? "1" : "0"); } catch {}
+          }
+          setSaveBadge(on ? "Rozet Açık" : "Rozet Gizli");
+        });
+      })();
+
       document.getElementById("btnSaveProfil")?.addEventListener("click", async () => {
+        const showBadge = Boolean(document.getElementById("chkShowProfileBadge")?.checked);
+        if (window.SudEdgeShell && typeof window.SudEdgeShell.setProfileBadgeVisible === "function") {
+          window.SudEdgeShell.setProfileBadgeVisible(showBadge);
+        } else {
+          document.documentElement.setAttribute("data-show-profile-badge", showBadge ? "1" : "0");
+          try { localStorage.setItem("sudeloji_show_profile_badge", showBadge ? "1" : "0"); } catch {}
+        }
         const body = {
           durum: document.getElementById("pDurum").value,
           unvan: document.getElementById("pUnvan").value,
@@ -744,6 +811,7 @@
           ogrenci_no: document.getElementById("pNo").value,
           durum_rozeti: document.getElementById("pRozet").value,
           donem: document.getElementById("pDonem").value,
+          show_profile_badge: showBadge,
         };
         const r = await fetch("/api/settings/profile", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
         window.SudOpakModal.alert(r.ok ? "Profil bilgileri güncellendi." : "Profil kaydedilirken hata oluştu.", { title: r.ok ? "Profil Güncellendi" : "Hata", tone: r.ok ? "ok" : "err" });
@@ -792,6 +860,8 @@
       });
 
       syncVisualUI();
+      document.addEventListener("DOMContentLoaded", syncVisualUI);
+      window.addEventListener("load", syncVisualUI);
       syncAudioUI();
       syncWatchdogUI();
       syncUslupUI();
@@ -800,6 +870,6 @@
   </script>
   <script src="/static/js/core/sud_subpage_chassis.js?v=v98"></script>
   <script src="/static/js/core/sud_i18n_online.js?v=v115"></script>
-  <script src="/static/js/core/sud_command_lcd.js?v=v115"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v118"></script>
 </body>
 </html>

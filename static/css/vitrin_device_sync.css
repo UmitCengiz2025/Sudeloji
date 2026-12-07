@@ -85,21 +85,23 @@
   --baskent-tag-bg: rgba(15, 23, 42, 0.78);
   --baskent-tag-ink: #F1F5F9;
 
-  --bg-rad: radial-gradient(circle at 50% 0%, #121822 0%, #070a0f 75%);
-  --hdr-bg: #070a0f;
-  --surface: #10151e;
-  --panel: #151c27;
-  --ink: #ecf2f8;
-  --muted: #8b9db2;
-  --border: #222d3d;
-  --oled-bg: #06090e;
-  --oled-val: #7dd3fc;
-  --drawer-bg: #0e131b;
+  --bg-rad: #0F172A;
+  --hdr-bg: #0F172A;
+  --surface: #1E293B;
+  --panel: #162032;
+  --ink: #F1F5F9;
+  --muted: #94A3B8;
+  --border: #334155;
+  --teal: #38BDF8;
+  --copper: #10B981;
+  --oled-bg: #0B1220;
+  --oled-val: #38BDF8;
+  --drawer-bg: #1E293B;
 
-  --dev-edge-top: rgba(255, 255, 255, 0.10);
-  --dev-edge-bot: rgba(0, 0, 0, 0.80);
-  --dev-lip: #030508;
-  --dev-border: #253040;
+  --dev-edge-top: rgba(255, 255, 255, 0.08);
+  --dev-edge-bot: rgba(0, 0, 0, 0.65);
+  --dev-lip: #0B1220;
+  --dev-border: #334155;
 }
 
 [data-theme="metallic"] {
@@ -158,6 +160,140 @@
   --dev-edge-bot: rgba(100, 116, 139, 0.25);
   --dev-lip: #96a5b8;
   --dev-border: #b6c4d4;
+}
+
+/* PEDIATRIK TEMA — Ferah, yumusak, pediatrik klinik paleti (#FAFBFD / #2B95D6 / #2BB673 / #FF8A65) */
+[data-theme="pediatric"] {
+  --baskent-red: #CC0000;
+  --baskent-red-hi: #e02020;
+  --baskent-teal-header: #2B95D6;
+  --baskent-hdr-ink: #1E293B;
+  --baskent-hdr-sub: #475569;
+  --baskent-hdr-sep: rgba(30, 41, 59, 0.22);
+  --baskent-tag-bg: rgba(255, 255, 255, 0.96);
+  --baskent-tag-ink: #1E293B;
+
+  --bg: #FAFBFD;
+  --bg-rad: #FAFBFD;
+  --hdr-bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --panel: #F1F6FA;
+  --ink: #1E293B;
+  --muted: #52647A;
+  --border: #DCE6F0;
+  --accent: #2B95D6;
+  --teal: #2B95D6;
+  --ok: #2BB673;
+  --warn: #FF8A65;
+  --copper: #FF8A65;
+  --clinic-green: #2BB673;
+  --ped-radius: 10px;
+  --oled-bg: #162436;
+  --oled-val: #7DD3FC;
+  --drawer-bg: #FFFFFF;
+
+  --dev-edge-top: rgba(255, 255, 255, 0.98);
+  --dev-edge-bot: rgba(43, 149, 214, 0.14);
+  --dev-lip: #C7D7E6;
+  --dev-border: #DCE6F0;
+}
+
+[data-theme="pediatric"] body {
+  background: #FAFBFD !important;
+  color: #1E293B !important;
+}
+
+[data-theme="pediatric"] .flat-surface,
+[data-theme="pediatric"] .info-card,
+[data-theme="pediatric"] .card {
+  background: #FFFFFF !important;
+  border-color: #DCE6F0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 2px rgba(30, 41, 59, 0.04) !important;
+}
+
+[data-theme="pediatric"] .sud-btn.is-teal {
+  background: #2B95D6 !important;
+  border-color: #2B95D6 !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="pediatric"] .sud-btn.is-copper {
+  background: #FF8A65 !important;
+  border-color: #FF8A65 !important;
+  color: #FFFFFF !important;
+}
+
+/* Pediatrik pastel Fihrist satir vurgusu (Konsept 2: Yesil/Mavi/Mercan pastel satirlar) */
+[data-theme="pediatric"] .sud-fihrist-cat[data-fihrist-cat="pediatrik"] .sud-fihrist-item:nth-child(3n+1) {
+  background: #ECFDF5 !important;
+  border-color: #A7F3D0 !important;
+}
+[data-theme="pediatric"] .sud-fihrist-cat[data-fihrist-cat="pediatrik"] .sud-fihrist-item:nth-child(3n+2) {
+  background: #EFF6FF !important;
+  border-color: #BFDBFE !important;
+}
+[data-theme="pediatric"] .sud-fihrist-cat[data-fihrist-cat="pediatrik"] .sud-fihrist-item:nth-child(3n) {
+  background: #FFF7ED !important;
+  border-color: #FED7AA !important;
+}
+
+/* AKADEMI (OGRENCI / STAJYER) TEMASI — Sicak, tesvik edici egitim paleti */
+[data-theme="academy"] {
+  --baskent-red: #DC2626;
+  --baskent-red-hi: #EF4444;
+  --baskent-teal-header: #3B9AE1;
+  --baskent-hdr-ink: #1E293B;
+  --baskent-hdr-sub: #475569;
+  --baskent-hdr-sep: rgba(30, 41, 59, 0.22);
+  --baskent-tag-bg: rgba(255, 255, 255, 0.96);
+  --baskent-tag-ink: #1E293B;
+
+  --bg-rad: #FAFBFD;
+  --hdr-bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --panel: #F1F5F9;
+  --ink: #1E293B;
+  --muted: #475569;
+  --border: #E2E8F0;
+  --teal: #3B9AE1;
+  --copper: #F59E0B;
+  --clinic-green: #2BB673;
+  --ped-radius: 10px;
+  --oled-bg: #1E293B;
+  --oled-val: #7DD3FC;
+  --drawer-bg: #FFFFFF;
+
+  --dev-edge-top: rgba(255, 255, 255, 0.98);
+  --dev-edge-bot: rgba(59, 154, 225, 0.14);
+  --dev-lip: #CBD5E1;
+  --dev-border: #E2E8F0;
+}
+
+[data-theme="academy"] body {
+  background: #FAFBFD !important;
+  color: #1E293B !important;
+}
+
+[data-theme="academy"] .flat-surface,
+[data-theme="academy"] .info-card,
+[data-theme="academy"] .card {
+  background: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+
+[data-theme="academy"] .sud-btn.is-teal {
+  background: #3B9AE1 !important;
+  border-color: #3B9AE1 !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="academy"] .sud-btn.is-copper {
+  background: #F59E0B !important;
+  border-color: #F59E0B !important;
+  color: #FFFFFF !important;
 }
 
 /* DOKUSUZ SADE BILGI PANELLERI VE ALT SERIT (BUTON / CIHAZ OLMAYAN ALANLAR) */
@@ -1808,3 +1944,10 @@ button[data-pin][aria-pressed="true"] {
   min-width: 0 !important;
 }
 /* === SUDELOJI_V52_LOGO_SYNC_END === */
+
+/* === SUDELOJI_PRIVACY_DEFAULT_START === */
+html[data-show-profile-badge="0"] .sud-student-card-v39,
+html[data-show-profile-badge="0"] [data-sud-privacy-person="1"] {
+  display: none !important;
+}
+/* === SUDELOJI_PRIVACY_DEFAULT_END === */

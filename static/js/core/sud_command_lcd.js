@@ -3,13 +3,65 @@
 if (global.__sudCommandLcdV58) return;
 global.__sudCommandLcdV58 = true;
 const THEME_KEY = "sudeloji_theme";
+const PROFILE_BADGE_KEY = "sudeloji_show_profile_badge";
 const THEMES = [
-{ id: "pastel",   label: "Pastel" },
-{ id: "light",    label: "Aydınlık" },
-{ id: "dark",     label: "Koyu" },
-{ id: "panel",    label: "Panel" },
-{ id: "metallic", label: "Metalik" },
+{ id: "pastel",    label: "Pastel" },
+{ id: "light",     label: "Aydınlık" },
+{ id: "dark",      label: "Karanlık" },
+{ id: "pediatric", label: "Pediatrik" },
+{ id: "academy",   label: "Akademi" },
+{ id: "panel",     label: "Panel" },
+{ id: "metallic",  label: "Metalik" },
 ];
+const UI_ROLES = [
+{ id: "klasik",    label: "Mod: Klasik" },
+{ id: "klinisyen", label: "Rol: Klinisyen" },
+{ id: "pediatri",  label: "Rol: Pediatri" },
+{ id: "muhendis",  label: "Rol: Mühendis 3D" },
+{ id: "ogrenci",   label: "Rol: Öğrenci" },
+];
+function getStoredUiRole() {
+try {
+const r = localStorage.getItem("sudeloji_ui_role_mode");
+if (UI_ROLES.some((x) => x.id === r)) return r;
+} catch {}
+return "klinisyen";
+}
+function isProfileBadgeShown() {
+try {
+const v = localStorage.getItem(PROFILE_BADGE_KEY);
+if (v === "1" || v === "true") return true;
+if (v === "0" || v === "false") return false;
+} catch {}
+return document.body?.dataset?.showProfileBadge === "1";
+}
+function syncThemeSegUI(activeTheme) {
+const t = activeTheme || document.documentElement.getAttribute("data-theme") || "panel";
+document.querySelectorAll(".sud-v3-theme-btn[data-lcd-th]").forEach((b) => {
+const k = b.dataset.lcdTh;
+const on = k === t || (k === "dark" && (t === "dark" || t === "panel")) || (k === "light" && (t === "light" || t === "academy" || t === "pastel" || t === "metallic"));
+b.classList.toggle("active", on);
+b.setAttribute("aria-pressed", on ? "true" : "false");
+});
+}
+const READING_KEY = "sudeloji_reading_mode";
+const BOOK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5A2.5 2.5 0 0 1 22 22z"/></svg>';
+function syncReadingModeUI(forced) {
+const on = typeof forced === "boolean" ? forced : (document.documentElement.getAttribute("data-reading-mode") === "1");
+document.documentElement.setAttribute("data-reading-mode", on ? "1" : "0");
+try { localStorage.setItem(READING_KEY, on ? "1" : "0"); } catch {}
+document.querySelectorAll("[data-sud-reading-toggle]").forEach((b) => {
+b.classList.toggle("active", on);
+b.setAttribute("aria-pressed", on ? "true" : "false");
+});
+}
+function toggleReadingModeAll() {
+const cur = document.documentElement.getAttribute("data-reading-mode") === "1";
+syncReadingModeUI(!cur);
+try {
+global.dispatchEvent(new CustomEvent("sudeloji:reading-mode-changed", { detail: { enabled: !cur } }));
+} catch {}
+}
 const MAIN_MODULES = [
 { id: "home",    href: "/",              view: null,      label: "Ana Sayfa",         svg: '<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>' },
 { id: "setup",   href: "/oda",           view: "setup",   label: "Oda & Kurulum",     svg: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/></svg>' },
@@ -196,6 +248,10 @@ global.SudEdgeShell.applyTheme(valid);
 document.querySelectorAll("#sudCommandDeck [data-deck-th]").forEach((b) => {
 b.classList.toggle("active", b.dataset.deckTh === valid);
 });
+syncThemeSegUI(valid);
+try {
+global.dispatchEvent(new CustomEvent("sudeloji:theme-changed", { detail: { theme: valid } }));
+} catch {}
 }
 function toggleFullscreen() {
 if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
@@ -1070,11 +1126,12 @@ document.getElementById("caseCode")?.value ||
 document.body.dataset.ownerNo ||
 "VK-2026-001"
 ).trim();
+const showBadgeNow = isProfileBadgeShown();
 if (!isKonsol) {
 const map = {
 "/":            { code: "SUD-VTR", name: "Akademik & Klinik Vitrin", big: "12 BÖLÜM", sub: "20 Cihaz · 3B Konsol" },
 "/cihaz":       { code: "SUD-K2",  name: "Klinik Cihazlar Merkezi", big: "20 CİHAZ", sub: "5 Klinik Batarya" },
-"/profil":      { code: "SUD-PRO", name: "Öğrenci & Odyolog Profili", big: document.body.dataset.ownerNo || "22395057", sub: document.body.dataset.ownerName || "Ody. Öğr. Sude CENĞİZ" },
+"/profil":      { code: "SUD-PRO", name: "Klinik Uygulayıcı Profili", big: showBadgeNow ? (document.body.dataset.ownerNo || "22395057") : "KLİNİK", sub: showBadgeNow ? (document.body.dataset.ownerName || "Ody. Öğr. Sude CENĞİZ") : "Klinik Uygulayıcı" },
 "/ayarlar":     { code: "SUD-SET", name: "Merkezi Site & Cihaz Ayarları", big: (document.documentElement.getAttribute("data-theme") || "PANEL").toUpperCase(), sub: calOk ? "Kalibreli" : "Yerel Mod" },
 "/kalibrasyon": { code: "SUD-CAL", name: "Kablosuz Kalibrasyon Merkezi", big: calOk ? "KALİBRELİ" : "REFERANS", sub: "SPL · SLM · AC40" },
 "/frekanslar":  { code: "SUD-FRQ", name: "11 Frekans Ofset Matrisi", big: "125–8000 Hz", sub: "Sağ / Sol RETSPL" },
@@ -1590,6 +1647,7 @@ const pNow = curPath();
 if (pNow === "/" || pNow === "/vitrin") {
 document.documentElement.setAttribute("data-sud-home", "1");
 }
+document.documentElement.setAttribute("data-show-profile-badge", isProfileBadgeShown() ? "1" : "0");
 isKonsol = pNow === "/konsol" || pNow === "/konsol/tumu" || document.body?.dataset?.sudConsolePage === "1";
 document.documentElement.setAttribute("data-sud-lcd", "1");
 const curTheme = document.documentElement.getAttribute("data-theme") || "panel";
@@ -1633,6 +1691,15 @@ ${backHtml}
 </div>
 <span class="sud-v3-mbreak" aria-hidden="true"></span>
 <div class="sud-v3-right">
+<select class="sud-v3-role-sel" id="sudLcdRoleSel" data-no-translate="1" aria-label="Kullanıcı Rolü ve Arayüz Modu">
+${UI_ROLES.map((r) => `<option value="${r.id}">${r.label}</option>`).join("")}
+</select>
+<div class="sud-v3-theme-seg" id="sudLcdThemeSeg" role="group" aria-label="Tema Seçimi">
+<button type="button" class="sud-v3-theme-btn" data-lcd-th="light">Aydınlık</button>
+<button type="button" class="sud-v3-theme-btn" data-lcd-th="dark">Karanlık</button>
+<button type="button" class="sud-v3-theme-btn" data-lcd-th="pediatric">Pediatrik</button>
+</div>
+<button type="button" class="sud-v3-pill sud-v3-reading-btn" id="sudLcdReadingBtn" data-sud-reading-toggle="1" data-no-translate="1" aria-pressed="false" title="Fihrist / Okuma Modu">${BOOK_SVG}<span>Fihrist</span></button>
 ${splHtml}
 <a class="sud-v3-pill is-cal-wn" id="sudLcdCalTag" href="/kalibrasyon" aria-label="Kalibrasyon Durumu"><span class="sud-v3-dot"></span><span class="sud-v3-cal-txt">Referans</span></a>
 <button type="button" class="sud-v3-pill is-icon-only" id="sudLcdSpeakBtn" data-no-translate="1" aria-label="Sesli Rehber Aç veya Sustur">${SPEAKER_OFF_SVG}</button>
@@ -1683,8 +1750,8 @@ ${menuHtml}
 const rail = document.createElement("div");
 rail.id = "sudBottomRail";
 rail.innerHTML = `
-<span>SUDELOJİ · BAŞKENT ÜNİVERSİTESİ ODYOLOJİ · EĞİTİM &amp; REHABİLİTASYON SİMÜLATÖRÜ</span>
-<span>Ümit CENGİZ &amp; Ody. Öğr. Sude CENĞİZ · © 2026</span>
+<span>SUDELOJİ · KLİNİK ODYOLOJİ &amp; REHABİLİTASYON PLATFORMU</span>
+<span data-sud-privacy-person="1">BAŞKENT ÜNİVERSİTESİ ODYOLOJİ · Ümit CENGİZ &amp; Ody. Öğr. Sude CENĞİZ · © 2026</span>
 `;
 const toast = document.createElement("div");
 toast.id = "sudSwipeToast";
@@ -1790,33 +1857,36 @@ openPageInfoModal();
 function refreshOwnerAndAuthState() {
 const ownerEl = document.getElementById("sudLcdOwnerTag");
 const authBtn = document.getElementById("sudLcdAuthBtn");
+const showBadge = isProfileBadgeShown();
+document.documentElement.setAttribute("data-show-profile-badge", showBadge ? "1" : "0");
 const loggedOut = (() => { try { return localStorage.getItem(LOGOUT_PREF_KEY) === "1"; } catch { return false; } })();
 const applyDisplay = (instName, personName, hasActiveSession) => {
 const isLogged = !loggedOut && Boolean(hasActiveSession || instName || personName);
 const label = instName || personName || "";
 if (ownerEl) {
-if (isLogged && label) {
+if (showBadge && isLogged && label) {
 ownerEl.hidden = false;
 ownerEl.textContent = label;
 ownerEl.title = instName ? `Kurumsal Lisans: ${instName}` : `Oturum Sahibi: ${personName}`;
 } else {
-ownerEl.hidden = true;
-ownerEl.textContent = "";
+ownerEl.hidden = false;
+ownerEl.textContent = "Klinik Uygulayıcı";
+ownerEl.title = "Standart Klinik Uygulayıcı";
 }
 }
 if (authBtn) {
 authBtn.classList.toggle("is-auth-on", isLogged);
 authBtn.classList.toggle("is-selected", isLogged);
-authBtn.setAttribute("aria-label", isLogged ? `Oturum Açık (${label || "Aktif"}) — Çıkış` : "Oturum Kapalı — Giriş");
+authBtn.setAttribute("aria-label", isLogged ? "Oturum Açık — Çıkış" : "Oturum Kapalı — Giriş");
 authBtn.removeAttribute("title");
 }
 };
 const bodyOwner = (
 document.getElementById("audiologistName")?.value ||
 document.getElementById("hdrAudiologist")?.textContent ||
-document.body?.dataset?.ownerName ||
+(showBadge ? document.body?.dataset?.ownerName : "") ||
 localStorage.getItem("sudeloji_user_name") ||
-"Ody. Öğr. Sude CENĞİZ"
+(showBadge ? "Ody. Öğr. Sude CENĞİZ" : "Klinik Uygulayıcı")
 ).trim();
 applyDisplay("", bodyOwner, Boolean(bodyOwner));
 fetch("/api/license/status")
@@ -1892,6 +1962,59 @@ document.addEventListener("keydown", unlockPending, true);
 deck.querySelectorAll("[data-deck-th]").forEach((b) => {
 b.addEventListener("click", () => applyThemeAll(b.dataset.deckTh));
 });
+lcd.querySelectorAll(".sud-v3-theme-btn[data-lcd-th]").forEach((b) => {
+b.addEventListener("click", (e) => {
+e.stopPropagation();
+applyThemeAll(b.dataset.lcdTh);
+});
+});
+syncThemeSegUI(curTheme);
+const savedReading = (() => { try { return localStorage.getItem(READING_KEY) === "1"; } catch { return false; } })();
+syncReadingModeUI(savedReading);
+lcd.querySelector("#sudLcdReadingBtn")?.addEventListener("click", (e) => {
+e.stopPropagation();
+toggleReadingModeAll();
+});
+global.addEventListener("sudeloji:reading-mode-changed", (ev) => {
+syncReadingModeUI(!!(ev && ev.detail && ev.detail.enabled));
+});
+const roleSel = lcd.querySelector("#sudLcdRoleSel");
+if (roleSel) {
+roleSel.value = getStoredUiRole();
+roleSel.addEventListener("change", () => {
+const nextRole = roleSel.value;
+if (global.SudEdgeShell && typeof global.SudEdgeShell.applyUiRoleMode === "function") {
+global.SudEdgeShell.applyUiRoleMode(nextRole, { applyPreset: true });
+} else {
+const fbMap = {
+klasik:    { id: "klasik",    theme: "panel",     view: "kartlar",  focus: "0", k1Mode: "card" },
+klinisyen: { id: "klinisyen", theme: "light",     view: "fihrist",  focus: "1", k1Mode: "clinician" },
+pediatri:  { id: "pediatri",  theme: "pediatric", view: "fihrist",  focus: "1", k1Mode: "card" },
+muhendis:  { id: "muhendis",  theme: "dark",      view: "split3d",  focus: "0", k1Mode: "clinician" },
+ogrenci:   { id: "ogrenci",   theme: "academy",   view: "akademi",  focus: "1", k1Mode: "card" },
+};
+const pr = fbMap[nextRole] || fbMap.klinisyen;
+try {
+localStorage.setItem("sudeloji_ui_role_mode", pr.id);
+localStorage.setItem("sudeloji_view_mode", pr.view);
+localStorage.setItem("sudeloji_focus_mode", pr.focus);
+localStorage.setItem("sudeloji_k1_view_mode_v1", pr.k1Mode);
+} catch {}
+document.documentElement.setAttribute("data-ui-role", pr.id);
+applyThemeAll(pr.theme);
+try { global.dispatchEvent(new CustomEvent("sudeloji:role-mode-changed", { detail: { mode: pr.id, preset: pr, applyPreset: true } })); } catch {}
+}
+});
+global.addEventListener("sudeloji:role-mode-changed", (e) => {
+const m = e?.detail?.mode || getStoredUiRole();
+if (roleSel.value !== m) roleSel.value = m;
+syncThemeSegUI();
+});
+global.addEventListener("sudeloji:theme-changed", (e) => {
+syncThemeSegUI(e?.detail?.theme);
+});
+}
+global.addEventListener("sudeloji:profile-badge-changed", refreshOwnerAndAuthState);
 document.getElementById("sudDeckFsBtn")?.addEventListener("click", () => { toggleFullscreen(); setDeckOpen(false); });
 document.getElementById("sudDeckUserBtn")?.addEventListener("click", () => { setDeckOpen(false); toggleSideDrawer("left", true); });
 document.getElementById("sudDeckPdfBtn")?.addEventListener("click", () => {

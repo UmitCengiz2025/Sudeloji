@@ -10,7 +10,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <title>Ody. Öğr. Sude CENĞİZ — Başkent Üniversitesi Odyoloji Profili</title>
   <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
-  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v83" />
+  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v116" />
   <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v82" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -154,7 +154,7 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
     }
   </style>
-  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v115" />
+  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v117" />
 </head>
 <body data-owner-name="Ody. Öğr. Sude CENĞİZ"
       data-owner-no="22395057"
@@ -290,8 +290,20 @@
         </div>
       </section>
 
+      <article class="info-card flat-surface" style="margin-top:12px;">
+        <h2>Görünürlük ve Gizlilik Tercihi</h2>
+        <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;">
+          <span>
+            <strong style="display:block;font-size:13px;">Kişisel &amp; Akademik Kimlik Rozetini Vitrinde Göster</strong>
+            <small style="display:block;color:var(--muted);font-size:12px;">Ticari/kurumsal açılışta ad, numara, portre ve üniversite alt bandı varsayılan olarak gizlenir. Yalnızca siz açarsanız görünür.</small>
+          </span>
+          <input type="checkbox" id="profilShowBadgeChk"  />
+        </label>
+        <div id="profilPrivacyMsg" style="font-size:11.5px;color:var(--muted);margin-top:6px;"></div>
+      </article>
+
       <footer class="flat-footer">
-        <span>SUDELOJİ · BAŞKENT ÜNIVERSITESI · Ody. Öğr. Sude CENĞİZ</span>
+        <span data-sud-privacy-person="1">SUDELOJİ · BAŞKENT ÜNIVERSITESI · Ody. Öğr. Sude CENĞİZ</span>
         <span>Üretici: Ümit CENGİZ &amp; Gemini NEON · © Tüm Hakları Saklıdır</span>
       </footer>
     </main>
@@ -301,10 +313,40 @@
     <img id="lightboxImg" src="" alt="Tam Boyut Portre" />
   </div>
 
-  <script src="/static/js/core/sud_edge_shell.js?v=v115"></script>
+  <script src="/static/js/core/sud_edge_shell.js?v=v116"></script>
   <script>
     (function () {
       "use strict";
+      const chk = document.getElementById("profilShowBadgeChk");
+      const msg = document.getElementById("profilPrivacyMsg");
+      if (chk) {
+        try {
+          const cur = localStorage.getItem("sudeloji_show_profile_badge");
+          if (cur === "1" || cur === "true") chk.checked = true;
+          else if (cur === "0" || cur === "false") chk.checked = false;
+        } catch {}
+        const syncMsg = () => {
+          if (msg) msg.textContent = chk.checked ? "Durum: Ana sayfada ve üst çubukta rozet görünür." : "Durum: Ticari gizlilik aktif (rozet gizli).";
+        };
+        syncMsg();
+        chk.addEventListener("change", async () => {
+          const on = Boolean(chk.checked);
+          if (window.SudEdgeShell && typeof window.SudEdgeShell.setProfileBadgeVisible === "function") {
+            window.SudEdgeShell.setProfileBadgeVisible(on);
+          } else {
+            document.documentElement.setAttribute("data-show-profile-badge", on ? "1" : "0");
+            try { localStorage.setItem("sudeloji_show_profile_badge", on ? "1" : "0"); } catch {}
+          }
+          syncMsg();
+          try {
+            await fetch("/api/settings/profile", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ show_profile_badge: on }),
+            });
+          } catch {}
+        });
+      }
       const lb = document.getElementById("lightboxModal");
       const lbImg = document.getElementById("lightboxImg");
       const pImg = document.getElementById("portraitImg");
@@ -321,6 +363,6 @@
   <script src="/static/js/core/sud_tactile_fx.js?v=v81"></script>
   <script src="/static/js/core/sud_subpage_chassis.js?v=v84"></script>
   <script src="/static/js/core/sud_i18n_online.js?v=v115"></script>
-  <script src="/static/js/core/sud_command_lcd.js?v=v115"></script>
+  <script src="/static/js/core/sud_command_lcd.js?v=v116"></script>
 </body>
 </html>
