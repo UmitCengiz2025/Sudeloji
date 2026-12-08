@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ölçüm Kayıt, Lokal Adres &amp; Google Drive · Sudeloji</title>
+  <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css">
+  <link rel="stylesheet" href="/static/css/nx_glass_select.css">
+  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css">
+  <style>.nx-a5-wrap{padding:10px 16px 18px;} .nx-a5-bar{margin-bottom:10px;padding:6px 0 8px;} .nx-a5-sec{padding:12px 16px;} .nx-a5-sec-head{padding-bottom:8px;margin-bottom:8px;} .nx-a5-footer{margin-top:8px;padding-top:6px;}</style>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="/static/js/core/sud_static_api_shim.js"></script>
+  <script src="/static/js/nx_tema_tekil.js"></script>
+  <script src="/static/js/nx_glass_select.js"></script>
+  <script src="/static/js/nx_olcum_kayit.js"></script>
+  <script src="/static/js/nx_ust_bar.js" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Sudeloji Logo">
+        <div class="nx-a5-title-group">
+          <span class="nx-a5-brand">Ölçüm Kayıt, Lokal Adres &amp; Google Drive</span>
+          <span class="nx-a5-subtitle">Tarayıcı, lokal sunucu/klasör ve Google Drive yedekleme tercihleri</span>
+        </div>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+        <a class="nx-a5-nav-link" href="/ayarlar/index.html">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          <span>Geri</span>
+        </a>
+        <a class="nx-a5-nav-link" href="https://nextr.tr">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>Ana Sayfa</span>
+        </a>
+      </nav>
+    </header>
+
+    <section class="nx-a5-sec" aria-labelledby="kayit-ayar-h1">
+      <div class="nx-a5-sec-head">
+        <h1 id="kayit-ayar-h1">Kayıt Hedefleri &amp; Yedekleme Ayarları</h1>
+        <span class="nx-a5-badge" id="ayarKayitSayi">0 Ölçüm</span>
+      </div>
+
+      <div class="nx-a5-form-grid" style="margin-bottom:8px;">
+        <div class="nx-a5-field">
+          <label class="nx-a5-label" for="inpAktifVaka">Varsayılan Aktif Vaka Kodu</label>
+          <input type="text" id="inpAktifVaka" class="nx-a5-input" placeholder="VK-2026-001">
+        </div>
+        <div class="nx-a5-field" style="justify-content:flex-end;">
+          <div class="nx-a5-actions" style="margin-bottom:0;">
+            <a href="/cihaz/kayitlar/index.html" class="nx-a5-btn" style="text-decoration:none;">Kayıtlı Ölçümler</a>
+            <button type="button" class="nx-a5-btn" id="btnAyarJson">JSON İndir</button>
+            <button type="button" class="nx-a5-btn" id="btnAyarCsv">CSV İndir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="nx-tick-row" style="margin-bottom:8px;">
+        <label class="nx-tick-label" for="chkLokalAktif">
+          <input type="checkbox" id="chkLokalAktif">
+          <span><strong>Lokal Kayıt Adresi Aktif</strong> — Ölçüm kaydedilirken aşağıdaki yerel sunucu adresine POST gönder</span>
+        </label>
+      </div>
+      <div class="nx-a5-form-grid" style="margin-bottom:8px;">
+        <div class="nx-a5-field">
+          <label class="nx-a5-label" for="inpLokalUrl">Lokal Kayıt HTTP Adresi</label>
+          <input type="url" id="inpLokalUrl" class="nx-a5-input" placeholder="http://127.0.0.1:5055/api/trials">
+        </div>
+        <div class="nx-a5-field" style="justify-content:flex-end;">
+          <div class="nx-a5-actions" style="margin-bottom:0;">
+            <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnAyarKaydet">Ayarları Kaydet</button>
+            <button type="button" class="nx-a5-btn" id="btnLokalTest">Bağlantı Testi</button>
+            <button type="button" class="nx-a5-btn" id="btnKlasorSec">Yerel Klasör Seç</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="nx-tick-row" style="margin-bottom:8px;">
+        <label class="nx-tick-label" for="chkDriveAktif">
+          <input type="checkbox" id="chkDriveAktif">
+          <span><strong>Google Drive Yedekleme Aktif</strong> — Kendi Google Drive hesabınıza ölçüm arşivi yazma/okuma izni</span>
+        </label>
+      </div>
+      <div class="nx-a5-form-grid" style="margin-bottom:8px;">
+        <div class="nx-a5-field">
+          <label class="nx-a5-label" for="inpDriveClientId">Google OAuth Client ID (İsteğe Bağlı)</label>
+          <input type="text" id="inpDriveClientId" class="nx-a5-input" placeholder="...apps.googleusercontent.com">
+        </div>
+        <div class="nx-a5-field">
+          <label class="nx-a5-label" for="inpDriveDosya">Drive Yedek Dosya Adı</label>
+          <input type="text" id="inpDriveDosya" class="nx-a5-input" placeholder="sudeloji_olcum_yedek.json">
+        </div>
+      </div>
+      <div class="nx-a5-actions" style="margin-bottom:8px;">
+        <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnDriveYaz">Google Drive'a Kaydet</button>
+        <button type="button" class="nx-a5-btn" id="btnDriveOku">Google Drive'dan Oku</button>
+      </div>
+
+      <div class="nx-a5-result" id="ayarDurumMesaj">Tarayıcı belleği aktif. Lokal adres veya Google Drive bağlantısını yukarıdan etkinleştirebilirsiniz.</div>
+
+      <div class="nx-a5-footer">
+        <span>Sudeloji · Kayıt &amp; Yedekleme Ayarları</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function formYukle() {
+      var a = window.NexTROlcumKayit.ayarlariOku();
+      document.getElementById("inpAktifVaka").value = a.aktifVaka || "VK-2026-001";
+      document.getElementById("chkLokalAktif").checked = !!a.lokalAktif;
+      document.getElementById("inpLokalUrl").value = a.lokalUrl || "http://127.0.0.1:5055/api/trials";
+      document.getElementById("chkDriveAktif").checked = !!a.driveAktif;
+      document.getElementById("inpDriveClientId").value = a.driveClientId || "";
+      document.getElementById("inpDriveDosya").value = a.driveDosyaAd || "sudeloji_olcum_yedek.json";
+      document.getElementById("ayarKayitSayi").textContent = window.NexTROlcumKayit.listele().length + " Ölçüm";
+    }
+
+    function formKaydet(sessiz) {
+      var g = window.NexTROlcumKayit.ayarlariKaydet({
+        aktifVaka: document.getElementById("inpAktifVaka").value.trim() || "VK-2026-001",
+        lokalAktif: document.getElementById("chkLokalAktif").checked,
+        lokalUrl: document.getElementById("inpLokalUrl").value.trim() || "http://127.0.0.1:5055/api/trials",
+        driveAktif: document.getElementById("chkDriveAktif").checked,
+        driveClientId: document.getElementById("inpDriveClientId").value.trim(),
+        driveDosyaAd: document.getElementById("inpDriveDosya").value.trim() || "sudeloji_olcum_yedek.json"
+      });
+      if (!sessiz) {
+        document.getElementById("ayarDurumMesaj").textContent = "Ayarlar kaydedildi. Aktif vaka: " + g.aktifVaka + (g.lokalAktif ? " · Lokal: Açık" : "") + (g.driveAktif ? " · Drive: Açık" : "");
+      }
+      return g;
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      formYukle();
+      document.getElementById("btnAyarKaydet").addEventListener("click", function () { formKaydet(false); });
+      document.getElementById("chkLokalAktif").addEventListener("change", function () { formKaydet(false); });
+      document.getElementById("chkDriveAktif").addEventListener("change", function () { formKaydet(false); });
+      document.getElementById("btnAyarJson").addEventListener("click", function () { window.NexTROlcumKayit.disaAktarJSON(); });
+      document.getElementById("btnAyarCsv").addEventListener("click", function () { window.NexTROlcumKayit.disaAktarCSV(); });
+
+      document.getElementById("btnLokalTest").addEventListener("click", function () {
+        var a = formKaydet(true);
+        var d = document.getElementById("ayarDurumMesaj");
+        d.textContent = "Lokal adres test ediliyor (" + a.lokalUrl + ")...";
+        fetch(a.lokalUrl, { method: "OPTIONS" }).then(function (r) {
+          d.textContent = "Lokal sunucu yanıt verdi (HTTP " + r.status + ").";
+        }).catch(function () {
+          d.textContent = "Lokal sunucuya erişilemedi; ölçümler tarayıcı belleğine yazılmaya devam eder.";
+        });
+      });
+
+      document.getElementById("btnKlasorSec").addEventListener("click", function () {
+        var d = document.getElementById("ayarDurumMesaj");
+        window.NexTROlcumKayit.yerelKlasorSec().then(function (ad) {
+          d.textContent = "Yerel kayıt klasörü seçildi: " + ad + ". Ölçümler bu klasöre JSON olarak yazılacaktır.";
+        }).catch(function (err) {
+          d.textContent = err && err.message ? err.message : "Klasör seçilemedi.";
+        });
+      });
+
+      document.getElementById("btnDriveYaz").addEventListener("click", function () {
+        formKaydet(true);
+        var d = document.getElementById("ayarDurumMesaj");
+        d.textContent = "Google Drive bağlantısı başlatılıyor...";
+        window.NexTROlcumKayit.driveKaydet(false).then(function (r) {
+          d.textContent = "Google Drive yedeği tamamlandı: " + r.dosyaAdi + " (" + r.toplam + " kayıt" + (r.hesap ? " · " + r.hesap : "") + ").";
+        }).catch(function (err) {
+          d.textContent = err && err.message ? err.message : "Google Drive kaydı tamamlanamadı.";
+        });
+      });
+
+      document.getElementById("btnDriveOku").addEventListener("click", function () {
+        formKaydet(true);
+        var d = document.getElementById("ayarDurumMesaj");
+        d.textContent = "Google Drive yedeği okunuyor...";
+        window.NexTROlcumKayit.driveOku().then(function (r) {
+          formYukle();
+          d.textContent = "Google Drive'dan okundu: " + r.eklenen + " yeni kayıt eklendi (Toplam: " + r.toplam + ").";
+        }).catch(function (err) {
+          d.textContent = err && err.message ? err.message : "Google Drive okuması tamamlanamadı.";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
