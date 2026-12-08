@@ -90,6 +90,11 @@
     .sud-btn[disabled] { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
   </style>
   <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v115" />
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css">
+  <link rel="stylesheet" href="/static/css/nx_glass_select.css">
+  <style>html,body{background:var(--nx-bg)!important;color:var(--nx-text)!important;}.hub-main,.esl-main,.sud-dev-chassis,.sud-vitrin-main,main{max-width:820px!important;margin-left:auto!important;margin-right:auto!important;}#themeSeg,#sudThemeToggle,.sud-theme-seg,[data-theme-opt]{display:none!important;}</style>
+  <script src="/static/js/nx_tema_tekil.js"></script>
+  <script src="/static/js/nx_glass_select.js" defer></script>
 </head>
 <body data-owner-name="Ody. Öğr. Sude CENĞİZ"
       data-owner-no="22395057"
@@ -193,13 +198,8 @@
         <h2>Kayıtlı Vaka Listesi (Yalnız Yerel SQLite · KVKK) <span class="status-pill ok" id="vkCountPill">Yükleniyor...</span></h2>
         <div class="vk-list-toolbar">
           <input id="vkSearchInp" class="f-input" style="flex:1 1 200px;" placeholder="Vaka kodu, isim, cihaz, akademi veya kişi ara..." />
-          <select id="vkRoleFilter" class="f-select" style="width:auto;min-width:140px;">
-            <option value="all">Tüm Roller</option>
-            <option value="student">🎓 Öğrenciye Göre</option>
-            <option value="academic">🏛 Akademisyene Göre</option>
-            <option value="clinician">🩺 Klinik / Odyolog</option>
-          </select>
-          <select id="vkOwnerFilter" class="f-select" style="width:auto;min-width:165px;display:none;"></select>
+          <div class="nx-glass-select" id="vkRoleFilter" style="width:auto;min-width:140px;" data-value="all"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Tüm Roller</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="all" data-selected="1">Tüm Roller</button><button type="button" class="nx-gs-opt" role="option" data-value="student">🎓 Öğrenciye Göre</button><button type="button" class="nx-gs-opt" role="option" data-value="academic">🏛 Akademisyene Göre</button><button type="button" class="nx-gs-opt" role="option" data-value="clinician">🩺 Klinik / Odyolog</button></div></div>
+          <div class="nx-glass-select" id="vkOwnerFilter" style="width:auto;min-width:165px;display:none;" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div>
           <div class="btn-wrap">
             <a class="sud-btn is-teal" href="/vakalar/kayit">➕ Yeni Vaka / Fotoğraf Ekle</a>
             <a class="sud-btn" href="/akademi/eslestirme">🔗 Eşleştirme &amp; Gruplar</a>
@@ -222,13 +222,7 @@
           <div class="vk-row-2">
             <div class="f-row">
               <label for="vkDevice">İşitme Cihazı / Profil</label>
-              <select id="vkDevice" class="f-select">
-                <option value="normal">Normal İşitme / Tarama</option>
-                <option value="isitmecihazi">İşitme Cihazı (BTE/RIC)</option>
-                <option value="koklear_implant">Koklear İmplant (CI)</option>
-                <option value="bimodal">Bimodal (CI + İşitme Cihazı)</option>
-                <option value="diger">Diğer / Gözlem</option>
-              </select>
+              <div class="nx-glass-select" id="vkDevice" data-value="normal"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Normal İşitme / Tarama</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="normal" data-selected="1">Normal İşitme / Tarama</button><button type="button" class="nx-gs-opt" role="option" data-value="isitmecihazi">İşitme Cihazı (BTE/RIC)</button><button type="button" class="nx-gs-opt" role="option" data-value="koklear_implant">Koklear İmplant (CI)</button><button type="button" class="nx-gs-opt" role="option" data-value="bimodal">Bimodal (CI + İşitme Cihazı)</button><button type="button" class="nx-gs-opt" role="option" data-value="diger">Diğer / Gözlem</button></div></div>
             </div>
             <div class="f-row"><label for="vkFullName">Danışan Adı Soyadı (Yalnız Yerel)</label><input id="vkFullName" class="f-input" placeholder="KVKK: sunucuya gönderilmez" /></div>
           </div>
@@ -248,14 +242,14 @@
             <input id="vkSupOk" type="checkbox" /> <span>2. Üst Onay Verildi</span>
           </label>
           <div class="vk-row-2">
-            <div class="f-row"><label for="vkOrgId">Akademi / Klinik Eşleştirmesi</label><select id="vkOrgId" class="f-select"></select></div>
-            <div class="f-row"><label for="vkGroupId">Çalışma / Staj Grubu</label><select id="vkGroupId" class="f-select"></select></div>
+            <div class="f-row"><label for="vkOrgId">Akademi / Klinik Eşleştirmesi</label><div class="nx-glass-select" id="vkOrgId" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div></div>
+            <div class="f-row"><label for="vkGroupId">Çalışma / Staj Grubu</label><div class="nx-glass-select" id="vkGroupId" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div></div>
           </div>
           <div class="vk-row-2">
-            <div class="f-row"><label for="vkStudentId">Takip Eden Öğrenci</label><select id="vkStudentId" class="f-select"></select></div>
-            <div class="f-row"><label for="vkAcademicId">Danışman Akademisyen</label><select id="vkAcademicId" class="f-select"></select></div>
+            <div class="f-row"><label for="vkStudentId">Takip Eden Öğrenci</label><div class="nx-glass-select" id="vkStudentId" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div></div>
+            <div class="f-row"><label for="vkAcademicId">Danışman Akademisyen</label><div class="nx-glass-select" id="vkAcademicId" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div></div>
           </div>
-          <div class="f-row"><label for="vkClinicianId">Sorumlu Klinik Odyolog</label><select id="vkClinicianId" class="f-select"></select></div>
+          <div class="f-row"><label for="vkClinicianId">Sorumlu Klinik Odyolog</label><div class="nx-glass-select" id="vkClinicianId" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div></div>
           <div class="f-row"><label for="vkNotes">Klinik &amp; Rehabilitasyon Notu</label><textarea id="vkNotes" class="f-area" placeholder="Anamnez özeti, cihaz takvim notu..."></textarea></div>
           <div class="btn-wrap">
             <button type="button" class="sud-btn is-teal" id="vkSaveBtn">💾 Vaka Bilgilerini Kaydet</button>
@@ -298,7 +292,7 @@
           <div class="f-row">
             <label for="vkVoiceCaseSel">Hedef Vaka</label>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <select id="vkVoiceCaseSel" class="f-select" style="flex:1 1 200px;"></select>
+              <div class="nx-glass-select" id="vkVoiceCaseSel" style="flex:1 1 200px;" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div>
               <a class="sud-btn" href="/vakalar/kayit">+ Yeni Vaka</a>
             </div>
           </div>
@@ -311,11 +305,7 @@
           <div class="vk-row-2">
             <div class="f-row">
               <label for="vkRecBy">Kaydı Alan / Gözlemci</label>
-              <select id="vkRecBy" class="f-select">
-                <option value="odyolog">Odyolog / Klinik Seans</option>
-                <option value="ebeveyn">Ebeveyn Ev Gözlemi</option>
-                <option value="stajyer">Odyoloji Stajyeri</option>
-              </select>
+              <div class="nx-glass-select" id="vkRecBy" data-value="odyolog"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Odyolog / Klinik Seans</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="odyolog" data-selected="1">Odyolog / Klinik Seans</button><button type="button" class="nx-gs-opt" role="option" data-value="ebeveyn">Ebeveyn Ev Gözlemi</button><button type="button" class="nx-gs-opt" role="option" data-value="stajyer">Odyoloji Stajyeri</button></div></div>
             </div>
             <div class="f-row">
               <label for="vkMilestone">Gelişim Aşaması / Etiket</label>

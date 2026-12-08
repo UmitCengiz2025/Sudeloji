@@ -90,6 +90,11 @@
     .esl-tbl th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
   </style>
   <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v115" />
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css">
+  <link rel="stylesheet" href="/static/css/nx_glass_select.css">
+  <style>html,body{background:var(--nx-bg)!important;color:var(--nx-text)!important;}.hub-main,.esl-main,.sud-dev-chassis,.sud-vitrin-main,main{max-width:820px!important;margin-left:auto!important;margin-right:auto!important;}#themeSeg,#sudThemeToggle,.sud-theme-seg,[data-theme-opt]{display:none!important;}</style>
+  <script src="/static/js/nx_tema_tekil.js"></script>
+  <script src="/static/js/nx_glass_select.js" defer></script>
 </head>
 <body data-owner-name="Ody. Öğr. Sude CENĞİZ"
       data-owner-no="22395057"
@@ -197,10 +202,7 @@
           <div class="esl-row-2">
             <div class="f-row">
               <label for="orgType">Birim Türü</label>
-              <select id="orgType" class="f-select">
-                <option value="akademi">🏛 Akademi / Üniversite</option>
-                <option value="klinik">🩺 Klinik / İşitme Merkezi</option>
-              </select>
+              <div class="nx-glass-select" id="orgType" data-value="akademi"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">🏛 Akademi / Üniversite</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="akademi" data-selected="1">🏛 Akademi / Üniversite</button><button type="button" class="nx-gs-opt" role="option" data-value="klinik">🩺 Klinik / İşitme Merkezi</button></div></div>
             </div>
             <div class="f-row">
               <label for="orgName">Kurum / Üniversite Adı *</label>
@@ -245,11 +247,7 @@
           <div class="esl-row-2">
             <div class="f-row">
               <label for="pplRole">Rol *</label>
-              <select id="pplRole" class="f-select">
-                <option value="student">🎓 Odyoloji Öğrencisi</option>
-                <option value="academic">🏛 Akademisyen / Öğretim Üyesi</option>
-                <option value="clinician">🩺 Klinik Odyolog / Uzman</option>
-              </select>
+              <div class="nx-glass-select" id="pplRole" data-value="student"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">🎓 Odyoloji Öğrencisi</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="student" data-selected="1">🎓 Odyoloji Öğrencisi</button><button type="button" class="nx-gs-opt" role="option" data-value="academic">🏛 Akademisyen / Öğretim Üyesi</button><button type="button" class="nx-gs-opt" role="option" data-value="clinician">🩺 Klinik Odyolog / Uzman</button></div></div>
             </div>
             <div class="f-row">
               <label for="pplName">Ad Soyad *</label>
@@ -273,23 +271,18 @@
           <div class="esl-row-2">
             <div class="f-row">
               <label for="pplOrg">Bağlı Akademi / Klinik</label>
-              <select id="pplOrg" class="f-select"></select>
+              <div class="nx-glass-select" id="pplOrg" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div>
             </div>
             <div class="f-row" id="pplAdvisorWrap">
               <label for="pplAdvisor">Danışman Akademisyen (Öğrenci için)</label>
-              <select id="pplAdvisor" class="f-select"></select>
+              <div class="nx-glass-select" id="pplAdvisor" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div>
             </div>
           </div>
           <div class="btn-wrap">
             <input id="pplEditId" type="hidden" />
             <button type="button" class="sud-btn is-teal" id="pplSaveBtn">💾 Kişiyi Kaydet</button>
             <button type="button" class="sud-btn" id="pplClearBtn">Temizle</button>
-            <select id="pplFilterRole" class="f-select" style="width:auto;min-width:150px;">
-              <option value="">Tüm Roller</option>
-              <option value="student">Yalnız Öğrenciler</option>
-              <option value="academic">Yalnız Akademisyenler</option>
-              <option value="clinician">Yalnız Klinik Odyologlar</option>
-            </select>
+            <div class="nx-glass-select" id="pplFilterRole" style="width:auto;min-width:150px;" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Tüm Roller</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Tüm Roller</button><button type="button" class="nx-gs-opt" role="option" data-value="student">Yalnız Öğrenciler</button><button type="button" class="nx-gs-opt" role="option" data-value="academic">Yalnız Akademisyenler</button><button type="button" class="nx-gs-opt" role="option" data-value="clinician">Yalnız Klinik Odyologlar</button></div></div>
           </div>
           <div id="pplListBody" class="esl-list"></div>
         </article>
@@ -306,22 +299,17 @@
             </div>
             <div class="f-row">
               <label for="grpType">Grup Türü</label>
-              <select id="grpType" class="f-select">
-                <option value="staj">Klinik Staj Grubu</option>
-                <option value="klinik">Klinik Vaka Ekibi</option>
-                <option value="ders">Akademik Ders Grubu</option>
-                <option value="arastirma">Araştırma / Tez Ekibi</option>
-              </select>
+              <div class="nx-glass-select" id="grpType" data-value="staj"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Klinik Staj Grubu</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="staj" data-selected="1">Klinik Staj Grubu</button><button type="button" class="nx-gs-opt" role="option" data-value="klinik">Klinik Vaka Ekibi</button><button type="button" class="nx-gs-opt" role="option" data-value="ders">Akademik Ders Grubu</button><button type="button" class="nx-gs-opt" role="option" data-value="arastirma">Araştırma / Tez Ekibi</button></div></div>
             </div>
           </div>
           <div class="esl-row-3">
             <div class="f-row">
               <label for="grpOrg">Akademi / Klinik</label>
-              <select id="grpOrg" class="f-select"></select>
+              <div class="nx-glass-select" id="grpOrg" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div>
             </div>
             <div class="f-row">
               <label for="grpLead">Sorumlu Akademisyen / Odyolog</label>
-              <select id="grpLead" class="f-select"></select>
+              <div class="nx-glass-select" id="grpLead" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div>
             </div>
             <div class="f-row">
               <label for="grpTerm">Dönem</label>
@@ -341,13 +329,13 @@
           <div class="esl-row-2">
             <div class="f-row">
               <label for="trkAcademicSel">Akademisyen Seçin</label>
-              <select id="trkAcademicSel" class="f-select"></select>
+              <div class="nx-glass-select" id="trkAcademicSel" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div>
             </div>
             <div class="f-row">
               <label for="trkGroupMemberSel">Seçili Gruba Hızlı Üye Ekle</label>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <select id="trkGroupSel" class="f-select" style="flex:1 1 130px;"></select>
-                <select id="trkMemberSel" class="f-select" style="flex:1 1 130px;"></select>
+                <div class="nx-glass-select" id="trkGroupSel" style="flex:1 1 130px;" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div>
+                <div class="nx-glass-select" id="trkMemberSel" style="flex:1 1 130px;" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div>
                 <button type="button" class="sud-btn is-teal" id="trkAddToGrpBtn">+ Gruba Ekle</button>
               </div>
             </div>
@@ -373,40 +361,35 @@
           <div class="esl-row-2">
             <div class="f-row">
               <label for="asgCaseCode">Hedef Vaka Kodu *</label>
-              <select id="asgCaseCode" class="f-select"></select>
+              <div class="nx-glass-select" id="asgCaseCode" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div>
             </div>
             <div class="f-row">
               <label for="asgStatus">Takip Durumu</label>
-              <select id="asgStatus" class="f-select">
-                <option value="aktif">Aktif Takipte</option>
-                <option value="gozlem">Gözlem / Ebeveyn Ev Takibi</option>
-                <option value="tamamlandi">Tamamlandı</option>
-                <option value="arsiv">Arşiv</option>
-              </select>
+              <div class="nx-glass-select" id="asgStatus" data-value="aktif"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Aktif Takipte</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="aktif" data-selected="1">Aktif Takipte</button><button type="button" class="nx-gs-opt" role="option" data-value="gozlem">Gözlem / Ebeveyn Ev Takibi</button><button type="button" class="nx-gs-opt" role="option" data-value="tamamlandi">Tamamlandı</button><button type="button" class="nx-gs-opt" role="option" data-value="arsiv">Arşiv</button></div></div>
             </div>
           </div>
           <div class="esl-row-2">
             <div class="f-row">
               <label for="asgOrg">Akademi / Klinik Kurumu</label>
-              <select id="asgOrg" class="f-select"></select>
+              <div class="nx-glass-select" id="asgOrg" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div>
             </div>
             <div class="f-row">
               <label for="asgGroup">Staj / Klinik Grubu</label>
-              <select id="asgGroup" class="f-select"></select>
+              <div class="nx-glass-select" id="asgGroup" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div>
             </div>
           </div>
           <div class="esl-row-3">
             <div class="f-row">
               <label for="asgStudent">Sorumlu Öğrenci</label>
-              <select id="asgStudent" class="f-select"></select>
+              <div class="nx-glass-select" id="asgStudent" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div>
             </div>
             <div class="f-row">
               <label for="asgAcademic">Danışman Akademisyen</label>
-              <select id="asgAcademic" class="f-select"></select>
+              <div class="nx-glass-select" id="asgAcademic" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div>
             </div>
             <div class="f-row">
               <label for="asgClinician">Klinik / Odyolog</label>
-              <select id="asgClinician" class="f-select"></select>
+              <div class="nx-glass-select" id="asgClinician" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div>
             </div>
           </div>
           <div class="f-row">
@@ -431,11 +414,11 @@
           <div class="esl-row-2">
             <div class="f-row" id="asgOwnerWrap" style="display:none;">
               <label id="asgOwnerLbl" for="asgOwnerSel">İlgili Kişi Seçin</label>
-              <select id="asgOwnerSel" class="f-select"></select>
+              <div class="nx-glass-select" id="asgOwnerSel" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div>
             </div>
             <div class="f-row">
               <label for="asgFilterOrg">Kurum Filtresi</label>
-              <select id="asgFilterOrg" class="f-select"></select>
+              <div class="nx-glass-select" id="asgFilterOrg" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div>
             </div>
           </div>
           <div id="asgListBody" class="esl-list" style="max-height:430px;"></div>

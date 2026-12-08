@@ -178,6 +178,11 @@
     }
   </style>
   <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v115" />
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css">
+  <link rel="stylesheet" href="/static/css/nx_glass_select.css">
+  <style>html,body{background:var(--nx-bg)!important;color:var(--nx-text)!important;}.hub-main,.esl-main,.sud-dev-chassis,.sud-vitrin-main,main{max-width:820px!important;margin-left:auto!important;margin-right:auto!important;}#themeSeg,#sudThemeToggle,.sud-theme-seg,[data-theme-opt]{display:none!important;}</style>
+  <script src="/static/js/nx_tema_tekil.js"></script>
+  <script src="/static/js/nx_glass_select.js" defer></script>
 </head>
 <body data-page-brief="Üniversite Kodu, Mezuniyet &amp; Proforma PDF" data-active-topic="proforma">
   <div class="sud-dev-chassis">
@@ -315,12 +320,7 @@
           <strong style="font-size:13px;color:#fcd34d;">4. 📄 Anında Kurumsal Teklif / Proforma PDF Oluşturucu (A4 Antetli)</strong>
           <div class="lic-inline-4">
             <input id="profInstIn" class="lic-inp" placeholder="Kurum / Üniversite Adı (Örn: Başkent Üniv. SBF)" />
-            <select id="profPlanSel" class="lic-inp">
-              <option value="university">Üniversite Lab (40–50 Koltuk · 95.000 ₺/yıl)</option>
-              <option value="clinic">İşitme Merkezi (5 Koltuk · 19.500 ₺/yıl)</option>
-              <option value="pro">Uzman Pro (1 Koltuk · 7.490 ₺/yıl)</option>
-              <option value="student">Öğrenci (1 Koltuk · 2.490 ₺/yıl)</option>
-            </select>
+            <div class="nx-glass-select lic-inp" id="profPlanSel" data-value="university"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Üniversite Lab (40–50 Koltuk · 95.000 ₺/yıl)</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="university" data-selected="1">Üniversite Lab (40–50 Koltuk · 95.000 ₺/yıl)</button><button type="button" class="nx-gs-opt" role="option" data-value="clinic">İşitme Merkezi (5 Koltuk · 19.500 ₺/yıl)</button><button type="button" class="nx-gs-opt" role="option" data-value="pro">Uzman Pro (1 Koltuk · 7.490 ₺/yıl)</button><button type="button" class="nx-gs-opt" role="option" data-value="student">Öğrenci (1 Koltuk · 2.490 ₺/yıl)</button></div></div>
             <input id="profQtyIn" class="lic-inp" type="number" min="1" max="50" value="1" title="Paket Adedi" />
             <button type="button" id="profGenPdfBtn" class="lic-btn-sm" style="background:#b45309;border-color:#fcd34d;">🖨️ Proforma PDF Aç</button>
           </div>
@@ -354,11 +354,7 @@
         <div style="display:grid;grid-template-columns:1fr 1fr 0.9fr;gap:6px;">
           <input id="ordTcVkn" class="lic-inp" placeholder="Fatura TCKN (11) / VKN (10)" />
           <input id="ordTaxOff" class="lic-inp" placeholder="Vergi Dairesi (Kurumsal)" />
-          <select id="ordDocType" class="lic-inp">
-            <option value="e_arsiv">E-Arşiv Fatura</option>
-            <option value="e_fatura">Ticari E-Fatura</option>
-            <option value="e_smm">E-SMM Makbuzu</option>
-          </select>
+          <div class="nx-glass-select lic-inp" id="ordDocType" data-value="e_arsiv"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">E-Arşiv Fatura</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="e_arsiv" data-selected="1">E-Arşiv Fatura</button><button type="button" class="nx-gs-opt" role="option" data-value="e_fatura">Ticari E-Fatura</button><button type="button" class="nx-gs-opt" role="option" data-value="e_smm">E-SMM Makbuzu</button></div></div>
         </div>
         <label style="display:flex;align-items:flex-start;gap:7px;font-size:10.6px;line-height:1.35;cursor:pointer;">
           <input id="ordKvkk" type="checkbox" style="margin-top:2px;" />
@@ -427,12 +423,7 @@
           <strong style="font-size:12px;color:#fcd34d;display:block;margin-bottom:6px;">4. 📄 Anında Kurumsal Teklif / Proforma PDF Oluşturucu (A4 Antetli)</strong>
           <div class="lic-inline-4">
             <input id="profInstIn" class="lic-inp" placeholder="Kurum / Üniversite Adı (Örn: Başkent Üniv. SBF)" />
-            <select id="profPlanSel" class="lic-inp">
-              <option value="university">Üniversite Lab (40–50 Koltuk · 95.000 ₺/yıl)</option>
-              <option value="clinic">İşitme Merkezi (5 Koltuk · 19.500 ₺/yıl)</option>
-              <option value="pro">Uzman Pro (1 Koltuk · 7.490 ₺/yıl)</option>
-              <option value="student">Öğrenci (1 Koltuk · 2.490 ₺/yıl)</option>
-            </select>
+            <div class="nx-glass-select lic-inp" id="profPlanSel" data-value="university"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Üniversite Lab (40–50 Koltuk · 95.000 ₺/yıl)</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="university" data-selected="1">Üniversite Lab (40–50 Koltuk · 95.000 ₺/yıl)</button><button type="button" class="nx-gs-opt" role="option" data-value="clinic">İşitme Merkezi (5 Koltuk · 19.500 ₺/yıl)</button><button type="button" class="nx-gs-opt" role="option" data-value="pro">Uzman Pro (1 Koltuk · 7.490 ₺/yıl)</button><button type="button" class="nx-gs-opt" role="option" data-value="student">Öğrenci (1 Koltuk · 2.490 ₺/yıl)</button></div></div>
             <input id="profQtyIn" class="lic-inp" type="number" min="1" max="50" value="1" title="Paket Adedi" />
             <button type="button" id="profGenPdfBtn" class="lic-btn-sm" style="background:#b45309;border-color:#fcd34d;">🖨️ Proforma PDF Aç</button>
           </div>
@@ -477,10 +468,7 @@
               <input id="cfgPaytrId" class="lic-inp" placeholder="PayTR Merchant ID" />
               <input id="cfgPaytrKey" class="lic-inp" type="password" placeholder="Merchant Key" />
               <input id="cfgPaytrSalt" class="lic-inp" type="password" placeholder="Merchant Salt" />
-              <select id="cfgPaytrMode" class="lic-inp">
-                <option value="1">Test Modu</option>
-                <option value="0">Canlı Tahsilat</option>
-              </select>
+              <div class="nx-glass-select lic-inp" id="cfgPaytrMode" data-value="1"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Test Modu</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="1" data-selected="1">Test Modu</button><button type="button" class="nx-gs-opt" role="option" data-value="0">Canlı Tahsilat</button></div></div>
             </div>
           </div>
 
@@ -492,14 +480,7 @@
               <input id="cfgIssuerTaxOff" class="lic-inp" placeholder="Vergi Dairesi" />
             </div>
             <div style="display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:6px;">
-              <select id="cfgEinvProv" class="lic-inp">
-                <option value="gib_ubl_local">GİB UBL-TR 1.2 Yerel XML (Ücretsiz)</option>
-                <option value="parasut">Paraşüt E-Fatura / E-Arşiv API</option>
-                <option value="bizimhesap">BizimHesap Entegratör API</option>
-                <option value="logo_isbasi">Logo İşbaşı / eLogo API</option>
-                <option value="foriba">Foriba / Sovos E-Fatura API</option>
-                <option value="custom_rest">Özel REST Webhook Entegratörü</option>
-              </select>
+              <div class="nx-glass-select lic-inp" id="cfgEinvProv" data-value="gib_ubl_local"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">GİB UBL-TR 1.2 Yerel XML (Ücretsiz)</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="gib_ubl_local" data-selected="1">GİB UBL-TR 1.2 Yerel XML (Ücretsiz)</button><button type="button" class="nx-gs-opt" role="option" data-value="parasut">Paraşüt E-Fatura / E-Arşiv API</button><button type="button" class="nx-gs-opt" role="option" data-value="bizimhesap">BizimHesap Entegratör API</button><button type="button" class="nx-gs-opt" role="option" data-value="logo_isbasi">Logo İşbaşı / eLogo API</button><button type="button" class="nx-gs-opt" role="option" data-value="foriba">Foriba / Sovos E-Fatura API</button><button type="button" class="nx-gs-opt" role="option" data-value="custom_rest">Özel REST Webhook Entegratörü</button></div></div>
               <input id="cfgEinvUrl" class="lic-inp" placeholder="Entegratör Webhook / API URL (opsiyonel)" />
               <input id="cfgEinvKey" class="lic-inp" type="password" placeholder="Entegratör Bearer / API Key" />
             </div>
@@ -520,11 +501,7 @@
               <input id="invBuyerIn" class="lic-inp" placeholder="Alıcı Ad Soyad / Kurum *" />
               <input id="invTcVknIn" class="lic-inp" placeholder="TCKN (11) / VKN (10)" />
               <input id="invTaxOffIn" class="lic-inp" placeholder="Vergi Dairesi" />
-              <select id="invDocTypeSel" class="lic-inp">
-                <option value="e_arsiv">E-Arşiv Fatura</option>
-                <option value="e_fatura">Ticari E-Fatura</option>
-                <option value="e_smm">E-SMM Makbuzu</option>
-              </select>
+              <div class="nx-glass-select lic-inp" id="invDocTypeSel" data-value="e_arsiv"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">E-Arşiv Fatura</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="e_arsiv" data-selected="1">E-Arşiv Fatura</button><button type="button" class="nx-gs-opt" role="option" data-value="e_fatura">Ticari E-Fatura</button><button type="button" class="nx-gs-opt" role="option" data-value="e_smm">E-SMM Makbuzu</button></div></div>
             </div>
             <div style="display:grid;grid-template-columns:1.4fr 0.7fr 0.7fr auto;gap:6px;">
               <input id="invDescIn" class="lic-inp" value="Sudeloji Uzman Pro Yıllık Yazılım Lisansı" placeholder="Hizmet / Lisans Açıklaması" />

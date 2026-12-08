@@ -107,6 +107,11 @@
     }
   </style>
   <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v115" />
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css">
+  <link rel="stylesheet" href="/static/css/nx_glass_select.css">
+  <style>html,body{background:var(--nx-bg)!important;color:var(--nx-text)!important;}.hub-main,.esl-main,.sud-dev-chassis,.sud-vitrin-main,main{max-width:820px!important;margin-left:auto!important;margin-right:auto!important;}#themeSeg,#sudThemeToggle,.sud-theme-seg,[data-theme-opt]{display:none!important;}</style>
+  <script src="/static/js/nx_tema_tekil.js"></script>
+  <script src="/static/js/nx_glass_select.js" defer></script>
 </head>
 <body data-owner-name="Ody. Öğr. Sude CENĞİZ"
       data-owner-no="22395057"
@@ -192,13 +197,7 @@
           <div class="panel-head">
             <h2>Canlı Sağ / Sol Kalibrasyon Eğrisi</h2>
             <div class="btn-row">
-              <select id="selTrans" class="f-sel">
-                <option value="custom_pc">Özel PC Kulaklığı</option>
-                <option value="tdh39">Telephonics TDH-39</option>
-                <option value="dd45">RadioEar DD45</option>
-                <option value="er3a">Etymotic ER-3A</option>
-                <option value="hda200">Sennheiser HDA-200</option>
-              </select>
+              <div class="nx-glass-select" id="selTrans" data-value="custom_pc"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Özel PC Kulaklığı</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="custom_pc" data-selected="1">Özel PC Kulaklığı</button><button type="button" class="nx-gs-opt" role="option" data-value="tdh39">Telephonics TDH-39</button><button type="button" class="nx-gs-opt" role="option" data-value="dd45">RadioEar DD45</button><button type="button" class="nx-gs-opt" role="option" data-value="er3a">Etymotic ER-3A</button><button type="button" class="nx-gs-opt" role="option" data-value="hda200">Sennheiser HDA-200</button></div></div>
               <a class="sud-btn" href="/frekanslar" style="text-decoration:none;">← 11 Frekans Tablosu</a>
             </div>
           </div>

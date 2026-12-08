@@ -100,6 +100,11 @@
     }
   </style>
   <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v115" />
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css">
+  <link rel="stylesheet" href="/static/css/nx_glass_select.css">
+  <style>html,body{background:var(--nx-bg)!important;color:var(--nx-text)!important;}.hub-main,.esl-main,.sud-dev-chassis,.sud-vitrin-main,main{max-width:820px!important;margin-left:auto!important;margin-right:auto!important;}#themeSeg,#sudThemeToggle,.sud-theme-seg,[data-theme-opt]{display:none!important;}</style>
+  <script src="/static/js/nx_tema_tekil.js"></script>
+  <script src="/static/js/nx_glass_select.js" defer></script>
 </head>
 <body data-page-brief="OSCE Sanal Vaka Pratik Sınavı" data-active-topic="osce">
   <div class="sud-dev-chassis">
@@ -286,11 +291,7 @@
           <div style="font-size:10.5px;color:var(--muted);line-height:1.35;">
             Gizli klinik OSCE vakası seçin, QR ile sınıfa dağıtın ve öğrencinin bulduğu eşiklerden <strong>otomatik dB sapma puanı</strong> hesaplayın.
           </div>
-          <select id="osceCaseSel" class="h-inp" title="OSCE Vaka Profili">
-            <option value="sn_hf">Vaka A: Sensörinöral HF Kaybı (20 / 30 / 50 / 70 dB)</option>
-            <option value="cond_abg">Vaka B: İletim Tipi ABG ≥20 dB (45 / 40 / 35 / 30 dB)</option>
-            <option value="asym_mask">Vaka C: Asimetrik Kayıp · Maskeli (60 / 65 / 70 / 75 dB)</option>
-          </select>
+          <div class="nx-glass-select h-inp" id="osceCaseSel" title="OSCE Vaka Profili" data-value="sn_hf"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Vaka A: Sensörinöral HF Kaybı (20 / 30 / 50 / 70 dB)</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="sn_hf" data-selected="1">Vaka A: Sensörinöral HF Kaybı (20 / 30 / 50 / 70 dB)</button><button type="button" class="nx-gs-opt" role="option" data-value="cond_abg">Vaka B: İletim Tipi ABG ≥20 dB (45 / 40 / 35 / 30 dB)</button><button type="button" class="nx-gs-opt" role="option" data-value="asym_mask">Vaka C: Asimetrik Kayıp · Maskeli (60 / 65 / 70 / 75 dB)</button></div></div>
           <div style="font-size:10.5px;font-weight:700;color:var(--ink);">Öğrencinin Ölçtüğü Eşikler (500 · 1k · 2k · 4k Hz):</div>
           <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;">
             <input id="osce500" class="h-inp" type="number" step="5" value="20" placeholder="500" />

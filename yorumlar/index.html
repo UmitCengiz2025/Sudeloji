@@ -136,6 +136,11 @@
     }
   </style>
   <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v115" />
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css">
+  <link rel="stylesheet" href="/static/css/nx_glass_select.css">
+  <style>html,body{background:var(--nx-bg)!important;color:var(--nx-text)!important;}.hub-main,.esl-main,.sud-dev-chassis,.sud-vitrin-main,main{max-width:820px!important;margin-left:auto!important;margin-right:auto!important;}#themeSeg,#sudThemeToggle,.sud-theme-seg,[data-theme-opt]{display:none!important;}</style>
+  <script src="/static/js/nx_tema_tekil.js"></script>
+  <script src="/static/js/nx_glass_select.js" defer></script>
 </head>
 <body data-page-brief="Sudeloji Doğrulanmış Yorumlar Duvarı">
   <div class="sud-dev-chassis">
@@ -168,12 +173,7 @@
         </div>
 
         <div class="rev-f2">
-          <select id="revRoleBadge" class="rev-sel" title="Kullanıcı Rolü">
-            <option value="academic">Akademisyen</option>
-            <option value="expert" selected>Odyolog / Klinik Uzmanı</option>
-            <option value="student">Odyoloji Öğrencisi</option>
-            <option value="parent">Veli / Danışan Yakını</option>
-          </select>
+          <div class="nx-glass-select rev-sel" id="revRoleBadge" title="Kullanıcı Rolü" data-value="expert"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Odyolog / Klinik Uzmanı</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt" role="option" data-value="academic">Akademisyen</button><button type="button" class="nx-gs-opt is-selected" role="option" data-value="expert" data-selected="1">Odyolog / Klinik Uzmanı</button><button type="button" class="nx-gs-opt" role="option" data-value="student">Odyoloji Öğrencisi</button><button type="button" class="nx-gs-opt" role="option" data-value="parent">Veli / Danışan Yakını</button></div></div>
           <input id="revTitle" class="rev-inp" placeholder="Ünvan (örn. Dr. Öğr. Üyesi / Uzm. Ody.) *" />
         </div>
 
@@ -221,12 +221,7 @@
         <div id="revRoadmapPane" style="display:none;flex:1;min-height:0;flex-direction:column;gap:8px;overflow:hidden;">
           <div style="display:flex;gap:6px;flex-wrap:wrap;padding:8px;border-radius:9px;border:1px solid rgba(168,85,247,0.34);background:rgba(168,85,247,0.08);flex-shrink:0;">
             <input id="rmTitleIn" class="rev-inp" style="flex:1.5;min-width:170px;" placeholder="Yeni özellik fikrinizi yazın (örn. Pediatrik SISI Testi)..." />
-            <select id="rmCatSel" class="rev-inp" style="width:130px;">
-              <option value="Klinik Cihaz">Klinik Cihaz</option>
-              <option value="Pediatrik">Pediatrik</option>
-              <option value="Akustik Ar-Ge">Akustik Ar-Ge</option>
-              <option value="Üniversite">Üniversite</option>
-            </select>
+            <div class="nx-glass-select rev-inp" id="rmCatSel" style="width:130px;" data-value="Klinik Cihaz"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Klinik Cihaz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="Klinik Cihaz" data-selected="1">Klinik Cihaz</button><button type="button" class="nx-gs-opt" role="option" data-value="Pediatrik">Pediatrik</button><button type="button" class="nx-gs-opt" role="option" data-value="Akustik Ar-Ge">Akustik Ar-Ge</button><button type="button" class="nx-gs-opt" role="option" data-value="Üniversite">Üniversite</button></div></div>
             <button type="button" id="rmProposeBtn" class="rev-fpill active" style="padding:6px 12px;border-radius:8px;">+ Fikir Ekle</button>
           </div>
           <div id="rmVoteList" class="rev-list" style="flex:1;"></div>

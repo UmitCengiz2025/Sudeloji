@@ -5,7 +5,7 @@
   <script>
     (function () {
       try {
-        var t = localStorage.getItem("sudeloji_theme");
+        var t = (localStorage.getItem("nx_tema")||"light");
         if (t) document.documentElement.setAttribute("data-theme", t);
         var b = localStorage.getItem("sudeloji_show_profile_badge");
         if (b === "1" || b === "true") document.documentElement.setAttribute("data-show-profile-badge", "1");
@@ -104,6 +104,11 @@
     }
   </style>
   <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v119" />
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css">
+  <link rel="stylesheet" href="/static/css/nx_glass_select.css">
+  <style>html,body{background:var(--nx-bg)!important;color:var(--nx-text)!important;}.hub-main,.esl-main,.sud-dev-chassis,.sud-vitrin-main,main{max-width:820px!important;margin-left:auto!important;margin-right:auto!important;}#themeSeg,#sudThemeToggle,.sud-theme-seg,[data-theme-opt]{display:none!important;}</style>
+  <script src="/static/js/nx_tema_tekil.js"></script>
+  <script src="/static/js/nx_glass_select.js" defer></script>
 </head>
 <body data-owner-name="Ody. Öğr. Sude CENĞİZ"
       data-owner-no="22395057"
@@ -281,7 +286,7 @@
         <div class="two-cols">
           <div class="f-row">
             <label for="setVoiceSel"><span>Seslendirme Profili (TTS)</span></label>
-            <select id="setVoiceSel" class="f-select"></select>
+            <div class="nx-glass-select" id="setVoiceSel" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div>
           </div>
           <div class="f-row">
             <label><span>Varsayılan Kulak / Stereo</span><strong id="setPanLbl">Çift Kulak</strong></label>
@@ -328,7 +333,7 @@
         <div class="f-row">
           <label for="setMicSel"><span>Aktif Mikrofon &amp; Canlı Hassasiyet İzleme</span><span class="status-pill" id="setMicPermPill">Mikrofon: Kontrol</span></label>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <select id="setMicSel" class="f-select" style="flex:1 1 210px;"></select>
+            <div class="nx-glass-select" id="setMicSel" style="flex:1 1 210px;" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div>
             <button type="button" class="sud-btn" id="btnReqMicPerm">İzin İste</button>
             <button type="button" class="sud-btn is-teal" id="audMonBtn">🎤 Mikrofonu İzle</button>
             <button type="button" class="sud-btn is-copper" id="audLoopCheckBtn">⚡ 1-Tık Kontrol</button>
@@ -354,23 +359,11 @@
         <div class="two-cols">
           <div class="f-row">
             <label for="uslDialectSel"><span>Türkçe Yerel Şive / Lehçe</span></label>
-            <select id="uslDialectSel" class="f-select">
-              <option value="standart">Standart İstanbul Türkçesi</option>
-              <option value="trakya">Rumeli / Trakya Şivesi ("be ya / kızanım")</option>
-              <option value="ege">Ege / İzmir Ağzı ("gari / şindik")</option>
-              <option value="karadeniz">Karadeniz Ağzı ("uşağum / haçan")</option>
-              <option value="ic_anadolu">İç Anadolu / Ankara Ağzı</option>
-              <option value="guneydogu">Güneydoğu / Sıcak Anadolu</option>
-            </select>
+            <div class="nx-glass-select" id="uslDialectSel" data-value="standart"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Standart İstanbul Türkçesi</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="standart" data-selected="1">Standart İstanbul Türkçesi</button><button type="button" class="nx-gs-opt" role="option" data-value="trakya">Rumeli / Trakya Şivesi ("be ya / kızanım")</button><button type="button" class="nx-gs-opt" role="option" data-value="ege">Ege / İzmir Ağzı ("gari / şindik")</button><button type="button" class="nx-gs-opt" role="option" data-value="karadeniz">Karadeniz Ağzı ("uşağum / haçan")</button><button type="button" class="nx-gs-opt" role="option" data-value="ic_anadolu">İç Anadolu / Ankara Ağzı</button><button type="button" class="nx-gs-opt" role="option" data-value="guneydogu">Güneydoğu / Sıcak Anadolu</button></div></div>
           </div>
           <div class="f-row">
             <label for="uslSatireSel"><span>Hiciv &amp; Üslup Modu</span></label>
-            <select id="uslSatireSel" class="f-select">
-              <option value="kapali">Kapalı (Saf Klinik Ciddiyet)</option>
-              <option value="samimi">Samimi &amp; Motive Edici</option>
-              <option value="ince">İnce Esprili (Hiciv)</option>
-              <option value="babacan">Babacan &amp; Meydan Okuyan</option>
-            </select>
+            <div class="nx-glass-select" id="uslSatireSel" data-value="kapali"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Kapalı (Saf Klinik Ciddiyet)</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="kapali" data-selected="1">Kapalı (Saf Klinik Ciddiyet)</button><button type="button" class="nx-gs-opt" role="option" data-value="samimi">Samimi &amp; Motive Edici</button><button type="button" class="nx-gs-opt" role="option" data-value="ince">İnce Esprili (Hiciv)</button><button type="button" class="nx-gs-opt" role="option" data-value="babacan">Babacan &amp; Meydan Okuyan</button></div></div>
           </div>
         </div>
 
@@ -381,11 +374,7 @@
           </div>
           <div class="f-row">
             <label for="uslForeignSel"><span>Diğer Diller İçin Üslup (24 Dil)</span></label>
-            <select id="uslForeignSel" class="f-select">
-              <option value="neutral">Klinik Nötr (Önerilen — Kültürel Risk Sıfır)</option>
-              <option value="warm">Sıcak Samimi Koçluk</option>
-              <option value="light_wit">Hafif Nükte (İncitmeden)</option>
-            </select>
+            <div class="nx-glass-select" id="uslForeignSel" data-value="neutral"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Klinik Nötr (Önerilen — Kültürel Risk Sıfır)</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="neutral" data-selected="1">Klinik Nötr (Önerilen — Kültürel Risk Sıfır)</button><button type="button" class="nx-gs-opt" role="option" data-value="warm">Sıcak Samimi Koçluk</button><button type="button" class="nx-gs-opt" role="option" data-value="light_wit">Hafif Nükte (İncitmeden)</button></div></div>
           </div>
         </div>
 
@@ -419,7 +408,7 @@
         <div class="f-row">
           <label for="setCamSel"><span>Çalışma Kamerası (K3 Optik VRA — Bellek İçi / 0 Kayıt)</span></label>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <select id="setCamSel" class="f-select" style="flex:1 1 200px;"></select>
+            <div class="nx-glass-select" id="setCamSel" style="flex:1 1 200px;" data-value=""><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Seçiniz</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="" data-selected="1">Seçiniz</button></div></div>
             <button type="button" class="sud-btn" id="btnReqCamPerm">İzin İste</button>
             <button type="button" class="sud-btn is-teal" id="btnCamPreviewToggle">Kamerayı Önizle</button>
           </div>
@@ -439,10 +428,7 @@
         <div class="two-cols">
           <div class="f-row">
             <label for="pDurum"><span>Statü</span></label>
-            <select id="pDurum" class="f-select">
-              <option value="ogrenci" selected>Odyoloji Öğrencisi</option>
-              <option value="mezun" >Mezun — Odyolog</option>
-            </select>
+            <div class="nx-glass-select" id="pDurum" data-value="ogrenci"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Odyoloji Öğrencisi</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="ogrenci" data-selected="1">Odyoloji Öğrencisi</button><button type="button" class="nx-gs-opt" role="option" data-value="mezun">Mezun — Odyolog</button></div></div>
           </div>
           <div class="f-row">
             <label for="pUnvan"><span>Ünvan</span></label>
@@ -820,7 +806,7 @@
       document.getElementById("btnExportBackup")?.addEventListener("click", () => {
         const pack = {
           exported_utc: new Date().toISOString(),
-          theme: localStorage.getItem("sudeloji_theme") || "panel",
+          theme: (localStorage.getItem("nx_tema")||"light") || "panel",
           card_motion: localStorage.getItem(CM_KEY) || "off",
           speech_style: coach ? coach.style : {},
           audio_cfg: JSON.parse(localStorage.getItem(AUDIO_KEY) || "{}"),
