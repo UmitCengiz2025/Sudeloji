@@ -9,9 +9,10 @@
   <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css">
   <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css">
+  <style>.nx-a5-wrap{padding:12px 16px 20px;} .nx-a5-bar{margin-bottom:12px;padding:6px 0 10px;} .nx-a5-sec{padding:14px 18px;} .nx-a5-sec-head{padding-bottom:10px;margin-bottom:10px;} .nx-a5-footer{margin-top:10px;padding-top:8px;}</style>
   <script src="/static/js/core/sud_static_api_shim.js"></script>
   <script src="/static/js/nx_tema_tekil.js"></script>
-  <script src="/static/js/nx_glass_select.js" defer></script>
+  <script src="/static/js/nx_glass_select.js"></script>
   <script src="/static/js/nx_tactile_cihaz.js"></script>
 </head>
 <body>
@@ -25,13 +26,13 @@
       </div>
     </div>
     <nav class="nx-a5-bar-sag" aria-label="Gezinme">
-      <a class="nx-a5-nav-link" href="/studyo/index.html">
+      <a class="nx-a5-nav-link" id="btnDspGeri" href="/studyo/index.html">
         <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-        Geri
+        <span>Geri</span>
       </a>
       <a class="nx-a5-nav-link" href="https://nextr.tr">
         <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
-        Ana Sayfa
+        <span>Ana Sayfa</span>
       </a>
     </nav>
   </header>
@@ -43,50 +44,76 @@
         </div>
         <span class="nx-a5-badge">K1 · DSP</span>
       </div>
-      <div class="nx-lcd" aria-live="polite">
-        <div class="nx-lcd-ust">
-          <span class="nx-lcd-kanal" id="dspLcdKanal">Sinüs Dalgası · Kazanç %45</span>
-          <span class="nx-lcd-deger" id="dspLcdDeger">1000 Hz</span>
-        </div>
-        <div class="nx-lcd-alt">
-          <span>Durum: <strong id="dspDurum">Beklemede</strong></span>
-          <span>Tepe dBFS: <strong id="dspPeak">-12.0 dB</strong></span>
-        </div>
-      </div>
-      <div class="nx-tactile-row">
-        <div id="dspKnobHost" style="display:contents;"></div>
-        <button type="button" class="nx-ton-btn" id="btnDspCal" data-no-tick="1">
-          <span id="dspBtnTxt">ÇAL</span>
-          <span class="nx-ton-sub">DSP Ses</span>
-        </button>
-      </div>
-      <div class="nx-chip-block" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;align-items:end;">
-        <div>
-          <span class="nx-chip-lbl">Sinyal / Dalga Formu</span>
-          <div class="nx-chip-group" id="dspWaveBar">
-            <button type="button" class="nx-chip-btn active" data-wave="sine">Sinüs</button>
-            <button type="button" class="nx-chip-btn" data-wave="square">Kare</button>
-            <button type="button" class="nx-chip-btn" data-wave="triangle">Üçgen</button>
-            <button type="button" class="nx-chip-btn" data-wave="pink">Pembe Gürültü</button>
+      <div id="paneKontrol" class="nx-dev-pane is-active">
+        <div class="nx-lcd" aria-live="polite">
+          <div class="nx-lcd-ust">
+            <span class="nx-lcd-kanal" id="dspLcdKanal">Sinüs Dalgası · Kazanç %45</span>
+            <span class="nx-lcd-deger" id="dspLcdDeger">1000 Hz</span>
+          </div>
+          <div class="nx-lcd-alt">
+            <span>Durum: <strong id="dspDurum">Beklemede</strong></span>
+            <span>Tepe dBFS: <strong id="dspPeak">-6.9 dB</strong></span>
           </div>
         </div>
-        <div class="nx-a5-field">
-          <label class="nx-a5-label" for="dspGainSlider">Çıkış Kazancı (%<span id="dspGainLbl">45</span>)</label>
-          <input class="nx-fader" id="dspGainSlider" type="range" min="5" max="95" step="5" value="45">
+        <div class="nx-tactile-row">
+          <div id="dspKnobHost" style="display:contents;"></div>
+          <div class="nx-ton-wrap">
+            <button type="button" class="nx-ton-btn" id="btnDspCal" data-no-tick="1" aria-label="Sesi Çal veya Durdur"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+            <span class="nx-ton-lbl" id="dspBtnTxt">ÇAL</span>
+          </div>
+        </div>
+        <div class="nx-a5-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end;margin-bottom:12px;">
+          <div class="nx-a5-field">
+            <label class="nx-a5-label">Sinyal / Dalga Formu</label>
+            <div class="nx-glass-select" id="dspWaveSel" data-nx-select="1">
+              <button type="button" class="nx-gs-opt is-selected" data-value="sine" data-selected="1">Sinüs Dalgası</button>
+              <button type="button" class="nx-gs-opt" data-value="square">Kare Dalga</button>
+              <button type="button" class="nx-gs-opt" data-value="triangle">Üçgen Dalga</button>
+              <button type="button" class="nx-gs-opt" data-value="pink">Pembe Gürültü</button>
+            </div>
+          </div>
+          <div class="nx-a5-field">
+            <label class="nx-a5-label" for="dspGainSlider">Çıkış Kazancı (%<span id="dspGainLbl">45</span>)</label>
+            <input class="nx-fader" id="dspGainSlider" type="range" min="5" max="95" step="1" value="45">
+          </div>
+        </div>
+        <div class="nx-a5-actions" style="margin-bottom:0;">
+          <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnGrafikAc" data-tick="1">Osiloskop Ekranı</button>
         </div>
       </div>
-      <canvas id="dspOscCanvas" width="740" height="175" style="width:100%;height:175px;border:1px solid var(--nx-border);border-radius:6px;background:#0d1724;display:block;"></canvas>
+
+      <div id="paneGrafik" class="nx-dev-pane">
+        <div class="nx-lcd">
+          <div class="nx-lcd-ust">
+            <span class="nx-lcd-kanal">Canlı DSP Osiloskop (Açık Gri İzleyici)</span>
+            <span class="nx-lcd-deger" id="dspGrafikVal">1000 Hz</span>
+          </div>
+        </div>
+        <canvas id="dspOscCanvas" width="740" height="250" style="width:100%;height:250px;border:1px solid #aeb8af;border-radius:8px;background:#dfe5de;display:block;margin-bottom:10px;"></canvas>
+        <div class="nx-a5-actions" style="margin-bottom:0;">
+          <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnKontrolDon" data-tick="1">Kontrol Ekranı</button>
+        </div>
+      </div>
       <div class="nx-a5-footer">
         <span>Sudeloji · Tek Standart Kasa A5 Mimari</span>
       </div>
     </section>
   </main>
   <script>
+    var aktifEkran = "kontrol";
+    function switchPane(ad) {
+      aktifEkran = ad || "kontrol";
+      document.getElementById("paneKontrol").classList.toggle("is-active", aktifEkran === "kontrol");
+      document.getElementById("paneGrafik").classList.toggle("is-active", aktifEkran === "grafik");
+      window.scrollTo(0, 0);
+    }
     var dspState = { freq: 1000, gain: 45, wave: "sine", running: false, ctx: null, src: null, analyser: null, raf: null };
     function dspLcdGuncelle() {
       var wAd = { sine: "Sinüs", square: "Kare", triangle: "Üçgen", pink: "Pembe Gürültü" }[dspState.wave] || "Sinüs";
       document.getElementById("dspLcdKanal").textContent = wAd + " · Kazanç %" + dspState.gain;
-      document.getElementById("dspLcdDeger").textContent = dspState.wave === "pink" ? "Geniş Bant" : (dspState.freq + " Hz");
+      var valStr = dspState.wave === "pink" ? "Geniş Bant" : (dspState.freq + " Hz");
+      document.getElementById("dspLcdDeger").textContent = valStr;
+      document.getElementById("dspGrafikVal").textContent = valStr;
       document.getElementById("dspDurum").textContent = dspState.running ? "Aktif Sentez" : "Beklemede";
       document.getElementById("dspPeak").textContent = (20 * Math.log10(Math.max(0.01, dspState.gain / 100))).toFixed(1) + " dB";
       document.getElementById("dspBtnTxt").textContent = dspState.running ? "DURDUR" : "ÇAL";
@@ -105,15 +132,15 @@
       var c = document.getElementById("dspOscCanvas");
       if (!c) return;
       var ctx = c.getContext("2d");
-      ctx.fillStyle = "#0d1724";
+      ctx.fillStyle = "#dfe5de";
       ctx.fillRect(0, 0, c.width, c.height);
-      ctx.strokeStyle = "#38bdf8";
+      ctx.strokeStyle = "#1f2723";
       ctx.lineWidth = 2;
       ctx.beginPath();
       var cy = c.height / 2;
       for (var x = 0; x < c.width; x++) {
         var ph = (x / c.width) * Math.PI * (dspState.freq / 180);
-        var amp = (dspState.gain / 100) * 58;
+        var amp = (dspState.gain / 100) * 78;
         var y = dspState.wave === "square" ? (Math.sin(ph) >= 0 ? -amp : amp) : dspState.wave === "triangle" ? (2 / Math.PI) * Math.asin(Math.sin(ph)) * amp : dspState.wave === "pink" ? ((Math.sin(x * 0.17) + Math.cos(x * 0.43)) * amp * 0.5) : Math.sin(ph) * amp;
         if (x === 0) ctx.moveTo(x, cy + y); else ctx.lineTo(x, cy + y);
       }
@@ -156,9 +183,9 @@
       function frame() {
         if (!dspState.running) return;
         an.getByteTimeDomainData(data);
-        gctx.fillStyle = "#0d1724";
+        gctx.fillStyle = "#dfe5de";
         gctx.fillRect(0, 0, c.width, c.height);
-        gctx.strokeStyle = "#38bdf8";
+        gctx.strokeStyle = "#1f2723";
         gctx.lineWidth = 2;
         gctx.beginPath();
         for (var i = 0; i < data.length; i++) {
@@ -172,9 +199,13 @@
       frame();
     }
     document.addEventListener("DOMContentLoaded", function () {
+      if (window.NxGlassSelect) window.NxGlassSelect.init();
+      document.getElementById("btnDspGeri").addEventListener("click", function (e) {
+        if (aktifEkran === "grafik") { e.preventDefault(); switchPane("kontrol"); }
+      });
       window.NexTRTactile.mountKnobSlider({
-        container: "dspKnobHost", min: 125, max: 8000, step: 125, value: 1000,
-        unit: "Hz", label: "Taşıyıcı Frekansı (Hz)", knobLabel: "FREKANS",
+        container: "dspKnobHost", min: 125, max: 8000, step: 1, value: 1000,
+        unit: "Hz", label: "Taşıyıcı Frekansı (1 Hz Adım)", knobLabel: "FREKANS",
         onChange: function (v) {
           dspState.freq = v;
           if (dspState.src && dspState.src.frequency) dspState.src.frequency.setValueAtTime(v, dspState.ctx.currentTime);
@@ -182,23 +213,18 @@
           if (!dspState.running) dspCizBekleme();
         }
       });
-      document.querySelectorAll("#dspWaveBar [data-wave]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          document.querySelectorAll("#dspWaveBar [data-wave]").forEach(function (x) { x.classList.remove("active"); });
-          b.classList.add("active");
-          var caliyordu = dspState.running;
-          if (caliyordu) dspDurdur();
-          dspState.wave = b.getAttribute("data-wave");
-          dspLcdGuncelle();
-          if (caliyordu) dspBaslat(); else dspCizBekleme();
-        });
+      document.getElementById("dspWaveSel").addEventListener("change", function (e) {
+        var caliyordu = dspState.running;
+        if (caliyordu) dspDurdur();
+        dspState.wave = e.target.value;
+        dspLcdGuncelle();
+        if (caliyordu) dspBaslat(); else dspCizBekleme();
       });
       document.getElementById("dspGainSlider").addEventListener("input", function (e) {
         var ng = Number(e.target.value);
         if (ng !== dspState.gain) {
-          var yon = ng > dspState.gain ? 1 : -1;
+          window.NexTRTactile.tick(ng > dspState.gain ? 1 : -1, 1);
           dspState.gain = ng;
-          window.NexTRTactile.tick(yon, 1);
           dspLcdGuncelle();
           if (!dspState.running) dspCizBekleme();
         }
@@ -206,6 +232,8 @@
       document.getElementById("btnDspCal").addEventListener("click", function () {
         if (dspState.running) dspDurdur(); else dspBaslat();
       });
+      document.getElementById("btnGrafikAc").addEventListener("click", function () { switchPane("grafik"); dspCizBekleme(); });
+      document.getElementById("btnKontrolDon").addEventListener("click", function () { switchPane("kontrol"); });
       dspLcdGuncelle();
       dspCizBekleme();
     });

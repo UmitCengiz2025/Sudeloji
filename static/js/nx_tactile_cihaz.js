@@ -198,7 +198,7 @@
     var basY = 0;
     var basX = 0;
     var basVal = cur;
-    var pikselAdim = Math.max(6, Math.min(18, 180 / Math.max(1, (max - min) / step)));
+    var pikselAdim = Math.max(3, Math.min(10, 220 / Math.max(1, (max - min) / step)));
 
     knobEl.addEventListener("pointerdown", function (e) {
       e.preventDefault();

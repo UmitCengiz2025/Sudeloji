@@ -9,9 +9,10 @@
   <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css">
   <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css">
+  <style>.nx-a5-wrap{padding:12px 16px 20px;} .nx-a5-bar{margin-bottom:12px;padding:6px 0 10px;} .nx-a5-sec{padding:14px 18px;} .nx-a5-sec-head{padding-bottom:10px;margin-bottom:10px;} .nx-a5-footer{margin-top:10px;padding-top:8px;}</style>
   <script src="/static/js/core/sud_static_api_shim.js"></script>
   <script src="/static/js/nx_tema_tekil.js"></script>
-  <script src="/static/js/nx_glass_select.js" defer></script>
+  <script src="/static/js/nx_glass_select.js"></script>
   <script src="/static/js/nx_tactile_cihaz.js"></script>
 </head>
 <body>
@@ -25,13 +26,13 @@
       </div>
     </div>
     <nav class="nx-a5-bar-sag" aria-label="Gezinme">
-      <a class="nx-a5-nav-link" href="/cihaz/gruplar/orta-kulak-imitans/index.html">
+      <a class="nx-a5-nav-link" id="btnCihazGeri" href="/cihaz/gruplar/orta-kulak-imitans/index.html">
         <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-        Geri
+        <span>Geri</span>
       </a>
       <a class="nx-a5-nav-link" href="https://nextr.tr">
         <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
-        Ana Sayfa
+        <span>Ana Sayfa</span>
       </a>
     </nav>
   </header>
@@ -43,45 +44,92 @@
         </div>
         <span class="nx-a5-badge">K2 · İmmitans</span>
       </div>
-      <div class="nx-lcd" aria-live="polite">
-        <div class="nx-lcd-ust">
-          <span class="nx-lcd-kanal" id="lcdKanal">Timpanometri (İmmitans)</span>
-          <span class="nx-lcd-deger" id="lcdDeger">-10 daPa</span>
+      <!-- BÖLÜM 1: CİHAZ KONTROL EKRANI (A5 TEK EKRAN) -->
+      <div id="paneKontrol" class="nx-dev-pane is-active">
+        <div class="nx-lcd" aria-live="polite">
+          <div class="nx-lcd-ust">
+            <span class="nx-lcd-kanal" id="lcdKanal">Timpanometri (İmmitans)</span>
+            <span class="nx-lcd-deger" id="lcdDeger">-10 daPa</span>
+          </div>
+          <div class="nx-lcd-alt" id="lcdAlt"><span>Hazır</span></div>
         </div>
-        <div class="nx-lcd-alt" id="lcdAlt"><span>Hazır</span></div>
+
+        <div class="nx-tactile-row">
+          <div id="devKnobHost" style="display:contents;"></div>
+          <div class="nx-ton-wrap">
+            <button type="button" class="nx-ton-btn" id="btnTetik" data-no-tick="1" aria-label="PROB"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+            <span class="nx-ton-lbl">PROB</span>
+          </div>
+        </div>
+
+        <div class="nx-a5-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:end;margin-bottom:12px;">
+          <div class="nx-a5-field">
+            <label class="nx-a5-label">Kulak</label>
+            <div class="nx-glass-select" id="modSel" data-nx-select="1">
+              <button type="button" class="nx-gs-opt is-selected" data-value="R" data-selected="1">Sağ Kulak</button>
+              <button type="button" class="nx-gs-opt" data-value="L">Sol Kulak</button>
+            </div>
+          </div>
+          <div class="nx-a5-field">
+            <label class="nx-a5-label">Prob Tonu</label>
+            <div class="nx-glass-select" id="turSel" data-nx-select="1">
+              <button type="button" class="nx-gs-opt is-selected" data-value="226" data-selected="1">226 Hz Yetişkin</button>
+              <button type="button" class="nx-gs-opt" data-value="1000">1000 Hz Pediatrik</button>
+            </div>
+          </div>
+          <div class="nx-a5-field">
+            <label class="nx-a5-label" for="inpIkincil">Statik Kompliyans (x0.05 ml) (<span id="lblIkincilVal">15</span>)</label>
+            <input class="nx-fader" id="inpIkincil" type="range" min="0" max="50" step="1" value="15">
+          </div>
+        </div>
+
+        <div class="nx-a5-actions" style="margin-bottom:10px;">
+          <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnGrafikAc" data-tick="1">Grafik Ekranı</button>
+        </div>
+
+        <div class="nx-a5-result" id="sonucMetin">Parametre ayarlanıyor...</div>
       </div>
 
-      <div class="nx-tactile-row">
-        <div id="devKnobHost" style="display:contents;"></div>
-        <button type="button" class="nx-ton-btn" id="btnTetik" data-no-tick="1">
-          <span>PROB</span>
-          <span class="nx-ton-sub">226 Hz</span>
-        </button>
-      </div>
-
-      <div class="nx-chip-block" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;align-items:end;">
-        <div>
-          <span class="nx-chip-lbl">Seçim / Kanal</span>
-          <div class="nx-chip-group" id="modBar"><button type="button" class="nx-chip-btn active" data-ear="R">Sağ</button><button type="button" class="nx-chip-btn" data-ear="L">Sol</button></div>
+      <!-- BÖLÜM 2: CANLI GRAFİK EKRANI (AYRI A5 EKRAN) -->
+      <div id="paneGrafik" class="nx-dev-pane">
+        <div class="nx-lcd">
+          <div class="nx-lcd-ust">
+            <span class="nx-lcd-kanal">Timpanometri (İmmitans) · Canlı Ölçüm Grafiği</span>
+            <span class="nx-lcd-deger" id="lcdGrafikVal">-10 daPa</span>
+          </div>
         </div>
-        <div>
-          <span class="nx-chip-lbl">Protokol / Bant</span>
-          <div class="nx-chip-group" id="turBar"><button type="button" class="nx-chip-btn active" data-mod="226">226 Hz</button><button type="button" class="nx-chip-btn" data-mod="1000">1000 Hz</button></div>
-        </div>
-        <div class="nx-a5-field">
-          <label class="nx-a5-label" for="inpIkincil">Statik Kompliyans (x0.05 ml) (<span id="lblIkincilVal">15</span>)</label>
-          <input class="nx-fader" id="inpIkincil" type="range" min="0" max="50" step="1" value="15">
+        <svg id="modulGrafik" viewBox="0 0 740 270" width="100%" height="270" role="img" aria-label="Timpanometri (İmmitans) grafiği" style="display:block;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);margin-bottom:10px;"></svg>
+        <div class="nx-a5-actions" style="margin-bottom:0;">
+          <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnKontrolDon" data-tick="1">Kontrol Ekranı</button>
         </div>
       </div>
-
-      <div class="nx-a5-result" id="sonucMetin" style="margin-bottom:10px;">Parametre ayarlanıyor...</div>
-      <svg id="modulGrafik" viewBox="0 0 740 215" width="100%" height="215" role="img" aria-label="Timpanometri (İmmitans) grafiği" style="display:block;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);"></svg>
       <div class="nx-a5-footer">
         <span>Sudeloji Klinik Cihaz · Fiziksel Dokunsal Konsol</span>
       </div>
     </section>
   </main>
   <script>
+    var aktifEkran = "kontrol";
+    function switchPane(ad) {
+      aktifEkran = ad || "kontrol";
+      var p1 = document.getElementById("paneKontrol");
+      var p2 = document.getElementById("paneGrafik");
+      if (p1) p1.classList.toggle("is-active", aktifEkran === "kontrol");
+      if (p2) p2.classList.toggle("is-active", aktifEkran === "grafik");
+      window.scrollTo(0, 0);
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.NxGlassSelect) window.NxGlassSelect.init();
+      var geri = document.getElementById("btnCihazGeri");
+      if (geri) {
+        geri.addEventListener("click", function (e) {
+          if (aktifEkran === "grafik") {
+            e.preventDefault();
+            switchPane("kontrol");
+          }
+        });
+      }
+    });
     function svgTemiz(svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); }
     function svgEl(tag, attrs) {
       var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -91,15 +139,15 @@
     function eksenCiz(svg, xLabel, yLabel) {
       svgTemiz(svg);
       for (var gx = 60; gx <= 700; gx += 80) {
-        svg.appendChild(svgEl("line", { x1: gx, y1: 18, x2: gx, y2: 182, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
+        svg.appendChild(svgEl("line", { x1: gx, y1: 18, x2: gx, y2: 235, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
       }
-      for (var gy = 18; gy <= 182; gy += 33) {
+      for (var gy = 18; gy <= 235; gy += 43) {
         svg.appendChild(svgEl("line", { x1: 60, y1: gy, x2: 700, y2: gy, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
       }
-      var tX = svgEl("text", { x: 380, y: 204, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11" });
+      var tX = svgEl("text", { x: 380, y: 258, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11" });
       tX.textContent = xLabel;
       svg.appendChild(tX);
-      var tY = svgEl("text", { x: 18, y: 100, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11", transform: "rotate(-90 18 100)" });
+      var tY = svgEl("text", { x: 18, y: 126, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11", transform: "rotate(-90 18 126)" });
       tY.textContent = yLabel;
       svg.appendChild(tY);
     }
@@ -176,7 +224,7 @@
 
           var komp = Number((secIkincil * 0.05).toFixed(2));
           var tip = komp < 0.2 ? "Tip B (Düz · Efüzyon)" : anaVal < -100 ? "Tip C (Negatif Basınç)" : komp > 1.6 ? "Tip Ad (Hipermobil)" : komp < 0.3 ? "Tip As (Sert / Otoskleroz)" : "Tip A (Normal)";
-          lcdK.textContent = (secKulak === "R" ? "Sağ" : "Sol") + " · " + secMod + " Hz Prob · Komp: " + komp + " ml";
+          lcdK.textContent = (secKulak === "R" ? "Sağ Kulak" : "Sol Kulak") + " · " + secMod + " Hz Prob · Komp: " + komp + " ml";
           lcdD.textContent = anaVal + " daPa";
           lcdAlt.innerHTML = "<span>Jerger Sınıfı: <strong>" + tip + "</strong></span>";
           sonuc.innerHTML = "<strong>" + (secKulak === "R" ? "Sağ" : "Sol") + " (" + secMod + " Hz):</strong> Tepe = " + anaVal + " daPa, Kompliyans = " + komp + " ml · <strong>" + tip + "</strong>.";
@@ -185,36 +233,24 @@
           for (var p = -300; p <= 150; p += 15) {
             var px = 60 + ((p + 300) / 450) * 640;
             var val = komp * Math.exp(-Math.pow((p - anaVal) / 55, 2));
-            var py = 178 - Math.min(1.0, val / 2.2) * 150;
+            var py = 230 - Math.min(1.0, val / 2.2) * 195;
             pts.push(px.toFixed(1) + "," + py.toFixed(1));
           }
           svg.appendChild(svgEl("polyline", { points: pts.join(" "), fill: "none", stroke: "var(--nx-accent)", "stroke-width": "2.2" }));
         
+      var gVal = document.getElementById("lcdGrafikVal");
+      if (gVal && lcdD) gVal.textContent = lcdD.textContent;
     }
 
     document.addEventListener("DOMContentLoaded", function () {
       window.NexTRTactile.mountKnobSlider({
         container: "devKnobHost",
-        min: -300, max: 150, step: 10, value: -10,
-        unit: "daPa", label: "Tepe Bas\u0131nc\u0131 (daPa)", knobLabel: "daPa",
+        min: -300, max: 150, step: 1, value: -10,
+        unit: "daPa", label: "Tepe Bas\u0131nc\u0131 (1 daPa Ad\u0131m)", knobLabel: "daPa",
         onChange: function (v) { anaVal = v; guncelleHepsi(); }
       });
-      document.querySelectorAll("#modBar [data-ear]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          document.querySelectorAll("#modBar [data-ear]").forEach(function (x) { x.classList.remove("active"); });
-          b.classList.add("active");
-          secKulak = b.getAttribute("data-ear");
-          guncelleHepsi();
-        });
-      });
-      document.querySelectorAll("#turBar [data-mod]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          document.querySelectorAll("#turBar [data-mod]").forEach(function (x) { x.classList.remove("active"); });
-          b.classList.add("active");
-          secMod = b.getAttribute("data-mod");
-          guncelleHepsi();
-        });
-      });
+      document.getElementById("modSel").addEventListener("change", function (e) { secKulak = e.target.value; guncelleHepsi(); });
+      document.getElementById("turSel").addEventListener("change", function (e) { secMod = e.target.value; guncelleHepsi(); });
       document.getElementById("inpIkincil").addEventListener("input", function (e) {
         var y = Number(e.target.value);
         if (y !== secIkincil) {
@@ -231,6 +267,8 @@
         guncelleHepsi();
         setTimeout(function () { btn.classList.remove("is-active"); }, 200);
       });
+      document.getElementById("btnGrafikAc").addEventListener("click", function () { guncelleHepsi(); switchPane("grafik"); });
+      document.getElementById("btnKontrolDon").addEventListener("click", function () { switchPane("kontrol"); });
       guncelleHepsi();
     });
   </script>

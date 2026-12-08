@@ -9,9 +9,10 @@
   <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css">
   <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css">
+  <style>.nx-a5-wrap{padding:12px 16px 20px;} .nx-a5-bar{margin-bottom:12px;padding:6px 0 10px;} .nx-a5-sec{padding:14px 18px;} .nx-a5-sec-head{padding-bottom:10px;margin-bottom:10px;} .nx-a5-footer{margin-top:10px;padding-top:8px;}</style>
   <script src="/static/js/core/sud_static_api_shim.js"></script>
   <script src="/static/js/nx_tema_tekil.js"></script>
-  <script src="/static/js/nx_glass_select.js" defer></script>
+  <script src="/static/js/nx_glass_select.js"></script>
   <script src="/static/js/nx_tactile_cihaz.js"></script>
 </head>
 <body>
@@ -27,11 +28,11 @@
     <nav class="nx-a5-bar-sag" aria-label="Gezinme">
       <a class="nx-a5-nav-link" href="/kasa/index.html">
         <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-        Geri
+        <span>Geri</span>
       </a>
       <a class="nx-a5-nav-link" href="https://nextr.tr">
         <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
-        Ana Sayfa
+        <span>Ana Sayfa</span>
       </a>
     </nav>
   </header>
@@ -56,7 +57,7 @@
       var bekleyen = arr.filter(function (x) { return x.tip === "Taksit"; });
       var host = document.getElementById("k6TaksitListe");
       host.innerHTML = bekleyen.length ? bekleyen.map(function (t) {
-        return '<div class="nx-a5-row"><div class="nx-a5-row-sol"><div><div class="nx-a5-row-title">' + t.aciklama + '</div><div class="nx-a5-row-sub">' + t.tarih + '</div></div></div><button type="button" class="nx-a5-btn" data-id="' + t.id + '" data-tick="1">Tahsil Et (₺' + Number(t.tutar).toFixed(0) + ')</button></div>';
+        return '<div class="nx-a5-row"><div class="nx-a5-row-sol"><div><div class="nx-a5-row-title">' + t.aciklama + '</div><div class="nx-a5-row-sub">' + t.tarih + '</div></div></div><button type="button" class="nx-a5-btn" data-id="' + t.id + '" data-tick="1">Tahsil Et</button></div>';
       }).join("") : '<div class="nx-a5-result">Bekleyen taksit kaydı bulunmuyor.</div>';
       host.querySelectorAll("button[data-id]").forEach(function (b) {
         b.addEventListener("click", function () {

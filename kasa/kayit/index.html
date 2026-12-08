@@ -9,9 +9,10 @@
   <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css">
   <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css">
+  <style>.nx-a5-wrap{padding:12px 16px 20px;} .nx-a5-bar{margin-bottom:12px;padding:6px 0 10px;} .nx-a5-sec{padding:14px 18px;} .nx-a5-sec-head{padding-bottom:10px;margin-bottom:10px;} .nx-a5-footer{margin-top:10px;padding-top:8px;}</style>
   <script src="/static/js/core/sud_static_api_shim.js"></script>
   <script src="/static/js/nx_tema_tekil.js"></script>
-  <script src="/static/js/nx_glass_select.js" defer></script>
+  <script src="/static/js/nx_glass_select.js"></script>
   <script src="/static/js/nx_tactile_cihaz.js"></script>
 </head>
 <body>
@@ -27,11 +28,11 @@
     <nav class="nx-a5-bar-sag" aria-label="Gezinme">
       <a class="nx-a5-nav-link" href="/kasa/index.html">
         <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-        Geri
+        <span>Geri</span>
       </a>
       <a class="nx-a5-nav-link" href="https://nextr.tr">
         <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
-        Ana Sayfa
+        <span>Ana Sayfa</span>
       </a>
     </nav>
   </header>
@@ -46,13 +47,10 @@
       <div class="nx-a5-form-grid">
         <div class="nx-a5-field">
           <label class="nx-a5-label">İşlem Tipi</label>
-          <div class="nx-glass-select" id="k6Tip" data-value="Gelir">
-            <button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Gelir (Tahsilat)</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-            <div class="nx-gs-menu" role="listbox">
-              <button type="button" class="nx-gs-opt is-selected" role="option" data-value="Gelir" data-selected="1">Gelir (Tahsilat)</button>
-              <button type="button" class="nx-gs-opt" role="option" data-value="Taksit">Bekleyen Taksit</button>
-              <button type="button" class="nx-gs-opt" role="option" data-value="Gider">Gider</button>
-            </div>
+          <div class="nx-glass-select" id="k6Tip" data-nx-select="1">
+            <button type="button" class="nx-gs-opt is-selected" data-value="Gelir" data-selected="1">Gelir (Tahsilat)</button>
+            <button type="button" class="nx-gs-opt" data-value="Taksit">Bekleyen Taksit</button>
+            <button type="button" class="nx-gs-opt" data-value="Gider">Gider</button>
           </div>
         </div>
         <div class="nx-a5-field"><label class="nx-a5-label" for="k6Tutar">Tutar (₺)</label><input class="nx-a5-input" id="k6Tutar" type="number" min="1" step="10" value="750"></div>
@@ -69,8 +67,9 @@
   </main>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
+      if (window.NxGlassSelect) window.NxGlassSelect.init();
       document.getElementById("btnK6Kaydet").addEventListener("click", function () {
-        var tip = document.getElementById("k6Tip").getAttribute("data-value") || "Gelir";
+        var tip = document.getElementById("k6Tip").value || "Gelir";
         var tutar = Number(document.getElementById("k6Tutar").value) || 0;
         var acik = document.getElementById("k6Aciklama").value.trim() || tip;
         if (tutar <= 0) return;
