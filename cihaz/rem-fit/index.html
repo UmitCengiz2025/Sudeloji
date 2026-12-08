@@ -5,77 +5,83 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>REM-FIT Gerçek Kulak Ölçümü · Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
+  <link rel="manifest" href="/manifest.json">
   <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css">
+  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css">
   <script src="/static/js/core/sud_static_api_shim.js"></script>
   <script src="/static/js/nx_tema_tekil.js"></script>
   <script src="/static/js/nx_glass_select.js" defer></script>
+  <script src="/static/js/nx_tactile_cihaz.js"></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
-    <header class="nx-a5-bar">
-      <div class="nx-a5-bar-sol">
-        <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Sudeloji Logo">
-        <div class="nx-a5-title-group">
-          <span class="nx-a5-brand">REM-FIT Gerçek Kulak Ölçümü</span>
-          <span class="nx-a5-subtitle">NAL-NL2 / DSL v5.0 hedef kazanç ve SII doğrulaması</span>
-        </div>
+  <header class="nx-a5-bar">
+    <div class="nx-a5-bar-sol">
+      <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Sudeloji Logo">
+      <div class="nx-a5-title-group">
+        <span class="nx-a5-brand">REM-FIT Gerçek Kulak Ölçümü</span>
+        <span class="nx-a5-subtitle">REUR / REAR / REIG kazanç ve NAL-NL2 hedef uyumu</span>
       </div>
-      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
-        <a class="nx-a5-nav-link" href="/cihaz/gruplar/vestibuler-akustik/index.html">
-          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-          Geri
-        </a>
-        <a class="nx-a5-nav-link" href="https://nextr.tr">
-          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
-          Ana Sayfa
-        </a>
-      </nav>
-    </header>
-
+    </div>
+    <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+      <a class="nx-a5-nav-link" href="/cihaz/gruplar/vestibuler-akustik/index.html">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        Geri
+      </a>
+      <a class="nx-a5-nav-link" href="https://nextr.tr">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        Ana Sayfa
+      </a>
+    </nav>
+  </header>
     <section class="nx-a5-sec" aria-labelledby="mod-h1">
       <div class="nx-a5-sec-head">
-        <h1 id="mod-h1">REM-FIT Gerçek Kulak Ölçümü</h1>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 6a7 7 0 0 1 7 7c0 3.5-2.5 5-2.5 9a3 3 0 0 1-5 0"/><path d="M18 14c3-1 6 1 9 5"/><path d="M22 25c2-4 4-6 6-6"/><circle cx="24" cy="11" r="2"/></svg>
+          <h1 id="mod-h1">REM-FIT Gerçek Kulak Ölçümü</h1>
+        </div>
         <span class="nx-a5-badge">K2 · Uygulama</span>
       </div>
-      <div class="nx-a5-form-grid">
-        <div class="nx-a5-field"><label class="nx-a5-label">Hedef Formülü</label>          <div class="nx-glass-select" id="pFormul" data-value="nal">
-            <button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false">
-              <span class="nx-gs-label">NAL-NL2 (Yetişkin)</span>
-              <svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </button>
-            <div class="nx-gs-menu" role="listbox">
-              <button type="button" class="nx-gs-opt is-selected" role="option" data-value="nal" data-selected="1">NAL-NL2 (Yetişkin)</button>
-              <button type="button" class="nx-gs-opt" role="option" data-value="dsl">DSL v5.0 (Pediatrik)</button>
-            </div>
-          </div></div>
-        <div class="nx-a5-field"><label class="nx-a5-label">Giriş Seviyesi</label>          <div class="nx-glass-select" id="pGiris" data-value="65">
-            <button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false">
-              <span class="nx-gs-label">65 dB SPL (Orta Konuşma)</span>
-              <svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </button>
-            <div class="nx-gs-menu" role="listbox">
-              <button type="button" class="nx-gs-opt is-selected" role="option" data-value="65" data-selected="1">65 dB SPL (Orta Konuşma)</button>
-              <button type="button" class="nx-gs-opt" role="option" data-value="50">50 dB SPL (Hafif)</button>
-              <button type="button" class="nx-gs-opt" role="option" data-value="80">80 dB SPL (Yüksek)</button>
-            </div>
-          </div></div>
-        <div class="nx-a5-field"><label class="nx-a5-label">Ölçülen REIG (1 kHz dB)</label><input class="nx-a5-input" id="pReig" type="number" min="0" max="55" value="22"></div>
-        <div class="nx-a5-field"><label class="nx-a5-label">İşitme Kaybı PTA (dB HL)</label><input class="nx-a5-input" id="pPta" type="number" min="15" max="95" value="48"></div>
+      <div class="nx-lcd" aria-live="polite">
+        <div class="nx-lcd-ust">
+          <span class="nx-lcd-kanal" id="lcdKanal">REM-FIT Gerçek Kulak Ölçümü</span>
+          <span class="nx-lcd-deger" id="lcdDeger">24 dB REIG</span>
+        </div>
+        <div class="nx-lcd-alt" id="lcdAlt"><span>Hazır</span></div>
       </div>
-      <div class="nx-a5-actions">
-        <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnHesapla">Ölçümü Hesapla &amp; Çiz</button>
-        
+
+      <div class="nx-tactile-row">
+        <div id="devKnobHost" style="display:contents;"></div>
+        <button type="button" class="nx-ton-btn" id="btnTetik" data-no-tick="1">
+          <span>PEMBE</span>
+          <span class="nx-ton-sub">Ölç</span>
+        </button>
       </div>
-      <div class="nx-a5-result" id="sonucMetin" style="margin-bottom:14px;">Parametreleri seçip hesapla düğmesine basın.</div>
-      <svg id="modulGrafik" viewBox="0 0 740 220" width="100%" height="220" role="img" aria-label="REM-FIT Gerçek Kulak Ölçümü ölçüm grafiği" style="display:block;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);"></svg>
+
+      <div class="nx-chip-block" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;align-items:end;">
+        <div>
+          <span class="nx-chip-lbl">Seçim / Kanal</span>
+          <div class="nx-chip-group" id="modBar"><button type="button" class="nx-chip-btn active" data-ear="NAL">NAL-NL2</button><button type="button" class="nx-chip-btn" data-ear="DSL">DSL v5</button></div>
+        </div>
+        <div>
+          <span class="nx-chip-lbl">Protokol / Bant</span>
+          <div class="nx-chip-group" id="turBar"><button type="button" class="nx-chip-btn active" data-mod="65">65 dB (Orta)</button><button type="button" class="nx-chip-btn" data-mod="50">50 dB (Hafif)</button><button type="button" class="nx-chip-btn" data-mod="80">80 dB (MPO)</button></div>
+        </div>
+        <div class="nx-a5-field">
+          <label class="nx-a5-label" for="inpIkincil">Vaka PTA (dB HL) (<span id="lblIkincilVal">50</span>)</label>
+          <input class="nx-fader" id="inpIkincil" type="range" min="25" max="90" step="5" value="50">
+        </div>
+      </div>
+
+      <div class="nx-a5-result" id="sonucMetin" style="margin-bottom:10px;">Parametre ayarlanıyor...</div>
+      <svg id="modulGrafik" viewBox="0 0 740 215" width="100%" height="215" role="img" aria-label="REM-FIT Gerçek Kulak Ölçümü grafiği" style="display:block;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);"></svg>
+      <div class="nx-a5-footer">
+        <span>Sudeloji Klinik Cihaz · Fiziksel Dokunsal Konsol</span>
+      </div>
     </section>
   </main>
   <script>
-    function selVal(id) {
-      var el = document.getElementById(id);
-      return el ? (el.value || el.getAttribute("data-value") || "") : "";
-    }
     function svgTemiz(svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); }
     function svgEl(tag, attrs) {
       var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -85,54 +91,150 @@
     function eksenCiz(svg, xLabel, yLabel) {
       svgTemiz(svg);
       for (var gx = 60; gx <= 700; gx += 80) {
-        svg.appendChild(svgEl("line", { x1: gx, y1: 20, x2: gx, y2: 185, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
+        svg.appendChild(svgEl("line", { x1: gx, y1: 18, x2: gx, y2: 182, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
       }
-      for (var gy = 20; gy <= 185; gy += 33) {
+      for (var gy = 18; gy <= 182; gy += 33) {
         svg.appendChild(svgEl("line", { x1: 60, y1: gy, x2: 700, y2: gy, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
       }
-      var tX = svgEl("text", { x: 380, y: 210, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11" });
+      var tX = svgEl("text", { x: 380, y: 204, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11" });
       tX.textContent = xLabel;
       svg.appendChild(tX);
-      var tY = svgEl("text", { x: 18, y: 105, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11", transform: "rotate(-90 18 105)" });
+      var tY = svgEl("text", { x: 18, y: 100, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11", transform: "rotate(-90 18 100)" });
       tY.textContent = yLabel;
       svg.appendChild(tY);
     }
-    function safSesCal(freqHz, sureMs) {
+    function sesCal(freqHz, sureMs, mod) {
       try {
-        var Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        var ctx = new Ctx();
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        var ctx = new AC();
         var osc = ctx.createOscillator();
         var gain = ctx.createGain();
+        var t = ctx.currentTime;
+        var s = (sureMs || 500) / 1000;
         osc.type = "sine";
-        osc.frequency.value = Number(freqHz) || 1000;
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + (sureMs || 500) / 1000);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + (sureMs || 500) / 1000);
+        osc.frequency.setValueAtTime(Number(freqHz) || 1000, t);
+        if (mod === "warble") {
+          var lfo = ctx.createOscillator();
+          var lg = ctx.createGain();
+          lfo.frequency.value = 5;
+          lg.gain.value = (Number(freqHz) || 1000) * 0.04;
+          lfo.connect(lg).connect(osc.frequency);
+          lfo.start(t);
+          lfo.stop(t + s);
+        }
+        if (mod === "kesikli") {
+          gain.gain.setValueAtTime(0.09, t);
+          gain.gain.setValueAtTime(0.005, t + s * 0.35);
+          gain.gain.setValueAtTime(0.09, t + s * 0.55);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + s);
+        } else {
+          gain.gain.setValueAtTime(0.09, t);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + s);
+        }
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + s + 0.02);
+      } catch (_) {}
+    }
+    function gurultuCal(freqMerkez, snrDb, sureMs) {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        var ctx = new AC();
+        var s = (sureMs || 650) / 1000;
+        var len = Math.floor(ctx.sampleRate * s);
+        var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        var ch = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+        var nSrc = ctx.createBufferSource();
+        nSrc.buffer = buf;
+        var flt = ctx.createBiquadFilter();
+        flt.type = "bandpass";
+        flt.frequency.value = freqMerkez || 1000;
+        flt.Q.value = 1.6;
+        var ng = ctx.createGain();
+        ng.gain.value = Math.min(0.12, Math.max(0.01, 0.05 * Math.pow(10, -(snrDb || 0) / 30)));
+        nSrc.connect(flt).connect(ng).connect(ctx.destination);
+        nSrc.start();
+        if (freqMerkez > 0) sesCal(freqMerkez, sureMs, "surekli");
       } catch (_) {}
     }
 
-    function hesaplaVeCiz() {
-      var pta = Number(document.getElementById("pPta").value) || 48;
-      var reig = Number(document.getElementById("pReig").value) || 22;
-      var hedef = Math.round(pta * (selVal("pFormul") === "nal" ? 0.46 : 0.52));
-      var sapma = reig - hedef;
-      var sii = Math.max(25, Math.min(98, 92 - Math.abs(sapma) * 2 - Math.max(0, pta - 55) * 0.4));
-      document.getElementById("sonucMetin").innerHTML = "<strong>" + selVal("pFormul").toUpperCase() + " (" + selVal("pGiris") + " dB):</strong> Hedef REIG: " + hedef + " dB · Ölçülen: " + reig + " dB (Sapma: " + (sapma >= 0 ? "+" : "") + sapma + " dB) · <strong>SII: %" + Math.round(sii) + "</strong>";
+    var anaVal = 24;
+    var secKulak = "NAL";
+    var secMod = "65";
+    var secIkincil = 50;
+
+    function guncelleHepsi() {
+      var lcdK = document.getElementById("lcdKanal");
+      var lcdD = document.getElementById("lcdDeger");
+      var lcdAlt = document.getElementById("lcdAlt");
+      var sonuc = document.getElementById("sonucMetin");
       var svg = document.getElementById("modulGrafik");
-      eksenCiz(svg, "Frekans (250 - 6000 Hz)", "Kazanç (dB)");
-      svg.appendChild(svgEl("polyline", { points: "110,140 240," + (165 - hedef*2) + " 410," + (160 - hedef*2.2) + " 600," + (168 - hedef*1.8), fill: "none", stroke: "var(--nx-muted)", "stroke-dasharray": "5 4", "stroke-width": "1.8" }));
-      svg.appendChild(svgEl("polyline", { points: "110,145 240," + (165 - reig*2) + " 410," + (160 - reig*2.2) + " 600," + (168 - reig*1.8), fill: "none", stroke: "var(--nx-accent)", "stroke-width": "2.2" }));
+      document.getElementById("lblIkincilVal").textContent = String(secIkincil);
+
+          var hedef = Math.round(secIkincil * (secKulak === "NAL" ? 0.46 : 0.54));
+          var fark = anaVal - hedef;
+          var uyum = Math.abs(fark) <= 3 ? "Hedef ±3 dB Uyumlu" : fark > 3 ? "Aşırı Kazanç" : "Yetersiz Kazanç";
+          lcdK.textContent = secKulak + " · " + secMod + " dB Girdi · PTA=" + secIkincil + " dB";
+          lcdD.textContent = anaVal + " dB";
+          lcdAlt.innerHTML = "<span>Hedef REIG: <strong>" + hedef + " dB</strong></span><span>Uyum: <strong>" + uyum + "</strong></span>";
+          sonuc.innerHTML = "<strong>" + secKulak + " (" + secMod + " dB):</strong> Hedef = " + hedef + " dB · Ölçülen = " + anaVal + " dB (Fark: " + (fark >= 0 ? "+" : "") + fark + " dB) · <strong>" + uyum + "</strong>.";
+          eksenCiz(svg, "Frekans (250 - 6000 Hz)", "Kazanç (dB)");
+          var tPts = [], mPts = [];
+          [0,1,2,3,4,5].forEach(function (i) {
+            var x = 85 + i * 115;
+            var tVal = hedef + (i === 2 ? 4 : i === 5 ? -5 : 0);
+            var mVal = anaVal + (i === 2 ? 4 : i === 5 ? -5 : 0);
+            tPts.push(x + "," + (175 - tVal * 2.9).toFixed(1));
+            mPts.push(x + "," + (175 - mVal * 2.9).toFixed(1));
+          });
+          svg.appendChild(svgEl("polyline", { points: tPts.join(" "), fill: "none", stroke: "var(--nx-muted)", "stroke-width": "2", "stroke-dasharray": "5 4" }));
+          svg.appendChild(svgEl("polyline", { points: mPts.join(" "), fill: "none", stroke: "var(--nx-accent)", "stroke-width": "2.2" }));
+        
     }
+
     document.addEventListener("DOMContentLoaded", function () {
-      var b = document.getElementById("btnHesapla");
-      if (b) {
-        b.addEventListener("click", hesaplaVeCiz);
-        hesaplaVeCiz();
-      }
+      window.NexTRTactile.mountKnobSlider({
+        container: "devKnobHost",
+        min: 0, max: 45, step: 1, value: 24,
+        unit: "dB REIG", label: "\u00d6l\u00e7\u00fclen Ger\u00e7ek Kulak Kazanc\u0131 (dB)", knobLabel: "REIG",
+        onChange: function (v) { anaVal = v; guncelleHepsi(); }
+      });
+      document.querySelectorAll("#modBar [data-ear]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll("#modBar [data-ear]").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          secKulak = b.getAttribute("data-ear");
+          guncelleHepsi();
+        });
+      });
+      document.querySelectorAll("#turBar [data-mod]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll("#turBar [data-mod]").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          secMod = b.getAttribute("data-mod");
+          guncelleHepsi();
+        });
+      });
+      document.getElementById("inpIkincil").addEventListener("input", function (e) {
+        var y = Number(e.target.value);
+        if (y !== secIkincil) {
+          var yon = y > secIkincil ? 1 : -1;
+          secIkincil = y;
+          window.NexTRTactile.tick(yon, 1);
+          guncelleHepsi();
+        }
+      });
+      document.getElementById("btnTetik").addEventListener("click", function (e) {
+        var btn = e.currentTarget;
+        btn.classList.add("is-active");
+        gurultuCal(1500, 5, 500);
+        guncelleHepsi();
+        setTimeout(function () { btn.classList.remove("is-active"); }, 200);
+      });
+      guncelleHepsi();
     });
   </script>
 </body>

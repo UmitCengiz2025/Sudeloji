@@ -1,0 +1,367 @@
+/* NexTR / Sudeloji Cihaz LCD Ekranı, Fiziksel Döner Düğme ve Hassas Kaydırma Barı (0xCF Endüstriyel Minimalist) */
+
+/* Üst Koyu Cihaz LCD Ekranı */
+.nx-lcd {
+  background: #0d1724;
+  color: #e6eff9;
+  border: 1px solid #24364b;
+  border-radius: 8px;
+  padding: 11px 14px;
+  margin-bottom: 12px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+.nx-lcd-ust {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nx-lcd-kanal {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #cbd8e6;
+  letter-spacing: 0.2px;
+}
+
+.nx-lcd-deger {
+  font-size: 23px;
+  font-weight: 600;
+  color: #f8fafc;
+  letter-spacing: 0.3px;
+}
+
+.nx-lcd-alt {
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px solid #1e2e42;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 11.5px;
+  color: #93a7be;
+}
+
+.nx-lcd-alt strong {
+  color: #e2ecf7;
+  font-weight: 600;
+}
+
+/* Dokunsal Döner Düğme + Sürgü + Tetik Satırı */
+.nx-tactile-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  background: var(--nx-surface-alt);
+  border: 1px solid var(--nx-border);
+  border-radius: 8px;
+}
+
+.nx-knob-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nx-knob {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--nx-surface);
+  border: 1px solid var(--nx-border-strong);
+  cursor: ns-resize;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.12s ease, transform 0.08s ease;
+}
+
+.nx-knob:hover,
+.nx-knob:focus-visible {
+  border-color: var(--nx-accent);
+  outline: none;
+}
+
+.nx-knob.is-turning {
+  border-color: var(--nx-accent);
+  box-shadow: 0 0 0 2px var(--nx-accent-soft);
+}
+
+/* Çevre kademe çizgileri (statik halka) */
+.nx-knob-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px dashed var(--nx-border-strong);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.nx-knob-rotor {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--nx-surface-alt);
+  border: 1px solid var(--nx-border);
+  transform: rotate(0deg);
+  pointer-events: none;
+}
+
+.nx-knob-mark {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 3px;
+  height: 12px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--nx-accent);
+}
+
+.nx-knob-lbl {
+  font-size: 11px;
+  color: var(--nx-muted);
+  font-weight: 500;
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+/* Orta Yatay Kaydırma Barı + Stepper */
+.nx-fader-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.nx-fader-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--nx-muted);
+}
+
+.nx-fader-val {
+  font-family: ui-monospace, Consolas, monospace;
+  font-weight: 600;
+  color: var(--nx-text);
+}
+
+.nx-fader-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nx-step-btn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--nx-border-strong);
+  border-radius: 6px;
+  background: var(--nx-surface);
+  color: var(--nx-text);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.nx-step-btn:hover {
+  background: var(--nx-surface-alt);
+  border-color: var(--nx-accent);
+}
+
+.nx-step-btn:active {
+  transform: scale(0.95);
+}
+
+.nx-fader {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--nx-border);
+  outline: none;
+  cursor: pointer;
+}
+
+.nx-fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--nx-surface);
+  border: 1.5px solid var(--nx-accent);
+  cursor: ew-resize;
+}
+
+.nx-fader::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--nx-surface);
+  border: 1.5px solid var(--nx-accent);
+  cursor: ew-resize;
+}
+
+.nx-fader-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--nx-muted);
+  font-family: ui-monospace, Consolas, monospace;
+  padding: 0 2px;
+}
+
+/* Sağ Fiziksel Tetik / TON Düğmesi */
+.nx-ton-btn {
+  min-width: 72px;
+  height: 60px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--nx-accent);
+  background: var(--nx-accent);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  user-select: none;
+}
+
+.nx-ton-btn:hover {
+  opacity: 0.93;
+}
+
+.nx-ton-btn.is-active,
+.nx-ton-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.nx-ton-sub {
+  font-size: 10px;
+  font-weight: 400;
+  opacity: 0.88;
+}
+
+/* Dokunsal Mod / Frekans Chip Satırları */
+.nx-chip-block {
+  margin-bottom: 10px;
+}
+
+.nx-chip-lbl {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--nx-muted);
+  margin-bottom: 5px;
+}
+
+.nx-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.nx-chip-btn {
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--nx-text-2);
+  background: var(--nx-surface);
+  border: 1px solid var(--nx-border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+
+.nx-chip-btn:hover {
+  background: var(--nx-surface-alt);
+  border-color: var(--nx-border-strong);
+}
+
+.nx-chip-btn.active {
+  background: var(--nx-accent);
+  color: #ffffff;
+  border-color: var(--nx-accent);
+}
+
+/* Ayarlar Tick Satırı */
+.nx-tick-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+  border: 1px solid var(--nx-border);
+  border-radius: 8px;
+  background: var(--nx-surface-alt);
+  margin-bottom: 14px;
+}
+
+.nx-tick-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 13.5px;
+  color: var(--nx-text);
+  min-width: 0;
+}
+
+.nx-tick-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--nx-accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.nx-tactile-hint {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--nx-muted);
+}
+
+@media (max-width: 620px) {
+  .nx-tactile-row {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+  }
+  .nx-knob-wrap {
+    flex-direction: row;
+    justify-content: center;
+    gap: 12px;
+  }
+  .nx-ton-btn {
+    width: 100%;
+    height: 44px;
+    flex-direction: row;
+    gap: 8px;
+  }
+}

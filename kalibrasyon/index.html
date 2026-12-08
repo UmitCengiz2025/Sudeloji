@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Akustik Kalibrasyon Merkezi · Sudeloji</title>
+  <title>Akustik Kalibrasyon & Frekans Matrisi · Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
   <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css">
@@ -11,6 +11,7 @@
   <script src="/static/js/core/sud_static_api_shim.js"></script>
   <script src="/static/js/nx_tema_tekil.js"></script>
   <script src="/static/js/nx_glass_select.js" defer></script>
+  <script src="/static/js/nx_tactile_cihaz.js" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -18,8 +19,8 @@
     <div class="nx-a5-bar-sol">
       <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Sudeloji Logo">
       <div class="nx-a5-title-group">
-        <span class="nx-a5-brand">Akustik Kalibrasyon Merkezi</span>
-        <span class="nx-a5-subtitle">Kulaklık, ortam gürültüsü ve sihirbaz</span>
+        <span class="nx-a5-brand">Akustik Kalibrasyon</span>
+        <span class="nx-a5-subtitle">Kulaklık, ortam gürültüsü ve 11 frekans RETSPL ofsetleri</span>
       </div>
     </div>
     <nav class="nx-a5-bar-sag" aria-label="Gezinme">
@@ -33,42 +34,62 @@
       </a>
     </nav>
   </header>
-    <section class="nx-a5-sec">
+    <section class="nx-a5-sec" aria-labelledby="hub-h1">
       <div class="nx-a5-sec-head">
-        <h1>Akustik Kalibrasyon Merkezi</h1>
-        <span class="nx-a5-badge">Alt Modüller</span>
+        <h1 id="hub-h1">Kalibrasyon ve Frekans Sayfaları</h1>
+        <span class="nx-a5-badge">5 Alt Sayfa</span>
       </div>
       <div class="nx-a5-list">
+        <a class="nx-a5-row" href="/kalibrasyon/sihirbaz/index.html">
+          <div class="nx-a5-row-sol">
+            <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/><path d="M4 12h2"/><path d="M18 12h2"/></svg>
+            <div>
+              <div class="nx-a5-row-title">Adım Adım Kalibrasyon Sihirbazı</div>
+              <div class="nx-a5-row-sub">Referans ses seviyesi ve çıkış dengeleme</div>
+            </div>
+          </div>
+        </a>
         <a class="nx-a5-row" href="/kalibrasyon/kulaklik/index.html">
           <div class="nx-a5-row-sol">
-            <svg class="nx-a5-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M10 9l4 3-4 3"/></svg>
+            <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
             <div>
-              <div class="nx-a5-row-title">Kulaklık ve Transdüser Kalibrasyonu</div>
-              <div class="nx-a5-row-sub">TDH-39, DD45 ve Insert kulaklık dB SPL ofsetleri</div>
+              <div class="nx-a5-row-title">Kulaklık & Transdüser Profili</div>
+              <div class="nx-a5-row-sub">TDH-39, DD45, ER-3A ve HDA-200 ayarları</div>
             </div>
           </div>
         </a>
         <a class="nx-a5-row" href="/kalibrasyon/ortam/index.html">
           <div class="nx-a5-row-sol">
-            <svg class="nx-a5-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M10 9l4 3-4 3"/></svg>
+            <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M6 12h3l1.5-4 3 8 1.5-4H18"/></svg>
             <div>
               <div class="nx-a5-row-title">Ortam Gürültüsü Ölçümü</div>
-              <div class="nx-a5-row-sub">ANSI/ISO maksimum izin verilen arka plan gürültüsü</div>
+              <div class="nx-a5-row-sub">Kabin ve sınıf arka plan gürültü denetimi</div>
             </div>
           </div>
         </a>
-        <a class="nx-a5-row" href="/kalibrasyon/sihirbaz/index.html">
+        <a class="nx-a5-row" href="/frekanslar/index.html">
           <div class="nx-a5-row-sol">
-            <svg class="nx-a5-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M10 9l4 3-4 3"/></svg>
+            <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="M4 6h.01"/><path d="M4 12h.01"/><path d="M4 18h.01"/></svg>
             <div>
-              <div class="nx-a5-row-title">Adım Adım Kalibrasyon Sihirbazı</div>
-              <div class="nx-a5-row-sub">Referans seviye doğrulama akışı</div>
+              <div class="nx-a5-row-title">11 Frekans Ofset & RETSPL Matrisi</div>
+              <div class="nx-a5-row-sub">125–8000 Hz sağ/sol dB ofset tablosu</div>
+            </div>
+          </div>
+        </a>
+        <a class="nx-a5-row" href="/frekanslar/egri/index.html">
+          <div class="nx-a5-row-sol">
+            <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+            <div>
+              <div class="nx-a5-row-title">Canlı Sağ / Sol Kalibrasyon Eğrisi</div>
+              <div class="nx-a5-row-sub">Transdüser frekans yanıt eğrisi grafiği</div>
             </div>
           </div>
         </a>
       </div>
+      <div class="nx-a5-footer">
+        <span>Sudeloji · ANSI S3.6 / IEC 60318 Referans</span>
+      </div>
     </section>
   </main>
-
 </body>
 </html>

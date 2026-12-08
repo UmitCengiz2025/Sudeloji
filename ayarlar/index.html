@@ -8,9 +8,11 @@
   <link rel="manifest" href="/manifest.json">
   <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css">
+  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css">
   <script src="/static/js/core/sud_static_api_shim.js"></script>
   <script src="/static/js/nx_tema_tekil.js"></script>
   <script src="/static/js/nx_glass_select.js" defer></script>
+  <script src="/static/js/nx_tactile_cihaz.js"></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -19,7 +21,7 @@
       <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Sudeloji Logo">
       <div class="nx-a5-title-group">
         <span class="nx-a5-brand">Ayarlar</span>
-        <span class="nx-a5-subtitle">Tema seçimi ve klinik sistem tercihleri</span>
+        <span class="nx-a5-subtitle">Tema seçimi, dokunsal cihaz motoru ve sistem tercihleri</span>
       </div>
     </div>
     <nav class="nx-a5-bar-sag" aria-label="Gezinme">
@@ -35,13 +37,12 @@
   </header>
     <section class="nx-a5-sec" aria-labelledby="sud-ayar-h1">
       <div class="nx-a5-sec-head">
-        <h1 id="sud-ayar-h1">Ayarlar ve Tema Seçimi</h1>
+        <h1 id="sud-ayar-h1">Ayarlar, Tema &amp; Dokunsal Kontrol</h1>
         <span class="nx-a5-badge">Tek Merkez</span>
       </div>
-      <p class="nx-a5-desc">Görünüm teması yalnızca bu ekrandan seçilir ve tüm <strong>odyoloji.nextr.tr</strong> sayfalarına uygulanır.</p>
       <div class="nx-a5-form-grid">
         <div class="nx-a5-field">
-          <label class="nx-a5-label" for="sud-tema-sec">Arayüz Teması</label>
+          <label class="nx-a5-label" for="sud-tema-sec">Arayüz Teması (Tüm Sayfalar)</label>
           <div class="nx-glass-select" id="sud-tema-sec" data-name="nx_tema" data-value="light" data-nx-tema-secici="1">
             <button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false">
               <span class="nx-gs-label">Aydınlık (Varsayılan)</span>
@@ -55,17 +56,90 @@
           </div>
         </div>
       </div>
+
+      <div class="nx-tick-row">
+        <label class="nx-tick-label" for="sud-tactile-chk">
+          <input type="checkbox" id="sud-tactile-chk" checked>
+          <span><strong>Fiziksel Cihaz Dokunsal Geri Bildirimi (Tik Sesi &amp; Titreşim)</strong> — Düğme çevirirken ve sürgü kaydırırken tik-tik-tik sesi ve titreşim</span>
+        </label>
+        <button type="button" class="nx-a5-btn" id="sud-tactile-test" style="flex-shrink:0;">Test Et (Tik)</button>
+      </div>
+
       <div class="nx-a5-list">
-        <a class="nx-a5-row" href="/ayarlar/donanim/index.html"><div class="nx-a5-row-sol"><div><div class="nx-a5-row-title">Donanım ve Ses Çıkışı</div></div></div></a>
-        <a class="nx-a5-row" href="/ayarlar/isitsel/index.html"><div class="nx-a5-row-sol"><div><div class="nx-a5-row-title">İşitsel Parametreler</div></div></div></a>
-        <a class="nx-a5-row" href="/ayarlar/dil/index.html"><div class="nx-a5-row-sol"><div><div class="nx-a5-row-title">Dil ve Ses Lehçesi</div></div></div></a>
-        <a class="nx-a5-row" href="/ayarlar/uslup/index.html"><div class="nx-a5-row-sol"><div><div class="nx-a5-row-title">Klinik Rapor Üslubu</div></div></div></a>
-        <a class="nx-a5-row" href="/ayarlar/gorsel/index.html"><div class="nx-a5-row-sol"><div><div class="nx-a5-row-title">Görsel ve Okuma Ayarları</div></div></div></a>
-        <a class="nx-a5-row" href="/ayarlar/profil/index.html"><div class="nx-a5-row-sol"><div><div class="nx-a5-row-title">Klinisyen Profili</div></div></div></a>
-        <a class="nx-a5-row" href="/ayarlar/kvkk/index.html"><div class="nx-a5-row-sol"><div><div class="nx-a5-row-title">KVKK ve Veri Gizliliği</div></div></div></a>
+        <a class="nx-a5-row" href="/ayarlar/donanim/index.html">
+          <div class="nx-a5-row-sol">
+            <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <div>
+              <div class="nx-a5-row-title">Donanım, Kamera (K3 VRA) & Ses Çıkışı</div>
+              <div class="nx-a5-row-sub">Kamera, mikrofon ve donanım tercihleri</div>
+            </div>
+          </div>
+        </a>
+        <a class="nx-a5-row" href="/ayarlar/isitsel/index.html">
+          <div class="nx-a5-row-sol">
+            <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+            <div>
+              <div class="nx-a5-row-title">İşitsel Çıkış & Mikrofon Bekçisi</div>
+              <div class="nx-a5-row-sub">SPL sınırlayıcı, çıkış dengesi ve işitsel parametreler</div>
+            </div>
+          </div>
+        </a>
+        <a class="nx-a5-row" href="/ayarlar/dil/index.html">
+          <div class="nx-a5-row-sol">
+            <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            <div>
+              <div class="nx-a5-row-title">Dil Seçimi & Ses Paketi</div>
+              <div class="nx-a5-row-sub">Arayüz dili ve lehçe seçimi</div>
+            </div>
+          </div>
+        </a>
+        <a class="nx-a5-row" href="/ayarlar/uslup/index.html">
+          <div class="nx-a5-row-sol">
+            <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <div>
+              <div class="nx-a5-row-title">Klinik Rapor & İletişim Üslubu</div>
+              <div class="nx-a5-row-sub">Konuşma tarzı ve klinik rapor notu kuralları</div>
+            </div>
+          </div>
+        </a>
+        <a class="nx-a5-row" href="/ayarlar/gorsel/index.html">
+          <div class="nx-a5-row-sol">
+            <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            <div>
+              <div class="nx-a5-row-title">Görsel & Okuma Ayarları</div>
+              <div class="nx-a5-row-sub">Yazı ölçeği, kontrast ve erişilebilirlik</div>
+            </div>
+          </div>
+        </a>
+        <a class="nx-a5-row" href="/ayarlar/profil/index.html">
+          <div class="nx-a5-row-sol">
+            <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <div>
+              <div class="nx-a5-row-title">Klinisyen & Akademik Profili</div>
+              <div class="nx-a5-row-sub">Odyolog kimliği ve mezuniyet geçişi</div>
+            </div>
+          </div>
+        </a>
+        <a class="nx-a5-row" href="/ayarlar/kvkk/index.html">
+          <div class="nx-a5-row-sol">
+            <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <div>
+              <div class="nx-a5-row-title">KVKK Yerel Veri & Yedekleme</div>
+              <div class="nx-a5-row-sub">Veri gizliliği, yedek dışa/içe aktarma</div>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="nx-a5-footer">
+        <span>Sudeloji · Tüm Tercihler Yerel Tarayıcıda Saklanır</span>
       </div>
     </section>
   </main>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.NexTRTema)window.NexTRTema.bagla();});</script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.NexTRTema) window.NexTRTema.bagla();
+      if (window.NexTRTactile) window.NexTRTactile.bindSettingsCheckbox("sud-tactile-chk", "sud-tactile-test");
+    });
+  </script>
 </body>
 </html>

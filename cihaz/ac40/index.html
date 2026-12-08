@@ -5,89 +5,122 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AC40 Saf Ses Odyometresi · Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
+  <link rel="manifest" href="/manifest.json">
   <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css">
+  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css">
   <script src="/static/js/core/sud_static_api_shim.js"></script>
   <script src="/static/js/nx_tema_tekil.js"></script>
   <script src="/static/js/nx_glass_select.js" defer></script>
+  <script src="/static/js/nx_tactile_cihaz.js"></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
-    <header class="nx-a5-bar">
-      <div class="nx-a5-bar-sol">
-        <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Sudeloji Logo">
-        <div class="nx-a5-title-group">
-          <span class="nx-a5-brand">AC40 Saf Ses Odyometresi</span>
-          <span class="nx-a5-subtitle">Saf ses hava/kemik yolu eşik ve PTA özeti</span>
-        </div>
+  <header class="nx-a5-bar">
+    <div class="nx-a5-bar-sol">
+      <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Sudeloji Logo">
+      <div class="nx-a5-title-group">
+        <span class="nx-a5-brand">AC40 Saf Ses Odyometresi</span>
+        <span class="nx-a5-subtitle">Saf ses hava/kemik yolu, maskeleme ve pasif mercek konsolu</span>
       </div>
-      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
-        <a class="nx-a5-nav-link" href="/cihaz/gruplar/saf-ses-konusma/index.html">
-          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-          Geri
-        </a>
-        <a class="nx-a5-nav-link" href="https://nextr.tr">
-          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
-          Ana Sayfa
-        </a>
-      </nav>
-    </header>
-
+    </div>
+    <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+      <a class="nx-a5-nav-link" href="/cihaz/gruplar/saf-ses-konusma/index.html">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        Geri
+      </a>
+      <a class="nx-a5-nav-link" href="https://nextr.tr">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        Ana Sayfa
+      </a>
+    </nav>
+  </header>
     <section class="nx-a5-sec" aria-labelledby="mod-h1">
       <div class="nx-a5-sec-head">
-        <h1 id="mod-h1">AC40 Saf Ses Odyometresi</h1>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3"/><rect x="6" y="9" width="12" height="7" rx="1"/><circle cx="10" cy="21" r="2.2"/><circle cx="23" cy="20" r="2.8"/><path d="M23 17.2v2.2"/><path d="M7 14l2.5-2.5 2 1.5 3-3"/><path d="M21 10h5"/><path d="M21 13h4"/></svg>
+          <h1 id="mod-h1">AC40 Saf Ses Odyometresi</h1>
+        </div>
         <span class="nx-a5-badge">K2 · Saf Ses</span>
       </div>
-      <div class="nx-a5-form-grid">
-        <div class="nx-a5-field"><label class="nx-a5-label">Kulak</label>          <div class="nx-glass-select" id="pKulak" data-value="sag">
-            <button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false">
-              <span class="nx-gs-label">Sağ Kulak (O)</span>
-              <svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </button>
-            <div class="nx-gs-menu" role="listbox">
-              <button type="button" class="nx-gs-opt is-selected" role="option" data-value="sag" data-selected="1">Sağ Kulak (O)</button>
-              <button type="button" class="nx-gs-opt" role="option" data-value="sol">Sol Kulak (X)</button>
-            </div>
-          </div></div>
-        <div class="nx-a5-field"><label class="nx-a5-label">İletim Yolu</label>          <div class="nx-glass-select" id="pYol" data-value="hava">
-            <button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false">
-              <span class="nx-gs-label">Hava Yolu</span>
-              <svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </button>
-            <div class="nx-gs-menu" role="listbox">
-              <button type="button" class="nx-gs-opt is-selected" role="option" data-value="hava" data-selected="1">Hava Yolu</button>
-              <button type="button" class="nx-gs-opt" role="option" data-value="kemik">Kemik Yolu</button>
-            </div>
-          </div></div>
-        <div class="nx-a5-field"><label class="nx-a5-label">Test Frekansı</label>          <div class="nx-glass-select" id="pFreq" data-value="500">
-            <button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false">
-              <span class="nx-gs-label">500 Hz</span>
-              <svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </button>
-            <div class="nx-gs-menu" role="listbox">
-              <button type="button" class="nx-gs-opt is-selected" role="option" data-value="500" data-selected="1">500 Hz</button>
-              <button type="button" class="nx-gs-opt" role="option" data-value="1000">1000 Hz</button>
-              <button type="button" class="nx-gs-opt" role="option" data-value="2000">2000 Hz</button>
-              <button type="button" class="nx-gs-opt" role="option" data-value="4000">4000 Hz</button>
-              <button type="button" class="nx-gs-opt" role="option" data-value="250">250 Hz</button>
-              <button type="button" class="nx-gs-opt" role="option" data-value="8000">8000 Hz</button>
-            </div>
-          </div></div>
-        <div class="nx-a5-field"><label class="nx-a5-label">Eşik Şiddeti (dB HL)</label><input class="nx-a5-input" id="pDb" type="number" min="-10" max="110" step="5" value="25"></div>
+      <div class="nx-lcd" aria-live="polite">
+        <div class="nx-lcd-ust">
+          <span class="nx-lcd-kanal" id="lcdKanal">1000 Hz · Sağ (O) · Hava Yolu</span>
+          <span class="nx-lcd-deger" id="lcdDeger">25 dB HL</span>
+        </div>
+        <div class="nx-lcd-alt">
+          <span>Sağ SSO: <strong id="lcdSagPta">—</strong> · Sol SSO: <strong id="lcdSolPta">—</strong></span>
+          <span>WHO-2021: <strong id="lcdWho">Ölçüm Bekleniyor</strong></span>
+          <span>Mercek Kazancı: <strong id="lcdMercek">Yok (0 dB)</strong></span>
+        </div>
       </div>
+
+      <div class="nx-chip-block">
+        <span class="nx-chip-lbl">Test Frekansı (Hz)</span>
+        <div class="nx-chip-group" id="acFreqBar">
+          <button type="button" class="nx-chip-btn" data-freq="125">125</button>
+          <button type="button" class="nx-chip-btn" data-freq="250">250</button>
+          <button type="button" class="nx-chip-btn" data-freq="500">500</button>
+          <button type="button" class="nx-chip-btn" data-freq="750">750</button>
+          <button type="button" class="nx-chip-btn active" data-freq="1000">1k</button>
+          <button type="button" class="nx-chip-btn" data-freq="1500">1.5k</button>
+          <button type="button" class="nx-chip-btn" data-freq="2000">2k</button>
+          <button type="button" class="nx-chip-btn" data-freq="3000">3k</button>
+          <button type="button" class="nx-chip-btn" data-freq="4000">4k</button>
+          <button type="button" class="nx-chip-btn" data-freq="6000">6k</button>
+          <button type="button" class="nx-chip-btn" data-freq="8000">8k</button>
+        </div>
+      </div>
+
+      <div class="nx-tactile-row">
+        <div id="acKnobHost" style="display:contents;"></div>
+        <button type="button" class="nx-ton-btn" id="btnTon" data-no-tick="1">
+          <span>TON</span>
+          <span class="nx-ton-sub" id="tonSubLbl">Sürekli</span>
+        </button>
+      </div>
+
+      <div class="nx-chip-block" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+        <div>
+          <span class="nx-chip-lbl">Kulak · Mod · Pasif Mercek</span>
+          <div class="nx-chip-group">
+            <button type="button" class="nx-chip-btn active" data-ear="R">Sağ (O)</button>
+            <button type="button" class="nx-chip-btn" data-ear="L">Sol (X)</button>
+            <button type="button" class="nx-chip-btn active" data-mod="surekli">Sürekli</button>
+            <button type="button" class="nx-chip-btn" data-mod="kesikli">Kesikli</button>
+            <button type="button" class="nx-chip-btn" data-mod="warble">Warble</button>
+            <button type="button" class="nx-chip-btn active" data-lens="0">Mercek: Yok</button>
+            <button type="button" class="nx-chip-btn" data-lens="1">Takılı</button>
+          </div>
+        </div>
+        <div>
+          <span class="nx-chip-lbl">İletim ve Klinik Sembol Modu</span>
+          <div class="nx-chip-group">
+            <button type="button" class="nx-chip-btn active" data-cond="AC">Hava (O/X)</button>
+            <button type="button" class="nx-chip-btn" data-cond="AC_M">Maskeli (△/□)</button>
+            <button type="button" class="nx-chip-btn" data-cond="BC">Kemik (&lt;/&gt;)</button>
+            <button type="button" class="nx-chip-btn" data-cond="BC_M">M.Kemik ([/])</button>
+            <button type="button" class="nx-chip-btn" id="btnNrToggle">NR: Kapalı</button>
+          </div>
+        </div>
+      </div>
+
       <div class="nx-a5-actions">
-        <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnHesapla">Ölçümü Hesapla &amp; Çiz</button>
-        <button type="button" class="nx-a5-btn" id="btnSesTest">Saf Ses / Uyaran Dinle</button>
+        <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnIsaretle" data-tick="1">Eşiği İşaretle</button>
+        <button type="button" class="nx-a5-btn" id="btnBazKaydet" data-tick="1">Baz Kaydet (Önce)</button>
+        <button type="button" class="nx-a5-btn" id="btnKatmanToggle" data-tick="1">Önce/Sonra: Kapalı</button>
+        <button type="button" class="nx-a5-btn" id="btnTemizle" data-tick="1">Grafiği Temizle</button>
       </div>
-      <div class="nx-a5-result" id="sonucMetin" style="margin-bottom:14px;">Parametreleri seçip hesapla düğmesine basın.</div>
-      <svg id="modulGrafik" viewBox="0 0 740 220" width="100%" height="220" role="img" aria-label="AC40 Saf Ses Odyometresi ölçüm grafiği" style="display:block;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);"></svg>
+
+      <div class="nx-a5-result" id="sonucMetin" style="margin-bottom:10px;">Plateau Guard Hazır: Sağ 25 dB HL (IA sınırının altında · maskeleme gerekmiyor).</div>
+      <svg id="modulGrafik" viewBox="0 0 740 220" width="100%" height="220" role="img" aria-label="Canlı Odyogram (125 - 8000 Hz)" style="display:block;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);"></svg>
+      <div class="nx-tactile-hint">Kısayollar: Space (Ton) · ↑↓ (±5 dB) · ←→ (Frekans) · R/L (Kulak) · Enter (Eşiği İşaretle)</div>
+      <div class="nx-a5-footer">
+        <span>Sudeloji Klinik Cihaz · Fiziksel Dokunsal Konsol</span>
+      </div>
     </section>
   </main>
   <script>
-    function selVal(id) {
-      var el = document.getElementById(id);
-      return el ? (el.value || el.getAttribute("data-value") || "") : "";
-    }
     function svgTemiz(svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); }
     function svgEl(tag, attrs) {
       var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -97,62 +130,299 @@
     function eksenCiz(svg, xLabel, yLabel) {
       svgTemiz(svg);
       for (var gx = 60; gx <= 700; gx += 80) {
-        svg.appendChild(svgEl("line", { x1: gx, y1: 20, x2: gx, y2: 185, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
+        svg.appendChild(svgEl("line", { x1: gx, y1: 18, x2: gx, y2: 182, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
       }
-      for (var gy = 20; gy <= 185; gy += 33) {
+      for (var gy = 18; gy <= 182; gy += 33) {
         svg.appendChild(svgEl("line", { x1: 60, y1: gy, x2: 700, y2: gy, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
       }
-      var tX = svgEl("text", { x: 380, y: 210, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11" });
+      var tX = svgEl("text", { x: 380, y: 204, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11" });
       tX.textContent = xLabel;
       svg.appendChild(tX);
-      var tY = svgEl("text", { x: 18, y: 105, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11", transform: "rotate(-90 18 105)" });
+      var tY = svgEl("text", { x: 18, y: 100, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11", transform: "rotate(-90 18 100)" });
       tY.textContent = yLabel;
       svg.appendChild(tY);
     }
-    function safSesCal(freqHz, sureMs) {
+    function sesCal(freqHz, sureMs, mod) {
       try {
-        var Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        var ctx = new Ctx();
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        var ctx = new AC();
         var osc = ctx.createOscillator();
         var gain = ctx.createGain();
+        var t = ctx.currentTime;
+        var s = (sureMs || 500) / 1000;
         osc.type = "sine";
-        osc.frequency.value = Number(freqHz) || 1000;
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + (sureMs || 500) / 1000);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + (sureMs || 500) / 1000);
+        osc.frequency.setValueAtTime(Number(freqHz) || 1000, t);
+        if (mod === "warble") {
+          var lfo = ctx.createOscillator();
+          var lg = ctx.createGain();
+          lfo.frequency.value = 5;
+          lg.gain.value = (Number(freqHz) || 1000) * 0.04;
+          lfo.connect(lg).connect(osc.frequency);
+          lfo.start(t);
+          lfo.stop(t + s);
+        }
+        if (mod === "kesikli") {
+          gain.gain.setValueAtTime(0.09, t);
+          gain.gain.setValueAtTime(0.005, t + s * 0.35);
+          gain.gain.setValueAtTime(0.09, t + s * 0.55);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + s);
+        } else {
+          gain.gain.setValueAtTime(0.09, t);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + s);
+        }
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + s + 0.02);
+      } catch (_) {}
+    }
+    function gurultuCal(freqMerkez, snrDb, sureMs) {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        var ctx = new AC();
+        var s = (sureMs || 650) / 1000;
+        var len = Math.floor(ctx.sampleRate * s);
+        var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        var ch = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+        var nSrc = ctx.createBufferSource();
+        nSrc.buffer = buf;
+        var flt = ctx.createBiquadFilter();
+        flt.type = "bandpass";
+        flt.frequency.value = freqMerkez || 1000;
+        flt.Q.value = 1.6;
+        var ng = ctx.createGain();
+        ng.gain.value = Math.min(0.12, Math.max(0.01, 0.05 * Math.pow(10, -(snrDb || 0) / 30)));
+        nSrc.connect(flt).connect(ng).connect(ctx.destination);
+        nSrc.start();
+        if (freqMerkez > 0) sesCal(freqMerkez, sureMs, "surekli");
       } catch (_) {}
     }
 
-    var acEsikler = { "250": 20, "500": 25, "1000": 25, "2000": 30, "4000": 40, "8000": 45 };
-    function hesaplaVeCiz() {
-      var k = selVal("pKulak"), f = selVal("pFreq"), db = Math.max(-10, Math.min(110, Number(document.getElementById("pDb").value) || 0));
-      acEsikler[f] = db;
-      var pta = Math.round((acEsikler["500"] + acEsikler["1000"] + acEsikler["2000"]) / 3);
-      var derece = pta <= 15 ? "Normal" : pta <= 25 ? "Çok Hafif" : pta <= 40 ? "Hafif" : pta <= 55 ? "Orta" : pta <= 70 ? "Orta-İleri" : pta <= 90 ? "İleri" : "Çok İleri";
-      document.getElementById("sonucMetin").innerHTML = "<strong>" + (k === "sag" ? "Sağ" : "Sol") + " (" + selVal("pYol") + "):</strong> " + f + " Hz = " + db + " dB HL · <strong>PTA (500-1k-2k):</strong> " + pta + " dB HL (" + derece + ")";
-      var svg = document.getElementById("modulGrafik");
-      eksenCiz(svg, "Frekans (250 - 8000 Hz)", "dB HL (-10 .. 110)");
-      var freqs = ["250","500","1000","2000","4000","8000"];
-      var pts = [];
-      for (var i = 0; i < freqs.length; i++) {
-        var x = 85 + i * 115;
-        var y = 25 + ((acEsikler[freqs[i]] + 10) / 120) * 155;
-        pts.push(x + "," + y.toFixed(1));
-        svg.appendChild(svgEl("circle", { cx: x, cy: y, r: 5, fill: "var(--nx-surface)", stroke: "var(--nx-accent)", "stroke-width": "2" }));
-      }
-      svg.insertBefore(svgEl("polyline", { points: pts.join(" "), fill: "none", stroke: "var(--nx-accent)", "stroke-width": "2" }), svg.firstChild);
+    var FREQS = [125, 250, 500, 750, 1000, 1500, 2000, 3000, 4000, 6000, 8000];
+    var PTA4 = [500, 1000, 2000, 4000];
+    var LENS_GAIN = { 125: 2, 250: 3, 500: 5, 750: 7, 1000: 9, 1500: 11, 2000: 12, 3000: 11, 4000: 9, 6000: 6, 8000: 4 };
+    var durum = {
+      freq: 1000, db: 25, ear: "R", mod: "surekli", cond: "AC", lens: false, nr: false, katman: false,
+      noktalar: { R: { AC: { "500": 25, "1000": 25, "2000": 30, "4000": 40 }, AC_M: {}, BC: {}, BC_M: {} }, L: { AC: {}, AC_M: {}, BC: {}, BC_M: {} } },
+      baz: { R: {}, L: {} },
+      nrMap: {}
+    };
+    var knobCtrl = null;
+
+    function modEtiket(m) { return m === "surekli" ? "Sürekli" : m === "kesikli" ? "Kesikli" : "Warble"; }
+    function condEtiket(c) {
+      return c === "AC" ? "Hava Yolu" : c === "AC_M" ? "Maskeli Hava" : c === "BC" ? "Kemik Yolu" : "Maskeli Kemik";
     }
-    document.getElementById("btnSesTest")?.addEventListener("click", function(){ safSesCal(selVal("pFreq"), 450); });
-    document.addEventListener("DOMContentLoaded", function () {
-      var b = document.getElementById("btnHesapla");
-      if (b) {
-        b.addEventListener("click", hesaplaVeCiz);
-        hesaplaVeCiz();
+    function ssoHesapla(ear) {
+      var vals = [];
+      PTA4.forEach(function (f) {
+        var v = durum.noktalar[ear].AC_M[f];
+        if (v === undefined) v = durum.noktalar[ear].AC[f];
+        if (v !== undefined) vals.push(Number(v));
+      });
+      if (!vals.length) return null;
+      return Math.round(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length);
+    }
+    function whoSinifla(pta) {
+      if (pta === null) return "Ölçüm Bekleniyor";
+      if (pta < 20) return "Normal İşitme (< 20 dB)";
+      if (pta < 35) return "Hafif Kayıp (20–34 dB)";
+      if (pta < 50) return "Orta Kayıp (35–49 dB)";
+      if (pta < 65) return "Orta-İleri (50–64 dB)";
+      if (pta < 80) return "İleri Kayıp (65–79 dB)";
+      return "Çok İleri (≥ 80 dB)";
+    }
+    function guncellePlateauGuard() {
+      var d = durum.db;
+      var karsi = durum.ear === "R" ? "Sol" : "Sağ";
+      var msg = "";
+      if (durum.cond === "BC" && d >= 10) {
+        msg = "Plateau Guard: Kemik yolu IA ≈ 0 dB — karşı (" + karsi + ") kulağa maskeleme önerilir.";
+      } else if (durum.cond === "AC" && d >= 40) {
+        msg = "Plateau Guard Uyarısı: " + d + " dB HL hava yolu eşiği IA (40 dB) sınırını aştı — karşı kulak maskelemesi değerlendirin.";
+      } else {
+        msg = "Plateau Guard Hazır: " + (durum.ear === "R" ? "Sağ" : "Sol") + " " + d + " dB HL (IA sınırının altında · maskeleme gerekmiyor).";
       }
+      document.getElementById("sonucMetin").textContent = msg;
+    }
+    function guncelleLcd() {
+      var kulakTxt = durum.ear === "R" ? "Sağ (O)" : "Sol (X)";
+      document.getElementById("lcdKanal").textContent = durum.freq + " Hz · " + kulakTxt + " · " + condEtiket(durum.cond) + (durum.nr ? " [NR]" : "");
+      document.getElementById("lcdDeger").textContent = durum.db + " dB HL";
+      var sR = ssoHesapla("R"), sL = ssoHesapla("L");
+      document.getElementById("lcdSagPta").textContent = sR === null ? "—" : (sR + " dB");
+      document.getElementById("lcdSolPta").textContent = sL === null ? "—" : (sL + " dB");
+      var anaSso = sR !== null ? sR : sL;
+      document.getElementById("lcdWho").textContent = whoSinifla(anaSso);
+      var mGain = durum.lens ? (LENS_GAIN[durum.freq] || 8) : 0;
+      document.getElementById("lcdMercek").textContent = durum.lens ? ("Takılı (+" + mGain + " dB)") : "Yok (0 dB)";
+      document.getElementById("tonSubLbl").textContent = modEtiket(durum.mod);
+      guncellePlateauGuard();
+    }
+    function cizOdyogram() {
+      var svg = document.getElementById("modulGrafik");
+      svgTemiz(svg);
+      var xs = [];
+      for (var i = 0; i < FREQS.length; i++) {
+        var x = 60 + (i / (FREQS.length - 1)) * 640;
+        xs.push(x);
+        svg.appendChild(svgEl("line", { x1: x, y1: 18, x2: x, y2: 182, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
+        var fl = svgEl("text", { x: x, y: 198, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "10" });
+        fl.textContent = FREQS[i] >= 1000 ? (FREQS[i] / 1000) + "k" : String(FREQS[i]);
+        svg.appendChild(fl);
+      }
+      for (var db = -10; db <= 110; db += 20) {
+        var y = 18 + ((db + 10) / 120) * 164;
+        svg.appendChild(svgEl("line", { x1: 60, y1: y, x2: 700, y2: y, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
+        var dl = svgEl("text", { x: 48, y: y + 3, "text-anchor": "end", fill: "var(--nx-muted)", "font-size": "10" });
+        dl.textContent = String(db);
+        svg.appendChild(dl);
+      }
+      // Baz katman (Önce/Sonra)
+      if (durum.katman) {
+        ["R", "L"].forEach(function (ear) {
+          var pts = [];
+          FREQS.forEach(function (f, idx) {
+            if (durum.baz[ear][f] !== undefined) {
+              var yy = 18 + ((durum.baz[ear][f] + 10) / 120) * 164;
+              pts.push(xs[idx].toFixed(1) + "," + yy.toFixed(1));
+            }
+          });
+          if (pts.length >= 2) {
+            svg.appendChild(svgEl("polyline", { points: pts.join(" "), fill: "none", stroke: "var(--nx-muted)", "stroke-width": "1.5", "stroke-dasharray": "4 3" }));
+          }
+        });
+      }
+      // Aktif AC eğrileri ve semboller
+      [{ ear: "R", renk: "#dc2626", simge: "O" }, { ear: "L", renk: "#2563eb", simge: "X" }].forEach(function (cfg) {
+        var acPts = [];
+        FREQS.forEach(function (f, idx) {
+          var val = durum.noktalar[cfg.ear].AC_M[f];
+          var sim = cfg.ear === "R" ? "△" : "□";
+          if (val === undefined) { val = durum.noktalar[cfg.ear].AC[f]; sim = cfg.simge; }
+          if (val !== undefined) {
+            var y = 18 + ((Number(val) + 10) / 120) * 164;
+            acPts.push(xs[idx].toFixed(1) + "," + y.toFixed(1));
+            var t = svgEl("text", { x: xs[idx], y: y + 4, "text-anchor": "middle", fill: cfg.renk, "font-size": "12", "font-weight": "700" });
+            t.textContent = sim;
+            svg.appendChild(t);
+          }
+          var bcVal = durum.noktalar[cfg.ear].BC_M[f];
+          var bcSim = cfg.ear === "R" ? "[" : "]";
+          if (bcVal === undefined) { bcVal = durum.noktalar[cfg.ear].BC[f]; bcSim = cfg.ear === "R" ? "<" : ">"; }
+          if (bcVal !== undefined) {
+            var by = 18 + ((Number(bcVal) + 10) / 120) * 164;
+            var bt = svgEl("text", { x: xs[idx], y: by + 4, "text-anchor": "middle", fill: cfg.renk, "font-size": "12", "font-weight": "700" });
+            bt.textContent = bcSim;
+            svg.appendChild(bt);
+          }
+        });
+        if (acPts.length >= 2) {
+          svg.insertBefore(svgEl("polyline", { points: acPts.join(" "), fill: "none", stroke: cfg.renk, "stroke-width": "1.8" }), svg.firstChild);
+        }
+      });
+    }
+    function esigiIsaretle() {
+      var val = durum.db;
+      if (durum.lens) val = Math.max(-10, val - (LENS_GAIN[durum.freq] || 8));
+      durum.noktalar[durum.ear][durum.cond][String(durum.freq)] = val;
+      durum.nrMap[durum.ear + "_" + durum.cond + "_" + durum.freq] = durum.nr;
+      guncelleLcd();
+      cizOdyogram();
+    }
+    function tonVer() {
+      var btn = document.getElementById("btnTon");
+      if (btn) btn.classList.add("is-active");
+      sesCal(durum.freq, 460, durum.mod);
+      setTimeout(function () { if (btn) btn.classList.remove("is-active"); }, 220);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      knobCtrl = window.NexTRTactile.mountKnobSlider({
+        container: "acKnobHost",
+        min: -10, max: 110, step: 5, value: 25, unit: "dB HL",
+        label: "Şiddet Seviyesi (-10 .. 110 dB)", knobLabel: "dB HL",
+        onChange: function (v) { durum.db = v; guncelleLcd(); }
+      });
+
+      document.querySelectorAll("#acFreqBar [data-freq]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll("#acFreqBar [data-freq]").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          durum.freq = Number(b.getAttribute("data-freq"));
+          guncelleLcd();
+        });
+      });
+      document.querySelectorAll("[data-ear]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll("[data-ear]").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          durum.ear = b.getAttribute("data-ear");
+          guncelleLcd();
+        });
+      });
+      document.querySelectorAll("[data-mod]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll("[data-mod]").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          durum.mod = b.getAttribute("data-mod");
+          guncelleLcd();
+        });
+      });
+      document.querySelectorAll("[data-lens]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll("[data-lens]").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          durum.lens = b.getAttribute("data-lens") === "1";
+          guncelleLcd();
+        });
+      });
+      document.querySelectorAll("[data-cond]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll("[data-cond]").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          durum.cond = b.getAttribute("data-cond");
+          guncelleLcd();
+        });
+      });
+      document.getElementById("btnNrToggle").addEventListener("click", function (e) {
+        durum.nr = !durum.nr;
+        e.currentTarget.classList.toggle("active", durum.nr);
+        e.currentTarget.textContent = "NR: " + (durum.nr ? "Açık" : "Kapalı");
+        guncelleLcd();
+      });
+      document.getElementById("btnTon").addEventListener("click", tonVer);
+      document.getElementById("btnIsaretle").addEventListener("click", esigiIsaretle);
+      document.getElementById("btnBazKaydet").addEventListener("click", function () {
+        durum.baz = { R: Object.assign({}, durum.noktalar.R.AC), L: Object.assign({}, durum.noktalar.L.AC) };
+        durum.katman = true;
+        document.getElementById("btnKatmanToggle").textContent = "Önce/Sonra: Açık";
+        cizOdyogram();
+      });
+      document.getElementById("btnKatmanToggle").addEventListener("click", function (e) {
+        durum.katman = !durum.katman;
+        e.currentTarget.textContent = "Önce/Sonra: " + (durum.katman ? "Açık" : "Kapalı");
+        cizOdyogram();
+      });
+      document.getElementById("btnTemizle").addEventListener("click", function () {
+        durum.noktalar = { R: { AC: {}, AC_M: {}, BC: {}, BC_M: {} }, L: { AC: {}, AC_M: {}, BC: {}, BC_M: {} } };
+        guncelleLcd();
+        cizOdyogram();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+        if (e.code === "Space") { e.preventDefault(); tonVer(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); knobCtrl.setValue(durum.db + 5, false); window.NexTRTactile.tick(1, 1); }
+        else if (e.key === "ArrowDown") { e.preventDefault(); knobCtrl.setValue(durum.db - 5, false); window.NexTRTactile.tick(-1, 1); }
+        else if (e.key === "Enter") { esigiIsaretle(); }
+        else if (e.key === "r" || e.key === "R") { document.querySelector('[data-ear="R"]').click(); }
+        else if (e.key === "l" || e.key === "L") { document.querySelector('[data-ear="L"]').click(); }
+      });
+
+      guncelleLcd();
+      cizOdyogram();
     });
   </script>
 </body>

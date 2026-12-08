@@ -1,0 +1,85 @@
+/* Sudeloji Eski/Karma Alt Sayfalar İçin NexTR A5 Ortak Stil Köprüsü */
+:root {
+  --ink: var(--nx-text);
+  --muted: var(--nx-muted);
+  --panel: var(--nx-surface);
+  --bg-rad: var(--nx-bg);
+  --border: var(--nx-border);
+  --copper: var(--nx-accent);
+  --accent: var(--nx-accent);
+  --ok: var(--nx-ok);
+  --warn: var(--nx-warn);
+  --danger: var(--nx-bad);
+  --hdr-bg: var(--nx-surface);
+  --baskent-red: var(--nx-border-strong);
+  --radius: 8px;
+}
+
+.nx-a5-sec .hdr,
+.nx-a5-sec .topbar,
+.nx-a5-sec .sud-topbar,
+.nx-a5-sec .sud-portal-header,
+.nx-a5-sec #themeSeg,
+.nx-a5-sec .sud-theme-seg,
+.nx-a5-sec [data-theme-opt],
+.nx-a5-sec .sud-bottom-dock,
+.nx-a5-sec .sud-bot-rail {
+  display: none !important;
+}
+
+.nx-a5-sec .vk-main,
+.nx-a5-sec .esl-main,
+.nx-a5-sec .hub-main,
+.nx-a5-sec .wrap,
+.nx-a5-sec .shell,
+.nx-a5-sec .sud-vitrin-main,
+.nx-a5-sec main {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  background: transparent !important;
+}
+
+.nx-a5-sec .vk-card,
+.nx-a5-sec .card,
+.nx-a5-sec .esl-card,
+.nx-a5-sec .hub-hero,
+.nx-a5-sec .panel {
+  background: var(--nx-surface) !important;
+  color: var(--nx-text) !important;
+  border: 1px solid var(--nx-border) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+.nx-a5-sec .sud-btn,
+.nx-a5-sec button.btn {
+  border-radius: 6px;
+  border: 1px solid var(--nx-border-strong);
+  background: var(--nx-surface);
+  color: var(--nx-text);
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.nx-a5-sec .sud-btn.primary,
+.nx-a5-sec button.btn.primary {
+  background: var(--nx-accent);
+  border-color: var(--nx-accent);
+  color: #ffffff;
+}
+
+.nx-a5-sec .f-input,
+.nx-a5-sec .f-area,
+.nx-a5-sec input[type="text"],
+.nx-a5-sec input[type="number"],
+.nx-a5-sec input[type="date"],
+.nx-a5-sec textarea {
+  background: var(--nx-surface);
+  color: var(--nx-text);
+  border: 1px solid var(--nx-border);
+  border-radius: 6px;
+}

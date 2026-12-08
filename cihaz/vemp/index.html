@@ -5,66 +5,83 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>cVEMP / oVEMP Vestibüler Miyojenik · Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
+  <link rel="manifest" href="/manifest.json">
   <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css">
+  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css">
   <script src="/static/js/core/sud_static_api_shim.js"></script>
   <script src="/static/js/nx_tema_tekil.js"></script>
   <script src="/static/js/nx_glass_select.js" defer></script>
+  <script src="/static/js/nx_tactile_cihaz.js"></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
-    <header class="nx-a5-bar">
-      <div class="nx-a5-bar-sol">
-        <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Sudeloji Logo">
-        <div class="nx-a5-title-group">
-          <span class="nx-a5-brand">cVEMP / oVEMP Vestibüler Miyojenik</span>
-          <span class="nx-a5-subtitle">P13/N23 latans ve kulaklar arası asimetri oranı</span>
-        </div>
+  <header class="nx-a5-bar">
+    <div class="nx-a5-bar-sol">
+      <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Sudeloji Logo">
+      <div class="nx-a5-title-group">
+        <span class="nx-a5-brand">cVEMP / oVEMP Vestibüler Miyojenik</span>
+        <span class="nx-a5-subtitle">Sakkül / utrikül IAD asimetri oranı analizi</span>
       </div>
-      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
-        <a class="nx-a5-nav-link" href="/cihaz/gruplar/vestibuler-akustik/index.html">
-          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-          Geri
-        </a>
-        <a class="nx-a5-nav-link" href="https://nextr.tr">
-          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
-          Ana Sayfa
-        </a>
-      </nav>
-    </header>
-
+    </div>
+    <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+      <a class="nx-a5-nav-link" href="/cihaz/gruplar/vestibuler-akustik/index.html">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        Geri
+      </a>
+      <a class="nx-a5-nav-link" href="https://nextr.tr">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        Ana Sayfa
+      </a>
+    </nav>
+  </header>
     <section class="nx-a5-sec" aria-labelledby="mod-h1">
       <div class="nx-a5-sec-head">
-        <h1 id="mod-h1">cVEMP / oVEMP Vestibüler Miyojenik</h1>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="2.5"/><path d="M6 16h4l3-7 4 14 3-7h6"/><circle cx="13" cy="9" r="1.2"/><circle cx="17" cy="23" r="1.2"/></svg>
+          <h1 id="mod-h1">cVEMP / oVEMP Vestibüler Miyojenik</h1>
+        </div>
         <span class="nx-a5-badge">K2 · Vestibüler</span>
       </div>
-      <div class="nx-a5-form-grid">
-        <div class="nx-a5-field"><label class="nx-a5-label">VEMP Protokolü</label>          <div class="nx-glass-select" id="pTip" data-value="cvemp">
-            <button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false">
-              <span class="nx-gs-label">cVEMP (Sakkül / P13-N23)</span>
-              <svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </button>
-            <div class="nx-gs-menu" role="listbox">
-              <button type="button" class="nx-gs-opt is-selected" role="option" data-value="cvemp" data-selected="1">cVEMP (Sakkül / P13-N23)</button>
-              <button type="button" class="nx-gs-opt" role="option" data-value="ovemp">oVEMP (Utrikül / N10-P15)</button>
-            </div>
-          </div></div>
-        <div class="nx-a5-field"><label class="nx-a5-label">Sağ P13-N23 Genliği (µV)</label><input class="nx-a5-input" id="pSag" type="number" min="5" max="350" value="110"></div>
-        <div class="nx-a5-field"><label class="nx-a5-label">Sol P13-N23 Genliği (µV)</label><input class="nx-a5-input" id="pSol" type="number" min="5" max="350" value="95"></div>
+      <div class="nx-lcd" aria-live="polite">
+        <div class="nx-lcd-ust">
+          <span class="nx-lcd-kanal" id="lcdKanal">cVEMP / oVEMP Vestibüler Miyojenik</span>
+          <span class="nx-lcd-deger" id="lcdDeger">120 µV</span>
+        </div>
+        <div class="nx-lcd-alt" id="lcdAlt"><span>Hazır</span></div>
       </div>
-      <div class="nx-a5-actions">
-        <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnHesapla">Ölçümü Hesapla &amp; Çiz</button>
-        
+
+      <div class="nx-tactile-row">
+        <div id="devKnobHost" style="display:contents;"></div>
+        <button type="button" class="nx-ton-btn" id="btnTetik" data-no-tick="1">
+          <span>500 Hz</span>
+          <span class="nx-ton-sub">Uyaran</span>
+        </button>
       </div>
-      <div class="nx-a5-result" id="sonucMetin" style="margin-bottom:14px;">Parametreleri seçip hesapla düğmesine basın.</div>
-      <svg id="modulGrafik" viewBox="0 0 740 220" width="100%" height="220" role="img" aria-label="cVEMP / oVEMP Vestibüler Miyojenik ölçüm grafiği" style="display:block;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);"></svg>
+
+      <div class="nx-chip-block" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;align-items:end;">
+        <div>
+          <span class="nx-chip-lbl">Seçim / Kanal</span>
+          <div class="nx-chip-group" id="modBar"><button type="button" class="nx-chip-btn active" data-ear="cVEMP">cVEMP</button><button type="button" class="nx-chip-btn" data-ear="oVEMP">oVEMP</button></div>
+        </div>
+        <div>
+          <span class="nx-chip-lbl">Protokol / Bant</span>
+          <div class="nx-chip-group" id="turBar"><button type="button" class="nx-chip-btn active" data-mod="500">500 Hz TB</button><button type="button" class="nx-chip-btn" data-mod="CLICK">Click</button></div>
+        </div>
+        <div class="nx-a5-field">
+          <label class="nx-a5-label" for="inpIkincil">Sol Genlik (µV) (<span id="lblIkincilVal">110</span>)</label>
+          <input class="nx-fader" id="inpIkincil" type="range" min="20" max="220" step="5" value="110">
+        </div>
+      </div>
+
+      <div class="nx-a5-result" id="sonucMetin" style="margin-bottom:10px;">Parametre ayarlanıyor...</div>
+      <svg id="modulGrafik" viewBox="0 0 740 215" width="100%" height="215" role="img" aria-label="cVEMP / oVEMP Vestibüler Miyojenik grafiği" style="display:block;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);"></svg>
+      <div class="nx-a5-footer">
+        <span>Sudeloji Klinik Cihaz · Fiziksel Dokunsal Konsol</span>
+      </div>
     </section>
   </main>
   <script>
-    function selVal(id) {
-      var el = document.getElementById(id);
-      return el ? (el.value || el.getAttribute("data-value") || "") : "";
-    }
     function svgTemiz(svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); }
     function svgEl(tag, attrs) {
       var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -74,56 +91,145 @@
     function eksenCiz(svg, xLabel, yLabel) {
       svgTemiz(svg);
       for (var gx = 60; gx <= 700; gx += 80) {
-        svg.appendChild(svgEl("line", { x1: gx, y1: 20, x2: gx, y2: 185, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
+        svg.appendChild(svgEl("line", { x1: gx, y1: 18, x2: gx, y2: 182, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
       }
-      for (var gy = 20; gy <= 185; gy += 33) {
+      for (var gy = 18; gy <= 182; gy += 33) {
         svg.appendChild(svgEl("line", { x1: 60, y1: gy, x2: 700, y2: gy, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
       }
-      var tX = svgEl("text", { x: 380, y: 210, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11" });
+      var tX = svgEl("text", { x: 380, y: 204, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11" });
       tX.textContent = xLabel;
       svg.appendChild(tX);
-      var tY = svgEl("text", { x: 18, y: 105, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11", transform: "rotate(-90 18 105)" });
+      var tY = svgEl("text", { x: 18, y: 100, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11", transform: "rotate(-90 18 100)" });
       tY.textContent = yLabel;
       svg.appendChild(tY);
     }
-    function safSesCal(freqHz, sureMs) {
+    function sesCal(freqHz, sureMs, mod) {
       try {
-        var Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        var ctx = new Ctx();
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        var ctx = new AC();
         var osc = ctx.createOscillator();
         var gain = ctx.createGain();
+        var t = ctx.currentTime;
+        var s = (sureMs || 500) / 1000;
         osc.type = "sine";
-        osc.frequency.value = Number(freqHz) || 1000;
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + (sureMs || 500) / 1000);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + (sureMs || 500) / 1000);
+        osc.frequency.setValueAtTime(Number(freqHz) || 1000, t);
+        if (mod === "warble") {
+          var lfo = ctx.createOscillator();
+          var lg = ctx.createGain();
+          lfo.frequency.value = 5;
+          lg.gain.value = (Number(freqHz) || 1000) * 0.04;
+          lfo.connect(lg).connect(osc.frequency);
+          lfo.start(t);
+          lfo.stop(t + s);
+        }
+        if (mod === "kesikli") {
+          gain.gain.setValueAtTime(0.09, t);
+          gain.gain.setValueAtTime(0.005, t + s * 0.35);
+          gain.gain.setValueAtTime(0.09, t + s * 0.55);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + s);
+        } else {
+          gain.gain.setValueAtTime(0.09, t);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + s);
+        }
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + s + 0.02);
+      } catch (_) {}
+    }
+    function gurultuCal(freqMerkez, snrDb, sureMs) {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        var ctx = new AC();
+        var s = (sureMs || 650) / 1000;
+        var len = Math.floor(ctx.sampleRate * s);
+        var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        var ch = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+        var nSrc = ctx.createBufferSource();
+        nSrc.buffer = buf;
+        var flt = ctx.createBiquadFilter();
+        flt.type = "bandpass";
+        flt.frequency.value = freqMerkez || 1000;
+        flt.Q.value = 1.6;
+        var ng = ctx.createGain();
+        ng.gain.value = Math.min(0.12, Math.max(0.01, 0.05 * Math.pow(10, -(snrDb || 0) / 30)));
+        nSrc.connect(flt).connect(ng).connect(ctx.destination);
+        nSrc.start();
+        if (freqMerkez > 0) sesCal(freqMerkez, sureMs, "surekli");
       } catch (_) {}
     }
 
-    function hesaplaVeCiz() {
-      var s = Number(document.getElementById("pSag").value)||1, l = Number(document.getElementById("pSol").value)||1;
-      var ar = (Math.abs(s - l) / (s + l)) * 100;
-      var durum = ar <= 35 ? "Normal Simetri (<=%35)" : "Belirgin Asimetri (>%35)";
-      document.getElementById("sonucMetin").innerHTML = "<strong>" + selVal("pTip").toUpperCase() + ":</strong> Sağ=" + s + " µV, Sol=" + l + " µV · <strong>Asimetri Oranı (IAR): %" + ar.toFixed(1) + "</strong> — " + durum;
+    var anaVal = 120;
+    var secKulak = "cVEMP";
+    var secMod = "500";
+    var secIkincil = 110;
+
+    function guncelleHepsi() {
+      var lcdK = document.getElementById("lcdKanal");
+      var lcdD = document.getElementById("lcdDeger");
+      var lcdAlt = document.getElementById("lcdAlt");
+      var sonuc = document.getElementById("sonucMetin");
       var svg = document.getElementById("modulGrafik");
-      eksenCiz(svg, "Zaman (0 - 50 ms)", "Miyojenik Potansiyel (µV)");
-      var pts = [];
-      for (var t = 0; t <= 50; t += 1) {
-        var v = Math.exp(-Math.pow((t-13)/3, 2)) - 0.9*Math.exp(-Math.pow((t-23)/3.5, 2));
-        pts.push((70 + (t/50)*610) + "," + (105 - v*75).toFixed(1));
-      }
-      svg.appendChild(svgEl("polyline", { points: pts.join(" "), fill: "none", stroke: "var(--nx-accent)", "stroke-width": "2.2" }));
+      document.getElementById("lblIkincilVal").textContent = String(secIkincil);
+
+          var iad = (anaVal + secIkincil) > 0 ? Math.round((Math.abs(anaVal - secIkincil) / (anaVal + secIkincil)) * 100) : 0;
+          var durum = iad > 35 ? "Asimetri Var (> %35)" : "Simetrik / Normal";
+          lcdK.textContent = secKulak + " · " + secMod + " · Sağ: " + anaVal + " / Sol: " + secIkincil + " µV";
+          lcdD.textContent = "IAD %" + iad;
+          lcdAlt.innerHTML = "<span>Klinik Yorum: <strong>" + durum + "</strong></span>";
+          sonuc.innerHTML = "<strong>" + secKulak + " IAD:</strong> %" + iad + " (" + durum + ").";
+          eksenCiz(svg, "P13 / N23 Çift Faz Dalga Formu (ms)", "EMG (µV)");
+          var pts = [];
+          for (var ms = 0; ms <= 40; ms += 0.5) {
+            var y = 100 - (anaVal / 3.2) * Math.exp(-Math.pow((ms - 13) / 2.2, 2)) + (secIkincil / 3.4) * Math.exp(-Math.pow((ms - 23) / 2.4, 2));
+            pts.push((60 + (ms / 40) * 640).toFixed(1) + "," + y.toFixed(1));
+          }
+          svg.appendChild(svgEl("polyline", { points: pts.join(" "), fill: "none", stroke: "var(--nx-accent)", "stroke-width": "2" }));
+        
     }
+
     document.addEventListener("DOMContentLoaded", function () {
-      var b = document.getElementById("btnHesapla");
-      if (b) {
-        b.addEventListener("click", hesaplaVeCiz);
-        hesaplaVeCiz();
-      }
+      window.NexTRTactile.mountKnobSlider({
+        container: "devKnobHost",
+        min: 20, max: 220, step: 5, value: 120,
+        unit: "\u00b5V", label: "Sa\u011f Kulak Genli\u011fi (\u00b5V)", knobLabel: "SA\u011e \u00b5V",
+        onChange: function (v) { anaVal = v; guncelleHepsi(); }
+      });
+      document.querySelectorAll("#modBar [data-ear]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll("#modBar [data-ear]").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          secKulak = b.getAttribute("data-ear");
+          guncelleHepsi();
+        });
+      });
+      document.querySelectorAll("#turBar [data-mod]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll("#turBar [data-mod]").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          secMod = b.getAttribute("data-mod");
+          guncelleHepsi();
+        });
+      });
+      document.getElementById("inpIkincil").addEventListener("input", function (e) {
+        var y = Number(e.target.value);
+        if (y !== secIkincil) {
+          var yon = y > secIkincil ? 1 : -1;
+          secIkincil = y;
+          window.NexTRTactile.tick(yon, 1);
+          guncelleHepsi();
+        }
+      });
+      document.getElementById("btnTetik").addEventListener("click", function (e) {
+        var btn = e.currentTarget;
+        btn.classList.add("is-active");
+        sesCal(500, 140, 'kesikli');
+        guncelleHepsi();
+        setTimeout(function () { btn.classList.remove("is-active"); }, 200);
+      });
+      guncelleHepsi();
     });
   </script>
 </body>
