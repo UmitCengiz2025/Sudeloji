@@ -78,7 +78,7 @@
     if (!ctx) ctx = new AC();
     if (!analyser) {
       analyser = ctx.createAnalyser();
-      analyser.fftSize = 256;
+      analyser.fftSize = 512;
       analyser.smoothingTimeConstant = 0.65;
       analyser.connect(ctx.destination);
     }
@@ -99,7 +99,7 @@
     try {
       mikKaynak = c.createMediaStreamSource(stream);
       var mikAnalyser = c.createAnalyser();
-      mikAnalyser.fftSize = 256;
+      mikAnalyser.fftSize = 512;
       mikAnalyser.smoothingTimeConstant = 0.78;
       mikKaynak.connect(mikAnalyser); // Hoparlöre vermeden yalnızca osiloskoba bağla
       return mikAnalyser;
