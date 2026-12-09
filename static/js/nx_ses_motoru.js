@@ -15,6 +15,7 @@
   var mikKaynak = null;
   var aktifTon = null;
   var aktifDogal = null;
+  var dogalIstekNo = 0;
 
   function ayarOku() {
     var s = {
@@ -285,6 +286,7 @@
   ];
 
   function dogalSesDurdur() {
+    dogalIstekNo += 1;
     if (!aktifDogal) return;
     var d = aktifDogal;
     aktifDogal = null;
@@ -305,23 +307,25 @@
 
   function dogalSesBaslat(kod, db, snrDb, kulak) {
     dogalSesDurdur();
+    var buIstekId = dogalIstekNo;
     var refDb = db !== undefined ? db : 60;
     var seviye = dbToGain(refDb);
     var arkaPlan = snrDb !== undefined && snrDb < 20 ? seviye * Math.pow(10, -Number(snrDb) / 22) : 0;
 
-    if (kod === "ling" || kod === "turkce") {
-      var metin = kod === "ling"
-        ? "mı, u, a, i, şı, sı"
-        : "Merhaba, şimdi beni dikkatle dinleyin ve duyduğunuz kelimeleri tekrarlayın. Bahçede güneş parlıyor.";
-      if (global.NexTRKonusanCizgi && typeof global.NexTRKonusanCizgi.seslendir === "function") {
-        global.NexTRKonusanCizgi.seslendir(metin, { zorla: true, hiz: 0.92 });
-      }
-      aktifDogal = { timerId: null, nodes: [], isSpeech: true };
-      return true;
-    }
-
     var c = baglamAl();
-    if (!c) return false;
+    if (!c) {
+      if (kod === "ling" || kod === "turkce") {
+        var yedekMetin = kod === "ling"
+          ? "mı, u, a, i, şı, sı"
+          : "Merhaba, şimdi beni dikkatle dinleyin ve duyduğunuz kelimeleri tekrarlayın. Bahçede güneş parlıyor.";
+        if (global.NexTRKonusanCizgi && typeof global.NexTRKonusanCizgi.seslendir === "function") {
+          global.NexTRKonusanCizgi.seslendir(yedekMetin, { zorla: true, hiz: 0.92 });
+        }
+        aktifDogal = { timerId: null, nodes: [], isSpeech: true };
+        return true;
+      }
+      return false;
+    }
     var master = c.createGain();
     master.gain.value = seviye;
     var panNode = c.createStereoPanner ? c.createStereoPanner() : null;
@@ -350,6 +354,50 @@
       nSrc.connect(nFlt).connect(nG).connect(analyser || c.destination);
       nSrc.start();
       nodes.push(nSrc, nFlt, nG);
+    }
+
+    if (kod === "ling" || kod === "turkce") {
+      var mp3Yol = kod === "ling" ? "/static/audio/ling6_tr.mp3" : "/static/audio/konusma_tr.mp3";
+      var metin = kod === "ling"
+        ? "mı, u, a, i, şı, sı"
+        : "Merhaba, şimdi beni dikkatle dinleyin ve duyduğunuz kelimeleri tekrarlayın. Bahçede güneş parlıyor.";
+      aktifDogal = { ctx: c, masterGain: master, db: refDb, timerId: null, nodes: nodes, isSpeech: false, reqId: buIstekId };
+      if (typeof global.fetch === "function") {
+        global.fetch(mp3Yol).then(function (r) {
+          if (!r || !r.ok) throw new Error("static_mp3_err");
+          return r.arrayBuffer();
+        }).then(function (buf) {
+          if (buIstekId !== dogalIstekNo || !aktifDogal) return null;
+          return c.decodeAudioData(buf);
+        }).then(function (audioBuf) {
+          if (!audioBuf || buIstekId !== dogalIstekNo || !aktifDogal) return;
+          if (c.state === "suspended") {
+            try { c.resume(); } catch (_) {}
+          }
+          var src = c.createBufferSource();
+          src.buffer = audioBuf;
+          src.connect(master);
+          nodes.push(src);
+          src.onended = function () {
+            if (buIstekId === dogalIstekNo && aktifDogal) {
+              dogalSesDurdur();
+            }
+          };
+          src.start(0);
+        }).catch(function () {
+          if (buIstekId !== dogalIstekNo) return;
+          if (aktifDogal) aktifDogal.isSpeech = true;
+          if (global.NexTRKonusanCizgi && typeof global.NexTRKonusanCizgi.seslendir === "function") {
+            global.NexTRKonusanCizgi.seslendir(metin, { zorla: true, hiz: 0.92 });
+          }
+        });
+      } else {
+        aktifDogal.isSpeech = true;
+        if (global.NexTRKonusanCizgi && typeof global.NexTRKonusanCizgi.seslendir === "function") {
+          global.NexTRKonusanCizgi.seslendir(metin, { zorla: true, hiz: 0.92 });
+        }
+      }
+      return true;
     }
 
     var timerId = null;
