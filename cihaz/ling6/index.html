@@ -14,10 +14,10 @@
   <script src="/static/js/core/sud_static_api_shim.js"></script>
   <script src="/static/js/nx_tema_tekil.js"></script>
   <script src="/static/js/nx_glass_select.js"></script>
-  <script src="/static/js/nx_tactile_cihaz.js?v=20261209v8"></script>
-  <script src="/static/js/nx_ses_motoru.js?v=20261209v8"></script>
+  <script src="/static/js/nx_tactile_cihaz.js?v=20261209v9"></script>
+  <script src="/static/js/nx_ses_motoru.js?v=20261209v9"></script>
   <script src="/static/js/nx_olcum_kayit.js" defer></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261209v8" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261209v9" defer></script>
 </head>
 <body data-cihaz-slug="ling6">
   <main class="nx-a5-wrap">
@@ -93,14 +93,6 @@
           </div>
         </div>
 
-        <div class="nx-tick-inline-bar" style="justify-content:space-between;margin-bottom:6px;">
-          <span class="nx-tick-inline">Çıkış Ses Volümü (Kulak/Master)</span>
-          <label class="nx-tick-inline" for="nxCihazMasterVol" style="gap:6px;">
-            <input type="range" id="nxCihazMasterVol" min="0" max="100" step="1" value="80" style="width:120px;">
-            <strong id="nxCihazMasterVolLbl" style="min-width:34px;text-align:right;">80%</strong>
-          </label>
-        </div>
-
         <div class="nx-a5-result" id="sonucMetin">Parametre ayarlanıyor...</div>
         <div class="nx-save-bar" id="nxOlcumKayitBar"></div>
       </div>
@@ -140,18 +132,6 @@
     }
     document.addEventListener("DOMContentLoaded", function () {
       if (window.NxGlassSelect) window.NxGlassSelect.init();
-      var volInp = document.getElementById("nxCihazMasterVol");
-      var volLbl = document.getElementById("nxCihazMasterVolLbl");
-      if (volInp && window.NexTRSesMotoru && typeof window.NexTRSesMotoru.ayarOku === "function") {
-        var ilkAyar = window.NexTRSesMotoru.ayarOku();
-        volInp.value = String(ilkAyar.masterVolum);
-        if (volLbl) volLbl.textContent = ilkAyar.masterVolum + "%";
-        volInp.addEventListener("input", function () {
-          var v = Number(volInp.value);
-          if (volLbl) volLbl.textContent = v + "%";
-          window.NexTRSesMotoru.ayarKaydet({ masterVolum: v });
-        });
-      }
       var geri = document.getElementById("btnCihazGeri");
       if (geri) {
         geri.addEventListener("click", function (e) {
