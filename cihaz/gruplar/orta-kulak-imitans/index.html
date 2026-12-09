@@ -12,6 +12,7 @@
   <script src="/static/js/nx_tema_tekil.js"></script>
   <script src="/static/js/nx_glass_select.js" defer></script>
   <script src="/static/js/nx_tactile_cihaz.js" defer></script>
+  <script src="/static/js/nx_simge_secici.js"></script>
   <script src="/static/js/nx_ust_bar.js" defer></script>
 </head>
 <body>
@@ -43,21 +44,18 @@
         </div>
         <span class="nx-a5-badge">1 Cihaz</span>
       </div>
-      <div class="nx-a5-list">
-        <a class="nx-a5-row" href="/cihaz/timpanometri/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15h6l4-3v6l-4-3"/><rect x="14" y="6" width="14" height="20" rx="2.5"/><path d="M16 21c2.5 0 3.5-9 5-9s2.5 9 5 9"/><path d="M16 22h10"/></svg>
-            <div>
-              <div class="nx-a5-row-title">Timpanometri (İmmitans)</div>
-              <div class="nx-a5-row-sub">226/1000 Hz prob tonu, tepe basıncı ve Jerger sınıflaması</div>
-            </div>
-          </div>
-        </a>
-      </div>
+      <div id="grupDevSimgeHost"></div>
       <div class="nx-a5-footer">
         <span>Sudeloji · Orta Kulak ve İmitans</span>
       </div>
     </section>
   </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.NexTRSimgeSecici) {
+        window.NexTRSimgeSecici.bagla("grupDevSimgeHost", [{"id": "timpanometri", "kisa": "Timpanometri", "baslik": "Timpanometri (İmmitans)", "alt": "Orta Kulak ve İmitans", "aciklama": "226/1000 Hz prob tonu, tepe basıncı ve Jerger sınıflaması", "rozet": "Cihazı Aç", "href": "/cihaz/timpanometri/index.html", "svg": "<path d=\"M4 15h6l4-3v6l-4-3\"/><rect x=\"14\" y=\"6\" width=\"14\" height=\"20\" rx=\"2.5\"/><path d=\"M16 21c2.5 0 3.5-9 5-9s2.5 9 5 9\"/><path d=\"M16 22h10\"/>", "viewBox": "0 0 32 32"}]);
+      }
+    });
+  </script>
 </body>
 </html>

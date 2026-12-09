@@ -13,6 +13,7 @@
   <script src="/static/js/nx_glass_select.js" defer></script>
   <script src="/static/js/nx_tactile_cihaz.js" defer></script>
   <script src="/static/js/nx_ust_bar.js" defer></script>
+  <script src="/static/js/nx_simge_secici.js"></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -40,39 +41,18 @@
         <h1 id="hub-h1">Stüdyo ve Ar-Ge Modülleri</h1>
         <span class="nx-a5-badge">3 Alt Sayfa</span>
       </div>
-      <div class="nx-a5-list">
-        <a class="nx-a5-row" href="/studyo/dsp/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-            <div>
-              <div class="nx-a5-row-title">K1 Akustik DSP & Osiloskop</div>
-              <div class="nx-a5-row-sub">Canlı dalga formu, spektrum ve filtre kontrolü</div>
-            </div>
-          </div>
-        </a>
-        <a class="nx-a5-row" href="/studyo/medya/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
-            <div>
-              <div class="nx-a5-row-title">Aile Sesi & Özel Medya Arşivi</div>
-              <div class="nx-a5-row-sub">Klinik uyaran ve özel ses kayıt kütüphanesi</div>
-            </div>
-          </div>
-        </a>
-        <a class="nx-a5-row" href="/arge/rem/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a5 9 0 0 0 0 18"/><path d="M12 3a5 9 0 0 1 0 18"/><path d="M3 12h18"/></svg>
-            <div>
-              <div class="nx-a5-row-title">K4 REM & Pasif Akustik Mercek Ar-Ge</div>
-              <div class="nx-a5-row-sub">Rezonans kazanımı ve deneysel akustik ölçümler</div>
-            </div>
-          </div>
-        </a>
-      </div>
+      <div id="sudHubSimgeHost"></div>
       <div class="nx-a5-footer">
         <span>Sudeloji · İşitsel DSP Stüdyosu</span>
       </div>
     </section>
   </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.NexTRSimgeSecici) {
+        window.NexTRSimgeSecici.bagla("sudHubSimgeHost", [{"id": "hub_0", "kisa": "Doğal Ses", "baslik": "Odyolog Doğal Ses Rehabilitasyonu", "alt": "Odyolog Rehab", "aciklama": "12 doğal çevre ve konuşma sesi örneği, SNR ayarı, odyolog puanlama ve vaka kaydı", "rozet": "Aç", "href": "/studyo/rehabilitasyon/index.html", "svg": "<polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/>", "viewBox": "0 0 24 24"}, {"id": "hub_1", "kisa": "DSP Lab", "baslik": "K1 Akustik DSP & Osiloskop", "alt": "Osiloskop", "aciklama": "Canlı dalga formu, spektrum ve filtre kontrolü", "rozet": "Aç", "href": "/studyo/dsp/index.html", "svg": "<path d=\"M9 18V5l12-2v13\"></path><circle cx=\"6\" cy=\"18\" r=\"3\"></circle><circle cx=\"18\" cy=\"16\" r=\"3\"></circle>", "viewBox": "0 0 24 24"}, {"id": "hub_2", "kisa": "Medya", "baslik": "Aile Sesi & Özel Medya Arşivi", "alt": "Aile Sesi", "aciklama": "Klinik uyaran ve özel ses kayıt kütüphanesi", "rozet": "Aç", "href": "/studyo/medya/index.html", "svg": "<polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"></polygon><path d=\"M15.5 8.5a5 5 0 0 1 0 7\"></path><path d=\"M19 5a10 10 0 0 1 0 14\"></path>", "viewBox": "0 0 24 24"}, {"id": "hub_3", "kisa": "REM Ar-Ge", "baslik": "K4 REM & Pasif Akustik Mercek Ar-Ge", "alt": "K4 Mercek", "aciklama": "Rezonans kazanımı ve deneysel akustik ölçümler", "rozet": "Aç", "href": "/arge/rem/index.html", "svg": "<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 3a5 9 0 0 0 0 18\"></path><path d=\"M12 3a5 9 0 0 1 0 18\"></path><path d=\"M3 12h18\"></path>", "viewBox": "0 0 24 24"}]);
+      }
+    });
+  </script>
 </body>
 </html>

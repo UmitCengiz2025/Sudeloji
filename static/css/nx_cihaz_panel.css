@@ -62,12 +62,32 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 14px;
-  padding: 11px 14px;
-  margin-bottom: 12px;
+  gap: 12px;
+  padding: 9px 12px;
+  margin-bottom: 8px;
   background: var(--nx-surface-alt);
   border: 1px solid var(--nx-border);
   border-radius: 8px;
+}
+
+.nx-dual-bar-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  background: var(--nx-surface-alt);
+  border: 1px solid var(--nx-border);
+  border-radius: 8px;
+}
+
+.nx-dual-cell {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
 }
 
 .nx-knob-wrap,
@@ -75,17 +95,17 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   user-select: none;
   -webkit-user-select: none;
 }
 
 .nx-knob {
   position: relative;
-  width: 60px;
-  height: 60px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background: var(--nx-surface);
+  background: #eef1f5;
   border: 1px solid var(--nx-border-strong);
   cursor: ns-resize;
   touch-action: none;
@@ -93,6 +113,10 @@
   align-items: center;
   justify-content: center;
   transition: border-color 0.12s ease, transform 0.08s ease;
+}
+
+:root[data-theme="dark"] .nx-knob {
+  background: var(--nx-surface);
 }
 
 .nx-knob:hover,
@@ -117,10 +141,10 @@
 
 .nx-knob-rotor {
   position: relative;
-  width: 48px;
-  height: 48px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background: var(--nx-surface-alt);
+  background: var(--nx-surface);
   border: 1px solid var(--nx-border);
   transform: rotate(0deg);
   pointer-events: none;
@@ -175,20 +199,25 @@
 }
 
 .nx-step-btn {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--nx-border-strong);
   border-radius: 6px;
-  background: var(--nx-surface);
-  color: var(--nx-text);
-  font-size: 16px;
+  background: #eef1f5;
+  color: #1f242c;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
   user-select: none;
+}
+
+:root[data-theme="dark"] .nx-step-btn {
+  background: var(--nx-surface);
+  color: var(--nx-text);
 }
 
 .nx-step-btn:hover {
@@ -240,38 +269,67 @@
   padding: 0 2px;
 }
 
-/* Sağ İkon-Yalnız Fiziksel Tetik Düğmesi (Yazısı butonun altında) */
+/* Sağ İkon-Yalnız Fiziksel Tetik Düğmesi (Diğer Düğmelerle Tek Tip Nötr 0xCF Stili) */
 .nx-ton-btn {
-  width: 60px;
-  height: 60px;
+  width: 50px;
+  height: 44px;
   padding: 0;
-  border-radius: 10px;
-  border: 1px solid var(--nx-accent);
-  background: var(--nx-accent);
-  color: #ffffff;
+  border-radius: 7px;
+  border: 1px solid var(--nx-border-strong);
+  background: #eef1f5;
+  color: #1f242c;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   user-select: none;
-  transition: opacity 0.12s ease, transform 0.08s ease;
+  transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
 }
 
 .nx-ton-btn svg {
-  width: 26px;
-  height: 26px;
-  stroke: #ffffff;
-  stroke-width: 1.75;
+  width: 22px;
+  height: 22px;
+  stroke: #1f242c;
+  stroke-width: 1.65;
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.nx-ton-btn:hover {
-  opacity: 0.93;
+:root[data-theme="dark"] .nx-ton-btn {
+  background: var(--nx-surface);
+  border-color: var(--nx-border-strong);
+  color: var(--nx-text);
 }
 
-.nx-ton-btn.is-active,
+:root[data-theme="dark"] .nx-ton-btn svg {
+  stroke: var(--nx-text);
+}
+
+.nx-ton-btn:hover {
+  background: #e3e7ee;
+  border-color: var(--nx-text-2);
+}
+
+.nx-ton-btn.is-active {
+  background: #272c35;
+  border-color: #272c35;
+  color: #ffffff;
+}
+
+.nx-ton-btn.is-active svg {
+  stroke: #ffffff;
+}
+
+:root[data-theme="dark"] .nx-ton-btn.is-active {
+  background: var(--nx-accent);
+  border-color: var(--nx-accent);
+}
+
+:root[data-theme="dark"] .nx-ton-btn.is-active svg {
+  stroke: #0f1115;
+}
+
 .nx-ton-btn:active {
   transform: translateY(1px) scale(0.96);
 }
@@ -394,10 +452,11 @@
   color: var(--nx-muted);
 }
 
-@media (max-width: 620px) {
-  .nx-tactile-row {
+@media (max-width: 720px) {
+  .nx-tactile-row,
+  .nx-dual-bar-grid {
     grid-template-columns: 1fr;
-    justify-items: center;
+    justify-items: stretch;
   }
   .nx-fader-wrap {
     width: 100%;

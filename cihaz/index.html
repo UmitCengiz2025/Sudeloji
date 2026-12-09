@@ -12,6 +12,7 @@
   <script src="/static/js/nx_tema_tekil.js"></script>
   <script src="/static/js/nx_glass_select.js" defer></script>
   <script src="/static/js/nx_tactile_cihaz.js" defer></script>
+  <script src="/static/js/nx_simge_secici.js"></script>
   <script src="/static/js/nx_ust_bar.js" defer></script>
 </head>
 <body>
@@ -21,7 +22,7 @@
       <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Sudeloji Logo">
       <div class="nx-a5-title-group">
         <span class="nx-a5-brand">Klinik Cihazlar</span>
-        <span class="nx-a5-subtitle">6 klinik üst grup · 20 cihaz · kayıt arşivi</span>
+        <span class="nx-a5-subtitle">6 klinik üst grup · 20 cihaz · ölçüm arşivi</span>
       </div>
     </div>
     <nav class="nx-a5-bar-sag" aria-label="Gezinme">
@@ -37,85 +38,21 @@
   </header>
     <section class="nx-a5-sec" aria-labelledby="cihaz-h1">
       <div class="nx-a5-sec-head">
-        <h1 id="cihaz-h1">Klinik Cihazlar — Üst Gruplar</h1>
+        <h1 id="cihaz-h1">Klinik Cihazlar — Simge Grubu</h1>
         <span class="nx-a5-badge">6 Üst Grup · 20 Cihaz</span>
       </div>
-      <div class="nx-a5-list">
-        <a class="nx-a5-row" href="/cihaz/gruplar/saf-ses-konusma/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3"/><rect x="6" y="9" width="12" height="7" rx="1"/><circle cx="10" cy="21" r="2.2"/><circle cx="23" cy="20" r="2.8"/><path d="M23 17.2v2.2"/><path d="M7 14l2.5-2.5 2 1.5 3-3"/><path d="M21 10h5"/><path d="M21 13h4"/></svg>
-            <div>
-              <div class="nx-a5-row-title">Saf Ses ve Konuşma Testleri</div>
-              <div class="nx-a5-row-sub">Saf ses eşik, konuşma, SISI, TEN, SNR ve Ling-6 modülleri</div>
-            </div>
-          </div>
-          <span class="nx-a5-badge">6 Cihaz</span>
-        </a>
-        <a class="nx-a5-row" href="/cihaz/gruplar/orta-kulak-imitans/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15h6l4-3v6l-4-3"/><rect x="14" y="6" width="14" height="20" rx="2.5"/><path d="M16 21c2.5 0 3.5-9 5-9s2.5 9 5 9"/><path d="M16 22h10"/></svg>
-            <div>
-              <div class="nx-a5-row-title">Orta Kulak ve İmitans</div>
-              <div class="nx-a5-row-sub">226/1000 Hz prob tonu, kompliyans ve Jerger sınıflaması</div>
-            </div>
-          </div>
-          <span class="nx-a5-badge">1 Cihaz</span>
-        </a>
-        <a class="nx-a5-row" href="/cihaz/gruplar/elektrofizyoloji/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="2.5"/><path d="M5 19l2.5-4 2 3 2.5-7 2.5 6 3-9 2.5 8 2-3 2.5 4h2.5"/><circle cx="12" cy="11" r="1"/><circle cx="17.5" cy="8" r="1"/></svg>
-            <div>
-              <div class="nx-a5-row-title">Elektrofizyoloji (Objektif Testler)</div>
-              <div class="nx-a5-row-sub">ABR/BERA, OAE ve ASSR objektif işitsel yanıt modülleri</div>
-            </div>
-          </div>
-          <span class="nx-a5-badge">3 Cihaz</span>
-        </a>
-        <a class="nx-a5-row" href="/cihaz/gruplar/vestibuler-denge/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="24" height="12" rx="4"/><circle cx="11" cy="15" r="3"/><circle cx="21" cy="15" r="3"/><path d="M6 25l3-2v2l3-2v2l3-2v2l3-2v2l3-2v2"/></svg>
-            <div>
-              <div class="nx-a5-row-title">Vestibüler ve Denge Testleri</div>
-              <div class="nx-a5-row-sub">cVEMP/oVEMP, Kalorik & VNG ve vHIT baş savurma dengesi</div>
-            </div>
-          </div>
-          <span class="nx-a5-badge">3 Cihaz</span>
-        </a>
-        <a class="nx-a5-row" href="/cihaz/gruplar/isitme-cihazi-tinnitus/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 6a7 7 0 0 1 7 7c0 3.5-2.5 5-2.5 9a3 3 0 0 1-5 0"/><path d="M18 14c3-1 6 1 9 5"/><path d="M22 25c2-4 4-6 6-6"/><circle cx="24" cy="11" r="2"/></svg>
-            <div>
-              <div class="nx-a5-row-title">İşitme Cihazı, İmplant ve Tinnitus</div>
-              <div class="nx-a5-row-sub">REM-FIT gerçek kulak, koklear vokoder ve tinnitus eşleme</div>
-            </div>
-          </div>
-          <span class="nx-a5-badge">3 Cihaz</span>
-        </a>
-        <a class="nx-a5-row" href="/cihaz/gruplar/merkezi-akustik/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 10l10-5 10 5v12l-10 5-10-5z"/><path d="M6 10l10 5 10-5"/><path d="M16 15v12"/><path d="M9 19c2-4 4-4 5-1s3 3 5 1"/></svg>
-            <div>
-              <div class="nx-a5-row-title">Merkezi İşlemleme, Maskeleme ve Oda Akustiği</div>
-              <div class="nx-a5-row-sub">RGDT, CAPD dikotik işlemleme, Hood plato ve RT60 oda akustiği</div>
-            </div>
-          </div>
-          <span class="nx-a5-badge">4 Cihaz</span>
-        </a>
-        <a class="nx-a5-row" href="/cihaz/kayitlar/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4h10l4 4v16H7z"/><path d="M17 4v4h4"/><path d="M11 13h6"/><path d="M11 17h6"/></svg>
-            <div>
-              <div class="nx-a5-row-title">Kayıtlı Ölçüm Sonuçları ve Arşiv</div>
-              <div class="nx-a5-row-sub">Vaka bazlı geçmiş ölçümler, JSON / CSV dışa aktarma ve A4 yazdır</div>
-            </div>
-          </div>
-          <span class="nx-a5-badge">Arşiv</span>
-        </a>
-      </div>
+      <div id="cihazGrupSimgeHost"></div>
       <div class="nx-a5-footer">
         <span>Sudeloji · Modüler Klinik Cihaz Konsolu</span>
       </div>
     </section>
   </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.NexTRSimgeSecici) {
+        window.NexTRSimgeSecici.bagla("cihazGrupSimgeHost", [{"id": "saf-ses-konusma", "kisa": "Saf Ses", "baslik": "Saf Ses ve Konuşma Testleri", "alt": "6 Cihaz · Saf ses eşik, konuşma, SISI, TEN, SNR ve Ling-6 modülleri", "aciklama": "AC40 Saf Ses Odyometresi · Konuşma Odyometrisi · SISI Kısa Artış Duyarlılık İndeksi · TEN Ölü Bölge Taraması · SNR Gürültüde Konuşma · Ling-6 Konuşma Sesleri Testi", "rozet": "6 Cihaz", "href": "/cihaz/gruplar/saf-ses-konusma/index.html", "svg": "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"3\"/><rect x=\"6\" y=\"9\" width=\"12\" height=\"7\" rx=\"1\"/><circle cx=\"10\" cy=\"21\" r=\"2.2\"/><circle cx=\"23\" cy=\"20\" r=\"2.8\"/><path d=\"M23 17.2v2.2\"/><path d=\"M7 14l2.5-2.5 2 1.5 3-3\"/><path d=\"M21 10h5\"/><path d=\"M21 13h4\"/>", "viewBox": "0 0 32 32"}, {"id": "orta-kulak-imitans", "kisa": "Orta Kulak", "baslik": "Orta Kulak ve İmitans", "alt": "1 Cihaz · 226/1000 Hz prob tonu, kompliyans ve Jerger sınıflaması", "aciklama": "Timpanometri (İmmitans)", "rozet": "1 Cihaz", "href": "/cihaz/gruplar/orta-kulak-imitans/index.html", "svg": "<path d=\"M4 15h6l4-3v6l-4-3\"/><rect x=\"14\" y=\"6\" width=\"14\" height=\"20\" rx=\"2.5\"/><path d=\"M16 21c2.5 0 3.5-9 5-9s2.5 9 5 9\"/><path d=\"M16 22h10\"/>", "viewBox": "0 0 32 32"}, {"id": "elektrofizyoloji", "kisa": "Elektrofizyol", "baslik": "Elektrofizyoloji (Objektif Testler)", "alt": "3 Cihaz · ABR/BERA, OAE ve ASSR objektif işitsel yanıt modülleri", "aciklama": "ABR / BERA İşitsel Beyinsapı · OAE (TEOAE / DPOAE) · ASSR Kararlı Durum Yanıtı", "rozet": "3 Cihaz", "href": "/cihaz/gruplar/elektrofizyoloji/index.html", "svg": "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><path d=\"M5 19l2.5-4 2 3 2.5-7 2.5 6 3-9 2.5 8 2-3 2.5 4h2.5\"/><circle cx=\"12\" cy=\"11\" r=\"1\"/><circle cx=\"17.5\" cy=\"8\" r=\"1\"/>", "viewBox": "0 0 32 32"}, {"id": "vestibuler-denge", "kisa": "Vestibüler ve", "baslik": "Vestibüler ve Denge Testleri", "alt": "3 Cihaz · cVEMP/oVEMP, Kalorik & VNG ve vHIT baş savurma dengesi", "aciklama": "cVEMP / oVEMP Vestibüler Miyojenik · Vestibüler Kalorik & VNG · vHIT Baş Savurma Testi", "rozet": "3 Cihaz", "href": "/cihaz/gruplar/vestibuler-denge/index.html", "svg": "<rect x=\"4\" y=\"9\" width=\"24\" height=\"12\" rx=\"4\"/><circle cx=\"11\" cy=\"15\" r=\"3\"/><circle cx=\"21\" cy=\"15\" r=\"3\"/><path d=\"M6 25l3-2v2l3-2v2l3-2v2l3-2v2l3-2v2\"/>", "viewBox": "0 0 32 32"}, {"id": "isitme-cihazi-tinnitus", "kisa": "İşitme Cihazı", "baslik": "İşitme Cihazı, İmplant ve Tinnitus", "alt": "3 Cihaz · REM-FIT gerçek kulak, koklear vokoder ve tinnitus eşleme", "aciklama": "REM-FIT Gerçek Kulak Ölçümü · Koklear İmplant Vokoder Simülatörü · Tinnitus Frekans & Şiddet Eşleme", "rozet": "3 Cihaz", "href": "/cihaz/gruplar/isitme-cihazi-tinnitus/index.html", "svg": "<path d=\"M11 6a7 7 0 0 1 7 7c0 3.5-2.5 5-2.5 9a3 3 0 0 1-5 0\"/><path d=\"M18 14c3-1 6 1 9 5\"/><path d=\"M22 25c2-4 4-6 6-6\"/><circle cx=\"24\" cy=\"11\" r=\"2\"/>", "viewBox": "0 0 32 32"}, {"id": "merkezi-akustik", "kisa": "Merkezi İşlem", "baslik": "Merkezi İşlemleme, Maskeleme ve Oda Akustiği", "alt": "4 Cihaz · RGDT, CAPD dikotik işlemleme, Hood plato ve RT60 oda akustiği", "aciklama": "RGDT Rastgele Aralık Tespiti · CAPD Merkezi İşitsel İşlemleme · Hood Maskeleme Platosu · RT60 Akustik Oda Çınlama Süresi", "rozet": "4 Cihaz", "href": "/cihaz/gruplar/merkezi-akustik/index.html", "svg": "<path d=\"M6 10l10-5 10 5v12l-10 5-10-5z\"/><path d=\"M6 10l10 5 10-5\"/><path d=\"M16 15v12\"/><path d=\"M9 19c2-4 4-4 5-1s3 3 5 1\"/>", "viewBox": "0 0 32 32"}, {"id": "kayitlar", "kisa": "Kayıt Arşivi", "baslik": "Kayıtlı Ölçüm Sonuçları ve Arşiv", "alt": "Vaka Bazlı Ölçüm Geçmişi", "aciklama": "Kaydedilen tüm cihaz ölçümleri, JSON / CSV dışa aktarma, lokal/Drive yedek ve A4 yazdır.", "rozet": "Arşiv", "href": "/cihaz/kayitlar/index.html", "svg": "<path d=\"M7 4h10l4 4v16H7z\"/><path d=\"M17 4v4h4\"/><path d=\"M11 13h6\"/><path d=\"M11 17h6\"/>", "viewBox": "0 0 32 32"}]);
+      }
+    });
+  </script>
 </body>
 </html>

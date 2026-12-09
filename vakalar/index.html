@@ -13,6 +13,7 @@
   <script src="/static/js/nx_glass_select.js" defer></script>
   <script src="/static/js/nx_tactile_cihaz.js" defer></script>
   <script src="/static/js/nx_ust_bar.js" defer></script>
+  <script src="/static/js/nx_simge_secici.js"></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -40,48 +41,18 @@
         <h1 id="hub-h1">Vakalar ve İlgili Alt Bölümler</h1>
         <span class="nx-a5-badge">4 Alt Sayfa</span>
       </div>
-      <div class="nx-a5-list">
-        <a class="nx-a5-row" href="/vakalar/liste/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="M4 6h.01"/><path d="M4 12h.01"/><path d="M4 18h.01"/></svg>
-            <div>
-              <div class="nx-a5-row-title">Kayıtlı Vaka Listesi & Hızlı Seçim</div>
-              <div class="nx-a5-row-sub">Mevcut vakaları incele ve aktif vakayı seç</div>
-            </div>
-          </div>
-        </a>
-        <a class="nx-a5-row" href="/vakalar/kayit/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <div>
-              <div class="nx-a5-row-title">Yeni Vaka / Vasi Girişi</div>
-              <div class="nx-a5-row-sub">KVKK onaylı vaka kaydı ve fotoğraf</div>
-            </div>
-          </div>
-        </a>
-        <a class="nx-a5-row" href="/vakalar/ses-arsivi/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
-            <div>
-              <div class="nx-a5-row-title">Vaka Sesli Gelişim & Ebeveyn Arşivi</div>
-              <div class="nx-a5-row-sub">Klinik konuşma ve gelişim ses kayıtları</div>
-            </div>
-          </div>
-        </a>
-        <a class="nx-a5-row" href="/oda/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M18 18h3v3h-3z"/></svg>
-            <div>
-              <div class="nx-a5-row-title">Vaka & Çift Ekran QR Odası</div>
-              <div class="nx-a5-row-sub">İkinci ekran eşleştirme ve canlı oda bağlantısı</div>
-            </div>
-          </div>
-        </a>
-      </div>
+      <div id="sudHubSimgeHost"></div>
       <div class="nx-a5-footer">
         <span>Sudeloji · Vaka Yönetimi</span>
       </div>
     </section>
   </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.NexTRSimgeSecici) {
+        window.NexTRSimgeSecici.bagla("sudHubSimgeHost", [{"id": "hub_0", "kisa": "Kayıtlı", "baslik": "Kayıtlı Vaka Listesi & Hızlı Seçim", "alt": "Bölüm 1", "aciklama": "Mevcut vakaları incele ve aktif vakayı seç", "rozet": "Aç", "href": "/vakalar/liste/index.html", "svg": "<path d=\"M9 6h11\"></path><path d=\"M9 12h11\"></path><path d=\"M9 18h11\"></path><path d=\"M4 6h.01\"></path><path d=\"M4 12h.01\"></path><path d=\"M4 18h.01\"></path>", "viewBox": "0 0 24 24"}, {"id": "hub_1", "kisa": "Yeni", "baslik": "Yeni Vaka / Vasi Girişi", "alt": "Bölüm 2", "aciklama": "KVKK onaylı vaka kaydı ve fotoğraf", "rozet": "Aç", "href": "/vakalar/kayit/index.html", "svg": "<path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"></path><circle cx=\"12\" cy=\"7\" r=\"4\"></circle>", "viewBox": "0 0 24 24"}, {"id": "hub_2", "kisa": "Vaka", "baslik": "Vaka Sesli Gelişim & Ebeveyn Arşivi", "alt": "Bölüm 3", "aciklama": "Klinik konuşma ve gelişim ses kayıtları", "rozet": "Aç", "href": "/vakalar/ses-arsivi/index.html", "svg": "<polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"></polygon><path d=\"M15.5 8.5a5 5 0 0 1 0 7\"></path><path d=\"M19 5a10 10 0 0 1 0 14\"></path>", "viewBox": "0 0 24 24"}, {"id": "hub_3", "kisa": "Vaka", "baslik": "Vaka & Çift Ekran QR Odası", "alt": "Bölüm 4", "aciklama": "İkinci ekran eşleştirme ve canlı oda bağlantısı", "rozet": "Aç", "href": "/oda/index.html", "svg": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"></rect><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"></rect><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\"></rect><path d=\"M14 14h3v3h-3z\"></path><path d=\"M18 18h3v3h-3z\"></path>", "viewBox": "0 0 24 24"}]);
+      }
+    });
+  </script>
 </body>
 </html>

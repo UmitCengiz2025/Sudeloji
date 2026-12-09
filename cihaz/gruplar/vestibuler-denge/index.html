@@ -12,6 +12,7 @@
   <script src="/static/js/nx_tema_tekil.js"></script>
   <script src="/static/js/nx_glass_select.js" defer></script>
   <script src="/static/js/nx_tactile_cihaz.js" defer></script>
+  <script src="/static/js/nx_simge_secici.js"></script>
   <script src="/static/js/nx_ust_bar.js" defer></script>
 </head>
 <body>
@@ -43,39 +44,18 @@
         </div>
         <span class="nx-a5-badge">3 Cihaz</span>
       </div>
-      <div class="nx-a5-list">
-        <a class="nx-a5-row" href="/cihaz/vemp/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="2.5"/><path d="M6 16h4l3-7 4 14 3-7h6"/><circle cx="13" cy="9" r="1.2"/><circle cx="17" cy="23" r="1.2"/></svg>
-            <div>
-              <div class="nx-a5-row-title">cVEMP / oVEMP Vestibüler Miyojenik</div>
-              <div class="nx-a5-row-sub">Sakkül / utrikül asimetri oranı ve P13/N23 dalga izi</div>
-            </div>
-          </div>
-        </a>
-        <a class="nx-a5-row" href="/cihaz/vestibuler/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="24" height="12" rx="4"/><circle cx="11" cy="15" r="3"/><circle cx="21" cy="15" r="3"/><path d="M6 25l3-2v2l3-2v2l3-2v2l3-2v2l3-2v2"/></svg>
-            <div>
-              <div class="nx-a5-row-title">Vestibüler Kalorik & VNG</div>
-              <div class="nx-a5-row-sub">Jongkees kanal parezisi, yön baskınlığı ve nistagmus izi</div>
-            </div>
-          </div>
-        </a>
-        <a class="nx-a5-row" href="/cihaz/hit/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="15" cy="15" r="9"/><path d="M10 15c2-4 5-4 7 0s4 4 6-1"/><path d="M6 9l3-3"/><path d="M24 9l-3-3"/><circle cx="15" cy="15" r="2"/></svg>
-            <div>
-              <div class="nx-a5-row-title">vHIT Baş Savurma Testi</div>
-              <div class="nx-a5-row-sub">Yarım daire kanalı VOR kazancı ve yakalama sakkadı</div>
-            </div>
-          </div>
-        </a>
-      </div>
+      <div id="grupDevSimgeHost"></div>
       <div class="nx-a5-footer">
         <span>Sudeloji · Vestibüler ve Denge Testleri</span>
       </div>
     </section>
   </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.NexTRSimgeSecici) {
+        window.NexTRSimgeSecici.bagla("grupDevSimgeHost", [{"id": "vemp", "kisa": "cVEMP", "baslik": "cVEMP / oVEMP Vestibüler Miyojenik", "alt": "Vestibüler ve Denge Testleri", "aciklama": "Sakkül / utrikül asimetri oranı ve P13/N23 dalga izi", "rozet": "Cihazı Aç", "href": "/cihaz/vemp/index.html", "svg": "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><path d=\"M6 16h4l3-7 4 14 3-7h6\"/><circle cx=\"13\" cy=\"9\" r=\"1.2\"/><circle cx=\"17\" cy=\"23\" r=\"1.2\"/>", "viewBox": "0 0 32 32"}, {"id": "vestibuler", "kisa": "Vestibüler", "baslik": "Vestibüler Kalorik & VNG", "alt": "Vestibüler ve Denge Testleri", "aciklama": "Jongkees kanal parezisi, yön baskınlığı ve nistagmus izi", "rozet": "Cihazı Aç", "href": "/cihaz/vestibuler/index.html", "svg": "<rect x=\"4\" y=\"9\" width=\"24\" height=\"12\" rx=\"4\"/><circle cx=\"11\" cy=\"15\" r=\"3\"/><circle cx=\"21\" cy=\"15\" r=\"3\"/><path d=\"M6 25l3-2v2l3-2v2l3-2v2l3-2v2l3-2v2\"/>", "viewBox": "0 0 32 32"}, {"id": "hit", "kisa": "vHIT", "baslik": "vHIT Baş Savurma Testi", "alt": "Vestibüler ve Denge Testleri", "aciklama": "Yarım daire kanalı VOR kazancı ve yakalama sakkadı", "rozet": "Cihazı Aç", "href": "/cihaz/hit/index.html", "svg": "<circle cx=\"15\" cy=\"15\" r=\"9\"/><path d=\"M10 15c2-4 5-4 7 0s4 4 6-1\"/><path d=\"M6 9l3-3\"/><path d=\"M24 9l-3-3\"/><circle cx=\"15\" cy=\"15\" r=\"2\"/>", "viewBox": "0 0 32 32"}]);
+      }
+    });
+  </script>
 </body>
 </html>

@@ -14,9 +14,10 @@
   <script src="/static/js/nx_tema_tekil.js"></script>
   <script src="/static/js/nx_glass_select.js"></script>
   <script src="/static/js/nx_tactile_cihaz.js"></script>
+  <script src="/static/js/nx_olcum_kayit.js" defer></script>
   <script src="/static/js/nx_ust_bar.js" defer></script>
 </head>
-<body>
+<body data-cihaz-slug="studyo-dsp">
   <main class="nx-a5-wrap">
   <header class="nx-a5-bar">
     <div class="nx-a5-bar-sol">
@@ -81,6 +82,7 @@
         <div class="nx-a5-actions" style="margin-bottom:0;">
           <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnGrafikAc" data-tick="1">Osiloskop Ekranı</button>
         </div>
+        <div class="nx-save-bar" id="nxOlcumKayitBar"></div>
       </div>
 
       <div id="paneGrafik" class="nx-dev-pane">
@@ -238,6 +240,19 @@
       dspLcdGuncelle();
       dspCizBekleme();
     });
+    window.NX_CIHAZ_SNAPSHOT = function () {
+      return {
+        cihazSlug: "studyo-dsp",
+        cihazAd: "K1 Akustik DSP & Osiloskop",
+        kulak: "Serbest / Kulaklık",
+        mod: dspState.wave,
+        lcdAna: dspState.freq + " Hz · %" + dspState.gain,
+        lcdDetay: (document.getElementById("dspLcdKanal") || {}).textContent || "",
+        ozet: "DSP çıkış ölçümü (" + dspState.wave + ")",
+        degerler: { freq: dspState.freq, gain: dspState.gain, wave: dspState.wave },
+        noktalar: []
+      };
+    };
   </script>
 </body>
 </html>

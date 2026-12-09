@@ -126,6 +126,10 @@
     var unit = String(opts.unit || "");
     var label = String(opts.label || "Ayar");
     var decimals = Number(opts.decimals || 0);
+    var displayFn = typeof opts.displayFn === "function" ? opts.displayFn : null;
+    var minLbl = opts.minLabel !== undefined ? String(opts.minLabel) : (min + (unit ? " " + unit : ""));
+    var midLbl = opts.midLabel !== undefined ? String(opts.midLabel) : String(Number(((min + max) / 2).toFixed(decimals)));
+    var maxLbl = opts.maxLabel !== undefined ? String(opts.maxLabel) : (max + (unit ? " " + unit : ""));
     var inputId = opts.inputId || ("nx_rng_" + Math.random().toString(36).slice(2, 7));
 
     function snap(v) {
@@ -135,6 +139,10 @@
       return Number(snapped.toFixed(decimals));
     }
     cur = snap(cur);
+
+    function etiketMetni(v) {
+      return displayFn ? String(displayFn(v)) : (Number(v).toFixed(decimals) + (unit ? " " + unit : ""));
+    }
 
     host.innerHTML =
       '<div class="nx-knob-wrap">' +
@@ -147,14 +155,14 @@
       '<div class="nx-fader-wrap">' +
         '<div class="nx-fader-head">' +
           '<span>' + label + '</span>' +
-          '<span class="nx-fader-val" id="' + inputId + '_lbl">' + cur.toFixed(decimals) + (unit ? " " + unit : "") + '</span>' +
+          '<span class="nx-fader-val" id="' + inputId + '_lbl">' + etiketMetni(cur) + '</span>' +
         '</div>' +
         '<div class="nx-fader-ctrl">' +
           '<button type="button" class="nx-step-btn" data-dir="-1" aria-label="Azalt">−</button>' +
           '<input class="nx-fader" id="' + inputId + '" type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + cur + '">' +
           '<button type="button" class="nx-step-btn" data-dir="1" aria-label="Artır">+</button>' +
         '</div>' +
-        '<div class="nx-fader-ticks"><span>' + min + (unit ? " " + unit : "") + '</span><span>' + Number(((min + max) / 2).toFixed(decimals)) + '</span><span>' + max + (unit ? " " + unit : "") + '</span></div>' +
+        '<div class="nx-fader-ticks"><span>' + minLbl + '</span><span>' + midLbl + '</span><span>' + maxLbl + '</span></div>' +
       '</div>';
 
     var knobEl = host.querySelector(".nx-knob");
@@ -170,7 +178,7 @@
       rotorEl.style.transform = "rotate(" + aci.toFixed(1) + "deg)";
       rangeEl.value = String(val);
       knobEl.setAttribute("aria-valuenow", String(val));
-      valLbl.textContent = Number(val).toFixed(decimals) + (unit ? " " + unit : "");
+      valLbl.textContent = etiketMetni(val);
     }
     gorselGuncelle(cur);
 

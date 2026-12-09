@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Odyolog Doğal Ses Rehabilitasyonu · Sudeloji</title>
+  <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css">
+  <link rel="stylesheet" href="/static/css/nx_glass_select.css">
+  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css">
+  <style>.nx-a5-wrap{padding:10px 16px 14px;} .nx-a5-bar{margin-bottom:8px;padding:6px 0 8px;} .nx-a5-sec{padding:10px 16px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:8px;} .nx-lcd{padding:8px 12px;margin-bottom:8px;} .nx-ico-strip{padding:6px 8px;gap:6px;margin-bottom:8px;} .nx-ico-tile{width:56px;font-size:10px;} .nx-ico-box{width:40px;height:34px;padding:6px;} .nx-a5-footer{margin-top:8px;padding-top:6px;}</style>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="/static/js/core/sud_static_api_shim.js"></script>
+  <script src="/static/js/nx_tema_tekil.js"></script>
+  <script src="/static/js/nx_glass_select.js"></script>
+  <script src="/static/js/nx_tactile_cihaz.js"></script>
+  <script src="/static/js/nx_ses_motoru.js"></script>
+  <script src="/static/js/nx_simge_secici.js"></script>
+  <script src="/static/js/nx_olcum_kayit.js" defer></script>
+  <script src="/static/js/nx_ust_bar.js" defer></script>
+</head>
+<body data-cihaz-slug="dogal-ses-rehabilitasyon">
+  <main class="nx-a5-wrap">
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Sudeloji Logo">
+        <div class="nx-a5-title-group">
+          <span class="nx-a5-brand">Odyolog Doğal Ses Rehabilitasyonu</span>
+          <span class="nx-a5-subtitle">Odyolog seçimi ile 12 doğal ses örneği, gürültü (SNR) kontrolü ve klinik puanlama</span>
+        </div>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+        <a class="nx-a5-nav-link" href="/studyo/index.html">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          <span>Geri</span>
+        </a>
+        <a class="nx-a5-nav-link" href="https://nextr.tr">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>Ana Sayfa</span>
+        </a>
+      </nav>
+    </header>
+
+    <section class="nx-a5-sec" aria-labelledby="reh-h1">
+      <div class="nx-a5-sec-head">
+        <h1 id="reh-h1">Doğal Sesler &amp; Rehabilitasyon Konsolu</h1>
+        <span class="nx-a5-badge" id="rehSkorRozet">Skor: 0 / 0</span>
+      </div>
+
+      <div class="nx-lcd" aria-live="polite">
+        <div class="nx-lcd-ust">
+          <span class="nx-lcd-kanal" id="rehLcdKanal">Kuş Cıvıltısı (3–5 kHz) · SNR: +20 dB (Sessiz)</span>
+          <span class="nx-lcd-deger" id="rehLcdDeger">60 dB SPL</span>
+        </div>
+        <div class="nx-lcd-alt">
+          <span>Durum: <strong id="rehDurum">Beklemede</strong></span>
+          <span>Doğru: <strong id="rehBasari">—</strong></span>
+        </div>
+      </div>
+
+      <div id="rehSesSimgeHost" aria-label="12 Doğal Ses Örneği"></div>
+
+      <div class="nx-dual-bar-grid">
+        <div class="nx-dual-cell" id="rehDbHost"></div>
+        <div class="nx-dual-cell" id="rehSnrHost"></div>
+        <div class="nx-ton-wrap">
+          <button type="button" class="nx-ton-btn" id="btnRehCal" data-no-tick="1" aria-label="Doğal Sesi Çal veya Durdur">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+          </button>
+          <span class="nx-ton-lbl" id="rehBtnLbl">ÇAL</span>
+        </div>
+      </div>
+
+      <div class="nx-a5-actions" style="margin-bottom:8px;">
+        <button type="button" class="nx-a5-btn" id="btnRehDogru" data-tick="1">Doğru Tanıdı (+1)</button>
+        <button type="button" class="nx-a5-btn" id="btnRehKismi" data-tick="1">Kısmi (+0.5)</button>
+        <button type="button" class="nx-a5-btn" id="btnRehYanlis" data-tick="1">Yanıt Yok / Yanlış</button>
+        <button type="button" class="nx-a5-btn" id="btnRehSifirla" data-tick="1">Oturumu Sıfırla</button>
+        <button type="button" class="nx-a5-btn" id="btnOzelSesYukle">Özel Ses (.wav/.mp3)</button>
+        <input type="file" id="inpOzelSes" accept="audio/*" hidden>
+      </div>
+
+      <div class="nx-a5-result" id="rehOzet" style="padding:7px 10px;font-size:12.5px;">Odyolog yukarıdan doğal ses seçip çalar; danışanın yanıtına göre puanlama yapıp kaydedebilir.</div>
+      <div class="nx-save-bar" id="nxOlcumKayitBar"></div>
+    </section>
+  </main>
+
+  <script>
+    var DOGAL_IKON = {
+      kus: '<path d="M4 16c4-6 10-7 16-4l-2 4c-4 3-9 3-14 0z"/><path d="M19 12l3-2"/>',
+      yagmur: '<path d="M6 12a5 5 0 0 1 9.5-2A4 4 0 0 1 18 16H6a3 3 0 0 1 0-4z"/><path d="M8 19l-1 3"/><path d="M13 19l-1 3"/><path d="M18 19l-1 3"/>',
+      su: '<path d="M3 10c3 3 6-3 9 0s6-3 9 0"/><path d="M3 16c3 3 6-3 9 0s6-3 9 0"/>',
+      zil: '<path d="M6 17h12l-1.5-5a4.5 4.5 0 0 0-9 0L6 17z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+      telefon: '<path d="M5 6c3 6 7 10 13 13l2-3-4-3-2 2a9 9 0 0 1-5-5l2-2-3-4-3 2z"/>',
+      saat: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+      piyano: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v8"/><path d="M15 5v8"/>',
+      kedi: '<path d="M6 18V8l3 3h6l3-3v10a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4z"/>',
+      korna: '<path d="M4 14h10l5 3V7l-5 3H4z"/>',
+      alkis: '<path d="M6 15l5-7 3 2-5 7z"/><path d="M12 15l5-7 3 2-5 7z"/>',
+      ling: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 16V9"/><path d="M12 16V7"/><path d="M16 16v-5"/>',
+      turkce: '<path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 10h8"/>'
+    };
+    var rehState = { sesId: "kus", sesAd: "Kuş Cıvıltısı (3–5 kHz)", db: 60, snr: 20, dogru: 0, toplam: 0, puan: 0, caliyor: false, ozelUrl: "", ozelAudio: null };
+    var rehDbCtrl = null, rehSnrCtrl = null;
+
+    function guncelleLcd() {
+      var snrTxt = rehState.snr >= 20 ? "Sessiz Ortam (+20 dB)" : ("SNR: " + (rehState.snr >= 0 ? "+" : "") + rehState.snr + " dB");
+      document.getElementById("rehLcdKanal").textContent = rehState.sesAd + " · " + snrTxt;
+      document.getElementById("rehLcdDeger").textContent = rehState.db + " dB SPL";
+      document.getElementById("rehDurum").textContent = rehState.caliyor ? "Kesintisiz Çalıyor" : "Beklemede";
+      var oran = rehState.toplam > 0 ? ("%" + Math.round((rehState.puan / rehState.toplam) * 100)) : "—";
+      document.getElementById("rehBasari").textContent = oran + " (" + rehState.puan + "/" + rehState.toplam + ")";
+      document.getElementById("rehSkorRozet").textContent = "Skor: " + rehState.puan + " / " + rehState.toplam;
+      document.getElementById("btnRehCal").classList.toggle("is-active", rehState.caliyor);
+      document.getElementById("rehBtnLbl").textContent = rehState.caliyor ? "DURDUR" : "ÇAL";
+    }
+
+    function sesiDurdur() {
+      if (window.NexTRSesMotoru) window.NexTRSesMotoru.dogalSesDurdur();
+      if (rehState.ozelAudio) { try { rehState.ozelAudio.pause(); } catch (_) {} }
+      rehState.caliyor = false;
+      guncelleLcd();
+    }
+
+    function sesiBaslat() {
+      sesiDurdur();
+      if (rehState.sesId === "ozel" && rehState.ozelUrl) {
+        rehState.ozelAudio = new Audio(rehState.ozelUrl);
+        rehState.ozelAudio.loop = true;
+        rehState.ozelAudio.volume = Math.min(1, Math.max(0.05, rehState.db / 100));
+        rehState.ozelAudio.play().catch(function () {});
+        rehState.caliyor = true;
+      } else if (window.NexTRSesMotoru) {
+        window.NexTRSesMotoru.dogalSesBaslat(rehState.sesId, rehState.db, rehState.snr);
+        rehState.caliyor = true;
+      }
+      guncelleLcd();
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      var ogeler = (window.NexTRSesMotoru ? window.NexTRSesMotoru.dogalSesler : []).map(function (s) {
+        return { id: s.id, kisa: s.kisa, baslik: s.baslik, alt: s.alt, aciklama: s.aciklama, rozet: s.rozet, svg: DOGAL_IKON[s.id] || "" };
+      });
+      window.NexTRSimgeSecici.bagla("rehSesSimgeHost", ogeler, {
+        kartGoster: false,
+        onSelect: function (oge) {
+          rehState.sesId = oge.id;
+          rehState.sesAd = oge.baslik;
+          if (rehState.caliyor) sesiBaslat(); else guncelleLcd();
+        }
+      });
+
+      rehDbCtrl = window.NexTRTactile.mountKnobSlider({
+        container: "rehDbHost", min: 20, max: 95, step: 1, value: 60, unit: "dB SPL",
+        label: "Uyaran Şiddeti (1 dB)", knobLabel: "ŞİDDET",
+        onChange: function (v) { rehState.db = v; if (rehState.caliyor) sesiBaslat(); else guncelleLcd(); }
+      });
+      rehSnrCtrl = window.NexTRTactile.mountKnobSlider({
+        container: "rehSnrHost", min: -5, max: 20, step: 1, value: 20, unit: "dB SNR",
+        label: "Gürültü / SNR (20=Sessiz)", knobLabel: "SNR",
+        onChange: function (v) { rehState.snr = v; if (rehState.caliyor) sesiBaslat(); else guncelleLcd(); }
+      });
+
+      document.getElementById("btnRehCal").addEventListener("click", function () {
+        if (rehState.caliyor) sesiDurdur(); else sesiBaslat();
+      });
+      document.getElementById("btnRehDogru").addEventListener("click", function () {
+        rehState.toplam++; rehState.puan += 1;
+        document.getElementById("rehOzet").textContent = rehState.sesAd + " — Doğru yanıt kaydedildi.";
+        guncelleLcd();
+      });
+      document.getElementById("btnRehKismi").addEventListener("click", function () {
+        rehState.toplam++; rehState.puan += 0.5;
+        document.getElementById("rehOzet").textContent = rehState.sesAd + " — Kısmi ayırt etme (+0.5) kaydedildi.";
+        guncelleLcd();
+      });
+      document.getElementById("btnRehYanlis").addEventListener("click", function () {
+        rehState.toplam++;
+        document.getElementById("rehOzet").textContent = rehState.sesAd + " — Yanıt alınamadı / yanlış kaydedildi.";
+        guncelleLcd();
+      });
+      document.getElementById("btnRehSifirla").addEventListener("click", function () {
+        rehState.toplam = 0; rehState.puan = 0;
+        document.getElementById("rehOzet").textContent = "Rehabilitasyon oturumu sıfırlandı.";
+        guncelleLcd();
+      });
+      document.getElementById("btnOzelSesYukle").addEventListener("click", function () {
+        document.getElementById("inpOzelSes").click();
+      });
+      document.getElementById("inpOzelSes").addEventListener("change", function (ev) {
+        var f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        rehState.ozelUrl = URL.createObjectURL(f);
+        rehState.sesId = "ozel";
+        rehState.sesAd = "Özel Ses: " + f.name;
+        sesiBaslat();
+      });
+      guncelleLcd();
+    });
+
+    window.NX_CIHAZ_SNAPSHOT = function () {
+      var oran = rehState.toplam > 0 ? Math.round((rehState.puan / rehState.toplam) * 100) : 0;
+      return {
+        cihazSlug: "dogal-ses-rehabilitasyon",
+        cihazAd: "Doğal Ses Rehabilitasyonu",
+        kulak: "Serbest Alan / Çift Kulak",
+        mod: rehState.sesAd + " · SNR " + rehState.snr + " dB",
+        lcdAna: rehState.db + " dB SPL (%" + oran + ")",
+        lcdDetay: "Skor: " + rehState.puan + " / " + rehState.toplam,
+        ozet: (document.getElementById("rehOzet") || {}).textContent || "",
+        degerler: rehState,
+        noktalar: []
+      };
+    };
+
+    window.NX_AI_KONTROL = {
+      komut: function (q, rol) {
+        var mDb = q.match(/(\d+)\s*(db|desibel|şiddet)/) || q.match(/şiddet\s*(\d+)/);
+        if (mDb && rehDbCtrl) { rehDbCtrl.setValue(Number(mDb[1]), false); return "Ses şiddeti " + rehState.db + " dB SPL yapıldı."; }
+        if (q.indexOf("aç") !== -1 || q.indexOf("çal") !== -1 || q.indexOf("başlat") !== -1) { sesiBaslat(); return rehState.sesAd + " kesintisiz başlatıldı."; }
+        if (q.indexOf("kapat") !== -1 || q.indexOf("durdur") !== -1 || q.indexOf("sustur") !== -1) { sesiDurdur(); return "Doğal ses durduruldu."; }
+        if (q.indexOf("doğru") !== -1) { document.getElementById("btnRehDogru").click(); return "Doğru yanıt işlendi (" + rehState.puan + "/" + rehState.toplam + ")."; }
+        if (q.indexOf("doğrula") !== -1 || q.indexOf("öner") !== -1) {
+          var oran = rehState.toplam > 0 ? Math.round((rehState.puan / rehState.toplam) * 100) : 0;
+          if (rol === "akademisyen") return "Akademik analiz: " + rehState.sesAd + ", SNR " + rehState.snr + " dB, başarı %" + oran + ". Eşik >=%80 ise SNR'ı 5 dB zorlaştırın.";
+          return "Maestro önerisi: " + (rehState.toplam === 0 ? "Önce sesi başlatıp yanıtı puanlayın." : oran >= 80 ? "Başarı yüksek (%" + oran + "), SNR'ı düşürerek zorlaştırabilirsiniz." : "Şiddeti +5 dB artırıp tekrar dinletmeyi öneririm.");
+        }
+        return null;
+      }
+    };
+  </script>
+</body>
+</html>

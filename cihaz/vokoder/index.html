@@ -9,12 +9,13 @@
   <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css">
   <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css">
-  <style>.nx-a5-wrap{padding:10px 16px 16px;} .nx-a5-bar{margin-bottom:10px;padding:6px 0 8px;} .nx-a5-sec{padding:12px 16px;} .nx-a5-sec-head{padding-bottom:8px;margin-bottom:8px;} .nx-a5-footer{margin-top:8px;padding-top:6px;} .nx-tactile-row{padding:8px 12px;margin-bottom:8px;} .nx-lcd{padding:10px 14px;margin-bottom:8px;}</style>
+  <style>.nx-a5-wrap{padding:8px 14px 12px;} .nx-a5-bar{margin-bottom:6px;padding:4px 0 6px;} .nx-konusan-cizgi-bar{margin-bottom:6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:6px;} .nx-a5-footer{margin-top:6px;padding-top:6px;} .nx-lcd{padding:8px 12px;margin-bottom:8px;} .nx-tick-inline-bar{padding:6px 10px;margin-bottom:8px;} .nx-a5-result{padding:7px 10px;font-size:12.5px;}</style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="/static/js/core/sud_static_api_shim.js"></script>
   <script src="/static/js/nx_tema_tekil.js"></script>
   <script src="/static/js/nx_glass_select.js"></script>
   <script src="/static/js/nx_tactile_cihaz.js"></script>
+  <script src="/static/js/nx_ses_motoru.js"></script>
   <script src="/static/js/nx_olcum_kayit.js" defer></script>
   <script src="/static/js/nx_ust_bar.js" defer></script>
 </head>
@@ -57,15 +58,16 @@
           <div class="nx-lcd-alt" id="lcdAlt"><span>Hazır</span></div>
         </div>
 
-        <div class="nx-tactile-row">
-          <div id="devKnobHost" style="display:contents;"></div>
+        <div class="nx-dual-bar-grid">
+          <div class="nx-dual-cell" id="devKnobHost"></div>
+          <div class="nx-dual-cell" id="secKnobHost"></div>
           <div class="nx-ton-wrap">
             <button type="button" class="nx-ton-btn" id="btnTetik" data-no-tick="1" aria-label="VOKODER"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
-            <span class="nx-ton-lbl">VOKODER</span>
+            <span class="nx-ton-lbl" id="tetikLbl">VOKODER</span>
           </div>
         </div>
 
-        <div class="nx-a5-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:end;margin-bottom:12px;">
+        <div class="nx-a5-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end;margin-bottom:8px;">
           <div class="nx-a5-field">
             <label class="nx-a5-label">Ortam</label>
             <div class="nx-glass-select" id="modSel" data-nx-select="1">
@@ -82,13 +84,9 @@
             </div>
           </div>
           <div class="nx-a5-field">
-            <label class="nx-a5-label" for="inpIkincil">Konuşma SNR (dB) (<span id="lblIkincilVal">10</span>)</label>
-            <input class="nx-fader" id="inpIkincil" type="range" min="-5" max="20" step="1" value="10">
+            <span class="nx-a5-label" style="opacity:0;">Ekran</span>
+            <button type="button" class="nx-a5-btn" id="btnGrafikAc" data-tick="1" style="width:100%;">Grafik Ekranı</button>
           </div>
-        </div>
-
-        <div class="nx-a5-actions" style="margin-bottom:10px;">
-          <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnGrafikAc" data-tick="1">Grafik Ekranı</button>
         </div>
 
         <div class="nx-a5-result" id="sonucMetin">Parametre ayarlanıyor...</div>
@@ -105,7 +103,7 @@
         </div>
         <svg id="modulGrafik" viewBox="0 0 740 270" width="100%" height="270" role="img" aria-label="Koklear İmplant Vokoder Simülatörü grafiği" style="display:block;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);margin-bottom:10px;"></svg>
         <div class="nx-a5-actions" style="margin-bottom:0;">
-          <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnKontrolDon" data-tick="1">Kontrol Ekranı</button>
+          <button type="button" class="nx-a5-btn" id="btnKontrolDon" data-tick="1">Kontrol Ekranı</button>
         </div>
       </div>
       <div class="nx-a5-footer">
@@ -218,6 +216,8 @@
     var secKulak = "SESSIZ";
     var secMod = "ACE";
     var secIkincil = 10;
+    var anaCtrl = null;
+    var secCtrl = null;
 
     function guncelleHepsi() {
       var lcdK = document.getElementById("lcdKanal");
@@ -225,7 +225,6 @@
       var lcdAlt = document.getElementById("lcdAlt");
       var sonuc = document.getElementById("sonucMetin");
       var svg = document.getElementById("modulGrafik");
-      document.getElementById("lblIkincilVal").textContent = String(secIkincil);
 
           var anlama = Math.min(98, Math.round(25 + anaVal * 3.1 - (secKulak === "ZOR" ? 28 : secKulak === "ORTA" ? 12 : 0)));
           lcdK.textContent = secMod + " · Ortam: " + secKulak + " · SNR: " + secIkincil + " dB";
@@ -242,32 +241,46 @@
         
       var gVal = document.getElementById("lcdGrafikVal");
       if (gVal && lcdD) gVal.textContent = lcdD.textContent;
+      if (window.NexTRSesMotoru && window.NexTRSesMotoru.caliyorMu()) {
+        var f = Number(secMod) || 1000;
+        window.NexTRSesMotoru.tonGuncelle({ freq: f >= 100 ? f : 1000, db: Math.max(10, Math.min(90, anaVal)) });
+      }
     }
 
     document.addEventListener("DOMContentLoaded", function () {
-      window.NexTRTactile.mountKnobSlider({
+      anaCtrl = window.NexTRTactile.mountKnobSlider({
         container: "devKnobHost",
         min: 1, max: 22, step: 1, value: 8,
         unit: "kanal", label: "Aktif Elektrot Kanal Say\u0131s\u0131 (1..22)", knobLabel: "KANAL",
         onChange: function (v) { anaVal = v; guncelleHepsi(); }
       });
+      secCtrl = window.NexTRTactile.mountKnobSlider({
+        container: "secKnobHost",
+        min: -5, max: 20, step: 1, value: 10,
+        unit: "", label: "Konu\u015fma SNR (dB)", knobLabel: "İKİNCİL",
+        onChange: function (v) { secIkincil = v; guncelleHepsi(); }
+      });
       document.getElementById("modSel").addEventListener("change", function (e) { secKulak = e.target.value; guncelleHepsi(); });
       document.getElementById("turSel").addEventListener("change", function (e) { secMod = e.target.value; guncelleHepsi(); });
-      document.getElementById("inpIkincil").addEventListener("input", function (e) {
-        var y = Number(e.target.value);
-        if (y !== secIkincil) {
-          var yon = y > secIkincil ? 1 : -1;
-          secIkincil = y;
-          window.NexTRTactile.tick(yon, 1);
-          guncelleHepsi();
-        }
-      });
       document.getElementById("btnTetik").addEventListener("click", function (e) {
         var btn = e.currentTarget;
-        btn.classList.add("is-active");
-        gurultuCal(900 + anaVal * 60, secIkincil, 520);
+        var lbl = document.getElementById("tetikLbl");
+        if (window.NexTRSesMotoru && window.NexTRSesMotoru.caliyorMu()) {
+          window.NexTRSesMotoru.tonDurdur();
+          btn.classList.remove("is-active");
+          if (lbl) lbl.textContent = "VOKODER";
+          return;
+        }
+        if (window.NexTRSesMotoru) {
+          var f = Number(secMod) || Number(secKulak) || 1000;
+          var modTip = (secMod === "warble" || secMod === "kesikli") ? secMod : ("vokoder" === "hood" || "vokoder" === "ten" || "vokoder" === "snr" || "vokoder" === "vokoder") ? "gurultu" : "surekli";
+          window.NexTRSesMotoru.tonBaslat({ freq: f >= 80 && f <= 10000 ? f : 1000, db: Math.max(15, Math.min(85, Number(anaVal) || 45)), mod: modTip });
+          btn.classList.add("is-active");
+          if (lbl) lbl.textContent = "DURDUR";
+        } else {
+          gurultuCal(900 + anaVal * 60, secIkincil, 520);
+        }
         guncelleHepsi();
-        setTimeout(function () { btn.classList.remove("is-active"); }, 200);
       });
       document.getElementById("btnGrafikAc").addEventListener("click", function () { guncelleHepsi(); switchPane("grafik"); });
       document.getElementById("btnKontrolDon").addEventListener("click", function () { switchPane("kontrol"); });
@@ -285,6 +298,26 @@
         degerler: { anaVal: anaVal, secKulak: secKulak, secMod: secMod, secIkincil: secIkincil },
         noktalar: []
       };
+    };
+    window.NX_AI_KONTROL = {
+      komut: function (q, rol) {
+        var mVal = q.match(/(?:değer|şiddet|seviye|frekans)\s*(-?\d+)/);
+        if (mVal && anaCtrl) { anaCtrl.setValue(Number(mVal[1]), false); return "Koklear \u0130mplant Vokoder Sim\u00fclat\u00f6r\u00fc" + " ana değeri " + anaVal + " yapıldı."; }
+        if (q.indexOf("aç") !== -1 || q.indexOf("çal") !== -1 || q.indexOf("başlat") !== -1) {
+          if (!window.NexTRSesMotoru || !window.NexTRSesMotoru.caliyorMu()) document.getElementById("btnTetik").click();
+          return "Koklear \u0130mplant Vokoder Sim\u00fclat\u00f6r\u00fc" + " uyaranı başlatıldı.";
+        }
+        if (q.indexOf("kapat") !== -1 || q.indexOf("durdur") !== -1) {
+          if (window.NexTRSesMotoru && window.NexTRSesMotoru.caliyorMu()) document.getElementById("btnTetik").click();
+          return "Koklear \u0130mplant Vokoder Sim\u00fclat\u00f6r\u00fc" + " uyaranı durduruldu.";
+        }
+        if (q.indexOf("grafik") !== -1) { guncelleHepsi(); switchPane("grafik"); return "Grafik ekranı açıldı."; }
+        if (q.indexOf("doğrula") !== -1 || q.indexOf("öner") !== -1) {
+          var oz = (document.getElementById("sonucMetin") || {}).textContent || "";
+          return (rol === "akademisyen" ? "Bilimsel Doğrulama: " : "Maestro Analizi: ") + oz + " Sonraki adım için 'Ölçümü Kaydet' butonunu kullanın.";
+        }
+        return null;
+      }
     };
   </script>
 </body>

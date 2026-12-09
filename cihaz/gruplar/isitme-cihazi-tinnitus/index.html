@@ -12,6 +12,7 @@
   <script src="/static/js/nx_tema_tekil.js"></script>
   <script src="/static/js/nx_glass_select.js" defer></script>
   <script src="/static/js/nx_tactile_cihaz.js" defer></script>
+  <script src="/static/js/nx_simge_secici.js"></script>
   <script src="/static/js/nx_ust_bar.js" defer></script>
 </head>
 <body>
@@ -43,39 +44,18 @@
         </div>
         <span class="nx-a5-badge">3 Cihaz</span>
       </div>
-      <div class="nx-a5-list">
-        <a class="nx-a5-row" href="/cihaz/rem-fit/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 6a7 7 0 0 1 7 7c0 3.5-2.5 5-2.5 9a3 3 0 0 1-5 0"/><path d="M18 14c3-1 6 1 9 5"/><path d="M22 25c2-4 4-6 6-6"/><circle cx="24" cy="11" r="2"/></svg>
-            <div>
-              <div class="nx-a5-row-title">REM-FIT Gerçek Kulak Ölçümü</div>
-              <div class="nx-a5-row-sub">REUR/REAR/REIG eğrileri ve NAL-NL2 / DSL hedef uyumu</div>
-            </div>
-          </div>
-        </a>
-        <a class="nx-a5-row" href="/cihaz/vokoder/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="2.5"/><path d="M7 21v-4"/><path d="M10.5 21v-8"/><path d="M14 21v-11"/><path d="M17.5 21v-6"/><path d="M21 21v-10"/><path d="M24.5 21v-5"/><path d="M6 10c3 0 5 3 8 3s5-3 12-3"/></svg>
-            <div>
-              <div class="nx-a5-row-title">Koklear İmplant Vokoder Simülatörü</div>
-              <div class="nx-a5-row-sub">Kanal bant sayısı, dinamik gürültü ve benzetim spektrumu</div>
-            </div>
-          </div>
-        </a>
-        <a class="nx-a5-row" href="/cihaz/tinnitus/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 5v10a4 4 0 0 0 8 0V5"/><path d="M16 19v8"/><path d="M12 27h8"/><path d="M5 12h4"/><path d="M23 12h4"/></svg>
-            <div>
-              <div class="nx-a5-row-title">Tinnitus Frekans & Şiddet Eşleme</div>
-              <div class="nx-a5-row-sub">Pitch/loudness eşleme, rezidüel inhibisyon ve uyaran</div>
-            </div>
-          </div>
-        </a>
-      </div>
+      <div id="grupDevSimgeHost"></div>
       <div class="nx-a5-footer">
         <span>Sudeloji · İşitme Cihazı, İmplant ve Tinnitus</span>
       </div>
     </section>
   </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.NexTRSimgeSecici) {
+        window.NexTRSimgeSecici.bagla("grupDevSimgeHost", [{"id": "rem-fit", "kisa": "REM-FIT", "baslik": "REM-FIT Gerçek Kulak Ölçümü", "alt": "İşitme Cihazı, İmplant ve Tinnitus", "aciklama": "REUR/REAR/REIG eğrileri ve NAL-NL2 / DSL hedef uyumu", "rozet": "Cihazı Aç", "href": "/cihaz/rem-fit/index.html", "svg": "<path d=\"M11 6a7 7 0 0 1 7 7c0 3.5-2.5 5-2.5 9a3 3 0 0 1-5 0\"/><path d=\"M18 14c3-1 6 1 9 5\"/><path d=\"M22 25c2-4 4-6 6-6\"/><circle cx=\"24\" cy=\"11\" r=\"2\"/>", "viewBox": "0 0 32 32"}, {"id": "vokoder", "kisa": "Koklear", "baslik": "Koklear İmplant Vokoder Simülatörü", "alt": "İşitme Cihazı, İmplant ve Tinnitus", "aciklama": "Kanal bant sayısı, dinamik gürültü ve benzetim spektrumu", "rozet": "Cihazı Aç", "href": "/cihaz/vokoder/index.html", "svg": "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><path d=\"M7 21v-4\"/><path d=\"M10.5 21v-8\"/><path d=\"M14 21v-11\"/><path d=\"M17.5 21v-6\"/><path d=\"M21 21v-10\"/><path d=\"M24.5 21v-5\"/><path d=\"M6 10c3 0 5 3 8 3s5-3 12-3\"/>", "viewBox": "0 0 32 32"}, {"id": "tinnitus", "kisa": "Tinnitus", "baslik": "Tinnitus Frekans & Şiddet Eşleme", "alt": "İşitme Cihazı, İmplant ve Tinnitus", "aciklama": "Pitch/loudness eşleme, rezidüel inhibisyon ve uyaran", "rozet": "Cihazı Aç", "href": "/cihaz/tinnitus/index.html", "svg": "<path d=\"M12 5v10a4 4 0 0 0 8 0V5\"/><path d=\"M16 19v8\"/><path d=\"M12 27h8\"/><path d=\"M5 12h4\"/><path d=\"M23 12h4\"/>", "viewBox": "0 0 32 32"}]);
+      }
+    });
+  </script>
 </body>
 </html>

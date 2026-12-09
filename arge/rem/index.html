@@ -14,9 +14,10 @@
   <script src="/static/js/nx_tema_tekil.js"></script>
   <script src="/static/js/nx_glass_select.js"></script>
   <script src="/static/js/nx_tactile_cihaz.js"></script>
+  <script src="/static/js/nx_olcum_kayit.js" defer></script>
   <script src="/static/js/nx_ust_bar.js" defer></script>
 </head>
-<body>
+<body data-cihaz-slug="arge-rem">
   <main class="nx-a5-wrap">
   <header class="nx-a5-bar">
     <div class="nx-a5-bar-sol">
@@ -70,6 +71,7 @@
         <div class="nx-a5-actions" style="margin-bottom:0;">
           <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnGrafikAc" data-tick="1">Transfer Eğrisi Ekranı</button>
         </div>
+        <div class="nx-save-bar" id="nxOlcumKayitBar"></div>
       </div>
 
       <div id="paneGrafik" class="nx-dev-pane">
@@ -136,6 +138,19 @@
       document.getElementById("btnKontrolDon").addEventListener("click", function () { switchPane("kontrol"); });
       remCiz();
     });
+    window.NX_CIHAZ_SNAPSHOT = function () {
+      return {
+        cihazSlug: "arge-rem",
+        cihazAd: "K4 REM & Pasif Akustik Mercek Ar-Ge",
+        kulak: "REUR/REAR",
+        mod: remFreq + " Hz",
+        lcdAna: "+" + remGain + " dB @ " + remFreq + " Hz",
+        lcdDetay: "Pasif Mercek Kazancı +" + remGain + " dB",
+        ozet: "REUR açık kulak 17 dB @ 2.7k · REIG +" + remGain + " dB",
+        degerler: { remGain: remGain, remFreq: remFreq },
+        noktalar: []
+      };
+    };
   </script>
 </body>
 </html>

@@ -12,6 +12,7 @@
   <script src="/static/js/nx_tema_tekil.js"></script>
   <script src="/static/js/nx_glass_select.js" defer></script>
   <script src="/static/js/nx_tactile_cihaz.js" defer></script>
+  <script src="/static/js/nx_simge_secici.js"></script>
   <script src="/static/js/nx_ust_bar.js" defer></script>
 </head>
 <body>
@@ -43,66 +44,18 @@
         </div>
         <span class="nx-a5-badge">6 Cihaz</span>
       </div>
-      <div class="nx-a5-list">
-        <a class="nx-a5-row" href="/cihaz/ac40/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3"/><rect x="6" y="9" width="12" height="7" rx="1"/><circle cx="10" cy="21" r="2.2"/><circle cx="23" cy="20" r="2.8"/><path d="M23 17.2v2.2"/><path d="M7 14l2.5-2.5 2 1.5 3-3"/><path d="M21 10h5"/><path d="M21 13h4"/></svg>
-            <div>
-              <div class="nx-a5-row-title">AC40 Saf Ses Odyometresi</div>
-              <div class="nx-a5-row-sub">11 frekans, hava/kemik yolu, maskeleme, pasif mercek ve canlı odyogram</div>
-            </div>
-          </div>
-        </a>
-        <a class="nx-a5-row" href="/cihaz/konusma/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="4" width="8" height="13" rx="4"/><path d="M8 14a8 8 0 0 0 16 0"/><path d="M16 22v5"/><path d="M11 27h10"/><path d="M4 10c-1 2-1 4 0 6"/><path d="M28 10c1 2 1 4 0 6"/></svg>
-            <div>
-              <div class="nx-a5-row-title">Konuşma Odyometrisi</div>
-              <div class="nx-a5-row-sub">SRT (Alıcı Eşiği) ve WRS (Ayırt Etme) yüzdesi & P-I eğrisi</div>
-            </div>
-          </div>
-        </a>
-        <a class="nx-a5-row" href="/cihaz/sisi/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="20" rx="2.5"/><path d="M7 21h4v-3h4v-3h4v-3h5"/><circle cx="24" cy="12" r="1.5"/><path d="M7 10h6"/></svg>
-            <div>
-              <div class="nx-a5-row-title">SISI Kısa Artış Duyarlılık İndeksi</div>
-              <div class="nx-a5-row-sub">1 dB artışlı koklear duyarlılık ve adım sayacı</div>
-            </div>
-          </div>
-        </a>
-        <a class="nx-a5-row" href="/cihaz/ten/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="2.5"/><path d="M6 21c3-7 5-7 7-7 1.5 0 2.5 5 4 5s2.5-7 5-7 3 9 4 9"/><path d="M6 16h20" stroke-dasharray="2 2"/></svg>
-            <div>
-              <div class="nx-a5-row-title">TEN Ölü Bölge Taraması</div>
-              <div class="nx-a5-row-sub">Eşit gürültü maskelemesi ile koklear ölü bölge kontrolü</div>
-            </div>
-          </div>
-        </a>
-        <a class="nx-a5-row" href="/cihaz/snr/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="2.5"/><path d="M6 19l2-3 2 5 2-6 2 4 2-8 2 9 2-4 2 2 2-1"/><path d="M6 22h20"/></svg>
-            <div>
-              <div class="nx-a5-row-title">SNR Gürültüde Konuşma</div>
-              <div class="nx-a5-row-sub">SNR-50 sinyal-gürültü eşik kaybı ve performans eğrisi</div>
-            </div>
-          </div>
-        </a>
-        <a class="nx-a5-row" href="/cihaz/ling6/index.html">
-          <div class="nx-a5-row-sol">
-            <svg class="nx-a5-dev-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="24" height="22" rx="2.5"/><path d="M8 22v-6"/><path d="M11.2 22v-9"/><path d="M14.4 22v-12"/><path d="M17.6 22v-8"/><path d="M20.8 22v-11"/><path d="M24 22v-5"/></svg>
-            <div>
-              <div class="nx-a5-row-title">Ling-6 Konuşma Sesleri Testi</div>
-              <div class="nx-a5-row-sub">250–6000 Hz arası altı temel ses spektrum kontrolü</div>
-            </div>
-          </div>
-        </a>
-      </div>
+      <div id="grupDevSimgeHost"></div>
       <div class="nx-a5-footer">
         <span>Sudeloji · Saf Ses ve Konuşma Testleri</span>
       </div>
     </section>
   </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.NexTRSimgeSecici) {
+        window.NexTRSimgeSecici.bagla("grupDevSimgeHost", [{"id": "ac40", "kisa": "AC40", "baslik": "AC40 Saf Ses Odyometresi", "alt": "Saf Ses ve Konuşma Testleri", "aciklama": "11 frekans, hava/kemik yolu, maskeleme, pasif mercek ve canlı odyogram", "rozet": "Cihazı Aç", "href": "/cihaz/ac40/index.html", "svg": "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"3\"/><rect x=\"6\" y=\"9\" width=\"12\" height=\"7\" rx=\"1\"/><circle cx=\"10\" cy=\"21\" r=\"2.2\"/><circle cx=\"23\" cy=\"20\" r=\"2.8\"/><path d=\"M23 17.2v2.2\"/><path d=\"M7 14l2.5-2.5 2 1.5 3-3\"/><path d=\"M21 10h5\"/><path d=\"M21 13h4\"/>", "viewBox": "0 0 32 32"}, {"id": "konusma", "kisa": "Konuşma", "baslik": "Konuşma Odyometrisi", "alt": "Saf Ses ve Konuşma Testleri", "aciklama": "SRT (Alıcı Eşiği) ve WRS (Ayırt Etme) yüzdesi & P-I eğrisi", "rozet": "Cihazı Aç", "href": "/cihaz/konusma/index.html", "svg": "<rect x=\"12\" y=\"4\" width=\"8\" height=\"13\" rx=\"4\"/><path d=\"M8 14a8 8 0 0 0 16 0\"/><path d=\"M16 22v5\"/><path d=\"M11 27h10\"/><path d=\"M4 10c-1 2-1 4 0 6\"/><path d=\"M28 10c1 2 1 4 0 6\"/>", "viewBox": "0 0 32 32"}, {"id": "sisi", "kisa": "SISI", "baslik": "SISI Kısa Artış Duyarlılık İndeksi", "alt": "Saf Ses ve Konuşma Testleri", "aciklama": "1 dB artışlı koklear duyarlılık ve adım sayacı", "rozet": "Cihazı Aç", "href": "/cihaz/sisi/index.html", "svg": "<rect x=\"4\" y=\"6\" width=\"24\" height=\"20\" rx=\"2.5\"/><path d=\"M7 21h4v-3h4v-3h4v-3h5\"/><circle cx=\"24\" cy=\"12\" r=\"1.5\"/><path d=\"M7 10h6\"/>", "viewBox": "0 0 32 32"}, {"id": "ten", "kisa": "TEN", "baslik": "TEN Ölü Bölge Taraması", "alt": "Saf Ses ve Konuşma Testleri", "aciklama": "Eşit gürültü maskelemesi ile koklear ölü bölge kontrolü", "rozet": "Cihazı Aç", "href": "/cihaz/ten/index.html", "svg": "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><path d=\"M6 21c3-7 5-7 7-7 1.5 0 2.5 5 4 5s2.5-7 5-7 3 9 4 9\"/><path d=\"M6 16h20\" stroke-dasharray=\"2 2\"/>", "viewBox": "0 0 32 32"}, {"id": "snr", "kisa": "SNR", "baslik": "SNR Gürültüde Konuşma", "alt": "Saf Ses ve Konuşma Testleri", "aciklama": "SNR-50 sinyal-gürültü eşik kaybı ve performans eğrisi", "rozet": "Cihazı Aç", "href": "/cihaz/snr/index.html", "svg": "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><path d=\"M6 19l2-3 2 5 2-6 2 4 2-8 2 9 2-4 2 2 2-1\"/><path d=\"M6 22h20\"/>", "viewBox": "0 0 32 32"}, {"id": "ling6", "kisa": "Ling-6", "baslik": "Ling-6 Konuşma Sesleri Testi", "alt": "Saf Ses ve Konuşma Testleri", "aciklama": "250–6000 Hz arası altı temel ses spektrum kontrolü", "rozet": "Cihazı Aç", "href": "/cihaz/ling6/index.html", "svg": "<rect x=\"4\" y=\"5\" width=\"24\" height=\"22\" rx=\"2.5\"/><path d=\"M8 22v-6\"/><path d=\"M11.2 22v-9\"/><path d=\"M14.4 22v-12\"/><path d=\"M17.6 22v-8\"/><path d=\"M20.8 22v-11\"/><path d=\"M24 22v-5\"/>", "viewBox": "0 0 32 32"}]);
+      }
+    });
+  </script>
 </body>
 </html>
