@@ -120,6 +120,11 @@
       if (p1) p1.classList.toggle("is-active", aktifEkran === "kontrol");
       if (p2) p2.classList.toggle("is-active", aktifEkran === "grafik");
       window.scrollTo(0, 0);
+      try {
+        window.dispatchEvent(new CustomEvent("nx-ekran-degisti", {
+          detail: { ekran: aktifEkran, baslik: aktifEkran === "grafik" ? "Canlı Grafik Ekranı" : "Cihaz Kontrol Ekranı" }
+        }));
+      } catch (_) {}
     }
     document.addEventListener("DOMContentLoaded", function () {
       if (window.NxGlassSelect) window.NxGlassSelect.init();
