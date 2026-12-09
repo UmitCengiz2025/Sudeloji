@@ -14,10 +14,10 @@
   <script src="/static/js/core/sud_static_api_shim.js"></script>
   <script src="/static/js/nx_tema_tekil.js"></script>
   <script src="/static/js/nx_glass_select.js"></script>
-  <script src="/static/js/nx_tactile_cihaz.js"></script>
-  <script src="/static/js/nx_ses_motoru.js?v=20261209v6"></script>
+  <script src="/static/js/nx_tactile_cihaz.js?v=20261209v7"></script>
+  <script src="/static/js/nx_ses_motoru.js?v=20261209v7"></script>
   <script src="/static/js/nx_olcum_kayit.js" defer></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261209v6" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261209v7" defer></script>
 </head>
 <body data-cihaz-slug="rt60">
   <main class="nx-a5-wrap">
@@ -184,8 +184,10 @@
     function sesCal(freqHz, sureMs, mod) {
       try {
         var AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        var ctx = new AC();
+        var sm = window.NexTRSesMotoru;
+        var ctx = (sm && typeof sm.getAudioContext === "function" && sm.getAudioContext()) || (AC ? new AC() : null);
+        if (!ctx) return;
+        var dest = (sm && typeof sm.getAnalyser === "function" && sm.getAnalyser()) || ctx.destination;
         var osc = ctx.createOscillator();
         var gain = ctx.createGain();
         var t = ctx.currentTime;
@@ -210,7 +212,7 @@
           gain.gain.setValueAtTime(0.09, t);
           gain.gain.exponentialRampToValueAtTime(0.0001, t + s);
         }
-        osc.connect(gain).connect(ctx.destination);
+        osc.connect(gain).connect(dest);
         osc.start(t);
         osc.stop(t + s + 0.02);
       } catch (_) {}
@@ -218,8 +220,10 @@
     function gurultuCal(freqMerkez, snrDb, sureMs) {
       try {
         var AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        var ctx = new AC();
+        var sm = window.NexTRSesMotoru;
+        var ctx = (sm && typeof sm.getAudioContext === "function" && sm.getAudioContext()) || (AC ? new AC() : null);
+        if (!ctx) return;
+        var dest = (sm && typeof sm.getAnalyser === "function" && sm.getAnalyser()) || ctx.destination;
         var s = (sureMs || 650) / 1000;
         var len = Math.floor(ctx.sampleRate * s);
         var buf = ctx.createBuffer(1, len, ctx.sampleRate);
@@ -233,7 +237,7 @@
         flt.Q.value = 1.6;
         var ng = ctx.createGain();
         ng.gain.value = Math.min(0.12, Math.max(0.01, 0.05 * Math.pow(10, -(snrDb || 0) / 30)));
-        nSrc.connect(flt).connect(ng).connect(ctx.destination);
+        nSrc.connect(flt).connect(ng).connect(dest);
         nSrc.start();
         if (freqMerkez > 0) sesCal(freqMerkez, sureMs, "surekli");
       } catch (_) {}

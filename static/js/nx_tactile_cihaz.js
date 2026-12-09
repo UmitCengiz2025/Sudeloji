@@ -5,6 +5,7 @@
   var KEY_PRIMARY = "nx_tactile_cfg";
   var KEY_LEGACY = "sudeloji_tactile_cfg_v1";
   var audioCtx = null;
+  var tactileAnalyser = null;
   var sonTikMs = 0;
 
   function okuAyar() {
@@ -42,6 +43,10 @@
   }
 
   function sesBaglamiAl() {
+    if (global.NexTRSesMotoru && typeof global.NexTRSesMotoru.getAudioContext === "function") {
+      var ortak = global.NexTRSesMotoru.getAudioContext();
+      if (ortak) return ortak;
+    }
     var AC = global.AudioContext || global.webkitAudioContext;
     if (!AC) return null;
     if (!audioCtx) audioCtx = new AC();
@@ -49,6 +54,26 @@
       audioCtx.resume().catch(function () {});
     }
     return audioCtx;
+  }
+
+  function hedefCikisAl(ctx) {
+    if (global.NexTRSesMotoru && typeof global.NexTRSesMotoru.getAnalyser === "function") {
+      var ma = global.NexTRSesMotoru.getAnalyser();
+      if (ma) return ma;
+    }
+    if (!tactileAnalyser && ctx && typeof ctx.createAnalyser === "function") {
+      try {
+        tactileAnalyser = ctx.createAnalyser();
+        tactileAnalyser.fftSize = 512;
+        tactileAnalyser.connect(ctx.destination);
+        if (global.NexTRKonusanCizgi && typeof global.NexTRKonusanCizgi.setAnalyser === "function") {
+          global.NexTRKonusanCizgi.setAnalyser(tactileAnalyser);
+        }
+      } catch (_) {
+        tactileAnalyser = null;
+      }
+    }
+    return tactileAnalyser || ctx.destination;
   }
 
   function titresimVer(ms) {
@@ -74,6 +99,7 @@
     var ctx = sesBaglamiAl();
     if (!ctx) return;
     try {
+      var hedef = hedefCikisAl(ctx);
       var now = ctx.currentTime;
       var sesVol = Math.min(0.28, 0.14 * guc);
 
@@ -93,7 +119,7 @@
       var ng = ctx.createGain();
       ng.gain.setValueAtTime(sesVol, now);
       ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.011);
-      noise.connect(bp).connect(ng).connect(ctx.destination);
+      noise.connect(bp).connect(ng).connect(hedef);
       noise.start(now);
 
       // 2) Çift bantlı net tik tınısı (artışta hafif tiz, azalışta tok)
@@ -107,7 +133,7 @@
         o.frequency.exponentialRampToValueAtTime(f * 0.72, now + dur);
         g.gain.setValueAtTime(Math.max(0.0002, sesVol * (idx === 0 ? 0.45 : 0.35)), now);
         g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        o.connect(g).connect(ctx.destination);
+        o.connect(g).connect(hedef);
         o.start(now);
         o.stop(now + dur + 0.002);
       });

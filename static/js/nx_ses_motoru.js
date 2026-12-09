@@ -449,6 +449,7 @@
     tonGuncelle: tonGuncelle,
     tonDurdur: tonDurdur,
     caliyorMu: function () { return Boolean(aktifTon); },
+    getAudioContext: baglamAl,
     getAnalyser: getAnalyser,
     mikrofonBagla: mikrofonBagla,
     mikrofonKes: mikrofonKes,
