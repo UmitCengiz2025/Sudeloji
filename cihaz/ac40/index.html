@@ -17,7 +17,7 @@
   <script src="/static/js/nx_tactile_cihaz.js"></script>
   <script src="/static/js/nx_ses_motoru.js"></script>
   <script src="/static/js/nx_olcum_kayit.js" defer></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261209v4" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261209v5" defer></script>
 </head>
 <body data-cihaz-slug="ac40">
   <main class="nx-a5-wrap">
@@ -102,6 +102,11 @@
           <label class="nx-tick-inline" for="chkAcMercek"><input type="checkbox" id="chkAcMercek"> Pasif Mercek Takılı</label>
           <label class="nx-tick-inline" for="chkAcNr"><input type="checkbox" id="chkAcNr"> Yanıt Yok</label>
           <label class="nx-tick-inline" for="chkAcKatman"><input type="checkbox" id="chkAcKatman"> Önce / Sonra Katmanı</label>
+          <label class="nx-tick-inline" for="nxCihazMasterVol" style="margin-left:auto;gap:6px;">
+            <span>Volüm</span>
+            <input type="range" id="nxCihazMasterVol" min="0" max="100" step="1" value="80" style="width:92px;">
+            <strong id="nxCihazMasterVolLbl" style="min-width:34px;text-align:right;">80%</strong>
+          </label>
         </div>
 
         <div class="nx-a5-actions" style="margin-bottom:8px;">
@@ -155,6 +160,18 @@
     }
     document.addEventListener("DOMContentLoaded", function () {
       if (window.NxGlassSelect) window.NxGlassSelect.init();
+      var volInp = document.getElementById("nxCihazMasterVol");
+      var volLbl = document.getElementById("nxCihazMasterVolLbl");
+      if (volInp && window.NexTRSesMotoru && typeof window.NexTRSesMotoru.ayarOku === "function") {
+        var ilkAyar = window.NexTRSesMotoru.ayarOku();
+        volInp.value = String(ilkAyar.masterVolum);
+        if (volLbl) volLbl.textContent = ilkAyar.masterVolum + "%";
+        volInp.addEventListener("input", function () {
+          var v = Number(volInp.value);
+          if (volLbl) volLbl.textContent = v + "%";
+          window.NexTRSesMotoru.ayarKaydet({ masterVolum: v });
+        });
+      }
       var geri = document.getElementById("btnCihazGeri");
       if (geri) {
         geri.addEventListener("click", function (e) {
@@ -395,7 +412,7 @@
         return false;
       }
       if (window.NexTRSesMotoru) {
-        window.NexTRSesMotoru.tonBaslat({ freq: durum.freq, db: durum.db, mod: durum.mod });
+        window.NexTRSesMotoru.tonBaslat({ freq: durum.freq, db: durum.db, mod: durum.mod, kulak: durum.ear });
       } else {
         sesCal(durum.freq, 2000, durum.mod);
       }
@@ -405,7 +422,7 @@
     }
     function sesCanliGuncelle() {
       if (window.NexTRSesMotoru && window.NexTRSesMotoru.caliyorMu()) {
-        window.NexTRSesMotoru.tonGuncelle({ freq: durum.freq, db: durum.db, mod: durum.mod });
+        window.NexTRSesMotoru.tonGuncelle({ freq: durum.freq, db: durum.db, mod: durum.mod, kulak: durum.ear });
       }
     }
 

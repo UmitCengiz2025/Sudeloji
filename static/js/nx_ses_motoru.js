@@ -2,11 +2,75 @@
 (function (global) {
   "use strict";
 
+  var SES_AYAR_ANAHTAR = "nx_ses_ayarlar";
+  var VARSAYILAN_SES_AYAR = {
+    masterVolum: 80,
+    kalibOfsetDb: 0,
+    splLimitDb: 95,
+    ttsHiz: 1.0,
+    ttsVolum: 100
+  };
   var ctx = null;
   var analyser = null;
   var mikKaynak = null;
   var aktifTon = null;
   var aktifDogal = null;
+
+  function ayarOku() {
+    var s = {
+      masterVolum: VARSAYILAN_SES_AYAR.masterVolum,
+      kalibOfsetDb: VARSAYILAN_SES_AYAR.kalibOfsetDb,
+      splLimitDb: VARSAYILAN_SES_AYAR.splLimitDb,
+      ttsHiz: VARSAYILAN_SES_AYAR.ttsHiz,
+      ttsVolum: VARSAYILAN_SES_AYAR.ttsVolum
+    };
+    try {
+      var ham = global.localStorage.getItem(SES_AYAR_ANAHTAR);
+      if (ham) {
+        var p = JSON.parse(ham);
+        if (p && typeof p === "object") {
+          if (p.masterVolum !== undefined) s.masterVolum = Math.max(0, Math.min(100, Number(p.masterVolum)));
+          if (p.kalibOfsetDb !== undefined) s.kalibOfsetDb = Math.max(-15, Math.min(15, Number(p.kalibOfsetDb)));
+          if (p.splLimitDb !== undefined) s.splLimitDb = Math.max(70, Math.min(105, Number(p.splLimitDb)));
+          if (p.ttsHiz !== undefined) s.ttsHiz = Math.max(0.7, Math.min(1.4, Number(p.ttsHiz)));
+          if (p.ttsVolum !== undefined) s.ttsVolum = Math.max(10, Math.min(100, Number(p.ttsVolum)));
+        }
+      }
+    } catch (_) {}
+    return s;
+  }
+
+  function panDegeri(kulak) {
+    var k = String(kulak || "").toLowerCase().trim();
+    if (k === "l" || k === "sol" || k === "left") return -1;
+    if (k === "r" || k === "sağ" || k === "sag" || k === "right") return 1;
+    return 0;
+  }
+
+  function ayarKaydet(yeni) {
+    var m = ayarOku();
+    if (yeni && typeof yeni === "object") {
+      if (yeni.masterVolum !== undefined) m.masterVolum = Math.max(0, Math.min(100, Number(yeni.masterVolum)));
+      if (yeni.kalibOfsetDb !== undefined) m.kalibOfsetDb = Math.max(-15, Math.min(15, Number(yeni.kalibOfsetDb)));
+      if (yeni.splLimitDb !== undefined) m.splLimitDb = Math.max(70, Math.min(105, Number(yeni.splLimitDb)));
+      if (yeni.ttsHiz !== undefined) m.ttsHiz = Math.max(0.7, Math.min(1.4, Number(yeni.ttsHiz)));
+      if (yeni.ttsVolum !== undefined) m.ttsVolum = Math.max(10, Math.min(100, Number(yeni.ttsVolum)));
+    }
+    try { global.localStorage.setItem(SES_AYAR_ANAHTAR, JSON.stringify(m)); } catch (_) {}
+    if (aktifTon && aktifTon.masterGain) {
+      try {
+        var now = aktifTon.ctx.currentTime;
+        aktifTon.masterGain.gain.setTargetAtTime(dbToGain(aktifTon.db), now, 0.02);
+      } catch (_) {}
+    }
+    if (aktifDogal && aktifDogal.masterGain) {
+      try {
+        aktifDogal.masterGain.gain.setTargetAtTime(dbToGain(aktifDogal.db || 60), aktifDogal.ctx.currentTime, 0.02);
+      } catch (_) {}
+    }
+    try { global.dispatchEvent(new CustomEvent("nx-ses-ayari-degisti", { detail: m })); } catch (_) {}
+    return m;
+  }
 
   function baglamAl() {
     var AC = global.AudioContext || global.webkitAudioContext;
@@ -51,11 +115,15 @@
     }
   }
 
-  /* dB HL / SPL değerini güvenli kulaklık kazancına çevirir (0.002 .. 0.35 arası) */
+  /* dB HL / SPL değerini kalibrasyon ofseti, SPL güvenlik tavanı ve Master Volüm (%) ile güvenli kazanca çevirir */
   function dbToGain(db) {
-    var n = Math.max(-10, Math.min(110, Number(db) || 25));
+    var a = ayarOku();
+    if (a.masterVolum <= 0) return 0.0001;
+    var efektifDb = Number(db !== undefined ? db : 25) + a.kalibOfsetDb;
+    var n = Math.max(-10, Math.min(a.splLimitDb, efektifDb));
     var norm = (n + 10) / 120;
-    return Math.min(0.32, Math.max(0.0025, 0.003 + Math.pow(norm, 2.2) * 0.28));
+    var taban = Math.min(0.32, Math.max(0.0025, 0.003 + Math.pow(norm, 2.2) * 0.28));
+    return taban * (a.masterVolum / 100);
   }
 
   function tonDurdur() {
@@ -144,7 +212,15 @@
       }
     }
 
-    gateGain.connect(master).connect(analyser || c.destination);
+    gateGain.connect(master);
+    var panNode = c.createStereoPanner ? c.createStereoPanner() : null;
+    if (panNode) {
+      panNode.pan.setValueAtTime(panDegeri(o.kulak), t);
+      master.connect(panNode).connect(analyser || c.destination);
+      nodes.push(panNode);
+    } else {
+      master.connect(analyser || c.destination);
+    }
     master.gain.linearRampToValueAtTime(hedefGain, t + 0.025);
 
     var timerId = null;
@@ -159,7 +235,7 @@
       }, 220);
     }
 
-    aktifTon = { ctx: c, osc: osc, masterGain: master, gateGain: gateGain, mod: mod, freq: freq, db: db, timerId: timerId, nodes: nodes };
+    aktifTon = { ctx: c, osc: osc, masterGain: master, gateGain: gateGain, panNode: panNode, kulak: o.kulak || "", mod: mod, freq: freq, db: db, timerId: timerId, nodes: nodes };
     if (global.NexTRKonusanCizgi && typeof global.NexTRKonusanCizgi.setDalga === "function") {
       global.NexTRKonusanCizgi.setDalga(true);
     }
@@ -172,7 +248,7 @@
     var o = opts || {};
     var yeniMod = o.mod ? String(o.mod) : aktifTon.mod;
     if (yeniMod !== aktifTon.mod) {
-      tonBaslat({ freq: o.freq || aktifTon.freq, db: o.db !== undefined ? o.db : aktifTon.db, mod: yeniMod });
+      tonBaslat({ freq: o.freq || aktifTon.freq, db: o.db !== undefined ? o.db : aktifTon.db, kulak: o.kulak !== undefined ? o.kulak : aktifTon.kulak, mod: yeniMod });
       return;
     }
     var c = aktifTon.ctx;
@@ -185,6 +261,10 @@
     if (o.db !== undefined) {
       aktifTon.db = Number(o.db);
       aktifTon.masterGain.gain.setTargetAtTime(dbToGain(aktifTon.db), t, 0.02);
+    }
+    if (o.kulak !== undefined && aktifTon.panNode) {
+      aktifTon.kulak = o.kulak;
+      aktifTon.panNode.pan.setTargetAtTime(panDegeri(o.kulak), t, 0.015);
     }
   }
 
@@ -223,9 +303,10 @@
     }
   }
 
-  function dogalSesBaslat(kod, db, snrDb) {
+  function dogalSesBaslat(kod, db, snrDb, kulak) {
     dogalSesDurdur();
-    var seviye = dbToGain(db !== undefined ? db : 60);
+    var refDb = db !== undefined ? db : 60;
+    var seviye = dbToGain(refDb);
     var arkaPlan = snrDb !== undefined && snrDb < 20 ? seviye * Math.pow(10, -Number(snrDb) / 22) : 0;
 
     if (kod === "ling" || kod === "turkce") {
@@ -243,8 +324,14 @@
     if (!c) return false;
     var master = c.createGain();
     master.gain.value = seviye;
-    master.connect(analyser || c.destination);
-    var nodes = [master];
+    var panNode = c.createStereoPanner ? c.createStereoPanner() : null;
+    if (panNode) {
+      panNode.pan.setValueAtTime(panDegeri(kulak), c.currentTime);
+      master.connect(panNode).connect(analyser || c.destination);
+    } else {
+      master.connect(analyser || c.destination);
+    }
+    var nodes = panNode ? [master, panNode] : [master];
 
     // Opsiyonel gürültü tabanı (SNR rehabilitasyonu için)
     if (arkaPlan > 0.001) {
@@ -344,13 +431,13 @@
         o.start(now);
         o.stop(now + 0.85);
       }
-      aktifDogal = { timerId: null, nodes: nodes, isSpeech: false };
+      aktifDogal = { ctx: c, masterGain: master, db: refDb, timerId: null, nodes: nodes, isSpeech: false };
       vurus();
       var aralik = kod === "kus" ? 420 : kod === "saat" ? 950 : kod === "alkis" ? 360 : 1200;
       timerId = global.setInterval(vurus, aralik);
       aktifDogal.timerId = timerId;
     }
-    if (!aktifDogal) aktifDogal = { timerId: timerId, nodes: nodes, isSpeech: false };
+    if (!aktifDogal) aktifDogal = { ctx: c, masterGain: master, db: refDb, timerId: timerId, nodes: nodes, isSpeech: false };
     if (global.NexTRKonusanCizgi && typeof global.NexTRKonusanCizgi.setDalga === "function") {
       global.NexTRKonusanCizgi.setDalga(true);
     }
@@ -368,6 +455,8 @@
     dogalSesler: DOGAL_SESLER,
     dogalSesBaslat: dogalSesBaslat,
     dogalSesDurdur: dogalSesDurdur,
-    dogalCaliyorMu: function () { return Boolean(aktifDogal); }
+    dogalCaliyorMu: function () { return Boolean(aktifDogal); },
+    ayarOku: ayarOku,
+    ayarKaydet: ayarKaydet
   };
 })(window);

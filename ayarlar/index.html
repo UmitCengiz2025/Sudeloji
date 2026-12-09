@@ -14,8 +14,8 @@
   <script src="/static/js/nx_tema_tekil.js"></script>
   <script src="/static/js/nx_glass_select.js" defer></script>
   <script src="/static/js/nx_tactile_cihaz.js"></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261209v4" defer></script>
-  <script src="/static/js/nx_simge_secici.js?v=20261209v4"></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261209v5" defer></script>
+  <script src="/static/js/nx_simge_secici.js?v=20261209v5"></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -41,9 +41,8 @@
     <section class="nx-a5-sec" aria-labelledby="sud-ayar-h1">
       <div class="nx-a5-sec-head">
         <h1 id="sud-ayar-h1">Ayarlar, Tema &amp; Dokunsal Kontrol</h1>
-        <span class="nx-a5-badge">Tek Merkez</span>
       </div>
-      <div class="nx-a5-form-grid">
+      <div class="nx-a5-form-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px;">
         <div class="nx-a5-field">
           <label class="nx-a5-label" for="sud-tema-sec">Arayüz Teması (Tüm Sayfalar)</label>
           <div class="nx-glass-select" id="sud-tema-sec" data-name="nx_tema" data-value="light" data-nx-tema-secici="1">
@@ -55,6 +54,19 @@
               <button type="button" class="nx-gs-opt is-selected" role="option" data-value="light" data-selected="1">Aydınlık (Varsayılan)</button>
               <button type="button" class="nx-gs-opt" role="option" data-value="dark">Karanlık</button>
               <button type="button" class="nx-gs-opt" role="option" data-value="renkli">Renkli</button>
+            </div>
+          </div>
+        </div>
+        <div class="nx-a5-field">
+          <label class="nx-a5-label" for="sud-dil-sec">Dil (TR / EN)</label>
+          <div class="nx-glass-select" id="sud-dil-sec" data-name="nx_dil" data-value="tr" data-nx-dil-secici="1">
+            <button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="nx-gs-label">Türkçe (Varsayılan)</span>
+              <svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="nx-gs-menu" role="listbox">
+              <button type="button" class="nx-gs-opt is-selected" role="option" data-value="tr" data-selected="1">Türkçe (Varsayılan)</button>
+              <button type="button" class="nx-gs-opt" role="option" data-value="en">English (EN)</button>
             </div>
           </div>
         </div>
@@ -71,6 +83,24 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="nx-tick-row" style="gap:14px;flex-wrap:wrap;margin-bottom:8px;">
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;">
+          <span>Master Volüm</span>
+          <input type="range" id="sudMasterVol" min="0" max="100" step="1" value="80" style="width:95px;">
+          <strong id="sudMasterVolLbl">80%</strong>
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;">
+          <span>Kalibrasyon Ofset</span>
+          <input type="range" id="sudKalibOfset" min="-15" max="15" step="1" value="0" style="width:85px;">
+          <strong id="sudKalibOfsetLbl">0 dB</strong>
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;">
+          <span>SPL Limit</span>
+          <input type="range" id="sudSplLimit" min="70" max="105" step="1" value="95" style="width:85px;">
+          <strong id="sudSplLimitLbl">95 dB</strong>
+        </label>
       </div>
 
       <div class="nx-tick-row">
@@ -91,6 +121,31 @@
     document.addEventListener("DOMContentLoaded", function () {
       if (window.NexTRTema) window.NexTRTema.bagla();
       if (window.NexTRTactile) window.NexTRTactile.bindSettingsCheckbox("sud-tactile-chk", "sud-tactile-test");
+      function sesCizYukle() {
+        var s = { masterVolum: 80, kalibOfsetDb: 0, splLimitDb: 95, ttsHiz: 1.0, ttsVolum: 100 };
+        try {
+          var p = JSON.parse(localStorage.getItem("nx_ses_ayarlar") || "{}");
+          for (var k in p) s[k] = Number(p[k]);
+        } catch (_) {}
+        return s;
+      }
+      var vI = document.getElementById("sudMasterVol"), kI = document.getElementById("sudKalibOfset"), sI = document.getElementById("sudSplLimit");
+      var vL = document.getElementById("sudMasterVolLbl"), kL = document.getElementById("sudKalibOfsetLbl"), sL = document.getElementById("sudSplLimitLbl");
+      function sesYaz() {
+        var cur = sesCizYukle();
+        if (vI) cur.masterVolum = Number(vI.value);
+        if (kI) cur.kalibOfsetDb = Number(kI.value);
+        if (sI) cur.splLimitDb = Number(sI.value);
+        if (vL) vL.textContent = cur.masterVolum + "%";
+        if (kL) kL.textContent = (cur.kalibOfsetDb > 0 ? "+" : "") + cur.kalibOfsetDb + " dB";
+        if (sL) sL.textContent = cur.splLimitDb + " dB";
+        try { localStorage.setItem("nx_ses_ayarlar", JSON.stringify(cur)); } catch (_) {}
+      }
+      var initS = sesCizYukle();
+      if (vI) { vI.value = String(initS.masterVolum); vI.addEventListener("input", sesYaz); }
+      if (kI) { kI.value = String(initS.kalibOfsetDb); kI.addEventListener("input", sesYaz); }
+      if (sI) { sI.value = String(initS.splLimitDb); sI.addEventListener("input", sesYaz); }
+      sesYaz();
     });
   </script>
   <script>
