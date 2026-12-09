@@ -3,6 +3,8 @@
   "use strict";
 
   var ctx = null;
+  var analyser = null;
+  var mikKaynak = null;
   var aktifTon = null;
   var aktifDogal = null;
 
@@ -10,10 +12,43 @@
     var AC = global.AudioContext || global.webkitAudioContext;
     if (!AC) return null;
     if (!ctx) ctx = new AC();
+    if (!analyser) {
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.65;
+      analyser.connect(ctx.destination);
+    }
     if (ctx.state === "suspended") {
       try { ctx.resume(); } catch (_) {}
     }
     return ctx;
+  }
+
+  function getAnalyser() {
+    return analyser;
+  }
+
+  function mikrofonBagla(stream) {
+    mikrofonKes();
+    var c = baglamAl();
+    if (!c || !stream) return null;
+    try {
+      mikKaynak = c.createMediaStreamSource(stream);
+      var mikAnalyser = c.createAnalyser();
+      mikAnalyser.fftSize = 256;
+      mikAnalyser.smoothingTimeConstant = 0.78;
+      mikKaynak.connect(mikAnalyser); // Hoparlöre vermeden yalnızca osiloskoba bağla
+      return mikAnalyser;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function mikrofonKes() {
+    if (mikKaynak) {
+      try { mikKaynak.disconnect(); } catch (_) {}
+      mikKaynak = null;
+    }
   }
 
   /* dB HL / SPL değerini güvenli kulaklık kazancına çevirir (0.002 .. 0.35 arası) */
@@ -109,7 +144,7 @@
       }
     }
 
-    gateGain.connect(master).connect(c.destination);
+    gateGain.connect(master).connect(analyser || c.destination);
     master.gain.linearRampToValueAtTime(hedefGain, t + 0.025);
 
     var timerId = null;
@@ -208,7 +243,7 @@
     if (!c) return false;
     var master = c.createGain();
     master.gain.value = seviye;
-    master.connect(c.destination);
+    master.connect(analyser || c.destination);
     var nodes = [master];
 
     // Opsiyonel gürültü tabanı (SNR rehabilitasyonu için)
@@ -225,7 +260,7 @@
       nFlt.frequency.value = 1800;
       var nG = c.createGain();
       nG.gain.value = Math.min(0.18, arkaPlan);
-      nSrc.connect(nFlt).connect(nG).connect(c.destination);
+      nSrc.connect(nFlt).connect(nG).connect(analyser || c.destination);
       nSrc.start();
       nodes.push(nSrc, nFlt, nG);
     }
@@ -327,6 +362,9 @@
     tonGuncelle: tonGuncelle,
     tonDurdur: tonDurdur,
     caliyorMu: function () { return Boolean(aktifTon); },
+    getAnalyser: getAnalyser,
+    mikrofonBagla: mikrofonBagla,
+    mikrofonKes: mikrofonKes,
     dogalSesler: DOGAL_SESLER,
     dogalSesBaslat: dogalSesBaslat,
     dogalSesDurdur: dogalSesDurdur,
