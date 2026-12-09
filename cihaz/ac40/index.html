@@ -14,10 +14,10 @@
   <script src="/static/js/core/sud_static_api_shim.js"></script>
   <script src="/static/js/nx_tema_tekil.js"></script>
   <script src="/static/js/nx_glass_select.js"></script>
-  <script src="/static/js/nx_tactile_cihaz.js?v=20261209v10"></script>
-  <script src="/static/js/nx_ses_motoru.js?v=20261209v10"></script>
+  <script src="/static/js/nx_tactile_cihaz.js?v=20261209v11"></script>
+  <script src="/static/js/nx_ses_motoru.js?v=20261209v11"></script>
   <script src="/static/js/nx_olcum_kayit.js" defer></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261209v10" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261209v11" defer></script>
 </head>
 <body data-cihaz-slug="ac40">
   <main class="nx-a5-wrap">
@@ -62,9 +62,40 @@
           </div>
         </div>
 
-        <div class="nx-dual-bar-grid">
-          <div class="nx-dual-cell" id="acFreqHost"></div>
-          <div class="nx-dual-cell" id="acKnobHost"></div>
+        <div class="nx-ac-ctrl-kutu" id="acFreqHost">
+          <div class="nx-ac-ctrl-ust">
+            <span>Test Frekansı (Hz)</span>
+            <strong id="acFreqLbl">1000 Hz</strong>
+          </div>
+          <div class="nx-ac-freq-bar" role="group" aria-label="Frekans Seçimi">
+            <button type="button" class="nx-ac-freq-btn" data-freq="125" aria-pressed="false">125</button>
+            <button type="button" class="nx-ac-freq-btn" data-freq="250" aria-pressed="false">250</button>
+            <button type="button" class="nx-ac-freq-btn" data-freq="500" aria-pressed="false">500</button>
+            <button type="button" class="nx-ac-freq-btn" data-freq="750" aria-pressed="false">750</button>
+            <button type="button" class="nx-ac-freq-btn is-active" data-freq="1000" aria-pressed="true">1k</button>
+            <button type="button" class="nx-ac-freq-btn" data-freq="1500" aria-pressed="false">1.5k</button>
+            <button type="button" class="nx-ac-freq-btn" data-freq="2000" aria-pressed="false">2k</button>
+            <button type="button" class="nx-ac-freq-btn" data-freq="3000" aria-pressed="false">3k</button>
+            <button type="button" class="nx-ac-freq-btn" data-freq="4000" aria-pressed="false">4k</button>
+            <button type="button" class="nx-ac-freq-btn" data-freq="6000" aria-pressed="false">6k</button>
+            <button type="button" class="nx-ac-freq-btn" data-freq="8000" aria-pressed="false">8k</button>
+          </div>
+        </div>
+
+        <div class="nx-dual-bar-grid" style="grid-template-columns:1fr auto;">
+          <div class="nx-ac-ctrl-kutu" id="acKnobHost" style="margin-bottom:0;">
+            <div class="nx-ac-ctrl-ust">
+              <label for="acDbSlider">Uyaran Şiddeti (-10 .. 110 dB HL · 1 dB Adım)</label>
+              <strong id="acDbVal">25 dB HL</strong>
+            </div>
+            <div class="nx-ac-db-satir">
+              <button type="button" class="nx-ac-step-btn" data-db-step="-5" aria-label="Şiddeti 5 dB azalt">-5</button>
+              <button type="button" class="nx-ac-step-btn" data-db-step="-1" aria-label="Şiddeti 1 dB azalt">-1</button>
+              <input type="range" id="acDbSlider" min="-10" max="110" step="1" value="25" aria-label="Uyaran Şiddeti (dB HL)">
+              <button type="button" class="nx-ac-step-btn" data-db-step="1" aria-label="Şiddeti 1 dB artır">+1</button>
+              <button type="button" class="nx-ac-step-btn" data-db-step="5" aria-label="Şiddeti 5 dB artır">+5</button>
+            </div>
+          </div>
           <div class="nx-ton-wrap">
             <button type="button" class="nx-ton-btn" id="btnTon" data-no-tick="1" aria-label="Sürekli Uyaran Ton Başlat veya Durdur"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
             <span class="nx-ton-lbl" id="tonSubLbl">TON · Sürekli</span>
@@ -134,7 +165,7 @@
         </div>
       </div>
       <div class="nx-a5-footer">
-        <span>Sudeloji Klinik Cihaz · Fiziksel Dokunsal Konsol</span>
+        <span>Sudeloji Klinik Odyoloji · Modüler Cihaz Konsolu</span>
       </div>
     </section>
   </main>
@@ -414,28 +445,63 @@
     }
 
     document.addEventListener("DOMContentLoaded", function () {
-      freqCtrl = window.NexTRTactile.mountKnobSlider({
-        container: "acFreqHost",
-        min: 0, max: 10, step: 1, value: 4, unit: "",
-        label: "Frekans (125 .. 8000 Hz)", knobLabel: "FREKANS",
-        minLabel: "125", midLabel: "1k", maxLabel: "8k",
-        displayFn: function (idx) {
-          var f = FREQS[Math.max(0, Math.min(FREQS.length - 1, Math.round(idx)))] || 1000;
-          return f >= 1000 ? (f / 1000) + " kHz" : (f + " Hz");
-        },
-        onChange: function (idx) {
-          durum.freq = FREQS[Math.max(0, Math.min(FREQS.length - 1, Math.round(idx)))] || 1000;
-          sesCanliGuncelle();
-          guncelleLcd();
+      var freqBtns = document.querySelectorAll("#acFreqHost .nx-ac-freq-btn");
+      var freqLbl = document.getElementById("acFreqLbl");
+      function secFreqIndex(idx, sesliTik) {
+        var clamped = Math.max(0, Math.min(FREQS.length - 1, Math.round(idx)));
+        durum.freq = FREQS[clamped] || 1000;
+        for (var i = 0; i < freqBtns.length; i++) {
+          var aktif = Number(freqBtns[i].getAttribute("data-freq")) === durum.freq;
+          freqBtns[i].classList.toggle("is-active", aktif);
+          freqBtns[i].setAttribute("aria-pressed", aktif ? "true" : "false");
         }
-      });
+        if (freqLbl) freqLbl.textContent = durum.freq >= 1000 ? ((durum.freq / 1000) + " kHz") : (durum.freq + " Hz");
+        if (sesliTik && window.NexTRTactile) window.NexTRTactile.tick(0, 0.8);
+        sesCanliGuncelle();
+        guncelleLcd();
+      }
+      freqCtrl = {
+        setValue: function (idx, sessiz) { secFreqIndex(idx, !sessiz); }
+      };
+      for (var fi = 0; fi < freqBtns.length; fi++) {
+        (function (b) {
+          b.addEventListener("click", function () {
+            var f = Number(b.getAttribute("data-freq")) || 1000;
+            var ix = FREQS.indexOf(f);
+            if (ix !== -1) secFreqIndex(ix, true);
+          });
+        })(freqBtns[fi]);
+      }
 
-      knobCtrl = window.NexTRTactile.mountKnobSlider({
-        container: "acKnobHost",
-        min: -10, max: 110, step: 1, value: 25, unit: "dB HL",
-        label: "Şiddet (-10 .. 110 dB · 1 dB Adım)", knobLabel: "dB HL",
-        onChange: function (v) { durum.db = v; sesCanliGuncelle(); guncelleLcd(); }
-      });
+      var dbSlider = document.getElementById("acDbSlider");
+      var dbValEl = document.getElementById("acDbVal");
+      function secDbDeger(val, dispatchChange) {
+        var clamped = Math.max(-10, Math.min(110, Math.round(Number(val) || 0)));
+        durum.db = clamped;
+        if (dbSlider) dbSlider.value = String(clamped);
+        if (dbValEl) dbValEl.textContent = clamped + " dB HL";
+        sesCanliGuncelle();
+        guncelleLcd();
+        if (dispatchChange && dbSlider) {
+          dbSlider.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      }
+      knobCtrl = {
+        setValue: function (v, sessiz) { secDbDeger(v, !sessiz); }
+      };
+      if (dbSlider) {
+        dbSlider.addEventListener("input", function () { secDbDeger(dbSlider.value, false); });
+      }
+      var stepBtns = document.querySelectorAll("#acKnobHost .nx-ac-step-btn");
+      for (var si = 0; si < stepBtns.length; si++) {
+        (function (sb) {
+          sb.addEventListener("click", function () {
+            var delta = Number(sb.getAttribute("data-db-step")) || 0;
+            if (window.NexTRTactile) window.NexTRTactile.tick(delta > 0 ? 1 : -1, 0.8);
+            secDbDeger(durum.db + delta, true);
+          });
+        })(stepBtns[si]);
+      }
 
       document.getElementById("acEarSel").addEventListener("change", function (e) { durum.ear = e.target.value; guncelleLcd(); });
       document.getElementById("acModSel").addEventListener("change", function (e) { durum.mod = e.target.value; sesCanliGuncelle(); guncelleLcd(); });
