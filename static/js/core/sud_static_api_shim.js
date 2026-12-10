@@ -185,10 +185,10 @@ try {
 const kayitli = gecerliApiTabaniMi(global.localStorage.getItem(API_URL_KEY));
 if (kayitli) return kayitli;
 } catch {}
-const globalTaban = gecerliApiTabaniMi(global.SUDELOJI_API_BASE);
+const globalTaban = gecerliApiTabaniMi(global.SUDELOJI_API_BASE || (global.NEXTR_CONFIG && global.NEXTR_CONFIG.API_BASE_URL));
 if (globalTaban) return globalTaban;
 const host = String((global.location && global.location.hostname) || "").toLowerCase();
-if (host === "odyoloji.nextr.tr" || host === "sudeloji.nextr.tr") {
+if (host === "odyoloji.nextr.tr" || host === "sudeloji.nextr.tr" || host.endsWith(".github.io")) {
 return "https://odyoloji-api.nextr.tr";
 }
 return "";
@@ -206,7 +206,8 @@ return false;
 async function canliApiDene(apiBase, pathAndQuery, init) {
 const ctrl = typeof global.AbortController === "function" ? new global.AbortController() : null;
 const metod = String((init && init.method) || "GET").toUpperCase();
-const timeoutMs = (metod === "GET" || metod === "HEAD") ? 1800 : 4500;
+const isPrepOrTts = pathAndQuery.indexOf("/api/i18n/") === 0 || pathAndQuery.indexOf("/api/translate/") === 0 || pathAndQuery.indexOf("/api/ai/tts/") === 0;
+const timeoutMs = isPrepOrTts ? 12000 : ((metod === "GET" || metod === "HEAD") ? 2200 : 5000);
 const timer = ctrl ? global.setTimeout(() => { try { ctrl.abort(); } catch {} }, timeoutMs) : null;
 try {
 const opts = Object.assign({}, init || {});
@@ -216,19 +217,44 @@ const resp = await origFetch(apiBase + pathAndQuery, opts);
 if (timer) global.clearTimeout(timer);
 if (resp && resp.status < 500) {
 try { global.sessionStorage.removeItem(API_OFFLINE_TS_KEY); } catch {}
+if (global.NEXTR_CONFIG) {
+global.NEXTR_CONFIG.CONNECTED = true;
+global.NEXTR_CONFIG.ACTIVE_URL = apiBase;
+}
 return resp;
 }
 try { global.sessionStorage.setItem(API_OFFLINE_TS_KEY, String(Date.now())); } catch {}
+if (global.NEXTR_CONFIG) global.NEXTR_CONFIG.CONNECTED = false;
 return null;
 } catch {
 if (timer) global.clearTimeout(timer);
 try { global.sessionStorage.setItem(API_OFFLINE_TS_KEY, String(Date.now())); } catch {}
+if (global.NEXTR_CONFIG) global.NEXTR_CONFIG.CONNECTED = false;
 return null;
 }
 }
 
 global.SudelojiApiKopru = {
 apiBase: canliApiTabaniBul,
+durum: function () {
+const api = canliApiTabaniBul();
+const off = apiCevrimdisiBeklemedeMi();
+const cfg = global.NEXTR_CONFIG || {};
+return {
+connected: Boolean(api && !off && (cfg.CONNECTED !== false || api === global.location.origin)),
+url: api,
+offlineCooldown: off,
+lastCheckUtc: cfg.LAST_CHECK_UTC || "",
+};
+},
+yenidenBaglan: async function () {
+try { global.sessionStorage.removeItem(API_OFFLINE_TS_KEY); } catch {}
+if (global.NEXTR_CONFIG && typeof global.NEXTR_CONFIG.detectActiveTunnel === "function") {
+return global.NEXTR_CONFIG.detectActiveTunnel(true);
+}
+const api = canliApiTabaniBul();
+return { connected: Boolean(api), url: api };
+},
 sifirla: function () {
 try { global.sessionStorage.removeItem(API_OFFLINE_TS_KEY); } catch {}
 },
@@ -244,6 +270,14 @@ global.fetch = async function (input, init) {
 const rawUrl = typeof input === "string" ? input : (input?.url || "");
 let u;
 try { u = new URL(rawUrl, global.location.origin); } catch { return origFetch(input, init); }
+if (u.origin === global.location.origin && u.pathname.startsWith("/static/audio_cache/")) {
+const mediaBase = canliApiTabaniBul();
+if (mediaBase && mediaBase !== global.location.origin && !apiCevrimdisiBeklemedeMi()) {
+const mediaResp = await canliApiDene(mediaBase, u.pathname + u.search, init);
+if (mediaResp) return mediaResp;
+}
+return origFetch(input, init);
+}
 if (u.origin !== global.location.origin || !u.pathname.startsWith("/api/")) {
 return origFetch(input, init);
 }
