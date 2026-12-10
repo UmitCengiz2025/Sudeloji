@@ -13,8 +13,119 @@
 }
 
 :root[data-theme="dark"] .nx-lcd {
-  background: #cbd3cb;
-  border-color: #6b766e;
+  background: #1a221f;
+  color: #dbe6df;
+  border-color: #32403a;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="dark"] .nx-lcd-kanal {
+  color: #9cb2a6;
+}
+
+:root[data-theme="dark"] .nx-lcd-deger {
+  color: #f0f7f3;
+}
+
+:root[data-theme="dark"] .nx-lcd-alt {
+  border-top-color: #2c3934;
+  color: #9cb2a6;
+}
+
+:root[data-theme="dark"] .nx-lcd-alt strong {
+  color: #e4efe9;
+}
+
+/* Cihaz LCD İçi Canlı Ortam Gürültüsü (dB SPL) Şeridi */
+.nx-spl-strip {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid #c2ccc3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+
+:root[data-theme="dark"] .nx-spl-strip {
+  border-top-color: #2c3934;
+}
+
+.nx-spl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border: 1px solid #aeb8af;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.55);
+  color: #202723;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.nx-spl-btn svg {
+  width: 12px;
+  height: 12px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nx-spl-btn.is-active {
+  background: #0d9488;
+  border-color: #0d9488;
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .nx-spl-btn {
+  background: #232d29;
+  border-color: #3a4a43;
+  color: #dbe6df;
+}
+
+:root[data-theme="dark"] .nx-spl-btn.is-active {
+  background: #0d9488;
+  border-color: #0d9488;
+  color: #ffffff;
+}
+
+.nx-spl-track {
+  flex: 1 1 auto;
+  min-width: 50px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(32, 39, 35, 0.14);
+  overflow: hidden;
+}
+
+:root[data-theme="dark"] .nx-spl-track {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.nx-spl-fill {
+  height: 100%;
+  width: 0%;
+  background-color: #0d9488;
+  transition: width 0.08s linear;
+}
+
+.nx-spl-val {
+  min-width: 112px;
+  text-align: right;
+  font-weight: 600;
+  color: #202723;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+:root[data-theme="dark"] .nx-spl-val {
+  color: #dbe6df;
 }
 
 .nx-lcd-ust {
@@ -496,8 +607,8 @@
 }
 
 .nx-dev-act-box {
-  width: 52px;
-  height: 44px;
+  width: 56px;
+  height: 46px;
   border: 1px solid var(--nx-border-strong);
   border-radius: 8px;
   background: var(--nx-surface);
@@ -508,8 +619,8 @@
 }
 
 .nx-dev-act-box svg {
-  width: 24px;
-  height: 24px;
+  width: 25px;
+  height: 25px;
   stroke: var(--nx-accent);
   stroke-width: 1.6;
   fill: none;
