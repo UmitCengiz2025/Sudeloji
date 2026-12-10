@@ -19,6 +19,7 @@
 
   var secilenKlasorTutucu = null;
   var gsiToken = null;
+  var oturumKayitIdMap = {};
 
   function kopya(o) {
     try { return JSON.parse(JSON.stringify(o)); } catch (_) { return {}; }
@@ -129,14 +130,12 @@
     } catch (_) {}
   }
 
-  function kaydet(ham) {
-    var ayar = ayarlariOku();
+  function _kayitObjesiHazirla(ham, ayar, zorlaId) {
     var simdi = new Date();
     var vaka = String((ham && ham.vaka) || ayar.aktifVaka || "VK-2026-001").trim() || "VK-2026-001";
     ayarlariKaydet({ aktifVaka: vaka });
-
-    var kayit = {
-      id: "OLC-" + simdi.getTime() + "-" + Math.floor(100 + Math.random() * 900),
+    return {
+      id: zorlaId || ("OLC-" + simdi.getTime() + "-" + Math.floor(100 + Math.random() * 900)),
       tarih: simdi.toISOString(),
       tarihYerel: simdi.toLocaleString("tr-TR"),
       vaka: vaka,
@@ -150,6 +149,11 @@
       degerler: (ham && ham.degerler) || {},
       noktalar: Array.isArray(ham && ham.noktalar) ? ham.noktalar : []
     };
+  }
+
+  function kaydet(ham) {
+    var ayar = ayarlariOku();
+    var kayit = _kayitObjesiHazirla(ham, ayar, null);
 
     var liste = listele();
     liste.unshift(kayit);
@@ -173,6 +177,77 @@
         klasorOk: klasorOk
       };
     });
+  }
+
+  function _seritGuncelle(toplam, durumMetni) {
+    var linkEl = document.getElementById("nxKayitListeLink");
+    if (linkEl) linkEl.textContent = "Kayıtlar (" + toplam + ")";
+    var durumEl = document.getElementById("nxKayitDurum");
+    if (durumEl && durumMetni) durumEl.textContent = durumMetni;
+  }
+
+  function otomatikIsaretleKaydet(ham) {
+    var ayar = ayarlariOku();
+    var slug = String((ham && ham.cihazSlug) || document.body.getAttribute("data-cihaz-slug") || "cihaz");
+    var vakaInp = document.getElementById("nxKayitVakaInp");
+    var hamKopya = kopya(ham || {});
+    if (vakaInp && vakaInp.value.trim()) hamKopya.vaka = vakaInp.value.trim();
+
+    var mevcutId = oturumKayitIdMap[slug] || "";
+    var liste = listele();
+    var bulunanIdx = -1;
+    if (mevcutId) {
+      for (var i = 0; i < liste.length; i++) {
+        if (liste[i] && liste[i].id === mevcutId) {
+          bulunanIdx = i;
+          break;
+        }
+      }
+    }
+
+    var kayit = _kayitObjesiHazirla(hamKopya, ayar, bulunanIdx >= 0 ? mevcutId : null);
+    oturumKayitIdMap[slug] = kayit.id;
+
+    if (bulunanIdx >= 0) {
+      liste[bulunanIdx] = kayit;
+    } else {
+      liste.unshift(kayit);
+      ac40UyumKaydi(kayit);
+    }
+    tumunuYaz(liste);
+    _seritGuncelle(liste.length, "İşaretlendi ve Kaydedildi (" + kayit.vaka + ")");
+
+    return Promise.all([
+      lokalAdreseGonder(kayit, ayar),
+      yerelKlasoreYaz(kayit)
+    ]).then(function (sonuclar) {
+      var lokalSonuc = sonuclar[0];
+      var klasorOk = sonuclar[1];
+      if (ayar.driveAktif && ayar.driveClientId && gsiToken) {
+        driveKaydet(true).catch(function () {});
+      }
+      var ek = [];
+      if (lokalSonuc && lokalSonuc.gonderildi) ek.push("Lokal OK");
+      if (klasorOk) ek.push("Klasör OK");
+      _seritGuncelle(
+        listele().length,
+        "İşaretlendi ve Kaydedildi (" + kayit.vaka + ")" + (ek.length ? " · " + ek.join(", ") : "")
+      );
+      return {
+        ok: true,
+        kayit: kayit,
+        guncellendi: bulunanIdx >= 0,
+        toplam: listele().length,
+        lokal: lokalSonuc,
+        klasorOk: klasorOk
+      };
+    });
+  }
+
+  function otomatikIsaretYenile(cihazSlug) {
+    var slug = String(cihazSlug || document.body.getAttribute("data-cihaz-slug") || "cihaz");
+    delete oturumKayitIdMap[slug];
+    _seritGuncelle(listele().length, "İşaretleme yenilendi · yeni ölçüm bekleniyor");
   }
 
   function sil(id) {
@@ -371,45 +446,15 @@
       '<div class="nx-save-bar-sol">' +
         '<span class="nx-a5-label" style="margin:0;">Vaka:</span>' +
         '<input type="text" id="nxKayitVakaInp" class="nx-a5-input" value="' + String(ayar.aktifVaka).replace(/"/g, "&quot;") + '" placeholder="VK-2026-001">' +
-        '<button type="button" id="btnOlcumKaydet" class="nx-a5-btn nx-a5-btn-primary" style="padding:5px 12px;font-size:12.5px;">Ölçümü Kaydet</button>' +
         '<a href="/cihaz/kayitlar/index.html" id="nxKayitListeLink" class="nx-a5-btn" style="padding:5px 10px;font-size:12.5px;text-decoration:none;">Kayıtlar (' + toplam + ')</a>' +
       '</div>' +
       '<span class="nx-save-status" id="nxKayitDurum">' +
-        (ayar.lokalAktif ? "Lokal adres açık" : "Tarayıcı belleği") + (ayar.driveAktif ? " + Drive" : "") +
+        'Otomatik Kayıt (' + (ayar.lokalAktif ? "Lokal + Tarayıcı" : "İşaretlemede Kaydedilir") + (ayar.driveAktif ? " + Drive" : "") + ')' +
       '</span>';
 
     var vakaInp = document.getElementById("nxKayitVakaInp");
-    var kaydetBtn = document.getElementById("btnOlcumKaydet");
-    var durumEl = document.getElementById("nxKayitDurum");
-    var linkEl = document.getElementById("nxKayitListeLink");
-
     vakaInp.addEventListener("change", function () {
       ayarlariKaydet({ aktifVaka: vakaInp.value.trim() || "VK-2026-001" });
-    });
-
-    kaydetBtn.addEventListener("click", function () {
-      var snap = {};
-      if (typeof global.NX_CIHAZ_SNAPSHOT === "function") {
-        try { snap = global.NX_CIHAZ_SNAPSHOT() || {}; } catch (_) {}
-      } else {
-        snap = {
-          cihazSlug: document.body.getAttribute("data-cihaz-slug") || "cihaz",
-          cihazAd: (document.querySelector(".nx-a5-brand") || {}).textContent || document.title,
-          lcdAna: (document.getElementById("lcdMain") || {}).textContent || "",
-          lcdDetay: (document.getElementById("lcdSub") || {}).textContent || "",
-          ozet: (document.getElementById("panelYorum") || document.getElementById("acYorum") || {}).textContent || ""
-        };
-      }
-      snap.vaka = vakaInp.value.trim() || "VK-2026-001";
-      durumEl.textContent = "Kaydediliyor...";
-      kaydet(snap).then(function (r) {
-        if (linkEl) linkEl.textContent = "Kayıtlar (" + r.toplam + ")";
-        var ek = [];
-        if (r.lokal && r.lokal.gonderildi) ek.push("Lokal OK");
-        else if (r.lokal && r.lokal.hata) ek.push("Lokal kapalı (tarayıcıya kaydedildi)");
-        if (r.klasorOk) ek.push("Klasör OK");
-        durumEl.textContent = "Kaydedildi (" + r.kayit.vaka + ")" + (ek.length ? " · " + ek.join(", ") : "");
-      });
     });
   }
 
@@ -424,6 +469,8 @@
     ayarlariKaydet: ayarlariKaydet,
     listele: listele,
     kaydet: kaydet,
+    otomatikIsaretleKaydet: otomatikIsaretleKaydet,
+    otomatikIsaretYenile: otomatikIsaretYenile,
     sil: sil,
     disaAktarJSON: disaAktarJSON,
     disaAktarCSV: disaAktarCSV,
