@@ -77,9 +77,21 @@
   gap: 12px;
   padding: 8px 12px;
   margin-bottom: 8px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
   background: var(--nx-surface-alt);
   border: 1px solid var(--nx-border);
   border-radius: 8px;
+}
+
+.nx-dual-bar-grid > * {
+  min-width: 0;
+}
+
+.nx-dual-bar-grid.nx-ac40-bar {
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 
 .nx-dual-cell {
@@ -196,6 +208,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
+  width: 100%;
 }
 
 .nx-step-btn {
@@ -233,6 +247,7 @@
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
+  min-width: 0;
   height: 8px;
   border-radius: 4px;
   background: var(--nx-border);
@@ -454,11 +469,23 @@
 
 @media (max-width: 720px) {
   .nx-tactile-row,
-  .nx-dual-bar-grid {
+  .nx-dual-bar-grid,
+  .nx-dual-bar-grid.nx-ac40-bar {
     grid-template-columns: 1fr;
     justify-items: stretch;
+    gap: 10px;
   }
   .nx-fader-wrap {
     width: 100%;
+  }
+  .nx-ton-wrap {
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding-top: 2px;
+  }
+  .nx-ton-btn {
+    min-width: 56px;
   }
 }

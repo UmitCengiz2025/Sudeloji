@@ -6,9 +6,9 @@
   <title>RT60 Akustik Oda Çınlama Süresi · Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261209v14">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261210v17">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css">
-  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css">
+  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261210v17">
   <style>.nx-a5-wrap{padding:8px 14px 12px;} .nx-a5-bar{margin-bottom:6px;padding:4px 0 6px;} .nx-konusan-cizgi-bar{margin-bottom:6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:6px;} .nx-a5-footer{margin-top:6px;padding-top:6px;} .nx-lcd{padding:8px 12px;margin-bottom:8px;} .nx-tick-inline-bar{padding:6px 10px;margin-bottom:8px;} .nx-a5-result{padding:7px 10px;font-size:12.5px;}</style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="/static/js/core/sud_static_api_shim.js"></script>
@@ -18,7 +18,7 @@
   <script src="/static/js/nx_ses_motoru.js?v=20261209v14"></script>
   <script src="/static/js/nx_olcum_kayit.js" defer></script>
   <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261210v16" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261210v17" defer></script>
 </head>
 <body data-cihaz-slug="rt60">
   <main class="nx-a5-wrap">
@@ -31,11 +31,7 @@
       </div>
     </div>
     <nav class="nx-a5-bar-sag" aria-label="Gezinme">
-      <a class="nx-a5-nav-link" id="btnCihazGeri" href="/cihaz/gruplar/merkezi-akustik/index.html">
-        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-        <span>Geri</span>
-      </a>
-      <a class="nx-a5-nav-link" href="https://nextr.tr">
+      <a class="nx-a5-nav-link" href="https://nextr.tr" data-nx-ana="1">
         <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
         <span>Ana Sayfa</span>
       </a>
@@ -67,7 +63,39 @@
           </div>
         </div>
 
-        <div class="nx-a5-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end;margin-bottom:8px;">
+        <div class="nx-a5-actions" style="margin-bottom:8px;">
+          <button type="button" class="nx-a5-btn" id="btnGrafikAc" data-tick="1">Grafik Ekranı</button>
+          <button type="button" class="nx-a5-btn" id="btnAyarAc" data-tick="1">Ayarlar Ekranı</button>
+        </div>
+
+        <div class="nx-a5-result" id="sonucMetin">Parametre ayarlanıyor...</div>
+        <div class="nx-save-bar" id="nxOlcumKayitBar"></div>
+      </div>
+
+      <!-- BÖLÜM 2: CANLI GRAFİK EKRANI (AYRI A5 EKRAN) -->
+      <div id="paneGrafik" class="nx-dev-pane">
+        <div class="nx-lcd">
+          <div class="nx-lcd-ust">
+            <span class="nx-lcd-kanal">RT60 Akustik Oda Çınlama Süresi · Canlı Ölçüm Grafiği</span>
+            <span class="nx-lcd-deger" id="lcdGrafikVal">90 m³</span>
+          </div>
+        </div>
+        <svg id="modulGrafik" viewBox="0 0 740 270" width="100%" height="270" role="img" aria-label="RT60 Akustik Oda Çınlama Süresi grafiği" style="display:block;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);margin-bottom:10px;"></svg>
+        <div class="nx-a5-actions" style="margin-bottom:0;">
+          <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnKontrolDon" data-tick="1">Kontrol Ekranı</button>
+          <button type="button" class="nx-a5-btn" id="btnGrafikAyarAc" data-tick="1">Ayarlar Ekranı</button>
+        </div>
+      </div>
+
+      <!-- BÖLÜM 3: CİHAZ AYARLARI EKRANI (AYRI A5 EKRAN) -->
+      <div id="paneAyarlar" class="nx-dev-pane">
+        <div class="nx-lcd">
+          <div class="nx-lcd-ust">
+            <span class="nx-lcd-kanal">RT60 Akustik Oda Çınlama Süresi · Cihaz Ayarları</span>
+            <span class="nx-lcd-deger" id="lcdAyarVal">—</span>
+          </div>
+        </div>
+        <div class="nx-a5-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end;margin-bottom:10px;">
           <div class="nx-a5-field">
             <label class="nx-a5-label">Oda Tipi</label>
             <div class="nx-glass-select" id="modSel" data-nx-select="1">
@@ -85,27 +113,10 @@
               <button type="button" class="nx-gs-opt" data-value="2000">2000 Hz</button>
             </div>
           </div>
-          <div class="nx-a5-field">
-            <span class="nx-a5-label" style="opacity:0;">Ekran</span>
-            <button type="button" class="nx-a5-btn" id="btnGrafikAc" data-tick="1" style="width:100%;">Grafik Ekranı</button>
-          </div>
         </div>
-
-        <div class="nx-a5-result" id="sonucMetin">Parametre ayarlanıyor...</div>
-        <div class="nx-save-bar" id="nxOlcumKayitBar"></div>
-      </div>
-
-      <!-- BÖLÜM 2: CANLI GRAFİK EKRANI (AYRI A5 EKRAN) -->
-      <div id="paneGrafik" class="nx-dev-pane">
-        <div class="nx-lcd">
-          <div class="nx-lcd-ust">
-            <span class="nx-lcd-kanal">RT60 Akustik Oda Çınlama Süresi · Canlı Ölçüm Grafiği</span>
-            <span class="nx-lcd-deger" id="lcdGrafikVal">90 m³</span>
-          </div>
-        </div>
-        <svg id="modulGrafik" viewBox="0 0 740 270" width="100%" height="270" role="img" aria-label="RT60 Akustik Oda Çınlama Süresi grafiği" style="display:block;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);margin-bottom:10px;"></svg>
         <div class="nx-a5-actions" style="margin-bottom:0;">
-          <button type="button" class="nx-a5-btn" id="btnKontrolDon" data-tick="1">Kontrol Ekranı</button>
+          <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnAyarKontrolDon" data-tick="1">Kontrol Ekranı</button>
+          <button type="button" class="nx-a5-btn" id="btnAyarGrafikAc" data-tick="1">Grafik Ekranı</button>
         </div>
       </div>
       <div class="nx-a5-footer">
@@ -119,26 +130,20 @@
       aktifEkran = ad || "kontrol";
       var p1 = document.getElementById("paneKontrol");
       var p2 = document.getElementById("paneGrafik");
+      var p3 = document.getElementById("paneAyarlar");
       if (p1) p1.classList.toggle("is-active", aktifEkran === "kontrol");
       if (p2) p2.classList.toggle("is-active", aktifEkran === "grafik");
+      if (p3) p3.classList.toggle("is-active", aktifEkran === "ayarlar");
       window.scrollTo(0, 0);
       try {
+        var adEtiket = aktifEkran === "grafik" ? "Canlı Grafik Ekranı" : (aktifEkran === "ayarlar" ? "Cihaz Ayarları" : "Cihaz Kontrol Ekranı");
         window.dispatchEvent(new CustomEvent("nx-ekran-degisti", {
-          detail: { ekran: aktifEkran, baslik: aktifEkran === "grafik" ? "Canlı Grafik Ekranı" : "Cihaz Kontrol Ekranı" }
+          detail: { ekran: aktifEkran, baslik: adEtiket }
         }));
       } catch (_) {}
     }
     document.addEventListener("DOMContentLoaded", function () {
       if (window.NxGlassSelect) window.NxGlassSelect.init();
-      var geri = document.getElementById("btnCihazGeri");
-      if (geri) {
-        geri.addEventListener("click", function (e) {
-          if (aktifEkran === "grafik") {
-            e.preventDefault();
-            switchPane("kontrol");
-          }
-        });
-      }
     });
     function svgTemiz(svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); }
     function svgEl(tag, attrs) {
@@ -251,6 +256,8 @@
         
       var gVal = document.getElementById("lcdGrafikVal");
       if (gVal && lcdD) gVal.textContent = lcdD.textContent;
+      var aVal = document.getElementById("lcdAyarVal");
+      if (aVal && lcdK) aVal.textContent = lcdK.textContent;
       if (window.NexTRSesMotoru && window.NexTRSesMotoru.caliyorMu()) {
         var f = Number(secMod) || 1000;
         window.NexTRSesMotoru.tonGuncelle({ freq: f >= 100 ? f : 1000, db: Math.max(10, Math.min(90, anaVal)), kulak: secKulak });
@@ -294,6 +301,14 @@
       });
       document.getElementById("btnGrafikAc").addEventListener("click", function () { guncelleHepsi(); switchPane("grafik"); });
       document.getElementById("btnKontrolDon").addEventListener("click", function () { switchPane("kontrol"); });
+      var bAyarAc = document.getElementById("btnAyarAc");
+      if (bAyarAc) bAyarAc.addEventListener("click", function () { switchPane("ayarlar"); });
+      var bGrafikAyar = document.getElementById("btnGrafikAyarAc");
+      if (bGrafikAyar) bGrafikAyar.addEventListener("click", function () { switchPane("ayarlar"); });
+      var bAyarKontrol = document.getElementById("btnAyarKontrolDon");
+      if (bAyarKontrol) bAyarKontrol.addEventListener("click", function () { switchPane("kontrol"); });
+      var bAyarGrafik = document.getElementById("btnAyarGrafikAc");
+      if (bAyarGrafik) bAyarGrafik.addEventListener("click", function () { guncelleHepsi(); switchPane("grafik"); });
       guncelleHepsi();
     });
     window.NX_CIHAZ_SNAPSHOT = function () {
@@ -322,6 +337,7 @@
           return "RT60 Akustik Oda \u00c7\u0131nlama S\u00fcresi" + " uyaranı durduruldu.";
         }
         if (q.indexOf("grafik") !== -1) { guncelleHepsi(); switchPane("grafik"); return "Grafik ekranı açıldı."; }
+        if (q.indexOf("ayar") !== -1) { switchPane("ayarlar"); return "Cihaz ayarları ekranı açıldı."; }
         if (q.indexOf("doğrula") !== -1 || q.indexOf("öner") !== -1) {
           var oz = (document.getElementById("sonucMetin") || {}).textContent || "";
           return (rol === "akademisyen" ? "Bilimsel Doğrulama: " : "Maestro Analizi: ") + oz + " Sonraki adım için 'Ölçümü Kaydet' butonunu kullanın.";

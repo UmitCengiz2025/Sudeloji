@@ -6,9 +6,9 @@
   <title>AC40 Saf Ses Odyometresi · Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261209v14">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261210v17">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css">
-  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css">
+  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261210v17">
   <style>.nx-a5-wrap{padding:8px 14px 12px;} .nx-a5-bar{margin-bottom:6px;padding:4px 0 6px;} .nx-konusan-cizgi-bar{margin-bottom:6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:6px;} .nx-a5-footer{margin-top:6px;padding-top:6px;} .nx-lcd{padding:8px 12px;margin-bottom:8px;} .nx-tick-inline-bar{padding:6px 10px;margin-bottom:8px;} .nx-a5-result{padding:7px 10px;font-size:12.5px;}</style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="/static/js/core/sud_static_api_shim.js"></script>
@@ -18,7 +18,7 @@
   <script src="/static/js/nx_ses_motoru.js?v=20261209v14"></script>
   <script src="/static/js/nx_olcum_kayit.js" defer></script>
   <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261210v16" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261210v17" defer></script>
 </head>
 <body data-cihaz-slug="ac40">
   <main class="nx-a5-wrap">
@@ -31,11 +31,7 @@
       </div>
     </div>
     <nav class="nx-a5-bar-sag" aria-label="Gezinme">
-      <a class="nx-a5-nav-link" id="btnCihazGeri" href="/cihaz/gruplar/saf-ses-konusma/index.html">
-        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-        <span>Geri</span>
-      </a>
-      <a class="nx-a5-nav-link" href="https://nextr.tr">
+      <a class="nx-a5-nav-link" href="https://nextr.tr" data-nx-ana="1">
         <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
         <span>Ana Sayfa</span>
       </a>
@@ -82,7 +78,7 @@
           </div>
         </div>
 
-        <div class="nx-dual-bar-grid" style="grid-template-columns:1fr auto;">
+        <div class="nx-dual-bar-grid nx-ac40-bar">
           <div class="nx-ac-ctrl-kutu" id="acKnobHost" style="margin-bottom:0;">
             <div class="nx-ac-ctrl-ust">
               <label for="acDbSlider">Uyaran Şiddeti (-10 .. 110 dB HL · 1 dB Adım)</label>
@@ -102,7 +98,47 @@
           </div>
         </div>
 
-        <div class="nx-a5-form-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px;">
+        <div class="nx-a5-actions" style="margin-bottom:8px;">
+          <button type="button" class="nx-a5-btn" id="btnIsaretle" data-tick="1">Eşiği İşaretle</button>
+          <button type="button" class="nx-a5-btn" id="btnGrafikAc" data-tick="1">Grafik Ekranı</button>
+          <button type="button" class="nx-a5-btn" id="btnAyarAc" data-tick="1">Ayarlar Ekranı</button>
+          <button type="button" class="nx-a5-btn" id="btnBazKaydet" data-tick="1">Baz Kaydet</button>
+          <button type="button" class="nx-a5-btn" id="btnTemizle" data-tick="1">Temizle</button>
+        </div>
+
+        <div class="nx-a5-result" id="sonucMetin">Plateau Guard Hazır: Sağ 25 dB HL (IA sınırının altında · maskeleme gerekmiyor).</div>
+        <div class="nx-save-bar" id="nxOlcumKayitBar"></div>
+      </div>
+
+      <!-- BÖLÜM 2: CANLI ODYOGRAM GRAFİK EKRANI (AYRI A5 EKRAN) -->
+      <div id="paneGrafik" class="nx-dev-pane">
+        <div class="nx-lcd">
+          <div class="nx-lcd-ust">
+            <span class="nx-lcd-kanal">Canlı ISO/ANSI Odyogram · Hava ve Kemik Yolu</span>
+            <span class="nx-lcd-deger" id="lcdGrafikPta">Sağ: — · Sol: —</span>
+          </div>
+          <div class="nx-lcd-alt">
+            <span>WHO-2021 Sınıflaması: <strong id="lcdGrafikWho">Ölçüm Bekleniyor</strong></span>
+            <span>Katman: <strong id="lcdGrafikKatman">Kapalı</strong></span>
+          </div>
+        </div>
+        <svg id="modulGrafik" viewBox="0 0 740 270" width="100%" height="270" role="img" aria-label="Canlı Odyogram (125 - 8000 Hz)" style="display:block;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);margin-bottom:10px;"></svg>
+        <div class="nx-a5-actions" style="margin-bottom:0;">
+          <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnKontrolDon" data-tick="1">Kontrol Ekranı</button>
+          <button type="button" class="nx-a5-btn" id="btnGrafikAyarAc" data-tick="1">Ayarlar Ekranı</button>
+          <button type="button" class="nx-a5-btn" id="btnTemizleGrafik" data-tick="1">Grafiği Temizle</button>
+        </div>
+      </div>
+
+      <!-- BÖLÜM 3: CİHAZ AYARLARI EKRANI (AYRI A5 EKRAN) -->
+      <div id="paneAyarlar" class="nx-dev-pane">
+        <div class="nx-lcd">
+          <div class="nx-lcd-ust">
+            <span class="nx-lcd-kanal">AC40 Saf Ses Odyometresi · Cihaz Ayarları</span>
+            <span class="nx-lcd-deger" id="lcdAyarBilgi">Sağ Kulak · Sürekli</span>
+          </div>
+        </div>
+        <div class="nx-a5-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:8px;">
           <div class="nx-a5-field">
             <label class="nx-a5-label">Kulak</label>
             <div class="nx-glass-select" id="acEarSel" data-nx-select="1">
@@ -128,40 +164,14 @@
             </div>
           </div>
         </div>
-
         <div class="nx-tick-inline-bar">
           <label class="nx-tick-inline" for="chkAcMercek"><input type="checkbox" id="chkAcMercek"> Pasif Mercek Takılı</label>
           <label class="nx-tick-inline" for="chkAcNr"><input type="checkbox" id="chkAcNr"> Yanıt Yok</label>
           <label class="nx-tick-inline" for="chkAcKatman"><input type="checkbox" id="chkAcKatman"> Önce / Sonra Katmanı</label>
         </div>
-
-        <div class="nx-a5-actions" style="margin-bottom:8px;">
-          <button type="button" class="nx-a5-btn" id="btnIsaretle" data-tick="1">Eşiği İşaretle</button>
-          <button type="button" class="nx-a5-btn" id="btnGrafikAc" data-tick="1">Grafik Ekranı</button>
-          <button type="button" class="nx-a5-btn" id="btnBazKaydet" data-tick="1">Baz Kaydet</button>
-          <button type="button" class="nx-a5-btn" id="btnTemizle" data-tick="1">Temizle</button>
-        </div>
-
-        <div class="nx-a5-result" id="sonucMetin">Plateau Guard Hazır: Sağ 25 dB HL (IA sınırının altında · maskeleme gerekmiyor).</div>
-        <div class="nx-save-bar" id="nxOlcumKayitBar"></div>
-      </div>
-
-      <!-- BÖLÜM 2: CANLI ODYOGRAM GRAFİK EKRANI (AYRI A5 EKRAN) -->
-      <div id="paneGrafik" class="nx-dev-pane">
-        <div class="nx-lcd">
-          <div class="nx-lcd-ust">
-            <span class="nx-lcd-kanal">Canlı ISO/ANSI Odyogram · Hava ve Kemik Yolu</span>
-            <span class="nx-lcd-deger" id="lcdGrafikPta">Sağ: — · Sol: —</span>
-          </div>
-          <div class="nx-lcd-alt">
-            <span>WHO-2021 Sınıflaması: <strong id="lcdGrafikWho">Ölçüm Bekleniyor</strong></span>
-            <span>Katman: <strong id="lcdGrafikKatman">Kapalı</strong></span>
-          </div>
-        </div>
-        <svg id="modulGrafik" viewBox="0 0 740 270" width="100%" height="270" role="img" aria-label="Canlı Odyogram (125 - 8000 Hz)" style="display:block;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);margin-bottom:10px;"></svg>
         <div class="nx-a5-actions" style="margin-bottom:0;">
-          <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnKontrolDon" data-tick="1">Kontrol Ekranı</button>
-          <button type="button" class="nx-a5-btn" id="btnTemizleGrafik" data-tick="1">Grafiği Temizle</button>
+          <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnAyarKontrolDon" data-tick="1">Kontrol Ekranı</button>
+          <button type="button" class="nx-a5-btn" id="btnAyarGrafikAc" data-tick="1">Grafik Ekranı</button>
         </div>
       </div>
       <div class="nx-a5-footer">
@@ -175,26 +185,20 @@
       aktifEkran = ad || "kontrol";
       var p1 = document.getElementById("paneKontrol");
       var p2 = document.getElementById("paneGrafik");
+      var p3 = document.getElementById("paneAyarlar");
       if (p1) p1.classList.toggle("is-active", aktifEkran === "kontrol");
       if (p2) p2.classList.toggle("is-active", aktifEkran === "grafik");
+      if (p3) p3.classList.toggle("is-active", aktifEkran === "ayarlar");
       window.scrollTo(0, 0);
       try {
+        var adEtiket = aktifEkran === "grafik" ? "Canlı Grafik Ekranı" : (aktifEkran === "ayarlar" ? "Cihaz Ayarları" : "Cihaz Kontrol Ekranı");
         window.dispatchEvent(new CustomEvent("nx-ekran-degisti", {
-          detail: { ekran: aktifEkran, baslik: aktifEkran === "grafik" ? "Canlı Grafik Ekranı" : "Cihaz Kontrol Ekranı" }
+          detail: { ekran: aktifEkran, baslik: adEtiket }
         }));
       } catch (_) {}
     }
     document.addEventListener("DOMContentLoaded", function () {
       if (window.NxGlassSelect) window.NxGlassSelect.init();
-      var geri = document.getElementById("btnCihazGeri");
-      if (geri) {
-        geri.addEventListener("click", function (e) {
-          if (aktifEkran === "grafik") {
-            e.preventDefault();
-            switchPane("kontrol");
-          }
-        });
-      }
     });
     function svgTemiz(svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); }
     function svgEl(tag, attrs) {
@@ -345,6 +349,8 @@
       var mGain = durum.lens ? (LENS_GAIN[durum.freq] || 8) : 0;
       document.getElementById("lcdMercek").textContent = durum.lens ? ("Takılı (+" + mGain + " dB)") : "Yok (0 dB)";
       document.getElementById("tonSubLbl").textContent = "TON · " + modEtiket(durum.mod);
+      var ab = document.getElementById("lcdAyarBilgi");
+      if (ab) ab.textContent = kulakTxt + " · " + modEtiket(durum.mod);
       guncellePlateauGuard();
     }
     function cizOdyogram() {
@@ -515,6 +521,14 @@
       document.getElementById("btnIsaretle").addEventListener("click", esigiIsaretle);
       document.getElementById("btnGrafikAc").addEventListener("click", function () { cizOdyogram(); switchPane("grafik"); });
       document.getElementById("btnKontrolDon").addEventListener("click", function () { switchPane("kontrol"); });
+      var bAyarAc = document.getElementById("btnAyarAc");
+      if (bAyarAc) bAyarAc.addEventListener("click", function () { switchPane("ayarlar"); });
+      var bGrafikAyar = document.getElementById("btnGrafikAyarAc");
+      if (bGrafikAyar) bGrafikAyar.addEventListener("click", function () { switchPane("ayarlar"); });
+      var bAyarKontrol = document.getElementById("btnAyarKontrolDon");
+      if (bAyarKontrol) bAyarKontrol.addEventListener("click", function () { switchPane("kontrol"); });
+      var bAyarGrafik = document.getElementById("btnAyarGrafikAc");
+      if (bAyarGrafik) bAyarGrafik.addEventListener("click", function () { cizOdyogram(); switchPane("grafik"); });
       document.getElementById("btnBazKaydet").addEventListener("click", function () {
         durum.baz = { R: Object.assign({}, durum.noktalar.R.AC), L: Object.assign({}, durum.noktalar.L.AC) };
         durum.katman = true;
@@ -568,6 +582,7 @@
           return durum.freq + " Hz için " + durum.db + " dB HL eşiği işaretlendi.";
         }
         if (q.indexOf("grafik") !== -1) { cizOdyogram(); switchPane("grafik"); return "Canlı odyogram grafiğine geçildi."; }
+        if (q.indexOf("ayar") !== -1) { switchPane("ayarlar"); return "AC40 cihaz ayarları ekranına geçildi."; }
         if (q.indexOf("doğrula") !== -1 || q.indexOf("öner") !== -1 || q.indexOf("sonraki") !== -1) {
           var sR = ssoHesapla("R"), sL = ssoHesapla("L");
           var nextF = FREQS[(FREQS.indexOf(durum.freq) + 1) % FREQS.length];
