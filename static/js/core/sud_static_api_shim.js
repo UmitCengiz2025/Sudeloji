@@ -143,6 +143,103 @@ const dt = utcIso().slice(0, 10);
 return `<?xml version="1.0" encoding="UTF-8"?>\n<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"><cbc:UBLVersionID>2.1</cbc:UBLVersionID><cbc:CustomizationID>TR1.2</cbc:CustomizationID><cbc:ProfileID>${esc(d.profile_id || "EARSIVFATURA")}</cbc:ProfileID><cbc:ID>${esc(d.invoice_no)}</cbc:ID><cbc:UUID>${esc(d.ettn)}</cbc:UUID><cbc:IssueDate>${dt}</cbc:IssueDate><cbc:InvoiceTypeCode>SATIS</cbc:InvoiceTypeCode><cbc:DocumentCurrencyCode>TRY</cbc:DocumentCurrencyCode><cac:AccountingCustomerParty><cac:Party><cac:PartyIdentification><cbc:ID>${esc(d.buyer_tc_vkn || "11111111111")}</cbc:ID></cac:PartyIdentification><cac:PartyName><cbc:Name>${esc(d.buyer_title)}</cbc:Name></cac:PartyName></cac:Party></cac:AccountingCustomerParty><cac:TaxTotal><cbc:TaxAmount currencyID="TRY">${vat}</cbc:TaxAmount></cac:TaxTotal><cac:LegalMonetaryTotal><cbc:TaxExclusiveAmount currencyID="TRY">${net}</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID="TRY">${tot}</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID="TRY">${tot}</cbc:PayableAmount></cac:LegalMonetaryTotal></Invoice>`;
 }
 const origFetch = global.fetch.bind(global);
+const API_URL_KEY = "nx_odyoloji_api_url";
+const API_OFFLINE_TS_KEY = "nx_odyoloji_api_offline_ts";
+const API_OFFLINE_TTL_MS = 90000;
+
+function gecerliApiTabaniMi(ham) {
+try {
+const u = new URL(String(ham || "").trim());
+const h = u.hostname.toLowerCase();
+if (u.protocol === "https:" && (h === "nextr.tr" || h.endsWith(".nextr.tr") || h.endsWith(".trycloudflare.com"))) {
+return u.origin;
+}
+if (u.protocol === "http:" && (h === "127.0.0.1" || h === "localhost") && u.port === "5055") {
+return u.origin;
+}
+} catch {}
+return "";
+}
+
+function queryApiParamIsle() {
+try {
+const sp = new URLSearchParams(global.location.search || "");
+if (!sp.has("api")) return;
+const raw = String(sp.get("api") || "").trim();
+if (!raw || raw === "off" || raw === "clear" || raw === "0" || raw === "local") {
+global.localStorage.removeItem(API_URL_KEY);
+global.sessionStorage.removeItem(API_OFFLINE_TS_KEY);
+return;
+}
+const temiz = gecerliApiTabaniMi(raw);
+if (temiz) {
+global.localStorage.setItem(API_URL_KEY, temiz);
+global.sessionStorage.removeItem(API_OFFLINE_TS_KEY);
+}
+} catch {}
+}
+queryApiParamIsle();
+
+function canliApiTabaniBul() {
+try {
+const kayitli = gecerliApiTabaniMi(global.localStorage.getItem(API_URL_KEY));
+if (kayitli) return kayitli;
+} catch {}
+const globalTaban = gecerliApiTabaniMi(global.SUDELOJI_API_BASE);
+if (globalTaban) return globalTaban;
+const host = String((global.location && global.location.hostname) || "").toLowerCase();
+if (host === "odyoloji.nextr.tr" || host === "sudeloji.nextr.tr") {
+return "https://odyoloji-api.nextr.tr";
+}
+return "";
+}
+
+function apiCevrimdisiBeklemedeMi() {
+try {
+const ts = Number(global.sessionStorage.getItem(API_OFFLINE_TS_KEY) || "0");
+return ts > 0 && (Date.now() - ts) < API_OFFLINE_TTL_MS;
+} catch {
+return false;
+}
+}
+
+async function canliApiDene(apiBase, pathAndQuery, init) {
+const ctrl = typeof global.AbortController === "function" ? new global.AbortController() : null;
+const metod = String((init && init.method) || "GET").toUpperCase();
+const timeoutMs = (metod === "GET" || metod === "HEAD") ? 1800 : 4500;
+const timer = ctrl ? global.setTimeout(() => { try { ctrl.abort(); } catch {} }, timeoutMs) : null;
+try {
+const opts = Object.assign({}, init || {});
+if (ctrl && !opts.signal) opts.signal = ctrl.signal;
+if (!opts.mode) opts.mode = "cors";
+const resp = await origFetch(apiBase + pathAndQuery, opts);
+if (timer) global.clearTimeout(timer);
+if (resp && resp.status < 500) {
+try { global.sessionStorage.removeItem(API_OFFLINE_TS_KEY); } catch {}
+return resp;
+}
+try { global.sessionStorage.setItem(API_OFFLINE_TS_KEY, String(Date.now())); } catch {}
+return null;
+} catch {
+if (timer) global.clearTimeout(timer);
+try { global.sessionStorage.setItem(API_OFFLINE_TS_KEY, String(Date.now())); } catch {}
+return null;
+}
+}
+
+global.SudelojiApiKopru = {
+apiBase: canliApiTabaniBul,
+sifirla: function () {
+try { global.sessionStorage.removeItem(API_OFFLINE_TS_KEY); } catch {}
+},
+temizle: function () {
+try {
+global.localStorage.removeItem(API_URL_KEY);
+global.sessionStorage.removeItem(API_OFFLINE_TS_KEY);
+} catch {}
+},
+};
+
 global.fetch = async function (input, init) {
 const rawUrl = typeof input === "string" ? input : (input?.url || "");
 let u;
@@ -151,6 +248,11 @@ if (u.origin !== global.location.origin || !u.pathname.startsWith("/api/")) {
 return origFetch(input, init);
 }
 const p = u.pathname;
+const apiBase = canliApiTabaniBul();
+if (apiBase && apiBase !== global.location.origin && !apiCevrimdisiBeklemedeMi()) {
+const canliResp = await canliApiDene(apiBase, u.pathname + u.search, init);
+if (canliResp) return canliResp;
+}
 const method = String((init && init.method) || "GET").toUpperCase();
 let body = {};
 if (init && typeof init.body === "string" && init.body.trim().startsWith("{")) {

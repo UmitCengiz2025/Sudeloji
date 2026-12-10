@@ -1,8 +1,10 @@
 {
+  "id": "/",
   "name": "Sudeloji · Klinik Odyoloji Platformu",
   "short_name": "Sudeloji",
   "description": "20 modüler klinik cihaz simülatörü, doğal ses rehabilitasyonu ve ölçüm arşivi",
   "start_url": "/index.html",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
