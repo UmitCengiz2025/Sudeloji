@@ -13,180 +13,40 @@
   <title>Sudeloji — Lisans, Fiyatlandırma &amp; Üniversite Lab Programı</title>
   <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: var(--bg-rad); color: var(--ink);
-    }
-    .lic-shell {
-      height: 100%; min-height: 0; flex: 1 1 0%;
-      display: flex; flex-direction: column; gap: 8px;
-      padding: 4px 6px; overflow: hidden;
-    }
-    .lic-hero {
-      flex: 0 0 auto;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 7px 13px; border-radius: 11px;
-      background: var(--panel); border: 1px solid var(--border);
-    }
-    .lic-hero h1 { margin: 0; font-size: 15.2px; font-weight: 800; letter-spacing: 0.2px; }
-    .lic-hero p { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
-    .lic-hero-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-
-    .lic-seg {
-      display: inline-flex; padding: 2px; border-radius: 8px;
-      background: var(--surface); border: 1px solid var(--border); gap: 2px;
-    }
-    .lic-seg button {
-      border: none; background: transparent; color: var(--muted);
-      padding: 4px 9px; border-radius: 6px; font-size: 10.6px; font-weight: 700; cursor: pointer;
-    }
-    .lic-seg button.active { background: #0284c7; color: #ffffff; }
-
-    .lic-hes-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 8px;
-      background: rgba(14, 165, 233, 0.14); border: 1px solid rgba(56, 189, 248, 0.45);
-      font-family: ui-monospace, Consolas, monospace; font-size: 10.6px; font-weight: 700;
-    }
-
-    .lic-grid {
-      flex: 1 1 0%; min-height: 0;
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px; overflow: hidden;
-    }
-    @media (max-width: 1040px) { .lic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); overflow-y: auto; } }
-    .lic-card {
-      position: relative; min-height: 0;
-      border-radius: 12px; padding: 11px 13px;
-      background: var(--surface); border: 1px solid var(--border);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 7px;
-      overflow: hidden;
-    }
-    .lic-card.is-featured {
-      border-color: #38bdf8;
-      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
-    }
-    .lic-card.is-uni {
-      border-color: #c81e32;
-      box-shadow: inset 0 0 0 1px rgba(200, 30, 50, 0.42);
-    }
-    .lic-badge {
-      display: inline-flex; align-items: center; gap: 5px; width: fit-content;
-      padding: 2px 8px; border-radius: 999px;
-      font-size: 9.6px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
-      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc;
-    }
-    .lic-card.is-uni .lic-badge { background: rgba(200, 30, 50, 0.16); border-color: rgba(244, 63, 94, 0.5); color: #fda4af; }
-    .lic-card.is-pro .lic-badge { background: rgba(34, 197, 94, 0.16); border-color: rgba(52, 211, 153, 0.5); color: #86efac; }
-    [data-theme="light"] .lic-badge, [data-theme="pastel"] .lic-badge { color: #1d5b79; }
-
-    .lic-title { margin: 3px 0 1px; font-size: 13.6px; font-weight: 800; }
-    .lic-sub { font-size: 10.2px; color: var(--muted); line-height: 1.25; }
-    .lic-price-box {
-      padding: 5px 8px; border-radius: 8px;
-      background: var(--panel); border: 1px solid var(--border);
-    }
-    .lic-list-val {
-      font-size: 9.6px; color: var(--muted);
-      font-family: ui-monospace, Consolas, monospace;
-    }
-    .lic-now-val {
-      font-size: 18.5px; font-weight: 900; color: var(--ink);
-      font-variant-numeric: tabular-nums; line-height: 1.12; margin-top: 1px;
-    }
-    .lic-now-val small { font-size: 10.2px; font-weight: 600; color: var(--muted); }
-    .lic-note { font-size: 9.5px; color: #38bdf8; font-weight: 700; margin-top: 1px; }
-    [data-theme="light"] .lic-note, [data-theme="pastel"] .lic-note { color: #0369a1; }
-
-    .lic-feats {
-      list-style: none; margin: 0; padding: 0;
-      display: flex; flex-direction: column; gap: 2.5px;
-      font-size: 10.2px; color: var(--ink); line-height: 1.24;
-    }
-    .lic-feats li::before { content: "✓ "; color: #34d399; font-weight: 900; }
-
-    .lic-cta {
-      width: 100%; border-radius: 7px; padding: 6px 8px;
-      border: 1px solid #38bdf8;
-      background: linear-gradient(180deg, #0284c7, #0369a1);
-      color: #ffffff; font-size: 11px; font-weight: 800; cursor: pointer;
-    }
-    .lic-cta:hover { filter: brightness(1.08); }
-    .lic-card.is-uni .lic-cta { background: linear-gradient(180deg, #c81e32, #991b1b); border-color: #fda4af; }
-
-    .lic-bottom-row {
-      flex: 0 0 auto;
-      display: grid; grid-template-columns: 1.55fr 1fr; gap: 8px;
-    }
-    @media (max-width: 960px) { .lic-bottom-row { grid-template-columns: 1fr; } }
-    .lic-legal-card {
-      padding: 6px 10px; border-radius: 9px;
-      background: rgba(180, 83, 9, 0.12); border: 1px solid rgba(245, 158, 11, 0.45);
-      font-size: 9.9px; line-height: 1.32; color: var(--ink);
-    }
-    .lic-legal-card strong { color: #fbbf24; }
-    [data-theme="light"] .lic-legal-card strong, [data-theme="pastel"] .lic-legal-card strong { color: #b45309; }
-
-    .lic-act-card {
-      padding: 6px 10px; border-radius: 9px;
-      background: var(--surface); border: 1px solid var(--border);
-      display: flex; flex-direction: column; justify-content: center; gap: 4px;
-    }
-    .lic-act-row { display: flex; gap: 6px; }
-    .lic-inp {
-      flex: 1; min-width: 0; padding: 6px 9px; border-radius: 7px;
-      border: 1px solid var(--border); background: var(--panel); color: var(--ink); font-size: 11.4px;
-    }
-    .lic-btn-sm {
-      padding: 6px 11px; border-radius: 7px; border: 1px solid #34d399;
-      background: #15803d; color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-
-    .lic-modal-bd {
-      position: fixed; inset: 0; z-index: 8400; background: #070c14; opacity: 1;
-      display: none; align-items: center; justify-content: center; padding: 16px;
-    }
+    .lic-shell { display: flex; flex-direction: column; gap: 10px; }
+    .lic-pro-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .lic-pro-2col { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+    .lic-inline-4 { display: grid; grid-template-columns: 1.1fr 1.1fr 1.1fr auto; gap: 8px; align-items: center; }
+    .lic-inline-4 > * { min-width: 0; }
+    .lic-inline-prof { display: grid; grid-template-columns: 1.2fr 1.4fr 76px auto; gap: 8px; align-items: center; }
+    .lic-inline-prof > * { min-width: 0; }
+    .lic-inp { width: 100%; min-width: 0; height: 34px; padding: 6px 9px; border-radius: 6px; border: 1px solid var(--nx-border-strong); background: var(--nx-surface); color: var(--nx-text); font: inherit; font-size: 13px; }
+    .lic-btn-sm { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--nx-border-strong); background: var(--nx-surface); color: var(--nx-text); font: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer; white-space: nowrap; transition: background-color 0.12s ease, border-color 0.12s ease; }
+    .lic-btn-sm:hover { border-color: var(--nx-accent); background: var(--nx-accent-soft); }
+    .lic-btn-sm.is-primary { border-color: var(--nx-accent); background: var(--nx-accent); color: #ffffff; }
+    .lic-code-box { flex: 1; padding: 6px 9px; border-radius: 6px; border: 1px solid var(--nx-border); background: var(--nx-surface); color: var(--nx-text); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-weight: 600; font-size: 12.5px; }
+    .lic-card-title { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--nx-text); }
+    .lic-card-title svg, .lic-btn-sm svg { width: 15px; height: 15px; stroke: var(--nx-accent); stroke-width: 1.3; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .lic-btn-sm.is-primary svg { stroke: #ffffff; }
+    .lic-modal-bd { position: fixed; inset: 0; z-index: 8400; background: rgba(15, 17, 21, 0.56); display: none; align-items: center; justify-content: center; padding: 16px; }
     .lic-modal-bd.open { display: flex; }
-    .lic-modal {
-      width: min(520px, 95vw); border-radius: 13px; overflow: hidden;
-      background: var(--som-bg, #151c26); border: 1.5px solid var(--som-border, #334559); color: var(--ink);
-      opacity: 1; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
-    }
-    .lic-modal-hd {
-      padding: 10px 14px; background: var(--panel); border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 13px;
-    }
+    .lic-modal { width: min(560px, 95vw); border-radius: 8px; overflow: hidden; background: var(--nx-surface); border: 1px solid var(--nx-border-strong); color: var(--nx-text); }
+    .lic-modal-hd { padding: 10px 14px; background: var(--nx-surface-alt); border-bottom: 1px solid var(--nx-border); display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 13.5px; }
     .lic-modal-body { padding: 12px 14px; display: grid; gap: 8px; }
     .lic-f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .lic-modal-ft {
-      padding: 9px 14px; background: var(--panel); border-top: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    }
-    .lic-inline-4 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr auto;
-      gap: 6px;
-      align-items: center;
-    }
-    .lic-inline-4 > * { min-width: 0; }
-    @media (max-width: 960px) {
-      .lic-inline-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 600px) {
-      .lic-inline-4 { grid-template-columns: 1fr; }
-    }
+    .lic-modal-ft { padding: 9px 14px; background: var(--nx-surface-alt); border-top: 1px solid var(--nx-border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    @media (max-width: 860px) { .lic-inline-4, .lic-inline-prof { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .lic-inline-4, .lic-inline-prof, .lic-f2 { grid-template-columns: 1fr; } }
   </style>
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261210v36">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261210v37">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css">
-  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261210v36">
+  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261210v37">
   <link rel="stylesheet" href="/static/css/nx_sud_a5_uyum.css">
   <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
   <script src="/static/js/nx_glass_select.js" defer></script>
   <script src="/static/js/nx_tactile_cihaz.js?v=20261210v35" defer></script>
   <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261210v35" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261210v37" defer></script>
 </head>
 <body data-page-brief="Üniversite Kodu, Mezuniyet &amp; Proforma PDF" data-active-topic="proforma">
   <main class="nx-a5-wrap">
@@ -214,63 +74,57 @@
         <h1 id="mod-h1">Kurumsal Proforma Teklif</h1>
       </div>
 
-  <div class="sud-dev-chassis">
-    <div class="lic-shell">
-      
-        
-      
-
-      
-
-      
-
-      
-      <section style="display:grid;grid-template-columns:minmax(0,820px);justify-content:center;gap:12px;">
-        <div class="lic-act-card" style="padding:14px;gap:8px;border-color:rgba(168,85,247,0.38);background:rgba(168,85,247,0.08);">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="font-size:13px;color:#d8b4fe;">1. Üniversite Bölüm Kodu Kullan (Yıllık 50 Öğrenci Kotası)</strong>
-            <span id="uniQuotaBadge" style="font-size:11px;font-family:ui-monospace,Consolas,monospace;color:#7dd3fc;">Kontenjan yükleniyor...</span>
+  <div class="lic-shell">
+      <section class="lic-pro-wrap">
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust">
+            <span class="lic-card-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/></svg>1. Üniversite Bölüm Kodu Kullan (Yıllık 50 Öğrenci Kotası)</span>
+            <strong id="uniQuotaBadge" style="font-size:11.5px;font-family:ui-monospace,Consolas,monospace;color:var(--nx-accent);">Kontenjan yükleniyor...</strong>
           </div>
           <div class="lic-inline-4">
             <input id="uniCodeIn" class="lic-inp" value="UNI-BASKENT-2026" placeholder="Bölüm Kodu (UNI-BASKENT-2026)" />
             <input id="uniStuName" class="lic-inp" placeholder="Öğrenci Ad Soyad *" />
             <input id="uniStuEmail" class="lic-inp" type="email" placeholder="Üniversite E-posta (.edu.tr) *" />
-            <button type="button" id="uniRedeemBtn" class="lic-btn-sm" style="background:#7e22ce;border-color:#d8b4fe;">Kotayı Kullan</button>
+            <button type="button" id="uniRedeemBtn" class="lic-btn-sm is-primary">Kotayı Kullan</button>
           </div>
-          <div id="uniRedeemMsg" style="font-size:11px;color:var(--muted);">Örnek aktif kod: <code>UNI-BASKENT-2026</code> · Cihaz HES kimliğinizle yıllık öğrenci kotasına işlenir.</div>
+          <div id="uniRedeemMsg" style="font-size:11.5px;color:var(--nx-muted);margin-top:6px;">Örnek aktif kod: <code>UNI-BASKENT-2026</code> · Cihaz HES kimliğinizle yıllık öğrenci kotasına işlenir.</div>
         </div>
 
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;">
-          <div class="lic-act-card" style="padding:12px;border-color:rgba(16,185,129,0.34);background:rgba(16,185,129,0.08);">
-            <strong style="font-size:12px;color:#6ee7b7;">2. 🎓 Mezuniyet Geçiş Köprüsü (%40 İndirim)</strong>
-            <div style="font-size:11px;color:var(--muted);">Öğrenci lisansından Uzman Pro'ya geçerken ilk yıl %40 indirim kodunuz:</div>
+        <div class="lic-pro-2col">
+          <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+            <div class="nx-ac-ctrl-ust">
+              <span class="lic-card-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/></svg>2. Mezuniyet Geçiş Köprüsü (%40 İndirim)</span>
+            </div>
+            <div style="font-size:12px;color:var(--nx-muted);margin-bottom:8px;">Öğrenci lisansından Uzman Pro'ya geçerken ilk yıl %40 indirim kodunuz:</div>
             <div style="display:flex;gap:6px;align-items:center;">
-              <code id="gradCodeVal" style="flex:1;padding:5px 8px;border-radius:6px;background:rgba(2,6,23,0.45);color:#6ee7b7;font-weight:800;font-size:12px;">MEZUN40-…</code>
+              <code id="gradCodeVal" class="lic-code-box">MEZUN40-…</code>
               <button type="button" class="lic-btn-sm" id="copyGradCodeBtn">Kopyala</button>
             </div>
           </div>
-          <div class="lic-act-card" style="padding:12px;border-color:rgba(56,189,248,0.34);background:rgba(14,165,233,0.08);">
-            <strong style="font-size:12px;color:#7dd3fc;">3. 🤝 Odyolog Davet / Referans Kodu</strong>
-            <div style="font-size:11px;color:var(--muted);">Davet edilen her onaylı Uzman/Klinik lisansında +1 ay ek süre:</div>
+          <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+            <div class="nx-ac-ctrl-ust">
+              <span class="lic-card-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M17 10v6M14 13h6"/></svg>3. Odyolog Davet / Referans Kodu</span>
+            </div>
+            <div style="font-size:12px;color:var(--nx-muted);margin-bottom:8px;">Davet edilen her onaylı Uzman/Klinik lisansında +1 ay ek süre:</div>
             <div style="display:flex;gap:6px;align-items:center;">
-              <code id="refCodeVal" style="flex:1;padding:5px 8px;border-radius:6px;background:rgba(2,6,23,0.45);color:#7dd3fc;font-weight:800;font-size:12px;">REF-…</code>
+              <code id="refCodeVal" class="lic-code-box">REF-…</code>
               <button type="button" class="lic-btn-sm" id="copyRefCodeBtn">Kopyala</button>
             </div>
           </div>
         </div>
 
-        <div class="lic-act-card" style="padding:14px;gap:8px;border-color:rgba(245,158,11,0.36);background:rgba(245,158,11,0.08);">
-          <strong style="font-size:13px;color:#fcd34d;">4. 📄 Anında Kurumsal Teklif / Proforma PDF Oluşturucu (A4 Antetli)</strong>
-          <div class="lic-inline-4">
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust">
+            <span class="lic-card-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>4. Anında Kurumsal Teklif / Proforma PDF Oluşturucu (A4 Antetli)</span>
+          </div>
+          <div class="lic-inline-prof">
             <input id="profInstIn" class="lic-inp" placeholder="Kurum / Üniversite Adı (Örn: Başkent Üniv. SBF)" />
             <div class="nx-glass-select lic-inp" id="profPlanSel" data-value="university"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Üniversite Lab (40–50 Koltuk · 95.000 ₺/yıl)</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="university" data-selected="1">Üniversite Lab (40–50 Koltuk · 95.000 ₺/yıl)</button><button type="button" class="nx-gs-opt" role="option" data-value="clinic">İşitme Merkezi (5 Koltuk · 19.500 ₺/yıl)</button><button type="button" class="nx-gs-opt" role="option" data-value="pro">Uzman Pro (1 Koltuk · 7.490 ₺/yıl)</button><button type="button" class="nx-gs-opt" role="option" data-value="student">Öğrenci (1 Koltuk · 2.490 ₺/yıl)</button></div></div>
             <input id="profQtyIn" class="lic-inp" type="number" min="1" max="50" value="1" title="Paket Adedi" />
-            <button type="button" id="profGenPdfBtn" class="lic-btn-sm" style="background:#b45309;border-color:#fcd34d;">🖨️ Proforma PDF Aç</button>
+            <button type="button" id="profGenPdfBtn" class="lic-btn-sm is-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="1.5"/><path d="M8 14h8v7H8z"/></svg>Proforma PDF Aç</button>
           </div>
         </div>
       </section>
-      
-    </div>
   </div>
 
   <!-- Siparis / Kurumsal Teklif Modali -->
@@ -278,10 +132,10 @@
     <div class="lic-modal">
       <div class="lic-modal-hd">
         <span id="licModalTitle">Lisans Talebi</span>
-        <button type="button" id="licModalClose" style="background:none;border:1px solid var(--border);color:var(--ink);border-radius:6px;padding:3px 9px;cursor:pointer;">✕</button>
+        <button type="button" id="licModalClose" class="lic-btn-sm" style="height:28px;padding:0 10px;">Kapat</button>
       </div>
       <div class="lic-modal-body">
-        <div id="licModalPlanInfo" style="padding:7px 10px;border-radius:8px;background:var(--panel);font-size:11.6px;font-weight:700;"></div>
+        <div id="licModalPlanInfo" style="padding:7px 10px;border-radius:6px;background:var(--nx-surface-alt);border:1px solid var(--nx-border);font-size:12px;font-weight:600;"></div>
         <div class="lic-f2">
           <input id="ordName" class="lic-inp" placeholder="Ad Soyad & Ünvan *" />
           <input id="ordInst" class="lic-inp" placeholder="Üniversite / Klinik / Kurum" />
@@ -299,20 +153,20 @@
           <input id="ordTaxOff" class="lic-inp" placeholder="Vergi Dairesi (Kurumsal)" />
           <div class="nx-glass-select lic-inp" id="ordDocType" data-value="e_arsiv"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">E-Arşiv Fatura</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="e_arsiv" data-selected="1">E-Arşiv Fatura</button><button type="button" class="nx-gs-opt" role="option" data-value="e_fatura">Ticari E-Fatura</button><button type="button" class="nx-gs-opt" role="option" data-value="e_smm">E-SMM Makbuzu</button></div></div>
         </div>
-        <label style="display:flex;align-items:flex-start;gap:7px;font-size:10.6px;line-height:1.35;cursor:pointer;">
+        <label style="display:flex;align-items:flex-start;gap:7px;font-size:11.5px;line-height:1.4;cursor:pointer;color:var(--nx-text-2);">
           <input id="ordKvkk" type="checkbox" style="margin-top:2px;" />
           <span>Yalnızca HES lisans kimliğimin sunucuda tutulacağını; tüm hasta/vaka verilerinin cihazımda kalacağını ve cihaz/vaka aktarımlarının kendi sorumluluğumda olduğunu okudum, onaylıyorum.</span>
         </label>
-        <div id="ordMsg" style="font-size:11px;color:#38bdf8;min-height:16px;"></div>
-        <div id="paytrIframeWrap" style="display:none;border:1px solid rgba(16,185,129,0.45);border-radius:10px;overflow:hidden;background:#fff;">
+        <div id="ordMsg" style="font-size:11.5px;color:var(--nx-accent);min-height:16px;"></div>
+        <div id="paytrIframeWrap" style="display:none;border:1px solid var(--nx-border-strong);border-radius:8px;overflow:hidden;background:#ffffff;">
           <iframe id="paytrIframe" style="width:100%;height:340px;border:0;" allow="payment"></iframe>
         </div>
       </div>
       <div class="lic-modal-ft">
-        <span style="font-size:10.4px;color:var(--muted);">HES: HES-SUD-FC63-0C3B</span>
+        <span style="font-size:11px;color:var(--nx-muted);">HES: HES-SUD-FC63-0C3B</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" id="ordPaytrBtn" class="lic-btn-sm" style="background:#059669;border-color:#6ee7b7;">💳 PayTR ile Online Öde</button>
-          <button type="button" id="ordSubmitBtn" class="lic-btn-sm" style="background:#0284c7;border-color:#7dd3fc;">HES Damgalı Talep Oluştur</button>
+          <button type="button" id="ordPaytrBtn" class="lic-btn-sm">PayTR ile Online Öde</button>
+          <button type="button" id="ordSubmitBtn" class="lic-btn-sm is-primary">HES Damgalı Talep Oluştur</button>
         </div>
       </div>
     </div>
@@ -322,66 +176,52 @@
   <div id="licUniProformaBd" class="lic-modal-bd" role="dialog" aria-modal="true" aria-label="Üniversite Bölüm Kodu ve Kurumsal Teklif PDF">
     <div class="lic-modal" style="width:min(760px,95vw);">
       <div class="lic-modal-hd">
-        <span>🏛️ Üniversite Bölüm Kodu · Mezuniyet &amp; Referans · Kurumsal Proforma PDF</span>
-        <button type="button" id="licUniProformaClose" style="background:none;border:1px solid var(--border);color:var(--ink);border-radius:6px;padding:3px 9px;cursor:pointer;">✕</button>
+        <span>Üniversite Bölüm Kodu · Mezuniyet &amp; Referans · Kurumsal Proforma PDF</span>
+        <button type="button" id="licUniProformaClose" class="lic-btn-sm" style="height:28px;padding:0 10px;">Kapat</button>
       </div>
       <div class="lic-modal-body" style="gap:10px;">
-        <!-- 1. Universite Bolum Kodu -->
-        <div style="border:1px solid rgba(168,85,247,0.38);border-radius:10px;padding:10px;background:rgba(168,85,247,0.08);">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-            <strong style="font-size:12px;color:#d8b4fe;">1. Üniversite Bölüm Kodu Kullan (Yıllık 50 Öğrenci Kotası)</strong>
-            <span id="uniQuotaBadge" style="font-size:10.5px;font-family:ui-monospace,Consolas,monospace;color:#7dd3fc;">Kontenjan yükleniyor...</span>
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <div class="nx-ac-ctrl-ust">
+            <strong>1. Üniversite Bölüm Kodu Kullan (Yıllık 50 Öğrenci Kotası)</strong>
+            <span id="m_uniQuotaBadge" style="font-size:11px;font-family:ui-monospace,Consolas,monospace;color:var(--nx-accent);">Kontenjan yükleniyor...</span>
           </div>
           <div class="lic-inline-4">
-            <input id="uniCodeIn" class="lic-inp" value="UNI-BASKENT-2026" placeholder="Bölüm Kodu (UNI-BASKENT-2026)" />
-            <input id="uniStuName" class="lic-inp" placeholder="Öğrenci Ad Soyad *" />
-            <input id="uniStuEmail" class="lic-inp" type="email" placeholder="Üniversite E-posta (.edu.tr) *" />
-            <button type="button" id="uniRedeemBtn" class="lic-btn-sm" style="background:#7e22ce;border-color:#d8b4fe;">Kotayı Kullan</button>
+            <input id="m_uniCodeIn" class="lic-inp" value="UNI-BASKENT-2026" placeholder="Bölüm Kodu (UNI-BASKENT-2026)" />
+            <input id="m_uniStuName" class="lic-inp" placeholder="Öğrenci Ad Soyad *" />
+            <input id="m_uniStuEmail" class="lic-inp" type="email" placeholder="Üniversite E-posta (.edu.tr) *" />
+            <button type="button" id="m_uniRedeemBtn" class="lic-btn-sm is-primary">Kotayı Kullan</button>
           </div>
-          <div id="uniRedeemMsg" style="font-size:10.8px;color:#cbd5e1;margin-top:5px;">Örnek aktif kod: <code>UNI-BASKENT-2026</code> · Cihaz HES kimliğinizle yıllık öğrenci kotasına işlenir.</div>
+          <div id="m_uniRedeemMsg" style="font-size:11px;color:var(--nx-muted);margin-top:5px;">Örnek aktif kod: <code>UNI-BASKENT-2026</code> · Cihaz HES kimliğinizle yıllık öğrenci kotasına işlenir.</div>
         </div>
 
-        <!-- 2. Mezuniyet Gecis Koprusu & Davet Kodu -->
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <div style="border:1px solid rgba(16,185,129,0.34);border-radius:10px;padding:9px;background:rgba(16,185,129,0.08);">
-            <strong style="font-size:11.5px;color:#6ee7b7;">2. 🎓 Mezuniyet Geçiş Köprüsü (%40 İndirim)</strong>
-            <div style="font-size:10.5px;color:var(--muted);margin:4px 0;">Öğrenci lisansından Uzman Pro'ya geçerken ilk yıl %40 indirim kodunuz:</div>
+        <div class="lic-f2">
+          <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+            <strong style="font-size:12px;">2. Mezuniyet Geçiş Köprüsü (%40 İndirim)</strong>
+            <div style="font-size:11px;color:var(--nx-muted);margin:4px 0;">Öğrenci lisansından Uzman Pro'ya geçerken ilk yıl %40 indirim kodunuz:</div>
             <div style="display:flex;gap:6px;align-items:center;">
-              <code id="gradCodeVal" style="flex:1;padding:4px 7px;border-radius:6px;background:rgba(2,6,23,0.45);color:#6ee7b7;font-weight:800;font-size:11.5px;">MEZUN40-…</code>
-              <button type="button" class="lic-btn-sm" id="copyGradCodeBtn" style="font-size:10.5px;">Kopyala</button>
+              <code id="m_gradCodeVal" class="lic-code-box">MEZUN40-…</code>
+              <button type="button" class="lic-btn-sm" id="m_copyGradCodeBtn">Kopyala</button>
             </div>
           </div>
-          <div style="border:1px solid rgba(56,189,248,0.34);border-radius:10px;padding:9px;background:rgba(14,165,233,0.08);">
-            <strong style="font-size:11.5px;color:#7dd3fc;">3. 🤝 Odyolog Davet / Referans Kodu</strong>
-            <div style="font-size:10.5px;color:var(--muted);margin:4px 0;">Davet edilen her onaylı Uzman/Klinik lisansında +1 ay ek süre:</div>
+          <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+            <strong style="font-size:12px;">3. Odyolog Davet / Referans Kodu</strong>
+            <div style="font-size:11px;color:var(--nx-muted);margin:4px 0;">Davet edilen her onaylı Uzman/Klinik lisansında +1 ay ek süre:</div>
             <div style="display:flex;gap:6px;align-items:center;">
-              <code id="refCodeVal" style="flex:1;padding:4px 7px;border-radius:6px;background:rgba(2,6,23,0.45);color:#7dd3fc;font-weight:800;font-size:11.5px;">REF-…</code>
-              <button type="button" class="lic-btn-sm" id="copyRefCodeBtn" style="font-size:10.5px;">Kopyala</button>
+              <code id="m_refCodeVal" class="lic-code-box">REF-…</code>
+              <button type="button" class="lic-btn-sm" id="m_copyRefCodeBtn">Kopyala</button>
             </div>
           </div>
         </div>
 
-        <!-- 3. Kurumsal Teklif PDF (Proforma) Olusturucu -->
-        <div style="border:1px solid rgba(245,158,11,0.36);border-radius:10px;padding:10px;background:rgba(245,158,11,0.08);">
-          <strong style="font-size:12px;color:#fcd34d;display:block;margin-bottom:6px;">4. 📄 Anında Kurumsal Teklif / Proforma PDF Oluşturucu (A4 Antetli)</strong>
-          <div class="lic-inline-4">
-            <input id="profInstIn" class="lic-inp" placeholder="Kurum / Üniversite Adı (Örn: Başkent Üniv. SBF)" />
-            <div class="nx-glass-select lic-inp" id="profPlanSel" data-value="university"><button type="button" class="nx-gs-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="nx-gs-label">Üniversite Lab (40–50 Koltuk · 95.000 ₺/yıl)</span><svg class="nx-gs-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nx-gs-menu" role="listbox"><button type="button" class="nx-gs-opt is-selected" role="option" data-value="university" data-selected="1">Üniversite Lab (40–50 Koltuk · 95.000 ₺/yıl)</button><button type="button" class="nx-gs-opt" role="option" data-value="clinic">İşitme Merkezi (5 Koltuk · 19.500 ₺/yıl)</button><button type="button" class="nx-gs-opt" role="option" data-value="pro">Uzman Pro (1 Koltuk · 7.490 ₺/yıl)</button><button type="button" class="nx-gs-opt" role="option" data-value="student">Öğrenci (1 Koltuk · 2.490 ₺/yıl)</button></div></div>
-            <input id="profQtyIn" class="lic-inp" type="number" min="1" max="50" value="1" title="Paket Adedi" />
-            <button type="button" id="profGenPdfBtn" class="lic-btn-sm" style="background:#b45309;border-color:#fcd34d;">🖨️ Proforma PDF Aç</button>
-          </div>
-        </div>
-
-        <!-- 5. Self-Servis HES Cihaz Devri (QR ile Yeni Cihaza Lisans Aktarimi) -->
-        <div style="border:1px solid rgba(56,189,248,0.38);border-radius:10px;padding:10px;background:rgba(14,165,233,0.08);">
-          <strong style="font-size:12px;color:#7dd3fc;display:block;margin-bottom:6px;">5. 🔄 Self-Servis HES Cihaz Devri (Eski Cihazdan Yeni Cihaza QR Aktarımı)</strong>
+        <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+          <strong style="font-size:12px;display:block;margin-bottom:6px;">4. Self-Servis HES Cihaz Devri (Eski Cihazdan Yeni Cihaza QR Aktarımı)</strong>
           <div class="lic-inline-4">
             <input id="xferTargetHesIn" class="lic-inp" placeholder="Hedef Yeni Cihaz HES (HES-SUD-XXXX-XXXX)" />
-            <button type="button" id="xferInitBtn" class="lic-btn-sm" style="background:#0369a1;border-color:#7dd3fc;">📲 Devir Kodu Üret</button>
+            <button type="button" id="xferInitBtn" class="lic-btn-sm">Devir Kodu Üret</button>
             <input id="xferCodeIn" class="lic-inp" placeholder="Gelen SUDXFER1-... Devir Kodu" />
-            <button type="button" id="xferAcceptBtn" class="lic-btn-sm" style="background:#059669;border-color:#6ee7b7;">✓ Cihaza Devral</button>
+            <button type="button" id="xferAcceptBtn" class="lic-btn-sm is-primary">Cihaza Devral</button>
           </div>
-          <div id="xferMsg" style="font-size:10.6px;color:#cbd5e1;margin-top:5px;">Mevcut cihazınız (HES-SUD-FC63-0C3B) üzerindeki aktif lisansı destek beklemeden yeni cihazınıza aktarabilirsiniz.</div>
+          <div id="xferMsg" style="font-size:11px;color:var(--nx-muted);margin-top:5px;">Mevcut cihazınız (HES-SUD-FC63-0C3B) üzerindeki aktif lisansı destek beklemeden yeni cihazınıza aktarabilirsiniz.</div>
         </div>
       </div>
     </div>
@@ -391,22 +231,22 @@
   <div id="licBillingModalBd" class="lic-modal-bd" role="dialog" aria-modal="true" aria-label="PayTR Tahsilat ve E-Fatura Yönetim Paneli">
     <div class="lic-modal" style="width:min(820px,96vw);">
       <div class="lic-modal-hd">
-        <span>🧾 PayTR Tahsilat (iFrame API v2) &amp; GİB UBL-TR 1.2 E-Fatura / E-Arşiv Paneli</span>
-        <button type="button" id="licBillingClose" style="background:none;border:1px solid var(--border);color:var(--ink);border-radius:6px;padding:3px 9px;cursor:pointer;">✕</button>
+        <span>PayTR Tahsilat (iFrame API v2) &amp; GİB UBL-TR 1.2 E-Fatura / E-Arşiv Paneli</span>
+        <button type="button" id="licBillingClose" class="lic-btn-sm" style="height:28px;padding:0 10px;">Kapat</button>
       </div>
       <div class="lic-modal-body" style="gap:10px;max-height:76vh;overflow:auto;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div style="display:flex;gap:6px;">
-            <button type="button" class="lic-btn-sm" id="bilTabCfgBtn" style="background:#0284c7;border-color:#7dd3fc;">⚙️ 1. PayTR &amp; E-Fatura Ayarları</button>
-            <button type="button" class="lic-btn-sm" id="bilTabInvBtn">🧾 2. E-Fatura Kes &amp; UBL-TR Arşivi</button>
+            <button type="button" class="lic-btn-sm is-primary" id="bilTabCfgBtn">1. PayTR &amp; E-Fatura Ayarları</button>
+            <button type="button" class="lic-btn-sm" id="bilTabInvBtn">2. E-Fatura Kes &amp; UBL-TR Arşivi</button>
           </div>
-          <span id="bilLiveBadges" style="font-size:10.5px;font-family:ui-monospace,Consolas,monospace;color:#7dd3fc;">Durum yükleniyor...</span>
+          <span id="bilLiveBadges" style="font-size:11px;font-family:ui-monospace,Consolas,monospace;color:var(--nx-accent);">Durum yükleniyor...</span>
         </div>
 
         <!-- TAB 1: PAYTR & E-FATURA AYARLARI -->
         <div id="bilPaneCfg" style="display:flex;flex-direction:column;gap:9px;">
-          <div style="border:1px solid rgba(16,185,129,0.35);border-radius:10px;padding:10px;background:rgba(16,185,129,0.07);">
-            <strong style="font-size:11.8px;color:#6ee7b7;display:block;margin-bottom:6px;">PayTR Mağaza API Bilgileri (Callback URL: <code>https://odyoloji.nextr.tr/api/paytr/callback</code>)</strong>
+          <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+            <strong style="font-size:12px;display:block;margin-bottom:6px;">PayTR Mağaza API Bilgileri (Callback URL: <code>https://odyoloji.nextr.tr/api/paytr/callback</code>)</strong>
             <div style="display:grid;grid-template-columns:1fr 1fr 1fr 0.7fr;gap:6px;">
               <input id="cfgPaytrId" class="lic-inp" placeholder="PayTR Merchant ID" />
               <input id="cfgPaytrKey" class="lic-inp" type="password" placeholder="Merchant Key" />
@@ -415,8 +255,8 @@
             </div>
           </div>
 
-          <div style="border:1px solid rgba(56,189,248,0.35);border-radius:10px;padding:10px;background:rgba(14,165,233,0.07);">
-            <strong style="font-size:11.8px;color:#7dd3fc;display:block;margin-bottom:6px;">E-Fatura / E-Arşiv Entegratör &amp; Satıcı Bilgileri (GİB UBL-TR 1.2)</strong>
+          <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+            <strong style="font-size:12px;display:block;margin-bottom:6px;">E-Fatura / E-Arşiv Entegratör &amp; Satıcı Bilgileri (GİB UBL-TR 1.2)</strong>
             <div style="display:grid;grid-template-columns:1.2fr 0.9fr 1fr;gap:6px;margin-bottom:6px;">
               <input id="cfgIssuerTitle" class="lic-inp" placeholder="Satıcı / Şirket Ünvanı" />
               <input id="cfgIssuerVkn" class="lic-inp" placeholder="Satıcı VKN / TCKN" />
@@ -431,15 +271,15 @@
 
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <input id="cfgAdminPin" class="lic-inp" type="password" style="width:190px;" placeholder="Yönetici (Admin) PIN *" />
-            <span id="cfgSaveMsg" style="font-size:11px;color:#94a3b8;flex:1;">Canlı yayında anahtarları sunucu ortam değişkeni (.env) olarak tanımlamanız önerilir.</span>
-            <button type="button" id="cfgSaveBtn" class="lic-btn-sm" style="background:#059669;border-color:#6ee7b7;">💾 Ayarları Kaydet</button>
+            <span id="cfgSaveMsg" style="font-size:11px;color:var(--nx-muted);flex:1;">Canlı yayında anahtarları sunucu ortam değişkeni (.env) olarak tanımlamanız önerilir.</span>
+            <button type="button" id="cfgSaveBtn" class="lic-btn-sm is-primary">Ayarları Kaydet</button>
           </div>
         </div>
 
         <!-- TAB 2: E-FATURA KES & UBL-TR ARSIVI -->
         <div id="bilPaneInv" style="display:none;flex-direction:column;gap:9px;">
-          <div style="border:1px solid rgba(245,158,11,0.35);border-radius:10px;padding:10px;background:rgba(245,158,11,0.07);">
-            <strong style="font-size:11.8px;color:#fcd34d;display:block;margin-bottom:6px;">Anında E-Arşiv / E-Fatura Kes (GİB UBL-TR 1.2 XML + A4 PDF)</strong>
+          <div class="nx-ac-ctrl-kutu" style="margin-bottom:0;">
+            <strong style="font-size:12px;display:block;margin-bottom:6px;">Anında E-Arşiv / E-Fatura Kes (GİB UBL-TR 1.2 XML + A4 PDF)</strong>
             <div style="display:grid;grid-template-columns:1.2fr 0.9fr 0.9fr 0.8fr;gap:6px;margin-bottom:6px;">
               <input id="invBuyerIn" class="lic-inp" placeholder="Alıcı Ad Soyad / Kurum *" />
               <input id="invTcVknIn" class="lic-inp" placeholder="TCKN (11) / VKN (10)" />
@@ -450,9 +290,9 @@
               <input id="invDescIn" class="lic-inp" value="Sudeloji Uzman Pro Yıllık Yazılım Lisansı" placeholder="Hizmet / Lisans Açıklaması" />
               <input id="invNetIn" class="lic-inp" type="number" min="1" step="1" value="7490" placeholder="KDV Hariç ₺" />
               <input id="invAdminPin" class="lic-inp" type="password" placeholder="Admin PIN *" />
-              <button type="button" id="invIssueBtn" class="lic-btn-sm" style="background:#b45309;border-color:#fcd34d;">🧾 Fatura Kes (UBL-TR)</button>
+              <button type="button" id="invIssueBtn" class="lic-btn-sm is-primary">Fatura Kes (UBL-TR)</button>
             </div>
-            <div id="invIssueMsg" style="font-size:11px;color:#cbd5e1;margin-top:5px;">KDV (%20) otomatik hesaplanır; UUID ETTN ile GİB UBL-TR 1.2 XML anında indirilebilir.</div>
+            <div id="invIssueMsg" style="font-size:11px;color:var(--nx-muted);margin-top:5px;">KDV (%20) otomatik hesaplanır; UUID ETTN ile GİB UBL-TR 1.2 XML anında indirilebilir.</div>
           </div>
 
           <div id="invListWrap" style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto;"></div>
@@ -678,7 +518,7 @@
         th{background:#f1f5f9;} .tot{text-align:right;font-size:14px;line-height:1.7;margin-top:10px;}
         .ft{margin-top:24px;border-top:1px solid #cbd5e1;padding-top:10px;font-size:10.5px;color:#475569;line-height:1.5;}
         @media print{.np{display:none;}}</style></head><body>
-        <div class="np" style="text-align:right;margin-bottom:10px;"><button onclick="window.print()" style="padding:8px 14px;background:#0284c7;color:#fff;border:none;border-radius:7px;font-weight:700;cursor:pointer;">🖨️ Proforma PDF Yazdır / Kaydet</button></div>
+        <div class="np" style="text-align:right;margin-bottom:10px;"><button onclick="window.print()" style="padding:8px 14px;background:#1d4ed8;color:#fff;border:none;border-radius:6px;font-weight:600;cursor:pointer;">Proforma PDF Yazdır / Kaydet</button></div>
         <div class="hd"><div><h1 style="margin:0;font-size:19px;">SUDELOJİ — KURUMSAL LİSANS TEKLİFİ (PROFORMA)</h1><div style="font-size:11.5px;color:#475569;">Odyoloji Eğitim, Simülasyon ve İşitsel Rehabilitasyon Yazılım Platformu · https://odyoloji.nextr.tr</div></div>
         <div style="text-align:right;font-size:11.5px;font-family:Consolas,monospace;"><div><strong>Tarih:</strong> ${today}</div><div><strong>Geçerlilik:</strong> 30 Gün</div><div><strong>Ref HES:</strong> ${hes}</div></div></div>
         <p style="font-size:13px;"><strong>Sayın Yetkili / Kurum:</strong> ${inst}</p>

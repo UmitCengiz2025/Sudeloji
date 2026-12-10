@@ -146,21 +146,25 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
   border: 1px solid rgba(32, 39, 35, 0.2);
   background: transparent;
 }
 
 .nx-lcd-ico svg {
-  width: 20px;
-  height: 20px;
+  width: 40px;
+  height: 40px;
   stroke: currentColor;
-  stroke-width: 1.25;
+  stroke-width: 1.15;
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.nx-lcd-ico svg * {
+  vector-effect: non-scaling-stroke;
 }
 
 :root[data-theme="dark"] .nx-lcd-ico {
