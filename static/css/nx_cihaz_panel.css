@@ -173,12 +173,15 @@
   background: var(--nx-accent);
 }
 
-.nx-knob-lbl,
-.nx-ton-lbl {
+.nx-knob-lbl {
   font-size: 11px;
   color: var(--nx-muted);
   font-weight: 500;
   font-family: ui-monospace, Consolas, monospace;
+}
+
+.nx-ton-lbl {
+  display: none !important;
 }
 
 /* Orta Yatay Kaydırma Barı + Stepper (İçinde yalnızca tek simge) */
@@ -465,6 +468,79 @@
   margin-top: 8px;
   font-size: 11.5px;
   color: var(--nx-muted);
+}
+
+/* Cihaz İçi İnce Çizgili SVG İkon Butonları */
+.nx-dev-act-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.nx-dev-act-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  min-width: 58px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--nx-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.nx-dev-act-box {
+  width: 52px;
+  height: 44px;
+  border: 1px solid var(--nx-border-strong);
+  border-radius: 8px;
+  background: var(--nx-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.nx-dev-act-box svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--nx-accent);
+  stroke-width: 1.6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nx-dev-act-btn:hover,
+.nx-dev-act-btn.is-primary {
+  color: var(--nx-text);
+}
+
+.nx-dev-act-btn:hover .nx-dev-act-box,
+.nx-dev-act-btn.is-primary .nx-dev-act-box {
+  border-color: var(--nx-accent);
+  background: var(--nx-accent-soft);
+}
+
+/* Ayarlar Sayfası Frekans Butonu Tarzında Seçenek Şeridi */
+.nx-opt-btn-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nx-opt-btn-bar .nx-ac-freq-btn {
+  height: auto;
+  min-height: 32px;
+  padding: 5px 11px;
+  flex: 1 1 auto;
+  white-space: nowrap;
 }
 
 @media (max-width: 720px) {

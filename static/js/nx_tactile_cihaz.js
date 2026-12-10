@@ -307,10 +307,100 @@
     }
   }
 
-  /* Sayfa içi dokunsal düğmelere (chip, kademe, data-tick) otomatik tik bağla */
+  /* Frekans butonu tarzı ayar seçici ve toggle butonları */
+  function initOptionGroups() {
+    var groups = document.querySelectorAll("[data-nx-opt-group='1']");
+    for (var i = 0; i < groups.length; i++) {
+      (function (grp) {
+        if (grp.getAttribute("data-nx-opt-init") === "1") return;
+        grp.setAttribute("data-nx-opt-init", "1");
+        var btns = grp.querySelectorAll(".nx-ac-freq-btn[data-value]");
+        if (!btns.length) return;
+
+        var parentBox = grp.closest(".nx-ac-ctrl-kutu");
+        var lblEl = parentBox ? parentBox.querySelector("[data-opt-lbl]") : null;
+
+        var curVal = btns[0].getAttribute("data-value");
+        for (var j = 0; j < btns.length; j++) {
+          if (btns[j].classList.contains("is-active") || btns[j].getAttribute("data-selected") === "1") {
+            curVal = btns[j].getAttribute("data-value");
+            break;
+          }
+        }
+
+        function gorselSec(val) {
+          var sVal = String(val == null ? "" : val);
+          var eslesenTxt = "";
+          for (var k = 0; k < btns.length; k++) {
+            var bVal = btns[k].getAttribute("data-value");
+            var aktif = (bVal === sVal);
+            btns[k].classList.toggle("is-active", aktif);
+            btns[k].setAttribute("aria-pressed", aktif ? "true" : "false");
+            if (aktif) {
+              curVal = bVal;
+              eslesenTxt = btns[k].textContent.trim();
+            }
+          }
+          if (lblEl && eslesenTxt) lblEl.textContent = eslesenTxt;
+        }
+
+        gorselSec(curVal);
+
+        try {
+          Object.defineProperty(grp, "value", {
+            configurable: true,
+            get: function () { return curVal; },
+            set: function (nv) { gorselSec(nv); }
+          });
+        } catch (_) {}
+
+        for (var m = 0; m < btns.length; m++) {
+          (function (btn) {
+            btn.addEventListener("click", function () {
+              var nv = btn.getAttribute("data-value");
+              gorselSec(nv);
+              tick(0, 0.85);
+              grp.dispatchEvent(new Event("change", { bubbles: true }));
+            });
+          })(btns[m]);
+        }
+      })(groups[i]);
+    }
+
+    var toggles = document.querySelectorAll("[data-nx-toggle-for]");
+    for (var t = 0; t < toggles.length; t++) {
+      (function (btn) {
+        if (btn.getAttribute("data-nx-tgl-init") === "1") return;
+        btn.setAttribute("data-nx-tgl-init", "1");
+        var targetId = btn.getAttribute("data-nx-toggle-for");
+        var chk = targetId ? document.getElementById(targetId) : null;
+        if (!chk) return;
+        function sync() {
+          btn.classList.toggle("is-active", Boolean(chk.checked));
+          btn.setAttribute("aria-pressed", chk.checked ? "true" : "false");
+        }
+        sync();
+        chk.addEventListener("change", sync);
+        btn.addEventListener("click", function () {
+          chk.checked = !chk.checked;
+          sync();
+          tick(0, 0.85);
+          chk.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+      })(toggles[t]);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initOptionGroups);
+  } else {
+    initOptionGroups();
+  }
+
+  /* Sayfa içi dokunsal düğmelere (chip, kademe, data-tick, aksiyon/ayar butonları) otomatik tik bağla */
   document.addEventListener("pointerdown", function (e) {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    var el = e.target && e.target.closest ? e.target.closest(".nx-chip-btn, .nx-gs-trigger, .nx-gs-opt, [data-tick='1']") : null;
+    var el = e.target && e.target.closest ? e.target.closest(".nx-chip-btn, .nx-gs-trigger, .nx-gs-opt, .nx-dev-act-btn, .nx-ac-freq-btn, [data-tick='1']") : null;
     if (el && !el.hasAttribute("data-no-tick")) {
       tick(0, 0.9);
       return;
@@ -327,6 +417,7 @@
     tick: tick,
     vibrate: titresimVer,
     mountKnobSlider: mountKnobSlider,
-    bindSettingsCheckbox: bindSettingsCheckbox
+    bindSettingsCheckbox: bindSettingsCheckbox,
+    initOptionGroups: initOptionGroups
   };
 })(window);
