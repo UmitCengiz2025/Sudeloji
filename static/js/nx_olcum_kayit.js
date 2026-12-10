@@ -9,13 +9,56 @@
   var VARSAYILAN_AYAR = {
     aktifVaka: "VK-2026-001",
     lokalAktif: false,
-    lokalUrl: "http://127.0.0.1:5055/api/trials",
+    lokalUrl: "http://127.0.0.1:5055/api/device-measurements",
     lokalKlasorAd: "",
     driveAktif: false,
     driveClientId: "",
     driveDosyaAd: "sudeloji_olcum_yedek.json",
     driveEmail: ""
   };
+
+  var YASAKLI_MEDYA_ANAHTAR = {
+    svg: 1, canvas: 1, graphic: 1, graphics: 1, image: 1,
+    frame: 1, video: 1, photo: 1, snapshot: 1, data_url: 1,
+    dataurl: 1, thumbnail: 1, screenshot: 1, blob: 1, png: 1, jpg: 1, webp: 1
+  };
+
+  function apiTabanBul() {
+    var ham = "";
+    try {
+      ham = global.SUDELOJI_API_BASE || global.NexTR_API_BASE || global.localStorage.getItem("nx_odyoloji_api_url") || "";
+    } catch (_) {}
+    if (!ham && global.location) {
+      var h = String(global.location.hostname || "").toLowerCase();
+      var p = String(global.location.port || "");
+      if ((h === "127.0.0.1" || h === "localhost") && p === "5055") {
+        ham = global.location.origin;
+      }
+    }
+    if (!ham) ham = "https://odyoloji-api.nextr.tr";
+    return String(ham).replace(/\/+$/, "");
+  }
+
+  function safKopya(v, derinlik) {
+    var d = derinlik || 0;
+    if (d > 7 || v == null) return v;
+    if (typeof v === "string") {
+      var low = v.trim().toLowerCase();
+      if (low.indexOf("data:image/") === 0 || low.slice(0, 64).indexOf("<svg") !== -1) return "";
+      return v;
+    }
+    if (typeof v !== "object") return v;
+    if (Array.isArray(v)) {
+      return v.map(function (x) { return safKopya(x, d + 1); });
+    }
+    var out = {};
+    for (var k in v) {
+      if (!Object.prototype.hasOwnProperty.call(v, k)) continue;
+      if (YASAKLI_MEDYA_ANAHTAR[String(k).toLowerCase()]) continue;
+      out[k] = safKopya(v[k], d + 1);
+    }
+    return out;
+  }
 
   var secilenKlasorTutucu = null;
   var gsiToken = null;
@@ -85,12 +128,18 @@
     }).then(function () { return true; }).catch(function () { return false; });
   }
 
-  function lokalAdreseGonder(kayit, ayar) {
-    if (!ayar.lokalAktif || !ayar.lokalUrl) {
-      return Promise.resolve({ gonderildi: false, neden: "pasif" });
+  function dbSafDegerGonder(kayit, ayar) {
+    var hedefUrl = (ayar && ayar.lokalAktif && ayar.lokalUrl)
+      ? String(ayar.lokalUrl).trim()
+      : (apiTabanBul() + "/api/device-measurements");
+    if (!hedefUrl) {
+      return Promise.resolve({ gonderildi: false, neden: "adres yok" });
     }
     var govde = {
+      client_record_id: kayit.id,
+      case_code: kayit.vaka,
       session_code: kayit.vaka,
+      device_slug: kayit.cihazSlug,
       module: kayit.cihazSlug,
       device_name: kayit.cihazAd,
       ear: kayit.kulak,
@@ -98,11 +147,11 @@
       summary: kayit.ozet,
       lcd_main: kayit.lcdAna,
       lcd_detail: kayit.lcdDetay,
-      values: kayit.degerler,
-      points: kayit.noktalar,
+      values: safKopya(kayit.degerler || {}),
+      points: safKopya(kayit.noktalar || []),
       recorded_at: kayit.tarih
     };
-    return fetch(ayar.lokalUrl, {
+    return fetch(hedefUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(govde)
@@ -111,6 +160,19 @@
     }).catch(function (err) {
       return { gonderildi: false, hata: err && err.message ? err.message : "bağlantı yok" };
     });
+  }
+
+  function dbSafDegerSil(id) {
+    var cid = String(id || "").trim();
+    if (!cid) return Promise.resolve({ silindi: false });
+    var url = apiTabanBul() + "/api/device-measurements/" + encodeURIComponent(cid);
+    return fetch(url, { method: "DELETE" })
+      .then(function (res) { return { silindi: res.ok, durum: res.status }; })
+      .catch(function () { return { silindi: false }; });
+  }
+
+  function lokalAdreseGonder(kayit, ayar) {
+    return dbSafDegerGonder(kayit, ayar);
   }
 
   function ac40UyumKaydi(kayit) {
@@ -161,13 +223,16 @@
     ac40UyumKaydi(kayit);
 
     return Promise.all([
-      lokalAdreseGonder(kayit, ayar),
+      dbSafDegerGonder(kayit, ayar),
       yerelKlasoreYaz(kayit)
     ]).then(function (sonuclar) {
       var lokalSonuc = sonuclar[0];
       var klasorOk = sonuclar[1];
       if (ayar.driveAktif && ayar.driveClientId && gsiToken) {
         driveKaydet(true).catch(function () {});
+      }
+      if (lokalSonuc && lokalSonuc.gonderildi) {
+        _seritGuncelle(liste.length, "Kaydedildi (" + kayit.vaka + ") · VT OK");
       }
       return {
         ok: true,
@@ -218,7 +283,7 @@
     _seritGuncelle(liste.length, "İşaretlendi ve Kaydedildi (" + kayit.vaka + ")");
 
     return Promise.all([
-      lokalAdreseGonder(kayit, ayar),
+      dbSafDegerGonder(kayit, ayar),
       yerelKlasoreYaz(kayit)
     ]).then(function (sonuclar) {
       var lokalSonuc = sonuclar[0];
@@ -227,7 +292,7 @@
         driveKaydet(true).catch(function () {});
       }
       var ek = [];
-      if (lokalSonuc && lokalSonuc.gonderildi) ek.push("Lokal OK");
+      if (lokalSonuc && lokalSonuc.gonderildi) ek.push("VT OK");
       if (klasorOk) ek.push("Klasör OK");
       _seritGuncelle(
         listele().length,
@@ -244,6 +309,23 @@
     });
   }
 
+  function otomatikIsaretGuncelle(ham) {
+    return otomatikIsaretleKaydet(ham);
+  }
+
+  function otomatikIsaretSil(cihazSlug) {
+    var slug = String(cihazSlug || document.body.getAttribute("data-cihaz-slug") || "cihaz");
+    var mevcutId = oturumKayitIdMap[slug] || "";
+    if (!mevcutId) {
+      _seritGuncelle(listele().length, "Tüm işaretler geri alındı");
+      return Promise.resolve({ ok: true });
+    }
+    delete oturumKayitIdMap[slug];
+    var kalan = sil(mevcutId);
+    _seritGuncelle(kalan.length, "Son işaret geri alındı · kayıt temizlendi");
+    return Promise.resolve({ ok: true, silindiId: mevcutId, toplam: kalan.length });
+  }
+
   function otomatikIsaretYenile(cihazSlug) {
     var slug = String(cihazSlug || document.body.getAttribute("data-cihaz-slug") || "cihaz");
     delete oturumKayitIdMap[slug];
@@ -253,6 +335,7 @@
   function sil(id) {
     var liste = listele().filter(function (x) { return x.id !== id; });
     tumunuYaz(liste);
+    dbSafDegerSil(id);
     return liste;
   }
 
@@ -470,8 +553,11 @@
     listele: listele,
     kaydet: kaydet,
     otomatikIsaretleKaydet: otomatikIsaretleKaydet,
+    otomatikIsaretGuncelle: otomatikIsaretGuncelle,
+    otomatikIsaretSil: otomatikIsaretSil,
     otomatikIsaretYenile: otomatikIsaretYenile,
     sil: sil,
+    dbSafDegerSil: dbSafDegerSil,
     disaAktarJSON: disaAktarJSON,
     disaAktarCSV: disaAktarCSV,
     iceAktarJSON: iceAktarJSON,

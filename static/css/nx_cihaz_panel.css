@@ -36,6 +36,13 @@
   color: #e4efe9;
 }
 
+:root[data-theme="dokulu"] .nx-lcd {
+  background: #e2e5dc;
+  color: #1b2219;
+  border-color: #b9bfb0;
+  box-shadow: inset 0 1px 3px rgba(38, 36, 31, 0.1);
+}
+
 /* Cihaz LCD İçi Canlı Ortam Gürültüsü (dB SPL) Şeridi */
 .nx-spl-strip {
   margin-top: 7px;
@@ -129,11 +136,36 @@
 }
 
 .nx-lcd-ust {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.nx-lcd-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid rgba(32, 39, 35, 0.18);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.nx-lcd-ico svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:root[data-theme="dark"] .nx-lcd-ico {
+  border-color: rgba(219, 230, 223, 0.22);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .nx-lcd-kanal {
@@ -148,6 +180,7 @@
   font-weight: 600;
   color: #19201c;
   letter-spacing: 0.3px;
+  text-align: right;
 }
 
 .nx-lcd-alt {
@@ -681,7 +714,7 @@
 .nx-dev-head-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 10px;
   width: 100%;
   min-width: 0;
@@ -690,10 +723,11 @@
 .nx-dev-head-center {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
+  justify-content: flex-start;
+  gap: 8px;
   min-width: 0;
   flex: 1 1 auto;
+  text-align: left;
 }
 
 .nx-dev-head-center h1 {
@@ -789,4 +823,55 @@
     padding: 0 8px;
     font-size: 11.5px;
   }
+  .nx-lcd-ust {
+    grid-template-columns: 1fr auto;
+  }
+  .nx-lcd-ust .nx-lcd-deger {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+}
+
+/* Cihaz Ayarları İkon Seçici ve AC40 Grafik İşaret Düzenleme Çubuğu */
+.nx-opt-ico-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.nx-opt-ico-btn {
+  flex: 1 1 64px;
+  max-width: 96px;
+}
+
+.nx-ac-edit-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+  border: 1px solid var(--nx-border);
+  border-radius: 6px;
+  background: var(--nx-surface-alt);
+  font-size: 12px;
+}
+
+.nx-ac-edit-info {
+  font-weight: 600;
+  color: var(--nx-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.nx-ac-edit-btns {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.nx-mark-item-btn {
+  cursor: pointer;
 }
