@@ -5,15 +5,14 @@
   var LS_API = "nx_odyoloji_api_url";
   var TUNNEL_CANDIDATES = [
     "https://odyoloji-api.nextr.tr",
-    "https://melissa-berlin-does-vessels.trycloudflare.com",
     "http://127.0.0.1:5055"
   ];
 
-  function normalizeOrigin(raw) {
+  function normalizeOrigin(raw, allowEphemeral) {
     try {
       var u = new URL(String(raw || "").trim());
       var h = u.hostname.toLowerCase();
-      if (u.protocol === "https:" && (h === "nextr.tr" || h.endsWith(".nextr.tr") || h.endsWith(".trycloudflare.com"))) {
+      if (u.protocol === "https:" && (h === "nextr.tr" || h.endsWith(".nextr.tr") || (allowEphemeral && h.endsWith(".trycloudflare.com")))) {
         return u.origin;
       }
       if (u.protocol === "http:" && (h === "127.0.0.1" || h === "localhost") && u.port === "5055") {
@@ -31,14 +30,18 @@
         if (q === "off" || q === "clear" || q === "0" || q === "local") {
           global.localStorage.removeItem(LS_API);
         } else {
-          var cleanQ = normalizeOrigin(q);
+          var cleanQ = normalizeOrigin(q, true);
           if (cleanQ) {
             global.localStorage.setItem(LS_API, cleanQ);
             return cleanQ;
           }
         }
       }
-      var stored = normalizeOrigin(global.localStorage.getItem(LS_API));
+      var storedRaw = global.localStorage.getItem(LS_API);
+      var stored = normalizeOrigin(storedRaw, false);
+      if (storedRaw && !stored) {
+        global.localStorage.removeItem(LS_API);
+      }
       if (stored) return stored;
     } catch (_) {}
     return "";
@@ -68,7 +71,7 @@
       CONNECTED: false,
       ACTIVE_URL: initialBase,
       LAST_CHECK_UTC: "",
-      VERSION: "v2026.12.32"
+      VERSION: "v2026.12.33"
     },
     global.NEXTR_CONFIG || {}
   );
@@ -118,7 +121,7 @@
     var list = [];
     var seen = {};
     function add(u) {
-      var n = normalizeOrigin(u);
+      var n = normalizeOrigin(u, false);
       if (n && !seen[n]) {
         seen[n] = true;
         list.push(n);
