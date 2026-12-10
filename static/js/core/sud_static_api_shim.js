@@ -772,6 +772,72 @@ return jsonResp({ ok: true, settings: loadJson(LS.SETTINGS, {}) });
 if (p === "/api/media/list") return jsonResp({ items: [], media: [] });
 if (p === "/api/kasa/dashboard") return jsonResp({ balances: { TRY: { in: 0, out: 0, net: 0 }, USD: { in: 0, out: 0, net: 0 }, EUR: { in: 0, out: 0, net: 0 } }, overdue_count: 0, upcoming_installments: [], recent_entries: [] });
 if (p === "/api/kasa/settings") return jsonResp({ doc_type: "e_arsiv", vat_rate: 20, paytr_configured: false, einvoice_configured: false });
+if (p === "/api/public/contact-channels") return jsonResp({ email_ready: false, whatsapp_ready: false, offline_mode: true });
+if (p === "/api/public/verify-contact/request" && method === "POST") {
+const ch = String(body.channel || "email").toLowerCase();
+const tgt = String(body.target || "").trim();
+if (!tgt) return jsonResp({ error: "Hedef iletişim bilgisi zorunludur." }, 400);
+return jsonResp({ verify_id: "VRF-LOCAL-" + Date.now().toString(36).toUpperCase(), channel: ch, target: tgt, expires_at: utcIso(), delivery_status: "offline_local", delivery_channel: ch, delivery_note: "Canlı sunucu şu an çevrimdışı; WhatsApp/E-posta doğrulama kodu sunucu açıkken iletilir." }, 201);
+}
+if (p === "/api/public/verify-contact/confirm" && method === "POST") {
+return jsonResp({ error: "Doğrulama kodunu onaylamak için canlı sunucu (Cloudflare Tunnel) bağlantısı gereklidir.", offline_mode: true }, 503);
+}
+if (p === "/api/public/register" && method === "POST") {
+const c = body.consents || {};
+if (!(c.kvkk_accepted && c.terms_accepted && c.not_medical_device_accepted)) {
+return jsonResp({ error: "Kayıt için KVKK, Kullanım Sözleşmesi ve Tıbbi Tanı Feragatnamesi onayı zorunludur." }, 400);
+}
+const email = String(body.email || "").trim().toLowerCase();
+if (!email.includes("@")) return jsonResp({ error: "Geçerli bir e-posta adresi zorunludur." }, 400);
+const member = {
+member_id: "UYE-LOCAL-" + hes.slice(-4),
+full_name: String(body.full_name || "").trim(),
+email,
+phone: String(body.phone || "").trim(),
+account_type: body.account_type || "expert",
+org_name: String(body.org_name || "").trim(),
+city: String(body.city || "").trim(),
+billing_type: body.billing_type || "individual",
+tc_vkn: String(body.tc_vkn || "").trim(),
+tax_office: String(body.tax_office || "").trim(),
+billing_address: String(body.billing_address || "").trim(),
+device_hes: String(body.device_hes || hes).toUpperCase(),
+status: "trial",
+email_verified: false,
+phone_verified: false,
+consents: Object.assign({}, c, { accepted_utc: utcIso() }),
+};
+saveJson("sud_static_member_v1", member);
+return jsonResp({ status: "registered", mode: "offline_local", member }, 201);
+}
+if (p === "/api/public/member/update" && method === "POST") {
+const cur = loadJson("sud_static_member_v1", null);
+if (!cur) return jsonResp({ error: "Önce Üye Ol sekmesinden kayıt oluşturun." }, 404);
+const nextM = Object.assign({}, cur, {
+full_name: body.full_name !== undefined ? body.full_name : cur.full_name,
+email: body.email ? String(body.email).trim().toLowerCase() : cur.email,
+phone: body.phone !== undefined ? String(body.phone).trim() : cur.phone,
+account_type: body.account_type || cur.account_type,
+org_name: body.org_name !== undefined ? body.org_name : cur.org_name,
+city: body.city !== undefined ? body.city : cur.city,
+billing_type: body.billing_type || cur.billing_type,
+tc_vkn: body.tc_vkn !== undefined ? body.tc_vkn : cur.tc_vkn,
+tax_office: body.tax_office !== undefined ? body.tax_office : cur.tax_office,
+billing_address: body.billing_address !== undefined ? body.billing_address : cur.billing_address,
+consents: body.consents ? Object.assign({}, cur.consents || {}, body.consents, { updated_utc: utcIso() }) : (cur.consents || {}),
+});
+if (body.email && String(body.email).trim().toLowerCase() !== String(cur.email || "").trim().toLowerCase()) nextM.email_verified = false;
+if (body.phone !== undefined && String(body.phone).trim() !== String(cur.phone || "").trim()) nextM.phone_verified = false;
+saveJson("sud_static_member_v1", nextM);
+return jsonResp({ status: "updated", mode: "offline_local", member: nextM }, 200);
+}
+if (p === "/api/public/login-verify" && method === "POST") {
+return jsonResp({ error: "OTP ile giriş yapmak için canlı sunucu bağlantısı gereklidir.", offline_mode: true }, 503);
+}
+if (p === "/api/public/recognize" && method === "POST") {
+const m = loadJson("sud_static_member_v1", null);
+return jsonResp({ recognized: Boolean(m), mode: "offline_local", app_mode: "commercial", device_hes: hes, license_status: "trial_full", account_type: m ? m.account_type : "expert", days_left: 30, member: m }, 200);
+}
 return jsonResp({ ok: true, mode: "static_pwa", device_hes: hes });
 };
 const OrigWS = global.WebSocket;
