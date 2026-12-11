@@ -1541,3 +1541,116 @@ html[data-motion="reduced"] *::after {
   accent-color: var(--nx-accent);
   cursor: pointer;
 }
+
+/* ============================================================================
+   SİTE GENELİ VİTRİN / HOLOGRAM KART MODU (html[data-nx-vitrin-mod="1"])
+   - Örnek HTML'deki 8 sabit kart rengi (renk değişmez, sadece 375 SVG desen değişir)
+   ============================================================================ */
+html[data-nx-vitrin-mod="1"] .nx-ico-tile,
+html[data-nx-vitrin-mod="1"] .nx-proj-card,
+html[data-nx-vitrin-mod="1"] .nx-a5-row {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  transform-style: preserve-3d;
+  transition: transform 0.22s ease-out, box-shadow 0.22s ease-out;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 6px 16px rgba(15, 23, 42, 0.16);
+}
+
+html[data-nx-vitrin-mod="1"] .nx-ico-tile {
+  padding: 10px 8px;
+}
+
+html[data-nx-vitrin-mod="1"] .nx-ico-tile::before,
+html[data-nx-vitrin-mod="1"] .nx-proj-card::before,
+html[data-nx-vitrin-mod="1"] .nx-a5-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--c-svg-url);
+  background-repeat: repeat;
+  background-size: var(--c-svg-size, 26px) var(--c-svg-size, 26px);
+  opacity: 0.24;
+  mix-blend-mode: overlay;
+  filter: invert(1);
+  transition: opacity 0.4s ease;
+}
+
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"]::before {
+  filter: none;
+  opacity: 0.18;
+}
+
+html[data-nx-vitrin-mod="1"] .nx-ico-tile::after,
+html[data-nx-vitrin-mod="1"] .nx-proj-card::after,
+html[data-nx-vitrin-mod="1"] .nx-a5-row::after {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(360px circle at var(--h-mouse-x, 50%) var(--h-mouse-y, 50%),
+    hsl(290, 100%, 85%) 0%,
+    hsl(240, 100%, 80%) 20%,
+    hsl(180, 100%, 75%) 40%,
+    hsl(120, 100%, 75%) 60%,
+    hsl(60, 100%, 75%) 80%,
+    hsl(0, 100%, 75%) 100%,
+    transparent 120%);
+  filter: hue-rotate(var(--h-hue-rotate, 0deg));
+  mix-blend-mode: color-dodge;
+  opacity: 0.34;
+  transition: opacity 0.2s ease;
+}
+
+html[data-nx-vitrin-mod="1"] .nx-ico-tile:hover::after,
+html[data-nx-vitrin-mod="1"] .nx-proj-card:hover::after,
+html[data-nx-vitrin-mod="1"] .nx-a5-row:hover::after {
+  opacity: 0.56;
+}
+
+html[data-nx-vitrin-mod="1"] .nx-ico-tile > *,
+html[data-nx-vitrin-mod="1"] .nx-proj-card > *,
+html[data-nx-vitrin-mod="1"] .nx-a5-row > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Sabit 8 UC_EA Örnek HTML Kart Rengi (Asla Değişmez) */
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] { background: #c0c0c0 !important; color: #222222 !important; border-color: #9ca3af !important; }
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="1"] { background: #3730a3 !important; color: #ffffff !important; }
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="2"] { background: #7e22ce !important; color: #ffffff !important; }
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="3"] { background: #ea580c !important; color: #ffffff !important; }
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="4"] { background: #0e7490 !important; color: #ffffff !important; }
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="5"] { background: #374151 !important; color: #ffffff !important; }
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="6"] { background: #15803d !important; color: #ffffff !important; }
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="7"] { background: #34495e !important; color: #ffffff !important; }
+
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk] span,
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk] .nx-proj-card-baslik,
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk] .nx-proj-card-alt,
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk] .nx-a5-row-title,
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk] .nx-a5-row-sub,
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk] .nx-a5-badge {
+  color: inherit !important;
+  opacity: 0.96;
+}
+
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk] .nx-ico-box,
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk] .nx-proj-card-ico,
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk] .nx-a5-dev-ico,
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk] .nx-a5-ico {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: inherit !important;
+}
+
+html[data-nx-vitrin-mod="1"] [data-nx-vrenk="0"] .nx-ico-box {
+  background: rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 0, 0, 0.18);
+  color: #222222 !important;
+}
+

@@ -181,9 +181,16 @@
 
       var rolCiz = icoGrupBagla("grpGorRol", "lblGorRol", rol, function (nv) {
         rol = nv;
+        var norm = nv === "klinisyen" ? "odyolog" : nv;
         try {
           localStorage.setItem("sudeloji_ui_role_mode", nv);
-          localStorage.setItem("nx_maestro_rol", nv === "klinisyen" ? "odyolog" : nv);
+          localStorage.setItem("nx_maestro_rol", norm);
+          localStorage.setItem("nx_ai_rol", norm);
+          if (window.NexTRUslupMotoru && typeof window.NexTRUslupMotoru.ayarYaz === "function") {
+            window.NexTRUslupMotoru.ayarYaz({ rol: norm });
+          } else {
+            window.dispatchEvent(new CustomEvent("nx-uslup-degisti", { detail: { rol: norm } }));
+          }
         } catch (_) {}
         durum("Kullanıcı rol modu güncellendi: " + nv);
       });

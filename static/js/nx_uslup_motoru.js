@@ -108,7 +108,8 @@
           if (pk.saglayiciSes !== undefined) k.saglayiciSes = String(pk.saglayiciSes || "").trim();
         }
       }
-      var r = cerezOku(ROL_LS) || global.localStorage.getItem(ROL_LS) || "";
+      var r = cerezOku(ROL_LS) || global.localStorage.getItem(ROL_LS) || global.localStorage.getItem("nx_maestro_rol") || global.localStorage.getItem("sudeloji_ui_role_mode") || "";
+      if (r === "klinisyen") r = "odyolog";
       if (r && ROL_ADLARI[r]) rol = r;
     } catch (_) {}
     return {
@@ -152,12 +153,19 @@
       var kisaU = esleme[u.satireMode] || "rehber";
       global.localStorage.setItem("nx_ai_uslup", kisaU);
       cerezYaz("nx_ai_uslup", kisaU);
-      if (p.rol && ROL_ADLARI[p.rol]) {
-        global.localStorage.setItem(ROL_LS, p.rol);
-        cerezYaz(ROL_LS, p.rol);
+      var hedefRol = p.rol === "klinisyen" ? "odyolog" : p.rol;
+      if (hedefRol && ROL_ADLARI[hedefRol]) {
+        global.localStorage.setItem(ROL_LS, hedefRol);
+        global.localStorage.setItem("nx_maestro_rol", hedefRol);
+        global.localStorage.setItem("sudeloji_ui_role_mode", hedefRol === "odyolog" ? "klinisyen" : hedefRol);
+        cerezYaz(ROL_LS, hedefRol);
       }
     } catch (_) {}
-    return ayarOku();
+    var guncel = ayarOku();
+    try {
+      global.dispatchEvent(new CustomEvent("nx-uslup-degisti", { detail: guncel }));
+    } catch (_) {}
+    return guncel;
   }
 
   function adayJsonYollari() {

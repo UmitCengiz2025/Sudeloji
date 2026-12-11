@@ -178,51 +178,31 @@
       background: linear-gradient(135deg, #4b5563 0%, #374151 45%, #1f2937 100%);
     }
 
-    /* Metalik Anodyze Grup Yüzeyleri */
-    .nx-vitrin-metal .vh-card-3d[data-grup="saf-ses-konusma"] {
-      background:
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px),
-        linear-gradient(135deg, #4f6d9a 0%, #2f466b 46%, #1d2d47 100%);
-    }
-    .nx-vitrin-metal .vh-card-3d[data-grup="orta-kulak-imitans"] {
-      background:
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px),
-        linear-gradient(135deg, #3c7b78 0%, #225452 46%, #143635 100%);
-    }
-    .nx-vitrin-metal .vh-card-3d[data-grup="elektrofizyoloji"] {
-      background:
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px),
-        linear-gradient(135deg, #5d5696 0%, #3b356e 46%, #231f47 100%);
-    }
-    .nx-vitrin-metal .vh-card-3d[data-grup="vestibuler-denge"] {
-      background:
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px),
-        linear-gradient(135deg, #8b6a46 0%, #5c4328 46%, #392817 100%);
-    }
-    .nx-vitrin-metal .vh-card-3d[data-grup="isitme-cihazi-tinnitus"] {
-      background:
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px),
-        linear-gradient(135deg, #417762 0%, #265140 46%, #163328 100%);
-    }
-    .nx-vitrin-metal .vh-card-3d[data-grup="merkezi-akustik"] {
-      background:
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px),
-        linear-gradient(135deg, #646b75 0%, #414750 46%, #252a31 100%);
-    }
+    /* Örnek HTML (UC_EA) Sabit Kart Renk Paleti (Asla Değişmez — Yalnızca 375 SVG Desen Değişir) */
+    .vh-card-3d[data-vh-renk="0"] { background: #c0c0c0; color: #222222; border-color: #9ca3af; }
+    .vh-card-3d[data-vh-renk="1"] { background: #3730a3; color: #ffffff; }
+    .vh-card-3d[data-vh-renk="2"] { background: #7e22ce; color: #ffffff; }
+    .vh-card-3d[data-vh-renk="3"] { background: #ea580c; color: #ffffff; }
+    .vh-card-3d[data-vh-renk="4"] { background: #0e7490; color: #ffffff; }
+    .vh-card-3d[data-vh-renk="5"] { background: #374151; color: #ffffff; }
+    .vh-card-3d[data-vh-renk="6"] { background: #15803d; color: #ffffff; }
+    .vh-card-3d[data-vh-renk="7"] { background: #34495e; color: #ffffff; }
 
-    /* Sade 0xCF Yüzey Seçeneği (Metalik Tiki Kapalıysa) */
-    body:not(.nx-vitrin-metal) .vh-card-3d {
-      background: var(--nx-surface);
-      color: var(--nx-text);
-      border: 1px solid var(--nx-border);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.10);
+    /* Metalik Nesnel Yüzey Efekti (Sabit Kart Rengi Üzerine Fırçalanmış Metalik Doku) */
+    .nx-vitrin-metal .vh-card-3d {
+      background-image:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px),
+        linear-gradient(135deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.02) 48%, rgba(0,0,0,0.22) 100%);
     }
-    body:not(.nx-vitrin-metal) .vh-title { color: var(--nx-text); text-shadow: none; }
-    body:not(.nx-vitrin-metal) .vh-desc { color: var(--nx-muted); }
-    body:not(.nx-vitrin-metal) .vh-ico-box {
-      background: var(--nx-surface-alt, rgba(128,128,128,0.06));
-      color: var(--nx-accent);
-      border-color: var(--nx-border);
+    .vh-card-3d[data-vh-renk="0"] .vh-title,
+    .vh-card-3d[data-vh-renk="0"] .vh-desc { color: #222222; text-shadow: none; }
+    .vh-card-3d[data-vh-renk="0"] .vh-ico-box { background: rgba(0, 0, 0, 0.08); border-color: rgba(0, 0, 0, 0.2); color: #222222; }
+    .vh-card-3d[data-vh-renk="0"] .vh-strip .band-text { color: #222222; text-shadow: none; }
+
+    /* Sade 0xCF Yüzey Seçeneği (Metalik Tiki Kapalıysa Sabit Düz Örnek HTML Rengi Kalır) */
+    body:not(.nx-vitrin-metal) .vh-card-3d {
+      background-image: none;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
     }
 
     .vh-card-wrap:hover .vh-card-3d {
@@ -232,7 +212,7 @@
         0 0 14px rgba(120, 140, 170, 0.45);
     }
 
-    /* 3 Kat Küçük Tekrarsız SVG Doku Döşeme Katmanı (::before) */
+    /* 3 Kat Küçük Tekrarsız SVG Doku Döşeme Katmanı (Kart Rengi Sabit Kalır, Desen Değişir) */
     .vh-card-3d::before {
       content: '';
       position: absolute;
@@ -244,12 +224,12 @@
       background-size: var(--c-svg-size) var(--c-svg-size);
       opacity: var(--c-svg-opacity);
       mix-blend-mode: overlay;
-      filter: hue-rotate(var(--c-hue-rotate)) brightness(1.35) saturate(1.2) invert(1);
+      filter: brightness(1.3) invert(1);
       transition: opacity 0.45s ease;
     }
-    body:not(.nx-vitrin-metal) .vh-card-3d::before {
-      filter: hue-rotate(var(--c-hue-rotate)) brightness(1.1) saturate(1.1);
-      opacity: 0.16;
+    .vh-card-3d[data-vh-renk="0"]::before {
+      filter: brightness(1.1);
+      opacity: 0.2;
     }
     .vh-card-3d.is-swapping-pattern::before { opacity: 0.05; }
 
@@ -799,8 +779,9 @@
         var dokuUrl = 'url("/static/img/vitrin_ikonlar/' + encodeURIComponent(dosya) + '")';
         var idMetin = "id: sud-dev-" + (c.idx < 10 ? "0" + c.idx : String(c.idx)) + " | " + c.slug;
 
+        var sabitRenkIdx = String((c.idx - 1) % 8);
         wrap.innerHTML =
-          '<article class="vh-card-3d" data-grup="' + c.grup + '" data-svg-pattern="' + dosya + '">' +
+          '<article class="vh-card-3d" data-grup="' + c.grup + '" data-vh-renk="' + sabitRenkIdx + '" data-svg-pattern="' + dosya + '">' +
             '<div class="vh-strip vh-strip-top" draggable="true" title="Taşımak için üst şeritten tutup sürükleyin" aria-label="Sıralamak için sürükleyin">' +
               '<span class="band-text">⋮⋮ ' + c.grupAd + '</span>' +
             '</div>' +
@@ -997,7 +978,6 @@
           card.style.setProperty("--h-mouse-x", state.rx.toFixed(2) + "%");
           card.style.setProperty("--h-mouse-y", state.ry.toFixed(2) + "%");
           card.style.setProperty("--h-hue-rotate", hueRotateValue);
-          card.style.setProperty("--c-hue-rotate", hueRotateValue);
         });
       }
       requestAnimationFrame(animateEffects);
