@@ -33,8 +33,10 @@
     .nx-uye-pane.is-active{display:block;}
     .nx-a5-btn-compact{height:34px;padding:0 10px;font-size:12.5px;white-space:nowrap;}
   </style>
+  <script src="/config.js?v=20261210v32"></script>
   <script src="/static/js/core/sud_static_api_shim.js?v=20261210v30"></script>
   <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
+  <script src="/static/js/role_gate_ui.js?v=20261211v1"></script>
   <script src="/static/js/nx_tactile_cihaz.js?v=20261210v35"></script>
   <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
   <script src="/static/js/nx_ust_bar.js?v=20261210v37" defer></script>
@@ -214,9 +216,43 @@
         </div>
 
         <div class="nx-a5-actions" style="margin-bottom:8px;">
-          <button type="button" class="nx-a5-btn" id="btnCihazHesTani">Bu Cihazı HES Koduyla Tanı</button>
+          <button type="button" class="nx-a5-btn" id="btnCihazHesTani">Bu Cihazı HES Koduyla Tanı (Tek Cihaz)</button>
           <a href="/index.html" class="nx-a5-btn" style="text-decoration:none;">Üyeliksiz Devam Et</a>
         </div>
+
+        <!-- PC / TABLET KAREKOD -> MOBİLDEN LOGIN SİNYALİ (QR_LOGIN_BRIDGE) -->
+        <div class="nx-ac-ctrl-kutu" id="qrLoginKutu">
+          <div class="nx-ac-ctrl-ust">
+            <span>PC / Tablet Karekod ile Şifresiz Giriş (60 sn)</span>
+            <strong id="qrDurumLbl">Hazır</strong>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+            <div id="qrSvgHost" style="min-width:130px;min-height:130px;border:1px solid var(--nx-border);border-radius:8px;padding:6px;background:#ffffff;display:flex;align-items:center;justify-content:center;font-size:11.5px;color:#555;">
+              Karekod üretilmedi
+            </div>
+            <div style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px;">
+              <div class="nx-a5-actions" style="margin:0;">
+                <button type="button" class="nx-a5-btn nx-a5-btn-compact nx-a5-btn-primary" id="btnQrUret">Karekod Üret (60 sn)</button>
+              </div>
+              <div style="font-size:11.5px;color:var(--nx-muted);">
+                Kodu telefondan okutun veya eşleşmiş mobil HES cihazınızdan onaylayın:
+              </div>
+              <div class="nx-uye-otp-row" style="grid-template-columns:1fr auto;">
+                <input type="text" id="qrApproveInput" class="nx-a5-input" placeholder="QR-XXXXXXXXXX onay kodu">
+                <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnQrMobilOnayla">Mobilden Onayla</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACİL DURUM KURTARMA GİRİŞİ (Şifre / PIN En Altta Gizli) -->
+        <details class="nx-ac-ctrl-kutu" style="margin-bottom:8px;">
+          <summary style="cursor:pointer;font-size:12px;color:var(--nx-muted);font-weight:500;">Acil Durum Kurtarma Girişi (Admin PIN)</summary>
+          <div class="nx-uye-otp-row" style="margin-top:8px;grid-template-columns:1fr auto;">
+            <input type="password" id="acilAdminPin" class="nx-a5-input" placeholder="Yönetici PIN kodu" autocomplete="off">
+            <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnAcilAdminGiris">Yönetici Girişi</button>
+          </div>
+        </details>
       </div>
 
       <!-- SEKME 3: BİLGİLERİM (DÜZENLE & GÜNCELLE) -->
@@ -293,6 +329,8 @@
 
         <div class="nx-a5-actions" style="margin-bottom:8px;">
           <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnProfGuncelle">Bilgileri Güncelle</button>
+          <a href="/akademi/kota/index.html" class="nx-a5-btn" data-quota-only="1" style="text-decoration:none;">Kota &amp; Üye Yönetimi</a>
+          <a href="/admin" class="nx-a5-btn" data-admin-only="1" style="text-decoration:none;">Admin Konsolu</a>
           <button type="button" class="nx-a5-btn" id="btnUyeCikis">Üye Oturumunu Kapat</button>
         </div>
       </div>
@@ -355,13 +393,29 @@
         }
       }
 
+      function apiTaban() {
+        var b = window.SUDELOJI_API_BASE || window.NexTR_API_BASE || "";
+        if (!b && window.location && (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") && window.location.port === "5055") {
+          b = window.location.origin;
+        }
+        return String(b || "https://odyoloji-api.nextr.tr").replace(/\/+$/, "");
+      }
+
       async function api(url, method, body) {
-        var opts = { method: method || "GET", headers: {} };
+        var hdrs = window.NexTRRoleGate ? window.NexTRRoleGate.oturumBasliklari({}) : {};
+        var opts = { method: method || "GET", credentials: "include", headers: hdrs };
         if (body !== undefined) {
           opts.headers["Content-Type"] = "application/json";
           opts.body = JSON.stringify(body);
         }
-        var r = await fetch(url, opts);
+        var hedefUrl = String(url || "");
+        if (hedefUrl.charAt(0) === "/") hedefUrl = apiTaban() + hedefUrl;
+        var r;
+        try {
+          r = await fetch(hedefUrl, opts);
+        } catch (_) {
+          r = await fetch(url, opts);
+        }
         var data = {};
         try { data = await r.json(); } catch (_) {}
         if (!r.ok) {
@@ -586,7 +640,11 @@
             phone_verified: otpDurum.regPhone.verified,
             consents: consents
           });
+          if (res.session_token) {
+            try { localStorage.setItem("sud_auth_session_token", res.session_token); } catch (_) {}
+          }
           uyeyiFormaBas(res.member);
+          if (window.NexTRRoleGate) window.NexTRRoleGate.yenile();
           sekmeAc("profil");
           goster("Üyelik kaydı tamamlandı (" + (res.member.member_id || "Yerel") + ")." + (res.mode === "offline_local" ? " (Çevrimdışı yerel taslak)" : ""));
         } catch (err) {
@@ -594,8 +652,26 @@
         }
       });
 
-      document.getElementById("btnLoginSend").addEventListener("click", function () {
-        otpIste(LOGIN_KANAL, "loginTarget", "loginOtpDurum", "login");
+      document.getElementById("btnLoginSend").addEventListener("click", async function () {
+        tik();
+        var tgt = String(document.getElementById("loginTarget").value || "").trim();
+        if (!tgt) { goster("Lütfen kullanıcı adı, e-posta veya WhatsApp numaranızı girin."); return; }
+        var stEl = document.getElementById("loginOtpDurum");
+        stEl.textContent = "Gönderiliyor...";
+        try {
+          var res = await api("/api/auth/passwordless/request-otp", "POST", { channel: LOGIN_KANAL, identifier: tgt, target: tgt });
+          otpDurum.login = {
+            id: res.verify_id || "",
+            verified: false,
+            target: res.resolved_target || res.target || tgt,
+            channel: res.resolved_channel || LOGIN_KANAL
+          };
+          stEl.textContent = res.delivery_status === "sent" ? "Kod Gönderildi" : (res.demo_code ? ("Test Kodu: " + res.demo_code) : "Kod Hazır");
+          goster(res.delivery_note || "Tek kullanımlık giriş kodu hazırlandı.");
+        } catch (err) {
+          stEl.textContent = "Hata";
+          goster(err.message);
+        }
       });
 
       document.getElementById("btnLoginConfirm").addEventListener("click", async function () {
@@ -604,16 +680,22 @@
         var kod = String(document.getElementById("loginCode").value || "").trim();
         if (!otpDurum.login.id || !kod) { goster("Önce giriş kodu isteyip 6 haneli kodu girin."); return; }
         try {
-          var res = await api("/api/public/login-verify", "POST", {
-            channel: LOGIN_KANAL,
-            target: tgt,
+          var res = await api("/api/auth/passwordless/verify", "POST", {
+            channel: otpDurum.login.channel || LOGIN_KANAL,
+            target: otpDurum.login.target || tgt,
             verify_id: otpDurum.login.id,
             code: kod,
-            device_hes: cihazHes
+            device_hes: cihazHes,
+            device_label: navigator.platform || "Web Tarayıcı"
           });
+          if (res.session_token) {
+            try { localStorage.setItem("sud_auth_session_token", res.session_token); } catch (_) {}
+          }
           uyeyiFormaBas(res.member);
+          if (window.NexTRRoleGate) window.NexTRRoleGate.yenile();
           sekmeAc("profil");
-          goster("Giriş başarılı. Hoş geldiniz, " + (res.member.full_name || res.member.email) + ".");
+          var devirNot = (res.switched_from && res.switched_from.length) ? " (Önceki cihaz HES oturumu kapatıldı)" : "";
+          goster("Giriş başarılı (" + (res.role || "uye") + "). Hoş geldiniz, " + (res.member.full_name || res.member.email) + "." + devirNot);
         } catch (err) {
           goster(err.message);
         }
@@ -622,14 +704,105 @@
       document.getElementById("btnCihazHesTani").addEventListener("click", async function () {
         tik();
         try {
-          var res = await api("/api/public/recognize", "POST", { device_hes: cihazHes });
-          if (res.recognized && res.member) {
+          var res = await api("/api/auth/hes-login", "POST", { device_hes: cihazHes, device_label: navigator.platform || "Web Tarayıcı" });
+          if (res.ok && res.member) {
+            if (res.session_token) {
+              try { localStorage.setItem("sud_auth_session_token", res.session_token); } catch (_) {}
+            }
             uyeyiFormaBas(res.member);
+            if (window.NexTRRoleGate) window.NexTRRoleGate.yenile();
             sekmeAc("profil");
-            goster("Cihaz HES kodu ile üye tanındı: " + (res.member.full_name || res.member.member_id));
+            goster("Tek cihaz HES ile oturum açıldı: " + (res.member.full_name || res.member.member_id));
+            return;
+          }
+        } catch (_) {}
+        try {
+          var rec = await api("/api/public/recognize", "POST", { device_hes: cihazHes });
+          if (rec.recognized && rec.member) {
+            uyeyiFormaBas(rec.member);
+            sekmeAc("profil");
+            goster("Cihaz HES kodu ile üye tanındı: " + (rec.member.full_name || rec.member.member_id));
           } else {
             goster("Bu cihaz HES koduna bağlı aktif üyelik bulunamadı; Üye Ol veya Giriş Yap sekmesini kullanın.");
           }
+        } catch (err) {
+          goster(err.message);
+        }
+      });
+
+      var qrPollTimer = 0;
+      function qrPollDurdur() {
+        if (qrPollTimer) { clearInterval(qrPollTimer); qrPollTimer = 0; }
+      }
+      document.getElementById("btnQrUret").addEventListener("click", async function () {
+        tik();
+        qrPollDurdur();
+        var lbl = document.getElementById("qrDurumLbl");
+        var host = document.getElementById("qrSvgHost");
+        lbl.textContent = "Üretiliyor...";
+        try {
+          var res = await api("/api/auth/qr-challenge", "POST", {
+            device_hes: cihazHes,
+            device_label: navigator.platform || "PC / Tablet",
+            base_url: window.location.origin
+          });
+          if (res.qr_svg) host.innerHTML = res.qr_svg;
+          document.getElementById("qrApproveInput").value = res.challenge_id || "";
+          lbl.textContent = "Bekliyor (" + (res.expires_in || 60) + " sn)";
+          qrPollTimer = setInterval(async function () {
+            try {
+              var st = await api("/api/auth/qr-status/" + encodeURIComponent(res.challenge_id), "GET");
+              if (st.status === "approved" && st.session_token) {
+                qrPollDurdur();
+                lbl.textContent = "Onaylandı";
+                try { localStorage.setItem("sud_auth_session_token", st.session_token); } catch (_) {}
+                if (window.NexTRRoleGate) await window.NexTRRoleGate.yenile();
+                var rec = await api("/api/public/recognize", "POST", { member_id: st.member_id || "" }).catch(function () { return {}; });
+                if (rec && rec.member) uyeyiFormaBas(rec.member);
+                sekmeAc("profil");
+                goster("Mobil QR onayı alındı ve tek cihaz HES oturumu açıldı.");
+              } else if (st.status === "expired" || st.status === "consumed") {
+                qrPollDurdur();
+                lbl.textContent = "Süre doldu";
+              }
+            } catch (_) {}
+          }, 2000);
+        } catch (err) {
+          lbl.textContent = "Hata";
+          goster(err.message);
+        }
+      });
+
+      document.getElementById("btnQrMobilOnayla").addEventListener("click", async function () {
+        tik();
+        var cid = String(document.getElementById("qrApproveInput").value || "").trim().toUpperCase();
+        if (!cid) { goster("Onaylanacak QR kodunu girin."); return; }
+        try {
+          var res = await api("/api/auth/qr-approve", "POST", {
+            challenge_id: cid,
+            mobile_hes: cihazHes
+          });
+          document.getElementById("qrDurumLbl").textContent = "Mobil Onay Gönderildi";
+          goster("QR oturum onayı PC/Tablet ekranına iletildi (" + (res.challenge_id || cid) + ").");
+        } catch (err) {
+          goster(err.message);
+        }
+      });
+
+      document.getElementById("btnAcilAdminGiris").addEventListener("click", async function () {
+        tik();
+        var pin = String(document.getElementById("acilAdminPin").value || "").trim();
+        if (!pin) { goster("Yönetici PIN girin."); return; }
+        try {
+          var res = await api("/api/auth/admin-login", "POST", { pin: pin, device_hes: cihazHes });
+          if (res.session_token) {
+            try {
+              localStorage.setItem("sud_auth_session_token", res.session_token);
+              sessionStorage.setItem("sudeloji_admin_pin", pin);
+            } catch (_) {}
+          }
+          if (window.NexTRRoleGate) await window.NexTRRoleGate.yenile();
+          goster("Yönetici (admin) oturumu açıldı.");
         } catch (err) {
           goster(err.message);
         }
@@ -686,10 +859,13 @@
         }
       });
 
-      document.getElementById("btnUyeCikis").addEventListener("click", function () {
+      document.getElementById("btnUyeCikis").addEventListener("click", async function () {
         tik();
+        if (window.NexTRRoleGate && typeof window.NexTRRoleGate.cikisYap === "function") {
+          await window.NexTRRoleGate.cikisYap();
+        }
         uyeyiFormaBas(null);
-        sekmeAc("kayit");
+        sekmeAc("giris");
         goster("Üye oturumu kapatıldı. Üyeliksiz deneme modunda devam edebilirsiniz.");
       });
 
@@ -733,6 +909,15 @@
           uyeyiFormaBas(kayitli);
           sekmeAc("profil");
         }
+        try {
+          var params = new URLSearchParams(window.location.search || "");
+          var qrAp = params.get("qr_approve");
+          if (qrAp) {
+            sekmeAc("giris");
+            var qi = document.getElementById("qrApproveInput");
+            if (qi) qi.value = qrAp.toUpperCase();
+          }
+        } catch (_) {}
       }
 
       baslat();

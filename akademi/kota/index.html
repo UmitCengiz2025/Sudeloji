@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
+  <title>Kota, Hiyerarşi &amp; Üye Yönetimi · Sudeloji</title>
+  <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261210v37">
+  <style>
+    .nx-a5-wrap{padding:10px 14px 18px;}
+    .nx-a5-bar{margin-bottom:8px;padding:4px 0 8px;}
+    .nx-a5-sec{padding:12px 14px;}
+    .nx-kota-ozet{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px;}
+    .nx-kota-kutu{border:1px solid var(--nx-border);background:var(--nx-surface-alt);border-radius:8px;padding:8px 10px;}
+    .nx-kota-l{font-size:11.5px;color:var(--nx-muted);}
+    .nx-kota-v{font-size:18px;font-weight:600;color:var(--nx-text);margin-top:2px;}
+    .nx-kota-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-bottom:10px;}
+  </style>
+  <script src="/config.js?v=20261210v32"></script>
+  <script src="/static/js/core/sud_static_api_shim.js?v=20261210v32"></script>
+  <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
+  <script src="/static/js/role_gate_ui.js?v=20261211v1"></script>
+  <script src="/static/js/nx_tactile_cihaz.js?v=20261210v35" defer></script>
+  <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261210v37" defer></script>
+</head>
+<body>
+  <main class="nx-a5-wrap">
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Sudeloji Logo">
+        <div class="nx-a5-title-group">
+          <span class="nx-a5-brand">Lisans Kotası &amp; İkon Hiyerarşisi</span>
+          <span class="nx-a5-subtitle">Akademisyen ve Klinik Yöneticisi üye, kota ve HES cihaz izleme konsolu</span>
+        </div>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+        <a class="nx-a5-nav-link" href="/akademi/index.html" data-nx-geri="1">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          <span>Geri</span>
+        </a>
+      </nav>
+    </header>
+
+    <section class="nx-a5-sec" id="kotaYetkisizUyari" hidden>
+      <div class="nx-a5-sec-head"><h1>Yetki Gerekli (403)</h1></div>
+      <p style="font-size:13px;color:var(--nx-muted);margin:0 0 10px;">
+        Bu ekran yalnızca <strong>Admin</strong>, <strong>Akademi Yöneticisi</strong>, <strong>Klinik Yöneticisi</strong> veya <strong>Akademisyen</strong> rollerine açıktır.
+      </p>
+      <a href="/uyelik/index.html" class="nx-a5-btn nx-a5-btn-primary" style="text-decoration:none;">Üyelik / Şifresiz HES Girişi</a>
+    </section>
+
+    <section class="nx-a5-sec" id="kotaAnaPanel" data-allowed-roles="admin,akademi_yoneticisi,klinik_yoneticisi,akademisyen" aria-labelledby="kota-h1">
+      <div class="nx-a5-sec-head">
+        <h1 id="kota-h1">Kota &amp; Bağlı Üye Yönetimi</h1>
+        <span class="nx-a5-badge" id="kotaRolRozet">Yönetici</span>
+      </div>
+
+      <div class="nx-kota-ozet">
+        <div class="nx-kota-kutu"><div class="nx-kota-l">Toplam Lisans Kotası</div><div class="nx-kota-v" id="kToplam">0</div></div>
+        <div class="nx-kota-kutu"><div class="nx-kota-l">Kullanılan Koltuk</div><div class="nx-kota-v" id="kKullanilan">0</div></div>
+        <div class="nx-kota-kutu"><div class="nx-kota-l">Kalan Kota</div><div class="nx-kota-v" id="kKalan">0</div></div>
+      </div>
+
+      <div class="nx-ac-ctrl-kutu">
+        <div class="nx-ac-ctrl-ust"><span>Yeni Alt Üye Rolü</span><strong id="lblAltRol">Öğrenci</strong></div>
+        <div class="nx-opt-ico-grid" id="grpAltRol" role="group" aria-label="Alt Üye Rolü">
+          <button type="button" class="nx-opt-ico-btn is-active" data-val="ogrenci" data-label="Öğrenci" aria-pressed="true">
+            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+            <span>Öğrenci</span>
+          </button>
+          <button type="button" class="nx-opt-ico-btn" data-val="klinisyen" data-label="Klinisyen" aria-pressed="false">
+            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
+            <span>Klinisyen</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="nx-kota-form">
+        <input type="text" id="mAd" class="nx-a5-input" placeholder="Ad Soyad *">
+        <input type="email" id="mMail" class="nx-a5-input" placeholder="E-posta">
+        <input type="tel" id="mTel" class="nx-a5-input" placeholder="WhatsApp / Tel">
+        <input type="text" id="mHes" class="nx-a5-input" placeholder="Cihaz HES (opsiyonel)">
+      </div>
+      <div class="nx-a5-actions" style="margin-bottom:10px;">
+        <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnKotaUyeEkle">Kota Dahilinde Üye Oluştur</button>
+        <span id="kotaMesaj" style="font-size:12px;color:var(--nx-muted);"></span>
+      </div>
+
+      <div class="nx-ac-ctrl-kutu">
+        <div class="nx-ac-ctrl-ust"><span>İkon Tabanlı Kurum, Akademi &amp; Üye Dizini</span><strong id="lblDizinKat">Akademiler</strong></div>
+        <div class="nx-opt-ico-grid" id="grpDizinKat" role="tablist" aria-label="İkon Dizini Kategorileri">
+          <button type="button" class="nx-opt-ico-btn is-active" data-kat="akademiler" data-label="Akademiler" aria-selected="true">
+            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/></svg></span>
+            <span>Akademiler</span>
+          </button>
+          <button type="button" class="nx-opt-ico-btn" data-kat="klinikler" data-label="Klinikler" aria-selected="false">
+            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 8v8"/><path d="M8 12h8"/></svg></span>
+            <span>Klinikler</span>
+          </button>
+          <button type="button" class="nx-opt-ico-btn" data-kat="akademisyenler" data-label="Akademisyenler" aria-selected="false">
+            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M18 8l2 2 4-4"/></svg></span>
+            <span>Akademisyenler</span>
+          </button>
+          <button type="button" class="nx-opt-ico-btn" data-kat="kullanicilar" data-label="Kullanıcılar" aria-selected="false">
+            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <span>Kullanıcılar</span>
+          </button>
+        </div>
+      </div>
+
+      <table class="nx-a5-table">
+        <thead id="dizinHead"></thead>
+        <tbody id="dizinBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var ALT_ROL = "ogrenci";
+      var AKTIF_KAT = "akademiler";
+      var sonDizin = null;
+
+      function apiTaban() {
+        var b = window.SUDELOJI_API_BASE || window.NexTR_API_BASE || "";
+        if (!b && window.location && (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") && window.location.port === "5055") {
+          b = window.location.origin;
+        }
+        return String(b || "https://odyoloji-api.nextr.tr").replace(/\/+$/, "");
+      }
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      function hdrs() {
+        return window.NexTRRoleGate ? window.NexTRRoleGate.oturumBasliklari({ "Content-Type": "application/json" }) : { "Content-Type": "application/json" };
+      }
+
+      function dizinCiz() {
+        var thead = document.getElementById("dizinHead");
+        var tbody = document.getElementById("dizinBody");
+        if (!sonDizin) {
+          thead.innerHTML = "";
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--nx-muted);">Veri bekleniyor...</td></tr>';
+          return;
+        }
+        if (AKTIF_KAT === "akademiler") {
+          thead.innerHTML = "<tr><th>Akademi</th><th>Şehir</th><th>Akademisyen</th><th>Öğrenci</th><th>Kota / Durum</th></tr>";
+          var ak = sonDizin.akademiler || [];
+          tbody.innerHTML = ak.length ? ak.map(function (a) {
+            return "<tr><td><strong>" + esc(a.name) + "</strong></td><td>" + esc(a.city || "—") + "</td><td>" + (a.academics || []).length + "</td><td>" + (a.students || []).length + "</td><td>" + esc(a.seat_quota) + " · " + esc(a.license_status) + "</td></tr>";
+          }).join("") : '<tr><td colspan="5" style="text-align:center;color:var(--nx-muted);">Kayıtlı akademi yok.</td></tr>';
+        } else if (AKTIF_KAT === "klinikler") {
+          thead.innerHTML = "<tr><th>Klinik</th><th>Şehir</th><th>Klinisyen</th><th>Lisanslı HES</th><th>Kota / Durum</th></tr>";
+          var kl = sonDizin.klinikler || [];
+          tbody.innerHTML = kl.length ? kl.map(function (k) {
+            return "<tr><td><strong>" + esc(k.name) + "</strong></td><td>" + esc(k.city || "—") + "</td><td>" + (k.clinicians || []).length + "</td><td>" + esc((k.licensed_devices || []).join(", ") || "—") + "</td><td>" + esc(k.seat_quota) + " · " + esc(k.license_status) + "</td></tr>";
+          }).join("") : '<tr><td colspan="5" style="text-align:center;color:var(--nx-muted);">Kayıtlı klinik yok.</td></tr>';
+        } else if (AKTIF_KAT === "akademisyenler") {
+          thead.innerHTML = "<tr><th>Ad Soyad</th><th>Rol</th><th>Atanan Kota</th><th>Kullanılan / Kalan</th><th>Bağlı Üyeler</th></tr>";
+          var ay = sonDizin.akademisyenler || [];
+          tbody.innerHTML = ay.length ? ay.map(function (m) {
+            return "<tr><td><strong>" + esc(m.full_name) + "</strong></td><td>" + esc(m.role) + "</td><td>" + esc(m.license_quota) + "</td><td>" + esc(m.quota_used) + " / " + esc(m.quota_remaining) + "</td><td>" + esc((m.members || []).map(function (x) { return x.full_name; }).join(", ") || "—") + "</td></tr>";
+          }).join("") : '<tr><td colspan="5" style="text-align:center;color:var(--nx-muted);">Kayıtlı yönetici/akademisyen yok.</td></tr>';
+        } else {
+          thead.innerHTML = "<tr><th>Üye</th><th>Rol</th><th>Aktif HES Cihazı</th><th>Son Giriş</th><th>Lisans</th></tr>";
+          var ku = sonDizin.kullanicilar || [];
+          tbody.innerHTML = ku.length ? ku.map(function (u) {
+            return "<tr><td><strong>" + esc(u.full_name) + "</strong></td><td>" + esc(u.role) + "</td><td>" + esc(u.active_session_hes || u.device_hes || "—") + "</td><td>" + esc(u.last_login_at || "—") + "</td><td>" + esc(u.status) + "</td></tr>";
+          }).join("") : '<tr><td colspan="5" style="text-align:center;color:var(--nx-muted);">Kayıtlı kullanıcı yok.</td></tr>';
+        }
+      }
+
+      async function verileriYukle() {
+        var rQuota = await fetch(apiTaban() + "/api/org/my-quota", { credentials: "include", headers: hdrs() }).catch(function () { return null; });
+        var uyariEl = document.getElementById("kotaYetkisizUyari");
+        var panelEl = document.getElementById("kotaAnaPanel");
+        if (!rQuota || rQuota.status === 401 || rQuota.status === 403) {
+          panelEl.hidden = true;
+          uyariEl.hidden = false;
+          return;
+        }
+        var qd = await rQuota.json().catch(function () { return {}; });
+        if (qd.ok) {
+          panelEl.hidden = false;
+          uyariEl.hidden = true;
+          document.getElementById("kotaRolRozet").textContent = qd.role || "Yönetici";
+          document.getElementById("kToplam").textContent = String(qd.quota_total || 0);
+          document.getElementById("kKullanilan").textContent = String(qd.quota_used || 0);
+          document.getElementById("kKalan").textContent = String(qd.quota_remaining || 0);
+        }
+        var rDir = await fetch(apiTaban() + "/api/admin/hierarchy-directory", { credentials: "include", headers: hdrs() }).catch(function () { return null; });
+        if (rDir && rDir.ok) {
+          sonDizin = await rDir.json().catch(function () { return null; });
+          dizinCiz();
+        }
+      }
+
+      document.getElementById("grpAltRol").addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-val]");
+        if (!b) return;
+        ALT_ROL = b.getAttribute("data-val") || "ogrenci";
+        document.getElementById("lblAltRol").textContent = b.getAttribute("data-label") || ALT_ROL;
+        this.querySelectorAll(".nx-opt-ico-btn").forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle("is-active", on);
+          x.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      });
+
+      document.getElementById("grpDizinKat").addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-kat]");
+        if (!b) return;
+        AKTIF_KAT = b.getAttribute("data-kat") || "akademiler";
+        document.getElementById("lblDizinKat").textContent = b.getAttribute("data-label") || AKTIF_KAT;
+        this.querySelectorAll(".nx-opt-ico-btn").forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle("is-active", on);
+          x.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        dizinCiz();
+      });
+
+      document.getElementById("btnKotaUyeEkle").addEventListener("click", async function () {
+        var msg = document.getElementById("kotaMesaj");
+        msg.textContent = "Kaydediliyor...";
+        try {
+          var r = await fetch(apiTaban() + "/api/org/quota-members", {
+            method: "POST",
+            credentials: "include",
+            headers: hdrs(),
+            body: JSON.stringify({
+              role_code: ALT_ROL,
+              full_name: document.getElementById("mAd").value.trim(),
+              email: document.getElementById("mMail").value.trim(),
+              phone: document.getElementById("mTel").value.trim(),
+              device_hes: document.getElementById("mHes").value.trim().toUpperCase()
+            })
+          });
+          var d = await r.json().catch(function () { return {}; });
+          if (!r.ok || !d.ok) {
+            msg.textContent = d.error || ("Hata: " + r.status);
+            return;
+          }
+          msg.textContent = "Üye eklendi: " + (d.member.full_name || d.member.member_id);
+          ["mAd", "mMail", "mTel", "mHes"].forEach(function (id) { document.getElementById(id).value = ""; });
+          await verileriYukle();
+        } catch (_) {
+          msg.textContent = "Sunucuya bağlanılamadı.";
+        }
+      });
+
+      window.addEventListener("nx-role-guncellendi", verileriYukle);
+      document.addEventListener("DOMContentLoaded", verileriYukle);
+    })();
+  </script>
+</body>
+</html>
