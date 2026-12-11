@@ -10,16 +10,16 @@
   <title>VNG Videonistagmografi · Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261211v40">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v42">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css">
-  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261210v37">
+  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261212v42">
   <style>.nx-a5-wrap{padding:8px 14px 12px;} .nx-a5-bar{margin-bottom:6px;padding:4px 0 6px;} .nx-konusan-cizgi-bar{margin-bottom:6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:6px;} .nx-a5-footer{margin-top:6px;padding-top:6px;} .nx-lcd{padding:8px 12px;margin-bottom:8px;} .nx-tick-inline-bar{padding:6px 10px;margin-bottom:8px;} .nx-a5-result{padding:7px 10px;font-size:12.5px;}</style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="/config.js?v=20261210v32"></script>
   <script src="/static/js/core/sud_static_api_shim.js?v=20261210v32"></script>
   <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
   <script src="/static/js/nx_glass_select.js"></script>
-  <script src="/static/js/nx_tactile_cihaz.js?v=20261210v35"></script>
+  <script src="/static/js/nx_tactile_cihaz.js?v=20261212v42"></script>
   <script src="/static/js/nx_ses_motoru.js?v=20261209v14"></script>
   <script src="/static/js/nx_olcum_kayit.js?v=20261210v35" defer></script>
   <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
@@ -60,21 +60,6 @@
             <span class="nx-lcd-deger" id="lcdDeger">1.5 °/sn SPV</span>
           </div>
           <div class="nx-lcd-alt" id="lcdAlt"><span>Klinik Karar: <strong id="lcdVngKarar">Normal (&lt; 2 °/sn)</strong></span><span>Fiksasyon: <strong id="lcdVngFiks">%35</strong></span></div>
-        </div>
-
-        <div class="nx-ac-ctrl-kutu" id="vngProtQuick" style="margin-bottom:6px;">
-          <div class="nx-ac-ctrl-ust">
-            <span>VNG Test Protokolü</span>
-            <strong id="vngQuickLbl">Spontan Nistagmus</strong>
-          </div>
-          <div class="nx-ac-freq-bar" role="group" aria-label="VNG Protokolleri">
-            <button type="button" class="nx-ac-freq-btn is-active" data-vng-prot="SPONTAN" aria-pressed="true">Spontan</button>
-            <button type="button" class="nx-ac-freq-btn" data-vng-prot="GAZE" aria-pressed="false">Gaze</button>
-            <button type="button" class="nx-ac-freq-btn" data-vng-prot="SAKKAD" aria-pressed="false">Sakkad</button>
-            <button type="button" class="nx-ac-freq-btn" data-vng-prot="PURSUIT" aria-pressed="false">Pursuit</button>
-            <button type="button" class="nx-ac-freq-btn" data-vng-prot="DIX" aria-pressed="false">Dix-Hallpike</button>
-            <button type="button" class="nx-ac-freq-btn" data-vng-prot="ROLL" aria-pressed="false">Supine Roll</button>
-          </div>
         </div>
 
         <div class="nx-dual-bar-grid">
@@ -142,6 +127,38 @@
             <span class="nx-lcd-kanal">VNG Videonistagmografi · Cihaz Ayarları</span>
             <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="12" rx="4"/><circle cx="11" cy="14" r="3"/><circle cx="21" cy="14" r="3"/><path d="M6 25l3-3v3l3-3v3l3-3v3l3-3v3l3-3v3"/></svg></span>
             <span class="nx-lcd-deger" id="lcdAyarVal">—</span>
+          </div>
+        </div>
+        <div class="nx-ac-ctrl-kutu">
+          <div class="nx-ac-ctrl-ust">
+            <span>VNG Test Protokolü</span>
+            <strong data-opt-lbl="1">Spontan Nistagmus</strong>
+          </div>
+          <div class="nx-opt-ico-grid" id="protSel" data-nx-opt-group="1" role="group" aria-label="VNG Test Protokolü">
+            <button type="button" class="nx-opt-ico-btn is-active" data-value="SPONTAN" data-selected="1" aria-pressed="true" data-label="Spontan Nistagmus" title="Spontan Nistagmus">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/></svg></span>
+              <span>Spontan</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-value="GAZE" aria-pressed="false" data-label="Gaze Bakış" title="Gaze Bakış">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/><path d="M11 6l-6 6 6 6"/></svg></span>
+              <span>Gaze</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-value="SAKKAD" aria-pressed="false" data-label="Sakkad Takip" title="Sakkad Takip">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16h5V8h6v8h5"/></svg></span>
+              <span>Sakkad</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-value="PURSUIT" aria-pressed="false" data-label="Smooth Pursuit" title="Smooth Pursuit">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 6-5 9 0s6 5 9 0"/></svg></span>
+              <span>Pursuit</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-value="DIX" aria-pressed="false" data-label="Dix-Hallpike" title="Dix-Hallpike">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h9l5-8"/><circle cx="15" cy="7" r="2"/></svg></span>
+              <span>Dix-Hallpike</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-value="ROLL" aria-pressed="false" data-label="Supine Roll" title="Supine Roll">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5"/><path d="M20 12a8 8 0 0 1-14 5"/><path d="M18 4v4h-4"/></svg></span>
+              <span>Supine Roll</span>
+            </button>
           </div>
         </div>
         <div class="nx-ac-ctrl-kutu">
@@ -230,7 +247,7 @@
           <div class="nx-aciklama-bolum">
             <h2 data-i18n="Bu Kontrol ile Ne Nasıl Yapılır">Bu Kontrol ile Ne Nasıl Yapılır</h2>
             <ol class="nx-aciklama-adim">
-              <li>Kontrol üst şeridinden Spontan, Gaze, Sakkad, Smooth Pursuit, Dix-Hallpike veya Supine Roll protokolünü seçin.</li>
+              <li>Ayarlar ekranından (veya yıldızla favoriye ekleyip LCD altından) Spontan, Gaze, Sakkad, Smooth Pursuit, Dix-Hallpike veya Supine Roll protokolünü seçin.</li>
               <li>Ana ayar düğmesiyle ölçülen SPV (°/sn) hızını, ikincil ayar düğmesiyle fiksasyon baskılama oranını (%) belirleyin.</li>
               <li>Ayarlar ekranından test edilen tarafı, fiksasyon durumunu ve hızlı faz yönünü seçin.</li>
               <li>İşaretle ile ölçümü kaydedin; Grafik ekranından nistagmus testere dişi izini ve 6 protokol SPV karşılaştırmasını inceleyin.</li>
@@ -302,13 +319,8 @@
       return "Normal Sınırda (< " + esik.toFixed(1) + " °/sn)";
     }
     function syncVngQuick() {
-      var ql = document.getElementById("vngQuickLbl");
-      if (ql) ql.textContent = VNG_AD[secProt] || secProt;
-      document.querySelectorAll("#vngProtQuick [data-vng-prot]").forEach(function (b) {
-        var on = b.getAttribute("data-vng-prot") === secProt;
-        b.classList.toggle("is-active", on);
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-      });
+      var ps = document.getElementById("protSel");
+      if (ps && ps.value !== secProt) ps.value = secProt;
     }
     function guncelleHepsi() {
       spvMap[secProt] = anaVal;
@@ -372,9 +384,7 @@
         if (window.NexTRTactile) window.NexTRTactile.tick(0, 0.8);
         guncelleHepsi();
       }
-      document.querySelectorAll("#vngProtQuick [data-vng-prot]").forEach(function (b) {
-        b.addEventListener("click", function () { secVngProt(b.getAttribute("data-vng-prot")); });
-      });
+      document.getElementById("protSel").addEventListener("change", function (e) { secVngProt(e.target.value); });
       document.getElementById("modulGrafik").addEventListener("click", function (ev) {
         var sp = ev.target && ev.target.getAttribute ? ev.target.getAttribute("data-svg-vng-prot") : "";
         if (sp) secVngProt(sp);

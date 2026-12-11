@@ -10,16 +10,16 @@
   <title>Koklear İmplant MAP &amp; NRT Telemetri · Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261211v40">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v42">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css">
-  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261210v37">
+  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261212v42">
   <style>.nx-a5-wrap{padding:8px 14px 12px;} .nx-a5-bar{margin-bottom:6px;padding:4px 0 6px;} .nx-konusan-cizgi-bar{margin-bottom:6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:6px;} .nx-a5-footer{margin-top:6px;padding-top:6px;} .nx-lcd{padding:8px 12px;margin-bottom:8px;} .nx-tick-inline-bar{padding:6px 10px;margin-bottom:8px;} .nx-a5-result{padding:7px 10px;font-size:12.5px;}</style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="/config.js?v=20261210v32"></script>
   <script src="/static/js/core/sud_static_api_shim.js?v=20261210v32"></script>
   <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
   <script src="/static/js/nx_glass_select.js"></script>
-  <script src="/static/js/nx_tactile_cihaz.js?v=20261210v35"></script>
+  <script src="/static/js/nx_tactile_cihaz.js?v=20261212v42"></script>
   <script src="/static/js/nx_ses_motoru.js?v=20261209v14"></script>
   <script src="/static/js/nx_olcum_kayit.js?v=20261210v35" defer></script>
   <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
@@ -60,14 +60,6 @@
             <span class="nx-lcd-deger" id="lcdDeger">T:125 · C:185 CL</span>
           </div>
           <div class="nx-lcd-alt" id="lcdAlt"><span>Empedans: <strong id="lcdCiImp">5.2 kΩ (Normal)</strong></span><span>ECAP/NRT: <strong id="lcdCiNrt">162 CL</strong></span><span>DR: <strong id="lcdCiDr">60 CL</strong></span></div>
-        </div>
-
-        <div class="nx-ac-ctrl-kutu" id="ciKanalHost" style="margin-bottom:6px;">
-          <div class="nx-ac-ctrl-ust">
-            <span>22 Kanallı Elektrot Dizisi (E1 – E22)</span>
-            <strong id="ciKanalLbl">E11 · Emp: 5.2 kΩ</strong>
-          </div>
-          <div class="nx-ac-freq-bar" id="ciKanalBar" role="group" aria-label="Elektrot Kanal Seçimi"></div>
         </div>
 
         <div class="nx-dual-bar-grid">
@@ -137,6 +129,13 @@
             <span class="nx-lcd-deger" id="lcdAyarVal">—</span>
           </div>
         </div>
+        <div class="nx-ac-ctrl-kutu" id="ciKanalHost" data-nx-fav-ayar="ciKanalBar" data-fav-baslik="22 Kanallı Elektrot (E1–E22)">
+          <div class="nx-ac-ctrl-ust">
+            <span>22 Kanallı Elektrot Dizisi (E1 – E22)</span>
+            <strong id="ciKanalLbl" data-opt-lbl="1">E11 · Emp: 5.2 kΩ</strong>
+          </div>
+          <div class="nx-ac-freq-bar" id="ciKanalBar" role="group" aria-label="Elektrot Kanal Seçimi"></div>
+        </div>
         <div class="nx-ac-ctrl-kutu">
           <div class="nx-ac-ctrl-ust"><span>İmplant Tarafı</span><strong data-opt-lbl="1">Sağ Kulak</strong></div>
           <div class="nx-opt-ico-grid" id="modSel" data-nx-opt-group="1" role="group" aria-label="Kulak">
@@ -191,7 +190,7 @@
           <div class="nx-aciklama-bolum">
             <h2 data-i18n="Bu Kontrol ile Ne Nasıl Yapılır">Bu Kontrol ile Ne Nasıl Yapılır</h2>
             <ol class="nx-aciklama-adim">
-              <li>E1–E22 elektrot butonlarından (veya Grafik üzerindeki kanal çubuklarından) programlanacak kanalı seçin.</li>
+              <li>Ayarlar ekranından (veya yıldızla favoriye ekleyip LCD altından) E1–E22 elektrot kanalını, kodlama stratejisini (ACE/CIS/FSP) ve empedans durumunu seçin.</li>
               <li>Ana ayar düğmesiyle C-seviyesini (80–255 CL), ikincil ayar düğmesiyle T-seviyesini (40–220 CL) ayarlayın.</li>
               <li>Ayarlar ekranından kodlama stratejisini (ACE/CIS/FSP) ve elektrot empedans durumunu test edin.</li>
               <li>İşaretle ile tüm 22 kanallı haritayı kaydedip Grafik ekranından T–C aralığını ve NRT eğrisini inceleyin.</li>

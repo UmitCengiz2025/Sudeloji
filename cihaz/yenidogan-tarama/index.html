@@ -10,16 +10,16 @@
   <title>Yenidoğan İşitme Tarama (UDİTP) · Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261211v40">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v42">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css">
-  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261210v37">
+  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261212v42">
   <style>.nx-a5-wrap{padding:8px 14px 12px;} .nx-a5-bar{margin-bottom:6px;padding:4px 0 6px;} .nx-konusan-cizgi-bar{margin-bottom:6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:6px;} .nx-a5-footer{margin-top:6px;padding-top:6px;} .nx-lcd{padding:8px 12px;margin-bottom:8px;} .nx-tick-inline-bar{padding:6px 10px;margin-bottom:8px;} .nx-a5-result{padding:7px 10px;font-size:12.5px;}</style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="/config.js?v=20261210v32"></script>
   <script src="/static/js/core/sud_static_api_shim.js?v=20261210v32"></script>
   <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
   <script src="/static/js/nx_glass_select.js"></script>
-  <script src="/static/js/nx_tactile_cihaz.js?v=20261210v35"></script>
+  <script src="/static/js/nx_tactile_cihaz.js?v=20261212v42"></script>
   <script src="/static/js/nx_ses_motoru.js?v=20261209v14"></script>
   <script src="/static/js/nx_olcum_kayit.js?v=20261210v35" defer></script>
   <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
@@ -60,20 +60,6 @@
             <span class="nx-lcd-deger" id="lcdDeger">Sağ: PASS · Sol: PASS</span>
           </div>
           <div class="nx-lcd-alt" id="lcdAlt"><span>Sağ: <strong id="lcdUditpSag">PASS</strong></span><span>Sol: <strong id="lcdUditpSol">PASS</strong></span><span>UDİTP: <strong id="lcdUditpKarar">GEÇTİ</strong></span></div>
-        </div>
-
-        <div class="nx-ac-ctrl-kutu" id="ydQuickHost" style="margin-bottom:6px;">
-          <div class="nx-ac-ctrl-ust">
-            <span>Kulak &amp; Tarama Protokolü</span>
-            <strong id="ydQuickLbl">Sağ · TEOAE + AABR 35 dB nHL</strong>
-          </div>
-          <div class="nx-ac-freq-bar" role="group" aria-label="Kulak ve Protokol Seçimi">
-            <button type="button" class="nx-ac-freq-btn is-active" data-yd-ear="R" aria-pressed="true">Sağ Kulak</button>
-            <button type="button" class="nx-ac-freq-btn" data-yd-ear="L" aria-pressed="false">Sol Kulak</button>
-            <button type="button" class="nx-ac-freq-btn is-active" data-yd-prot="DUAL" aria-pressed="true">TEOAE + AABR 35</button>
-            <button type="button" class="nx-ac-freq-btn" data-yd-prot="TEOAE" aria-pressed="false">TEOAE</button>
-            <button type="button" class="nx-ac-freq-btn" data-yd-prot="AABR" aria-pressed="false">AABR 35 dB nHL</button>
-          </div>
         </div>
 
         <div class="nx-dual-bar-grid">
@@ -337,12 +323,6 @@
         ydOptSec("modSel", secKulak);
         guncelleHepsi();
       }
-      document.querySelectorAll("#ydQuickHost [data-yd-ear]").forEach(function (b) {
-        b.addEventListener("click", function () { secYdKulak(b.getAttribute("data-yd-ear")); });
-      });
-      document.querySelectorAll("#ydQuickHost [data-yd-prot]").forEach(function (b) {
-        b.addEventListener("click", function () { secMod = b.getAttribute("data-yd-prot"); ydOptSec("turSel", secMod); guncelleHepsi(); });
-      });
       document.getElementById("modSel").addEventListener("change", function (e) { secYdKulak(e.target.value); });
       document.getElementById("turSel").addEventListener("change", function (e) { secMod = e.target.value; guncelleHepsi(); });
       document.getElementById("riskSel").addEventListener("change", function (e) { secRisk = e.target.value; guncelleHepsi(); });
