@@ -22,10 +22,12 @@
     @media print{.nx-a5-bar,.nx-no-print,.nx-a5-footer{display:none!important;} body{background:#fff;color:#000;} .nx-a5-sec{border:none;padding:0;}}
   </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="/config.js?v=20261210v32"></script>
   <script src="/static/js/core/sud_static_api_shim.js?v=20261210v30"></script>
   <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
   <script src="/static/js/nx_glass_select.js"></script>
   <script src="/static/js/nx_olcum_kayit.js?v=20261210v35"></script>
+  <script src="/static/js/nx_uslup_motoru.js?v=20261211v1"></script>
   <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
   <script src="/static/js/nx_ust_bar.js?v=20261210v37" defer></script>
 </head>
@@ -72,6 +74,15 @@
           <button type="button" class="nx-a5-btn" id="btnJsonYukle">JSON Yükle</button>
           <input type="file" id="inpJsonYukle" accept=".json" hidden>
           <a href="/ayarlar/kayit/index.html" class="nx-a5-btn" style="text-decoration:none;">Lokal &amp; Drive Ayarı</a>
+        </div>
+
+        <div id="vakaOzetKarti" style="display:none;border:1px solid var(--nx-border);background:var(--nx-surface-alt);border-radius:6px;padding:10px 12px;margin-bottom:10px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+            <div style="font-size:13px;font-weight:600;color:var(--nx-text);" id="vakaOzetBaslik">Bütünleşik Klinik Vaka Özeti</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;" id="vakaOzetRozetler"></div>
+          </div>
+          <div id="vakaOzetUyarilar" style="font-size:12px;margin-bottom:6px;"></div>
+          <div id="vakaOzetCihazlar" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
         </div>
 
         <table class="nx-a5-table">
@@ -134,16 +145,226 @@
 
     function cihazSecenekleriDoldur(liste) {
       var sel = document.getElementById("filtreCihaz");
+      if (window.NxGlassSelect && typeof window.NxGlassSelect.enhance === "function") {
+        window.NxGlassSelect.enhance(sel);
+      }
       var mevcut = sel.value || "ALL";
       var harita = {};
       liste.forEach(function (x) {
         if (x.cihazSlug) harita[x.cihazSlug] = x.cihazAd || x.cihazSlug;
       });
-      var opts = '<option value="ALL"' + (mevcut === "ALL" ? ' selected' : '') + '>Tüm Cihazlar</option>';
+      var menu = sel.querySelector(":scope > .nx-gs-menu");
+      if (!menu) return;
+      menu.innerHTML = "";
+      function optEkle(val, txt, secili) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "nx-gs-opt" + (secili ? " is-selected" : "");
+        b.setAttribute("role", "option");
+        b.setAttribute("data-value", val);
+        if (secili) {
+          b.setAttribute("data-selected", "1");
+          b.setAttribute("aria-selected", "true");
+        }
+        b.textContent = txt;
+        menu.appendChild(b);
+      }
+      optEkle("ALL", "Tüm Cihazlar", mevcut === "ALL");
       Object.keys(harita).sort().forEach(function (k) {
-        opts += '<option value="' + esc(k) + '"' + (mevcut === k ? ' selected' : '') + '>' + esc(harita[k]) + '</option>';
+        optEkle(k, harita[k], mevcut === k);
       });
-      sel.innerHTML = opts;
+      var trigLbl = sel.querySelector(":scope > .nx-gs-trigger > .nx-gs-label");
+      var secBtn = menu.querySelector(".nx-gs-opt.is-selected") || menu.querySelector(".nx-gs-opt");
+      if (trigLbl && secBtn) trigLbl.textContent = secBtn.textContent;
+    }
+
+    var vakaOzetIstekId = 0;
+
+    function vakaOzetApiTaban() {
+      var b = window.SUDELOJI_API_BASE || window.NexTR_API_BASE || "";
+      if (!b && window.location) {
+        var h = String(window.location.hostname || "").toLowerCase();
+        var p = String(window.location.port || "");
+        if ((h === "127.0.0.1" || h === "localhost") && p === "5055") b = window.location.origin;
+      }
+      return String(b || "https://odyoloji-api.nextr.tr").replace(/\/+$/, "");
+    }
+
+    function ac40AbgYerelHesapla(rec) {
+      var vals = (rec && rec.degerler) || {};
+      var pts = (rec && rec.noktalar) || {};
+      var maxGap = vals.abgMaxDb != null ? Number(vals.abgMaxDb) : null;
+      var earTxt = "";
+      var freqTxt = "";
+      if (pts && !Array.isArray(pts) && typeof pts === "object") {
+        ["R", "L"].forEach(function (ear) {
+          var grp = pts[ear];
+          if (!grp || typeof grp !== "object") return;
+          var acM = grp.AC_M || {}, ac = grp.AC || {}, bcM = grp.BC_M || {}, bc = grp.BC || {};
+          var fs = {};
+          [acM, ac, bcM, bc].forEach(function (o) { Object.keys(o).forEach(function (k) { fs[k] = 1; }); });
+          Object.keys(fs).forEach(function (f) {
+            var acV = acM[f] !== undefined ? acM[f] : ac[f];
+            var bcV = bcM[f] !== undefined ? bcM[f] : bc[f];
+            if (acV !== undefined && bcV !== undefined) {
+              var g = Number(acV) - Number(bcV);
+              if (!isNaN(g) && (maxGap === null || g > maxGap)) {
+                maxGap = g;
+                earTxt = ear === "R" ? "Sağ" : "Sol";
+                freqTxt = f + " Hz";
+              }
+            }
+          });
+        });
+      }
+      var abgVar = Boolean(vals.abgMaskelemeGerekli) || (maxGap !== null && maxGap >= 15);
+      return {
+        abg_uyari: abgVar,
+        abg_max_db: maxGap,
+        abg_mesaj: abgVar
+          ? ("ABG ≥ 15 dB — Kemik Yolu Maskeleme Gerekli (" + [earTxt, freqTxt, maxGap != null ? ("+" + maxGap + " dB") : ""].filter(Boolean).join(" ") + ")")
+          : (maxGap != null ? ("ABG " + maxGap + " dB (Eşik altında)") : "")
+      };
+    }
+
+    function vakaOzetYerelUret(vakaKodu, tumListe) {
+      var hedef = String(vakaKodu || "").trim().toUpperCase();
+      var eslesen = tumListe.filter(function (x) {
+        return String(x.vaka || "GENEL").trim().toUpperCase() === hedef;
+      });
+      var gruplar = {};
+      eslesen.forEach(function (x) {
+        var sl = x.cihazSlug || "bilinmeyen";
+        if (!gruplar[sl]) gruplar[sl] = [];
+        gruplar[sl].push(x);
+      });
+      var abgUyari = false, abgMax = null, abgMesaj = "", jergerTip = "", oaeDurum = "", taramaDurum = "";
+      var uyarilar = [], cihazlar = [];
+      Object.keys(gruplar).forEach(function (sl) {
+        var grp = gruplar[sl];
+        var son = grp[0];
+        var vals = son.degerler || {};
+        cihazlar.push({
+          device_slug: sl,
+          device_name: son.cihazAd || sl,
+          olcum_sayisi: grp.length,
+          lcd_main: son.lcdAna || "",
+          summary: son.ozet || son.lcdDetay || ""
+        });
+        if (sl === "ac40") {
+          grp.forEach(function (rec) {
+            var res = ac40AbgYerelHesapla(rec);
+            if (res.abg_uyari) abgUyari = true;
+            if (res.abg_max_db != null && (abgMax === null || res.abg_max_db > abgMax)) abgMax = res.abg_max_db;
+            if (res.abg_uyari && !abgMesaj) abgMesaj = res.abg_mesaj;
+          });
+          if (!abgMesaj && abgMax != null) abgMesaj = "ABG " + abgMax + " dB (Maskeleme eşiği altında)";
+        } else if (sl === "timpanometri" && !jergerTip) {
+          var jt = String(vals.jergerTip || "").trim();
+          if (jt) jergerTip = jt.toLowerCase().indexOf("tip") === 0 ? jt : ("Tip " + jt);
+          else {
+            var m = String((son.lcdAna || "") + " " + (son.ozet || "")).match(/\bTip\s+(As|Ad|A|B|C)\b/i);
+            if (m) jergerTip = "Tip " + m[1].charAt(0).toUpperCase() + m[1].slice(1);
+          }
+        } else if (sl === "oae" && !oaeDurum) {
+          var gs = String(vals.genelSonuc || son.lcdAna || "").toUpperCase();
+          oaeDurum = gs.indexOf("REFER") !== -1 ? "REFER" : (gs.indexOf("PASS") !== -1 || gs.indexOf("GEÇTİ") !== -1 ? "PASS" : (vals.genelSonuc || ""));
+        } else if (sl === "yenidogan-tarama" && !taramaDurum) {
+          var td = String((son.lcdAna || "") + " " + (vals.genelSonuc || "") + " " + (son.ozet || "")).toUpperCase();
+          taramaDurum = td.indexOf("REFER") !== -1 ? "REFER" : (td.indexOf("PASS") !== -1 ? "PASS" : (son.lcdAna || ""));
+        }
+      });
+      if (abgUyari) uyarilar.push(abgMesaj || "ABG ≥ 15 dB — Kemik Yolu Maskeleme Gerekli");
+      if (jergerTip && jergerTip !== "Tip A") uyarilar.push("Orta kulak bulgusu: " + jergerTip);
+      if (oaeDurum === "REFER") uyarilar.push("OAE sonucu REFER — İleri değerlendirme önerilir");
+      if (taramaDurum === "REFER") uyarilar.push("Yenidoğan taraması REFER — ABR sevki önerilir");
+      return {
+        ok: true,
+        kaynak: "yerel",
+        vaka_kodu: eslesen[0] ? eslesen[0].vaka : vakaKodu,
+        toplam_olcum: eslesen.length,
+        cihaz_sayisi: cihazlar.length,
+        abg_uyari: abgUyari,
+        abg_max_db: abgMax,
+        abg_mesaj: abgMesaj,
+        jerger_tip: jergerTip,
+        oae_durum: oaeDurum,
+        tarama_durum: taramaDurum,
+        uyarilar: uyarilar,
+        cihazlar: cihazlar
+      };
+    }
+
+    function vakaOzetKartCiz(ozet) {
+      var kart = document.getElementById("vakaOzetKarti");
+      if (!kart) return;
+      if (!ozet || !ozet.toplam_olcum) {
+        kart.style.display = "none";
+        return;
+      }
+      kart.style.display = "block";
+      document.getElementById("vakaOzetBaslik").textContent =
+        "Bütünleşik Vaka Özeti · " + esc(ozet.vaka_kodu) + " (" + ozet.cihaz_sayisi + " Cihaz · " + ozet.toplam_olcum + " Ölçüm)";
+      var rozetler = [];
+      if (ozet.abg_uyari) {
+        rozetler.push('<span class="nx-a5-badge" style="border-color:var(--nx-bad,#dc2626);color:var(--nx-bad,#dc2626);">ABG ≥ 15 dB · Maskeleme Gerekli</span>');
+      } else if (ozet.abg_max_db != null) {
+        rozetler.push('<span class="nx-a5-badge">ABG: ' + esc(ozet.abg_max_db) + ' dB</span>');
+      }
+      if (ozet.jerger_tip) {
+        var jBad = ozet.jerger_tip !== "Tip A";
+        rozetler.push('<span class="nx-a5-badge"' + (jBad ? ' style="border-color:var(--nx-warn,#b45309);color:var(--nx-warn,#b45309);"' : '') + '>Timpanometri: ' + esc(ozet.jerger_tip) + '</span>');
+      }
+      if (ozet.oae_durum) {
+        var oBad = ozet.oae_durum === "REFER";
+        rozetler.push('<span class="nx-a5-badge"' + (oBad ? ' style="border-color:var(--nx-bad,#dc2626);color:var(--nx-bad,#dc2626);"' : ' style="border-color:var(--nx-ok,#15803d);color:var(--nx-ok,#15803d);"') + '>OAE: ' + esc(ozet.oae_durum) + '</span>');
+      }
+      if (ozet.tarama_durum) {
+        rozetler.push('<span class="nx-a5-badge">Tarama: ' + esc(ozet.tarama_durum) + '</span>');
+      }
+      document.getElementById("vakaOzetRozetler").innerHTML = rozetler.join("");
+
+      var uyariEl = document.getElementById("vakaOzetUyarilar");
+      if (ozet.uyarilar && ozet.uyarilar.length) {
+        uyariEl.style.color = ozet.abg_uyari ? "var(--nx-bad,#dc2626)" : "var(--nx-text)";
+        uyariEl.textContent = ozet.uyarilar.join(" · ");
+      } else {
+        uyariEl.style.color = "var(--nx-muted)";
+        uyariEl.textContent = "Klinik bulgular bütünleşik özet içinde normal/uyumlu sınırda.";
+      }
+
+      document.getElementById("vakaOzetCihazlar").innerHTML = (ozet.cihazlar || []).map(function (c) {
+        return '<span class="nx-a5-badge" title="' + esc(c.summary || "") + '">' +
+          esc(c.device_name || c.device_slug) + ': <strong>' + esc(c.lcd_main || "—") + '</strong> (' + esc(c.olcum_sayisi) + ')</span>';
+      }).join("");
+    }
+
+    function vakaOzetiGuncelle(tumListe, fltListe) {
+      var q = (document.getElementById("filtreVaka").value || "").trim();
+      var hedefVaka = q || (fltListe[0] && fltListe[0].vaka) || (tumListe[0] && tumListe[0].vaka) || "";
+      if (!hedefVaka) {
+        vakaOzetKartCiz(null);
+        return;
+      }
+      var yerel = vakaOzetYerelUret(hedefVaka, tumListe);
+      vakaOzetKartCiz(yerel);
+      var reqId = ++vakaOzetIstekId;
+      if (typeof window.fetch !== "function") return;
+      var ac = typeof AbortController === "function" ? new AbortController() : null;
+      var t = ac ? setTimeout(function () { try { ac.abort(); } catch (_) {} }, 2500) : 0;
+      window.fetch(vakaOzetApiTaban() + "/api/device-measurements/vaka-ozet/" + encodeURIComponent(hedefVaka), {
+        signal: ac ? ac.signal : undefined
+      }).then(function (r) {
+        return r && r.ok ? r.json() : null;
+      }).then(function (d) {
+        if (t) clearTimeout(t);
+        if (reqId !== vakaOzetIstekId) return;
+        if (d && d.ok && Number(d.toplam_olcum || 0) >= Number((yerel && yerel.toplam_olcum) || 0)) {
+          vakaOzetKartCiz(d);
+        }
+      }).catch(function () {
+        if (t) clearTimeout(t);
+      });
     }
 
     function filtreliListe() {
@@ -183,6 +404,7 @@
       var dilim = flt.slice(bas, bas + SAYFA_BOYUTU);
 
       document.getElementById("kayitSayiRozet").textContent = flt.length + " Kayıt";
+      vakaOzetiGuncelle(tum, flt);
       var body = document.getElementById("kayitTabloBody");
       if (!dilim.length) {
         body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--nx-muted);padding:14px;">Henüz kayıtlı ölçüm bulunmuyor. Bir cihaz ekranından "Ölçümü Kaydet" butonuna basın.</td></tr>';
@@ -190,7 +412,7 @@
         body.innerHTML = dilim.map(function (r) {
           return '<tr>' +
             '<td>' + esc(r.tarihYerel || r.tarih) + '</td>' +
-            '<td><strong>' + esc(r.vaka) + '</strong></td>' +
+            '<td><button type="button" class="nx-a5-btn" data-vaka-sec="' + esc(r.vaka) + '" style="padding:2px 7px;font-size:11.5px;font-weight:600;">' + esc(r.vaka) + '</button></td>' +
             '<td>' + esc(r.cihazAd) + '</td>' +
             '<td><strong>' + esc(r.lcdAna) + '</strong></td>' +
             '<td>' + esc(r.kulak) + ' · ' + esc(r.mod) + '</td>' +
@@ -209,6 +431,13 @@
           '<button type="button" class="nx-a5-btn" id="btnSonrakiSayfa"' + (sayfaNo >= toplamSayfa ? ' disabled' : '') + '>Sonraki →</button>'
         : '<span style="font-size:12px;color:var(--nx-muted);">Maksimum 20 satır görünümü</span>';
 
+      body.querySelectorAll("[data-vaka-sec]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.getElementById("filtreVaka").value = b.getAttribute("data-vaka-sec") || "";
+          sayfaNo = 1;
+          tabloyuCiz();
+        });
+      });
       body.querySelectorAll("[data-incele]").forEach(function (b) {
         b.addEventListener("click", function () { detayGoster(b.getAttribute("data-incele")); });
       });
@@ -246,9 +475,12 @@
       });
       document.getElementById("btnListeDon").addEventListener("click", function () { ekranSec("liste"); });
       document.getElementById("btnYazdir").addEventListener("click", function () { window.print(); });
-      document.getElementById("btnKayitGeri").addEventListener("click", function (e) {
-        if (aktifDetay) { e.preventDefault(); ekranSec("liste"); }
-      });
+      var geriBtn = document.getElementById("btnKayitGeri") || document.getElementById("nxBarGeriBtn");
+      if (geriBtn) {
+        geriBtn.addEventListener("click", function (e) {
+          if (aktifDetay) { e.preventDefault(); ekranSec("liste"); }
+        });
+      }
       tabloyuCiz();
     });
   </script>

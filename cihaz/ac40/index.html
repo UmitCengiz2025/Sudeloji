@@ -641,6 +641,7 @@
       }
       document.getElementById("sonucMetin").textContent = msg;
     }
+    var sonAbgOlayImza = "";
     function guncelleLcd() {
       var kulakTxt = durum.ear === "R" ? "Sağ Kulak" : "Sol Kulak";
       document.getElementById("lcdKanal").textContent = durum.freq + " Hz · " + kulakTxt + " · " + condEtiket(durum.cond) + (durum.nr ? " [NR]" : "");
@@ -669,6 +670,27 @@
       var abgMetin = abg.var ? ("ABG ≥ 15 dB — Kemik Yolu Maskeleme Gerekli (" + (abg.ear === "R" ? "Sağ" : "Sol") + " " + abg.freq + " Hz · +" + abg.gap + " dB)") : "";
       if (abgSat && abgUyr) { abgSat.style.display = abg.var ? "" : "none"; abgUyr.textContent = abgMetin; }
       if (gAbgSat && gAbgUyr) { gAbgSat.style.display = abg.var ? "" : "none"; gAbgUyr.textContent = abgMetin; }
+      if (abg.var) {
+        var imza = abg.ear + ":" + abg.freq + ":" + abg.gap;
+        if (imza !== sonAbgOlayImza) {
+          sonAbgOlayImza = imza;
+          try {
+            window.dispatchEvent(new CustomEvent("nx-klinik-olay", {
+              detail: {
+                tip: "abg_maskeleme",
+                kulak: abg.ear === "R" ? "sağ" : "sol",
+                frekans: String(abg.freq) + " hertz",
+                abgDb: abg.gap,
+                acDb: abg.ac,
+                bcDb: abg.bc,
+                ekran: "AC40 Klinik Odyometre"
+              }
+            }));
+          } catch (_) {}
+        }
+      } else {
+        sonAbgOlayImza = "";
+      }
       syncQuickBar();
       guncellePlateauGuard();
     }

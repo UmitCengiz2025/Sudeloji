@@ -474,6 +474,23 @@
     var splStream = null;
     var splCtx = null;
     var splRaf = 0;
+    var sonGurultuOlayMs = 0;
+
+    function gurultuOlayiYayinla(dbSpl) {
+      if (!(dbSpl > 40)) return;
+      var simdi = Date.now();
+      if ((simdi - sonGurultuOlayMs) < 30000) return;
+      sonGurultuOlayMs = simdi;
+      try {
+        global.dispatchEvent(new CustomEvent("nx-klinik-olay", {
+          detail: {
+            tip: "ortam_gurultu",
+            db: Number(dbSpl.toFixed(1)),
+            ekran: (document && document.title) || "Klinik Cihaz"
+          }
+        }));
+      } catch (_) {}
+    }
 
     function kalibOfsetOku() {
       try {
@@ -563,6 +580,7 @@
             fill.style.backgroundColor = renk;
           }
           if (valEl) valEl.textContent = dbSpl.toFixed(1) + " dB SPL · " + durumTxt;
+          gurultuOlayiYayinla(dbSpl);
           if (global.NexTRUstBar) {
             if (!an.__nxBagli && typeof global.NexTRUstBar.setSplAnalyser === "function") {
               global.NexTRUstBar.setSplAnalyser(an);
