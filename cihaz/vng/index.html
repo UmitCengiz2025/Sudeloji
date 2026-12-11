@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>VNG Videonistagmografi · Sudeloji</title>
+  <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261210v37">
+  <link rel="stylesheet" href="/static/css/nx_glass_select.css">
+  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261210v37">
+  <style>.nx-a5-wrap{padding:8px 14px 12px;} .nx-a5-bar{margin-bottom:6px;padding:4px 0 6px;} .nx-konusan-cizgi-bar{margin-bottom:6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:6px;} .nx-a5-footer{margin-top:6px;padding-top:6px;} .nx-lcd{padding:8px 12px;margin-bottom:8px;} .nx-tick-inline-bar{padding:6px 10px;margin-bottom:8px;} .nx-a5-result{padding:7px 10px;font-size:12.5px;}</style>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="/config.js?v=20261210v32"></script>
+  <script src="/static/js/core/sud_static_api_shim.js?v=20261210v32"></script>
+  <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
+  <script src="/static/js/nx_glass_select.js"></script>
+  <script src="/static/js/nx_tactile_cihaz.js?v=20261210v35"></script>
+  <script src="/static/js/nx_ses_motoru.js?v=20261209v14"></script>
+  <script src="/static/js/nx_olcum_kayit.js?v=20261210v35" defer></script>
+  <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261210v37" defer></script>
+</head>
+<body data-cihaz-slug="vng">
+  <main class="nx-a5-wrap">
+  <header class="nx-a5-bar">
+    <div class="nx-a5-bar-sol">
+      <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Sudeloji Logo">
+      <div class="nx-a5-title-group">
+        <span class="nx-a5-brand">VNG Videonistagmografi</span>
+        <span class="nx-a5-subtitle">Okülomotor, pozisyonel manevralar ve SPV yavaş faz hızı</span>
+      </div>
+    </div>
+    <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+      <a class="nx-a5-nav-link" href="/index.html" data-nx-ana="1">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        <span>Ana Sayfa</span>
+      </a>
+    </nav>
+  </header>
+    <section class="nx-a5-sec" aria-labelledby="mod-h1">
+      <div class="nx-a5-sec-head">
+        <div class="nx-dev-head-bar">
+          <div class="nx-dev-head-center">
+            <h1 id="mod-h1">VNG Videonistagmografi</h1>
+          </div>
+        </div>
+      </div>
+
+      <!-- BÖLÜM 1: CİHAZ KONTROL EKRANI (A5 TEK EKRAN) -->
+      <div id="paneKontrol" class="nx-dev-pane is-active">
+        <div class="nx-lcd" aria-live="polite">
+          <div class="nx-lcd-ust">
+            <span class="nx-lcd-kanal" id="lcdKanal">Spontan Nistagmus · Sağ · Fiksasyonsuz</span>
+            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="12" rx="4"/><circle cx="11" cy="14" r="3"/><circle cx="21" cy="14" r="3"/><path d="M6 25l3-3v3l3-3v3l3-3v3l3-3v3l3-3v3"/></svg></span>
+            <span class="nx-lcd-deger" id="lcdDeger">1.5 °/sn SPV</span>
+          </div>
+          <div class="nx-lcd-alt" id="lcdAlt"><span>Klinik Karar: <strong id="lcdVngKarar">Normal (&lt; 2 °/sn)</strong></span><span>Fiksasyon: <strong id="lcdVngFiks">%35</strong></span></div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu" id="vngProtQuick" style="margin-bottom:6px;">
+          <div class="nx-ac-ctrl-ust">
+            <span>VNG Test Protokolü</span>
+            <strong id="vngQuickLbl">Spontan Nistagmus</strong>
+          </div>
+          <div class="nx-ac-freq-bar" role="group" aria-label="VNG Protokolleri">
+            <button type="button" class="nx-ac-freq-btn is-active" data-vng-prot="SPONTAN" aria-pressed="true">Spontan</button>
+            <button type="button" class="nx-ac-freq-btn" data-vng-prot="GAZE" aria-pressed="false">Gaze</button>
+            <button type="button" class="nx-ac-freq-btn" data-vng-prot="SAKKAD" aria-pressed="false">Sakkad</button>
+            <button type="button" class="nx-ac-freq-btn" data-vng-prot="PURSUIT" aria-pressed="false">Pursuit</button>
+            <button type="button" class="nx-ac-freq-btn" data-vng-prot="DIX" aria-pressed="false">Dix-Hallpike</button>
+            <button type="button" class="nx-ac-freq-btn" data-vng-prot="ROLL" aria-pressed="false">Supine Roll</button>
+          </div>
+        </div>
+
+        <div class="nx-dual-bar-grid">
+          <div class="nx-dual-cell" id="devKnobHost"></div>
+          <div class="nx-dual-cell" id="secKnobHost"></div>
+          <div class="nx-ton-wrap">
+            <button type="button" class="nx-ton-btn" id="btnTetik" data-no-tick="1" aria-label="HEDEF"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+            <span class="nx-ton-lbl" id="tetikLbl" hidden aria-hidden="true">HEDEF</span>
+          </div>
+        </div>
+
+        <div class="nx-dev-act-grid">
+          <button type="button" class="nx-dev-act-btn is-primary" id="btnIsaretle" data-tick="1" title="Ölçümü İşaretle ve Otomatik Kaydet">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span>
+            <span>İşaretle</span>
+          </button>
+          <button type="button" class="nx-dev-act-btn" id="btnIsaretYenile" data-tick="1" title="İşaretlemeyi Yenile / Sıfırla">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span>Yenile</span>
+          </button>
+          <button type="button" class="nx-dev-act-btn" id="btnGrafikAc" data-tick="1" title="Grafik Ekranı">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6"/><path d="M4 18h16"/><path d="M7 14l4-4 3 3 5-5"/></svg></span>
+            <span>Grafik</span>
+          </button>
+          <button type="button" class="nx-dev-act-btn" id="btnAyarAc" data-tick="1" title="Ayarlar Ekranı">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span>
+            <span>Ayarlar</span>
+          </button>
+        </div>
+
+        <div class="nx-a5-result" id="sonucMetin">VNG protokolü hazır...</div>
+      </div>
+
+      <!-- BÖLÜM 2: CANLI GRAFİK EKRANI (AYRI A5 EKRAN) -->
+      <div id="paneGrafik" class="nx-dev-pane">
+        <div class="nx-lcd">
+          <div class="nx-lcd-ust">
+            <span class="nx-lcd-kanal">VNG Videonistagmografi · SPV (°/sn) &amp; Göz İzi</span>
+            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="12" rx="4"/><circle cx="11" cy="14" r="3"/><circle cx="21" cy="14" r="3"/><path d="M6 25l3-3v3l3-3v3l3-3v3l3-3v3l3-3v3"/></svg></span>
+            <span class="nx-lcd-deger" id="lcdGrafikVal">1.5 °/sn SPV</span>
+          </div>
+          <div class="nx-lcd-alt"><span>VNG Kararı: <strong id="lcdGrafikKarar">Normal</strong></span></div>
+        </div>
+        <svg id="modulGrafik" viewBox="0 0 740 270" width="100%" height="270" role="img" aria-label="VNG SPV ve nistagmus grafiği" style="display:block;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);margin-bottom:10px;"></svg>
+        <div class="nx-dev-act-grid" style="margin-bottom:0;">
+          <button type="button" class="nx-dev-act-btn is-primary" id="btnKontrolDon" data-tick="1" title="Kontrol Ekranı">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1.5"/><circle cx="15" cy="13" r="2"/><path d="M7 10h10"/></svg></span>
+            <span>Kontrol</span>
+          </button>
+          <button type="button" class="nx-dev-act-btn" id="btnGrafikGeriAl" data-tick="1" title="Son İşaretlemeyi Geri Al">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>
+            <span>Geri Al</span>
+          </button>
+          <button type="button" class="nx-dev-act-btn" id="btnGrafikYenile" data-tick="1" title="İşaretlemeyi Yenile / Sıfırla">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span>Yenile</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- BÖLÜM 3: CİHAZ AYARLARI EKRANI (AYRI A5 EKRAN) -->
+      <div id="paneAyarlar" class="nx-dev-pane">
+        <div class="nx-lcd">
+          <div class="nx-lcd-ust">
+            <span class="nx-lcd-kanal">VNG Videonistagmografi · Cihaz Ayarları</span>
+            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="12" rx="4"/><circle cx="11" cy="14" r="3"/><circle cx="21" cy="14" r="3"/><path d="M6 25l3-3v3l3-3v3l3-3v3l3-3v3l3-3v3"/></svg></span>
+            <span class="nx-lcd-deger" id="lcdAyarVal">—</span>
+          </div>
+        </div>
+        <div class="nx-ac-ctrl-kutu">
+          <div class="nx-ac-ctrl-ust">
+            <span>Taraf / Pozisyon</span>
+            <strong data-opt-lbl="1">Sağ</strong>
+          </div>
+          <div class="nx-opt-ico-grid" id="modSel" data-nx-opt-group="1" role="group" aria-label="Taraf">
+            <button type="button" class="nx-opt-ico-btn is-active" data-value="R" data-selected="1" aria-pressed="true" data-label="Sağ" title="Sağ">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6a5 5 0 0 1 8 4c0 3-2 4-2 7a2.5 2.5 0 0 1-5 0"/><path d="M6 12h4"/><path d="M8 10v4"/></svg></span>
+              <span>Sağ</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-value="L" aria-pressed="false" data-label="Sol" title="Sol">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6a5 5 0 0 0-8 4c0 3 2 4 2 7a2.5 2.5 0 0 0 5 0"/><path d="M14 12h4"/></svg></span>
+              <span>Sol</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-value="BILAT" aria-pressed="false" data-label="Bilateral" title="Bilateral">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/></svg></span>
+              <span>Bilateral</span>
+            </button>
+          </div>
+        </div>
+        <div class="nx-ac-ctrl-kutu">
+          <div class="nx-ac-ctrl-ust">
+            <span>Fiksasyon &amp; Vurma Yönü</span>
+            <strong data-opt-lbl="1">Fiksasyonsuz</strong>
+          </div>
+          <div class="nx-opt-ico-grid" id="turSel" data-nx-opt-group="1" role="group" aria-label="Fiksasyon Modu">
+            <button type="button" class="nx-opt-ico-btn is-active" data-value="NOFIX" data-selected="1" aria-pressed="true" data-label="Fiksasyonsuz" title="Fiksasyonsuz">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/><path d="M4 4l16 16"/></svg></span>
+              <span>Fiksasyonsuz</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-value="FIX" aria-pressed="false" data-label="Fiksasyonlu" title="Fiksasyonlu">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <span>Fiksasyonlu</span>
+            </button>
+          </div>
+        </div>
+        <div class="nx-ac-ctrl-kutu">
+          <div class="nx-ac-ctrl-ust">
+            <span>Nistagmus Hızlı Faz Yönü</span>
+            <strong data-opt-lbl="1">Sağa Vuran</strong>
+          </div>
+          <div class="nx-opt-ico-grid" id="yonSel" data-nx-opt-group="1" data-nx-klinik-ek="1" role="group" aria-label="Nistagmus Yönü">
+            <button type="button" class="nx-opt-ico-btn is-active" data-value="SAGA" data-selected="1" aria-pressed="true" data-label="Sağa Vuran" title="Sağa Vuran">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+              <span>Sağa</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-value="SOLA" aria-pressed="false" data-label="Sola Vuran" title="Sola Vuran">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
+              <span>Sola</span>
+            </button>
+            <button type="button" class="nx-opt-ico-btn" data-value="TORS" aria-pressed="false" data-label="Yukarı / Torsiyonel" title="Yukarı / Torsiyonel">
+              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></span>
+              <span>Torsiyonel</span>
+            </button>
+          </div>
+        </div>
+        <div class="nx-save-bar" id="nxOlcumKayitBar" style="margin-bottom:10px;"></div>
+        <div class="nx-dev-act-grid" style="margin-bottom:0;">
+          <button type="button" class="nx-dev-act-btn is-primary" id="btnAyarKontrolDon" data-tick="1" title="Kontrol Ekranı">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1.5"/><circle cx="15" cy="13" r="2"/><path d="M7 10h10"/></svg></span>
+            <span>Kontrol</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- BÖLÜM 4: CİHAZ KLİNİK AÇIKLAMA & PROTOKOL EKRANI (AYRI A5 EKRAN) -->
+      <div id="paneAciklama" class="nx-dev-pane">
+        <div class="nx-lcd">
+          <div class="nx-lcd-ust">
+            <span class="nx-lcd-kanal">VNG Videonistagmografi · Klinik Açıklama</span>
+            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="12" rx="4"/><circle cx="11" cy="14" r="3"/><circle cx="21" cy="14" r="3"/><path d="M6 25l3-3v3l3-3v3l3-3v3l3-3v3l3-3v3"/></svg></span>
+            <span class="nx-lcd-deger">Klinik Rehber</span>
+          </div>
+        </div>
+        <div class="nx-aciklama-kutu">
+          <div class="nx-aciklama-bolum">
+            <h2 data-i18n="Cihaz Tanımı">Cihaz Tanımı</h2>
+            <p>Kızılötesi video kameralı gözlüklerle karanlıkta ve görsel fiksasyon altında göz hareketlerini takip ederek yavaş faz hızını (SPV °/sn) ve nistagmus yönünü sayısallaştıran videonistagmografi cihazıdır.</p>
+          </div>
+          <div class="nx-aciklama-bolum">
+            <h2 data-i18n="Ne Amaçlandığı">Ne Amaçlandığı</h2>
+            <p>Periferik ve santral vestibüler patolojileri ayırt etmek, okülomotor sakkad/pursuit takibini değerlendirmek ve Dix-Hallpike ile Supine Roll manevralarıyla BPPV tanısı koymaktır.</p>
+          </div>
+          <div class="nx-aciklama-bolum">
+            <h2 data-i18n="Bu Kontrol ile Ne Nasıl Yapılır">Bu Kontrol ile Ne Nasıl Yapılır</h2>
+            <ol class="nx-aciklama-adim">
+              <li>Kontrol üst şeridinden Spontan, Gaze, Sakkad, Smooth Pursuit, Dix-Hallpike veya Supine Roll protokolünü seçin.</li>
+              <li>Ana ayar düğmesiyle ölçülen SPV (°/sn) hızını, ikincil ayar düğmesiyle fiksasyon baskılama oranını (%) belirleyin.</li>
+              <li>Ayarlar ekranından test edilen tarafı, fiksasyon durumunu ve hızlı faz yönünü seçin.</li>
+              <li>İşaretle ile ölçümü kaydedin; Grafik ekranından nistagmus testere dişi izini ve 6 protokol SPV karşılaştırmasını inceleyin.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="nx-dev-act-grid" style="margin-bottom:0;">
+          <button type="button" class="nx-dev-act-btn is-primary" id="btnAciklamaKontrolDon" data-tick="1" title="Kontrol Ekranı">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1.5"/><circle cx="15" cy="13" r="2"/><path d="M7 10h10"/></svg></span>
+            <span data-i18n="Kontrol">Kontrol</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="nx-a5-footer">
+        <span>Sudeloji Klinik Odyoloji · Modüler Cihaz Konsolu</span>
+      </div>
+    </section>
+  </main>
+  <script>
+    var aktifEkran = "kontrol";
+    function switchPane(ad) {
+      aktifEkran = ad || "kontrol";
+      ["paneKontrol", "paneGrafik", "paneAyarlar", "paneAciklama"].forEach(function (id, ix) {
+        var el = document.getElementById(id);
+        var keys = ["kontrol", "grafik", "ayarlar", "aciklama"];
+        if (el) el.classList.toggle("is-active", aktifEkran === keys[ix]);
+      });
+      var navAck = document.getElementById("nxBarAciklamaBtn");
+      if (navAck) navAck.classList.toggle("is-active", aktifEkran === "aciklama");
+      window.scrollTo(0, 0);
+      try {
+        var adEtiket = aktifEkran === "grafik" ? "Canlı Grafik Ekranı" : (aktifEkran === "ayarlar" ? "Cihaz Ayarları" : (aktifEkran === "aciklama" ? "Cihaz Açıklama ve Protokol" : "Cihaz Kontrol Ekranı"));
+        window.dispatchEvent(new CustomEvent("nx-ekran-degisti", { detail: { ekran: aktifEkran, baslik: adEtiket } }));
+      } catch (_) {}
+    }
+    window.switchPane = switchPane;
+    function svgTemiz(svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); }
+    function svgEl(tag, attrs) {
+      var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (var k in attrs) el.setAttribute(k, attrs[k]);
+      return el;
+    }
+    function eksenCiz(svg, xLabel, yLabel) {
+      svgTemiz(svg);
+      for (var gx = 60; gx <= 700; gx += 80) svg.appendChild(svgEl("line", { x1: gx, y1: 18, x2: gx, y2: 235, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
+      for (var gy = 18; gy <= 235; gy += 43) svg.appendChild(svgEl("line", { x1: 60, y1: gy, x2: 700, y2: gy, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
+      var tX = svgEl("text", { x: 380, y: 258, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11" }); tX.textContent = xLabel; svg.appendChild(tX);
+      var tY = svgEl("text", { x: 18, y: 126, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11", transform: "rotate(-90 18 126)" }); tY.textContent = yLabel; svg.appendChild(tY);
+    }
+
+    var VNG_PROTS = ["SPONTAN", "GAZE", "SAKKAD", "PURSUIT", "DIX", "ROLL"];
+    var VNG_AD = { SPONTAN: "Spontan Nistagmus", GAZE: "Gaze Bakış", SAKKAD: "Sakkad Takip", PURSUIT: "Smooth Pursuit", DIX: "Dix-Hallpike", ROLL: "Supine Roll" };
+    var spvMap = { SPONTAN: 1.5, GAZE: 1.8, SAKKAD: 3.0, PURSUIT: 2.2, DIX: 8.5, ROLL: 2.5 };
+    var secProt = "SPONTAN";
+    var anaVal = spvMap[secProt];
+    var secKulak = "R";
+    var secMod = "NOFIX";
+    var secYon = "SAGA";
+    var secIkincil = 35;
+    var anaCtrl = null;
+    var secCtrl = null;
+
+    function vngKarar() {
+      var esik = (secProt === "DIX" || secProt === "ROLL") ? 5.0 : 2.0;
+      if (anaVal >= esik) {
+        return (secProt === "DIX" || secProt === "ROLL") ? "Pozitif BPPV Bulgusu (≥ 5 °/sn)" : "Patolojik Nistagmus (> 2 °/sn)";
+      }
+      return "Normal Sınırda (< " + esik.toFixed(1) + " °/sn)";
+    }
+    function syncVngQuick() {
+      var ql = document.getElementById("vngQuickLbl");
+      if (ql) ql.textContent = VNG_AD[secProt] || secProt;
+      document.querySelectorAll("#vngProtQuick [data-vng-prot]").forEach(function (b) {
+        var on = b.getAttribute("data-vng-prot") === secProt;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    function guncelleHepsi() {
+      spvMap[secProt] = anaVal;
+      var lcdK = document.getElementById("lcdKanal");
+      var lcdD = document.getElementById("lcdDeger");
+      var lcdAlt = document.getElementById("lcdAlt");
+      var sonuc = document.getElementById("sonucMetin");
+      var svg = document.getElementById("modulGrafik");
+      var kAd = secKulak === "R" ? "Sağ" : (secKulak === "L" ? "Sol" : "Bilateral");
+      var fAd = secMod === "FIX" ? "Fiksasyonlu" : "Fiksasyonsuz";
+      var karar = vngKarar();
+      lcdK.textContent = (VNG_AD[secProt] || secProt) + " · " + kAd + " · " + fAd;
+      lcdD.textContent = anaVal.toFixed(1) + " °/sn SPV";
+      lcdAlt.innerHTML = "<span>Karar: <strong id=\"lcdVngKarar\">" + karar + "</strong></span><span>Fiksasyon Baskı: <strong id=\"lcdVngFiks\">%" + secIkincil + "</strong></span>";
+      var gk = document.getElementById("lcdGrafikKarar");
+      if (gk) gk.textContent = karar;
+      var gv = document.getElementById("lcdGrafikVal");
+      if (gv) gv.textContent = lcdD.textContent;
+      var av = document.getElementById("lcdAyarVal");
+      if (av) av.textContent = lcdK.textContent;
+      sonuc.innerHTML = "<strong>" + (VNG_AD[secProt] || secProt) + " (" + kAd + "):</strong> SPV = " + anaVal.toFixed(1) + " °/sn, Fiksasyon = %" + secIkincil + " · <strong>" + karar + "</strong>.";
+
+      eksenCiz(svg, "VNG Test Protokolleri & Nistagmus İzi", "SPV (°/sn)");
+      var limitY = 235 - Math.min(180, (2.0 / 40) * 185);
+      svg.appendChild(svgEl("line", { x1: 60, y1: limitY.toFixed(1), x2: 700, y2: limitY.toFixed(1), stroke: "var(--nx-muted)", "stroke-width": "1.2", "stroke-dasharray": "5 3" }));
+      VNG_PROTS.forEach(function (pr, i) {
+        var v = Number(spvMap[pr]) || 0;
+        var h = Math.max(8, Math.min(185, (v / 40) * 185));
+        var bx = 82 + i * 102;
+        var esik = (pr === "DIX" || pr === "ROLL") ? 5.0 : 2.0;
+        svg.appendChild(svgEl("rect", { x: bx, y: 235 - h, width: 52, height: h, rx: 4, fill: v >= esik ? "var(--nx-bad,#dc2626)" : "var(--nx-accent)", stroke: pr === secProt ? "var(--nx-text)" : "none", "stroke-width": pr === secProt ? "1.6" : "0", style: "cursor:pointer;", "data-svg-vng-prot": pr }));
+        var fl = svgEl("text", { x: bx + 26, y: 248, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "9.5" }); fl.textContent = pr; svg.appendChild(fl);
+      });
+      var trace = [];
+      var yonCarpan = secYon === "SOLA" ? -1 : 1;
+      for (var t = 0; t <= 16; t++) {
+        var px = 70 + t * 39;
+        var saw = ((t % 2 === 0) ? -1 : 1) * yonCarpan * Math.min(18, Math.max(3, anaVal * 0.8));
+        trace.push(px + "," + (48 + saw).toFixed(1));
+      }
+      svg.appendChild(svgEl("polyline", { points: trace.join(" "), fill: "none", stroke: "var(--nx-accent)", "stroke-width": "1.8" }));
+      syncVngQuick();
+    }
+    window.guncelleHepsi = guncelleHepsi;
+
+    document.addEventListener("DOMContentLoaded", function () {
+      anaCtrl = window.NexTRTactile.mountKnobSlider({
+        container: "devKnobHost", min: 0, max: 40, step: 0.5, value: anaVal,
+        unit: "°/sn", label: "Yavaş Faz Hızı — SPV (0.5 °/sn Adım)", knobLabel: "SPV",
+        onChange: function (v) { anaVal = Number(v); guncelleHepsi(); }
+      });
+      secCtrl = window.NexTRTactile.mountKnobSlider({
+        container: "secKnobHost", min: 0, max: 100, step: 1, value: 35,
+        unit: "%", label: "Fiksasyon İndeksi / Sakkad Doğruluğu (%)", knobLabel: "FİKS",
+        onChange: function (v) { secIkincil = Number(v); guncelleHepsi(); }
+      });
+      function secVngProt(p) {
+        secProt = p || "SPONTAN";
+        anaVal = Number(spvMap[secProt]) || 1.5;
+        if (anaCtrl && typeof anaCtrl.setValue === "function") anaCtrl.setValue(anaVal, true);
+        if (window.NexTRTactile) window.NexTRTactile.tick(0, 0.8);
+        guncelleHepsi();
+      }
+      document.querySelectorAll("#vngProtQuick [data-vng-prot]").forEach(function (b) {
+        b.addEventListener("click", function () { secVngProt(b.getAttribute("data-vng-prot")); });
+      });
+      document.getElementById("modulGrafik").addEventListener("click", function (ev) {
+        var sp = ev.target && ev.target.getAttribute ? ev.target.getAttribute("data-svg-vng-prot") : "";
+        if (sp) secVngProt(sp);
+      });
+      document.getElementById("modSel").addEventListener("change", function (e) { secKulak = e.target.value; guncelleHepsi(); });
+      document.getElementById("turSel").addEventListener("change", function (e) { secMod = e.target.value; guncelleHepsi(); });
+      document.getElementById("yonSel").addEventListener("change", function (e) { secYon = e.target.value; guncelleHepsi(); });
+      document.getElementById("btnTetik").addEventListener("click", function (e) {
+        var btn = e.currentTarget;
+        if (window.NexTRSesMotoru && window.NexTRSesMotoru.caliyorMu()) { window.NexTRSesMotoru.tonDurdur(); btn.classList.remove("is-active"); return; }
+        if (window.NexTRSesMotoru) { window.NexTRSesMotoru.tonBaslat({ freq: 800, db: 45, mod: "kesikli", kulak: secKulak === "L" ? "L" : "R" }); btn.classList.add("is-active"); }
+      });
+      document.getElementById("btnGrafikAc").addEventListener("click", function () { guncelleHepsi(); switchPane("grafik"); });
+      document.getElementById("btnKontrolDon").addEventListener("click", function () { switchPane("kontrol"); });
+      document.getElementById("btnAyarAc").addEventListener("click", function () { switchPane("ayarlar"); });
+      document.getElementById("btnAyarKontrolDon").addEventListener("click", function () { switchPane("kontrol"); });
+      document.getElementById("btnAciklamaKontrolDon").addEventListener("click", function () { switchPane("kontrol"); });
+      guncelleHepsi();
+    });
+
+    window.NX_CIHAZ_SNAPSHOT = function () {
+      return {
+        cihazSlug: "vng", cihazAd: "VNG Videonistagmografi", kulak: String(secKulak), mod: String(secProt),
+        lcdAna: (document.getElementById("lcdDeger") || {}).textContent || "",
+        lcdDetay: (document.getElementById("lcdKanal") || {}).textContent || "",
+        ozet: (document.getElementById("sonucMetin") || {}).textContent || "",
+        degerler: { protokol: secProt, spvDegSec: anaVal, fiksasyonYuzde: secIkincil, taraf: secKulak, fiksasyonModu: secMod, yon: secYon, klinikDurum: vngKarar(), protokolSpvMap: Object.assign({}, spvMap) },
+        noktalar: []
+      };
+    };
+    window.NX_AI_KONTROL = {
+      komut: function (q) {
+        if (q.indexOf("grafik") !== -1) { guncelleHepsi(); switchPane("grafik"); return "VNG grafiği açıldı."; }
+        if (q.indexOf("ayar") !== -1) { switchPane("ayarlar"); return "VNG ayarları açıldı."; }
+        return null;
+      }
+    };
+  </script>
+  <script>
+    (function () {
+      var isaretler = [];
+      function noktaSayaciCiz() {
+        var svg = document.getElementById("modulGrafik"); if (!svg) return;
+        var eski = svg.querySelectorAll(".nx-mark-overlay"); for (var i = 0; i < eski.length; i++) eski[i].remove();
+        if (!isaretler.length) return;
+        var g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "nx-mark-overlay");
+        isaretler.forEach(function (it, idx) {
+          var cx = 75 + (idx % 10) * 62, cy = 34 + Math.floor(idx / 10) * 26;
+          var c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          c.setAttribute("cx", String(cx)); c.setAttribute("cy", String(cy)); c.setAttribute("r", "5"); c.setAttribute("fill", "var(--nx-ok)"); c.setAttribute("data-mark-idx", String(idx)); c.style.cursor = "pointer"; g.appendChild(c);
+          var t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          t.setAttribute("x", String(cx + 8)); t.setAttribute("y", String(cy + 4)); t.setAttribute("fill", "var(--nx-text)"); t.setAttribute("font-size", "10.5"); t.setAttribute("font-weight", "600"); t.setAttribute("data-mark-idx", String(idx)); t.style.cursor = "pointer"; t.textContent = String(it.lcdAna || ("#" + (idx + 1))).slice(0, 14); g.appendChild(t);
+        });
+        svg.appendChild(g);
+      }
+      document.addEventListener("DOMContentLoaded", function () {
+        var bI = document.getElementById("btnIsaretle"), bY = document.getElementById("btnIsaretYenile"), bGY = document.getElementById("btnGrafikYenile"), bGG = document.getElementById("btnGrafikGeriAl"), bGA = document.getElementById("btnGrafikAc"), svgM = document.getElementById("modulGrafik");
+        function isaretleVeKaydet() {
+          var snap = window.NX_CIHAZ_SNAPSHOT();
+          isaretler.push({ sira: isaretler.length + 1, tarih: new Date().toISOString(), kulak: snap.kulak, mod: snap.mod, lcdAna: snap.lcdAna, degerler: snap.degerler });
+          snap.noktalar = isaretler.slice();
+          if (window.NexTROlcumKayit && window.NexTROlcumKayit.otomatikIsaretleKaydet) window.NexTROlcumKayit.otomatikIsaretleKaydet(snap);
+          var sm = document.getElementById("sonucMetin"); if (sm) sm.textContent = "✓ İşaretlendi ve Kaydedildi (#" + isaretler.length + " · " + snap.lcdAna + ")";
+          noktaSayaciCiz();
+        }
+        function isaretGeriAl() {
+          if (!isaretler.length) return;
+          isaretler.pop();
+          if (isaretler.length > 0 && window.NexTROlcumKayit) { var snap = window.NX_CIHAZ_SNAPSHOT(); snap.noktalar = isaretler.slice(); window.NexTROlcumKayit.otomatikIsaretleKaydet(snap); }
+          else if (window.NexTROlcumKayit) window.NexTROlcumKayit.otomatikIsaretSil("vng");
+          noktaSayaciCiz();
+        }
+        function isaretYenile() {
+          isaretler = [];
+          if (window.NexTROlcumKayit) window.NexTROlcumKayit.otomatikIsaretYenile("vng");
+          guncelleHepsi(); noktaSayaciCiz();
+          var sm = document.getElementById("sonucMetin"); if (sm) sm.textContent = "İşaretleme yenilendi · yeni ölçüm bekleniyor.";
+        }
+        if (bI) bI.addEventListener("click", isaretleVeKaydet);
+        if (bY) bY.addEventListener("click", isaretYenile);
+        if (bGY) bGY.addEventListener("click", isaretYenile);
+        if (bGG) bGG.addEventListener("click", isaretGeriAl);
+        if (bGA) bGA.addEventListener("click", function () { setTimeout(noktaSayaciCiz, 20); });
+        if (svgM) svgM.addEventListener("click", function (ev) {
+          var mi = ev.target && ev.target.getAttribute ? ev.target.getAttribute("data-mark-idx") : null;
+          if (mi === null || mi === "") return;
+          var ix = Number(mi); if (!isFinite(ix) || ix < 0 || ix >= isaretler.length) return;
+          isaretler.splice(ix, 1); noktaSayaciCiz();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

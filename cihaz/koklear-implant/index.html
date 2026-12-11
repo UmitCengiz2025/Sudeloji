@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Koklear İmplant MAP &amp; NRT Telemetri · Sudeloji</title>
+  <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261210v37">
+  <link rel="stylesheet" href="/static/css/nx_glass_select.css">
+  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261210v37">
+  <style>.nx-a5-wrap{padding:8px 14px 12px;} .nx-a5-bar{margin-bottom:6px;padding:4px 0 6px;} .nx-konusan-cizgi-bar{margin-bottom:6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:6px;} .nx-a5-footer{margin-top:6px;padding-top:6px;} .nx-lcd{padding:8px 12px;margin-bottom:8px;} .nx-tick-inline-bar{padding:6px 10px;margin-bottom:8px;} .nx-a5-result{padding:7px 10px;font-size:12.5px;}</style>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="/config.js?v=20261210v32"></script>
+  <script src="/static/js/core/sud_static_api_shim.js?v=20261210v32"></script>
+  <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
+  <script src="/static/js/nx_glass_select.js"></script>
+  <script src="/static/js/nx_tactile_cihaz.js?v=20261210v35"></script>
+  <script src="/static/js/nx_ses_motoru.js?v=20261209v14"></script>
+  <script src="/static/js/nx_olcum_kayit.js?v=20261210v35" defer></script>
+  <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261210v37" defer></script>
+</head>
+<body data-cihaz-slug="koklear-implant">
+  <main class="nx-a5-wrap">
+  <header class="nx-a5-bar">
+    <div class="nx-a5-bar-sol">
+      <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Sudeloji Logo">
+      <div class="nx-a5-title-group">
+        <span class="nx-a5-brand">Koklear İmplant MAP &amp; NRT</span>
+        <span class="nx-a5-subtitle">22 kanal elektrot empedans (kΩ), ECAP/NRT ve T/C programlama</span>
+      </div>
+    </div>
+    <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+      <a class="nx-a5-nav-link" href="/index.html" data-nx-ana="1">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        <span>Ana Sayfa</span>
+      </a>
+    </nav>
+  </header>
+    <section class="nx-a5-sec" aria-labelledby="mod-h1">
+      <div class="nx-a5-sec-head">
+        <div class="nx-dev-head-bar">
+          <div class="nx-dev-head-center">
+            <h1 id="mod-h1">Koklear İmplant MAP &amp; NRT Telemetri</h1>
+          </div>
+        </div>
+      </div>
+
+      <!-- BÖLÜM 1: CİHAZ KONTROL EKRANI (A5 TEK EKRAN) -->
+      <div id="paneKontrol" class="nx-dev-pane is-active">
+        <div class="nx-lcd" aria-live="polite">
+          <div class="nx-lcd-ust">
+            <span class="nx-lcd-kanal" id="lcdKanal">Sağ · ACE 900 pps · Kanal E11</span>
+            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="10" cy="12" r="5"/><path d="M14 15l8 8c1.5 1.5 4 0 5-2"/><path d="M7 22h18"/><path d="M10 22v-3M14 22v-5M18 22v-4M22 22v-6"/></svg></span>
+            <span class="nx-lcd-deger" id="lcdDeger">T:125 · C:185 CL</span>
+          </div>
+          <div class="nx-lcd-alt" id="lcdAlt"><span>Empedans: <strong id="lcdCiImp">5.2 kΩ (Normal)</strong></span><span>ECAP/NRT: <strong id="lcdCiNrt">162 CL</strong></span><span>DR: <strong id="lcdCiDr">60 CL</strong></span></div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu" id="ciKanalHost" style="margin-bottom:6px;">
+          <div class="nx-ac-ctrl-ust">
+            <span>22 Kanallı Elektrot Dizisi (E1 – E22)</span>
+            <strong id="ciKanalLbl">E11 · Emp: 5.2 kΩ</strong>
+          </div>
+          <div class="nx-ac-freq-bar" id="ciKanalBar" role="group" aria-label="Elektrot Kanal Seçimi"></div>
+        </div>
+
+        <div class="nx-dual-bar-grid">
+          <div class="nx-dual-cell" id="devKnobHost"></div>
+          <div class="nx-dual-cell" id="secKnobHost"></div>
+          <div class="nx-ton-wrap">
+            <button type="button" class="nx-ton-btn" id="btnTetik" data-no-tick="1" aria-label="NRT UYARAN"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+            <span class="nx-ton-lbl" id="tetikLbl" hidden aria-hidden="true">PULSE</span>
+          </div>
+        </div>
+
+        <div class="nx-dev-act-grid">
+          <button type="button" class="nx-dev-act-btn is-primary" id="btnIsaretle" data-tick="1" title="Ölçümü İşaretle ve Otomatik Kaydet">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span>
+            <span>İşaretle</span>
+          </button>
+          <button type="button" class="nx-dev-act-btn" id="btnIsaretYenile" data-tick="1" title="İşaretlemeyi Yenile / Sıfırla">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span>Yenile</span>
+          </button>
+          <button type="button" class="nx-dev-act-btn" id="btnGrafikAc" data-tick="1" title="Grafik Ekranı">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6"/><path d="M4 18h16"/><path d="M7 14l4-4 3 3 5-5"/></svg></span>
+            <span>Grafik</span>
+          </button>
+          <button type="button" class="nx-dev-act-btn" id="btnAyarAc" data-tick="1" title="Ayarlar Ekranı">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span>
+            <span>Ayarlar</span>
+          </button>
+        </div>
+
+        <div class="nx-a5-result" id="sonucMetin">22 kanallı MAP ve NRT telemetri konsolu hazır...</div>
+      </div>
+
+      <!-- BÖLÜM 2: CANLI GRAFİK EKRANI (AYRI A5 EKRAN) -->
+      <div id="paneGrafik" class="nx-dev-pane">
+        <div class="nx-lcd">
+          <div class="nx-lcd-ust">
+            <span class="nx-lcd-kanal">22 Kanal MAP (T / C / ECAP-NRT) &amp; Empedans (kΩ)</span>
+            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="10" cy="12" r="5"/><path d="M14 15l8 8c1.5 1.5 4 0 5-2"/><path d="M7 22h18"/></svg></span>
+            <span class="nx-lcd-deger" id="lcdGrafikVal">T:125 · C:185 CL</span>
+          </div>
+          <div class="nx-lcd-alt"><span>Özet: <strong id="lcdGrafikKarar">22 Kanal Aktif · Ort. DR 60 CL</strong></span></div>
+        </div>
+        <svg id="modulGrafik" viewBox="0 0 740 270" width="100%" height="270" role="img" aria-label="22 kanallı koklear implant MAP grafiği" style="display:block;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);margin-bottom:10px;"></svg>
+        <div class="nx-dev-act-grid" style="margin-bottom:0;">
+          <button type="button" class="nx-dev-act-btn is-primary" id="btnKontrolDon" data-tick="1" title="Kontrol Ekranı">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1.5"/><circle cx="15" cy="13" r="2"/><path d="M7 10h10"/></svg></span>
+            <span>Kontrol</span>
+          </button>
+          <button type="button" class="nx-dev-act-btn" id="btnGrafikGeriAl" data-tick="1" title="Son İşaretlemeyi Geri Al">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>
+            <span>Geri Al</span>
+          </button>
+          <button type="button" class="nx-dev-act-btn" id="btnGrafikYenile" data-tick="1" title="İşaretlemeyi Yenile / Sıfırla">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span>Yenile</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- BÖLÜM 3: CİHAZ AYARLARI EKRANI (AYRI A5 EKRAN) -->
+      <div id="paneAyarlar" class="nx-dev-pane">
+        <div class="nx-lcd">
+          <div class="nx-lcd-ust">
+            <span class="nx-lcd-kanal">Koklear İmplant MAP · Cihaz Ayarları</span>
+            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="10" cy="12" r="5"/><path d="M14 15l8 8c1.5 1.5 4 0 5-2"/><path d="M7 22h18"/></svg></span>
+            <span class="nx-lcd-deger" id="lcdAyarVal">—</span>
+          </div>
+        </div>
+        <div class="nx-ac-ctrl-kutu">
+          <div class="nx-ac-ctrl-ust"><span>İmplant Tarafı</span><strong data-opt-lbl="1">Sağ Kulak</strong></div>
+          <div class="nx-opt-ico-grid" id="modSel" data-nx-opt-group="1" role="group" aria-label="Kulak">
+            <button type="button" class="nx-opt-ico-btn is-active" data-value="R" data-selected="1" aria-pressed="true" data-label="Sağ Kulak"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6a5 5 0 0 1 8 4c0 3-2 4-2 7a2.5 2.5 0 0 1-5 0"/><path d="M6 12h4"/><path d="M8 10v4"/></svg></span><span>Sağ</span></button>
+            <button type="button" class="nx-opt-ico-btn" data-value="L" aria-pressed="false" data-label="Sol Kulak"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6a5 5 0 0 0-8 4c0 3 2 4 2 7a2.5 2.5 0 0 0 5 0"/><path d="M14 12h4"/></svg></span><span>Sol</span></button>
+          </div>
+        </div>
+        <div class="nx-ac-ctrl-kutu">
+          <div class="nx-ac-ctrl-ust"><span>Kodlama Stratejisi</span><strong data-opt-lbl="1">ACE (900 pps)</strong></div>
+          <div class="nx-opt-ico-grid" id="turSel" data-nx-opt-group="1" role="group" aria-label="Kodlama Stratejisi">
+            <button type="button" class="nx-opt-ico-btn is-active" data-value="ACE" data-selected="1" aria-pressed="true" data-label="ACE (900 pps)"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6M4 18h16M7 14l4-5 3 3 5-6"/></svg></span><span>ACE</span></button>
+            <button type="button" class="nx-opt-ico-btn" data-value="CIS" aria-pressed="false" data-label="CIS (1200 pps)"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6M4 18h16"/></svg></span><span>CIS</span></button>
+            <button type="button" class="nx-opt-ico-btn" data-value="FSP" aria-pressed="false" data-label="FSP (1800 pps)"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg></span><span>FSP</span></button>
+          </div>
+        </div>
+        <div class="nx-ac-ctrl-kutu">
+          <div class="nx-ac-ctrl-ust"><span>Seçili Elektrot Empedans Durumu (kΩ)</span><strong data-opt-lbl="1">Normal (5.2 kΩ)</strong></div>
+          <div class="nx-opt-ico-grid" id="impSel" data-nx-opt-group="1" data-nx-klinik-ek="1" role="group" aria-label="Empedans">
+            <button type="button" class="nx-opt-ico-btn is-active" data-value="5.2" data-selected="1" aria-pressed="true" data-label="Normal (5.2 kΩ)"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span><span>Normal</span></button>
+            <button type="button" class="nx-opt-ico-btn" data-value="16.5" aria-pressed="false" data-label="Yüksek (16.5 kΩ)"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16"/></svg></span><span>Yüksek</span></button>
+            <button type="button" class="nx-opt-ico-btn" data-value="24.0" aria-pressed="false" data-label="Açık Devre (>20 kΩ)"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></span><span>Açık Devre</span></button>
+            <button type="button" class="nx-opt-ico-btn" data-value="0.6" aria-pressed="false" data-label="Kısa Devre (<1 kΩ)"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg></span><span>Kısa Devre</span></button>
+          </div>
+        </div>
+        <div class="nx-save-bar" id="nxOlcumKayitBar" style="margin-bottom:10px;"></div>
+        <div class="nx-dev-act-grid" style="margin-bottom:0;">
+          <button type="button" class="nx-dev-act-btn is-primary" id="btnAyarKontrolDon" data-tick="1" title="Kontrol Ekranı">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1.5"/><circle cx="15" cy="13" r="2"/><path d="M7 10h10"/></svg></span>
+            <span>Kontrol</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- BÖLÜM 4: CİHAZ KLİNİK AÇIKLAMA & PROTOKOL EKRANI (AYRI A5 EKRAN) -->
+      <div id="paneAciklama" class="nx-dev-pane">
+        <div class="nx-lcd">
+          <div class="nx-lcd-ust">
+            <span class="nx-lcd-kanal">Koklear İmplant MAP &amp; NRT · Klinik Açıklama</span>
+            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="10" cy="12" r="5"/><path d="M14 15l8 8c1.5 1.5 4 0 5-2"/><path d="M7 22h18"/></svg></span>
+            <span class="nx-lcd-deger">Klinik Rehber</span>
+          </div>
+        </div>
+        <div class="nx-aciklama-kutu">
+          <div class="nx-aciklama-bolum">
+            <h2 data-i18n="Cihaz Tanımı">Cihaz Tanımı</h2>
+            <p>22 kanallı koklear implant elektrot dizisinde empedans telemetrisi (kΩ), objektif ECAP/NRT eşiği ve davranışsal T (eşik) / C (maksimum konfor) akım seviyelerini (CL) programlayan klinik MAP konsoludur.</p>
+          </div>
+          <div class="nx-aciklama-bolum">
+            <h2 data-i18n="Ne Amaçlandığı">Ne Amaçlandığı</h2>
+            <p>Açık devre (&gt; 20 kΩ) veya kısa devre (&lt; 1 kΩ) elektrotları saptayarak haritadan çıkarmak, pediatrik/yetişkin olgularda ECAP/NRT eğrisine dayalı güvenli dinamik aralık (DR = C - T) oluşturmaktır.</p>
+          </div>
+          <div class="nx-aciklama-bolum">
+            <h2 data-i18n="Bu Kontrol ile Ne Nasıl Yapılır">Bu Kontrol ile Ne Nasıl Yapılır</h2>
+            <ol class="nx-aciklama-adim">
+              <li>E1–E22 elektrot butonlarından (veya Grafik üzerindeki kanal çubuklarından) programlanacak kanalı seçin.</li>
+              <li>Ana ayar düğmesiyle C-seviyesini (80–255 CL), ikincil ayar düğmesiyle T-seviyesini (40–220 CL) ayarlayın.</li>
+              <li>Ayarlar ekranından kodlama stratejisini (ACE/CIS/FSP) ve elektrot empedans durumunu test edin.</li>
+              <li>İşaretle ile tüm 22 kanallı haritayı kaydedip Grafik ekranından T–C aralığını ve NRT eğrisini inceleyin.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="nx-dev-act-grid" style="margin-bottom:0;">
+          <button type="button" class="nx-dev-act-btn is-primary" id="btnAciklamaKontrolDon" data-tick="1" title="Kontrol Ekranı">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1.5"/><circle cx="15" cy="13" r="2"/><path d="M7 10h10"/></svg></span>
+            <span data-i18n="Kontrol">Kontrol</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="nx-a5-footer">
+        <span>Sudeloji Klinik Odyoloji · Modüler Cihaz Konsolu</span>
+      </div>
+    </section>
+  </main>
+  <script>
+    var aktifEkran = "kontrol";
+    function switchPane(ad) {
+      aktifEkran = ad || "kontrol";
+      ["paneKontrol", "paneGrafik", "paneAyarlar", "paneAciklama"].forEach(function (id, ix) {
+        var el = document.getElementById(id), keys = ["kontrol", "grafik", "ayarlar", "aciklama"];
+        if (el) el.classList.toggle("is-active", aktifEkran === keys[ix]);
+      });
+      window.scrollTo(0, 0);
+      try { window.dispatchEvent(new CustomEvent("nx-ekran-degisti", { detail: { ekran: aktifEkran, baslik: aktifEkran } })); } catch (_) {}
+    }
+    window.switchPane = switchPane;
+    function svgTemiz(svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); }
+    function svgEl(tag, attrs) { var el = document.createElementNS("http://www.w3.org/2000/svg", tag); for (var k in attrs) el.setAttribute(k, attrs[k]); return el; }
+    function eksenCiz(svg, xLabel, yLabel) {
+      svgTemiz(svg);
+      for (var gx = 60; gx <= 700; gx += 80) svg.appendChild(svgEl("line", { x1: gx, y1: 18, x2: gx, y2: 235, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
+      for (var gy = 18; gy <= 235; gy += 43) svg.appendChild(svgEl("line", { x1: 60, y1: gy, x2: 700, y2: gy, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
+      var tX = svgEl("text", { x: 380, y: 258, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11" }); tX.textContent = xLabel; svg.appendChild(tX);
+      var tY = svgEl("text", { x: 18, y: 126, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11", transform: "rotate(-90 18 126)" }); tY.textContent = yLabel; svg.appendChild(tY);
+    }
+
+    var kanallar = [];
+    for (var ch = 1; ch <= 22; ch++) {
+      var bazT = 118 + Math.round(Math.sin(ch / 5) * 10);
+      var bazC = bazT + 58;
+      kanallar.push({ ch: ch, t: bazT, c: bazC, nrt: Math.round((bazT + bazC) * 0.52), imp: Number((4.8 + (ch % 5) * 0.4).toFixed(1)) });
+    }
+    var aktifKanal = 11;
+    var secKulak = "R";
+    var secMod = "ACE";
+    var anaVal = kanallar[aktifKanal - 1].c;
+    var secIkincil = kanallar[aktifKanal - 1].t;
+    var anaCtrl = null;
+    var secCtrl = null;
+
+    function kanalBtnOlustur() {
+      var bar = document.getElementById("ciKanalBar");
+      if (!bar) return;
+      bar.innerHTML = "";
+      for (var i = 1; i <= 22; i++) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "nx-ac-freq-btn" + (i === aktifKanal ? " is-active" : "");
+        b.setAttribute("data-ci-ch", String(i));
+        b.setAttribute("aria-pressed", i === aktifKanal ? "true" : "false");
+        b.textContent = "E" + i;
+        (function (ix) { b.addEventListener("click", function () { secKanal(ix); }); })(i);
+        bar.appendChild(b);
+      }
+    }
+    function impDurum(imp) {
+      if (imp > 20) return "Açık Devre (>20 kΩ · Kapat)";
+      if (imp < 1.0) return "Kısa Devre (<1 kΩ · Kapat)";
+      if (imp > 15) return "Yüksek Empedans";
+      return "Normal";
+    }
+    function secKanal(chNo) {
+      aktifKanal = Math.max(1, Math.min(22, Number(chNo) || 1));
+      var k = kanallar[aktifKanal - 1];
+      anaVal = k.c;
+      secIkincil = k.t;
+      if (anaCtrl && anaCtrl.setValue) anaCtrl.setValue(anaVal, true);
+      if (secCtrl && secCtrl.setValue) secCtrl.setValue(secIkincil, true);
+      guncelleHepsi();
+    }
+    function guncelleHepsi() {
+      var k = kanallar[aktifKanal - 1];
+      if (secIkincil >= anaVal) secIkincil = Math.max(40, anaVal - 5);
+      k.c = anaVal;
+      k.t = secIkincil;
+      k.nrt = Math.round(k.t + (k.c - k.t) * 0.62);
+      var dr = k.c - k.t;
+      var iDur = impDurum(k.imp);
+      var hiz = secMod === "FSP" ? "1800 pps" : (secMod === "CIS" ? "1200 pps" : "900 pps");
+
+      document.getElementById("lcdKanal").textContent = (secKulak === "R" ? "Sağ" : "Sol") + " · " + secMod + " " + hiz + " · Kanal E" + k.ch;
+      document.getElementById("lcdDeger").textContent = "T:" + k.t + " · C:" + k.c + " CL";
+      document.getElementById("lcdAlt").innerHTML = "<span>Empedans: <strong id=\"lcdCiImp\">" + k.imp.toFixed(1) + " kΩ (" + iDur + ")</strong></span><span>ECAP/NRT: <strong id=\"lcdCiNrt\">" + k.nrt + " CL</strong></span><span>DR: <strong id=\"lcdCiDr\">" + dr + " CL</strong></span>";
+      var kl = document.getElementById("ciKanalLbl"); if (kl) kl.textContent = "E" + k.ch + " · Emp: " + k.imp.toFixed(1) + " kΩ · DR: " + dr + " CL";
+
+      var sorunlu = 0, topDr = 0;
+      kanallar.forEach(function (item) { topDr += (item.c - item.t); if (item.imp > 20 || item.imp < 1.0) sorunlu++; });
+      var ortDr = Math.round(topDr / 22);
+      var gv = document.getElementById("lcdGrafikVal"); if (gv) gv.textContent = "E" + k.ch + " T:" + k.t + " C:" + k.c + " CL";
+      var gk = document.getElementById("lcdGrafikKarar"); if (gk) gk.textContent = (22 - sorunlu) + "/22 Aktif · Ort. DR " + ortDr + " CL";
+      var av = document.getElementById("lcdAyarVal"); if (av) av.textContent = secMod + " " + hiz + " · E" + k.ch;
+      document.getElementById("sonucMetin").innerHTML = "<strong>E" + k.ch + " (" + secMod + "):</strong> T=" + k.t + " CL, C=" + k.c + " CL, NRT=" + k.nrt + " CL, Emp=" + k.imp.toFixed(1) + " kΩ · <strong>" + iDur + "</strong>.";
+
+      document.querySelectorAll("#ciKanalBar [data-ci-ch]").forEach(function (b) {
+        var on = Number(b.getAttribute("data-ci-ch")) === aktifKanal;
+        b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+
+      var svg = document.getElementById("modulGrafik");
+      eksenCiz(svg, "Elektrot Kanalları (E1 – E22)", "Akım Seviyesi (CL)");
+      var nrtPts = [];
+      kanallar.forEach(function (item, i) {
+        var bx = 72 + i * 28.5;
+        var yC = 232 - (item.c / 255) * 195;
+        var yT = 232 - (item.t / 255) * 195;
+        var yN = 232 - (item.nrt / 255) * 195;
+        var bozuk = item.imp > 20 || item.imp < 1.0;
+        svg.appendChild(svgEl("rect", {
+          x: bx, y: yC.toFixed(1), width: 18, height: Math.max(6, yT - yC).toFixed(1), rx: 3,
+          fill: bozuk ? "var(--nx-bad,#dc2626)" : "var(--nx-accent)",
+          opacity: item.ch === aktifKanal ? "1" : "0.65",
+          stroke: item.ch === aktifKanal ? "var(--nx-text)" : "none",
+          "stroke-width": item.ch === aktifKanal ? "1.6" : "0",
+          style: "cursor:pointer;",
+          "data-svg-ci-ch": String(item.ch)
+        }));
+        nrtPts.push((bx + 9).toFixed(1) + "," + yN.toFixed(1));
+        if (item.ch % 2 === 1) {
+          var fl = svgEl("text", { x: bx + 9, y: 248, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "9" });
+          fl.textContent = "E" + item.ch; svg.appendChild(fl);
+        }
+      });
+      svg.appendChild(svgEl("polyline", { points: nrtPts.join(" "), fill: "none", stroke: "var(--nx-text)", "stroke-width": "1.6", "stroke-dasharray": "4 3" }));
+    }
+    window.guncelleHepsi = guncelleHepsi;
+
+    document.addEventListener("DOMContentLoaded", function () {
+      kanalBtnOlustur();
+      anaCtrl = window.NexTRTactile.mountKnobSlider({
+        container: "devKnobHost", min: 80, max: 255, step: 1, value: anaVal,
+        unit: "CL", label: "C-Seviyesi — Maksimum Konfor (CL)", knobLabel: "C-LVL",
+        onChange: function (v) { anaVal = Number(v); guncelleHepsi(); }
+      });
+      secCtrl = window.NexTRTactile.mountKnobSlider({
+        container: "secKnobHost", min: 40, max: 220, step: 1, value: secIkincil,
+        unit: "CL", label: "T-Seviyesi — İşitme Eşiği (CL)", knobLabel: "T-LVL",
+        onChange: function (v) { secIkincil = Number(v); guncelleHepsi(); }
+      });
+      document.getElementById("modulGrafik").addEventListener("click", function (ev) {
+        var chAttr = ev.target && ev.target.getAttribute ? ev.target.getAttribute("data-svg-ci-ch") : "";
+        if (chAttr) secKanal(Number(chAttr));
+      });
+      document.getElementById("modSel").addEventListener("change", function (e) { secKulak = e.target.value; guncelleHepsi(); });
+      document.getElementById("turSel").addEventListener("change", function (e) { secMod = e.target.value; guncelleHepsi(); });
+      document.getElementById("impSel").addEventListener("change", function (e) {
+        kanallar[aktifKanal - 1].imp = Number(e.target.value) || 5.2;
+        guncelleHepsi();
+      });
+      document.getElementById("btnTetik").addEventListener("click", function (e) {
+        var btn = e.currentTarget;
+        if (window.NexTRSesMotoru && window.NexTRSesMotoru.caliyorMu()) { window.NexTRSesMotoru.tonDurdur(); btn.classList.remove("is-active"); return; }
+        if (window.NexTRSesMotoru) { window.NexTRSesMotoru.tonBaslat({ freq: 250 + (22 - aktifKanal) * 320, db: 55, mod: "kesikli", kulak: secKulak }); btn.classList.add("is-active"); }
+      });
+      document.getElementById("btnGrafikAc").addEventListener("click", function () { guncelleHepsi(); switchPane("grafik"); });
+      document.getElementById("btnKontrolDon").addEventListener("click", function () { switchPane("kontrol"); });
+      document.getElementById("btnAyarAc").addEventListener("click", function () { switchPane("ayarlar"); });
+      document.getElementById("btnAyarKontrolDon").addEventListener("click", function () { switchPane("kontrol"); });
+      document.getElementById("btnAciklamaKontrolDon").addEventListener("click", function () { switchPane("kontrol"); });
+      guncelleHepsi();
+    });
+
+    window.NX_CIHAZ_SNAPSHOT = function () {
+      var k = kanallar[aktifKanal - 1];
+      var sorunlu = 0, topDr = 0;
+      kanallar.forEach(function (item) { topDr += (item.c - item.t); if (item.imp > 20 || item.imp < 1.0) sorunlu++; });
+      return {
+        cihazSlug: "koklear-implant", cihazAd: "Koklear İmplant MAP & NRT Telemetri", kulak: secKulak, mod: secMod,
+        lcdAna: (document.getElementById("lcdDeger") || {}).textContent || "",
+        lcdDetay: (document.getElementById("lcdKanal") || {}).textContent || "",
+        ozet: (document.getElementById("sonucMetin") || {}).textContent || "",
+        degerler: { kulak: secKulak, strateji: secMod, darbeHiziPps: secMod === "FSP" ? 1800 : (secMod === "CIS" ? 1200 : 900), aktifKanal: k.ch, aktifT: k.t, aktifC: k.c, aktifNrt: k.nrt, aktifEmpedansKohm: k.imp, ortalamaDrCl: Math.round(topDr / 22), sorunluKanalSayisi: sorunlu, kanallar: JSON.parse(JSON.stringify(kanallar)) },
+        noktalar: []
+      };
+    };
+    window.NX_AI_KONTROL = {
+      komut: function (q) {
+        if (q.indexOf("grafik") !== -1) { guncelleHepsi(); switchPane("grafik"); return "Koklear MAP grafiği açıldı."; }
+        if (q.indexOf("ayar") !== -1) { switchPane("ayarlar"); return "Koklear implant ayarları açıldı."; }
+        return null;
+      }
+    };
+  </script>
+  <script>
+    (function () {
+      var isaretler = [];
+      function noktaSayaciCiz() {
+        var svg = document.getElementById("modulGrafik"); if (!svg) return;
+        var eski = svg.querySelectorAll(".nx-mark-overlay"); for (var i = 0; i < eski.length; i++) eski[i].remove();
+        if (!isaretler.length) return;
+        var g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "nx-mark-overlay");
+        isaretler.forEach(function (it, idx) {
+          var cx = 75 + (idx % 10) * 62, cy = 26 + Math.floor(idx / 10) * 20;
+          var c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          c.setAttribute("cx", String(cx)); c.setAttribute("cy", String(cy)); c.setAttribute("r", "5"); c.setAttribute("fill", "var(--nx-ok)"); c.setAttribute("data-mark-idx", String(idx)); g.appendChild(c);
+          var t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          t.setAttribute("x", String(cx + 8)); t.setAttribute("y", String(cy + 4)); t.setAttribute("fill", "var(--nx-text)"); t.setAttribute("font-size", "10"); t.setAttribute("data-mark-idx", String(idx)); t.textContent = String(it.lcdAna || ("#" + (idx + 1))).slice(0, 14); g.appendChild(t);
+        });
+        svg.appendChild(g);
+      }
+      document.addEventListener("DOMContentLoaded", function () {
+        var bI = document.getElementById("btnIsaretle"), bY = document.getElementById("btnIsaretYenile"), bGY = document.getElementById("btnGrafikYenile"), bGG = document.getElementById("btnGrafikGeriAl"), bGA = document.getElementById("btnGrafikAc");
+        function isaretleVeKaydet() {
+          var snap = window.NX_CIHAZ_SNAPSHOT();
+          isaretler.push({ sira: isaretler.length + 1, tarih: new Date().toISOString(), kulak: snap.kulak, mod: snap.mod, lcdAna: snap.lcdAna, degerler: snap.degerler });
+          snap.noktalar = isaretler.slice();
+          if (window.NexTROlcumKayit && window.NexTROlcumKayit.otomatikIsaretleKaydet) window.NexTROlcumKayit.otomatikIsaretleKaydet(snap);
+          var sm = document.getElementById("sonucMetin"); if (sm) sm.textContent = "✓ İşaretlendi ve Kaydedildi (#" + isaretler.length + " · " + snap.lcdAna + ")";
+          noktaSayaciCiz();
+        }
+        function isaretGeriAl() {
+          if (!isaretler.length) return;
+          isaretler.pop();
+          if (isaretler.length > 0 && window.NexTROlcumKayit) { var snap = window.NX_CIHAZ_SNAPSHOT(); snap.noktalar = isaretler.slice(); window.NexTROlcumKayit.otomatikIsaretleKaydet(snap); }
+          else if (window.NexTROlcumKayit) window.NexTROlcumKayit.otomatikIsaretSil("koklear-implant");
+          noktaSayaciCiz();
+        }
+        function isaretYenile() {
+          isaretler = [];
+          if (window.NexTROlcumKayit) window.NexTROlcumKayit.otomatikIsaretYenile("koklear-implant");
+          guncelleHepsi(); noktaSayaciCiz();
+        }
+        if (bI) bI.addEventListener("click", isaretleVeKaydet);
+        if (bY) bY.addEventListener("click", isaretYenile);
+        if (bGY) bGY.addEventListener("click", isaretYenile);
+        if (bGG) bGG.addEventListener("click", isaretGeriAl);
+        if (bGA) bGA.addEventListener("click", function () { setTimeout(noktaSayaciCiz, 20); });
+      });
+    })();
+  </script>
+</body>
+</html>

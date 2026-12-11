@@ -63,6 +63,22 @@
             <span>WHO-2021: <strong id="lcdWho">Ölçüm Bekleniyor</strong></span>
             <span>Mercek: <strong id="lcdMercek">Yok (0 dB)</strong></span>
           </div>
+          <div class="nx-lcd-alt" id="lcdAbgSatir" style="display:none;margin-top:4px;padding-top:4px;border-top:1px solid var(--nx-border);">
+            <strong id="lcdAbgUyari" style="color:var(--nx-bad,#dc2626);"></strong>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu" id="acCondQuickHost" style="margin-bottom:6px;">
+          <div class="nx-ac-ctrl-ust">
+            <span>Kulak &amp; İletim Yolu</span>
+            <strong id="acQuickLbl">Sağ Kulak · Hava Yolu AC</strong>
+          </div>
+          <div class="nx-ac-freq-bar" role="group" aria-label="Hızlı Kulak ve İletim Yolu Seçimi">
+            <button type="button" class="nx-ac-freq-btn is-active" data-quick-ear="R" aria-pressed="true">Sağ (O/&lt;)</button>
+            <button type="button" class="nx-ac-freq-btn" data-quick-ear="L" aria-pressed="false">Sol (X/&gt;)</button>
+            <button type="button" class="nx-ac-freq-btn is-active" data-quick-cond="AC" aria-pressed="true">Hava Yolu AC</button>
+            <button type="button" class="nx-ac-freq-btn" data-quick-cond="BC" aria-pressed="false">Kemik Yolu BC</button>
+          </div>
         </div>
 
         <div class="nx-ac-ctrl-kutu" id="acFreqHost">
@@ -141,6 +157,9 @@
           <div class="nx-lcd-alt">
             <span>WHO-2021 Sınıflaması: <strong id="lcdGrafikWho">Ölçüm Bekleniyor</strong></span>
             <span>Katman: <strong id="lcdGrafikKatman">Kapalı</strong></span>
+          </div>
+          <div class="nx-lcd-alt" id="lcdGrafikAbgSatir" style="display:none;margin-top:4px;padding-top:4px;border-top:1px solid var(--nx-border);">
+            <strong id="lcdGrafikAbgUyari" style="color:var(--nx-bad,#dc2626);"></strong>
           </div>
         </div>
         <svg id="modulGrafik" viewBox="0 0 740 270" width="100%" height="270" role="img" aria-label="Canlı Odyogram (125 - 8000 Hz)" style="display:block;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);margin-bottom:8px;cursor:crosshair;"></svg>
@@ -549,12 +568,71 @@
       if (pta < 80) return "İleri Kayıp (65–79 dB)";
       return "Çok İleri (≥ 80 dB)";
     }
+    function abgAnalizEt() {
+      var enBuyuk = null;
+      ["R", "L"].forEach(function (ear) {
+        FREQS.forEach(function (f) {
+          var acV = durum.noktalar[ear].AC_M[f];
+          if (acV === undefined) acV = durum.noktalar[ear].AC[f];
+          var bcV = durum.noktalar[ear].BC_M[f];
+          if (bcV === undefined) bcV = durum.noktalar[ear].BC[f];
+          if (acV !== undefined && bcV !== undefined) {
+            var gap = Number(acV) - Number(bcV);
+            if (!enBuyuk || gap > enBuyuk.gap) {
+              enBuyuk = { var: gap >= 15, ear: ear, freq: f, gap: gap, ac: Number(acV), bc: Number(bcV) };
+            }
+          }
+        });
+      });
+      return enBuyuk || { var: false, ear: durum.ear, freq: durum.freq, gap: 0, ac: null, bc: null };
+    }
+    function syncQuickBar() {
+      var kulakTxt = durum.ear === "R" ? "Sağ Kulak" : "Sol Kulak";
+      var qLbl = document.getElementById("acQuickLbl");
+      if (qLbl) qLbl.textContent = kulakTxt + " · " + condEtiket(durum.cond);
+      document.querySelectorAll("#acCondQuickHost [data-quick-ear]").forEach(function (b) {
+        var on = b.getAttribute("data-quick-ear") === durum.ear;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      var isAc = (durum.cond === "AC" || durum.cond === "AC_M");
+      document.querySelectorAll("#acCondQuickHost [data-quick-cond]").forEach(function (b) {
+        var c = b.getAttribute("data-quick-cond");
+        var on = (c === "AC" && isAc) || (c === "BC" && !isAc);
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    function optGrupSec(id, val) {
+      var host = document.getElementById(id);
+      if (!host) return;
+      host.value = val;
+      var btns = host.querySelectorAll(".nx-opt-ico-btn");
+      var secLbl = "";
+      for (var i = 0; i < btns.length; i++) {
+        var on = btns[i].getAttribute("data-value") === val;
+        btns[i].classList.toggle("is-active", on);
+        btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+        if (on) {
+          btns[i].setAttribute("data-selected", "1");
+          secLbl = btns[i].getAttribute("data-label") || btns[i].textContent.trim();
+        } else {
+          btns[i].removeAttribute("data-selected");
+        }
+      }
+      var kutu = host.closest(".nx-ac-ctrl-kutu");
+      var lblEl = kutu ? kutu.querySelector("[data-opt-lbl='1']") : null;
+      if (lblEl && secLbl) lblEl.textContent = secLbl;
+    }
     function guncellePlateauGuard() {
       var d = durum.db;
       var karsi = durum.ear === "R" ? "Sol" : "Sağ";
       var iaSinir = durum.transducer === "ER-3A" ? 60 : (durum.transducer === "HDA-200" ? 50 : 40);
+      var abg = abgAnalizEt();
       var msg = "";
-      if (durum.cond === "BC" && d >= 10) {
+      if (abg.var) {
+        msg = "ABG ≥ 15 dB — Kemik Yolu Maskeleme Gerekli (" + (abg.ear === "R" ? "Sağ" : "Sol") + " " + abg.freq + " Hz · ABG: " + abg.gap + " dB).";
+      } else if (durum.cond === "BC" && d >= 10) {
         msg = "Plateau Guard (" + durum.transducer + "): Kemik yolu IA ≈ 0 dB — karşı (" + karsi + ") kulağa maskeleme önerilir.";
       } else if (durum.cond === "AC" && d >= iaSinir) {
         msg = "Plateau Guard Uyarısı (" + durum.transducer + "): " + d + " dB HL hava yolu eşiği IA (" + iaSinir + " dB) sınırını aştı — karşı kulak maskelemesi değerlendirin.";
@@ -582,7 +660,16 @@
       document.getElementById("lcdMercek").textContent = durum.lens ? ("Takılı (+" + mGain + " dB)") : "Yok (0 dB)";
       document.getElementById("tonSubLbl").textContent = "TON · " + modEtiket(durum.mod);
       var ab = document.getElementById("lcdAyarBilgi");
-      if (ab) ab.textContent = kulakTxt + " · " + modEtiket(durum.mod);
+      if (ab) ab.textContent = kulakTxt + " · " + condEtiket(durum.cond) + " · " + modEtiket(durum.mod);
+      var abg = abgAnalizEt();
+      var abgSat = document.getElementById("lcdAbgSatir");
+      var abgUyr = document.getElementById("lcdAbgUyari");
+      var gAbgSat = document.getElementById("lcdGrafikAbgSatir");
+      var gAbgUyr = document.getElementById("lcdGrafikAbgUyari");
+      var abgMetin = abg.var ? ("ABG ≥ 15 dB — Kemik Yolu Maskeleme Gerekli (" + (abg.ear === "R" ? "Sağ" : "Sol") + " " + abg.freq + " Hz · +" + abg.gap + " dB)") : "";
+      if (abgSat && abgUyr) { abgSat.style.display = abg.var ? "" : "none"; abgUyr.textContent = abgMetin; }
+      if (gAbgSat && gAbgUyr) { gAbgSat.style.display = abg.var ? "" : "none"; gAbgUyr.textContent = abgMetin; }
+      syncQuickBar();
       guncellePlateauGuard();
     }
     function cizOdyogram() {
@@ -641,15 +728,16 @@
           var bcVal = durum.noktalar[cfg.ear][bcCond][f];
           var bcSim = bcCond === "BC_M" ? (cfg.ear === "R" ? "[" : "]") : (cfg.ear === "R" ? "<" : ">");
           if (bcVal !== undefined) {
+            var bx = xs[idx] + (cfg.ear === "R" ? -11 : 11);
             var by = 18 + ((Number(bcVal) + 10) / 120) * 217;
             var seciliBc = seciliNokta && seciliNokta.ear === cfg.ear && seciliNokta.cond === bcCond && String(seciliNokta.freq) === String(f);
             if (seciliBc) {
-              svg.appendChild(svgEl("circle", { cx: xs[idx], cy: by, r: 10, fill: "none", stroke: "var(--nx-accent)", "stroke-width": "1.6", "stroke-dasharray": "3 2" }));
+              svg.appendChild(svgEl("circle", { cx: bx, cy: by, r: 10, fill: "none", stroke: "var(--nx-accent)", "stroke-width": "1.6", "stroke-dasharray": "3 2" }));
             }
-            var bt = svgEl("text", { x: xs[idx], y: by + 4, "text-anchor": "middle", fill: cfg.renk, "font-size": "12", "font-weight": "700", style: "pointer-events:none;" });
+            var bt = svgEl("text", { x: bx, y: by + 4, "text-anchor": "middle", fill: cfg.renk, "font-size": "12", "font-weight": "700", style: "pointer-events:none;" });
             bt.textContent = bcSim;
             svg.appendChild(bt);
-            var hitBc = svgEl("circle", { cx: xs[idx], cy: by, r: 13, fill: "transparent", style: "cursor:pointer;", "data-edit-ear": cfg.ear, "data-edit-cond": bcCond, "data-edit-freq": String(f) });
+            var hitBc = svgEl("circle", { cx: bx, cy: by, r: 13, fill: "transparent", style: "cursor:pointer;", "data-edit-ear": cfg.ear, "data-edit-cond": bcCond, "data-edit-freq": String(f) });
             svg.appendChild(hitBc);
           }
         });
@@ -657,6 +745,9 @@
           svg.insertBefore(svgEl("polyline", { points: acPts.join(" "), fill: "none", stroke: cfg.renk, "stroke-width": "2" }), svg.firstChild);
         }
       });
+      var leg = svgEl("text", { x: 380, y: 12, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "10.5" });
+      leg.textContent = "Sağ AC: O  ·  Sol AC: X  ·  Sağ BC: <  ·  Sol BC: >";
+      svg.appendChild(leg);
       guncelleEditBar();
     }
     function esigiIsaretle() {
@@ -794,6 +885,22 @@
         })(stepBtns[si]);
       }
 
+      document.querySelectorAll("#acCondQuickHost [data-quick-ear]").forEach(function (qb) {
+        qb.addEventListener("click", function () {
+          durum.ear = qb.getAttribute("data-quick-ear") || "R";
+          optGrupSec("acEarSel", durum.ear);
+          if (window.NexTRTactile) window.NexTRTactile.tick(0, 0.8);
+          guncelleLcd();
+        });
+      });
+      document.querySelectorAll("#acCondQuickHost [data-quick-cond]").forEach(function (qb) {
+        qb.addEventListener("click", function () {
+          durum.cond = qb.getAttribute("data-quick-cond") || "AC";
+          optGrupSec("acCondSel", durum.cond);
+          if (window.NexTRTactile) window.NexTRTactile.tick(0, 0.8);
+          guncelleLcd();
+        });
+      });
       document.getElementById("acEarSel").addEventListener("change", function (e) { durum.ear = e.target.value; guncelleLcd(); });
       document.getElementById("acModSel").addEventListener("change", function (e) { durum.mod = e.target.value; sesCanliGuncelle(); guncelleLcd(); });
       document.getElementById("acCondSel").addEventListener("change", function (e) { durum.cond = e.target.value; guncelleLcd(); });
@@ -987,6 +1094,7 @@
       }
     };
     window.NX_CIHAZ_SNAPSHOT = function () {
+      var abg = abgAnalizEt();
       return {
         cihazSlug: "ac40",
         cihazAd: "AC40 Saf Ses Odyometresi",
@@ -995,7 +1103,7 @@
         lcdAna: durum.db + " dB HL (" + durum.freq + " Hz)",
         lcdDetay: "Sağ SSO: " + (document.getElementById("lcdSagPta") || {}).textContent + " · Sol SSO: " + (document.getElementById("lcdSolPta") || {}).textContent,
         ozet: (document.getElementById("sonucMetin") || {}).textContent || "",
-        degerler: { freq: durum.freq, db: durum.db, ear: durum.ear, mod: durum.mod, cond: durum.cond, lens: durum.lens, transducer: durum.transducer, hfa: durum.hfa },
+        degerler: { freq: durum.freq, db: durum.db, ear: durum.ear, mod: durum.mod, cond: durum.cond, lens: durum.lens, transducer: durum.transducer, hfa: durum.hfa, abgMaxDb: abg.gap, abgMaskelemeGerekli: Boolean(abg.var) },
         noktalar: JSON.parse(JSON.stringify(durum.noktalar))
       };
     };

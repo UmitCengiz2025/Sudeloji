@@ -58,7 +58,21 @@
             <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M11 6a7 7 0 0 1 7 7c0 3.5-2.5 5-2.5 9a3 3 0 0 1-5 0"/><path d="M18 14c3-1 6 1 9 5"/><path d="M22 25c2-4 4-6 6-6"/><circle cx="24" cy="11" r="2"/></svg></span>
             <span class="nx-lcd-deger" id="lcdDeger">24 dB REIG</span>
           </div>
-          <div class="nx-lcd-alt" id="lcdAlt"><span>Hazır</span></div>
+          <div class="nx-lcd-alt" id="lcdAlt"><span>Hedef REIG: <strong id="lcdHedefReig">23 dB</strong></span><span>RMS Sapma: <strong id="lcdRmsSapma">0.0 dB</strong></span></div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu" id="remFormulQuick" style="margin-bottom:6px;">
+          <div class="nx-ac-ctrl-ust">
+            <span>Reçete Formülü &amp; Girdi Seviyesi</span>
+            <strong id="remQuickLbl">NAL-NL2 · 65 dB</strong>
+          </div>
+          <div class="nx-ac-freq-bar" role="group" aria-label="Reçete Hedef Formülü ve Girdi Seviyesi">
+            <button type="button" class="nx-ac-freq-btn is-active" data-rem-formul="NAL" aria-pressed="true">NAL-NL2</button>
+            <button type="button" class="nx-ac-freq-btn" data-rem-formul="DSL" aria-pressed="false">DSL v5.0</button>
+            <button type="button" class="nx-ac-freq-btn" data-rem-in="50" aria-pressed="false">50 dB</button>
+            <button type="button" class="nx-ac-freq-btn is-active" data-rem-in="65" aria-pressed="true">65 dB</button>
+            <button type="button" class="nx-ac-freq-btn" data-rem-in="80" aria-pressed="false">80 dB</button>
+          </div>
         </div>
 
         <div class="nx-dual-bar-grid">
@@ -100,6 +114,7 @@
             <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M11 6a7 7 0 0 1 7 7c0 3.5-2.5 5-2.5 9a3 3 0 0 1-5 0"/><path d="M18 14c3-1 6 1 9 5"/><path d="M22 25c2-4 4-6 6-6"/><circle cx="24" cy="11" r="2"/></svg></span>
             <span class="nx-lcd-deger" id="lcdGrafikVal">24 dB REIG</span>
           </div>
+          <div class="nx-lcd-alt"><span>REAR vs Hedef RMS Sapma: <strong id="lcdGrafikRms">0.0 dB</strong></span></div>
         </div>
         <svg id="modulGrafik" viewBox="0 0 740 270" width="100%" height="270" role="img" aria-label="REM-FIT Gerçek Kulak Ölçümü grafiği" style="display:block;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);margin-bottom:10px;"></svg>
         <div class="nx-dev-act-grid" style="margin-bottom:0;">
@@ -138,9 +153,9 @@
               <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6"/><path d="M4 18h16"/><path d="M7 14l4-5 3 3 5-6"/></svg></span>
               <span>NAL-NL2</span>
             </button>
-            <button type="button" class="nx-opt-ico-btn" data-value="DSL" aria-pressed="false" data-label="DSL v5" title="DSL v5">
+            <button type="button" class="nx-opt-ico-btn" data-value="DSL" aria-pressed="false" data-label="DSL v5.0" title="DSL v5.0">
               <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6"/><path d="M4 18h16"/><path d="M7 14l4-5 3 3 5-6"/></svg></span>
-              <span>DSL v5</span>
+              <span>DSL v5.0</span>
             </button>
           </div>
         </div>
@@ -348,12 +363,68 @@
       } catch (_) {}
     }
 
+    var REM_FREQS = [250, 500, 1000, 2000, 4000, 6000];
+    var REM_REUG = [1, 2, 3, 12, 14, 7];
     var anaVal = 24;
     var secKulak = "NAL";
     var secMod = "65";
     var secIkincil = 50;
     var anaCtrl = null;
     var secCtrl = null;
+
+    function remFormulAd() { return secKulak === "NAL" ? "NAL-NL2" : "DSL v5.0"; }
+    function remOptGrupSec(id, val) {
+      var host = document.getElementById(id);
+      if (!host) return;
+      host.value = val;
+      var btns = host.querySelectorAll(".nx-opt-ico-btn");
+      var secLbl = "";
+      for (var i = 0; i < btns.length; i++) {
+        var on = btns[i].getAttribute("data-value") === val;
+        btns[i].classList.toggle("is-active", on);
+        btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+        if (on) { btns[i].setAttribute("data-selected", "1"); secLbl = btns[i].getAttribute("data-label") || btns[i].textContent.trim(); }
+        else { btns[i].removeAttribute("data-selected"); }
+      }
+      var kutu = host.closest(".nx-ac-ctrl-kutu");
+      var lblEl = kutu ? kutu.querySelector("[data-opt-lbl='1']") : null;
+      if (lblEl && secLbl) lblEl.textContent = secLbl;
+    }
+    function syncRemQuick() {
+      var qLbl = document.getElementById("remQuickLbl");
+      if (qLbl) qLbl.textContent = remFormulAd() + " · " + secMod + " dB";
+      document.querySelectorAll("#remFormulQuick [data-rem-formul]").forEach(function (b) {
+        var on = b.getAttribute("data-rem-formul") === secKulak;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      document.querySelectorAll("#remFormulQuick [data-rem-in]").forEach(function (b) {
+        var on = b.getAttribute("data-rem-in") === String(secMod);
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    function remAnalizEt() {
+      var girdi = Number(secMod) || 65;
+      var kRatio = secKulak === "NAL" ? 0.46 : 0.54;
+      var compFark = girdi === 50 ? 4 : (girdi === 80 ? -5 : 0);
+      var hedefBaz = Math.round(secIkincil * kRatio) + compFark;
+      var hedefRear = [];
+      var olculenRear = [];
+      var sumSq = 0;
+      REM_FREQS.forEach(function (f, i) {
+        var hfOfs = i === 0 ? -4 : i === 1 ? -1 : i === 2 ? 2 : i === 3 ? 4 : i === 4 ? 2 : -4;
+        var dslEk = (secKulak === "DSL" && i >= 3) ? 3 : 0;
+        var mOfs = i === 0 ? -2 : i === 1 ? 0 : i === 2 ? 3 : i === 3 ? 4 : i === 4 ? 1 : -5;
+        var hRear = girdi + REM_REUG[i] + Math.max(0, hedefBaz + hfOfs + dslEk);
+        var oRear = girdi + REM_REUG[i] + Math.max(0, anaVal + mOfs);
+        hedefRear.push(Number(hRear.toFixed(1)));
+        olculenRear.push(Number(oRear.toFixed(1)));
+        sumSq += Math.pow(oRear - hRear, 2);
+      });
+      var rms = Math.sqrt(sumSq / REM_FREQS.length);
+      return { hedefBaz: hedefBaz, hedefRear: hedefRear, olculenRear: olculenRear, rms: Number(rms.toFixed(1)) };
+    }
 
     function guncelleHepsi() {
       var lcdK = document.getElementById("lcdKanal");
@@ -362,24 +433,36 @@
       var sonuc = document.getElementById("sonucMetin");
       var svg = document.getElementById("modulGrafik");
 
-          var hedef = Math.round(secIkincil * (secKulak === "NAL" ? 0.46 : 0.54));
-          var fark = anaVal - hedef;
-          var uyum = Math.abs(fark) <= 3 ? "Hedef ±3 dB Uyumlu" : fark > 3 ? "Aşırı Kazanç" : "Yetersiz Kazanç";
-          lcdK.textContent = secKulak + " · " + secMod + " dB Girdi · PTA=" + secIkincil + " dB";
-          lcdD.textContent = anaVal + " dB";
-          lcdAlt.innerHTML = "<span>Hedef REIG: <strong>" + hedef + " dB</strong></span><span>Uyum: <strong>" + uyum + "</strong></span>";
-          sonuc.innerHTML = "<strong>" + secKulak + " (" + secMod + " dB):</strong> Hedef = " + hedef + " dB · Ölçülen = " + anaVal + " dB (Fark: " + (fark >= 0 ? "+" : "") + fark + " dB) · <strong>" + uyum + "</strong>.";
-          eksenCiz(svg, "Frekans (250 - 6000 Hz)", "Kazanç (dB)");
-          var tPts = [], mPts = [];
-          [0,1,2,3,4,5].forEach(function (i) {
+          var an = remAnalizEt();
+          var fark = anaVal - an.hedefBaz;
+          var uyum = an.rms <= 3.5 ? "Hedef Uyumlu (±3.5 dB)" : fark > 0 ? "Aşırı Kazanç" : "Yetersiz Kazanç";
+          lcdK.textContent = remFormulAd() + " · " + secMod + " dB Girdi · PTA=" + secIkincil + " dB";
+          lcdD.textContent = anaVal + " dB REIG · RMS " + an.rms.toFixed(1) + " dB";
+          lcdAlt.innerHTML = "<span>Hedef REIG: <strong id=\"lcdHedefReig\">" + an.hedefBaz + " dB</strong></span><span>RMS Sapma: <strong id=\"lcdRmsSapma\">" + an.rms.toFixed(1) + " dB</strong></span><span>Uyum: <strong>" + uyum + "</strong></span>";
+          var gRms = document.getElementById("lcdGrafikRms");
+          if (gRms) gRms.textContent = an.rms.toFixed(1) + " dB (" + remFormulAd() + ")";
+          sonuc.innerHTML = "<strong>" + remFormulAd() + " (" + secMod + " dB):</strong> Hedef = " + an.hedefBaz + " dB · Ölçülen = " + anaVal + " dB (RMS Sapma: <strong>" + an.rms.toFixed(1) + " dB</strong>) · <strong>" + uyum + "</strong>.";
+          eksenCiz(svg, "Frekans (250 - 6000 Hz)", "REAR (dB SPL)");
+          var tPts = [], mPts = [], bandPtsTop = [], bandPtsBot = [];
+          REM_FREQS.forEach(function (f, i) {
             var x = 85 + i * 115;
-            var tVal = hedef + (i === 2 ? 4 : i === 5 ? -5 : 0);
-            var mVal = anaVal + (i === 2 ? 4 : i === 5 ? -5 : 0);
-            tPts.push(x + "," + (225 - tVal * 3.8).toFixed(1));
-            mPts.push(x + "," + (225 - mVal * 3.8).toFixed(1));
+            var yH = 232 - Math.max(5, Math.min(95, (an.hedefRear[i] - 40))) * 2.1;
+            var yM = 232 - Math.max(5, Math.min(95, (an.olculenRear[i] - 40))) * 2.1;
+            tPts.push(x + "," + yH.toFixed(1));
+            mPts.push(x + "," + yM.toFixed(1));
+            bandPtsTop.push(x + "," + Math.max(20, yH - 10).toFixed(1));
+            bandPtsBot.unshift(x + "," + Math.min(232, yH + 10).toFixed(1));
+            var fl = svgEl("text", { x: x, y: 248, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "10" });
+            fl.textContent = f >= 1000 ? (f / 1000) + "k" : String(f);
+            svg.appendChild(fl);
           });
+          svg.appendChild(svgEl("polygon", { points: bandPtsTop.concat(bandPtsBot).join(" "), fill: "var(--nx-muted)", opacity: "0.10" }));
           svg.appendChild(svgEl("polyline", { points: tPts.join(" "), fill: "none", stroke: "var(--nx-muted)", "stroke-width": "2", "stroke-dasharray": "5 4" }));
-          svg.appendChild(svgEl("polyline", { points: mPts.join(" "), fill: "none", stroke: "var(--nx-accent)", "stroke-width": "2.2" }));
+          svg.appendChild(svgEl("polyline", { points: mPts.join(" "), fill: "none", stroke: "var(--nx-accent)", "stroke-width": "2.4" }));
+          var rmsLbl = svgEl("text", { x: 695, y: 14, "text-anchor": "end", fill: "var(--nx-text)", "font-size": "10.5", "font-weight": "600" });
+          rmsLbl.textContent = remFormulAd() + " · Hedef (kesikli) vs REAR (düz) · RMS Sapma: " + an.rms.toFixed(1) + " dB";
+          svg.appendChild(rmsLbl);
+          syncRemQuick();
         
       var gVal = document.getElementById("lcdGrafikVal");
       if (gVal && lcdD) gVal.textContent = lcdD.textContent;
@@ -403,6 +486,22 @@
         min: 25, max: 90, step: 1, value: 50,
         unit: "", label: "Vaka PTA (dB HL)", knobLabel: "İKİNCİL",
         onChange: function (v) { secIkincil = v; guncelleHepsi(); }
+      });
+      document.querySelectorAll("#remFormulQuick [data-rem-formul]").forEach(function (qb) {
+        qb.addEventListener("click", function () {
+          secKulak = qb.getAttribute("data-rem-formul") || "NAL";
+          remOptGrupSec("modSel", secKulak);
+          if (window.NexTRTactile) window.NexTRTactile.tick(0, 0.8);
+          guncelleHepsi();
+        });
+      });
+      document.querySelectorAll("#remFormulQuick [data-rem-in]").forEach(function (qb) {
+        qb.addEventListener("click", function () {
+          secMod = qb.getAttribute("data-rem-in") || "65";
+          remOptGrupSec("turSel", secMod);
+          if (window.NexTRTactile) window.NexTRTactile.tick(0, 0.8);
+          guncelleHepsi();
+        });
       });
       document.getElementById("modSel").addEventListener("change", function (e) { secKulak = e.target.value; guncelleHepsi(); });
       document.getElementById("turSel").addEventListener("change", function (e) { secMod = e.target.value; guncelleHepsi(); });
@@ -451,6 +550,7 @@
       guncelleHepsi();
     });
     window.NX_CIHAZ_SNAPSHOT = function () {
+      var an = remAnalizEt();
       return {
         cihazSlug: "rem-fit",
         cihazAd: "REM-FIT Ger\u00e7ek Kulak \u00d6l\u00e7\u00fcm\u00fc",
@@ -459,7 +559,7 @@
         lcdAna: (document.getElementById("lcdDeger") || {}).textContent || "",
         lcdDetay: (document.getElementById("lcdKanal") || {}).textContent || "",
         ozet: (document.getElementById("sonucMetin") || {}).textContent || "",
-        degerler: { anaVal: anaVal, secKulak: secKulak, secMod: secMod, secIkincil: secIkincil },
+        degerler: { anaVal: anaVal, formul: remFormulAd(), girdiDb: Number(secMod), ptaDb: secIkincil, reigDb: anaVal, rmsSapmaDb: an.rms, hedefRear: an.hedefRear, olculenRear: an.olculenRear, secKulak: secKulak, secMod: secMod, secIkincil: secIkincil },
         noktalar: []
       };
     };

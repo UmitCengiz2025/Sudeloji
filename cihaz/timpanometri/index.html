@@ -58,7 +58,20 @@
             <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 15h6l4-3v6l-4-3"/><rect x="14" y="6" width="14" height="20" rx="2.5"/><path d="M16 21c2.5 0 3.5-9 5-9s2.5 9 5 9"/><path d="M16 22h10"/></svg></span>
             <span class="nx-lcd-deger" id="lcdDeger">-10 daPa</span>
           </div>
-          <div class="nx-lcd-alt" id="lcdAlt"><span>Hazır</span></div>
+          <div class="nx-lcd-alt" id="lcdAlt"><span>Jerger Tip: <strong id="lcdJergerTip">Tip A (Normal)</strong></span><span>Prob: <strong id="lcdProbMod">226 Hz Yetişkin</strong></span></div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu" id="tympProbQuick" style="margin-bottom:6px;">
+          <div class="nx-ac-ctrl-ust">
+            <span>Prob Tonu &amp; Kulak</span>
+            <strong id="tympQuickLbl">Sağ · 226 Hz Yetişkin</strong>
+          </div>
+          <div class="nx-ac-freq-bar" role="group" aria-label="Hızlı Prob Tonu Seçimi">
+            <button type="button" class="nx-ac-freq-btn is-active" data-tymp-prob="226" aria-pressed="true">226 Hz Yetişkin</button>
+            <button type="button" class="nx-ac-freq-btn" data-tymp-prob="1000" aria-pressed="false">1000 Hz Yenidoğan</button>
+            <button type="button" class="nx-ac-freq-btn is-active" data-tymp-ear="R" aria-pressed="true">Sağ</button>
+            <button type="button" class="nx-ac-freq-btn" data-tymp-ear="L" aria-pressed="false">Sol</button>
+          </div>
         </div>
 
         <div class="nx-dual-bar-grid">
@@ -100,6 +113,7 @@
             <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 15h6l4-3v6l-4-3"/><rect x="14" y="6" width="14" height="20" rx="2.5"/><path d="M16 21c2.5 0 3.5-9 5-9s2.5 9 5 9"/><path d="M16 22h10"/></svg></span>
             <span class="nx-lcd-deger" id="lcdGrafikVal">-10 daPa</span>
           </div>
+          <div class="nx-lcd-alt"><span>Jerger Sınıflaması: <strong id="lcdGrafikJerger">Tip A (Normal)</strong></span></div>
         </div>
         <svg id="modulGrafik" viewBox="0 0 740 270" width="100%" height="270" role="img" aria-label="Timpanometri (İmmitans) grafiği" style="display:block;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);margin-bottom:10px;"></svg>
         <div class="nx-dev-act-grid" style="margin-bottom:0;">
@@ -154,7 +168,7 @@
               <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="6" width="14" height="12" rx="2"/><path d="M8 12h8"/></svg></span>
               <span>226 Hz</span>
             </button>
-            <button type="button" class="nx-opt-ico-btn" data-value="1000" aria-pressed="false" data-label="1000 Hz Pediatrik" title="1000 Hz Pediatrik">
+            <button type="button" class="nx-opt-ico-btn" data-value="1000" aria-pressed="false" data-label="1000 Hz Yenidoğan" title="1000 Hz Yenidoğan">
               <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="6" width="14" height="12" rx="2"/><path d="M8 12h8"/></svg></span>
               <span>1000 Hz</span>
             </button>
@@ -375,6 +389,48 @@
     var anaCtrl = null;
     var secCtrl = null;
 
+    function jergerSinifla(basincDaPa, kompMl, probHz) {
+      var minKomp = (String(probHz) === "1000") ? 0.15 : 0.20;
+      if (kompMl < minKomp) return { kod: "Tip B", etiket: "Tip B (Düz · Orta Kulak Efüzyonu)" };
+      if (basincDaPa < -100) return { kod: "Tip C", etiket: "Tip C (Negatif Basınç · Östaki Disfonksiyonu)" };
+      if (kompMl > 1.60) return { kod: "Tip Ad", etiket: "Tip Ad (Hipermobil · Ossiküler Ayrılma)" };
+      if (kompMl < 0.30) return { kod: "Tip As", etiket: "Tip As (Sert · Otoskleroz / Timpanoskleroz)" };
+      return { kod: "Tip A", etiket: "Tip A (Normal Orta Kulak)" };
+    }
+    function syncTympQuick() {
+      var probAd = String(secMod) === "1000" ? "1000 Hz Yenidoğan" : "226 Hz Yetişkin";
+      var kulakAd = secKulak === "R" ? "Sağ" : "Sol";
+      var qLbl = document.getElementById("tympQuickLbl");
+      if (qLbl) qLbl.textContent = kulakAd + " · " + probAd;
+      document.querySelectorAll("#tympProbQuick [data-tymp-prob]").forEach(function (b) {
+        var on = b.getAttribute("data-tymp-prob") === String(secMod);
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      document.querySelectorAll("#tympProbQuick [data-tymp-ear]").forEach(function (b) {
+        var on = b.getAttribute("data-tymp-ear") === secKulak;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    function tympOptGrupSec(id, val) {
+      var host = document.getElementById(id);
+      if (!host) return;
+      host.value = val;
+      var btns = host.querySelectorAll(".nx-opt-ico-btn");
+      var secLbl = "";
+      for (var i = 0; i < btns.length; i++) {
+        var on = btns[i].getAttribute("data-value") === val;
+        btns[i].classList.toggle("is-active", on);
+        btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+        if (on) { btns[i].setAttribute("data-selected", "1"); secLbl = btns[i].getAttribute("data-label") || btns[i].textContent.trim(); }
+        else { btns[i].removeAttribute("data-selected"); }
+      }
+      var kutu = host.closest(".nx-ac-ctrl-kutu");
+      var lblEl = kutu ? kutu.querySelector("[data-opt-lbl='1']") : null;
+      if (lblEl && secLbl) lblEl.textContent = secLbl;
+    }
+
     function guncelleHepsi() {
       var lcdK = document.getElementById("lcdKanal");
       var lcdD = document.getElementById("lcdDeger");
@@ -383,12 +439,20 @@
       var svg = document.getElementById("modulGrafik");
 
           var komp = Number((secIkincil * 0.05).toFixed(2));
-          var tip = komp < 0.2 ? "Tip B (Düz · Efüzyon)" : anaVal < -100 ? "Tip C (Negatif Basınç)" : komp > 1.6 ? "Tip Ad (Hipermobil)" : komp < 0.3 ? "Tip As (Sert / Otoskleroz)" : "Tip A (Normal)";
-          lcdK.textContent = (secKulak === "R" ? "Sağ Kulak" : "Sol Kulak") + " · " + secMod + " Hz Prob · Komp: " + komp + " ml";
-          lcdD.textContent = anaVal + " daPa";
-          lcdAlt.innerHTML = "<span>Jerger Sınıfı: <strong>" + tip + "</strong></span>";
-          sonuc.innerHTML = "<strong>" + (secKulak === "R" ? "Sağ" : "Sol") + " (" + secMod + " Hz):</strong> Tepe = " + anaVal + " daPa, Kompliyans = " + komp + " ml · <strong>" + tip + "</strong>.";
+          var jerger = jergerSinifla(anaVal, komp, secMod);
+          var probAd = String(secMod) === "1000" ? "1000 Hz Yenidoğan" : "226 Hz Yetişkin";
+          lcdK.textContent = (secKulak === "R" ? "Sağ Kulak" : "Sol Kulak") + " · " + probAd + " · Komp: " + komp.toFixed(2) + " ml";
+          lcdD.textContent = anaVal + " daPa · " + jerger.kod;
+          lcdAlt.innerHTML = "<span>Jerger Sınıfı: <strong id=\"lcdJergerTip\">" + jerger.etiket + "</strong></span><span>Prob: <strong id=\"lcdProbMod\">" + probAd + "</strong></span>";
+          var gj = document.getElementById("lcdGrafikJerger");
+          if (gj) gj.textContent = jerger.etiket + " · " + probAd;
+          sonuc.innerHTML = "<strong>" + (secKulak === "R" ? "Sağ" : "Sol") + " (" + probAd + "):</strong> Tepe = " + anaVal + " daPa, Kompliyans = " + komp.toFixed(2) + " ml · <strong>" + jerger.etiket + "</strong>.";
           eksenCiz(svg, "Basınç (-300 .. +150 daPa)", "Kompliyans (ml)");
+          var normX1 = 60 + ((-100 + 300) / 450) * 640;
+          var normX2 = 60 + ((50 + 300) / 450) * 640;
+          var normY1 = 230 - Math.min(1.0, 1.6 / 2.2) * 195;
+          var normY2 = 230 - Math.min(1.0, 0.3 / 2.2) * 195;
+          svg.appendChild(svgEl("rect", { x: normX1.toFixed(1), y: normY1.toFixed(1), width: (normX2 - normX1).toFixed(1), height: (normY2 - normY1).toFixed(1), fill: "none", stroke: "var(--nx-muted)", "stroke-width": "1", "stroke-dasharray": "4 3" }));
           var pts = [];
           for (var p = -300; p <= 150; p += 15) {
             var px = 60 + ((p + 300) / 450) * 640;
@@ -397,6 +461,7 @@
             pts.push(px.toFixed(1) + "," + py.toFixed(1));
           }
           svg.appendChild(svgEl("polyline", { points: pts.join(" "), fill: "none", stroke: "var(--nx-accent)", "stroke-width": "2.2" }));
+          syncTympQuick();
         
       var gVal = document.getElementById("lcdGrafikVal");
       if (gVal && lcdD) gVal.textContent = lcdD.textContent;
@@ -420,6 +485,22 @@
         min: 0, max: 50, step: 1, value: 15,
         unit: "", label: "Statik Kompliyans (x0.05 ml)", knobLabel: "İKİNCİL",
         onChange: function (v) { secIkincil = v; guncelleHepsi(); }
+      });
+      document.querySelectorAll("#tympProbQuick [data-tymp-prob]").forEach(function (qb) {
+        qb.addEventListener("click", function () {
+          secMod = qb.getAttribute("data-tymp-prob") || "226";
+          tympOptGrupSec("turSel", secMod);
+          if (window.NexTRTactile) window.NexTRTactile.tick(0, 0.8);
+          guncelleHepsi();
+        });
+      });
+      document.querySelectorAll("#tympProbQuick [data-tymp-ear]").forEach(function (qb) {
+        qb.addEventListener("click", function () {
+          secKulak = qb.getAttribute("data-tymp-ear") || "R";
+          tympOptGrupSec("modSel", secKulak);
+          if (window.NexTRTactile) window.NexTRTactile.tick(0, 0.8);
+          guncelleHepsi();
+        });
       });
       document.getElementById("modSel").addEventListener("change", function (e) { secKulak = e.target.value; guncelleHepsi(); });
       document.getElementById("turSel").addEventListener("change", function (e) { secMod = e.target.value; guncelleHepsi(); });
@@ -468,6 +549,8 @@
       guncelleHepsi();
     });
     window.NX_CIHAZ_SNAPSHOT = function () {
+      var komp = Number((secIkincil * 0.05).toFixed(2));
+      var jerger = jergerSinifla(anaVal, komp, secMod);
       return {
         cihazSlug: "timpanometri",
         cihazAd: "Timpanometri (\u0130mmitans)",
@@ -476,7 +559,7 @@
         lcdAna: (document.getElementById("lcdDeger") || {}).textContent || "",
         lcdDetay: (document.getElementById("lcdKanal") || {}).textContent || "",
         ozet: (document.getElementById("sonucMetin") || {}).textContent || "",
-        degerler: { anaVal: anaVal, secKulak: secKulak, secMod: secMod, secIkincil: secIkincil },
+        degerler: { anaVal: anaVal, tepeBasincDaPa: anaVal, kompliyansMl: komp, probHz: Number(secMod), jergerTip: jerger.kod, secKulak: secKulak, secMod: secMod, secIkincil: secIkincil },
         noktalar: []
       };
     };
