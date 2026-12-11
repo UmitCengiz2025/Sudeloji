@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>25 Klinik Cihaz Vitrini (3D Hologram Kartlar) · Sudeloji</title>
+  <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261210v37">
+  <link rel="stylesheet" href="/static/css/nx_glass_select.css">
+  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261210v37">
+  <script src="/config.js?v=20261210v32"></script>
+  <script src="/static/js/core/sud_static_api_shim.js?v=20261210v32"></script>
+  <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
+  <script src="/static/js/nx_glass_select.js" defer></script>
+  <script src="/static/js/nx_tactile_cihaz.js?v=20261210v35" defer></script>
+  <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261210v37" defer></script>
+  <style>
+    .nx-vitrin-wrap { padding: 10px 14px 20px; }
+    .nx-vitrin-bar-ctrl {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      border: 1px solid var(--nx-border);
+      border-radius: 8px;
+      background: var(--nx-surface-alt, rgba(128,128,128,0.04));
+    }
+    .nx-vitrin-filtre {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .nx-vitrin-arac {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .nx-vitrin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--nx-border);
+      background: var(--nx-surface);
+      color: var(--nx-text);
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+    }
+    .nx-vitrin-btn:hover:not(:disabled) {
+      border-color: var(--nx-accent);
+    }
+    .nx-vitrin-btn.is-active {
+      background: var(--nx-accent);
+      border-color: var(--nx-accent);
+      color: #ffffff;
+    }
+    .nx-vitrin-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .nx-vitrin-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    /* Kart Taşıma Bilgi Alanı */
+    .nx-drag-info-box {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--nx-border);
+      border-radius: 10px;
+      background: var(--nx-surface);
+      text-align: center;
+    }
+    .nx-drag-info-box.is-open { display: block; }
+    .nx-drag-info-box h2 { font-size: 15px; margin: 0 0 4px; color: var(--nx-text); }
+    .nx-drag-info-box p { font-size: 12px; color: var(--nx-muted); margin: 0 0 10px; }
+    .nx-drag-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .nx-info-demo-card {
+      position: relative;
+      height: 70px;
+      border: 1px solid var(--nx-border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--nx-text);
+      background: var(--nx-surface-alt, rgba(128,128,128,0.06));
+      cursor: grab;
+      user-select: none;
+      overflow: hidden;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .nx-info-demo-card:hover { border-color: var(--nx-accent); }
+
+    /* 25 Cihaz Hologram Kart Izgarası */
+    .nx-vitrin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+      width: 100%;
+      padding: 4px 2px 16px;
+    }
+    .vh-card-wrap {
+      perspective: 1000px;
+      cursor: grab;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .vh-card-wrap.is-dragging {
+      opacity: 0.35;
+      transform: scale(0.96);
+    }
+    .vh-card-wrap.is-drag-over .vh-card-3d {
+      border-color: var(--nx-accent);
+      box-shadow: 0 0 0 1px var(--nx-accent), 0 14px 28px rgba(0, 0, 0, 0.18);
+    }
+    .vh-card-wrap[hidden] { display: none !important; }
+
+    .vh-card-3d {
+      --h-mouse-x: 50%;
+      --h-mouse-y: 50%;
+      --h-hue-rotate: 0deg;
+      --c-hue-rotate: 0deg;
+      --c-svg-url: none;
+      --h-svg-url: none;
+      --vh-card-bg: var(--nx-surface);
+      --vh-card-ink: var(--nx-text);
+      --vh-card-muted: var(--nx-muted);
+      --vh-card-tint: rgba(37, 99, 235, 0.08);
+      --vh-strip-bg: rgba(15, 23, 42, 0.06);
+
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 256px;
+      border-radius: 12px;
+      border: 1px solid var(--nx-border);
+      background: var(--vh-card-bg);
+      color: var(--vh-card-ink);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.24s ease-out, border-color 0.2s ease, box-shadow 0.24s ease-out;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+    }
+
+    /* Grup Bazlı Dengeli 0xCF Kart Tonları */
+    .vh-card-3d[data-grup="saf-ses-konusma"] { --vh-card-tint: rgba(37, 99, 235, 0.07); }
+    .vh-card-3d[data-grup="orta-kulak-imitans"] { --vh-card-tint: rgba(13, 148, 136, 0.08); }
+    .vh-card-3d[data-grup="elektrofizyoloji"] { --vh-card-tint: rgba(79, 70, 229, 0.08); }
+    .vh-card-3d[data-grup="vestibuler-denge"] { --vh-card-tint: rgba(217, 119, 6, 0.08); }
+    .vh-card-3d[data-grup="isitme-cihazi-tinnitus"] { --vh-card-tint: rgba(5, 150, 105, 0.08); }
+    .vh-card-3d[data-grup="merkezi-akustik"] { --vh-card-tint: rgba(100, 116, 139, 0.09); }
+
+    :root[data-theme="dark"] .vh-card-3d {
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      --vh-strip-bg: rgba(255, 255, 255, 0.05);
+    }
+    :root[data-theme="renkli"] .vh-card-3d {
+      background: #f8fbff;
+      --vh-strip-bg: rgba(30, 64, 175, 0.06);
+    }
+    :root[data-theme="dokulu"] .vh-card-3d {
+      background: #f7f5ef;
+      --vh-strip-bg: rgba(68, 64, 60, 0.06);
+    }
+
+    .vh-card-wrap:hover .vh-card-3d {
+      border-color: var(--nx-accent);
+      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.16);
+    }
+
+    /* Kart Doku Katmanı (::before) ve Prizmatik Yansıma Katmanı (::after) */
+    .vh-card-3d::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: var(--vh-card-tint);
+      background-image: var(--c-svg-url);
+      background-repeat: repeat;
+      background-size: 72px 72px;
+      opacity: 0.42;
+      filter: hue-rotate(var(--c-hue-rotate));
+    }
+    .vh-card-3d::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(
+        260px circle at var(--h-mouse-x) var(--h-mouse-y),
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(56, 189, 248, 0.12) 28%,
+        rgba(168, 85, 247, 0.08) 54%,
+        transparent 78%
+      );
+      filter: hue-rotate(var(--h-hue-rotate));
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .vh-card-wrap:hover .vh-card-3d::after {
+      opacity: 1;
+    }
+
+    /* Üst ve Alt Hologram Şeritleri */
+    .vh-strip {
+      position: relative;
+      z-index: 3;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 10px;
+      background: var(--vh-strip-bg);
+      border-bottom: 1px solid var(--nx-border);
+      overflow: hidden;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 10px;
+      letter-spacing: 0.2px;
+      color: var(--vh-card-muted);
+      user-select: none;
+    }
+    .vh-strip-bottom {
+      border-bottom: none;
+      border-top: 1px solid var(--nx-border);
+    }
+    .vh-strip::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: var(--h-svg-url);
+      background-repeat: repeat;
+      background-size: 14px 14px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .vh-strip::after {
+      content: '';
+      position: absolute;
+      inset: -120%;
+      background: radial-gradient(
+        220px circle at var(--h-mouse-x) var(--h-mouse-y),
+        rgba(14, 165, 233, 0.26) 0%,
+        rgba(236, 72, 153, 0.16) 40%,
+        rgba(34, 197, 94, 0.14) 70%,
+        transparent 95%
+      );
+      filter: hue-rotate(var(--h-hue-rotate));
+      opacity: 0.72;
+      pointer-events: none;
+    }
+    .vh-strip span {
+      position: relative;
+      z-index: 2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Sağ Üst Dairesel Hologram Pul */
+    .vh-stamp {
+      position: absolute;
+      top: 32px;
+      right: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--nx-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      overflow: hidden;
+      background: var(--nx-surface);
+      transform: translateZ(26px);
+      pointer-events: none;
+    }
+    .vh-stamp::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: var(--h-svg-url);
+      background-size: 12px 12px;
+      opacity: 0.6;
+    }
+    .vh-stamp::after {
+      content: '';
+      position: absolute;
+      inset: -60%;
+      background: radial-gradient(
+        140px circle at var(--h-mouse-x) var(--h-mouse-y),
+        rgba(59, 130, 246, 0.34) 0%,
+        rgba(16, 185, 129, 0.28) 38%,
+        rgba(244, 63, 94, 0.24) 72%,
+        transparent 100%
+      );
+      filter: hue-rotate(var(--h-hue-rotate));
+    }
+    .vh-stamp span {
+      position: relative;
+      z-index: 2;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--nx-text);
+    }
+
+    /* Kart İçeriği */
+    .vh-body {
+      position: relative;
+      z-index: 3;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px 14px 14px;
+      gap: 8px;
+      transform: translateZ(16px);
+    }
+    .vh-ico-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      border: 1px solid var(--nx-border);
+      background: var(--nx-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--nx-accent);
+    }
+    .vh-ico-box svg {
+      width: 30px;
+      height: 30px;
+      stroke: currentColor;
+      stroke-width: 1.45;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .vh-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--vh-card-ink);
+      margin: 0;
+    }
+    .vh-desc {
+      font-size: 11.5px;
+      line-height: 1.38;
+      color: var(--vh-card-muted);
+      margin: 0;
+      min-height: 32px;
+    }
+    .vh-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 4px;
+      width: 100%;
+    }
+    .vh-open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--nx-accent);
+      background: var(--nx-accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .vh-open-btn:hover { opacity: 0.92; }
+    .vh-hide-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--nx-border);
+      background: var(--nx-surface);
+      color: var(--nx-muted);
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .vh-hide-btn:hover {
+      border-color: var(--nx-text);
+      color: var(--nx-text);
+    }
+
+    /* Gizli Kartlar Alanı */
+    .nx-hidden-cards {
+      display: none;
+      margin-top: 8px;
+      padding: 12px 14px;
+      border: 1px solid var(--nx-border);
+      border-radius: 8px;
+      background: var(--nx-surface);
+    }
+    .nx-hidden-cards.is-open { display: block; }
+    .nx-hidden-cards-head {
+      font-size: 13px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: var(--nx-text);
+    }
+    .nx-hidden-cards-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vh-card-3d, .vh-card-wrap { transition: none !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body data-cihaz-slug="vitrin">
+  <main class="nx-a5-wrap nx-vitrin-wrap">
+    <header class="nx-a5-bar">
+      <div class="nx-a5-bar-sol">
+        <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Sudeloji Logo">
+        <div class="nx-a5-title-group">
+          <span class="nx-a5-brand">25 Cihaz Hologram Kart Vitrini</span>
+          <span class="nx-a5-subtitle">3D eğimli hologram kartlar · sürükle-bırak kalıcı sıra · grup filtresi</span>
+        </div>
+      </div>
+      <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+        <a class="nx-a5-nav-link" href="/index.html">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          <span>Geri</span>
+        </a>
+        <a class="nx-a5-nav-link" href="/index.html" data-nx-ana="1">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>Ana Sayfa</span>
+        </a>
+      </nav>
+    </header>
+
+    <section class="nx-a5-sec" aria-labelledby="vitrin-h1">
+      <div class="nx-a5-sec-head">
+        <div class="nx-dev-head-bar">
+          <div class="nx-dev-head-center">
+            <h1 id="vitrin-h1">Sudeloji · 25 Klinik Odyoloji Cihaz Vitrini</h1>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE 1: VİTRİN -->
+      <div id="paneVitrin" class="nx-dev-pane is-active">
+        <div class="nx-vitrin-bar-ctrl">
+          <div class="nx-vitrin-filtre" id="vitrinFiltreBar" role="group" aria-label="Klinik Grup Filtresi">
+            <button type="button" class="nx-vitrin-btn is-active" data-grup-filtre="ALL" aria-pressed="true">Tümü (25)</button>
+            <button type="button" class="nx-vitrin-btn" data-grup-filtre="saf-ses-konusma" aria-pressed="false">Saf Ses (6)</button>
+            <button type="button" class="nx-vitrin-btn" data-grup-filtre="orta-kulak-imitans" aria-pressed="false">Orta Kulak (2)</button>
+            <button type="button" class="nx-vitrin-btn" data-grup-filtre="elektrofizyoloji" aria-pressed="false">Elektrofizyoloji (4)</button>
+            <button type="button" class="nx-vitrin-btn" data-grup-filtre="vestibuler-denge" aria-pressed="false">Vestibüler (4)</button>
+            <button type="button" class="nx-vitrin-btn" data-grup-filtre="isitme-cihazi-tinnitus" aria-pressed="false">Cihaz &amp; İmplant (5)</button>
+            <button type="button" class="nx-vitrin-btn" data-grup-filtre="merkezi-akustik" aria-pressed="false">Merkezi (4)</button>
+          </div>
+          <div class="nx-vitrin-arac">
+            <button type="button" class="nx-vitrin-btn" id="btnKartTasiBilgi" aria-expanded="false">Kart Taşıma</button>
+            <button type="button" class="nx-vitrin-btn" id="btnSirayiSifirla">Sırayı Sıfırla</button>
+            <button type="button" class="nx-vitrin-btn" id="btnTumunuGoster" disabled>Gizli Yok</button>
+          </div>
+        </div>
+
+        <!-- Kartları Taşıma Bilgi Alanı (Referans Tasarım) -->
+        <div id="dragInfoSection" class="nx-drag-info-box" aria-live="polite">
+          <h2>Kartları Taşıma Bilgisi</h2>
+          <p>Kartların yerlerini değiştirmek için herhangi bir cihaz kartını tutup sürükleyerek hedef kartın üzerine bırakın. Düzeniniz tarayıcı belleğinde kalıcı saklanır.</p>
+          <div class="nx-drag-info-grid" id="dragInfoDemoGrid">
+            <div class="nx-info-demo-card" draggable="true" data-demo="1">1 · Tut</div>
+            <div class="nx-info-demo-card" draggable="true" data-demo="2">2 · Sürükle</div>
+            <div class="nx-info-demo-card" draggable="true" data-demo="3">3 · Bırak</div>
+            <div class="nx-info-demo-card" draggable="true" data-demo="4">4 · Kaydedildi</div>
+          </div>
+        </div>
+
+        <div id="vitrinCardsGrid" class="nx-vitrin-grid" aria-label="25 Klinik Odyoloji Cihaz Kartları"></div>
+
+        <div id="hiddenCardsSection" class="nx-hidden-cards">
+          <div class="nx-hidden-cards-head">Gizli Cihaz Kartları (Geri Getirmek İçin Tıklayın)</div>
+          <div id="hiddenCardList" class="nx-hidden-cards-list"></div>
+        </div>
+      </div>
+
+      <!-- PANE 2: AÇIKLAMA -->
+      <div id="paneAciklama" class="nx-dev-pane">
+        <div class="nx-lcd">
+          <div class="nx-lcd-ust">
+            <span class="nx-lcd-kanal">25 Cihaz Hologram Kart Vitrini · Kullanım Rehberi</span>
+            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg></span>
+            <span class="nx-lcd-deger">25 Modül</span>
+          </div>
+        </div>
+        <div class="nx-aciklama-kutu">
+          <div class="nx-aciklama-bolum">
+            <h2 data-i18n="Vitrin Tanımı">Vitrin Tanımı</h2>
+            <p>Sudeloji klinik odyoloji ekosistemindeki 25 modüler cihazın tamamını 3D hologram efektli, fare takipli ve sürükle-bırak ile kişiselleştirilebilen etkileşimli kartlar halinde sunan ana cihaz vitrinidir.</p>
+          </div>
+          <div class="nx-aciklama-bolum">
+            <h2 data-i18n="Ne Amaçlandığı">Ne Amaçlandığı</h2>
+            <p>Klinisyenlerin, akademisyenlerin ve öğrencilerin sık kullandıkları cihazları en üste sıralayabilmesini, kullanmadıkları kartları geçici gizleyebilmesini ve klinik gruplar arasında tek tıkla geçiş yapabilmesini sağlar.</p>
+          </div>
+          <div class="nx-aciklama-bolum">
+            <h2 data-i18n="Nasıl Kullanılır">Nasıl Kullanılır</h2>
+            <ol class="nx-aciklama-adim">
+              <li>Üst filtre şeridinden klinik alt grubu seçerek 25 cihazı anında süzebilirsiniz.</li>
+              <li>Bir kartı tutup başka bir kartın üzerine sürükleyerek sırayı kalıcı olarak değiştirebilirsiniz.</li>
+              <li><strong>Aç</strong> düğmesi doğrudan ilgili cihaz konsolunu açar; <strong>Gizle</strong> kartı alt gizli listeye alır.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="nx-dev-act-grid" style="margin-bottom:0;">
+          <button type="button" class="nx-dev-act-btn is-primary" id="btnAciklamaVitrinDon" data-tick="1">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10"/></svg></span>
+            <span>Vitrine Dön</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="nx-a5-footer">
+        <span>Sudeloji · 25 Cihaz Hologram Kart Vitrini</span>
+        <a href="/cihaz/index.html">4 Klinik Üst Grup</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    var ORDER_KEY = "sud_vitrin_order_v1";
+    var HIDDEN_KEY = "sud_vitrin_hidden_v1";
+    var aktifEkran = "kontrol";
+
+    window.switchPane = function (ad) {
+      aktifEkran = (ad === "aciklama") ? "aciklama" : "kontrol";
+      var pv = document.getElementById("paneVitrin");
+      var pa = document.getElementById("paneAciklama");
+      if (pv) pv.classList.toggle("is-active", aktifEkran !== "aciklama");
+      if (pa) pa.classList.toggle("is-active", aktifEkran === "aciklama");
+      window.scrollTo(0, 0);
+    };
+
+    var CIHAZLAR_25 = [
+      { idx: 1, slug: "ac40", kod: "AC40", ad: "AC40 Saf Ses Odyometresi", grup: "saf-ses-konusma", grupAd: "Saf Ses & Konuşma", aciklama: "11 frekans, AC/BC, ABG ≥ 15 dB maskeleme uyarısı ve canlı odyogram.", svg: "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"3\"/><rect x=\"6\" y=\"9\" width=\"12\" height=\"7\" rx=\"1\"/><circle cx=\"10\" cy=\"21\" r=\"2.2\"/><path d=\"M7 14l2.5-2.5 2 1.5 3-3\"/>" },
+      { idx: 2, slug: "konusma", kod: "KON", ad: "Konuşma Odyometrisi", grup: "saf-ses-konusma", grupAd: "Saf Ses & Konuşma", aciklama: "SRT alıcı eşiği, WRS ayırt etme yüzdesi ve P-I performans eğrisi.", svg: "<rect x=\"12\" y=\"4\" width=\"8\" height=\"13\" rx=\"4\"/><path d=\"M8 14a8 8 0 0 0 16 0\"/><path d=\"M16 22v5M11 27h10\"/>" },
+      { idx: 3, slug: "sisi", kod: "SISI", ad: "SISI Duyarlılık İndeksi", grup: "saf-ses-konusma", grupAd: "Saf Ses & Konuşma", aciklama: "1 dB artışlı koklear recruitment analizi ve adım sayacı.", svg: "<rect x=\"4\" y=\"6\" width=\"24\" height=\"20\" rx=\"2.5\"/><path d=\"M7 21h4v-3h4v-3h4v-3h5\"/><circle cx=\"24\" cy=\"12\" r=\"1.5\"/>" },
+      { idx: 4, slug: "ten", kod: "TEN", ad: "TEN Ölü Bölge Taraması", grup: "saf-ses-konusma", grupAd: "Saf Ses & Konuşma", aciklama: "Eşit gürültü maskelemesi ile koklear ölü bölge kontrolü.", svg: "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><path d=\"M6 21c3-7 5-7 7-7 1.5 0 2.5 5 4 5s2.5-7 5-7 3 9 4 9\"/>" },
+      { idx: 5, slug: "snr", kod: "SNR", ad: "SNR Gürültüde Konuşma", grup: "saf-ses-konusma", grupAd: "Saf Ses & Konuşma", aciklama: "SNR-50 sinyal-gürültü eşik kaybı ve performans eğrisi.", svg: "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><path d=\"M6 19l2-3 2 5 2-6 2 4 2-8 2 9 2-4 2 2\"/>" },
+      { idx: 6, slug: "ling6", kod: "LNG6", ad: "Ling-6 Konuşma Sesleri", grup: "saf-ses-konusma", grupAd: "Saf Ses & Konuşma", aciklama: "250–6000 Hz arası altı temel konuşma sesi spektrum kontrolü.", svg: "<rect x=\"4\" y=\"5\" width=\"24\" height=\"22\" rx=\"2.5\"/><path d=\"M8 22v-6M11.2 22v-9M14.4 22v-12M17.6 22v-8M20.8 22v-11M24 22v-5\"/>" },
+
+      { idx: 7, slug: "timpanometri", kod: "TYMP", ad: "Timpanometri (İmmitans)", grup: "orta-kulak-imitans", grupAd: "Orta Kulak & İmitans", aciklama: "226 Hz Yetişkin / 1000 Hz Yenidoğan prob tonu ve Jerger Tip A–C.", svg: "<path d=\"M4 15h6l4-3v6l-4-3\"/><rect x=\"14\" y=\"6\" width=\"14\" height=\"20\" rx=\"2.5\"/><path d=\"M16 21c2.5 0 3.5-9 5-9s2.5 9 5 9\"/>" },
+      { idx: 8, slug: "otoskop", kod: "OTO", ad: "Video Otoskop & Membran", grup: "orta-kulak-imitans", grupAd: "Orta Kulak & İmitans", aciklama: "Buşon %0–100, kanal açıklığı, ışık üçgeni ve 4 kadran membran şeması.", svg: "<path d=\"M4 13l9 3v5l-9 3z\"/><circle cx=\"21\" cy=\"16\" r=\"7\"/><path d=\"M21 16l3.5 3.5\"/><circle cx=\"21\" cy=\"16\" r=\"1.5\"/>" },
+
+      { idx: 9, slug: "abr", kod: "ABR", ad: "ABR / BERA İşitsel Beyinsapı", grup: "elektrofizyoloji", grupAd: "Elektrofizyoloji", aciklama: "I-III-V dalga latansları, interpeak analizi ve nHL uyaran.", svg: "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><path d=\"M5 19l2.5-4 2 3 2.5-7 2.5 6 3-9 2.5 8 2-3 2.5 4h2.5\"/>" },
+      { idx: 10, slug: "oae", kod: "OAE", ad: "OAE (TEOAE / DPOAE)", grup: "elektrofizyoloji", grupAd: "Elektrofizyoloji", aciklama: "1k–6k Hz frekans bazlı SNR ≥ 6 dB PASS/REFER ve DP-Gram.", svg: "<path d=\"M15 16a3 3 0 1 1 3-3c0 3-4 5-7 3a7 7 0 0 1 9-10c4.5 1.5 6.5 6.5 5 11-1.2 3.8-4.5 6.5-8.5 7\"/><path d=\"M5 24c2-2 4-2 6 0\"/>" },
+      { idx: 11, slug: "assr", kod: "ASSR", ad: "ASSR Kararlı Durum Yanıtı", grup: "elektrofizyoloji", grupAd: "Elektrofizyoloji", aciklama: "Çoklu frekans modülasyonlu (80/40 Hz) tahmini odyogram.", svg: "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><path d=\"M6 16c1.5-5 3-5 4.5 0s3 5 4.5 0 3-5 4.5 0 3 5 4.5 0\"/>" },
+      { idx: 12, slug: "yenidogan-tarama", kod: "UDTP", ad: "Yenidoğan İşitme Tarama", grup: "elektrofizyoloji", grupAd: "Elektrofizyoloji", aciklama: "UDİTP TEOAE + AABR 35 dB nHL Sağ/Sol PASS/REFER tarama.", svg: "<rect x=\"4\" y=\"6\" width=\"24\" height=\"20\" rx=\"3\"/><path d=\"M8 14h5l2-4 2 8 2-4h5\"/><path d=\"M9 21h5M18 21h5\"/>" },
+
+      { idx: 13, slug: "vemp", kod: "VEMP", ad: "cVEMP / oVEMP Miyojenik", grup: "vestibuler-denge", grupAd: "Vestibüler & Denge", aciklama: "Sakkül / utrikül asimetri oranı ve P13/N23 dalga izi.", svg: "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><path d=\"M6 16h4l3-7 4 14 3-7h6\"/>" },
+      { idx: 14, slug: "vestibuler", kod: "KAL", ad: "Vestibüler Kalorik Test", grup: "vestibuler-denge", grupAd: "Vestibüler & Denge", aciklama: "Jongkees kanal parezisi, yön baskınlığı ve sıcak/soğuk yanıt.", svg: "<rect x=\"4\" y=\"9\" width=\"24\" height=\"12\" rx=\"4\"/><circle cx=\"11\" cy=\"15\" r=\"3\"/><circle cx=\"21\" cy=\"15\" r=\"3\"/>" },
+      { idx: 15, slug: "hit", kod: "vHIT", ad: "vHIT Baş Savurma Testi", grup: "vestibuler-denge", grupAd: "Vestibüler & Denge", aciklama: "6 yarım daire kanalı VOR kazancı ve yakalama sakkadı.", svg: "<circle cx=\"15\" cy=\"15\" r=\"9\"/><path d=\"M10 15c2-4 5-4 7 0s4 4 6-1\"/><circle cx=\"15\" cy=\"15\" r=\"2\"/>" },
+      { idx: 16, slug: "vng", kod: "VNG", ad: "VNG Videonistagmografi", grup: "vestibuler-denge", grupAd: "Vestibüler & Denge", aciklama: "Spontan, Gaze, Sakkad, Pursuit, Dix-Hallpike/Roll ve SPV (°/sn).", svg: "<rect x=\"4\" y=\"8\" width=\"24\" height=\"12\" rx=\"4\"/><circle cx=\"11\" cy=\"14\" r=\"3\"/><circle cx=\"21\" cy=\"14\" r=\"3\"/><path d=\"M6 25l3-3v3l3-3v3l3-3v3\"/>" },
+
+      { idx: 17, slug: "rem-fit", kod: "REM", ad: "REM-FIT Gerçek Kulak Ölçümü", grup: "isitme-cihazi-tinnitus", grupAd: "İşitme Cihazı & İmplant", aciklama: "NAL-NL2 / DSL v5.0 hedef, REAR eğrisi ve canlı RMS Sapma (dB).", svg: "<path d=\"M11 6a7 7 0 0 1 7 7c0 3.5-2.5 5-2.5 9a3 3 0 0 1-5 0\"/><path d=\"M18 14c3-1 6 1 9 5\"/>" },
+      { idx: 18, slug: "coupler-box", kod: "711", ad: "711 Coupler & Akustik Kutu", grup: "isitme-cihazi-tinnitus", grupAd: "İşitme Cihazı & İmplant", aciklama: "IEC 60318-4 OSPL90, FOG 50 dB, THD ve Pasif Akustik Mercek.", svg: "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><path d=\"M7 20l4-6 4 2 4-7 6 4\"/><circle cx=\"15\" cy=\"11\" r=\"2\"/>" },
+      { idx: 19, slug: "koklear-implant", kod: "MAP", ad: "Koklear İmplant MAP & NRT", grup: "isitme-cihazi-tinnitus", grupAd: "İşitme Cihazı & İmplant", aciklama: "22 kanallı elektrot empedans (kΩ), ECAP/NRT ve T/C programlama.", svg: "<circle cx=\"10\" cy=\"12\" r=\"5\"/><path d=\"M14 15l8 8c1.5 1.5 4 0 5-2\"/><path d=\"M7 22h18\"/>" },
+      { idx: 20, slug: "vokoder", kod: "VOK", ad: "Koklear Vokoder Simülatörü", grup: "isitme-cihazi-tinnitus", grupAd: "İşitme Cihazı & İmplant", aciklama: "Kanal bant sayısı, dinamik gürültü ve işitme simülasyonu.", svg: "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><path d=\"M7 21v-4M10.5 21v-8M14 21v-11M17.5 21v-6M21 21v-10\"/>" },
+      { idx: 21, slug: "tinnitus", kod: "TIN", ad: "Tinnitus Frekans & Şiddet", grup: "isitme-cihazi-tinnitus", grupAd: "İşitme Cihazı & İmplant", aciklama: "Pitch/loudness eşleme, rezidüel inhibisyon ve çentikli uyaran.", svg: "<path d=\"M12 5v10a4 4 0 0 0 8 0V5\"/><path d=\"M16 19v8M12 27h8M5 12h4M23 12h4\"/>" },
+
+      { idx: 22, slug: "rgdt", kod: "RGDT", ad: "RGDT Rastgele Aralık Tespiti", grup: "merkezi-akustik", grupAd: "Merkezi & Akustik", aciklama: "Milisaniye çift uyaran aralığı ile temporal çözünürlük eşiği.", svg: "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><rect x=\"7\" y=\"11\" width=\"4\" height=\"10\" rx=\"1\"/><rect x=\"21\" y=\"11\" width=\"4\" height=\"10\" rx=\"1\"/><path d=\"M12 16h8\"/>" },
+      { idx: 23, slug: "capd", kod: "CAPD", ad: "CAPD Merkezi İşlemleme", grup: "merkezi-akustik", grupAd: "Merkezi & Akustik", aciklama: "Dikotik sayılar, frekans örüntüsü ve kulaklar arası asimetri.", svg: "<path d=\"M6 17a10 10 0 0 1 20 0\"/><rect x=\"4\" y=\"16\" width=\"4\" height=\"8\" rx=\"2\"/><rect x=\"24\" y=\"16\" width=\"4\" height=\"8\" rx=\"2\"/>" },
+      { idx: 24, slug: "hood", kod: "HOOD", ad: "Hood Maskeleme Platosu", grup: "merkezi-akustik", grupAd: "Merkezi & Akustik", aciklama: "IA sınırına göre plato evreleri ve etkin maskeleme eğrisi.", svg: "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><path d=\"M6 21l5-4h7l5-5h3\"/>" },
+      { idx: 25, slug: "rt60", kod: "RT60", ad: "RT60 Oda Çınlama Süresi", grup: "merkezi-akustik", grupAd: "Merkezi & Akustik", aciklama: "Sabine çınlama süresi hesabı, yutuculuk ve sönümleme eğrisi.", svg: "<path d=\"M6 10l10-5 10 5v12l-10 5-10-5z\"/><path d=\"M6 10l10 5 10-5M16 15v12\"/>" }
+    ];
+
+    /* Sıfır dış bağımlılık: inline SVG data-URI geometrik doku desenleri */
+    var DOKU_DESENLERI = [
+      "M0 8h16M8 0v16",
+      "M0 16L16 0M-4 4L4 -4M12 20L20 12",
+      "M4 4h8v8H4z",
+      "M8 1l6 3.5v7L8 15l-6-3.5v-7z",
+      "M2 8c3-4 9-4 12 0"
+    ];
+    function dokuUrlUret(pathD) {
+      var s = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="' + pathD + '" fill="none" stroke="rgba(120,135,155,0.45)" stroke-width="0.9"/></svg>';
+      return 'url("data:image/svg+xml;utf8,' + encodeURIComponent(s) + '")';
+    }
+    var GRID_HOLO_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"><path d="M0 7h14M7 0v14" fill="none" stroke="rgba(148,163,184,0.32)" stroke-width="0.8"/></svg>';
+    var GRID_HOLO_URL = 'url("data:image/svg+xml;utf8,' + encodeURIComponent(GRID_HOLO_SVG) + '")';
+
+    var aktifFiltre = "ALL";
+    var cardStates = new WeakMap();
+    var suruklenenSlug = null;
+
+    function sirayiOku() {
+      var tumSlug = CIHAZLAR_25.map(function (c) { return c.slug; });
+      try {
+        var raw = localStorage.getItem(ORDER_KEY);
+        if (!raw) return tumSlug;
+        var arr = JSON.parse(raw);
+        if (!Array.isArray(arr)) return tumSlug;
+        var temiz = arr.filter(function (s) { return tumSlug.indexOf(s) !== -1; });
+        tumSlug.forEach(function (s) { if (temiz.indexOf(s) === -1) temiz.push(s); });
+        return temiz;
+      } catch (_) {
+        return tumSlug;
+      }
+    }
+    function sirayiKaydet(slugArr) {
+      try { localStorage.setItem(ORDER_KEY, JSON.stringify(slugArr)); } catch (_) {}
+    }
+    function gizliOku() {
+      try {
+        var raw = localStorage.getItem(HIDDEN_KEY);
+        var arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        return [];
+      }
+    }
+    function gizliKaydet(arr) {
+      try { localStorage.setItem(HIDDEN_KEY, JSON.stringify(arr)); } catch (_) {}
+    }
+    function cihazBul(slug) {
+      for (var i = 0; i < CIHAZLAR_25.length; i++) {
+        if (CIHAZLAR_25[i].slug === slug) return CIHAZLAR_25[i];
+      }
+      return null;
+    }
+
+    function kartlariOlustur() {
+      var grid = document.getElementById("vitrinCardsGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      var sira = sirayiOku();
+      var gizliler = gizliOku();
+
+      sira.forEach(function (slug, pos) {
+        var c = cihazBul(slug);
+        if (!c) return;
+        var gizliMi = gizliler.indexOf(c.slug) !== -1;
+        var grupUygun = (aktifFiltre === "ALL" || c.grup === aktifFiltre);
+
+        var wrap = document.createElement("div");
+        wrap.className = "vh-card-wrap";
+        wrap.setAttribute("data-card-slug", c.slug);
+        wrap.setAttribute("data-grup", c.grup);
+        wrap.setAttribute("draggable", "true");
+        wrap.hidden = gizliMi || !grupUygun;
+
+        var doku = dokuUrlUret(DOKU_DESENLERI[pos % DOKU_DESENLERI.length]);
+        var idMetin = "id: sud-dev-" + (c.idx < 10 ? "0" + c.idx : String(c.idx)) + " | " + c.slug;
+
+        wrap.innerHTML =
+          '<article class="vh-card-3d" data-grup="' + c.grup + '">' +
+            '<div class="vh-strip vh-strip-top"><span>' + c.grupAd + '</span></div>' +
+            '<div class="vh-stamp" aria-hidden="true"><span>' + c.kod + '</span></div>' +
+            '<div class="vh-body">' +
+              '<span class="vh-ico-box" aria-hidden="true"><svg viewBox="0 0 32 32">' + c.svg + '</svg></span>' +
+              '<h2 class="vh-title">' + c.ad + '</h2>' +
+              '<p class="vh-desc">' + c.aciklama + '</p>' +
+              '<div class="vh-actions">' +
+                '<a class="vh-open-btn" href="/cihaz/' + c.slug + '/index.html">Aç</a>' +
+                '<button type="button" class="vh-hide-btn" data-hide-slug="' + c.slug + '">Gizle</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="vh-strip vh-strip-bottom"><span>' + idMetin + '</span></div>' +
+          '</article>';
+
+        var cardEl = wrap.querySelector(".vh-card-3d");
+        cardEl.style.setProperty("--c-svg-url", doku);
+        cardEl.style.setProperty("--h-svg-url", GRID_HOLO_URL);
+        cardStates.set(cardEl, { hovered: false, rx: 50, ry: 50 });
+
+        wrap.addEventListener("mouseenter", function () {
+          var st = cardStates.get(cardEl) || { hovered: false, rx: 50, ry: 50 };
+          st.hovered = true;
+          cardStates.set(cardEl, st);
+        });
+        wrap.addEventListener("mouseleave", function () {
+          var st = cardStates.get(cardEl) || { hovered: false, rx: 50, ry: 50 };
+          st.hovered = false;
+          cardStates.set(cardEl, st);
+          cardEl.style.transform = "";
+        });
+
+        /* HTML5 Sürükle-Bırak */
+        wrap.addEventListener("dragstart", function (ev) {
+          if (ev.target && ev.target.closest && ev.target.closest(".vh-actions")) {
+            ev.preventDefault();
+            return;
+          }
+          suruklenenSlug = c.slug;
+          wrap.classList.add("is-dragging");
+          if (ev.dataTransfer) {
+            ev.dataTransfer.effectAllowed = "move";
+            try { ev.dataTransfer.setData("text/plain", c.slug); } catch (_) {}
+          }
+        });
+        wrap.addEventListener("dragover", function (ev) {
+          ev.preventDefault();
+          if (suruklenenSlug && suruklenenSlug !== c.slug) {
+            wrap.classList.add("is-drag-over");
+          }
+        });
+        wrap.addEventListener("dragleave", function () {
+          wrap.classList.remove("is-drag-over");
+        });
+        wrap.addEventListener("drop", function (ev) {
+          ev.preventDefault();
+          wrap.classList.remove("is-drag-over");
+          var hedefSlug = c.slug;
+          if (!suruklenenSlug || suruklenenSlug === hedefSlug) return;
+          var mevcut = sirayiOku();
+          var fromIx = mevcut.indexOf(suruklenenSlug);
+          var toIx = mevcut.indexOf(hedefSlug);
+          if (fromIx !== -1 && toIx !== -1) {
+            mevcut.splice(fromIx, 1);
+            mevcut.splice(toIx, 0, suruklenenSlug);
+            sirayiKaydet(mevcut);
+            kartlariOlustur();
+          }
+        });
+        wrap.addEventListener("dragend", function () {
+          suruklenenSlug = null;
+          wrap.classList.remove("is-dragging");
+          document.querySelectorAll(".vh-card-wrap.is-drag-over").forEach(function (x) { x.classList.remove("is-drag-over"); });
+        });
+
+        wrap.querySelector("[data-hide-slug]").addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          var g = gizliOku();
+          if (g.indexOf(c.slug) === -1) {
+            g.push(c.slug);
+            gizliKaydet(g);
+            kartlariOlustur();
+          }
+        });
+
+        grid.appendChild(wrap);
+      });
+
+      gizliListesiGuncelle();
+    }
+
+    function gizliListesiGuncelle() {
+      var gizliler = gizliOku();
+      var sec = document.getElementById("hiddenCardsSection");
+      var list = document.getElementById("hiddenCardList");
+      var tumBtn = document.getElementById("btnTumunuGoster");
+      if (tumBtn) {
+        tumBtn.disabled = gizliler.length === 0;
+        tumBtn.textContent = gizliler.length ? ("Tümünü Göster (" + gizliler.length + ")") : "Gizli Yok";
+      }
+      if (!sec || !list) return;
+      list.innerHTML = "";
+      if (!gizliler.length) {
+        sec.classList.remove("is-open");
+        return;
+      }
+      sec.classList.add("is-open");
+      gizliler.forEach(function (slug) {
+        var c = cihazBul(slug);
+        if (!c) return;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "nx-vitrin-btn";
+        b.textContent = c.ad + " (Göster)";
+        b.addEventListener("click", function () {
+          var yeni = gizliOku().filter(function (x) { return x !== slug; });
+          gizliKaydet(yeni);
+          kartlariOlustur();
+        });
+        list.appendChild(b);
+      });
+    }
+
+    /* 3D Hologram Fare Takip Motoru */
+    var mouseX = window.innerWidth / 2;
+    var mouseY = window.innerHeight / 2;
+    var curAngle = 180;
+    document.addEventListener("mousemove", function (e) { mouseX = e.clientX; mouseY = e.clientY; });
+
+    function animasyonDongusu() {
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduceMotion) {
+        var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+        var target = ((Math.atan2(mouseY - cy, mouseX - cx) * 180 / Math.PI) + 180) % 360;
+        var diff = target - curAngle;
+        if (diff > 180) diff -= 360;
+        if (diff < -180) diff += 360;
+        curAngle = (curAngle + diff * 0.14 + 360) % 360;
+        var hueStr = curAngle.toFixed(1) + "deg";
+
+        document.querySelectorAll("#vitrinCardsGrid .vh-card-wrap").forEach(function (wrap) {
+          if (wrap.hidden) return;
+          var card = wrap.querySelector(".vh-card-3d");
+          if (!card) return;
+          var rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var st = cardStates.get(card) || { hovered: false, rx: 50, ry: 50 };
+          if (st.hovered) {
+            var ox = Math.max(-1, Math.min(1, (mouseX - (rect.left + rect.width / 2)) / (rect.width / 2)));
+            var oy = Math.max(-1, Math.min(1, (mouseY - (rect.top + rect.height / 2)) / (rect.height / 2)));
+            var px = Math.max(0, Math.min(100, ((mouseX - rect.left) / rect.width) * 100));
+            var py = Math.max(0, Math.min(100, ((mouseY - rect.top) / rect.height) * 100));
+            st.rx += (px - st.rx) * 0.25;
+            st.ry += (py - st.ry) * 0.25;
+            card.style.transform = "perspective(1000px) translateZ(18px) rotateX(" + (-oy * 11).toFixed(2) + "deg) rotateY(" + (ox * 11).toFixed(2) + "deg)";
+            card.style.setProperty("--h-mouse-x", st.rx.toFixed(1) + "%");
+            card.style.setProperty("--h-mouse-y", st.ry.toFixed(1) + "%");
+          }
+          card.style.setProperty("--h-hue-rotate", hueStr);
+          card.style.setProperty("--c-hue-rotate", hueStr);
+        });
+      }
+      requestAnimationFrame(animasyonDongusu);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll("#vitrinFiltreBar [data-grup-filtre]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          aktifFiltre = btn.getAttribute("data-grup-filtre") || "ALL";
+          document.querySelectorAll("#vitrinFiltreBar [data-grup-filtre]").forEach(function (b) {
+            var on = b === btn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          kartlariOlustur();
+        });
+      });
+
+      var btnInfo = document.getElementById("btnKartTasiBilgi");
+      var infoSec = document.getElementById("dragInfoSection");
+      if (btnInfo && infoSec) {
+        btnInfo.addEventListener("click", function () {
+          var acik = infoSec.classList.toggle("is-open");
+          btnInfo.classList.toggle("is-active", acik);
+          btnInfo.setAttribute("aria-expanded", acik ? "true" : "false");
+        });
+      }
+      var btnReset = document.getElementById("btnSirayiSifirla");
+      if (btnReset) {
+        btnReset.addEventListener("click", function () {
+          try { localStorage.removeItem(ORDER_KEY); } catch (_) {}
+          kartlariOlustur();
+        });
+      }
+      var btnTum = document.getElementById("btnTumunuGoster");
+      if (btnTum) {
+        btnTum.addEventListener("click", function () {
+          gizliKaydet([]);
+          kartlariOlustur();
+        });
+      }
+      var btnAckDon = document.getElementById("btnAciklamaVitrinDon");
+      if (btnAckDon) btnAckDon.addEventListener("click", function () { window.switchPane("kontrol"); });
+
+      /* Örnek Kart Taşıma Demosu */
+      var demoSuruklenen = null;
+      document.querySelectorAll("#dragInfoDemoGrid .nx-info-demo-card").forEach(function (dc) {
+        dc.addEventListener("dragstart", function () { demoSuruklenen = dc; });
+        dc.addEventListener("dragover", function (ev) { ev.preventDefault(); });
+        dc.addEventListener("drop", function (ev) {
+          ev.preventDefault();
+          if (demoSuruklenen && demoSuruklenen !== dc && dc.parentNode) {
+            dc.parentNode.insertBefore(demoSuruklenen, dc);
+          }
+        });
+      });
+
+      kartlariOlustur();
+      animasyonDongusu();
+    });
+  </script>
+</body>
+</html>
