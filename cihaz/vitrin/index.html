@@ -10,7 +10,7 @@
   <title>25 Klinik Cihaz Vitrini (3D Hologram Kartlar) · Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261210v37">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261211v38">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css">
   <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261210v37">
   <script src="/config.js?v=20261210v32"></script>
@@ -178,30 +178,34 @@
       background: linear-gradient(135deg, #4b5563 0%, #374151 45%, #1f2937 100%);
     }
 
-    /* Örnek HTML (UC_EA) Sabit Kart Renk Paleti (Asla Değişmez — Yalnızca 375 SVG Desen Değişir) */
-    .vh-card-3d[data-vh-renk="0"] { background: #c0c0c0; color: #222222; border-color: #9ca3af; }
-    .vh-card-3d[data-vh-renk="1"] { background: #3730a3; color: #ffffff; }
-    .vh-card-3d[data-vh-renk="2"] { background: #7e22ce; color: #ffffff; }
-    .vh-card-3d[data-vh-renk="3"] { background: #ea580c; color: #ffffff; }
-    .vh-card-3d[data-vh-renk="4"] { background: #0e7490; color: #ffffff; }
-    .vh-card-3d[data-vh-renk="5"] { background: #374151; color: #ffffff; }
-    .vh-card-3d[data-vh-renk="6"] { background: #15803d; color: #ffffff; }
-    .vh-card-3d[data-vh-renk="7"] { background: #34495e; color: #ffffff; }
+    /* Örnek HTML (UC_EA) Sabit Kart Renk Paleti (Yüksek Kontrast — Asla Değişmez) */
+    .vh-card-3d {
+      background-color: #3730a3;
+      background-image: linear-gradient(145deg, var(--vh-c1, #3730a3) 0%, var(--vh-c2, #241e73) 100%);
+    }
+    .vh-card-3d[data-vh-renk="0"] { --vh-c1: #d6dce4; --vh-c2: #b8c2cf; background-color: #c8d0da; color: #111827; border-color: rgba(15, 23, 42, 0.22); }
+    .vh-card-3d[data-vh-renk="1"] { --vh-c1: #3730a3; --vh-c2: #241e73; background-color: #3730a3; color: #ffffff; }
+    .vh-card-3d[data-vh-renk="2"] { --vh-c1: #6b21a8; --vh-c2: #4a1478; background-color: #6b21a8; color: #ffffff; }
+    .vh-card-3d[data-vh-renk="3"] { --vh-c1: #c2410c; --vh-c2: #9a3412; background-color: #c2410c; color: #ffffff; }
+    .vh-card-3d[data-vh-renk="4"] { --vh-c1: #0c6278; --vh-c2: #084454; background-color: #0c6278; color: #ffffff; }
+    .vh-card-3d[data-vh-renk="5"] { --vh-c1: #374151; --vh-c2: #1f2937; background-color: #374151; color: #ffffff; }
+    .vh-card-3d[data-vh-renk="6"] { --vh-c1: #146c35; --vh-c2: #0d4f26; background-color: #146c35; color: #ffffff; }
+    .vh-card-3d[data-vh-renk="7"] { --vh-c1: #334155; --vh-c2: #1e293b; background-color: #334155; color: #ffffff; }
 
     /* Metalik Nesnel Yüzey Efekti (Sabit Kart Rengi Üzerine Fırçalanmış Metalik Doku) */
     .nx-vitrin-metal .vh-card-3d {
       background-image:
         repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px),
-        linear-gradient(135deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.02) 48%, rgba(0,0,0,0.22) 100%);
+        linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.02) 48%, rgba(0,0,0,0.20) 100%),
+        linear-gradient(145deg, var(--vh-c1, #3730a3) 0%, var(--vh-c2, #241e73) 100%);
     }
     .vh-card-3d[data-vh-renk="0"] .vh-title,
-    .vh-card-3d[data-vh-renk="0"] .vh-desc { color: #222222; text-shadow: none; }
-    .vh-card-3d[data-vh-renk="0"] .vh-ico-box { background: rgba(0, 0, 0, 0.08); border-color: rgba(0, 0, 0, 0.2); color: #222222; }
-    .vh-card-3d[data-vh-renk="0"] .vh-strip .band-text { color: #222222; text-shadow: none; }
+    .vh-card-3d[data-vh-renk="0"] .vh-desc { color: #111827; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45); }
+    .vh-card-3d[data-vh-renk="0"] .vh-ico-box { background: rgba(15, 23, 42, 0.08); border-color: rgba(15, 23, 42, 0.22); color: #111827; }
+    .vh-card-3d[data-vh-renk="0"] .vh-strip .band-text { color: #111827; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); }
 
     /* Sade 0xCF Yüzey Seçeneği (Metalik Tiki Kapalıysa Sabit Düz Örnek HTML Rengi Kalır) */
     body:not(.nx-vitrin-metal) .vh-card-3d {
-      background-image: none;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
     }
 
@@ -243,7 +247,8 @@
       border-radius: 50%;
       overflow: hidden;
       z-index: 5;
-      border: 2px solid rgba(255, 255, 255, 0.45);
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      background: rgba(248, 250, 252, 0.78);
       opacity: var(--h-opacity);
       transform: translateZ(46px);
       display: flex;
@@ -283,10 +288,10 @@
     .vh-stamp span {
       position: relative;
       z-index: 10;
-      color: #212121;
+      color: #111827;
       font-family: ui-monospace, Consolas, monospace;
       font-size: 9.5px;
-      font-weight: 500;
+      font-weight: 700;
       pointer-events: none;
     }
 
@@ -354,21 +359,13 @@
       z-index: 10;
       font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
       font-size: 10px;
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.94);
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.96);
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
       padding: 0 10px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-    body:not(.nx-vitrin-metal) .vh-strip .band-text {
-      color: #1f2937;
-      text-shadow: 0 0 4px rgba(255, 255, 255, 0.85);
-    }
-    :root[data-theme="dark"] body:not(.nx-vitrin-metal) .vh-strip .band-text {
-      color: #f8fafc;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
     }
 
     /* Kart Gövdesi (TIKLAYINCA CİHAZI AÇAR) */
