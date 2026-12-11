@@ -10,7 +10,7 @@
   <title>25 Klinik Cihaz Vitrini (3D Hologram Kartlar) · Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261211v38">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261211v39">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css">
   <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261210v37">
   <script src="/config.js?v=20261210v32"></script>
@@ -19,7 +19,7 @@
   <script src="/static/js/nx_glass_select.js" defer></script>
   <script src="/static/js/nx_tactile_cihaz.js?v=20261210v35" defer></script>
   <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261210v37" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261211v38" defer></script>
   <script src="/static/img/vitrin_ikonlar/liste.js?v=20261211v1"></script>
   <style>
     .nx-vitrin-wrap { padding: 10px 14px 20px; }
@@ -384,21 +384,29 @@
       cursor: pointer;
     }
     .vh-ico-box {
-      width: 50px;
-      height: 50px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      background: rgba(255, 255, 255, 0.14);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      background: radial-gradient(circle at var(--h-mouse-x, 50%) var(--h-mouse-y, 50%),
+        #f5d0fe 0%,
+        #bae6fd 28%,
+        #bbf7d0 56%,
+        #fef08a 80%,
+        #e2e8f0 100%);
+      filter: hue-rotate(var(--h-hue-rotate, 180deg));
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #ffffff;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      color: #0f172a;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.8);
     }
     .vh-ico-box svg {
-      width: 30px;
-      height: 30px;
-      stroke: currentColor;
+      width: 28px;
+      height: 28px;
+      stroke: #0f172a;
       stroke-width: 1.5;
       fill: none;
       stroke-linecap: round;
@@ -920,15 +928,30 @@
       });
     }
 
-    /* Referans HTML ile Birebir 3D Eğim & Hologram Animasyon Döngüsü */
+    /* Referans HTML ile Birebir 3D Eğim & Hologram Animasyon Döngüsü (+ Jiroskop Desteği) */
     var maxRotation = 15;
     var dampingFactor = 0.15;
     var currentAngle = 180;
     var globalMouseX = window.innerWidth / 2;
     var globalMouseY = window.innerHeight / 2;
+    var gyroAktif = false;
+    var gyroNx = 0;
+    var gyroNy = 0;
+    var gyroHue = 180;
     document.addEventListener("mousemove", function (e) {
+      gyroAktif = false;
       globalMouseX = e.clientX;
       globalMouseY = e.clientY;
+    });
+    window.addEventListener("nx-holo-gyro", function (ev) {
+      var d = ev && ev.detail;
+      if (!d || d.kaynak !== "gyro") return;
+      gyroAktif = true;
+      gyroNx = d.nx;
+      gyroNy = d.ny;
+      gyroHue = d.hue;
+      globalMouseX = (window.innerWidth || 1024) * (d.px / 100);
+      globalMouseY = (window.innerHeight || 768) * (d.py / 100);
     });
 
     function animateEffects() {
@@ -937,7 +960,7 @@
         var centerScreenX = window.innerWidth / 2;
         var centerScreenY = window.innerHeight / 2;
         var angle = Math.atan2(globalMouseY - centerScreenY, globalMouseX - centerScreenX) * (180 / Math.PI);
-        var targetAngle = (angle + 180) % 360;
+        var targetAngle = gyroAktif ? gyroHue : ((angle + 180) % 360);
         var diff = targetAngle - currentAngle;
         if (diff > 180) diff -= 360;
         if (diff < -180) diff += 360;
@@ -952,13 +975,19 @@
           if (!rect.width || !rect.height) return;
 
           var state = cardStates.get(card) || { hovered: false, rx: 50, ry: 50 };
-          var shouldTilt = tumKartlarAci || state.hovered;
+          var shouldTilt = tumKartlarAci || state.hovered || gyroAktif;
 
           if (shouldTilt) {
-            var offsetX = (globalMouseX - (rect.left + rect.width / 2)) / (rect.width / 2);
-            var offsetY = (globalMouseY - (rect.top + rect.height / 2)) / (rect.height / 2);
-            var limX = Math.max(-1, Math.min(1, offsetX));
-            var limY = Math.max(-1, Math.min(1, offsetY));
+            var limX, limY;
+            if (gyroAktif && !state.hovered) {
+              limX = Math.max(-1, Math.min(1, gyroNx));
+              limY = Math.max(-1, Math.min(1, gyroNy));
+            } else {
+              var offsetX = (globalMouseX - (rect.left + rect.width / 2)) / (rect.width / 2);
+              var offsetY = (globalMouseY - (rect.top + rect.height / 2)) / (rect.height / 2);
+              limX = Math.max(-1, Math.min(1, offsetX));
+              limY = Math.max(-1, Math.min(1, offsetY));
+            }
             var rotateX = -limY * maxRotation;
             var rotateY = limX * maxRotation;
             var liftZ = state.hovered ? 30 : 0;
@@ -967,8 +996,8 @@
             card.style.transform = "perspective(1000px) translateZ(0px) rotateX(0deg) rotateY(0deg)";
           }
 
-          var targetRelX = ((globalMouseX - rect.left) / rect.width) * 100;
-          var targetRelY = ((globalMouseY - rect.top) / rect.height) * 100;
+          var targetRelX = gyroAktif ? (50 + gyroNx * 46) : (((globalMouseX - rect.left) / rect.width) * 100);
+          var targetRelY = gyroAktif ? (50 + gyroNy * 46) : (((globalMouseY - rect.top) / rect.height) * 100);
           state.rx += (targetRelX - state.rx) * (dampingFactor * 2);
           state.ry += (targetRelY - state.ry) * (dampingFactor * 2);
 
