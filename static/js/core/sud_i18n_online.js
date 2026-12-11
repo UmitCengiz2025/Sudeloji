@@ -14,7 +14,7 @@ tr: "tr-TR", en: "en-US", de: "de-DE", fr: "fr-FR", es: "es-ES",
 ar: "ar-SA", ru: "ru-RU", "zh-CN": "zh-CN", ja: "ja-JP", ko: "ko-KR",
 it: "it-IT", pt: "pt-BR", nl: "nl-NL", pl: "pl-PL", az: "az-AZ",
 fa: "fa-IR", uk: "uk-UA", el: "el-GR", sv: "sv-SE", hi: "hi-IN",
-id: "id-ID", vi: "vi-VN", ro: "ro-RO", bg: "bg-BG", he: "he-IL",
+id: "id-ID", vi: "vi-VN", ro: "ro-RO", bg: "bg-BG",
 };
 function getBcp47(code) {
 const meta = resolveLangMeta(code || currentLang || "tr");
@@ -119,7 +119,6 @@ const FALLBACK_LANGS = [
 { code: "vi",    name: "Tiếng Việt",       flag: "🇻🇳", rtl: false },
 { code: "ro",    name: "Română",           flag: "🇷🇴", rtl: false },
 { code: "bg",    name: "Български",        flag: "🇧🇬", rtl: false },
-{ code: "he",    name: "עברית",            flag: "🇮🇱", rtl: true  },
 ];
 let languages = [...FALLBACK_LANGS];
 let currentLang = (localStorage.getItem(LANG_KEY) || "tr").trim() || "tr";

@@ -1,9 +1,9 @@
-/* Sudeloji Offline Service Worker (PWA + 25 Dil Paketi + K1/Ling6 Ses Onbellegi) */
+/* Sudeloji Offline Service Worker (PWA + 24 Dil Paketi + K1/Ling6 Ses Onbellegi) */
 "use strict";
 
 var CACHE_PREFIX = "sudeloji-offline-";
-var STATIC_CACHE = "sudeloji-offline-static-v2";
-var MEDIA_CACHE = "sudeloji-offline-media-v2";
+var STATIC_CACHE = "sudeloji-offline-static-v3";
+var MEDIA_CACHE = "sudeloji-offline-media-v3";
 
 var PRECACHE_URLS = [
   "/",
