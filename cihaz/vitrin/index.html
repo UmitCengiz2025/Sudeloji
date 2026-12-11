@@ -20,6 +20,7 @@
   <script src="/static/js/nx_tactile_cihaz.js?v=20261210v35" defer></script>
   <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
   <script src="/static/js/nx_ust_bar.js?v=20261210v37" defer></script>
+  <script src="/static/img/vitrin_ikonlar/liste.js?v=20261211v1"></script>
   <style>
     .nx-vitrin-wrap { padding: 10px 14px 20px; }
     .nx-vitrin-bar-ctrl {
@@ -34,13 +35,7 @@
       border-radius: 8px;
       background: var(--nx-surface-alt, rgba(128,128,128,0.04));
     }
-    .nx-vitrin-filtre {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-    .nx-vitrin-arac {
+    .nx-vitrin-filtre, .nx-vitrin-arac {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
@@ -59,24 +54,32 @@
       cursor: pointer;
       transition: border-color 0.15s, background-color 0.15s, color 0.15s;
     }
-    .nx-vitrin-btn:hover:not(:disabled) {
-      border-color: var(--nx-accent);
-    }
+    .nx-vitrin-btn:hover:not(:disabled) { border-color: var(--nx-accent); }
     .nx-vitrin-btn.is-active {
       background: var(--nx-accent);
       border-color: var(--nx-accent);
       color: #ffffff;
     }
-    .nx-vitrin-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+    .nx-vitrin-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .nx-vitrin-chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--nx-border);
+      background: var(--nx-surface);
+      color: var(--nx-text);
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
     }
-    .nx-vitrin-btn svg {
+    .nx-vitrin-chk input {
+      accent-color: var(--nx-accent);
       width: 14px;
       height: 14px;
-      stroke: currentColor;
-      stroke-width: 1.5;
-      fill: none;
+      margin: 0;
+      cursor: pointer;
     }
 
     /* Kart Taşıma Bilgi Alanı */
@@ -96,11 +99,11 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
       gap: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .nx-info-demo-card {
       position: relative;
-      height: 70px;
+      height: 68px;
       border: 1px solid var(--nx-border);
       border-radius: 8px;
       display: flex;
@@ -108,231 +111,287 @@
       justify-content: center;
       font-size: 12.5px;
       font-weight: 600;
-      color: var(--nx-text);
-      background: var(--nx-surface-alt, rgba(128,128,128,0.06));
+      color: #ffffff;
       cursor: grab;
       user-select: none;
       overflow: hidden;
-      transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .nx-info-demo-card:hover { border-color: var(--nx-accent); }
+    .nx-info-demo-1 { background: linear-gradient(135deg, #2b4c7e, #1a2a44); }
+    .nx-info-demo-2 { background: linear-gradient(135deg, #1b5e5a, #103230); }
+    .nx-info-demo-3 { background: linear-gradient(135deg, #7c5124, #452b11); }
+    .nx-info-demo-4 { background: linear-gradient(135deg, #4b5563, #1f2937); }
 
-    /* 25 Cihaz Hologram Kart Izgarası */
+    /* 25 Cihaz 3D Hologram Kart Izgarası */
     .nx-vitrin-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
       gap: 18px;
       width: 100%;
-      padding: 4px 2px 16px;
+      padding: 6px 2px 18px;
     }
     .vh-card-wrap {
       perspective: 1000px;
-      cursor: grab;
-      transition: opacity 0.2s, transform 0.2s;
+      transition: opacity 0.25s, transform 0.25s, z-index 0s 0.2s;
     }
-    .vh-card-wrap.is-dragging {
-      opacity: 0.35;
-      transform: scale(0.96);
+    .vh-card-wrap:hover {
+      transform: scale(1.035);
+      z-index: 10;
+      transition: opacity 0.25s, transform 0.25s, z-index 0s 0s;
     }
+    .vh-card-wrap.is-dragging { opacity: 0.28; transform: scale(0.96); }
     .vh-card-wrap.is-drag-over .vh-card-3d {
-      border-color: var(--nx-accent);
-      box-shadow: 0 0 0 1px var(--nx-accent), 0 14px 28px rgba(0, 0, 0, 0.18);
+      border-color: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 0 2px var(--nx-accent), 0 18px 40px rgba(0, 0, 0, 0.4);
     }
     .vh-card-wrap[hidden] { display: none !important; }
 
+    /* Ana Kart (Metalik + Birebir Referans Hologram Değişkenleri) */
     .vh-card-3d {
       --h-mouse-x: 50%;
       --h-mouse-y: 50%;
       --h-hue-rotate: 0deg;
-      --c-hue-rotate: 0deg;
-      --c-svg-url: none;
+      --h-opacity: 1;
       --h-svg-url: none;
-      --vh-card-bg: var(--nx-surface);
-      --vh-card-ink: var(--nx-text);
-      --vh-card-muted: var(--nx-muted);
-      --vh-card-tint: rgba(37, 99, 235, 0.08);
-      --vh-strip-bg: rgba(15, 23, 42, 0.06);
+      --h-svg-size: 100%;
+      --c-svg-url: none;
+      --c-svg-opacity: 0.26;
+      --c-svg-size: 26px;
+      --c-hue-rotate: 0deg;
+      --p-blend-mode: color-dodge;
+      --p-opacity: 1;
 
       position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 256px;
+      min-height: 258px;
       border-radius: 12px;
-      border: 1px solid var(--nx-border);
-      background: var(--vh-card-bg);
-      color: var(--vh-card-ink);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       overflow: hidden;
       transform-style: preserve-3d;
-      transition: transform 0.24s ease-out, border-color 0.2s ease, box-shadow 0.24s ease-out;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+      transition: transform 0.25s ease-out, box-shadow 0.25s ease-out, filter 0.25s ease-out;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.36),
+        0 10px 28px rgba(0, 0, 0, 0.26);
+      color: #f8fafc;
+      background: linear-gradient(135deg, #4b5563 0%, #374151 45%, #1f2937 100%);
     }
 
-    /* Grup Bazlı Dengeli 0xCF Kart Tonları */
-    .vh-card-3d[data-grup="saf-ses-konusma"] { --vh-card-tint: rgba(37, 99, 235, 0.07); }
-    .vh-card-3d[data-grup="orta-kulak-imitans"] { --vh-card-tint: rgba(13, 148, 136, 0.08); }
-    .vh-card-3d[data-grup="elektrofizyoloji"] { --vh-card-tint: rgba(79, 70, 229, 0.08); }
-    .vh-card-3d[data-grup="vestibuler-denge"] { --vh-card-tint: rgba(217, 119, 6, 0.08); }
-    .vh-card-3d[data-grup="isitme-cihazi-tinnitus"] { --vh-card-tint: rgba(5, 150, 105, 0.08); }
-    .vh-card-3d[data-grup="merkezi-akustik"] { --vh-card-tint: rgba(100, 116, 139, 0.09); }
+    /* Metalik Anodyze Grup Yüzeyleri */
+    .nx-vitrin-metal .vh-card-3d[data-grup="saf-ses-konusma"] {
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px),
+        linear-gradient(135deg, #4f6d9a 0%, #2f466b 46%, #1d2d47 100%);
+    }
+    .nx-vitrin-metal .vh-card-3d[data-grup="orta-kulak-imitans"] {
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px),
+        linear-gradient(135deg, #3c7b78 0%, #225452 46%, #143635 100%);
+    }
+    .nx-vitrin-metal .vh-card-3d[data-grup="elektrofizyoloji"] {
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px),
+        linear-gradient(135deg, #5d5696 0%, #3b356e 46%, #231f47 100%);
+    }
+    .nx-vitrin-metal .vh-card-3d[data-grup="vestibuler-denge"] {
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px),
+        linear-gradient(135deg, #8b6a46 0%, #5c4328 46%, #392817 100%);
+    }
+    .nx-vitrin-metal .vh-card-3d[data-grup="isitme-cihazi-tinnitus"] {
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px),
+        linear-gradient(135deg, #417762 0%, #265140 46%, #163328 100%);
+    }
+    .nx-vitrin-metal .vh-card-3d[data-grup="merkezi-akustik"] {
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px),
+        linear-gradient(135deg, #646b75 0%, #414750 46%, #252a31 100%);
+    }
 
-    :root[data-theme="dark"] .vh-card-3d {
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
-      --vh-strip-bg: rgba(255, 255, 255, 0.05);
+    /* Sade 0xCF Yüzey Seçeneği (Metalik Tiki Kapalıysa) */
+    body:not(.nx-vitrin-metal) .vh-card-3d {
+      background: var(--nx-surface);
+      color: var(--nx-text);
+      border: 1px solid var(--nx-border);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.10);
     }
-    :root[data-theme="renkli"] .vh-card-3d {
-      background: #f8fbff;
-      --vh-strip-bg: rgba(30, 64, 175, 0.06);
-    }
-    :root[data-theme="dokulu"] .vh-card-3d {
-      background: #f7f5ef;
-      --vh-strip-bg: rgba(68, 64, 60, 0.06);
+    body:not(.nx-vitrin-metal) .vh-title { color: var(--nx-text); text-shadow: none; }
+    body:not(.nx-vitrin-metal) .vh-desc { color: var(--nx-muted); }
+    body:not(.nx-vitrin-metal) .vh-ico-box {
+      background: var(--nx-surface-alt, rgba(128,128,128,0.06));
+      color: var(--nx-accent);
+      border-color: var(--nx-border);
     }
 
     .vh-card-wrap:hover .vh-card-3d {
-      border-color: var(--nx-accent);
-      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.16);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 20px 44px rgba(0, 0, 0, 0.42),
+        0 0 14px rgba(120, 140, 170, 0.45);
     }
 
-    /* Kart Doku Katmanı (::before) ve Prizmatik Yansıma Katmanı (::after) */
+    /* 3 Kat Küçük Tekrarsız SVG Doku Döşeme Katmanı (::before) */
     .vh-card-3d::before {
       content: '';
       position: absolute;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background-color: var(--vh-card-tint);
       background-image: var(--c-svg-url);
       background-repeat: repeat;
-      background-size: 72px 72px;
-      opacity: 0.42;
-      filter: hue-rotate(var(--c-hue-rotate));
+      background-size: var(--c-svg-size) var(--c-svg-size);
+      opacity: var(--c-svg-opacity);
+      mix-blend-mode: overlay;
+      filter: hue-rotate(var(--c-hue-rotate)) brightness(1.35) saturate(1.2) invert(1);
+      transition: opacity 0.45s ease;
     }
-    .vh-card-3d::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: radial-gradient(
-        260px circle at var(--h-mouse-x) var(--h-mouse-y),
-        rgba(255, 255, 255, 0.28) 0%,
-        rgba(56, 189, 248, 0.12) 28%,
-        rgba(168, 85, 247, 0.08) 54%,
-        transparent 78%
-      );
-      filter: hue-rotate(var(--h-hue-rotate));
-      opacity: 0;
-      transition: opacity 0.2s ease;
+    body:not(.nx-vitrin-metal) .vh-card-3d::before {
+      filter: hue-rotate(var(--c-hue-rotate)) brightness(1.1) saturate(1.1);
+      opacity: 0.16;
     }
-    .vh-card-wrap:hover .vh-card-3d::after {
-      opacity: 1;
-    }
+    .vh-card-3d.is-swapping-pattern::before { opacity: 0.05; }
 
-    /* Üst ve Alt Hologram Şeritleri */
-    .vh-strip {
-      position: relative;
-      z-index: 3;
-      height: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 10px;
-      background: var(--vh-strip-bg);
-      border-bottom: 1px solid var(--nx-border);
-      overflow: hidden;
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 10px;
-      letter-spacing: 0.2px;
-      color: var(--vh-card-muted);
-      user-select: none;
-    }
-    .vh-strip-bottom {
-      border-bottom: none;
-      border-top: 1px solid var(--nx-border);
-    }
-    .vh-strip::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: var(--h-svg-url);
-      background-repeat: repeat;
-      background-size: 14px 14px;
-      opacity: 0.55;
-      pointer-events: none;
-    }
-    .vh-strip::after {
-      content: '';
-      position: absolute;
-      inset: -120%;
-      background: radial-gradient(
-        220px circle at var(--h-mouse-x) var(--h-mouse-y),
-        rgba(14, 165, 233, 0.26) 0%,
-        rgba(236, 72, 153, 0.16) 40%,
-        rgba(34, 197, 94, 0.14) 70%,
-        transparent 95%
-      );
-      filter: hue-rotate(var(--h-hue-rotate));
-      opacity: 0.72;
-      pointer-events: none;
-    }
-    .vh-strip span {
-      position: relative;
-      z-index: 2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Sağ Üst Dairesel Hologram Pul */
+    /* Referans HTML ile Birebir Hologram Pul (.vh-stamp) */
     .vh-stamp {
       position: absolute;
       top: 32px;
       right: 10px;
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      border: 1px solid var(--nx-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 4;
       overflow: hidden;
-      background: var(--nx-surface);
-      transform: translateZ(26px);
+      z-index: 5;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      opacity: var(--h-opacity);
+      transform: translateZ(46px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
       pointer-events: none;
+    }
+    .vh-stamp::after {
+      content: '';
+      position: absolute;
+      inset: -50%;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(400px circle at var(--h-mouse-x) var(--h-mouse-y),
+        hsl(290, 100%, 85%) 0%,
+        hsl(240, 100%, 80%) 20%,
+        hsl(180, 100%, 75%) 40%,
+        hsl(120, 100%, 75%) 60%,
+        hsl(60, 100%, 75%) 80%,
+        hsl(0, 100%, 75%) 100%,
+        transparent 120%);
+      filter: hue-rotate(var(--h-hue-rotate));
+      mix-blend-mode: var(--p-blend-mode);
+      opacity: var(--p-opacity);
     }
     .vh-stamp::before {
       content: '';
       position: absolute;
       inset: 0;
-      background-image: var(--h-svg-url);
-      background-size: 12px 12px;
-      opacity: 0.6;
-    }
-    .vh-stamp::after {
-      content: '';
-      position: absolute;
-      inset: -60%;
-      background: radial-gradient(
-        140px circle at var(--h-mouse-x) var(--h-mouse-y),
-        rgba(59, 130, 246, 0.34) 0%,
-        rgba(16, 185, 129, 0.28) 38%,
-        rgba(244, 63, 94, 0.24) 72%,
-        transparent 100%
-      );
-      filter: hue-rotate(var(--h-hue-rotate));
+      z-index: 2;
+      pointer-events: none;
+      background: var(--h-svg-url) repeat;
+      background-size: var(--h-svg-size);
+      opacity: 1;
+      mix-blend-mode: overlay;
     }
     .vh-stamp span {
       position: relative;
-      z-index: 2;
+      z-index: 10;
+      color: #212121;
       font-family: ui-monospace, Consolas, monospace;
       font-size: 9.5px;
-      font-weight: 600;
-      color: var(--nx-text);
+      font-weight: 500;
+      pointer-events: none;
     }
 
-    /* Kart İçeriği */
+    /* Referans HTML ile Birebir Hologram Üst (TAŞIR) & Alt (GİZLER) Şeritler */
+    .vh-strip {
+      position: relative;
+      left: 0;
+      width: 100%;
+      height: 25px;
+      overflow: hidden;
+      z-index: 4;
+      opacity: 0.92;
+      transform: translateZ(28px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      user-select: none;
+    }
+    .vh-strip-top {
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      cursor: grab;
+    }
+    .vh-strip-top:active { cursor: grabbing; }
+    .vh-strip-bottom {
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+    }
+    .vh-strip-bottom:hover { opacity: 1; }
+
+    .vh-strip::after {
+      content: '';
+      position: absolute;
+      inset: -200%;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(400px circle at var(--h-mouse-x) var(--h-mouse-y),
+        hsl(290, 100%, 85%) 0%,
+        hsl(240, 100%, 80%) 20%,
+        hsl(180, 100%, 75%) 40%,
+        hsl(120, 100%, 75%) 60%,
+        hsl(60, 100%, 75%) 80%,
+        hsl(0, 100%, 75%) 100%,
+        transparent 120%);
+      filter: hue-rotate(var(--h-hue-rotate));
+      mix-blend-mode: var(--p-blend-mode);
+      opacity: var(--p-opacity);
+    }
+    .vh-strip::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: var(--h-svg-url) repeat;
+      background-size: var(--h-svg-size);
+      opacity: 1;
+      mix-blend-mode: overlay;
+    }
+    .vh-strip .band-text {
+      position: relative;
+      z-index: 10;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      padding: 0 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    body:not(.nx-vitrin-metal) .vh-strip .band-text {
+      color: #1f2937;
+      text-shadow: 0 0 4px rgba(255, 255, 255, 0.85);
+    }
+    :root[data-theme="dark"] body:not(.nx-vitrin-metal) .vh-strip .band-text {
+      color: #f8fafc;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Kart Gövdesi (TIKLAYINCA CİHAZI AÇAR) */
     .vh-body {
       position: relative;
       z-index: 3;
@@ -342,82 +401,46 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 16px 14px 14px;
-      gap: 8px;
-      transform: translateZ(16px);
+      padding: 18px 14px 16px;
+      gap: 9px;
+      transform: translateZ(20px);
+      cursor: pointer;
     }
     .vh-ico-box {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 10px;
-      border: 1px solid var(--nx-border);
-      background: var(--nx-surface);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.14);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--nx-accent);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
     .vh-ico-box svg {
       width: 30px;
       height: 30px;
       stroke: currentColor;
-      stroke-width: 1.45;
+      stroke-width: 1.5;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
     .vh-title {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 600;
       line-height: 1.25;
-      color: var(--vh-card-ink);
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
       margin: 0;
     }
     .vh-desc {
       font-size: 11.5px;
-      line-height: 1.38;
-      color: var(--vh-card-muted);
+      line-height: 1.4;
+      color: rgba(241, 245, 249, 0.88);
       margin: 0;
       min-height: 32px;
-    }
-    .vh-actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 4px;
-      width: 100%;
-    }
-    .vh-open-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 5px 14px;
-      border-radius: 6px;
-      border: 1px solid var(--nx-accent);
-      background: var(--nx-accent);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .vh-open-btn:hover { opacity: 0.92; }
-    .vh-hide-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 5px 9px;
-      border-radius: 6px;
-      border: 1px solid var(--nx-border);
-      background: var(--nx-surface);
-      color: var(--nx-muted);
-      font-size: 11.5px;
-      cursor: pointer;
-    }
-    .vh-hide-btn:hover {
-      border-color: var(--nx-text);
-      color: var(--nx-text);
     }
 
     /* Gizli Kartlar Alanı */
@@ -447,14 +470,14 @@
     }
   </style>
 </head>
-<body data-cihaz-slug="vitrin">
+<body class="nx-vitrin-metal" data-cihaz-slug="vitrin">
   <main class="nx-a5-wrap nx-vitrin-wrap">
     <header class="nx-a5-bar">
       <div class="nx-a5-bar-sol">
         <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Sudeloji Logo">
         <div class="nx-a5-title-group">
           <span class="nx-a5-brand">25 Cihaz Hologram Kart Vitrini</span>
-          <span class="nx-a5-subtitle">3D eğimli hologram kartlar · sürükle-bırak kalıcı sıra · grup filtresi</span>
+          <span class="nx-a5-subtitle">Üst şerit taşır · alt şerit gizler · kart gövdesi açar · 375 desen arşivi</span>
         </div>
       </div>
       <nav class="nx-a5-bar-sag" aria-label="Gezinme">
@@ -491,21 +514,30 @@
             <button type="button" class="nx-vitrin-btn" data-grup-filtre="merkezi-akustik" aria-pressed="false">Merkezi (4)</button>
           </div>
           <div class="nx-vitrin-arac">
+            <label class="nx-vitrin-chk" title="İşaretliyse tüm kartlar fareyle birlikte açı yapar; kapalıysa yalnızca üzerine gelinen kart açı yapar">
+              <input type="checkbox" id="chkTumKartAci" checked>
+              <span>Tüm Kartlar Açı Yapsın</span>
+            </label>
+            <label class="nx-vitrin-chk" title="Metalik fırçalanmış nesnel kart yüzeyi">
+              <input type="checkbox" id="chkMetalikYuzey" checked>
+              <span>Metalik Yüzey</span>
+            </label>
+            <button type="button" class="nx-vitrin-btn" id="btnDesenDegistir">Desen Değiştir</button>
             <button type="button" class="nx-vitrin-btn" id="btnKartTasiBilgi" aria-expanded="false">Kart Taşıma</button>
             <button type="button" class="nx-vitrin-btn" id="btnSirayiSifirla">Sırayı Sıfırla</button>
             <button type="button" class="nx-vitrin-btn" id="btnTumunuGoster" disabled>Gizli Yok</button>
           </div>
         </div>
 
-        <!-- Kartları Taşıma Bilgi Alanı (Referans Tasarım) -->
+        <!-- Kartları Taşıma Bilgi Alanı -->
         <div id="dragInfoSection" class="nx-drag-info-box" aria-live="polite">
-          <h2>Kartları Taşıma Bilgisi</h2>
-          <p>Kartların yerlerini değiştirmek için herhangi bir cihaz kartını tutup sürükleyerek hedef kartın üzerine bırakın. Düzeniniz tarayıcı belleğinde kalıcı saklanır.</p>
+          <h2>Kart Kullanımı: Üst Bar Taşır · Alt Bar Gizler · Gövde Açar</h2>
+          <p>Üst hologram şeridinden tutup sürükleyerek sırayı değiştirin; alt hologram şeridine tıklayarak kartı gizleyin; kartın ortasına tıklayarak ilgili cihazı doğrudan açın.</p>
           <div class="nx-drag-info-grid" id="dragInfoDemoGrid">
-            <div class="nx-info-demo-card" draggable="true" data-demo="1">1 · Tut</div>
-            <div class="nx-info-demo-card" draggable="true" data-demo="2">2 · Sürükle</div>
-            <div class="nx-info-demo-card" draggable="true" data-demo="3">3 · Bırak</div>
-            <div class="nx-info-demo-card" draggable="true" data-demo="4">4 · Kaydedildi</div>
+            <div class="nx-info-demo-card nx-info-demo-1" draggable="true" data-demo="1">Üst Bar: Taşı</div>
+            <div class="nx-info-demo-card nx-info-demo-2" draggable="true" data-demo="2">Gövde: Aç</div>
+            <div class="nx-info-demo-card nx-info-demo-3" draggable="true" data-demo="3">Alt Bar: Gizle</div>
+            <div class="nx-info-demo-card nx-info-demo-4" draggable="true" data-demo="4">375 SVG Desen</div>
           </div>
         </div>
 
@@ -529,18 +561,19 @@
         <div class="nx-aciklama-kutu">
           <div class="nx-aciklama-bolum">
             <h2 data-i18n="Vitrin Tanımı">Vitrin Tanımı</h2>
-            <p>Sudeloji klinik odyoloji ekosistemindeki 25 modüler cihazın tamamını 3D hologram efektli, fare takipli ve sürükle-bırak ile kişiselleştirilebilen etkileşimli kartlar halinde sunan ana cihaz vitrinidir.</p>
+            <p>25 klinik odyoloji cihazını metalik nesnel yüzey, fare takipli prizmatik hologram şerit/pul ve 375 parçalık SVG ikon döşeme arşiviyle sunan etkileşimli cihaz vitrinidir.</p>
           </div>
           <div class="nx-aciklama-bolum">
             <h2 data-i18n="Ne Amaçlandığı">Ne Amaçlandığı</h2>
-            <p>Klinisyenlerin, akademisyenlerin ve öğrencilerin sık kullandıkları cihazları en üste sıralayabilmesini, kullanmadıkları kartları geçici gizleyebilmesini ve klinik gruplar arasında tek tıkla geçiş yapabilmesini sağlar.</p>
+            <p>Klinisyenin gereksiz buton kalabalığı olmadan üst şeritten sürükle-bırak sıralama yapmasını, alt şeritten kart gizlemesini ve doğrudan kart gövdesine dokunarak cihazı başlatmasını sağlar.</p>
           </div>
           <div class="nx-aciklama-bolum">
             <h2 data-i18n="Nasıl Kullanılır">Nasıl Kullanılır</h2>
             <ol class="nx-aciklama-adim">
-              <li>Üst filtre şeridinden klinik alt grubu seçerek 25 cihazı anında süzebilirsiniz.</li>
-              <li>Bir kartı tutup başka bir kartın üzerine sürükleyerek sırayı kalıcı olarak değiştirebilirsiniz.</li>
-              <li><strong>Aç</strong> düğmesi doğrudan ilgili cihaz konsolunu açar; <strong>Gizle</strong> kartı alt gizli listeye alır.</li>
+              <li><strong>Üst Hologram Barı:</strong> Tutup sürükleyerek kartların vitrin sırasını kalıcı olarak değiştirin.</li>
+              <li><strong>Kart Gövdesi:</strong> Tıkladığınızda ilgili cihazın konsol sayfası doğrudan açılır.</li>
+              <li><strong>Alt Hologram Barı:</strong> Tıkladığınızda ilgili kartı geçici olarak gizleyip alt listeye alır.</li>
+              <li><strong>Desen &amp; Açı:</strong> 375 SVG arşivinden her 15 saniyede bir 25 tekrarsız desen döşenir; üst tik ile tüm kartların mı yoksa yalnızca üzerine gelinen kartın mı açı yapacağını seçebilirsiniz.</li>
             </ol>
           </div>
         </div>
@@ -553,7 +586,7 @@
       </div>
 
       <div class="nx-a5-footer">
-        <span>Sudeloji · 25 Cihaz Hologram Kart Vitrini</span>
+        <span>Sudeloji · 25 Cihaz Hologram Kart Vitrini · 375 SVG Arşivi</span>
         <a href="/cihaz/index.html">4 Klinik Üst Grup</a>
       </div>
     </section>
@@ -562,6 +595,8 @@
   <script>
     var ORDER_KEY = "sud_vitrin_order_v1";
     var HIDDEN_KEY = "sud_vitrin_hidden_v1";
+    var TUM_ACI_KEY = "sud_vitrin_tum_aci_v1";
+    var METALIK_KEY = "sud_vitrin_metalik_v1";
     var aktifEkran = "kontrol";
 
     window.switchPane = function (ad) {
@@ -606,22 +641,85 @@
       { idx: 25, slug: "rt60", kod: "RT60", ad: "RT60 Oda Çınlama Süresi", grup: "merkezi-akustik", grupAd: "Merkezi & Akustik", aciklama: "Sabine çınlama süresi hesabı, yutuculuk ve sönümleme eğrisi.", svg: "<path d=\"M6 10l10-5 10 5v12l-10 5-10-5z\"/><path d=\"M6 10l10 5 10-5M16 15v12\"/>" }
     ];
 
-    /* Sıfır dış bağımlılık: inline SVG data-URI geometrik doku desenleri */
-    var DOKU_DESENLERI = [
-      "M0 8h16M8 0v16",
-      "M0 16L16 0M-4 4L4 -4M12 20L20 12",
-      "M4 4h8v8H4z",
-      "M8 1l6 3.5v7L8 15l-6-3.5v-7z",
-      "M2 8c3-4 9-4 12 0"
-    ];
-    function dokuUrlUret(pathD) {
-      var s = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="' + pathD + '" fill="none" stroke="rgba(120,135,155,0.45)" stroke-width="0.9"/></svg>';
-      return 'url("data:image/svg+xml;utf8,' + encodeURIComponent(s) + '")';
+    /* Referans HTML ile Birebir 15x15 Hologram Mikro Izgara */
+    var HOLO_GRID_COLOR = "rgba(255, 255, 255, 0.2)";
+    var HOLO_GRID_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15"><rect width="1" height="15" fill="' + HOLO_GRID_COLOR + '"/><rect width="15" height="1" fill="' + HOLO_GRID_COLOR + '"/></svg>';
+    var HOLO_GRID_URL = 'url("data:image/svg+xml;base64,' + btoa(HOLO_GRID_SVG) + '")';
+
+    /* 375 Sayısal SVG Arşivinden Tekrarsız Fisher-Yates Deste Motoru */
+    var SVG_ARSIV = Array.isArray(window.SUD_VITRIN_SVG_ARSIV) && window.SUD_VITRIN_SVG_ARSIV.length
+      ? window.SUD_VITRIN_SVG_ARSIV.slice()
+      : ["circuit-board.svg", "architect.svg"];
+    var svgHavuz = [];
+    var sonAtananSet = {};
+    var aktifDesenHaritasi = {};
+
+    function karistir(arr) {
+      var k = arr.slice();
+      for (var i = k.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = k[i];
+        k[i] = k[j];
+        k[j] = t;
+      }
+      return k;
     }
-    var GRID_HOLO_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"><path d="M0 7h14M7 0v14" fill="none" stroke="rgba(148,163,184,0.32)" stroke-width="0.8"/></svg>';
-    var GRID_HOLO_URL = 'url("data:image/svg+xml;utf8,' + encodeURIComponent(GRID_HOLO_SVG) + '")';
+
+    function havuzYenile(haricSet) {
+      var adaylar = SVG_ARSIV.filter(function (ad) { return !haricSet || !haricSet[ad]; });
+      var kalan = karistir(adaylar);
+      if (kalan.length < 25) {
+        var ekstra = karistir(SVG_ARSIV.filter(function (ad) { return kalan.indexOf(ad) === -1; }));
+        kalan = kalan.concat(ekstra);
+      }
+      svgHavuz = kalan;
+    }
+
+    function sonrakiTekrarsizDesenler(adet) {
+      if (svgHavuz.length < adet) {
+        havuzYenile(sonAtananSet);
+      }
+      var secilenler = svgHavuz.splice(0, adet);
+      sonAtananSet = {};
+      secilenler.forEach(function (ad) { sonAtananSet[ad] = true; });
+      return secilenler;
+    }
+
+    /* 3 Kat Küçük Döşeme Boyutu (22px, 28px, 34px) */
+    function kucukBoyutSec(dosyaAdi) {
+      if (!dosyaAdi || dosyaAdi.length < 13) return "22px";
+      if (dosyaAdi.length > 21) return "34px";
+      return "28px";
+    }
+
+    function desenleriUygula(yumusakGecis) {
+      var kartlar = Array.prototype.slice.call(document.querySelectorAll("#vitrinCardsGrid .vh-card-3d"));
+      if (!kartlar.length) return;
+      var liste = sonrakiTekrarsizDesenler(kartlar.length);
+      kartlar.forEach(function (cardEl, ix) {
+        var dosya = liste[ix % liste.length];
+        var urlStr = 'url("/static/img/vitrin_ikonlar/' + encodeURIComponent(dosya) + '")';
+        var boyut = kucukBoyutSec(dosya);
+        var slug = cardEl.closest("[data-card-slug]").getAttribute("data-card-slug");
+        aktifDesenHaritasi[slug] = dosya;
+        cardEl.setAttribute("data-svg-pattern", dosya);
+        if (yumusakGecis) {
+          cardEl.classList.add("is-swapping-pattern");
+          setTimeout(function () {
+            cardEl.style.setProperty("--c-svg-url", urlStr);
+            cardEl.style.setProperty("--c-svg-size", boyut);
+            cardEl.classList.remove("is-swapping-pattern");
+          }, 180);
+        } else {
+          cardEl.style.setProperty("--c-svg-url", urlStr);
+          cardEl.style.setProperty("--c-svg-size", boyut);
+        }
+      });
+    }
 
     var aktifFiltre = "ALL";
+    var tumKartlarAci = true;
+    var metalikYuzey = true;
     var cardStates = new WeakMap();
     var suruklenenSlug = null;
 
@@ -660,6 +758,21 @@
       }
       return null;
     }
+    function cihaziAc(slug) {
+      var hedef = "/cihaz/" + slug + "/index.html";
+      if (window.NexTRUstBar && typeof window.NexTRUstBar.pwaUrlCevir === "function") {
+        hedef = window.NexTRUstBar.pwaUrlCevir(hedef);
+      }
+      window.location.href = hedef;
+    }
+    function cihaziGizle(slug) {
+      var g = gizliOku();
+      if (g.indexOf(slug) === -1) {
+        g.push(slug);
+        gizliKaydet(g);
+        kartlariOlustur();
+      }
+    }
 
     function kartlariOlustur() {
       var grid = document.getElementById("vitrinCardsGrid");
@@ -667,6 +780,7 @@
       grid.innerHTML = "";
       var sira = sirayiOku();
       var gizliler = gizliOku();
+      var yeniDesenler = sonrakiTekrarsizDesenler(sira.length);
 
       sira.forEach(function (slug, pos) {
         var c = cihazBul(slug);
@@ -678,31 +792,34 @@
         wrap.className = "vh-card-wrap";
         wrap.setAttribute("data-card-slug", c.slug);
         wrap.setAttribute("data-grup", c.grup);
-        wrap.setAttribute("draggable", "true");
         wrap.hidden = gizliMi || !grupUygun;
 
-        var doku = dokuUrlUret(DOKU_DESENLERI[pos % DOKU_DESENLERI.length]);
+        var dosya = aktifDesenHaritasi[c.slug] || yeniDesenler[pos % yeniDesenler.length];
+        aktifDesenHaritasi[c.slug] = dosya;
+        var dokuUrl = 'url("/static/img/vitrin_ikonlar/' + encodeURIComponent(dosya) + '")';
         var idMetin = "id: sud-dev-" + (c.idx < 10 ? "0" + c.idx : String(c.idx)) + " | " + c.slug;
 
         wrap.innerHTML =
-          '<article class="vh-card-3d" data-grup="' + c.grup + '">' +
-            '<div class="vh-strip vh-strip-top"><span>' + c.grupAd + '</span></div>' +
+          '<article class="vh-card-3d" data-grup="' + c.grup + '" data-svg-pattern="' + dosya + '">' +
+            '<div class="vh-strip vh-strip-top" draggable="true" title="Taşımak için üst şeritten tutup sürükleyin" aria-label="Sıralamak için sürükleyin">' +
+              '<span class="band-text">⋮⋮ ' + c.grupAd + '</span>' +
+            '</div>' +
             '<div class="vh-stamp" aria-hidden="true"><span>' + c.kod + '</span></div>' +
-            '<div class="vh-body">' +
+            '<div class="vh-body" role="link" tabindex="0" title="' + c.ad + ' cihazını aç">' +
               '<span class="vh-ico-box" aria-hidden="true"><svg viewBox="0 0 32 32">' + c.svg + '</svg></span>' +
               '<h2 class="vh-title">' + c.ad + '</h2>' +
               '<p class="vh-desc">' + c.aciklama + '</p>' +
-              '<div class="vh-actions">' +
-                '<a class="vh-open-btn" href="/cihaz/' + c.slug + '/index.html">Aç</a>' +
-                '<button type="button" class="vh-hide-btn" data-hide-slug="' + c.slug + '">Gizle</button>' +
-              '</div>' +
             '</div>' +
-            '<div class="vh-strip vh-strip-bottom"><span>' + idMetin + '</span></div>' +
+            '<div class="vh-strip vh-strip-bottom" role="button" tabindex="0" title="Kartı gizlemek için alt şeride tıklayın" aria-label="' + c.ad + ' kartını gizle">' +
+              '<span class="band-text">' + idMetin + ' · Gizle</span>' +
+            '</div>' +
           '</article>';
 
         var cardEl = wrap.querySelector(".vh-card-3d");
-        cardEl.style.setProperty("--c-svg-url", doku);
-        cardEl.style.setProperty("--h-svg-url", GRID_HOLO_URL);
+        cardEl.style.setProperty("--c-svg-url", dokuUrl);
+        cardEl.style.setProperty("--c-svg-size", kucukBoyutSec(dosya));
+        cardEl.style.setProperty("--h-svg-url", HOLO_GRID_URL);
+        cardEl.style.setProperty("--h-svg-size", "100%");
         cardStates.set(cardEl, { hovered: false, rx: 50, ry: 50 });
 
         wrap.addEventListener("mouseenter", function () {
@@ -714,15 +831,15 @@
           var st = cardStates.get(cardEl) || { hovered: false, rx: 50, ry: 50 };
           st.hovered = false;
           cardStates.set(cardEl, st);
-          cardEl.style.transform = "";
+          if (!tumKartlarAci) cardEl.style.transform = "perspective(1000px) translateZ(0px) rotateX(0deg) rotateY(0deg)";
         });
 
-        /* HTML5 Sürükle-Bırak */
-        wrap.addEventListener("dragstart", function (ev) {
-          if (ev.target && ev.target.closest && ev.target.closest(".vh-actions")) {
-            ev.preventDefault();
-            return;
-          }
+        /* ÜST BAR TAŞIR */
+        var topBar = wrap.querySelector(".vh-strip-top");
+        topBar.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+        });
+        topBar.addEventListener("dragstart", function (ev) {
           suruklenenSlug = c.slug;
           wrap.classList.add("is-dragging");
           if (ev.dataTransfer) {
@@ -730,6 +847,12 @@
             try { ev.dataTransfer.setData("text/plain", c.slug); } catch (_) {}
           }
         });
+        topBar.addEventListener("dragend", function () {
+          suruklenenSlug = null;
+          wrap.classList.remove("is-dragging");
+          document.querySelectorAll(".vh-card-wrap.is-drag-over").forEach(function (x) { x.classList.remove("is-drag-over"); });
+        });
+
         wrap.addEventListener("dragover", function (ev) {
           ev.preventDefault();
           if (suruklenenSlug && suruklenenSlug !== c.slug) {
@@ -742,11 +865,10 @@
         wrap.addEventListener("drop", function (ev) {
           ev.preventDefault();
           wrap.classList.remove("is-drag-over");
-          var hedefSlug = c.slug;
-          if (!suruklenenSlug || suruklenenSlug === hedefSlug) return;
+          if (!suruklenenSlug || suruklenenSlug === c.slug) return;
           var mevcut = sirayiOku();
           var fromIx = mevcut.indexOf(suruklenenSlug);
-          var toIx = mevcut.indexOf(hedefSlug);
+          var toIx = mevcut.indexOf(c.slug);
           if (fromIx !== -1 && toIx !== -1) {
             mevcut.splice(fromIx, 1);
             mevcut.splice(toIx, 0, suruklenenSlug);
@@ -754,20 +876,31 @@
             kartlariOlustur();
           }
         });
-        wrap.addEventListener("dragend", function () {
-          suruklenenSlug = null;
-          wrap.classList.remove("is-dragging");
-          document.querySelectorAll(".vh-card-wrap.is-drag-over").forEach(function (x) { x.classList.remove("is-drag-over"); });
-        });
 
-        wrap.querySelector("[data-hide-slug]").addEventListener("click", function (ev) {
+        /* ALT BAR GİZLER */
+        var bottomBar = wrap.querySelector(".vh-strip-bottom");
+        bottomBar.addEventListener("click", function (ev) {
           ev.preventDefault();
           ev.stopPropagation();
-          var g = gizliOku();
-          if (g.indexOf(c.slug) === -1) {
-            g.push(c.slug);
-            gizliKaydet(g);
-            kartlariOlustur();
+          cihaziGizle(c.slug);
+        });
+        bottomBar.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            ev.stopPropagation();
+            cihaziGizle(c.slug);
+          }
+        });
+
+        /* KART GÖVDESİ TIKLANINCA AÇAR */
+        var bodyEl = wrap.querySelector(".vh-body");
+        bodyEl.addEventListener("click", function () {
+          cihaziAc(c.slug);
+        });
+        bodyEl.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            cihaziAc(c.slug);
           }
         });
 
@@ -809,22 +942,29 @@
       });
     }
 
-    /* 3D Hologram Fare Takip Motoru */
-    var mouseX = window.innerWidth / 2;
-    var mouseY = window.innerHeight / 2;
-    var curAngle = 180;
-    document.addEventListener("mousemove", function (e) { mouseX = e.clientX; mouseY = e.clientY; });
+    /* Referans HTML ile Birebir 3D Eğim & Hologram Animasyon Döngüsü */
+    var maxRotation = 15;
+    var dampingFactor = 0.15;
+    var currentAngle = 180;
+    var globalMouseX = window.innerWidth / 2;
+    var globalMouseY = window.innerHeight / 2;
+    document.addEventListener("mousemove", function (e) {
+      globalMouseX = e.clientX;
+      globalMouseY = e.clientY;
+    });
 
-    function animasyonDongusu() {
+    function animateEffects() {
       var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!reduceMotion) {
-        var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
-        var target = ((Math.atan2(mouseY - cy, mouseX - cx) * 180 / Math.PI) + 180) % 360;
-        var diff = target - curAngle;
+        var centerScreenX = window.innerWidth / 2;
+        var centerScreenY = window.innerHeight / 2;
+        var angle = Math.atan2(globalMouseY - centerScreenY, globalMouseX - centerScreenX) * (180 / Math.PI);
+        var targetAngle = (angle + 180) % 360;
+        var diff = targetAngle - currentAngle;
         if (diff > 180) diff -= 360;
         if (diff < -180) diff += 360;
-        curAngle = (curAngle + diff * 0.14 + 360) % 360;
-        var hueStr = curAngle.toFixed(1) + "deg";
+        currentAngle = (currentAngle + diff * dampingFactor + 360) % 360;
+        var hueRotateValue = currentAngle.toFixed(1) + "deg";
 
         document.querySelectorAll("#vitrinCardsGrid .vh-card-wrap").forEach(function (wrap) {
           if (wrap.hidden) return;
@@ -832,26 +972,68 @@
           if (!card) return;
           var rect = card.getBoundingClientRect();
           if (!rect.width || !rect.height) return;
-          var st = cardStates.get(card) || { hovered: false, rx: 50, ry: 50 };
-          if (st.hovered) {
-            var ox = Math.max(-1, Math.min(1, (mouseX - (rect.left + rect.width / 2)) / (rect.width / 2)));
-            var oy = Math.max(-1, Math.min(1, (mouseY - (rect.top + rect.height / 2)) / (rect.height / 2)));
-            var px = Math.max(0, Math.min(100, ((mouseX - rect.left) / rect.width) * 100));
-            var py = Math.max(0, Math.min(100, ((mouseY - rect.top) / rect.height) * 100));
-            st.rx += (px - st.rx) * 0.25;
-            st.ry += (py - st.ry) * 0.25;
-            card.style.transform = "perspective(1000px) translateZ(18px) rotateX(" + (-oy * 11).toFixed(2) + "deg) rotateY(" + (ox * 11).toFixed(2) + "deg)";
-            card.style.setProperty("--h-mouse-x", st.rx.toFixed(1) + "%");
-            card.style.setProperty("--h-mouse-y", st.ry.toFixed(1) + "%");
+
+          var state = cardStates.get(card) || { hovered: false, rx: 50, ry: 50 };
+          var shouldTilt = tumKartlarAci || state.hovered;
+
+          if (shouldTilt) {
+            var offsetX = (globalMouseX - (rect.left + rect.width / 2)) / (rect.width / 2);
+            var offsetY = (globalMouseY - (rect.top + rect.height / 2)) / (rect.height / 2);
+            var limX = Math.max(-1, Math.min(1, offsetX));
+            var limY = Math.max(-1, Math.min(1, offsetY));
+            var rotateX = -limY * maxRotation;
+            var rotateY = limX * maxRotation;
+            var liftZ = state.hovered ? 30 : 0;
+            card.style.transform = "perspective(1000px) translateZ(" + liftZ + "px) rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg)";
+          } else {
+            card.style.transform = "perspective(1000px) translateZ(0px) rotateX(0deg) rotateY(0deg)";
           }
-          card.style.setProperty("--h-hue-rotate", hueStr);
-          card.style.setProperty("--c-hue-rotate", hueStr);
+
+          var targetRelX = ((globalMouseX - rect.left) / rect.width) * 100;
+          var targetRelY = ((globalMouseY - rect.top) / rect.height) * 100;
+          state.rx += (targetRelX - state.rx) * (dampingFactor * 2);
+          state.ry += (targetRelY - state.ry) * (dampingFactor * 2);
+
+          card.style.setProperty("--h-mouse-x", state.rx.toFixed(2) + "%");
+          card.style.setProperty("--h-mouse-y", state.ry.toFixed(2) + "%");
+          card.style.setProperty("--h-hue-rotate", hueRotateValue);
+          card.style.setProperty("--c-hue-rotate", hueRotateValue);
         });
       }
-      requestAnimationFrame(animasyonDongusu);
+      requestAnimationFrame(animateEffects);
     }
 
     document.addEventListener("DOMContentLoaded", function () {
+      try {
+        var savedAci = localStorage.getItem(TUM_ACI_KEY);
+        if (savedAci !== null) tumKartlarAci = (savedAci === "1");
+        var savedMet = localStorage.getItem(METALIK_KEY);
+        if (savedMet !== null) metalikYuzey = (savedMet === "1");
+      } catch (_) {}
+
+      var chkAci = document.getElementById("chkTumKartAci");
+      if (chkAci) {
+        chkAci.checked = tumKartlarAci;
+        chkAci.addEventListener("change", function () {
+          tumKartlarAci = !!chkAci.checked;
+          try { localStorage.setItem(TUM_ACI_KEY, tumKartlarAci ? "1" : "0"); } catch (_) {}
+        });
+      }
+
+      var chkMet = document.getElementById("chkMetalikYuzey");
+      function uygulaMetalik() {
+        document.body.classList.toggle("nx-vitrin-metal", metalikYuzey);
+      }
+      if (chkMet) {
+        chkMet.checked = metalikYuzey;
+        uygulaMetalik();
+        chkMet.addEventListener("change", function () {
+          metalikYuzey = !!chkMet.checked;
+          uygulaMetalik();
+          try { localStorage.setItem(METALIK_KEY, metalikYuzey ? "1" : "0"); } catch (_) {}
+        });
+      }
+
       document.querySelectorAll("#vitrinFiltreBar [data-grup-filtre]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           aktifFiltre = btn.getAttribute("data-grup-filtre") || "ALL";
@@ -863,6 +1045,9 @@
           kartlariOlustur();
         });
       });
+
+      var btnDesen = document.getElementById("btnDesenDegistir");
+      if (btnDesen) btnDesen.addEventListener("click", function () { desenleriUygula(true); });
 
       var btnInfo = document.getElementById("btnKartTasiBilgi");
       var infoSec = document.getElementById("dragInfoSection");
@@ -904,7 +1089,8 @@
       });
 
       kartlariOlustur();
-      animasyonDongusu();
+      setInterval(function () { desenleriUygula(true); }, 15000);
+      animateEffects();
     });
   </script>
 </body>
