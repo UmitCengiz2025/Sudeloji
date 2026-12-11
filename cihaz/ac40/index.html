@@ -10,7 +10,7 @@
   <title>AC40 Saf Ses Odyometresi · Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261211v39">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261211v40">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css">
   <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261210v37">
   <style>.nx-a5-wrap{padding:8px 14px 12px;} .nx-a5-bar{margin-bottom:6px;padding:4px 0 6px;} .nx-konusan-cizgi-bar{margin-bottom:6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:6px;} .nx-a5-footer{margin-top:6px;padding-top:6px;} .nx-lcd{padding:8px 12px;margin-bottom:8px;} .nx-tick-inline-bar{padding:6px 10px;margin-bottom:8px;} .nx-a5-result{padding:7px 10px;font-size:12.5px;}</style>
@@ -65,19 +65,6 @@
           </div>
           <div class="nx-lcd-alt" id="lcdAbgSatir" style="display:none;margin-top:4px;padding-top:4px;border-top:1px solid var(--nx-border);">
             <strong id="lcdAbgUyari" style="color:var(--nx-bad,#dc2626);"></strong>
-          </div>
-        </div>
-
-        <div class="nx-ac-ctrl-kutu" id="acCondQuickHost" style="margin-bottom:6px;">
-          <div class="nx-ac-ctrl-ust">
-            <span>Kulak &amp; İletim Yolu</span>
-            <strong id="acQuickLbl">Sağ Kulak · Hava Yolu AC</strong>
-          </div>
-          <div class="nx-ac-freq-bar" role="group" aria-label="Hızlı Kulak ve İletim Yolu Seçimi">
-            <button type="button" class="nx-ac-freq-btn is-active" data-quick-ear="R" aria-pressed="true">Sağ (O/&lt;)</button>
-            <button type="button" class="nx-ac-freq-btn" data-quick-ear="L" aria-pressed="false">Sol (X/&gt;)</button>
-            <button type="button" class="nx-ac-freq-btn is-active" data-quick-cond="AC" aria-pressed="true">Hava Yolu AC</button>
-            <button type="button" class="nx-ac-freq-btn" data-quick-cond="BC" aria-pressed="false">Kemik Yolu BC</button>
           </div>
         </div>
 
@@ -586,23 +573,6 @@
       });
       return enBuyuk || { var: false, ear: durum.ear, freq: durum.freq, gap: 0, ac: null, bc: null };
     }
-    function syncQuickBar() {
-      var kulakTxt = durum.ear === "R" ? "Sağ Kulak" : "Sol Kulak";
-      var qLbl = document.getElementById("acQuickLbl");
-      if (qLbl) qLbl.textContent = kulakTxt + " · " + condEtiket(durum.cond);
-      document.querySelectorAll("#acCondQuickHost [data-quick-ear]").forEach(function (b) {
-        var on = b.getAttribute("data-quick-ear") === durum.ear;
-        b.classList.toggle("is-active", on);
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-      var isAc = (durum.cond === "AC" || durum.cond === "AC_M");
-      document.querySelectorAll("#acCondQuickHost [data-quick-cond]").forEach(function (b) {
-        var c = b.getAttribute("data-quick-cond");
-        var on = (c === "AC" && isAc) || (c === "BC" && !isAc);
-        b.classList.toggle("is-active", on);
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-    }
     function optGrupSec(id, val) {
       var host = document.getElementById(id);
       if (!host) return;
@@ -691,7 +661,6 @@
       } else {
         sonAbgOlayImza = "";
       }
-      syncQuickBar();
       guncellePlateauGuard();
     }
     function cizOdyogram() {
@@ -907,22 +876,6 @@
         })(stepBtns[si]);
       }
 
-      document.querySelectorAll("#acCondQuickHost [data-quick-ear]").forEach(function (qb) {
-        qb.addEventListener("click", function () {
-          durum.ear = qb.getAttribute("data-quick-ear") || "R";
-          optGrupSec("acEarSel", durum.ear);
-          if (window.NexTRTactile) window.NexTRTactile.tick(0, 0.8);
-          guncelleLcd();
-        });
-      });
-      document.querySelectorAll("#acCondQuickHost [data-quick-cond]").forEach(function (qb) {
-        qb.addEventListener("click", function () {
-          durum.cond = qb.getAttribute("data-quick-cond") || "AC";
-          optGrupSec("acCondSel", durum.cond);
-          if (window.NexTRTactile) window.NexTRTactile.tick(0, 0.8);
-          guncelleLcd();
-        });
-      });
       document.getElementById("acEarSel").addEventListener("change", function (e) { durum.ear = e.target.value; guncelleLcd(); });
       document.getElementById("acModSel").addEventListener("change", function (e) { durum.mod = e.target.value; sesCanliGuncelle(); guncelleLcd(); });
       document.getElementById("acCondSel").addEventListener("change", function (e) { durum.cond = e.target.value; guncelleLcd(); });
