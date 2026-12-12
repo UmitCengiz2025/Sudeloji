@@ -660,7 +660,7 @@ this.getCustomMedia = opts.getCustomMedia || (() => []);
 this.engine = new ClinicalAudioEngine(opts.dsp);
 this.host = null;
 const forcedDev = (document.body?.dataset?.focusedDevice || "").trim().toLowerCase();
-const validDevs = new Set(["ac40", "ling6", "vocoder", "rt60", "hood", "rgdt", "speech", "snr", "tinnitus", "tymp", "oae", "abr", "vestibular", "sisi", "hit", "assr", "rem_fit", "vemp", "capd", "ten"]);
+const validDevs = new Set(["ac40", "ling6", "vocoder", "rt60", "hood", "rgdt", "speech", "snr", "tinnitus", "tymp", "oae", "abr", "vestibular", "sisi", "hit", "assr", "rem_fit", "vemp", "capd", "ten", "vhit", "wbt"]);
 this.activeSub = validDevs.has(forcedDev) ? forcedDev : "ac40";
 this.rafId = null;
 this.ac40 = { ear: "R", freqHz: 1000, dbHl: 25, calOffsetDb: 0, mode: "continuous", maskType: "off", maskDb: 30, lensState: "off", conduction: "AC", maskedMode: false, noResponse: false, toneActive: false, points: [] };
@@ -724,6 +724,10 @@ const capdHost = this.host.querySelector("#k2CapdPanelHost");
 if (capdHost && global.SudCapdPro) global.SudCapdPro.mount(capdHost, this);
 const tenHost = this.host.querySelector("#k2TenPanelHost");
 if (tenHost && global.SudTenPro) global.SudTenPro.mount(tenHost, this);
+const vhitHost = this.host.querySelector("#k2VhitPanelHost");
+if (vhitHost && global.SudVhitPro) global.SudVhitPro.mount(vhitHost, this);
+const wbtHost = this.host.querySelector("#k2WbtPanelHost");
+if (wbtHost && global.SudWbtPro) global.SudWbtPro.mount(wbtHost, this);
 this.host.querySelectorAll("[data-k2-tab]").forEach((b) => b.classList.toggle("active", b.dataset.k2Tab === this.activeSub));
 this.host.querySelectorAll("[data-k2-panel]").forEach((p) => p.classList.toggle("active", p.dataset.k2Panel === this.activeSub));
 if (this.activeSub === "rt60") this._drawRT60Curve();
@@ -751,6 +755,8 @@ if (global.SudRemFitPro) global.SudRemFitPro.stopAll();
 if (global.SudVempEcochgPro) global.SudVempEcochgPro.stopAll();
 if (global.SudCapdPro) global.SudCapdPro.stopAll();
 if (global.SudTenPro) global.SudTenPro.stopAll();
+if (global.SudVhitPro) global.SudVhitPro.stopAll();
+if (global.SudWbtPro) global.SudWbtPro.stopAll();
 if (this.rafId) { global.cancelAnimationFrame(this.rafId); this.rafId = null; }
 if (global.SudelojiK2Active === this) global.SudelojiK2Active = null;
 if (this.host) this.host.innerHTML = "";
@@ -865,6 +871,8 @@ Eğitim, simülasyon ve rehabilitasyon destek konsoludur. Standart kulaklıklar 
 <button class="k2-tab" data-k2-tab="vemp" type="button"><svg viewBox="0 0 24 24"><path d="M2 14h4l3-7 4 11 3-6 2 4h4"/></svg><span>VEMP · ECochG</span></button>
 <button class="k2-tab" data-k2-tab="capd" type="button"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/><path d="M12 5v14"/></svg><span>CAPD</span></button>
 <button class="k2-tab" data-k2-tab="ten" type="button"><svg viewBox="0 0 24 24"><path d="M4 17h16"/><path d="M6 17v-5h3v5m3 0V9h3v8m3 0v-7h2v7"/></svg><span>TEN (HL)</span></button>
+<button class="k2-tab" data-k2-tab="vhit" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/><path d="M12 8v8"/></svg><span>vHIT</span></button>
+<button class="k2-tab" data-k2-tab="wbt" type="button"><svg viewBox="0 0 24 24"><path d="M3 16c3-7 7-10 11-10 3 0 5 2 7 6"/><path d="M3 19h18"/></svg><span>Titan WBT</span></button>
 </div>
 <section class="k2-panel active" data-k2-panel="ac40">
 <div class="k2-grid">
@@ -1066,6 +1074,8 @@ Eğitim, simülasyon ve rehabilitasyon destek konsoludur. Standart kulaklıklar 
 <section class="k2-panel" data-k2-panel="vemp" id="k2VempPanelHost"></section>
 <section class="k2-panel" data-k2-panel="capd" id="k2CapdPanelHost"></section>
 <section class="k2-panel" data-k2-panel="ten" id="k2TenPanelHost"></section>
+<section class="k2-panel" data-k2-panel="vhit" id="k2VhitPanelHost"></section>
+<section class="k2-panel" data-k2-panel="wbt" id="k2WbtPanelHost"></section>
 </div>`;
 }
 _bindSubNav() {
@@ -1086,6 +1096,8 @@ if (global.SudRemFitPro) global.SudRemFitPro.stopAll();
 if (global.SudVempEcochgPro) global.SudVempEcochgPro.stopAll();
 if (global.SudCapdPro) global.SudCapdPro.stopAll();
 if (global.SudTenPro) global.SudTenPro.stopAll();
+if (global.SudVhitPro) global.SudVhitPro.stopAll();
+if (global.SudWbtPro) global.SudWbtPro.stopAll();
 this.ac40.toneActive = false; this.vocoder.running = false; this.rt60.running = false;
 this.activeSub = btn.dataset.k2Tab;
 this.host.querySelectorAll("[data-k2-tab]").forEach((b) => b.classList.toggle("active", b === btn));

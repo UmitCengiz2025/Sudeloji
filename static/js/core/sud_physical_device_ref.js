@@ -313,14 +313,27 @@
       ],
       klinikNot: "Açık/kısa devre elektrot taramasından sonra tüm aktif kanallarda T (Eşik) ve C/M (Konfor) seviyeleri dengelenir.",
     },
+    wbt: {
+      kod: "wbt",
+      baslik: "Geniş Bant Timpanometri (Titan WBT)",
+      gercekCihaz: "Interacoustics Titan WBT / Wideband",
+      kategori: "226–8000 Hz Absorbans & Rezonans Frekansı (RF)",
+      img: "/static/img/devices/wbt.webp",
+      fallbackSvg: "/static/img/devices/wbt.svg",
+      portlar: [
+        { ad: "WBT Geniş Bant Prob Başlığı", aciklama: "Tek basınç taramasında (-300..+200 daPa) klik uyaranıyla 226–8000 Hz enerji absorbansı ölçümü." },
+        { ad: "Pompa & Kalibrasyon Boşluğu Soketi", aciklama: "0.5 / 2.0 / 5.0 ml akustik boşluk referans kalibrasyon ve basınç kontrol hattı." },
+      ],
+      klinikNot: "Rezonans frekansı (RF) kaymaları ve ortam/tepe basınç farkıyla otoskleroz, kemikçik ayrılması ve EOM ayırt edilir.",
+    },
   };
 
   function resolveCurrentDeviceCode() {
     const p = String((global.location && global.location.pathname) || "").toLowerCase();
     const m = p.match(/\/cihaz\/([a-z0-9_-]+)/);
     if (m && DEVICE_REF_MAP[m[1]]) return m[1];
-    const bodyDev = String(document.body?.dataset?.deviceKey || "").toLowerCase().replace(/_/g, "-");
-    if (bodyDev && DEVICE_REF_MAP[bodyDev]) return bodyDev;
+    const bodySlug = String(document.body?.dataset?.cihazSlug || document.body?.dataset?.deviceKey || "").toLowerCase().replace(/_/g, "-");
+    if (bodySlug && DEVICE_REF_MAP[bodySlug]) return bodySlug;
     const activeK2 = document.querySelector(".k2-dev-btn.active, [data-k2-dev].active");
     if (activeK2) {
       const k = String(activeK2.dataset.dev || activeK2.dataset.k2Dev || "").toLowerCase().replace(/_/g, "-");
@@ -372,7 +385,8 @@
 
         <div style="border:1px solid var(--nx-border,#cbd5e1);border-radius:8px;overflow:hidden;background:#f8fafc;margin-bottom:12px;">
           <img src="${esc(ref.img)}" alt="${esc(ref.gercekCihaz)}" style="display:block;width:100%;max-height:240px;object-fit:contain;"
-            onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+            data-fb="${esc(ref.fallbackSvg || ("/static/img/devices/" + ref.kod + ".svg"))}"
+            onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src=this.dataset.fb;}else{this.style.display='none';this.nextElementSibling.style.display='block';}" />
           <div style="display:none;padding:14px;text-align:center;color:#334155;font-size:12px;">
             Teknik Ön Panel Şeması (${esc(ref.gercekCihaz)})
           </div>

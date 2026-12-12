@@ -1134,10 +1134,46 @@
     document.addEventListener("fullscreenchange", () => global.setTimeout(syncPinnedInsetsAndViewportFit, 120));
   }
 
+  function bindNaturalHorizontalScroll(root) {
+    const scope = root || document;
+    const selectors = ".sud-v43-dock-row, .sud-v-drawer.top, .sud-v-drawer.bottom, .sud-bar-scroll, .sud-holo-row, .sud-cat-strip";
+    scope.querySelectorAll(selectors).forEach((container) => {
+      if (!container || container.dataset.sudNatDrag === "1") return;
+      container.dataset.sudNatDrag = "1";
+      let isMouseDown = false, startX = 0, startScrollLeft = 0;
+
+      container.addEventListener("mousedown", (e) => {
+        if (e.button !== 0 || e.target?.closest?.("input, textarea, select, [data-no-drag]")) return;
+        if (container.scrollWidth <= container.clientWidth + 4) return;
+        isMouseDown = true; startX = e.clientX; startScrollLeft = container.scrollLeft;
+      });
+      global.addEventListener("mousemove", (e) => {
+        if (!isMouseDown) return;
+        container.scrollLeft = startScrollLeft - (e.clientX - startX);
+      });
+      global.addEventListener("mouseup", () => { isMouseDown = false; });
+
+      let tDown = false, tStartX = 0, tStartScroll = 0;
+      container.addEventListener("touchstart", (e) => {
+        if (!e.touches || e.touches.length !== 1 || container.scrollWidth <= container.clientWidth + 4) return;
+        tDown = true; tStartX = e.touches[0].clientX; tStartScroll = container.scrollLeft;
+      }, { passive: true });
+      container.addEventListener("touchmove", (e) => {
+        if (!tDown || !e.touches || e.touches.length !== 1) return;
+        container.scrollLeft = tStartScroll - (e.touches[0].clientX - tStartX);
+      }, { passive: true });
+      container.addEventListener("touchend", () => { tDown = false; }, { passive: true });
+    });
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mountEdgeShell);
+    document.addEventListener("DOMContentLoaded", () => {
+      mountEdgeShell();
+      bindNaturalHorizontalScroll(document);
+    });
   } else {
     mountEdgeShell();
+    bindNaturalHorizontalScroll(document);
   }
 
   global.SudEdgeShell = {
@@ -1151,6 +1187,7 @@
     toggleFullscreen,
     bindPressFeedback,
     syncPinnedInsetsAndViewportFit,
+    bindNaturalHorizontalScroll,
   };
   global.SudSyncHeaderLogoV52 = applyDomParityAndBranding;
 })(window);

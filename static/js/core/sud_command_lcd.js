@@ -56,7 +56,7 @@
   const NEXTR_FIHRIST_CANLI = [
     { name: "NexTR Ana Portal", url: "https://nextr.tr", desc: "NexTR dijital çözüm merkezi, kurumsal vitrin ve dış erişim kapısı." },
     { name: "Kasa Defteri (PWA)", url: "https://kasa.nextr.tr", desc: "Çoklu döviz (TRY/USD/EUR) destekli, cihaz HES ve Google Drive kilitli mobil kasa." },
-    { name: "Sudeloji · Odyoloji Platformu", url: "https://odyoloji.nextr.tr", desc: "Medikal odyoloji simülasyon, 20 klinik cihaz konsolu ve akademik eğitim." },
+    { name: "Sudeloji · Odyoloji Platformu", url: "https://odyoloji.nextr.tr", desc: "Medikal odyoloji simülasyon, 27 klinik cihaz konsolu ve akademik eğitim." },
     { name: "Sudeloji · Klinik Cihazlar (K2)", url: "https://odyoloji.nextr.tr/cihaz/", desc: "AC40 odyometri, ABR, OAE, timpanometri, REM-FIT ve vestibüler modüller." },
     { name: "Sudeloji · Akademi & OSCE (K5)", url: "https://odyoloji.nextr.tr/akademi/", desc: "Öğrenci arşivi, QR eşleştirme ve akademik değerlendirme merkezi." },
     { name: "Sudeloji · Yedek Alan Adı", url: "https://sudeloji.nextr.tr", desc: "Sudeloji alternatif kurumsal web erişim noktası." }
@@ -157,6 +157,8 @@
     "/cihaz/hood", "/cihaz/rgdt", "/cihaz/snr", "/cihaz/tinnitus", "/cihaz/timpanometri",
     "/cihaz/oae", "/cihaz/abr", "/cihaz/vestibuler", "/cihaz/sisi", "/cihaz/hit",
     "/cihaz/assr", "/cihaz/rem-fit", "/cihaz/vemp", "/cihaz/capd", "/cihaz/ten",
+    "/cihaz/vng", "/cihaz/otoskop", "/cihaz/coupler-box", "/cihaz/yenidogan-tarama",
+    "/cihaz/koklear-implant", "/cihaz/vhit", "/cihaz/wbt",
   ];
   const VIEW_CYCLE = ["setup", "control", "media", "k2", "k3", "k4", "report", "k6"];
 
@@ -180,7 +182,7 @@
     if (document.getElementById("sudPhysRefScript")) return;
     const s = document.createElement("script");
     s.id = "sudPhysRefScript";
-    s.src = "/static/js/core/sud_physical_device_ref.js?v=1";
+    s.src = "/static/js/core/sud_physical_device_ref.js?v=20261212v68";
     s.onload = () => {
       try { global.SudPhysicalDeviceRef?.open?.(); } catch {}
     };
@@ -188,7 +190,7 @@
   }
 
   const MAESTRO_HINTS = {
-    "/":            "Ana Vitrin: 12 ana platform bölümüne (20 klinik cihaz dahil) tek tıkla geçebilir, üst kenardan aşağı kaydırarak Komut Panelini veya ortadan sağa/sola kaydırarak diğer sayfaları açabilirsiniz.",
+    "/":            "Ana Vitrin: 12 ana platform bölümüne (27 klinik cihaz dahil) tek tıkla geçebilir, üst kenardan aşağı kaydırarak Komut Panelini veya ortadan sağa/sola kaydırarak diğer sayfaları açabilirsiniz.",
     "/cihaz":       "Klinik Cihazlar: Her klinik simülatör kendi sade sayfasında açılır; çalışmak istediğiniz cihazı seçin.",
     "/profil":      "Akademik Profil: Portreye tıklayarak tam boyut inceleyebilir, Ayarlar sayfasından öğrenci/mezun ünvanını güncelleyebilirsiniz.",
     "/ayarlar":     "Site & Cihaz Ayarları: Tema, çocuk seslendirme (TTS), kamera/mikrofon izinleri ve KVKK yerel yedeği tüm modüllerle anlık eşitlenir.",
@@ -197,7 +199,7 @@
     "/frekanslar":  "11 Frekans Matrisi: 125–8000 Hz aralığında Sağ/Sol RETSPL ofsetlerini dengeleyip kaydederek AC40 ve K1 çıkışına yansıtın.",
     "/gelisim":     "Vaka Gelişim Takibi: K1 oyun doğruluk/tepki eğrisini ve LittlEARS, IT-MAIS, PEACH pediatrik ölçeklerini boylamsal olarak izleyin.",
     "/akademi":     "Akademi Modu: Öğrenci QR kodlarını okutarak yerel öğrenci arşivinize ekleyin, pratik skorlarını ve OSCE sınavlarını değerlendirin.",
-    "/tanitim":     "Sudeloji Platform Tanıtımı: 20 klinik odyoloji cihaz simülatörü, K1 3B Hologram Stüdyo, Akademisyen OSCE Modu ve %100 Yerel KVKK mimarisini keşfedin.",
+    "/tanitim":     "Sudeloji Platform Tanıtımı: 27 klinik odyoloji cihaz simülatörü, K1 3B Hologram Stüdyo, Akademisyen OSCE Modu ve %100 Yerel KVKK mimarisini keşfedin.",
     "/lisans":      "Lisans & Fiyatlandırma: Değer bazlı klinik ve üniversite (yıllık 50 öğrenci) lisans paketleri; yalnızca HES sunucuda, tüm vaka verisi yerel cihazda tutulur.",
     "/yorumlar":    "Herkese Açık Yorumlar: Akademisyen, odyolog ve öğrenci görüşleri ünvan/kurum/şehir bilgisi ve HES + zaman damgalı açık rıza onayıyla kalıcı olarak yayınlanır.",
     "/yasal":       "Yasal & KVKK Merkezi: Medikal/tıbbi cihaz feragatnamesi, sıfır-sunucu yerel KVKK politikası, mesafeli satış ve fikri mülkiyet hakları.",
@@ -1299,15 +1301,15 @@
     const showBadgeNow = isProfileBadgeShown();
     if (!isKonsol) {
       const map = {
-        "/":            { code: "SUD-VTR", name: "Akademik & Klinik Vitrin", big: "12 BÖLÜM", sub: "20 Cihaz · 3B Konsol" },
-        "/cihaz":       { code: "SUD-K2",  name: "Klinik Cihazlar Merkezi", big: "20 CİHAZ", sub: "5 Klinik Batarya" },
+        "/":            { code: "SUD-VTR", name: "Akademik & Klinik Vitrin", big: "12 BÖLÜM", sub: "27 Cihaz · 3B Konsol" },
+        "/cihaz":       { code: "SUD-K2",  name: "Klinik Cihazlar Merkezi", big: "27 CİHAZ", sub: "5 Klinik Batarya" },
         "/profil":      { code: "SUD-PRO", name: "Klinik Uygulayıcı Profili", big: showBadgeNow ? (document.body.dataset.ownerNo || "22395057") : "KLİNİK", sub: showBadgeNow ? (document.body.dataset.ownerName || "Ody. Öğr. Sude CENĞİZ") : "Klinik Uygulayıcı" },
         "/ayarlar":     { code: "SUD-SET", name: "Merkezi Site & Cihaz Ayarları", big: (document.documentElement.getAttribute("data-theme") || "PANEL").toUpperCase(), sub: calOk ? "Kalibreli" : "Yerel Mod" },
         "/kalibrasyon": { code: "SUD-CAL", name: "Kablosuz Kalibrasyon Merkezi", big: calOk ? "KALİBRELİ" : "REFERANS", sub: "SPL · SLM · AC40" },
         "/frekanslar":  { code: "SUD-FRQ", name: "11 Frekans Ofset Matrisi", big: "125–8000 Hz", sub: "Sağ / Sol RETSPL" },
         "/gelisim":     { code: "SUD-DEV", name: "Vaka Gelişim & Pediatrik Ölçekler", big: document.getElementById("kAcc")?.textContent || "BOYLAMSAL", sub: "K1 · LittlEARS · IT-MAIS · PEACH" },
         "/akademi":     { code: "SUD-EDU", name: "Akademi & QR Öğrenci Arşivi", big: document.getElementById("hCountBadge")?.textContent || "AKADEMİ", sub: "QR Öğrenci Takibi & OSCE" },
-        "/tanitim":     { code: "SUD-PRO", name: "Platform Tanıtımı & Özellikler",   big: "20 CİHAZ", sub: "Medikal Simülasyon · KVKK" },
+        "/tanitim":     { code: "SUD-PRO", name: "Platform Tanıtımı & Özellikler",   big: "27 CİHAZ", sub: "Medikal Simülasyon · KVKK" },
         "/lisans":      { code: "SUD-LIC", name: "Lisanslama & Üniversite Programı",   big: document.getElementById("licCurStat")?.textContent || "LİSANS", sub: "HES Korumalı · Yerel KVKK" },
         "/yorumlar":    { code: "SUD-REV", name: "Doğrulanmış Yorumlar & 5 Yıldız",    big: document.getElementById("revAvgBox")?.textContent || "5.0 ★", sub: "HES & Zaman Damgalı Açık Onay" },
         "/yasal":       { code: "SUD-LAW", name: "Yasal Merkez & KVKK Güvencesi",      big: "KVKK 6698", sub: "MDR Feragatname · Mesafeli Satış" },
@@ -1768,7 +1770,7 @@
         toggleSideDrawer("right", false);
         return;
       }
-      if (mode === "center" && Math.abs(dx) >= 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (mode === "center" && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.35) {
         const cur = curPath();
         const dIdx = DEVICE_CYCLE.indexOf(cur);
         if (dIdx !== -1) {
@@ -2393,7 +2395,7 @@
 
     // Paket 3 (#30): 30 Saniyelik Etkilesimli "Ilk Kez Kullaniyorum" Rehber Turu
     const TOUR_STEPS = [
-      { title: "1 / 5 · Ana Vitrin & 20 Klinik Cihaz", body: "Ana sayfadaki 12 bölüm kartıyla 20 klinik odyoloji cihazına (AC40, ABR, ASSR, REM-FIT, VEMP, CAPD, TEN vb.), K1 3B Hologram Stüdyoya ve Pasif Akustik Merceğe tek tıkla geçebilirsiniz." },
+      { title: "1 / 5 · Ana Vitrin & 27 Klinik Cihaz", body: "Ana sayfadaki 12 bölüm kartıyla 27 klinik odyoloji cihazına (AC40, ABR, ASSR, REM-FIT, vHIT, Titan WBT, VEMP, CAPD, TEN vb.), K1 3B Hologram Stüdyoya ve Pasif Akustik Merceğe tek tıkla geçebilirsiniz." },
       { title: "2 / 5 · Tek Satır Üst Şasi & Rol Geçişi", body: "Üst kenardaki kulakçıktan Komut Panelini açarak Veli, Öğrenci, Akademisyen, Odyolog ve Admin rolleri arasında anında geçiş yapabilir; 30 günlük kalibrasyon LED durumunu izleyebilirsiniz." },
       { title: "3 / 5 · AC40 Klavye Kısayolları & TR-Matrix SNR-50", body: "AC40 ekranında Space (Ton), ↑/↓ (±5 dB), ←/→ (Hz) kısayolları, otomatik Plateau Guard maskeleme asistanı, Önce/Sonra odyogram karşılaştırması ve Türkçe Matrix gürültüde cümle testi hazırdır." },
       { title: "4 / 5 · K1 3B Hologram Kartlar & Veli QR", body: "K1 Çocuk Stüdyosu altın oranlı 3B hologram kartlar, 6 pediatrik oyun, 75 gerçek ses, 4 ikon stili ve Veli Ev Ödevi QR kartı ile hem ölçer hem öğretir." },

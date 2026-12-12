@@ -4493,7 +4493,7 @@
         if (!document.getElementById("sudPhysRefScript")) {
           var s = document.createElement("script");
           s.id = "sudPhysRefScript";
-          s.src = "/static/js/core/sud_physical_device_ref.js?v=1";
+          s.src = "/static/js/core/sud_physical_device_ref.js?v=20261212v68";
           s.onload = function () { try { global.SudPhysicalDeviceRef && global.SudPhysicalDeviceRef.open(); } catch (_) {} };
           document.head.appendChild(s);
         }

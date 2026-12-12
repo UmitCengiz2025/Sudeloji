@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Geniş Bant Timpanometri (Titan WBT) · Sudeloji</title>
+  <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v67">
+  <link rel="stylesheet" href="/static/css/nx_glass_select.css?v=20261212v48">
+  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261212v67">
+  <style>.nx-a5-wrap{padding:8px 14px 12px;} .nx-a5-bar{margin-bottom:6px;padding:4px 0 6px;} .nx-konusan-cizgi-bar{margin-bottom:6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:6px;} .nx-a5-footer{margin-top:6px;padding-top:6px;} .nx-lcd{padding:8px 12px;margin-bottom:8px;} .nx-tick-inline-bar{padding:6px 10px;margin-bottom:8px;} .nx-a5-result{padding:7px 10px;font-size:12.5px;} #wbtGrafikHost svg{display:block;width:100%;height:100%;}</style>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="/config.js?v=20261210v32"></script>
+  <script src="/static/js/core/sud_static_api_shim.js?v=20261210v32"></script>
+  <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
+  <script src="/static/js/nx_glass_select.js?v=20261212v48"></script>
+  <script src="/static/js/nx_tactile_cihaz.js?v=20261212v43"></script>
+  <script src="/static/js/nx_ses_motoru.js?v=20261209v14"></script>
+  <script src="/static/js/core/sud_wbt_pro.js?v=20261212v68"></script>
+  <script src="/static/js/nx_olcum_kayit.js?v=20261212v67" defer></script>
+  <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261212v68" defer></script>
+</head>
+<body data-cihaz-slug="wbt">
+  <main class="nx-a5-wrap">
+  <header class="nx-a5-bar">
+    <div class="nx-a5-bar-sol">
+      <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Sudeloji Logo">
+      <div class="nx-a5-title-group">
+        <span class="nx-a5-brand">Geniş Bant Timpanometri (Titan WBT)</span>
+        <span class="nx-a5-subtitle">226–8000 Hz absorbans eğrisi, 2B/3B yüzey ve Rezonans Frekansı (RF)</span>
+      </div>
+    </div>
+    <nav class="nx-a5-bar-sag" aria-label="Gezinme">
+      <a class="nx-a5-nav-link" href="/index.html" data-nx-ana="1">
+        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        <span>Ana Sayfa</span>
+      </a>
+    </nav>
+  </header>
+    <section class="nx-a5-sec" aria-labelledby="mod-h1">
+      <div class="nx-a5-sec-head">
+        <div class="nx-dev-head-bar">
+          <div class="nx-dev-head-center">
+            <h1 id="mod-h1">Geniş Bant Timpanometri (Titan WBT)</h1>
+          </div>
+        </div>
+      </div>
+
+      <!-- BÖLÜM 1: CİHAZ KONTROL EKRANI -->
+      <div id="paneKontrol" class="nx-dev-pane is-active">
+        <div class="nx-lcd" aria-live="polite">
+          <div class="nx-lcd-ust">
+            <span class="nx-lcd-kanal" id="lcdKanal">Sağ Kulak · 2B Absorbans</span>
+            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22c4-11 9-15 14-15 4 0 7 3 10 9"/><path d="M4 25h24"/></svg></span>
+            <span class="nx-lcd-deger" id="lcdDeger">RF 960 Hz · 72%</span>
+          </div>
+          <div class="nx-lcd-alt" id="lcdAlt"><span>Tepe Basıncı: <strong id="lcdTppVal">-10 daPa</strong></span><span>Patern: <strong id="lcdWbtTip">Normal Geniş Bant Absorbans</strong></span></div>
+        </div>
+
+        <div class="nx-dual-bar-grid">
+          <div class="nx-dual-cell" id="devKnobHost"></div>
+          <div class="nx-dual-cell" id="secKnobHost"></div>
+          <div class="nx-ton-wrap">
+            <button type="button" class="nx-ton-btn" id="btnTetik" data-no-tick="1" aria-label="WBT CHIRP"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+            <span class="nx-ton-lbl" id="tetikLbl" hidden aria-hidden="true">WBT CHIRP</span>
+          </div>
+        </div>
+
+        <div class="nx-dev-act-grid">
+          <button type="button" class="nx-dev-act-btn is-primary" id="btnIsaretle" data-tick="1" title="Ölçümü İşaretle ve Otomatik Kaydet">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span>
+            <span>İşaretle</span>
+          </button>
+          <button type="button" class="nx-dev-act-btn" id="btnIsaretYenile" data-tick="1" title="İşaretlemeyi Yenile / Sıfırla">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span>Yenile</span>
+          </button>
+          <button type="button" class="nx-dev-act-btn" id="btnGrafikAc" data-tick="1" title="Grafik Ekranı">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6"/><path d="M4 18h16"/><path d="M7 14l4-4 3 3 5-5"/></svg></span>
+            <span>Grafik</span>
+          </button>
+          <button type="button" class="nx-dev-act-btn" id="btnAyarAc" data-tick="1" title="Ayarlar Ekranı">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span>
+            <span>Ayarlar</span>
+          </button>
+        </div>
+
+        <div class="nx-a5-result" id="sonucMetin">Titan WBT parametreleri ayarlanıyor...</div>
+      </div>
+
+      <!-- BÖLÜM 2: CANLI GRAFİK EKRANI -->
+      <div id="paneGrafik" class="nx-dev-pane">
+        <div class="nx-lcd">
+          <div class="nx-lcd-ust">
+            <span class="nx-lcd-kanal">Titan WBT · 226–8000 Hz Geniş Bant Absorbans</span>
+            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22c4-11 9-15 14-15 4 0 7 3 10 9"/><path d="M4 25h24"/></svg></span>
+            <span class="nx-lcd-deger" id="lcdGrafikVal">RF 960 Hz</span>
+          </div>
+          <div class="nx-lcd-alt"><span>WBT Sınıflama: <strong id="lcdGrafikTip">Normal Geniş Bant Absorbans</strong></span></div>
+        </div>
+        <div id="wbtGrafikHost" style="width:100%;height:270px;border:1px solid var(--nx-border);border-radius:6px;background:#0f172a;margin-bottom:10px;overflow:hidden;"></div>
+        <div class="nx-dev-act-grid" style="margin-bottom:0;">
+          <button type="button" class="nx-dev-act-btn is-primary" id="btnKontrolDon" data-tick="1" title="Kontrol Ekranı">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1.5"/><circle cx="15" cy="13" r="2"/><path d="M7 10h10"/></svg></span>
+            <span>Kontrol</span>
+          </button>
+          <button type="button" class="nx-dev-act-btn" id="btnWbtToggle3D" data-tick="1" title="2B / 3B Görünüm Geçişi">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg></span>
+            <span>2B / 3B</span>
+          </button>
+          <button type="button" class="nx-dev-act-btn" id="btnGrafikYenile" data-tick="1" title="İşaretlemeyi Yenile / Sıfırla">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <span>Yenile</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- BÖLÜM 3: CİHAZ AYARLARI EKRANI (SIFIR SELECT) -->
+      <div id="paneAyarlar" class="nx-dev-pane">
+        <div class="nx-lcd">
+          <div class="nx-lcd-ust">
+            <span class="nx-lcd-kanal">Titan WBT · Prob, Görünüm &amp; Klinik Patern</span>
+            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22c4-11 9-15 14-15 4 0 7 3 10 9"/></svg></span>
+            <span class="nx-lcd-deger" id="lcdAyarVal">—</span>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu">
+          <div class="nx-ac-ctrl-ust"><span>Kulak</span><strong data-opt-lbl="1">Sağ Kulak</strong></div>
+          <div class="nx-opt-ico-grid" id="wbtEarSel" data-nx-opt-group="1" role="group" aria-label="Kulak">
+            <button type="button" class="nx-opt-ico-btn is-active" data-value="R" data-selected="1" aria-pressed="true" data-label="Sağ Kulak"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24"><path d="M9 6a5 5 0 0 1 8 4c0 3-2 4-2 7a2.5 2.5 0 0 1-5 0"/></svg></span><span>Sağ</span></button>
+            <button type="button" class="nx-opt-ico-btn" data-value="L" aria-pressed="false" data-label="Sol Kulak"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24"><path d="M15 6a5 5 0 0 0-8 4c0 3 2 4 2 7a2.5 2.5 0 0 0 5 0"/></svg></span><span>Sol</span></button>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu">
+          <div class="nx-ac-ctrl-ust"><span>Absorbans Görünümü</span><strong data-opt-lbl="1">2B Eğri</strong></div>
+          <div class="nx-opt-ico-grid" id="wbtViewSel" data-nx-opt-group="1" role="group" aria-label="Görünüm Modu">
+            <button type="button" class="nx-opt-ico-btn is-active" data-value="2d" data-selected="1" aria-pressed="true" data-label="2B Eğri"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24"><path d="M4 18c3-8 7-11 11-11 3 0 5 2 5 5"/></svg></span><span>2B Eğri</span></button>
+            <button type="button" class="nx-opt-ico-btn" data-value="3d" aria-pressed="false" data-label="3B Yüzey"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg></span><span>3B Yüzey</span></button>
+          </div>
+        </div>
+
+        <div class="nx-ac-ctrl-kutu">
+          <div class="nx-ac-ctrl-ust"><span>Klinik Patern</span><strong data-opt-lbl="1">Normal</strong></div>
+          <div class="nx-opt-ico-grid" id="wbtPatSel" data-nx-opt-group="1" data-nx-klinik-ek="1" role="group" aria-label="Klinik Patern">
+            <button type="button" class="nx-opt-ico-btn is-active" data-value="normal" data-selected="1" aria-pressed="true" data-label="Normal"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></svg></span><span>Normal</span></button>
+            <button type="button" class="nx-opt-ico-btn" data-value="otosclerosis" aria-pressed="false" data-label="Otoskleroz"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/></svg></span><span>Otoskleroz</span></button>
+            <button type="button" class="nx-opt-ico-btn" data-value="dislocation" aria-pressed="false" data-label="Dislokasyon"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24"><path d="M5 17l7-11 7 11"/></svg></span><span>Dislokasyon</span></button>
+            <button type="button" class="nx-opt-ico-btn" data-value="effusion" aria-pressed="false" data-label="Efüzyon"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24"><path d="M4 17h16"/></svg></span><span>Efüzyon</span></button>
+            <button type="button" class="nx-opt-ico-btn" data-value="etd" aria-pressed="false" data-label="Östaki (ETD)"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></span><span>ETD</span></button>
+          </div>
+        </div>
+
+        <div class="nx-save-bar" id="nxOlcumKayitBar" style="margin-bottom:10px;"></div>
+        <div class="nx-dev-act-grid" style="margin-bottom:0;">
+          <button type="button" class="nx-dev-act-btn is-primary" id="btnAyarKontrolDon" data-tick="1" title="Kontrol Ekranı">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1.5"/><circle cx="15" cy="13" r="2"/><path d="M7 10h10"/></svg></span>
+            <span>Kontrol</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- BÖLÜM 4: KLİNİK AÇIKLAMA -->
+      <div id="paneAciklama" class="nx-dev-pane">
+        <div class="nx-lcd">
+          <div class="nx-lcd-ust">
+            <span class="nx-lcd-kanal">Geniş Bant Timpanometri (Titan WBT) · Klinik Açıklama</span>
+            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 22c4-11 9-15 14-15 4 0 7 3 10 9"/></svg></span>
+            <span class="nx-lcd-deger">Klinik Rehber</span>
+          </div>
+        </div>
+        <div class="nx-aciklama-kutu">
+          <div class="nx-aciklama-bolum">
+            <h2>Cihaz Tanımı</h2>
+            <p>Interacoustics Titan WBT, tek bir basınç taraması (-300..+200 daPa) sırasında 226 Hz ila 8000 Hz arası geniş bant klik uyaranıyla kulak zarının enerji absorbansını ölçen ileri immitans platformudur.</p>
+          </div>
+          <div class="nx-aciklama-bolum">
+            <h2>Ne Amaçlandığı</h2>
+            <p>Rezonans frekansı (RF) kaymaları ve ortam basıncı vs tepe basıncı absorbans farklarıyla otoskleroz, kemikçik zincir kopukluğu, efüzyon ve superior kanal dehisansı ayırıcı tanısı yapmaktır.</p>
+          </div>
+          <div class="nx-aciklama-bolum">
+            <h2>Bu Kontrol ile Ne Nasıl Yapılır</h2>
+            <ol class="nx-aciklama-adim">
+              <li>Ayarlar ekranından kulak, 2B/3B görünüm ve klinik patern şablonunu seçin.</li>
+              <li>Kontrol ekranında Tepe Basıncı (daPa) ve Rezonans Frekansı (Hz) sürgülerini ayarlayın.</li>
+              <li>Grafik ekranında 226–8000 Hz absorbans eğrisini veya 3B basınç×frekans yüzeyini inceleyin.</li>
+              <li>İşaretle düğmesiyle ölçümü vaka arşivine kaydedin.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="nx-dev-act-grid" style="margin-bottom:0;">
+          <button type="button" class="nx-dev-act-btn is-primary" id="btnAciklamaKontrolDon" data-tick="1" title="Kontrol Ekranı">
+            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1.5"/><circle cx="15" cy="13" r="2"/><path d="M7 10h10"/></svg></span>
+            <span>Kontrol</span>
+          </button>
+        </div>
+      </div>
+      <div class="nx-a5-footer">
+        <span>Sudeloji Klinik Odyoloji · Modüler Cihaz Konsolu</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    var aktifEkran = "kontrol";
+    function switchPane(ad) {
+      aktifEkran = ad || "kontrol";
+      ["paneKontrol", "paneGrafik", "paneAyarlar", "paneAciklama"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.toggle("is-active",
+          (id === "paneKontrol" && aktifEkran === "kontrol") ||
+          (id === "paneGrafik" && aktifEkran === "grafik") ||
+          (id === "paneAyarlar" && aktifEkran === "ayarlar") ||
+          (id === "paneAciklama" && aktifEkran === "aciklama")
+        );
+      });
+      window.scrollTo(0, 0);
+      try { window.dispatchEvent(new CustomEvent("nx-ekran-degisti", { detail: { ekran: aktifEkran } })); } catch (_) {}
+    }
+    window.switchPane = switchPane;
+
+    var anaTpp = -10;
+    var secRf = 960;
+    var secEar = "R";
+    var secView = "2d";
+    var secPat = "normal";
+    var anaCtrl = null;
+    var secCtrl = null;
+
+    function guncelleHepsi() {
+      var eng = window.SudWbtEngine;
+      if (!eng) return;
+      var prof = eng.computeWbtProfile({ presetId: secPat, tppDaPa: anaTpp, rfHz: secRf });
+      var earAd = secEar === "R" ? "Sağ Kulak" : "Sol Kulak";
+      var peakPct = Math.round(prof.maxPeak * 100);
+
+      var lcdK = document.getElementById("lcdKanal");
+      var lcdD = document.getElementById("lcdDeger");
+      var lcdTpp = document.getElementById("lcdTppVal");
+      var lcdTip = document.getElementById("lcdWbtTip");
+      var sonuc = document.getElementById("sonucMetin");
+
+      if (lcdK) lcdK.textContent = earAd + " · " + (secView === "3d" ? "3B Basınç-Frekans" : "2B Absorbans");
+      if (lcdD) lcdD.textContent = "RF " + prof.preset.rfHz + " Hz · " + peakPct + "%";
+      if (lcdTpp) lcdTpp.textContent = anaTpp + " daPa";
+      if (lcdTip) lcdTip.textContent = prof.klinikTip;
+      if (sonuc) sonuc.innerHTML = "<strong>" + earAd + ":</strong> RF = " + prof.preset.rfHz + " Hz, Tepe Basıncı = " + anaTpp + " daPa, Maks Absorbans = %" + peakPct + " · <strong>" + prof.klinikTip + "</strong>.";
+
+      var gVal = document.getElementById("lcdGrafikVal");
+      if (gVal) gVal.textContent = "RF " + prof.preset.rfHz + " Hz · " + anaTpp + " daPa";
+      var gTip = document.getElementById("lcdGrafikTip");
+      if (gTip) gTip.textContent = prof.klinikTip;
+      var aVal = document.getElementById("lcdAyarVal");
+      if (aVal && lcdK) aVal.textContent = lcdK.textContent;
+
+      var host = document.getElementById("wbtGrafikHost");
+      if (host) host.innerHTML = eng.renderWbtSvg(prof, { viewMode: secView, ear: secEar, width: 700, height: 265 });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.NxGlassSelect) window.NxGlassSelect.init();
+      anaCtrl = window.NexTRTactile.mountKnobSlider({
+        container: "devKnobHost",
+        min: -300, max: 150, step: 5, value: -10,
+        unit: "daPa", label: "Tepe Basıncı (TPP)", knobLabel: "daPa",
+        onChange: function (v) { anaTpp = v; guncelleHepsi(); }
+      });
+      secCtrl = window.NexTRTactile.mountKnobSlider({
+        container: "secKnobHost",
+        min: 400, max: 2000, step: 20, value: 960,
+        unit: "Hz", label: "Rezonans Frekansı (RF)", knobLabel: "RF Hz",
+        onChange: function (v) { secRf = v; guncelleHepsi(); }
+      });
+
+      document.getElementById("wbtEarSel")?.addEventListener("change", function (e) { secEar = e.target.value; guncelleHepsi(); });
+      document.getElementById("wbtViewSel")?.addEventListener("change", function (e) { secView = e.target.value; guncelleHepsi(); });
+      document.getElementById("wbtPatSel")?.addEventListener("change", function (e) {
+        secPat = e.target.value;
+        var pr = window.SudWbtEngine?.WBT_PRESETS?.[secPat];
+        if (pr) {
+          anaTpp = pr.tppDaPa;
+          secRf = pr.rfHz;
+          anaCtrl?.setValue?.(anaTpp, true);
+          secCtrl?.setValue?.(secRf, true);
+        }
+        guncelleHepsi();
+      });
+
+      document.getElementById("btnTetik")?.addEventListener("click", function () {
+        if (window.NexTRSesMotoru) {
+          window.NexTRSesMotoru.tonBaslat({ freq: Math.max(226, Math.min(4000, secRf)), db: 55, mod: "surekli", kulak: secEar });
+          setTimeout(function () { try { window.NexTRSesMotoru.tonDurdur(); } catch (_) {} }, 380);
+        }
+        guncelleHepsi();
+      });
+
+      document.getElementById("btnGrafikAc")?.addEventListener("click", function () { guncelleHepsi(); switchPane("grafik"); });
+      document.getElementById("btnKontrolDon")?.addEventListener("click", function () { switchPane("kontrol"); });
+      document.getElementById("btnAyarAc")?.addEventListener("click", function () { switchPane("ayarlar"); });
+      document.getElementById("btnAyarKontrolDon")?.addEventListener("click", function () { switchPane("kontrol"); });
+      document.getElementById("btnAciklamaKontrolDon")?.addEventListener("click", function () { switchPane("kontrol"); });
+      document.getElementById("btnWbtToggle3D")?.addEventListener("click", function () {
+        secView = secView === "3d" ? "2d" : "3d";
+        guncelleHepsi();
+      });
+
+      var isaretler = [];
+      document.getElementById("btnIsaretle")?.addEventListener("click", function () {
+        var snap = window.NX_CIHAZ_SNAPSHOT();
+        isaretler.push({ sira: isaretler.length + 1, tarih: new Date().toISOString(), kulak: snap.kulak, mod: snap.mod, lcdAna: snap.lcdAna, degerler: snap.degerler });
+        snap.noktalar = isaretler.slice();
+        window.NexTROlcumKayit?.otomatikIsaretleKaydet?.(snap);
+        var sm = document.getElementById("sonucMetin");
+        if (sm) sm.textContent = "✓ İşaretlendi ve Kaydedildi (#" + isaretler.length + " · " + snap.lcdAna + ")";
+      });
+      function sifirla() {
+        isaretler = [];
+        window.NexTROlcumKayit?.otomatikIsaretYenile?.("wbt");
+        guncelleHepsi();
+      }
+      document.getElementById("btnIsaretYenile")?.addEventListener("click", sifirla);
+      document.getElementById("btnGrafikYenile")?.addEventListener("click", sifirla);
+
+      guncelleHepsi();
+    });
+
+    window.NX_CIHAZ_SNAPSHOT = function () {
+      var eng = window.SudWbtEngine;
+      var prof = eng ? eng.computeWbtProfile({ presetId: secPat, tppDaPa: anaTpp, rfHz: secRf }) : { maxPeak: 0.72, klinikTip: "Normal", preset: { rfHz: secRf } };
+      return {
+        cihazSlug: "wbt",
+        cihazAd: "Geniş Bant Timpanometri (Titan WBT)",
+        kulak: secEar,
+        mod: secView + ":" + secPat,
+        lcdAna: "RF " + prof.preset.rfHz + " Hz · " + Math.round(prof.maxPeak * 100) + "%",
+        lcdDetay: anaTpp + " daPa · " + prof.klinikTip,
+        ozet: (document.getElementById("sonucMetin") || {}).textContent || "",
+        degerler: { tppDaPa: anaTpp, rfHz: prof.preset.rfHz, maksAbsorbans: prof.maxPeak, gorunum: secView, patern: secPat, klinikSinif: prof.klinikTip },
+        noktalar: []
+      };
+    };
+  </script>
+</body>
+</html>
