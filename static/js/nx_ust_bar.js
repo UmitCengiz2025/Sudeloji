@@ -294,6 +294,7 @@
     mikrofon: '<rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/><path d="M8 21h8"/>',
     yardim: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.8 2.1c-.9.5-1.3 1-1.3 1.9v.5"/><circle cx="12" cy="17" r="0.6"/>',
     aciklama: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/>',
+    kamera: '<path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><circle cx="12" cy="13.5" r="3.5"/>',
     ayarlar: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>',
     ay: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
     gunes: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/>',
@@ -4173,6 +4174,23 @@
     var mikBtn = butonOlustur("nxBarMikBtn", "Mik", IKONLAR.mikrofon, "AI Mikrofon (Sesli Komut)", mikrofonTetikle);
     var yardimBtn = butonOlustur("nxBarYardimBtn", "Yardım", IKONLAR.yardim, "Sayfa Yardımı (?)", yardimAc);
     var aciklamaBtn = butonOlustur("nxBarAciklamaBtn", "Açıklama", IKONLAR.aciklama, "Sayfa / Cihaz Açıklaması", aciklamaAc);
+    var yolStr = String((global.location && global.location.pathname) || "").toLowerCase();
+    var fizikselBtn = null;
+    if (/\/cihaz\/[a-z0-9_-]+/i.test(yolStr)) {
+      fizikselBtn = butonOlustur("nxBarFizikselBtn", "Cihaz Ref", IKONLAR.kamera, "Fiziksel Cihazı Gör", function () {
+        if (global.SudPhysicalDeviceRef && typeof global.SudPhysicalDeviceRef.open === "function") {
+          global.SudPhysicalDeviceRef.open();
+          return;
+        }
+        if (!document.getElementById("sudPhysRefScript")) {
+          var s = document.createElement("script");
+          s.id = "sudPhysRefScript";
+          s.src = "/static/js/core/sud_physical_device_ref.js?v=1";
+          s.onload = function () { try { global.SudPhysicalDeviceRef && global.SudPhysicalDeviceRef.open(); } catch (_) {} };
+          document.head.appendChild(s);
+        }
+      });
+    }
     var ayarBtn = butonOlustur("nxBarAyarBtn", "Ayarlar", IKONLAR.ayarlar, "Ayarlar & Tema", function () {
       var u = ayarlarAdresiniBul();
       if (u === "#secVault" && typeof global.switchScreen === "function") {
@@ -4200,6 +4218,7 @@
     nav.appendChild(sesBtn);
     nav.appendChild(mikBtn);
     nav.appendChild(yardimBtn);
+    if (fizikselBtn) nav.appendChild(fizikselBtn);
     nav.appendChild(aciklamaBtn);
     nav.appendChild(ayarBtn);
     nav.appendChild(adminBtn);
