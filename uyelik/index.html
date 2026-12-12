@@ -9,7 +9,7 @@
   <title>Üyelik, Giriş &amp; Sözleşmeler · Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v50">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v51">
   <style>
     .nx-a5-wrap{padding:8px 14px 14px;}
     .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;}
@@ -39,7 +39,7 @@
   <script src="/static/js/role_gate_ui.js?v=20261212v50"></script>
   <script src="/static/js/nx_tactile_cihaz.js?v=20261212v43"></script>
   <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261212v50" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261212v51" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -330,7 +330,7 @@
         <div class="nx-a5-actions" style="margin-bottom:8px;">
           <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnProfGuncelle">Bilgileri Güncelle</button>
           <a href="/akademi/kota/index.html" class="nx-a5-btn" data-quota-only="1" style="text-decoration:none;">Kota &amp; Üye Yönetimi</a>
-          <a href="/admin" class="nx-a5-btn" data-admin-only="1" style="text-decoration:none;">Admin Konsolu</a>
+          <a href="/admin/index.html" class="nx-a5-btn" data-admin-only="1" style="text-decoration:none;">Yönetici Paneli (Admin) →</a>
           <button type="button" class="nx-a5-btn" id="btnUyeCikis">Üye Oturumunu Kapat</button>
         </div>
       </div>
@@ -525,7 +525,10 @@
           pillOt.className = "nx-uye-pill ok";
         }
         document.getElementById("profUyeKod").textContent = m.member_id || "Yerel Taslak";
-        document.getElementById("profDurumBadge").textContent = "Durum: " + (m.status === "active" ? "Aktif Lisans" : (m.status === "trial" ? "30 Gün Deneme" : (m.status || "trial")));
+        var isAdminRol = String(m.role || "").toLowerCase() === "admin" || m.unlimited === true;
+        document.getElementById("profDurumBadge").textContent = isAdminRol
+          ? "Durum: Yönetici (Admin) · Tüm Modüller · Sınırsız Lisans"
+          : ("Durum: " + (m.status === "active" ? "Aktif Lisans" : (m.status === "trial" ? "30 Gün Deneme" : (m.status || "trial"))));
         var mb = document.getElementById("profMailBadge");
         mb.textContent = m.email_verified ? "E-posta: Doğrulandı" : "E-posta: Doğrulanmadı";
         mb.className = "nx-uye-pill " + (m.email_verified ? "ok" : "warn");
@@ -576,7 +579,7 @@
             goster(res.delivery_note || "Doğrulama talebi oluşturuldu.");
           }
         } catch (err) {
-          stEl.textContent = "Hata";
+          stEl.textContent = "Hata: " + String((err && err.message) || "Kod üretilemedi").slice(0, 56);
           goster(err.message);
         }
       }
@@ -643,6 +646,7 @@
           if (res.session_token) {
             try { localStorage.setItem("sud_auth_session_token", res.session_token); } catch (_) {}
           }
+          try { sessionStorage.setItem("nx_karsilama_gecildi", "1"); } catch (_) {}
           uyeyiFormaBas(res.member);
           if (window.NexTRRoleGate) window.NexTRRoleGate.yenile();
           sekmeAc("profil");
@@ -669,7 +673,7 @@
           stEl.textContent = res.delivery_status === "sent" ? "Kod Gönderildi" : (res.demo_code ? ("Test Kodu: " + res.demo_code) : "Kod Hazır");
           goster(res.delivery_note || "Tek kullanımlık giriş kodu hazırlandı.");
         } catch (err) {
-          stEl.textContent = "Hata";
+          stEl.textContent = "Hata: " + String((err && err.message) || "Bağlantı hatası").slice(0, 56);
           goster(err.message);
         }
       });
@@ -691,6 +695,7 @@
           if (res.session_token) {
             try { localStorage.setItem("sud_auth_session_token", res.session_token); } catch (_) {}
           }
+          try { sessionStorage.setItem("nx_karsilama_gecildi", "1"); } catch (_) {}
           uyeyiFormaBas(res.member);
           if (window.NexTRRoleGate) window.NexTRRoleGate.yenile();
           sekmeAc("profil");
@@ -709,6 +714,7 @@
             if (res.session_token) {
               try { localStorage.setItem("sud_auth_session_token", res.session_token); } catch (_) {}
             }
+            try { sessionStorage.setItem("nx_karsilama_gecildi", "1"); } catch (_) {}
             uyeyiFormaBas(res.member);
             if (window.NexTRRoleGate) window.NexTRRoleGate.yenile();
             sekmeAc("profil");
@@ -756,6 +762,7 @@
                 qrPollDurdur();
                 lbl.textContent = "Onaylandı";
                 try { localStorage.setItem("sud_auth_session_token", st.session_token); } catch (_) {}
+                try { sessionStorage.setItem("nx_karsilama_gecildi", "1"); } catch (_) {}
                 if (window.NexTRRoleGate) await window.NexTRRoleGate.yenile();
                 var rec = await api("/api/public/recognize", "POST", { member_id: st.member_id || "" }).catch(function () { return {}; });
                 if (rec && rec.member) uyeyiFormaBas(rec.member);
@@ -768,7 +775,7 @@
             } catch (_) {}
           }, 2000);
         } catch (err) {
-          lbl.textContent = "Hata";
+          lbl.textContent = "Hata: " + String((err && err.message) || "QR üretilemedi").slice(0, 56);
           goster(err.message);
         }
       });
@@ -799,6 +806,7 @@
             try {
               localStorage.setItem("sud_auth_session_token", res.session_token);
               sessionStorage.setItem("sudeloji_admin_pin", pin);
+              sessionStorage.setItem("nx_karsilama_gecildi", "1");
             } catch (_) {}
           }
           if (window.NexTRRoleGate) await window.NexTRRoleGate.yenile();
@@ -870,6 +878,25 @@
       });
 
       async function baslat() {
+        var tabParam = "";
+        var qrAp = "";
+        try {
+          var params = new URLSearchParams(window.location.search || "");
+          var rawTab = String(params.get("tab") || "").trim().toLowerCase();
+          if (rawTab === "kayit" || rawTab === "giris" || rawTab === "profil" || rawTab === "sozlesme") {
+            tabParam = rawTab;
+          }
+          qrAp = String(params.get("qr_approve") || "").trim().toUpperCase();
+        } catch (_) {}
+
+        if (qrAp) {
+          sekmeAc("giris");
+          var qi = document.getElementById("qrApproveInput");
+          if (qi) qi.value = qrAp;
+        } else if (tabParam) {
+          sekmeAc(tabParam);
+        }
+
         var kayitli = null;
         try { kayitli = JSON.parse(localStorage.getItem(OTURUM_ANAHTAR) || "null"); } catch (_) {}
         try {
@@ -900,24 +927,15 @@
           });
           if (rec.recognized && rec.member) {
             uyeyiFormaBas(rec.member);
-            sekmeAc("profil");
+            if (!tabParam && !qrAp) sekmeAc("profil");
             return;
           }
         } catch (_) {}
 
         if (kayitli) {
           uyeyiFormaBas(kayitli);
-          sekmeAc("profil");
+          if (!tabParam && !qrAp) sekmeAc("profil");
         }
-        try {
-          var params = new URLSearchParams(window.location.search || "");
-          var qrAp = params.get("qr_approve");
-          if (qrAp) {
-            sekmeAc("giris");
-            var qi = document.getElementById("qrApproveInput");
-            if (qi) qi.value = qrAp.toUpperCase();
-          }
-        } catch (_) {}
       }
 
       baslat();
