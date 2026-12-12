@@ -559,6 +559,7 @@
             <button type="button" class="sud-ai-mbtn" data-ai-act="replay" aria-label="Tekrar Oynat"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><polyline points="4 4 4 8.5 8.5 8.5"/></svg></button>
             <button type="button" class="sud-ai-mbtn" data-ai-act="next" aria-label="Sonraki Adım"><svg viewBox="0 0 24 24"><polygon points="6 6 15 12 6 18"/><line x1="18" y1="6" x2="18" y2="18"/></svg></button>
           </div>
+          <div id="sudEdgeArgonVisHost" style="width:100%;display:flex;justify-content:center;padding:2px 4px;"></div>
           <div class="sud-u47-ai-log" id="sudU47AiLog">
             <div class="sud-u47-ai-msg">Bu sayfadaki klinik adımlar veya ölçümler hakkında soru sorabilirsiniz.</div>
           </div>
@@ -655,6 +656,30 @@
       if (drawers.right && (drawers.right.classList.contains("open") || drawers.right.classList.contains("pinned"))) {
         if (waveAnalyser) startWaveLoop(waveCv);
         else drawIdleWaveLine(waveCv);
+        const visHost = document.getElementById("sudEdgeArgonVisHost");
+        if (visHost) {
+          const baglaVis = () => {
+            if (typeof global.nxArgonGorsellestiriciBagla === "function") {
+              const v = global.nxArgonGorsellestiriciBagla({
+                container: visHost,
+                height: 108,
+                autoBindRouter: true
+              });
+              if (v && typeof v.resize === "function") {
+                setTimeout(() => v.resize(), 180);
+              }
+            }
+          };
+          if (typeof global.nxArgonGorsellestiriciBagla === "function") {
+            baglaVis();
+          } else if (!document.getElementById("sudNxSesVisScript")) {
+            const sc = document.createElement("script");
+            sc.id = "sudNxSesVisScript";
+            sc.src = "/static/js/nx_ses_gorsellestirici.js?v=20261212v71";
+            sc.onload = baglaVis;
+            document.head.appendChild(sc);
+          }
+        }
       } else {
         stopWaveLoop(waveCv);
       }
@@ -927,6 +952,9 @@
         activeAudio = null;
       }
       waveAnalyser = null;
+      if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.notifyActive === "function") {
+        global.NexTRAudioRouter.notifyActive("sud_edge_maestro", false);
+      }
       stopWaveLoop(waveCv);
     };
 
@@ -973,6 +1001,10 @@
               an.connect(waveCtx.destination);
               waveAnalyser = an;
               if (global.SudelojiAudioTap) global.SudelojiAudioTap.register("output", "edge_maestro", an);
+              if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.registerAnalyser === "function") {
+                global.NexTRAudioRouter.registerAnalyser("sud_edge_maestro", an, waveCtx, "argon");
+                global.NexTRAudioRouter.notifyActive("sud_edge_maestro", true);
+              }
               startWaveLoop(waveCv);
             }
           } catch {}
@@ -981,6 +1013,9 @@
           if (activeAudio === audioEl) activeAudio = null;
           waveAnalyser = null;
           if (global.SudelojiAudioTap) global.SudelojiAudioTap.unregister("output", "edge_maestro");
+          if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.notifyActive === "function") {
+            global.NexTRAudioRouter.notifyActive("sud_edge_maestro", false);
+          }
           stopWaveLoop(waveCv);
         };
         audioEl.addEventListener("ended", clear);

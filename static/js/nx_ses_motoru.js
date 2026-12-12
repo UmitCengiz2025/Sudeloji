@@ -82,6 +82,9 @@
       analyser.fftSize = 512;
       analyser.smoothingTimeConstant = 0.65;
       analyser.connect(ctx.destination);
+      if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.registerAnalyser === "function") {
+        global.NexTRAudioRouter.registerAnalyser("ses_motoru", analyser, ctx, "motor");
+      }
     }
     if (ctx.state === "suspended") {
       try { ctx.resume(); } catch (_) {}
@@ -103,6 +106,10 @@
       mikAnalyser.fftSize = 512;
       mikAnalyser.smoothingTimeConstant = 0.78;
       mikKaynak.connect(mikAnalyser); // Hoparlöre vermeden yalnızca osiloskoba bağla
+      if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.registerAnalyser === "function") {
+        global.NexTRAudioRouter.registerAnalyser("ses_motoru_mik", mikAnalyser, c, "mic");
+        global.NexTRAudioRouter.notifyActive("ses_motoru_mik", true);
+      }
       return mikAnalyser;
     } catch (_) {
       return null;
@@ -113,6 +120,9 @@
     if (mikKaynak) {
       try { mikKaynak.disconnect(); } catch (_) {}
       mikKaynak = null;
+    }
+    if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.notifyActive === "function") {
+      global.NexTRAudioRouter.notifyActive("ses_motoru_mik", false);
     }
   }
 
@@ -147,6 +157,9 @@
     } catch (_) {}
     if (global.NexTRKonusanCizgi && typeof global.NexTRKonusanCizgi.setDalga === "function") {
       global.NexTRKonusanCizgi.setDalga(false);
+    }
+    if (!aktifDogal && global.NexTRAudioRouter && typeof global.NexTRAudioRouter.notifyActive === "function") {
+      global.NexTRAudioRouter.notifyActive("ses_motoru", false);
     }
   }
 
@@ -240,6 +253,9 @@
     if (global.NexTRKonusanCizgi && typeof global.NexTRKonusanCizgi.setDalga === "function") {
       global.NexTRKonusanCizgi.setDalga(true);
     }
+    if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.notifyActive === "function") {
+      global.NexTRAudioRouter.notifyActive("ses_motoru", true);
+    }
     return true;
   }
 
@@ -302,6 +318,9 @@
     }
     if (global.NexTRKonusanCizgi && typeof global.NexTRKonusanCizgi.setDalga === "function") {
       global.NexTRKonusanCizgi.setDalga(false);
+    }
+    if (!aktifTon && global.NexTRAudioRouter && typeof global.NexTRAudioRouter.notifyActive === "function") {
+      global.NexTRAudioRouter.notifyActive("ses_motoru", false);
     }
   }
 
@@ -488,6 +507,9 @@
     if (!aktifDogal) aktifDogal = { ctx: c, masterGain: master, db: refDb, timerId: timerId, nodes: nodes, isSpeech: false };
     if (global.NexTRKonusanCizgi && typeof global.NexTRKonusanCizgi.setDalga === "function") {
       global.NexTRKonusanCizgi.setDalga(true);
+    }
+    if (global.NexTRAudioRouter && typeof global.NexTRAudioRouter.notifyActive === "function") {
+      global.NexTRAudioRouter.notifyActive("ses_motoru", true);
     }
     return true;
   }
