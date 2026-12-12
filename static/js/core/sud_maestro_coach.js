@@ -75,31 +75,31 @@ const DIALECT_META = {
 standart: { label: "Standart İstanbul Türkçesi", prefixes: [""], suffixes: [""], vocab: [] },
 trakya: {
 label: "Rumeli / Trakya Şivesi",
-prefixes: ["Bak buraya kızanım: ", "Dinle bakalım kızanım: "],
-suffixes: [" — terazimiz şaşmaz be ya!", " — gayet yerinde oldu be ya!"],
-vocab: [[/şimdi\b/gi, "hemen şincik"], [/çok iyi/gi, "on numara be ya"], [/lütfen /gi, "kızanım "]],
+prefixes: ["Bak buraya: ", "Şöyle dinleyelim: "],
+suffixes: [" — terazimiz şaşmaz!", " — gayet yerinde oldu!"],
+vocab: [[/şimdi\b/gi, "hemen şincik"], [/çok iyi/gi, "on numara"], [/lütfen /gi, ""]],
 },
 ege: {
 label: "Ege / İzmir Ağzı",
-prefixes: ["Gari şöyle yapalım: ", "Ege'den selamla bakalım: "],
-suffixes: [" — haydi bakalım gari.", " — rahatça ilerleyiverelim."],
-vocab: [[/şimdi\b/gi, "şindik"], [/tamam\b/gi, "oldubitti gari"]],
+prefixes: ["Şöyle yapalım: ", "Rahatça bakalım: "],
+suffixes: [" — haydi devam edelim.", " — rahatça ilerleyiverelim."],
+vocab: [[/şimdi\b/gi, "şindik"], [/tamam\b/gi, "oldubitti"]],
 },
 karadeniz: {
 label: "Karadeniz Ağzı",
-prefixes: ["Uşağum bak şuna: ", "Haçan şuraya dikkat edelum: "],
-suffixes: [" — haçan tamamdir!", " — gayet temiz oldi!"],
-vocab: [[/şimdi\b/gi, "ha şindi"], [/lütfen /gi, "gözünü seveyum "]],
+prefixes: ["Bak şuna: ", "Şuraya dikkat edelum: "],
+suffixes: [" — tamamdir!", " — gayet temiz oldi!"],
+vocab: [[/şimdi\b/gi, "ha şindi"], [/lütfen /gi, ""]],
 },
 ic_anadolu: {
 label: "İç Anadolu / Ankara Ağzı",
-prefixes: ["Hocam şöyle bakalım: ", "Gelin şu ayarı tutalım: "],
+prefixes: ["Şöyle bakalım: ", "Gelin şu ayarı tutalım: "],
 suffixes: [" — gayet temiz oldu ha.", " — düzenli gidiyor."],
 vocab: [[/şimdi\b/gi, "birezden"], [/tamam\b/gi, "oldu gitti"]],
 },
 guneydogu: {
 label: "Güneydoğu / Sıcak Anadolu",
-prefixes: ["Canım kardeşim, ", "Gönlü güzel hocam, "],
+prefixes: ["Gönül rahatlığıyla, ", "Güzelce bakalım: "],
 suffixes: [" — eline sağlık, bereketli olsun.", " — şifa ve kolaylık olsun."],
 vocab: [[/şimdi\b/gi, "hele şimdi"], [/çok iyi/gi, "vallahi harika"]],
 },
@@ -366,7 +366,7 @@ if (sat !== "kapali" && dose >= 20) {
 if (sat === "ince") {
 txt += dose >= 55 ? " (Kulak burun boğaz şaşırmasın, adım adım temiz gidelim!)" : " (Adım adım temiz ilerleyelim.)";
 } else if (sat === "babacan") {
-txt += dose >= 55 ? " Haydi aslanım, teraziyi tam tutturuyoruz!" : " Rahat ol, her şey kontrol altında.";
+txt += dose >= 55 ? " Teraziyi tam tutturuyoruz!" : " Rahat ol, her şey kontrol altında.";
 } else if (sat === "samimi") {
 txt += " Birlikte kolayca hallederiz.";
 }
