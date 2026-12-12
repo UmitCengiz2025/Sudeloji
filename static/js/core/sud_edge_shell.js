@@ -197,6 +197,17 @@
     if (anyPinned) root.setAttribute("data-sud-pinned-active", "1");
     else root.removeAttribute("data-sud-pinned-active");
 
+    if (global.innerWidth <= 860) {
+      const lcdBar = document.getElementById("sudInstrumentLcd");
+      const waveBar = document.getElementById("sudSpeechWaveBar");
+      const lcdBottom = lcdBar ? Math.ceil(lcdBar.getBoundingClientRect().bottom) : 0;
+      const waveBottom = waveBar ? Math.ceil(waveBar.getBoundingClientRect().bottom) : 0;
+      const measuredTop = Math.max(lcdBottom, waveBottom, 112);
+      root.style.setProperty("--sud-mob-total-h", measuredTop + "px");
+    } else {
+      root.style.removeProperty("--sud-mob-total-h");
+    }
+
     const chassis = document.getElementById("sudDevChassisV42") || document.querySelector(".sud-dev-chassis");
     if (chassis) {
       const lcdOn = root.getAttribute("data-sud-lcd") === "1";
@@ -641,6 +652,7 @@
       right: document.getElementById("sudDrRight"),
       bottom: document.getElementById("sudDrBottom"),
     };
+    shellDrawers = drawers;
 
     function toggleDrawer(name, forceState) {
       Object.entries(drawers).forEach(([k, el]) => {
@@ -662,7 +674,7 @@
             if (typeof global.nxArgonGorsellestiriciBagla === "function") {
               const v = global.nxArgonGorsellestiriciBagla({
                 container: visHost,
-                height: 108,
+                height: 110,
                 autoBindRouter: true
               });
               if (v && typeof v.resize === "function") {
@@ -675,7 +687,7 @@
           } else if (!document.getElementById("sudNxSesVisScript")) {
             const sc = document.createElement("script");
             sc.id = "sudNxSesVisScript";
-            sc.src = "/static/js/nx_ses_gorsellestirici.js?v=20261212v71";
+            sc.src = "/static/js/nx_ses_gorsellestirici.js?v=20261212v72";
             sc.onload = baglaVis;
             document.head.appendChild(sc);
           }
@@ -685,6 +697,13 @@
       }
       syncPinnedInsetsAndViewportFit();
     }
+    shellToggleDrawerFn = toggleDrawer;
+
+    // Ana yuzey #sudArgonVisMainHost varsa dogrudan gorunur baslat
+    const mainVisHost = document.getElementById("sudArgonVisMainHost");
+    if (mainVisHost && typeof global.nxArgonGorsellestiriciBagla === "function") {
+      global.nxArgonGorsellestiriciBagla({ container: mainVisHost, height: 110, autoBindRouter: true });
+    }
 
     root.querySelectorAll("[data-sud-dr]").forEach((btn) => {
       btn.addEventListener("click", () => toggleDrawer(btn.dataset.sudDr));
@@ -692,6 +711,7 @@
 
     // Sabitlenmemis acik cekmeceleri disa tiklama veya ESC ile kapat
     document.addEventListener("click", (e) => {
+      if (global.__sudLastSwipeTs && Date.now() - global.__sudLastSwipeTs < 320) return;
       if (e.target?.closest?.(".sud-v-drawer, .sud-edge-tab, #sudLcdAiOpenBtn, #sudLcdSpeakBtn, #sudLcdDeckBtn, #sudLcdHelpBtn, #sudLcdAuthBtn, #sudLcdPrevDeviceBtn, #sudLcdNextDeviceBtn")) return;
       let changed = false;
       Object.values(drawers).forEach((el) => {
@@ -1201,14 +1221,186 @@
     });
   }
 
+  let shellDrawers = null;
+  let shellToggleDrawerFn = null;
+
+  function toggleDrawerBridge(name, forceState) {
+    if (typeof shellToggleDrawerFn === "function") {
+      shellToggleDrawerFn(name, forceState);
+      return true;
+    }
+    const el = document.getElementById(
+      name === "top" ? "sudDrTop" : name === "bottom" ? "sudDrBottom" : name === "left" ? "sudDrLeft" : "sudDrRight"
+    );
+    if (!el) return false;
+    const next = typeof forceState === "boolean" ? forceState : !el.classList.contains("open");
+    el.classList.toggle("open", next);
+    return true;
+  }
+
+  function handleVerticalMenuSwipe(direction) {
+    const drTop = (shellDrawers && shellDrawers.top) || document.getElementById("sudDrTop");
+    const drBot = (shellDrawers && shellDrawers.bottom) || document.getElementById("sudDrBottom");
+    if (direction === "up") {
+      // Yukari cekme -> Alt menu aciksa once kapat; degilse ust menuyu ac
+      if (drBot && drBot.classList.contains("open")) {
+        toggleDrawerBridge("bottom", false);
+        return "close_bottom_menu";
+      }
+      toggleDrawerBridge("top", true);
+      return "open_top_menu";
+    }
+    if (direction === "down") {
+      // Asagi cekme -> Ust menu aciksa once kapat; degilse alt menuyu ac
+      if (drTop && drTop.classList.contains("open")) {
+        toggleDrawerBridge("top", false);
+        return "close_top_menu";
+      }
+      toggleDrawerBridge("bottom", true);
+      return "open_bottom_menu";
+    }
+    return null;
+  }
+
+  function stepCardOrTab(dir) {
+    const delta = dir >= 0 ? 1 : -1;
+    const gruplar = [
+      { sel: ".k2-tabs [data-k2-tab]", activeRx: /active/ },
+      { sel: "#sudViewToggle [data-view-mode]", activeRx: /is-active|active/ },
+      { sel: "#hubGroupFilterBar [data-hub-filter]", activeRx: /is-active|active/ },
+      { sel: ".sud-dock-row-u [data-view], .sud-dock-row-u button[data-view]", activeRx: /active/ }
+    ];
+    for (let g = 0; g < gruplar.length; g++) {
+      const items = Array.from(document.querySelectorAll(gruplar[g].sel)).filter((el) => el.offsetParent !== null);
+      if (items.length >= 2) {
+        let cur = items.findIndex((x) => gruplar[g].activeRx.test(x.className || "") || x.getAttribute("aria-selected") === "true" || x.getAttribute("aria-pressed") === "true");
+        if (cur < 0) cur = 0;
+        const nextIdx = (cur + delta + items.length) % items.length;
+        items[nextIdx].click();
+        return delta > 0 ? "next_tab" : "prev_tab";
+      }
+    }
+    if (delta > 0) {
+      const nxt = document.getElementById("sudLcdNextDeviceBtn");
+      if (nxt) { nxt.click(); return "next_device"; }
+      if (global.history && typeof global.history.forward === "function") {
+        global.history.forward();
+        return "history_forward";
+      }
+    } else {
+      const prv = document.getElementById("sudLcdPrevDeviceBtn");
+      if (prv) { prv.click(); return "prev_device"; }
+      if (global.history && typeof global.history.back === "function") {
+        global.history.back();
+        return "history_back";
+      }
+    }
+    return null;
+  }
+
+  function bindFourWaySwipe(scope) {
+    const target = scope || document;
+    if (!target || target.__sudFourWayBound) return;
+    target.__sudFourWayBound = true;
+
+    const NO_SWIPE_SEL = 'input, textarea, select, option, [type="range"], canvas, [data-no-swipe], .nx-vis-sahne, .nx-vis-kokpit, #sudArgonVisMainHost, #sudEdgeArgonVisHost';
+    let sActive = false, sX = 0, sY = 0, sSource = null;
+
+    const finish = (ex, ey, ev) => {
+      if (!sActive) return;
+      sActive = false;
+      if (sSource && sSource.closest && sSource.closest(NO_SWIPE_SEL)) return;
+      if (ev && ev.__sudFourWayConsumed) return;
+      const now = Date.now();
+      if (global.__sudLastSwipeTs && now - global.__sudLastSwipeTs < 80) return;
+
+      const deltaX = ex - sX;
+      const deltaY = ey - sY;
+      const absX = Math.abs(deltaX);
+      const absY = Math.abs(deltaY);
+      let action = null;
+      let dir = null;
+
+      if (absX > 50 && absX > absY * 1.15) {
+        if (deltaX > 50) {
+          dir = "right";
+          action = stepCardOrTab(1); // Saga cekme -> Ileri
+        } else {
+          dir = "left";
+          action = stepCardOrTab(-1); // Sola cekme -> Geri
+        }
+      } else if (absY > 50 && absY > absX * 1.15) {
+        if (deltaY < -50) {
+          dir = "up";
+          action = handleVerticalMenuSwipe("up"); // Yukari cekme -> Ust Menu
+        } else {
+          dir = "down";
+          action = handleVerticalMenuSwipe("down"); // Asagi cekme -> Alt Menu
+        }
+      }
+
+      if (dir) {
+        global.__sudLastSwipeTs = now;
+        global.__sudSwipeShieldUntil = now + 420;
+        try {
+          global.dispatchEvent(new CustomEvent("sudeloji:fourway-swipe", { detail: { dir, deltaX, deltaY, action } }));
+        } catch {}
+      }
+    };
+
+    target.addEventListener("click", (e) => {
+      if (global.__sudLastSwipeTs && Date.now() - global.__sudLastSwipeTs < 280) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+      }
+    }, true);
+
+    target.addEventListener("touchstart", (e) => {
+      if (!e.touches || e.touches.length !== 1) return;
+      if (e.target && e.target.closest && e.target.closest(NO_SWIPE_SEL)) { sActive = false; return; }
+      sActive = true;
+      sX = e.touches[0].clientX;
+      sY = e.touches[0].clientY;
+      sSource = e.target;
+    }, { passive: true });
+
+    target.addEventListener("touchend", (e) => {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      finish(e.changedTouches[0].clientX, e.changedTouches[0].clientY, e);
+    }, { passive: true });
+
+    target.addEventListener("mousedown", (e) => {
+      if (e.button !== 0) return;
+      if (e.target && e.target.closest && e.target.closest(NO_SWIPE_SEL)) { sActive = false; return; }
+      sActive = true;
+      sX = e.clientX;
+      sY = e.clientY;
+      sSource = e.target;
+    });
+
+    target.addEventListener("dragstart", (e) => {
+      if (!sActive) return;
+      if (sSource && sSource.closest && sSource.closest(NO_SWIPE_SEL)) return;
+      e.preventDefault();
+    });
+
+    global.addEventListener("mouseup", (e) => {
+      if (!sActive) return;
+      finish(e.clientX, e.clientY, e);
+    });
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => {
       mountEdgeShell();
       bindNaturalHorizontalScroll(document);
+      bindFourWaySwipe(document);
     });
   } else {
     mountEdgeShell();
     bindNaturalHorizontalScroll(document);
+    bindFourWaySwipe(document);
   }
 
   global.SudEdgeShell = {
@@ -1220,6 +1412,10 @@
     isProfileBadgeVisible,
     setProfileBadgeVisible,
     toggleFullscreen,
+    toggleDrawer: toggleDrawerBridge,
+    handleVerticalMenuSwipe,
+    stepCardOrTab,
+    bindFourWaySwipe,
     bindPressFeedback,
     syncPinnedInsetsAndViewportFit,
     bindNaturalHorizontalScroll,

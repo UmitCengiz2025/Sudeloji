@@ -7,9 +7,9 @@
    ========================================================================== */
 
 :root {
-  --sud-wave-h: 14px;
+  --sud-wave-h: 44px;
   --sud-v3-bar-h: 42px;
-  --sud-v3-total-h: 56px;
+  --sud-v3-total-h: 86px;
 }
 
 /* 1) FOOTER YALNIZCA ANA SAYFADA (/) GOSTERILIR */
@@ -669,9 +669,9 @@ body[data-pure-cards="1"] .k1-ex-grid {
 
 @media (max-width: 860px) {
   :root {
-    --sud-wave-h: 14px !important;
-    --sud-mob-bar-h: 68px !important;
-    --sud-mob-total-h: 82px !important;
+    --sud-wave-h: 44px !important;
+    --sud-mob-bar-h: 98px !important;
+    --sud-mob-total-h: 146px !important;
     --sud-lcd-h: 68px !important;
   }
   html[data-sud-lcd="1"] #sudInstrumentLcd {

@@ -1,0 +1,304 @@
+{
+  "product": "Sudeloji Production Bundle",
+  "built_at_utc": "2026-12-12T16:57:48Z",
+  "files": {
+    "nx_ses_gorsellestirici.js": {
+      "raw_bytes": 62830,
+      "min_bytes": 51062,
+      "sha256_16": "f2b81832b183965c"
+    },
+    "cartridges/k1_child_studio.js": {
+      "raw_bytes": 173322,
+      "min_bytes": 144082,
+      "sha256_16": "a04fd2794e1830cf"
+    },
+    "cartridges/k2_clinical.js": {
+      "raw_bytes": 100660,
+      "min_bytes": 86892,
+      "sha256_16": "77000b066e3cfb09"
+    },
+    "cartridges/k3_biometrics.js": {
+      "raw_bytes": 36810,
+      "min_bytes": 32558,
+      "sha256_16": "b2ef091d0e7660e2"
+    },
+    "cartridges/k4_acoustic_rd.js": {
+      "raw_bytes": 54776,
+      "min_bytes": 48701,
+      "sha256_16": "1dcdad01d8a8e742"
+    },
+    "cartridges/k5_academic.js": {
+      "raw_bytes": 33798,
+      "min_bytes": 30649,
+      "sha256_16": "f2e6d2cf9dc31cda"
+    },
+    "cartridges/k6_kasa.js": {
+      "raw_bytes": 20070,
+      "min_bytes": 17505,
+      "sha256_16": "1451bf3ddc4cd7a1"
+    },
+    "core/device_sim_3d.js": {
+      "raw_bytes": 17275,
+      "min_bytes": 15575,
+      "sha256_16": "c35f0a201598ad2f"
+    },
+    "core/dsp_bus.js": {
+      "raw_bytes": 19514,
+      "min_bytes": 16496,
+      "sha256_16": "790ed03254a42b95"
+    },
+    "core/feedback_ui.js": {
+      "raw_bytes": 13127,
+      "min_bytes": 10993,
+      "sha256_16": "50714ee2b1300be7"
+    },
+    "core/holo_seal_s.js": {
+      "raw_bytes": 3927,
+      "min_bytes": 3350,
+      "sha256_16": "ad6f2eaa50293197"
+    },
+    "core/license_ui.js": {
+      "raw_bytes": 15961,
+      "min_bytes": 13640,
+      "sha256_16": "9a52ee5f98ce3651"
+    },
+    "core/qr_svg.js": {
+      "raw_bytes": 11127,
+      "min_bytes": 9393,
+      "sha256_16": "aa2c119064e41813"
+    },
+    "core/role_gate_ui.js": {
+      "raw_bytes": 24281,
+      "min_bytes": 20259,
+      "sha256_16": "b9f0ee1ed549d00e"
+    },
+    "core/shell_maestro.js": {
+      "raw_bytes": 61655,
+      "min_bytes": 52180,
+      "sha256_16": "1cee9e59381823d7"
+    },
+    "core/sud_abr_pro.js": {
+      "raw_bytes": 22708,
+      "min_bytes": 19112,
+      "sha256_16": "46b7f3ea663a350e"
+    },
+    "core/sud_ac40_clinical_pro.js": {
+      "raw_bytes": 34691,
+      "min_bytes": 30043,
+      "sha256_16": "dbf2dc8edba74a60"
+    },
+    "core/sud_academy_wizard.js": {
+      "raw_bytes": 42299,
+      "min_bytes": 34789,
+      "sha256_16": "3ace29bc9581c2c3"
+    },
+    "core/sud_assr_pro.js": {
+      "raw_bytes": 19233,
+      "min_bytes": 16276,
+      "sha256_16": "5b84bca44f99ca41"
+    },
+    "core/sud_audio_watchdog.js": {
+      "raw_bytes": 9354,
+      "min_bytes": 7661,
+      "sha256_16": "b55c9c07b83b1737"
+    },
+    "core/sud_biquad_sim.js": {
+      "raw_bytes": 2330,
+      "min_bytes": 2104,
+      "sha256_16": "e9f5ad95e589f4a3"
+    },
+    "core/sud_calibration_bridge.js": {
+      "raw_bytes": 23465,
+      "min_bytes": 19508,
+      "sha256_16": "acc9885ea052c176"
+    },
+    "core/sud_capd_pro.js": {
+      "raw_bytes": 16277,
+      "min_bytes": 13645,
+      "sha256_16": "3cdcf7a50b5d29ee"
+    },
+    "core/sud_card_engrave.js": {
+      "raw_bytes": 27191,
+      "min_bytes": 23368,
+      "sha256_16": "00ad0d2822690fe6"
+    },
+    "core/sud_clinical_commentary.js": {
+      "raw_bytes": 63810,
+      "min_bytes": 54425,
+      "sha256_16": "30244e808462efdd"
+    },
+    "core/sud_clinical_pro_pack.js": {
+      "raw_bytes": 36962,
+      "min_bytes": 30883,
+      "sha256_16": "7df649d6d424458b"
+    },
+    "core/sud_command_lcd.js": {
+      "raw_bytes": 140121,
+      "min_bytes": 120842,
+      "sha256_16": "95696f65e3b0196c"
+    },
+    "core/sud_edge_guard.js": {
+      "raw_bytes": 14555,
+      "min_bytes": 11928,
+      "sha256_16": "d307999acec20c7c"
+    },
+    "core/sud_edge_shell.js": {
+      "raw_bytes": 67749,
+      "min_bytes": 57956,
+      "sha256_16": "3bd2522ba3e22552"
+    },
+    "core/sud_hit_pro.js": {
+      "raw_bytes": 19371,
+      "min_bytes": 16539,
+      "sha256_16": "af00a031c67e44d1"
+    },
+    "core/sud_hood_rt60_pro.js": {
+      "raw_bytes": 16552,
+      "min_bytes": 13737,
+      "sha256_16": "ffe344ff7dba483e"
+    },
+    "core/sud_i18n_online.js": {
+      "raw_bytes": 56286,
+      "min_bytes": 47158,
+      "sha256_16": "4446db8d5bcce77c"
+    },
+    "core/sud_k1_games_holo.js": {
+      "raw_bytes": 70328,
+      "min_bytes": 57143,
+      "sha256_16": "0369167178bb0ecc"
+    },
+    "core/sud_k1_icon_styles.js": {
+      "raw_bytes": 12250,
+      "min_bytes": 9511,
+      "sha256_16": "7d6f6511f82d76a9"
+    },
+    "core/sud_k1_picker_page.js": {
+      "raw_bytes": 20638,
+      "min_bytes": 17356,
+      "sha256_16": "de0746263c13f1e4"
+    },
+    "core/sud_ling6_rgdt_pro.js": {
+      "raw_bytes": 29948,
+      "min_bytes": 24869,
+      "sha256_16": "a21ddc7538dd8305"
+    },
+    "core/sud_maestro_coach.js": {
+      "raw_bytes": 33760,
+      "min_bytes": 30586,
+      "sha256_16": "326eaa8e30709385"
+    },
+    "core/sud_oae_pro.js": {
+      "raw_bytes": 24482,
+      "min_bytes": 20541,
+      "sha256_16": "0088e50a3d9a7efb"
+    },
+    "core/sud_opak_modal.js": {
+      "raw_bytes": 16388,
+      "min_bytes": 13940,
+      "sha256_16": "232b0afd8a7f45c1"
+    },
+    "core/sud_pediatric_scales.js": {
+      "raw_bytes": 23964,
+      "min_bytes": 20792,
+      "sha256_16": "60468e1fa89f356a"
+    },
+    "core/sud_physical_device_ref.js": {
+      "raw_bytes": 26805,
+      "min_bytes": 23694,
+      "sha256_16": "71529d3cd2e94d36"
+    },
+    "core/sud_pwa_install.js": {
+      "raw_bytes": 10195,
+      "min_bytes": 8466,
+      "sha256_16": "84c415d123b2d3d0"
+    },
+    "core/sud_rem_fit_pro.js": {
+      "raw_bytes": 19113,
+      "min_bytes": 16112,
+      "sha256_16": "49edd83bf1da583b"
+    },
+    "core/sud_sisi_pro.js": {
+      "raw_bytes": 21733,
+      "min_bytes": 18244,
+      "sha256_16": "2c5b81d07c022d6e"
+    },
+    "core/sud_snr_hl_sim_pro.js": {
+      "raw_bytes": 25880,
+      "min_bytes": 20712,
+      "sha256_16": "4bdac85a93630025"
+    },
+    "core/sud_speech_audio_pro.js": {
+      "raw_bytes": 42914,
+      "min_bytes": 35023,
+      "sha256_16": "7e2121bff56121ef"
+    },
+    "core/sud_static_api_shim.js": {
+      "raw_bytes": 43548,
+      "min_bytes": 38344,
+      "sha256_16": "864e927c30f0d721"
+    },
+    "core/sud_subpage_chassis.js": {
+      "raw_bytes": 6784,
+      "min_bytes": 5813,
+      "sha256_16": "815a4d80a48d9962"
+    },
+    "core/sud_tactile_fx.js": {
+      "raw_bytes": 48472,
+      "min_bytes": 39969,
+      "sha256_16": "24929a085afc36b6"
+    },
+    "core/sud_ten_pro.js": {
+      "raw_bytes": 16033,
+      "min_bytes": 13635,
+      "sha256_16": "1b5283b5bb4de80b"
+    },
+    "core/sud_tinnitus_pro.js": {
+      "raw_bytes": 30507,
+      "min_bytes": 24982,
+      "sha256_16": "6d2cf429eee42886"
+    },
+    "core/sud_tympanometry_pro.js": {
+      "raw_bytes": 37202,
+      "min_bytes": 30377,
+      "sha256_16": "61b16b842458b881"
+    },
+    "core/sud_vemp_ecochg_pro.js": {
+      "raw_bytes": 17003,
+      "min_bytes": 14348,
+      "sha256_16": "da05b582e587bf24"
+    },
+    "core/sud_vestibular_pro.js": {
+      "raw_bytes": 18969,
+      "min_bytes": 15738,
+      "sha256_16": "b301f81ce0f3a91f"
+    },
+    "core/sud_vhit_pro.js": {
+      "raw_bytes": 17651,
+      "min_bytes": 14772,
+      "sha256_16": "6fa83ab57ea63dad"
+    },
+    "core/sud_viewport_fit.js": {
+      "raw_bytes": 64807,
+      "min_bytes": 53343,
+      "sha256_16": "3c7c0297f8e026c0"
+    },
+    "core/sud_wbt_pro.js": {
+      "raw_bytes": 18032,
+      "min_bytes": 15302,
+      "sha256_16": "e615a9ddc6818b63"
+    },
+    "core/vitrin_deeplink.js": {
+      "raw_bytes": 4477,
+      "min_bytes": 3653,
+      "sha256_16": "b2a35542602e3182"
+    },
+    "core/ws_client.js": {
+      "raw_bytes": 1966,
+      "min_bytes": 1646,
+      "sha256_16": "8b621883b18049f9"
+    }
+  },
+  "total_raw_bytes": 1965936,
+  "total_min_bytes": 1662220,
+  "verified_by_node": true
+}

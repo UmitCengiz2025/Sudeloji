@@ -1064,7 +1064,7 @@
       if (!waveCanvas) return;
       const dpr = Math.min(2, global.devicePixelRatio || 1);
       waveCanvas.width = Math.max(300, Math.floor(global.innerWidth * dpr));
-      waveCanvas.height = Math.floor(14 * dpr);
+      waveCanvas.height = Math.floor(44 * dpr);
       if (!waveRaf) drawStaticWaveLine();
     };
     resize();
@@ -1687,7 +1687,7 @@
     const isInteractiveDrag = (el) => {
       if (!el || el.nodeType !== 1) return false;
       return Boolean(el.closest(
-        'input, textarea, select, canvas, video, audio, [role="slider"], .sim3d-knob, .sim3d-ctrl-wrap, .c-dd-menu, .tbl-wrap, .scale-items-scroll, .sud-sp-log, .sud-u47-ai-log, .nx-maestro-log, .cs-card, .sud-holo-card'
+        'input, textarea, select, option, [type="range"], canvas, video, audio, [data-no-swipe], [role="slider"], .sim3d-knob, .sim3d-ctrl-wrap, .c-dd-menu, .tbl-wrap, .scale-items-scroll, .sud-sp-log, .sud-u47-ai-log, .nx-maestro-log, .cs-card, .sud-holo-card'
       ));
     };
 
@@ -1770,16 +1770,20 @@
         toggleSideDrawer("right", false);
         return;
       }
-      if (mode === "center" && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+      if (mode === "center" && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+        // Merkezi 4-yonlu swipe (SudEdgeShell) aktifse cift tetiklemeyi ve ters yon catismasini onle
+        if (global.SudEdgeShell && typeof global.SudEdgeShell.bindFourWaySwipe === "function") {
+          return;
+        }
         const cur = curPath();
         const dIdx = DEVICE_CYCLE.indexOf(cur);
         if (dIdx !== -1) {
-          const targetHref = DEVICE_CYCLE[(dIdx + (dx < 0 ? 1 : -1) + DEVICE_CYCLE.length) % DEVICE_CYCLE.length];
+          const targetHref = DEVICE_CYCLE[(dIdx + (dx > 0 ? 1 : -1) + DEVICE_CYCLE.length) % DEVICE_CYCLE.length];
           markSwipeDone();
           global.location.assign(targetHref);
           return;
         }
-        stepContext(dx < 0 ? 1 : -1);
+        stepContext(dx > 0 ? 1 : -1);
         markSwipeDone();
       }
     };

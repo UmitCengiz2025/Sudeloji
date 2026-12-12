@@ -1332,11 +1332,14 @@
 
     document.querySelectorAll(".sud-dock-row-u, .k2-tabs, .sud-device-tabs, .sud-cat-strip, .sud-scroll-x").forEach(attachDrag);
 
-    // K2 sekme kart geçişi: sağa çekince (deltaX > 45) önceki (-1), sola çekince (deltaX < -45) sonraki (+1)
+    // 4-Yonlu Kart/Sekme Gecisi (Touch + Fare):
+    // Saga (deltaX > +50) -> Ileri (+1), Sola (deltaX < -50) -> Geri (-1)
+    // Yukari (deltaY < -50) -> Ust Menu, Asagi (deltaY > +50) -> Alt Menu
     const tabBar = document.querySelector(".k2-tabs");
     const panelsHost = document.querySelector(".k2-panels, #k2Panels");
     if (tabBar && panelsHost && panelsHost.dataset.sudTabSwipe !== "1") {
       panelsHost.dataset.sudTabSwipe = "1";
+      const NO_SWIPE = 'input, textarea, select, option, [type="range"], canvas, [data-no-swipe]';
       let sActive = false, sX = 0, sY = 0;
       const stepTab = (dir) => {
         const tabs = Array.from(tabBar.querySelectorAll("[data-k2-tab]")).filter((el) => el.offsetParent !== null);
@@ -1345,24 +1348,42 @@
         const nextIdx = ((cur >= 0 ? cur : 0) + dir + tabs.length) % tabs.length;
         tabs[nextIdx].click();
       };
-      const done = (ex, ey) => {
+      const done = (ex, ey, ev) => {
         if (!sActive) return;
         sActive = false;
         const deltaX = ex - sX;
         const deltaY = ey - sY;
-        if (Math.abs(deltaX) <= Math.abs(deltaY) * 1.35) return;
-        if (deltaX > 45) stepTab(-1);
-        else if (deltaX < -45) stepTab(1);
+        const absX = Math.abs(deltaX);
+        const absY = Math.abs(deltaY);
+        if (absX > 50 && absX > absY * 1.15) {
+          if (ev) ev.__sudFourWayConsumed = true;
+          global.__sudLastSwipeTs = Date.now();
+          if (deltaX > 50) stepTab(1);       // Saga cekme = Ileri
+          else if (deltaX < -50) stepTab(-1); // Sola cekme = Geri
+        } else if (absY > 50 && absY > absX * 1.15 && global.SudEdgeShell && typeof global.SudEdgeShell.handleVerticalMenuSwipe === "function") {
+          if (ev) ev.__sudFourWayConsumed = true;
+          global.__sudLastSwipeTs = Date.now();
+          if (deltaY < -50) global.SudEdgeShell.handleVerticalMenuSwipe("up");
+          else if (deltaY > 50) global.SudEdgeShell.handleVerticalMenuSwipe("down");
+        }
       };
       panelsHost.addEventListener("touchstart", (e) => {
         if (!e.touches || e.touches.length !== 1) return;
-        if (e.target?.closest?.("input, canvas, svg, [data-no-swipe]")) return;
+        if (e.target?.closest?.(NO_SWIPE)) return;
         sActive = true; sX = e.touches[0].clientX; sY = e.touches[0].clientY;
       }, { passive: true });
       panelsHost.addEventListener("touchend", (e) => {
         if (!e.changedTouches || !e.changedTouches.length) return;
-        done(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+        done(e.changedTouches[0].clientX, e.changedTouches[0].clientY, e);
       }, { passive: true });
+      panelsHost.addEventListener("mousedown", (e) => {
+        if (e.button !== 0 || e.target?.closest?.(NO_SWIPE)) return;
+        sActive = true; sX = e.clientX; sY = e.clientY;
+      });
+      global.addEventListener("mouseup", (e) => {
+        if (!sActive) return;
+        done(e.clientX, e.clientY, e);
+      });
     }
   }
 
