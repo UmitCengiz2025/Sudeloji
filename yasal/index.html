@@ -14,13 +14,13 @@
   <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin:0; padding:0; width:100%; height:100dvh; overflow:hidden; font-family:var(--font-sans,"Segoe UI",system-ui,sans-serif); background:var(--bg-rad, var(--bg)); color:var(--ink); }
-    .yl-shell { height:100dvh; padding:42px 24px 26px; display:flex; flex-direction:column; gap:10px; max-width:100%; width:100%; margin:0 auto; overflow:hidden; }
-    .yl-head { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; padding:10px 14px; border-radius:12px; border:1px solid var(--border); background:var(--panel-solid); flex-shrink:0; }
+    html, body { margin:0; padding:0; width:100%; font-family:var(--font-sans,"Segoe UI",system-ui,sans-serif); background:var(--nx-bg, var(--bg)); color:var(--nx-text, var(--ink)); }
+    .yl-shell { height:auto; padding:0; display:flex; flex-direction:column; gap:10px; max-width:100%; width:100%; margin:0 auto; overflow:visible; }
+    .yl-head { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; padding:10px 14px; border-radius:12px; border:1px solid var(--nx-border, var(--border)); background:var(--nx-surface-alt, var(--panel-solid)); flex-shrink:0; }
     .yl-head-sol { display:flex; align-items:center; gap:10px; min-width:0; }
-    .yl-head-sag { text-align:right; justify-self:end; font-size:11.5px; line-height:1.45; color:var(--muted); font-family:Consolas,monospace; }
+    .yl-head-sag { text-align:right; justify-self:end; font-size:11.5px; line-height:1.45; color:var(--nx-muted, var(--muted)); font-family:Consolas,monospace; }
     .yl-head h1 { margin:0; font-size:15.5px; font-weight:900; }
-    .yl-head p { margin:2px 0 0; font-size:11.2px; color:var(--muted); }
+    .yl-head p { margin:2px 0 0; font-size:11.2px; color:var(--nx-muted, var(--muted)); }
     .yl-holo-logo { position:relative; width:54px; height:54px; flex-shrink:0; transform-style:preserve-3d; --h-mouse-x:50%; --h-mouse-y:50%; --h-hue-rotate:180deg; }
     .yl-holo-logo img { width:100%; height:100%; object-fit:contain; display:block; pointer-events:none; }
     .yl-holo-logo-renk { position:absolute; inset:0; pointer-events:none; background:linear-gradient(125deg,#ff6b9d,#ffd166,#06d6a0,#38bdf8,#a78bfa,#ff6b9d); background-size:160% 160%; -webkit-mask-image:url("/static/img/logo_aa.png?v=20261212v59"); mask-image:url("/static/img/logo_aa.png?v=20261212v59"); -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; mix-blend-mode:color; opacity:.85; filter:hue-rotate(var(--h-hue-rotate)); }
@@ -36,7 +36,7 @@
     .yl-tabs { display:flex; flex-wrap:wrap; gap:6px; flex-shrink:0; }
     .yl-tab { padding:7px 13px; border-radius:9px; border:1px solid var(--border); background:var(--panel-solid); color:var(--ink); font-size:11.5px; font-weight:800; cursor:pointer; }
     .yl-tab.active { background:rgba(14,165,233,0.18); border-color:#38bdf8; color:#7dd3fc; }
-    .yl-body { flex:1; min-height:0; border-radius:12px; border:1px solid var(--border); background:var(--panel-solid); padding:16px 18px; overflow:auto; }
+    .yl-body { flex:none; border-radius:12px; border:1px solid var(--nx-border, var(--border)); background:var(--nx-surface-alt, var(--panel-solid)); padding:14px 16px; overflow:visible; }
     .yl-pane { display:none; }
     .yl-pane.active { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
     .yl-card { border:1px solid rgba(148,163,184,0.28); border-radius:10px; padding:14px 16px; background:var(--panel); text-rendering:optimizeLegibility; }
@@ -47,7 +47,7 @@
     .yl-foot a { color:#38bdf8; text-decoration:none; font-weight:700; }
     @media (max-width: 900px) { .yl-pane.active { grid-template-columns:1fr; } }
   </style>
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v67">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261243">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css?v=20261212v48">
   <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261212v67">
   <link rel="stylesheet" href="/static/css/nx_sud_a5_uyum.css">
@@ -55,7 +55,7 @@
   <script src="/static/js/nx_glass_select.js?v=20261212v48" defer></script>
   <script src="/static/js/nx_tactile_cihaz.js?v=20261212v43" defer></script>
   <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261212v66" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261243" defer></script>
 </head>
 <body data-theme="studio" data-sud-page="yasal">
   <main class="nx-a5-wrap">
@@ -86,11 +86,6 @@
   <div class="yl-shell">
     <header class="yl-head">
       <div class="yl-head-sol">
-        <div class="yl-holo-logo pasif-gri" id="ylHoloLogo">
-          <img src="/static/img/logo_aa.png?v=20261212v59" alt="Sudeloji Logo">
-          <span class="yl-holo-logo-renk" aria-hidden="true"></span>
-          <span class="yl-holo-logo-isik" aria-hidden="true"></span>
-        </div>
         <div>
           <h1>Sudeloji Yasal Merkez, KVKK Aydınlatma &amp; Mesafeli Satış</h1>
           <p>Eğitim ve işitsel rehabilitasyon destek yazılımı şeffaflık ve yerel veri güvencesi</p>
@@ -263,7 +258,11 @@
       ].filter(Boolean);
       function apiTaban() {
         var b = window.SUDELOJI_API_BASE || window.NexTR_API_BASE || "";
-        return String(b || "https://odyoloji-api.nextr.tr").replace(/\/+$/, "");
+        if (!b) {
+          var h = (window.location && window.location.hostname) || "";
+          b = (h === "127.0.0.1" || h === "localhost") ? "http://127.0.0.1:5055" : "https://odyoloji-api.nextr.tr";
+        }
+        return String(b).replace(/\/+$/, "");
       }
       function holoTilt(nx, ny) {
         var rx = (-ny * 16).toFixed(2), ry = (nx * 16).toFixed(2);
