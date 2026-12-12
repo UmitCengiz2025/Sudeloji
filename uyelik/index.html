@@ -9,14 +9,14 @@
   <title>Üyelik, Giriş &amp; Sözleşmeler · Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v64">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v65">
   <style>
     .nx-a5-wrap{padding:8px 14px 14px;}
     .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;}
     .nx-a5-sec{padding:10px 14px;}
     .nx-a5-sec-head{padding-bottom:6px;margin-bottom:8px;}
     .nx-ac-ctrl-kutu{padding:8px 10px;margin-bottom:8px;}
-    .nx-a5-footer{margin-top:8px;padding-top:6px;}
+    .nx-a5-footer{padding-top:6px;}
     .nx-uye-durum-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;margin-bottom:8px;border:1px solid var(--nx-border);border-radius:8px;background:var(--nx-surface-alt);font-size:12px;}
     .nx-uye-rozet-grup{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
     .nx-uye-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;border:1px solid var(--nx-border);background:var(--nx-surface);font-size:11.5px;font-weight:500;color:var(--nx-text-2);}
@@ -55,10 +55,10 @@
   <script src="/config.js?v=20261210v32"></script>
   <script src="/static/js/core/sud_static_api_shim.js?v=20261210v30"></script>
   <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
-  <script src="/static/js/role_gate_ui.js?v=20261212v64"></script>
+  <script src="/static/js/role_gate_ui.js?v=20261212v65"></script>
   <script src="/static/js/nx_tactile_cihaz.js?v=20261212v43"></script>
   <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261212v64" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261212v65" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -204,11 +204,23 @@
           </div>
         </div>
 
-        <div class="nx-a5-actions" style="margin-bottom:8px;">
-          <button type="button" class="nx-a5-btn nx-a5-btn-hatirla" id="btnRegBeniHatirla" aria-pressed="true">Beni Hatırla: Aktif</button>
-          <button type="button" class="nx-a5-btn nx-a5-btn-hatirla" id="btnRegHesOtoTani" aria-pressed="true">Bu Cihazı HES Koduyla Tanı: Aktif</button>
-          <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnUyeKayitOl">Üyeliği Tamamla (30 Gün Deneme)</button>
-          <a href="/index.html" class="nx-a5-btn" style="text-decoration:none;">Üyeliksiz Devam Et</a>
+        <div class="nx-opt-ico-grid nx-act-ico-grid" style="margin-bottom:8px;">
+          <button type="button" class="nx-opt-ico-btn is-active" id="btnRegBeniHatirla" aria-pressed="true" title="Beni Hatırla (Tekrar Kod İstemez)">
+            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <span>Hatırla</span>
+          </button>
+          <button type="button" class="nx-opt-ico-btn is-active" id="btnRegHesOtoTani" aria-pressed="true" title="Bu Cihazı HES Koduyla Otomatik Tanı">
+            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M14 10h4M14 14h4"/></svg></span>
+            <span>HES Tanı</span>
+          </button>
+          <button type="button" class="nx-opt-ico-btn is-active" id="btnUyeKayitOl" title="Üyeliği Tamamla (30 Gün Deneme)">
+            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M19 8v6M16 11h6"/></svg></span>
+            <span>Üye Ol</span>
+          </button>
+          <a href="/index.html" class="nx-opt-ico-btn" title="Üyeliksiz Deneme ile Devam Et">
+            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
+            <span>Deneme</span>
+          </a>
         </div>
       </div>
 
@@ -240,11 +252,23 @@
           <div id="loginInlineMsg" style="margin-top:7px;font-size:12px;color:var(--nx-text-2);line-height:1.45;"></div>
         </div>
 
-        <div class="nx-a5-actions" style="margin-bottom:8px;">
-          <button type="button" class="nx-a5-btn nx-a5-btn-hatirla" id="btnBeniHatirla" aria-pressed="true">Beni Hatırla: Aktif (Tekrar Kod İstemez)</button>
-          <button type="button" class="nx-a5-btn nx-a5-btn-uyari" id="btnBeniUnutGiris">Beni Unut</button>
-          <button type="button" class="nx-a5-btn nx-a5-btn-hatirla" id="btnCihazHesTani" aria-pressed="true">Bu Cihazı HES Koduyla Tanı: Aktif (Tek Cihaz)</button>
-          <a href="/index.html" class="nx-a5-btn" style="text-decoration:none;">Üyeliksiz Devam Et</a>
+        <div class="nx-opt-ico-grid nx-act-ico-grid" style="margin-bottom:8px;">
+          <button type="button" class="nx-opt-ico-btn is-active" id="btnBeniHatirla" aria-pressed="true" title="Beni Hatırla (Tekrar Kod İstemez)">
+            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <span>Hatırla</span>
+          </button>
+          <button type="button" class="nx-opt-ico-btn is-active" id="btnCihazHesTani" aria-pressed="true" title="Bu Cihazı HES Koduyla Tanı (Tek Cihaz)">
+            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M14 10h4M14 14h4"/></svg></span>
+            <span>HES Tanı</span>
+          </button>
+          <button type="button" class="nx-opt-ico-btn" id="btnBeniUnutGiris" title="Bu Cihazdan Oturumu ve Hatırla Kaydını Sil (Beni Unut)">
+            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/></svg></span>
+            <span>Unut</span>
+          </button>
+          <a href="/index.html" class="nx-opt-ico-btn" title="Üyeliksiz Deneme ile Devam Et">
+            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
+            <span>Deneme</span>
+          </a>
         </div>
         <div id="girisForgetConfirmHost" style="margin-bottom:8px;"></div>
 
@@ -357,14 +381,35 @@
           <div id="profPhoneConfirmHost"></div>
         </div>
 
-        <div class="nx-a5-actions" style="margin-bottom:8px;">
-          <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnProfGuncelle">Bilgileri Güncelle</button>
-          <a href="/akademi/kota/index.html" class="nx-a5-btn" data-quota-only="1" style="text-decoration:none;">Kota &amp; Üye Yönetimi</a>
-          <a href="/admin/index.html" class="nx-a5-btn" data-admin-only="1" style="text-decoration:none;">Yönetici Paneli (Admin) →</a>
-          <a href="#" class="nx-a5-btn" id="btnProfPdfIndir" target="_blank" hidden style="text-decoration:none;">Mühürlü Sözleşme PDF</a>
-          <a href="#" class="nx-a5-btn" id="btnProfHtmlIndir" target="_blank" hidden style="text-decoration:none;">Hologram Sözleşme HTML</a>
-          <button type="button" class="nx-a5-btn" id="btnUyeCikis">Üye Oturumunu Kapat</button>
-          <button type="button" class="nx-a5-btn nx-a5-btn-uyari" id="btnBeniUnutProfil">Beni Unut</button>
+        <div class="nx-opt-ico-grid nx-act-ico-grid" style="margin-bottom:8px;">
+          <button type="button" class="nx-opt-ico-btn is-active" id="btnProfGuncelle" title="Bilgileri Güncelle">
+            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg></span>
+            <span>Kaydet</span>
+          </button>
+          <a href="/akademi/kota/index.html" class="nx-opt-ico-btn" data-quota-only="1" title="Kota ve Üye Yönetimi">
+            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 20h5a4 4 0 0 0-3-3.8"/></svg></span>
+            <span>Kota</span>
+          </a>
+          <a href="/admin/index.html" class="nx-opt-ico-btn" data-admin-only="1" title="Yönetici Paneli (Admin)">
+            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <span>Admin</span>
+          </a>
+          <a href="#" class="nx-opt-ico-btn" id="btnProfPdfIndir" target="_blank" hidden title="Mühürlü Sözleşme PDF İndir">
+            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 14h8M8 18h5"/></svg></span>
+            <span>PDF</span>
+          </a>
+          <a href="#" class="nx-opt-ico-btn" id="btnProfHtmlIndir" target="_blank" hidden title="Hologram Sözleşme HTML Aç">
+            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6 6 1-4.5 4.2 1.2 6-5.7-3-5.7 3 1.2-6L3 9l6-1z"/></svg></span>
+            <span>HTML</span>
+          </a>
+          <button type="button" class="nx-opt-ico-btn" id="btnUyeCikis" title="Üye Oturumunu Kapat">
+            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></span>
+            <span>Çıkış</span>
+          </button>
+          <button type="button" class="nx-opt-ico-btn" id="btnBeniUnutProfil" title="Beni Unut">
+            <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/></svg></span>
+            <span>Unut</span>
+          </button>
         </div>
         <div id="profForgetConfirmHost" style="margin-bottom:8px;"></div>
       </div>
@@ -528,13 +573,15 @@
         var bR = document.getElementById("btnRegBeniHatirla");
         if (bG) {
           bG.setAttribute("aria-pressed", beniHatirlaAktif ? "true" : "false");
-          bG.textContent = beniHatirlaAktif
+          bG.classList.toggle("is-active", beniHatirlaAktif);
+          bG.title = beniHatirlaAktif
             ? "Beni Hatırla: Aktif (Tekrar Kod İstemez)"
             : "Beni Hatırla: Kapalı (Yalnız Bu Oturum)";
         }
         if (bR) {
           bR.setAttribute("aria-pressed", beniHatirlaAktif ? "true" : "false");
-          bR.textContent = beniHatirlaAktif ? "Beni Hatırla: Aktif" : "Beni Hatırla: Kapalı";
+          bR.classList.toggle("is-active", beniHatirlaAktif);
+          bR.title = beniHatirlaAktif ? "Beni Hatırla: Aktif" : "Beni Hatırla: Kapalı";
         }
       }
 
@@ -549,13 +596,15 @@
         var bRH = document.getElementById("btnRegHesOtoTani");
         if (bH) {
           bH.setAttribute("aria-pressed", hesOtoTaniAktif ? "true" : "false");
-          bH.textContent = hesOtoTaniAktif
+          bH.classList.toggle("is-active", hesOtoTaniAktif);
+          bH.title = hesOtoTaniAktif
             ? "Bu Cihazı HES Koduyla Tanı: Aktif (Tek Cihaz)"
             : "Bu Cihazı HES Koduyla Tanı: Kapalı";
         }
         if (bRH) {
           bRH.setAttribute("aria-pressed", hesOtoTaniAktif ? "true" : "false");
-          bRH.textContent = hesOtoTaniAktif
+          bRH.classList.toggle("is-active", hesOtoTaniAktif);
+          bRH.title = hesOtoTaniAktif
             ? "Bu Cihazı HES Koduyla Tanı: Aktif"
             : "Bu Cihazı HES Koduyla Tanı: Kapalı";
         }
