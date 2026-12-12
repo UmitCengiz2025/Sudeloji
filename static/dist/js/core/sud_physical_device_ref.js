@@ -398,51 +398,7 @@ document.removeEventListener("keydown", onEsc);
 };
 document.addEventListener("keydown", onEsc);
 }
-function decorateDeviceCards(scope) {
-const root = scope || document;
-root.querySelectorAll('a.dev-btn[href*="/cihaz/"], a.sud-fihrist-item[href*="/cihaz/"]').forEach((card) => {
-const href = String(card.getAttribute("href") || "");
-const m = href.match(/\/cihaz\/([a-z0-9_-]+)/i);
-if (!m) return;
-const slug = m[1].toLowerCase().replace(/_/g, "-");
-if (!DEVICE_REF_MAP[slug] || slug === "kayitlar" || slug === "gruplar") return;
-const ref = DEVICE_REF_MAP[slug];
-let imgEl = card.querySelector("img");
-if (!imgEl) {
-if (card.classList.contains("sud-fihrist-item")) {
-const leftBox = card.querySelector(".sud-fihrist-item-l") || card;
-imgEl = document.createElement("img");
-imgEl.className = "sud-fihrist-dev-img";
-imgEl.loading = "eager";
-leftBox.insertBefore(imgEl, leftBox.firstChild);
-} else {
-const wrap = document.createElement("div");
-wrap.className = "sud-dev-thumb";
-imgEl = document.createElement("img");
-imgEl.loading = "eager";
-wrap.appendChild(imgEl);
-const nameEl = card.querySelector(".dev-name");
-if (nameEl && nameEl.parentNode === card) card.insertBefore(wrap, nameEl);
-else card.appendChild(wrap);
-}
-}
-if (imgEl) {
-if (!imgEl.getAttribute("src")) imgEl.src = ref.img;
-imgEl.alt = imgEl.alt || ref.baslik;
-imgEl.style.display = "block";
-imgEl.style.opacity = "1";
-imgEl.style.objectFit = "contain";
-if (!imgEl.dataset.fbBound) {
-imgEl.dataset.fbBound = "1";
-imgEl.addEventListener("error", function () {
-if (this.dataset.triedSvg !== "1") {
-this.dataset.triedSvg = "1";
-this.src = ref.fallbackSvg || ("/static/img/devices/" + slug + ".svg");
-}
-});
-}
-}
-});
+function decorateDeviceCards() {
 }
 if (document.readyState === "loading") {
 document.addEventListener("DOMContentLoaded", () => decorateDeviceCards(document));

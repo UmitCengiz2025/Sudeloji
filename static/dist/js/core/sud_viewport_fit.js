@@ -1165,7 +1165,7 @@ const tabBar = document.querySelector(".k2-tabs");
 const panelsHost = document.querySelector(".k2-panels, #k2Panels");
 if (tabBar && panelsHost && panelsHost.dataset.sudTabSwipe !== "1") {
 panelsHost.dataset.sudTabSwipe = "1";
-const NO_SWIPE = 'input, textarea, select, option, [type="range"], canvas, [data-no-swipe]';
+const NO_SWIPE = 'input, textarea, select, option, [type="range"], canvas, [data-no-swipe], #nxOsArgonVisHost, #sudArgonVisMainHost, #sudEdgeArgonVisHost, #nxMainArgonVisHost, .nx-vis-sahne, .nx-vis-kokpit';
 let sActive = false, sX = 0, sY = 0;
 const stepTab = (dir) => {
 const tabs = Array.from(tabBar.querySelectorAll("[data-k2-tab]")).filter((el) => el.offsetParent !== null);
@@ -1184,13 +1184,13 @@ const absY = Math.abs(deltaY);
 if (absX > 50 && absX > absY * 1.15) {
 if (ev) ev.__sudFourWayConsumed = true;
 global.__sudLastSwipeTs = Date.now();
-if (deltaX > 50) stepTab(1);       // Saga cekme = Ileri
-else if (deltaX < -50) stepTab(-1); // Sola cekme = Geri
+if (deltaX < -50) stepTab(1);       // Sola cekme = Ileri
+else if (deltaX > 50) stepTab(-1);  // Saga cekme = Geri
 } else if (absY > 50 && absY > absX * 1.15 && global.SudEdgeShell && typeof global.SudEdgeShell.handleVerticalMenuSwipe === "function") {
 if (ev) ev.__sudFourWayConsumed = true;
 global.__sudLastSwipeTs = Date.now();
-if (deltaY < -50) global.SudEdgeShell.handleVerticalMenuSwipe("up");
-else if (deltaY > 50) global.SudEdgeShell.handleVerticalMenuSwipe("down");
+if (deltaY < -50) global.SudEdgeShell.handleVerticalMenuSwipe("branch"); // Yukari = Dallara (Alt)
+else if (deltaY > 50) global.SudEdgeShell.handleVerticalMenuSwipe("root"); // Asagi = Koke (Ust)
 }
 };
 panelsHost.addEventListener("touchstart", (e) => {

@@ -642,7 +642,7 @@ syncPinnedInsetsAndViewportFit();
 shellToggleDrawerFn = toggleDrawer;
 const mainVisHost = document.getElementById("sudArgonVisMainHost");
 if (mainVisHost && typeof global.nxArgonGorsellestiriciBagla === "function") {
-global.nxArgonGorsellestiriciBagla({ container: mainVisHost, height: 110, autoBindRouter: true });
+global.nxArgonGorsellestiriciBagla({ container: mainVisHost, mode: "waveform", ignoreStoredMode: true, height: 40, showControls: false, showStatus: false, autoBindRouter: true });
 }
 root.querySelectorAll("[data-sud-dr]").forEach((btn) => {
 btn.addEventListener("click", () => toggleDrawer(btn.dataset.sudDr));
@@ -1140,21 +1140,21 @@ return true;
 function handleVerticalMenuSwipe(direction) {
 const drTop = (shellDrawers && shellDrawers.top) || document.getElementById("sudDrTop");
 const drBot = (shellDrawers && shellDrawers.bottom) || document.getElementById("sudDrBottom");
-if (direction === "up") {
-if (drBot && drBot.classList.contains("open")) {
-toggleDrawerBridge("bottom", false);
-return "close_bottom_menu";
-}
-toggleDrawerBridge("top", true);
-return "open_top_menu";
-}
-if (direction === "down") {
+if (direction === "branch" || direction === "up") {
 if (drTop && drTop.classList.contains("open")) {
 toggleDrawerBridge("top", false);
-return "close_top_menu";
+return "close_root_menu";
 }
 toggleDrawerBridge("bottom", true);
-return "open_bottom_menu";
+return "open_branch_menu";
+}
+if (direction === "root" || direction === "down") {
+if (drBot && drBot.classList.contains("open")) {
+toggleDrawerBridge("bottom", false);
+return "close_branch_menu";
+}
+toggleDrawerBridge("top", true);
+return "open_root_menu";
 }
 return null;
 }
@@ -1197,7 +1197,7 @@ function bindFourWaySwipe(scope) {
 const target = scope || document;
 if (!target || target.__sudFourWayBound) return;
 target.__sudFourWayBound = true;
-const NO_SWIPE_SEL = 'input, textarea, select, option, [type="range"], canvas, [data-no-swipe], .nx-vis-sahne, .nx-vis-kokpit, #sudArgonVisMainHost, #sudEdgeArgonVisHost';
+const NO_SWIPE_SEL = 'input, textarea, select, option, [type="range"], canvas, [data-no-swipe], .nx-vis-sahne, .nx-vis-kokpit, #nxOsArgonVisHost, #sudArgonVisMainHost, #sudEdgeArgonVisHost, #nxMainArgonVisHost';
 let sActive = false, sX = 0, sY = 0, sSource = null;
 const finish = (ex, ey, ev) => {
 if (!sActive) return;
@@ -1212,28 +1212,34 @@ const absX = Math.abs(deltaX);
 const absY = Math.abs(deltaY);
 let action = null;
 let dir = null;
+let hDir = null;
+let hTree = null;
 if (absX > 50 && absX > absY * 1.15) {
-if (deltaX > 50) {
-dir = "right";
-action = stepCardOrTab(1); // Saga cekme -> Ileri
-} else {
+if (deltaX < -50) {
 dir = "left";
-action = stepCardOrTab(-1); // Sola cekme -> Geri
+hDir = "forward";
+action = stepCardOrTab(1); // Sola cekme -> Ileri
+} else {
+dir = "right";
+hDir = "back";
+action = stepCardOrTab(-1); // Saga cekme -> Geri
 }
 } else if (absY > 50 && absY > absX * 1.15) {
 if (deltaY < -50) {
 dir = "up";
-action = handleVerticalMenuSwipe("up"); // Yukari cekme -> Ust Menu
+hTree = "branch";
+action = handleVerticalMenuSwipe("branch"); // Yukari cekme -> Agacin dallari (Alt)
 } else {
 dir = "down";
-action = handleVerticalMenuSwipe("down"); // Asagi cekme -> Alt Menu
+hTree = "root";
+action = handleVerticalMenuSwipe("root"); // Asagi cekme -> Kok (Ust)
 }
 }
 if (dir) {
 global.__sudLastSwipeTs = now;
 global.__sudSwipeShieldUntil = now + 420;
 try {
-global.dispatchEvent(new CustomEvent("sudeloji:fourway-swipe", { detail: { dir, deltaX, deltaY, action } }));
+global.dispatchEvent(new CustomEvent("sudeloji:fourway-swipe", { detail: { dir, deltaX, deltaY, action, direction: hDir, hierarchy: hTree } }));
 } catch {}
 }
 };
