@@ -11,7 +11,8 @@
       baslik: "AC40 Klinik Saf Ses Odyometresi",
       gercekCihaz: "Interacoustics AC40 / Madsen Astera²",
       kategori: "Saf Ses & Konuşma Odyometrisi (IEC 60645-1 · Tip 1)",
-      img: "/static/img/devices/ac40.webp",
+      img: "/static/resimler/ac40.png",
+      fallbackSvg: "/static/img/devices/ac40.svg",
       portlar: [
         { ad: "Hava Yolu (AC R / AC L)", aciklama: "TDH-39, DD45 veya HDA-300 / ER-3A insert kulaklık çıkışı (Kırmızı = Sağ, Mavi = Sol)." },
         { ad: "Kemik Vibratörü (B71 / B81)", aciklama: "Mastoid veya frontal yerleşim; 250–4000 Hz arası koklear rezerv ölçümü." },
@@ -25,7 +26,8 @@
       baslik: "Konuşma Odyometrisi (SRT · WRS · MCL/UCL)",
       gercekCihaz: "Interacoustics AC40 / Madsen Astera²",
       kategori: "İki Kanallı Konuşma Odyometresi",
-      img: "/static/img/devices/konusma.webp",
+      img: "/static/resimler/konusma.png",
+      fallbackSvg: "/static/img/devices/konusma.svg",
       portlar: [
         { ad: "Kanal 1 (Konuşma Sinyali)", aciklama: "WAV/MP3 veya canlı ses (MLV) VU metre kontrollü kulaklık/insert çıkışı." },
         { ad: "Kanal 2 (Speech Noise / SSN)", aciklama: "Asimetrik işitmede karşı kulağa konuşma spektrumlu gürültü maskelemesi." },
@@ -38,7 +40,8 @@
       baslik: "SISI · Tone Decay · ABLB Bataryası",
       gercekCihaz: "Interacoustics AC40 / Madsen Astera²",
       kategori: "Eşik Üstü Koklear / Retrokoklear Ayırım",
-      img: "/static/img/devices/sisi.webp",
+      img: "/static/resimler/sisi.png",
+      fallbackSvg: "/static/img/devices/sisi.svg",
       portlar: [
         { ad: "AC +1 dB Modülasyon Çıkışı", aciklama: "20 dB SL taşıyıcı üzerinde her 5 saniyede +1 dB (200 ms) artış üretimi." },
         { ad: "Hasta Sayacı & Kronometre", aciklama: "20 uyaranda yüzde skor (%70–100 koklear rekrütman) ve 60 sn ton çürümesi kaydı." },
@@ -50,7 +53,8 @@
       baslik: "TEN (HL) Koklear Ölü Bölge Testi",
       gercekCihaz: "Interacoustics AC40 / Madsen Astera²",
       kategori: "Threshold Equalizing Noise (Moore Kriteri)",
-      img: "/static/img/devices/ten.webp",
+      img: "/static/resimler/ten.png",
+      fallbackSvg: "/static/img/devices/ten.svg",
       portlar: [
         { ad: "TEN(HL) Maskeleme Mikseri", aciklama: "Saf ton + geniş bant eşitlenmiş gürültünün aynı kulağa ipsilateral miksajı." },
         { ad: "Hassas 2 dB Adım Attenuatörü", aciklama: "Ölü bölge sınırında (±2 dB) net eşik ayrımı sağlar." },
@@ -62,7 +66,8 @@
       baslik: "Klinik Timpanometri & Akustik Refleks",
       gercekCihaz: "Interacoustics Titan / GSI TympStar Pro",
       kategori: "Orta Kulak İmitans Analizörü (IEC 60645-5)",
-      img: "/static/img/devices/timpanometri.webp",
+      img: "/static/resimler/timpanometri.png",
+      fallbackSvg: "/static/img/devices/timpanometri.svg",
       portlar: [
         { ad: "Prob Ucu (3 Kanallı Port)", aciklama: "226/1000 Hz prob tonu hoparlörü, ölçüm mikrofonu ve +200 → -400 daPa hava pompası." },
         { ad: "Kontralateral TDH/Insert Jakı", aciklama: "Karşı kulaktan 500–4000 Hz akustik refleks uyaranı gönderimi." },
@@ -75,7 +80,8 @@
       baslik: "ABR / BERA İşitsel Beyin Sapı Yanıtı",
       gercekCihaz: "Interacoustics Eclipse / Natus Navigator Pro",
       kategori: "Uyarılmış İşitsel Potansiyel Sistemi (AEP)",
-      img: "/static/img/devices/abr.webp",
+      img: "/static/resimler/abr.png",
+      fallbackSvg: "/static/img/devices/abr.svg",
       portlar: [
         { ad: "3/4 Elektrot Preamp Kablosu", aciklama: "Verteks/Yüksek alın (+), Test kulağı mastoid/lobül (−), Karşı mastoid/alın (Toprak). Empedans < 5 kΩ." },
         { ad: "ER-3A / Shielded Insert", aciklama: "Elektromanyetik artefaktı (ECochG/CM karışmasını) önlemek için zırhlı tüp dönüştürücü." },
@@ -88,7 +94,8 @@
       baslik: "ASSR Çoklu-Frekans Kararlı Durum Yanıtı",
       gercekCihaz: "Interacoustics Eclipse / Natus Navigator Pro",
       kategori: "Frekansa Özgü Nesnel Eşik Tahmini",
-      img: "/static/img/devices/assr.webp",
+      img: "/static/resimler/assr.png",
+      fallbackSvg: "/static/img/devices/assr.svg",
       portlar: [
         { ad: "Binaural Zırhlı Insert (ER-3A)", aciklama: "500, 1000, 2000, 4000 Hz AM/FM taşıyıcıların aynı anda sağ/sol kulağa sunumu." },
         { ad: "EEG Preamp Girişi (40/80 Hz)", aciklama: "Faz-kilitli FFT spektral analiz için düşük gürültülü diferansiyel yükselteç." },
@@ -100,7 +107,8 @@
       baslik: "cVEMP · oVEMP & ECochG",
       gercekCihaz: "Interacoustics Eclipse / Natus Navigator Pro",
       kategori: "Vestibüler Uyarılmış Miyojenik Potansiyeller",
-      img: "/static/img/devices/vemp.webp",
+      img: "/static/resimler/vemp.png",
+      fallbackSvg: "/static/img/devices/vemp.svg",
       portlar: [
         { ad: "EMG Geri Bildirim & Preamp", aciklama: "SCM kas kasılmasını (50–150 µV) gerçek zamanlı izleyen yüzey elektrot girişi." },
         { ad: "500 Hz Yüksek Şiddet Insert / B81", aciklama: "Sakkül (cVEMP) ve utrikül (oVEMP) uyarımı için 95–100 dB nHL kısa ton patlaması." },
@@ -112,7 +120,8 @@
       baslik: "OAE Otoakustik Emisyon (DPOAE / TEOAE)",
       gercekCihaz: "Otodynamics ILO292 / Madsen AccuScreen",
       kategori: "Dış Tüy Hücresi (OHC) Fonksiyon Analizi",
-      img: "/static/img/devices/oae.webp",
+      img: "/static/resimler/oae.png",
+      fallbackSvg: "/static/img/devices/oae.svg",
       portlar: [
         { ad: "Çift Alıcı/Verici Mini Prob (f₁ + f₂)", aciklama: "DPOAE için f₂/f₁ = 1.22 (L₁/L₂ = 65/55 dB SPL) iki ayrı minyatür alıcı + düşük gürültülü mikrofon." },
         { ad: "Kalibrasyon Test Kavitesi (1 cc)", aciklama: "Seans öncesi prob mikrofon/hoparlör yanıt doğrulama boşluğu." },
@@ -124,7 +133,8 @@
       baslik: "Yenidoğan İşitme Tarama (TEOAE + AABR)",
       gercekCihaz: "Otodynamics ILO292 / Madsen AccuScreen",
       kategori: "UDİTP Protokolü Tarama Konsolu",
-      img: "/static/img/devices/yenidogan-tarama.webp",
+      img: "/static/resimler/yenidogan-tarama.png",
+      fallbackSvg: "/static/img/devices/yenidogan-tarama.svg",
       portlar: [
         { ad: "Yenidoğan Tek Kullanımlık Prob", aciklama: "3.5–4.5 mm yumuşak silikon uçlu TEOAE tarama probu." },
         { ad: "AABR Hidrojelli Kulak Kuplörü", aciklama: "35 dB nHL klik AABR için yapışkan kulak kapçığı ve tek parça elektrot kablosu." },
@@ -136,7 +146,8 @@
       baslik: "REM-FIT Gerçek Kulak Ölçümü",
       gercekCihaz: "Audioscan Verifit2 / Interacoustics Affinity Compact",
       kategori: "Prob Mikrofon İşitme Cihazı Doğrulama",
-      img: "/static/img/devices/rem-fit.webp",
+      img: "/static/resimler/rem-fit.png",
+      fallbackSvg: "/static/img/devices/rem-fit.svg",
       portlar: [
         { ad: "Referans & Prob Silikon Tüp Modülü", aciklama: "Kulak zarına ~3–5 mm kala yerleştirilen ince prob tüpü ve kulak arkası referans mikrofonu." },
         { ad: "Kalibre Serbest Alan Hoparlörü", aciklama: "0°/45° azimutta 50, 65 ve 80 dB SPL ISTS konuşma sinyali sunumu." },
@@ -148,7 +159,8 @@
       baslik: "HIT Test Kutusu (IEC 60118-7)",
       gercekCihaz: "Audioscan Verifit2 / Interacoustics Affinity Compact",
       kategori: "Akustik Ses İzolasyon Test Kutusu & 2cc Coupler",
-      img: "/static/img/devices/hit.webp",
+      img: "/static/resimler/hit.png",
+      fallbackSvg: "/static/img/devices/hit.svg",
       portlar: [
         { ad: "2 cc HA-1 / HA-2 Coupler & IEC 711", aciklama: "BTE, RIC ve ITE işitme cihazı çıkış/kazanç/THD ölçüm yuvası." },
         { ad: "Test Kutusu Referans Mikrofonu", aciklama: "Kapalı odada 50/60/90 dB SPL girdi geri beslemesi ve pil akım probu." },
@@ -160,7 +172,8 @@
       baslik: "711 Coupler & Pasif Mercek Test Kutusu",
       gercekCihaz: "Audioscan Verifit2 / Interacoustics Affinity Compact",
       kategori: "IEC 60318-4 Kulak Simülatörü",
-      img: "/static/img/devices/coupler-box.webp",
+      img: "/static/resimler/coupler-box.png",
+      fallbackSvg: "/static/img/devices/coupler-box.svg",
       portlar: [
         { ad: "IEC 60318-4 (711) Yapay Kulak", aciklama: "Gerçek insan kulak kanalı akustik empedansını taklit eden ölçüm mikrofonu." },
         { ad: "Pasif Akustik Mercek Bağlantı Soketi", aciklama: "Horn 40 ve Helmholtz 41A/41B akustik kazanç karakterizasyonu." },
@@ -172,7 +185,8 @@
       baslik: "Video Otoskop & Timpanik Membran",
       gercekCihaz: "Welch Allyn MacroView / MedRx Video Otoscope",
       kategori: "Dijital Dış Kulak Yolu & Zar Görüntüleme",
-      img: "/static/img/devices/otoskop.webp",
+      img: "/static/resimler/otoskop.png",
+      fallbackSvg: "/static/img/devices/otoskop.svg",
       portlar: [
         { ad: "USB-C / UVC Makro Kamera Probu", aciklama: "LED koaksiyel aydınlatmalı 2.75–4.25 mm spekulum uçlu dijital optik başlık." },
         { ad: "Pnömatik İnflasyon Portu", aciklama: "Zar hareketliliğini değerlendirmek için puar bağlantı girişi." },
@@ -184,7 +198,8 @@
       baslik: "VNG Videonistagmografi Konsolu",
       gercekCihaz: "Interacoustics VisualEyes 525",
       kategori: "Kızılötesi Göz Hareketi & Vestibüler Lab",
-      img: "/static/img/devices/vng.webp",
+      img: "/static/resimler/vng.png",
+      fallbackSvg: "/static/img/devices/vng.svg",
       portlar: [
         { ad: "IR Kızılötesi VNG Gözlüğü", aciklama: "Tam karanlıkta fiksasyon blokajlı, 100–250 Hz çift/tek göz pupil takip kamerası." },
         { ad: "Kalorik Hava/Su İrigatörü & Ekran", aciklama: "Okülomotor (sakkad/pursuit/OPK) stimülasyon ve sıcak/soğuk kalorik uyaran." },
@@ -196,7 +211,8 @@
       baslik: "Vestibüler Değerlendirme & Denge Lab",
       gercekCihaz: "Interacoustics VisualEyes 525",
       kategori: "Baş Savurma (vHIT) & Kalorik / Pozisyonel Test",
-      img: "/static/img/devices/vestibuler.webp",
+      img: "/static/resimler/vestibuler.png",
+      fallbackSvg: "/static/img/devices/vestibuler.svg",
       portlar: [
         { ad: "IMU Jiroskop + IR Kamera Gözlüğü", aciklama: "6 yarım daire kanalı düzleminde baş/göz hızı eşzamanlı örnekleme." },
         { ad: "Kalibrasyon Lazer Nokta Verici", aciklama: "Test öncesi ±15° göz-baş koordinasyon kalibrasyonu." },
@@ -208,7 +224,8 @@
       baslik: "vHIT Video Head Impulse Test",
       gercekCihaz: "Interacoustics VisualEyes 525",
       kategori: "6 Kanal Yüksek Frekans VOR Analizi",
-      img: "/static/img/devices/vhit.webp",
+      img: "/static/resimler/vhit.png",
+      fallbackSvg: "/static/img/devices/vhit.svg",
       portlar: [
         { ad: "Yüksek Hızlı (250 fps) Göz Kamerası", aciklama: "150–300 °/sn pasif baş savurmalarında mikrosakkad yakalama." },
       ],
@@ -219,7 +236,8 @@
       baslik: "Ling-6 Konuşma Sesleri Doğrulama",
       gercekCihaz: "Interacoustics AC40 / Serbest Alan Stüdyosu",
       kategori: "Pediatrik İşitme Cihazı / CI Fonksiyonel Kontrol",
-      img: "/static/img/devices/ling6.webp",
+      img: "/static/resimler/ling6.png",
+      fallbackSvg: "/static/img/devices/ling6.svg",
       portlar: [
         { ad: "Kalibre Hoparlör / Canlı Ses Mikrofonu", aciklama: "/m/, /u/, /a/, /i/, /ş/, /s/ seslerinin 50–65 dB SPL sunumu." },
       ],
@@ -230,7 +248,8 @@
       baslik: "Koklear İmplant Vokoder Simülatörü",
       gercekCihaz: "Sudeloji DSP · CI İşlemci Emülatörü",
       kategori: "Bant Geçişli Zarflı Spektral Çözünürlük",
-      img: "/static/img/devices/vokoder.webp",
+      img: "/static/resimler/vokoder.png",
+      fallbackSvg: "/static/img/devices/vokoder.svg",
       portlar: [
         { ad: "Binaural Monitör Çıkışı", aciklama: "4–16 kanal arası ACE/CIS spektral bant azaltma önizlemesi." },
       ],
@@ -241,7 +260,8 @@
       baslik: "Oda Akustiği & RT60 Çınlama Süresi",
       gercekCihaz: "NTi Audio XL2 / Sınıf I SLM Analizör",
       kategori: "ISO 3382 Çınlama & NC Gürültü Kriteri",
-      img: "/static/img/devices/rt60.webp",
+      img: "/static/resimler/rt60.png",
+      fallbackSvg: "/static/img/devices/rt60.svg",
       portlar: [
         { ad: "Ölçüm Mikrofonu (Omnidirectional)", aciklama: "500–2000 Hz arası 60 dB sönümleme eğrisi ve ortam gürültüsü ölçümü." },
       ],
@@ -252,7 +272,8 @@
       baslik: "Hood Maskeleme Platosu Eğitim Konsolu",
       gercekCihaz: "Interacoustics AC40 / Eğitim Modülü",
       kategori: "Karşı Kulak Maskeleme & Plato Analizi",
-      img: "/static/img/devices/hood.webp",
+      img: "/static/resimler/hood.png",
+      fallbackSvg: "/static/img/devices/hood.svg",
       portlar: [
         { ad: "Test & Maske Çift Attenuatör", aciklama: "10 dB efektif maskeleme artışına karşın eşik stabilitesi (≥ 30 dB plato)." },
       ],
@@ -263,7 +284,8 @@
       baslik: "RGDT Rastgele Boşluk Algılama",
       gercekCihaz: "Interacoustics AC40 / Klinik İşlemleme Modülü",
       kategori: "Zamansal Çözünürlük (0–40 ms)",
-      img: "/static/img/devices/rgdt.webp",
+      img: "/static/resimler/rgdt.png",
+      fallbackSvg: "/static/img/devices/rgdt.svg",
       portlar: [
         { ad: "Binaural Ton Çifti Üreteci", aciklama: "500–4000 Hz arasında 0–40 ms boşluklu çift ton sunumu." },
       ],
@@ -274,7 +296,8 @@
       baslik: "Gürültüde Konuşma (SNR-50) & Kayıp Sim.",
       gercekCihaz: "Interacoustics AC40 / SNR-QuickSIN İstasyonu",
       kategori: "Sinyal-Gürültü Oranı & İşitsel Empati",
-      img: "/static/img/devices/snr.webp",
+      img: "/static/resimler/snr.png",
+      fallbackSvg: "/static/img/devices/snr.svg",
       portlar: [
         { ad: "Çift Kanal Sinyal + Babble Gürültü", aciklama: "AC40 odyogramına göre şekillendirilmiş işitme kaybı + SNR düşümü." },
       ],
@@ -285,7 +308,8 @@
       baslik: "Tinnitus Akustik Eşleştirme & Notch",
       gercekCihaz: "Interacoustics AC40 / Yüksek Frekans Modülü",
       kategori: "Perde/Şiddet Eşleştirme, MML & THI",
-      img: "/static/img/devices/tinnitus.webp",
+      img: "/static/resimler/tinnitus.png",
+      fallbackSvg: "/static/img/devices/tinnitus.svg",
       portlar: [
         { ad: "Yüksek Çözünürlüklü Frekans Üreteci", aciklama: "125–12000 Hz perde eşleştirme ve dar çentik (notch) terapi filtresi." },
       ],
@@ -296,7 +320,8 @@
       baslik: "CAPD Merkezi İşitsel İşlemleme",
       gercekCihaz: "Madsen Astera² / Binaural Dikotik İstasyon",
       kategori: "GIN · Frekans Örüntü · Dikotik Rakam",
-      img: "/static/img/devices/capd.webp",
+      img: "/static/resimler/capd.png",
+      fallbackSvg: "/static/img/devices/capd.svg",
       portlar: [
         { ad: "Bağımsız L/R Dikotik Kanal", aciklama: "Sağ ve sol kulağa eşzamanlı farklı uyaran (Dikotik Rakam / Binaural Entegrasyon)." },
       ],
@@ -307,7 +332,8 @@
       baslik: "Koklear İmplant MAP & NRT Telemetri",
       gercekCihaz: "Cochlear Custom Sound / MED-EL MAESTRO",
       kategori: "22 Kanallı İntrakoklear Empedans & ECAP",
-      img: "/static/img/devices/koklear-implant.webp",
+      img: "/static/resimler/koklear-implant.png",
+      fallbackSvg: "/static/img/devices/koklear-implant.svg",
       portlar: [
         { ad: "RF İletim Bobini & İşlemci Ara Birimi", aciklama: "İmplant alıcı-uyarıcısına çift yönlü telemetri, empedans (kΩ) ve NRT/ECAP okuma." },
       ],
@@ -318,7 +344,7 @@
       baslik: "Geniş Bant Timpanometri (Titan WBT)",
       gercekCihaz: "Interacoustics Titan WBT / Wideband",
       kategori: "226–8000 Hz Absorbans & Rezonans Frekansı (RF)",
-      img: "/static/img/devices/wbt.webp",
+      img: "/static/resimler/wbt.png",
       fallbackSvg: "/static/img/devices/wbt.svg",
       portlar: [
         { ad: "WBT Geniş Bant Prob Başlığı", aciklama: "Tek basınç taramasında (-300..+200 daPa) klik uyaranıyla 226–8000 Hz enerji absorbansı ölçümü." },
@@ -328,21 +354,42 @@
     },
   };
 
+  const SLUG_ALIAS = {
+    speech: "konusma",
+    tymp: "timpanometri",
+    tympanometry: "timpanometri",
+    vestibular: "vestibuler",
+    vocoder: "vokoder",
+    rem_fit: "rem-fit",
+    bera: "abr",
+  };
+
+  function normDeviceCode(raw) {
+    const k = String(raw || "").trim().toLowerCase().replace(/_/g, "-");
+    if (!k) return "";
+    if (DEVICE_REF_MAP[k]) return k;
+    const alt = SLUG_ALIAS[k] || SLUG_ALIAS[k.replace(/-/g, "_")];
+    return alt && DEVICE_REF_MAP[alt] ? alt : "";
+  }
+
   function resolveCurrentDeviceCode() {
+    const bodySlug = normDeviceCode(document.body?.dataset?.cihazSlug || document.body?.dataset?.deviceKey);
+    if (bodySlug) return bodySlug;
     const p = String((global.location && global.location.pathname) || "").toLowerCase();
     const m = p.match(/\/cihaz\/([a-z0-9_-]+)/);
-    if (m && DEVICE_REF_MAP[m[1]]) return m[1];
-    const bodySlug = String(document.body?.dataset?.cihazSlug || document.body?.dataset?.deviceKey || "").toLowerCase().replace(/_/g, "-");
-    if (bodySlug && DEVICE_REF_MAP[bodySlug]) return bodySlug;
+    const pathSlug = normDeviceCode(m && m[1]);
+    if (pathSlug) return pathSlug;
+    const focusedSlug = normDeviceCode(document.body?.dataset?.focusedDevice);
+    if (focusedSlug) return focusedSlug;
     const activeK2 = document.querySelector(".k2-dev-btn.active, [data-k2-dev].active");
     if (activeK2) {
-      const k = String(activeK2.dataset.dev || activeK2.dataset.k2Dev || "").toLowerCase().replace(/_/g, "-");
-      if (DEVICE_REF_MAP[k]) return k;
+      const k = normDeviceCode(activeK2.dataset.dev || activeK2.dataset.k2Dev);
+      if (k) return k;
     }
     try {
       const sp = new URLSearchParams(global.location.search || "");
-      const q = String(sp.get("dev") || sp.get("mod") || "").toLowerCase().replace(/_/g, "-");
-      if (DEVICE_REF_MAP[q]) return q;
+      const q = normDeviceCode(sp.get("dev") || sp.get("mod"));
+      if (q) return q;
     } catch {}
     return "ac40";
   }
@@ -415,20 +462,78 @@
     document.addEventListener("keydown", onEsc);
   }
 
+  function renderDeviceHero(deviceCode) {
+    const kod = normDeviceCode(deviceCode) || resolveCurrentDeviceCode();
+    const ref = DEVICE_REF_MAP[kod] || DEVICE_REF_MAP.ac40;
+    const fb = ref.fallbackSvg || ("/static/img/devices/" + ref.kod + ".svg");
+
+    const buildHeroHtml = () => `
+      <div class="sud-dev-hero" data-cihaz-hero="${esc(ref.kod)}" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:4px auto 10px;padding:6px 8px;width:100%;text-align:center;">
+        <img src="${esc(ref.img)}?v=20261238" alt="${esc(ref.baslik)}" data-fb="${esc(fb)}"
+          onclick="window.SudPhysicalDeviceRef&&window.SudPhysicalDeviceRef.open('${esc(ref.kod)}')"
+          onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src=this.dataset.fb;}"
+          style="display:block;max-height:220px;width:auto;max-width:100%;object-fit:contain;border-radius:12px;cursor:pointer;border:none;box-shadow:0 6px 20px rgba(15,23,42,0.08);" />
+        <div style="font-size:11.5px;color:var(--nx-muted,#64748b);line-height:1.3;">${esc(ref.kategori)} · Stüdyo Referans Görünümü</div>
+      </div>`;
+
+    const k2Host = document.getElementById("sudK2DeviceHeroHost");
+    if (k2Host) {
+      k2Host.innerHTML = buildHeroHtml();
+      return;
+    }
+
+    const viewK2 = document.getElementById("view-k2");
+    if (viewK2) {
+      let host = viewK2.querySelector(".sud-dev-hero-wrap");
+      if (!host) {
+        host = document.createElement("div");
+        host.className = "sud-dev-hero-wrap";
+        viewK2.insertBefore(host, viewK2.firstChild);
+      }
+      host.innerHTML = buildHeroHtml();
+      return;
+    }
+
+    const secHead = document.querySelector(".nx-a5-sec .nx-a5-sec-head");
+    if (secHead && secHead.parentNode && !document.querySelector(".sud-dev-hero")) {
+      const wrap = document.createElement("div");
+      wrap.innerHTML = buildHeroHtml();
+      if (wrap.firstElementChild) {
+        secHead.parentNode.insertBefore(wrap.firstElementChild, secHead.nextSibling);
+      }
+    }
+  }
+
   function decorateDeviceCards() {
-    /* Kullanici istegi uzerine cihaz kartlarina resim enjeksiyonu kaldirildi; yalnizca cihaz ici referans modali aktiftir. */
+    /* Kullanici istegi uzerine cihaz kartlarina resim enjeksiyonu kaldirildi; yalnizca cihaz sayfası ust hero ve modal aktiftir. */
+  }
+
+  function initHeroListeners() {
+    renderDeviceHero();
+    document.addEventListener("click", (ev) => {
+      const btn = ev.target && ev.target.closest ? ev.target.closest(".k2-dev-btn, [data-k2-dev]") : null;
+      if (btn) {
+        const dev = normDeviceCode(btn.dataset.dev || btn.dataset.k2Dev);
+        if (dev) global.setTimeout(() => renderDeviceHero(dev), 20);
+      }
+    });
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => decorateDeviceCards(document));
+    document.addEventListener("DOMContentLoaded", () => {
+      decorateDeviceCards(document);
+      initHeroListeners();
+    });
   } else {
     decorateDeviceCards(document);
+    initHeroListeners();
   }
 
   global.SudPhysicalDeviceRef = {
     MAP: DEVICE_REF_MAP,
     resolveCurrentDeviceCode,
-    getRef: (kod) => DEVICE_REF_MAP[String(kod || "").toLowerCase()] || null,
+    getRef: (kod) => DEVICE_REF_MAP[normDeviceCode(kod) || String(kod || "").toLowerCase()] || null,
+    renderHero: renderDeviceHero,
     decorateDeviceCards,
     open: openModal,
     close: closeModal,
