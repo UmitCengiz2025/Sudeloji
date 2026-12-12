@@ -1056,10 +1056,19 @@
     });
   }
 
+  function aciklamaEkraniIstendiMi() {
+    try {
+      var sp = new URLSearchParams((global.location && global.location.search) || "");
+      if (String(sp.get("ekran") || "").toLowerCase() === "aciklama") return true;
+    } catch (_) {}
+    var h = String((global.location && global.location.hash) || "").toLowerCase();
+    return h === "#aciklama" || h === "#paneaciklama";
+  }
+
   function baslatVakaVeKayit() {
     baglaCihazKayitSeridi();
     cihazVakaSeridiKur();
-    if (cihazSayfasiMi() && !aktifVakaBagliMi()) {
+    if (cihazSayfasiMi() && !aktifVakaBagliMi() && !aciklamaEkraniIstendiMi()) {
       vakaBaglamaModaliAc({ zorunlu: true });
     }
   }

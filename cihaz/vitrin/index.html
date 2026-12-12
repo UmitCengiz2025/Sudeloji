@@ -4,473 +4,222 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
   <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>27 Klinik Cihaz Vitrini (3D Hologram Kartlar) · Sudeloji</title>
+  <title>27 Klinik Cihaz Vitrini · Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v67">
-  <link rel="stylesheet" href="/static/css/nx_glass_select.css?v=20261212v48">
-  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261212v67">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261237">
   <script src="/config.js?v=20261210v32"></script>
   <script src="/static/js/core/sud_static_api_shim.js?v=20261210v32"></script>
   <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
-  <script src="/static/js/nx_glass_select.js?v=20261212v48" defer></script>
-  <script src="/static/js/nx_tactile_cihaz.js?v=20261212v43" defer></script>
   <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261212v66" defer></script>
-  <script src="/static/img/vitrin_ikonlar/liste.js?v=20261211v1"></script>
+  <script src="/static/js/nx_ses_gorsellestirici.js?v=20261237"></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261237" defer></script>
   <style>
-    .nx-vitrin-wrap { padding: 10px 14px 20px; }
-    .nx-vitrin-bar-ctrl {
+    .nx-vit-filter-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
-      padding: 8px 10px;
-      border: 1px solid var(--nx-border);
-      border-radius: 8px;
-      background: var(--nx-surface-alt, rgba(128,128,128,0.04));
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--nx-border);
     }
-    .nx-vitrin-filtre, .nx-vitrin-arac {
+    .nx-vit-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       align-items: center;
     }
-    .nx-vitrin-btn {
+    .nx-vit-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
       padding: 5px 10px;
-      border-radius: 6px;
+      border-radius: 7px;
       border: 1px solid var(--nx-border);
       background: var(--nx-surface);
-      color: var(--nx-text);
+      color: var(--nx-text-2);
       font-size: 12px;
+      font-weight: 500;
       cursor: pointer;
-      transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
     }
-    .nx-vitrin-btn:hover:not(:disabled) { border-color: var(--nx-accent); }
-    .nx-vitrin-btn.is-active {
-      background: var(--nx-accent);
+    .nx-vit-pill:hover {
       border-color: var(--nx-accent);
-      color: #ffffff;
+      color: var(--nx-text);
     }
-    .nx-vitrin-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .nx-vitrin-chk {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 9px;
-      border-radius: 6px;
+    .nx-vit-pill.is-active {
+      background: var(--nx-accent-soft);
+      border-color: var(--nx-accent);
+      color: var(--nx-accent);
+      font-weight: 600;
+    }
+    .nx-vit-search-wrap {
+      flex: 1 1 190px;
+      max-width: 260px;
+      min-width: 150px;
+    }
+    .nx-vit-search-wrap input {
+      width: 100%;
+      height: 32px;
+      padding: 4px 10px;
+      border-radius: 7px;
       border: 1px solid var(--nx-border);
       background: var(--nx-surface);
       color: var(--nx-text);
-      font-size: 12px;
-      cursor: pointer;
-      user-select: none;
+      font-size: 12.5px;
+      outline: none;
     }
-    .nx-vitrin-chk input {
-      accent-color: var(--nx-accent);
-      width: 14px;
-      height: 14px;
+    .nx-vit-search-wrap input:focus {
+      border-color: var(--nx-accent);
+    }
+    .nx-vit-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .nx-vit-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .nx-vit-group[hidden] {
+      display: none !important;
+    }
+    .nx-vit-grp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px 6px;
+      border-bottom: 1px solid var(--nx-border);
+    }
+    .nx-vit-grp-title {
       margin: 0;
-      cursor: pointer;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--nx-text);
     }
-
-    /* Kart Taşıma Bilgi Alanı */
-    .nx-drag-info-box {
-      display: none;
-      margin-bottom: 14px;
-      padding: 12px 14px;
+    .nx-vit-grp-count {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--nx-muted);
+      padding: 2px 8px;
+      border: 1px solid var(--nx-border);
+      border-radius: 999px;
+      background: var(--nx-surface-alt);
+      white-space: nowrap;
+    }
+    .nx-vit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+      width: 100%;
+    }
+    .nx-vit-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
       border: 1px solid var(--nx-border);
       border-radius: 10px;
       background: var(--nx-surface);
-      text-align: center;
+      color: var(--nx-text);
+      text-decoration: none;
+      overflow: hidden;
+      transition: border-color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
     }
-    .nx-drag-info-box.is-open { display: block; }
-    .nx-drag-info-box h2 { font-size: 15px; margin: 0 0 4px; color: var(--nx-text); }
-    .nx-drag-info-box p { font-size: 12px; color: var(--nx-muted); margin: 0 0 10px; }
-    .nx-drag-info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 10px;
-      margin-bottom: 6px;
+    .nx-vit-card:hover {
+      text-decoration: none;
+      border-color: var(--nx-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
     }
-    .nx-info-demo-card {
-      position: relative;
-      height: 68px;
-      border: 1px solid var(--nx-border);
-      border-radius: 8px;
+    .nx-vit-card[hidden] {
+      display: none !important;
+    }
+    .nx-vit-img-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #f4f6f9;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #ffffff;
-      cursor: grab;
-      user-select: none;
       overflow: hidden;
+      border-bottom: 1px solid var(--nx-border);
     }
-    .nx-info-demo-1 { background: linear-gradient(135deg, #2b4c7e, #1a2a44); }
-    .nx-info-demo-2 { background: linear-gradient(135deg, #1b5e5a, #103230); }
-    .nx-info-demo-3 { background: linear-gradient(135deg, #7c5124, #452b11); }
-    .nx-info-demo-4 { background: linear-gradient(135deg, #4b5563, #1f2937); }
-
-    /* 25 Cihaz 3D Hologram Kart Izgarası */
-    .nx-vitrin-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
-      gap: 18px;
+    .nx-vit-img-box img {
+      display: block;
       width: 100%;
-      padding: 6px 2px 18px;
+      height: 100%;
+      object-fit: cover;
     }
-    .vh-card-wrap {
-      perspective: 1000px;
-      transition: opacity 0.25s, transform 0.25s, z-index 0s 0.2s;
-    }
-    .vh-card-wrap:hover {
-      transform: scale(1.035);
-      z-index: 10;
-      transition: opacity 0.25s, transform 0.25s, z-index 0s 0s;
-    }
-    .vh-card-wrap.is-dragging { opacity: 0.28; transform: scale(0.96); }
-    .vh-card-wrap.is-drag-over .vh-card-3d {
-      border-color: rgba(255, 255, 255, 0.85);
-      box-shadow: 0 0 0 2px var(--nx-accent), 0 18px 40px rgba(0, 0, 0, 0.4);
-    }
-    .vh-card-wrap[hidden] { display: none !important; }
-
-    /* Ana Kart (Metalik + Birebir Referans Hologram Değişkenleri) */
-    .vh-card-3d {
-      --h-mouse-x: 50%;
-      --h-mouse-y: 50%;
-      --h-hue-rotate: 0deg;
-      --h-opacity: 1;
-      --h-svg-url: none;
-      --h-svg-size: 100%;
-      --c-svg-url: none;
-      --c-svg-opacity: 0.26;
-      --c-svg-size: 26px;
-      --c-hue-rotate: 0deg;
-      --p-blend-mode: color-dodge;
-      --p-opacity: 1;
-
-      position: relative;
+    .nx-vit-card-body {
+      padding: 9px 11px 10px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      min-height: 258px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      overflow: hidden;
-      transform-style: preserve-3d;
-      transition: transform 0.25s ease-out, box-shadow 0.25s ease-out, filter 0.25s ease-out;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.34),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.36),
-        0 10px 28px rgba(0, 0, 0, 0.26);
-      color: #f8fafc;
-      background: linear-gradient(135deg, #4b5563 0%, #374151 45%, #1f2937 100%);
-    }
-
-    /* Örnek HTML (UC_EA) Sabit Kart Renk Paleti (Yüksek Kontrast — Asla Değişmez) */
-    .vh-card-3d {
-      background-color: #3730a3;
-      background-image: linear-gradient(145deg, var(--vh-c1, #3730a3) 0%, var(--vh-c2, #241e73) 100%);
-    }
-    .vh-card-3d[data-vh-renk="0"] { --vh-c1: #d6dce4; --vh-c2: #b8c2cf; background-color: #c8d0da; color: #111827; border-color: rgba(15, 23, 42, 0.22); }
-    .vh-card-3d[data-vh-renk="1"] { --vh-c1: #3730a3; --vh-c2: #241e73; background-color: #3730a3; color: #ffffff; }
-    .vh-card-3d[data-vh-renk="2"] { --vh-c1: #6b21a8; --vh-c2: #4a1478; background-color: #6b21a8; color: #ffffff; }
-    .vh-card-3d[data-vh-renk="3"] { --vh-c1: #c2410c; --vh-c2: #9a3412; background-color: #c2410c; color: #ffffff; }
-    .vh-card-3d[data-vh-renk="4"] { --vh-c1: #0c6278; --vh-c2: #084454; background-color: #0c6278; color: #ffffff; }
-    .vh-card-3d[data-vh-renk="5"] { --vh-c1: #374151; --vh-c2: #1f2937; background-color: #374151; color: #ffffff; }
-    .vh-card-3d[data-vh-renk="6"] { --vh-c1: #146c35; --vh-c2: #0d4f26; background-color: #146c35; color: #ffffff; }
-    .vh-card-3d[data-vh-renk="7"] { --vh-c1: #334155; --vh-c2: #1e293b; background-color: #334155; color: #ffffff; }
-
-    /* Metalik Nesnel Yüzey Efekti (Sabit Kart Rengi Üzerine Fırçalanmış Metalik Doku) */
-    .nx-vitrin-metal .vh-card-3d {
-      background-image:
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px),
-        linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.02) 48%, rgba(0,0,0,0.20) 100%),
-        linear-gradient(145deg, var(--vh-c1, #3730a3) 0%, var(--vh-c2, #241e73) 100%);
-    }
-    .vh-card-3d[data-vh-renk="0"] .vh-title,
-    .vh-card-3d[data-vh-renk="0"] .vh-desc { color: #111827; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45); }
-    .vh-card-3d[data-vh-renk="0"] .vh-ico-box { background: rgba(15, 23, 42, 0.08); border-color: rgba(15, 23, 42, 0.22); color: #111827; }
-    .vh-card-3d[data-vh-renk="0"] .vh-strip .band-text { color: #111827; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); }
-
-    /* Sade 0xCF Yüzey Seçeneği (Metalik Tiki Kapalıysa Sabit Düz Örnek HTML Rengi Kalır) */
-    body:not(.nx-vitrin-metal) .vh-card-3d {
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
-    }
-
-    .vh-card-wrap:hover .vh-card-3d {
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.45),
-        0 20px 44px rgba(0, 0, 0, 0.42),
-        0 0 14px rgba(120, 140, 170, 0.45);
-    }
-
-    /* 3 Kat Küçük Tekrarsız SVG Doku Döşeme Katmanı (Kart Rengi Sabit Kalır, Desen Değişir) */
-    .vh-card-3d::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image: var(--c-svg-url);
-      background-repeat: repeat;
-      background-size: var(--c-svg-size) var(--c-svg-size);
-      opacity: var(--c-svg-opacity);
-      mix-blend-mode: overlay;
-      filter: brightness(1.3) invert(1);
-      transition: opacity 0.45s ease;
-    }
-    .vh-card-3d[data-vh-renk="0"]::before {
-      filter: brightness(1.1);
-      opacity: 0.2;
-    }
-    .vh-card-3d.is-swapping-pattern::before { opacity: 0.05; }
-
-    /* Referans HTML ile Birebir Hologram Pul (.vh-stamp) */
-    .vh-stamp {
-      position: absolute;
-      top: 32px;
-      right: 10px;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      overflow: hidden;
-      z-index: 5;
-      border: 2px solid rgba(255, 255, 255, 0.55);
-      background: rgba(248, 250, 252, 0.78);
-      opacity: var(--h-opacity);
-      transform: translateZ(46px);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      pointer-events: none;
-    }
-    .vh-stamp::after {
-      content: '';
-      position: absolute;
-      inset: -50%;
-      z-index: 1;
-      pointer-events: none;
-      background: radial-gradient(400px circle at var(--h-mouse-x) var(--h-mouse-y),
-        hsl(290, 100%, 85%) 0%,
-        hsl(240, 100%, 80%) 20%,
-        hsl(180, 100%, 75%) 40%,
-        hsl(120, 100%, 75%) 60%,
-        hsl(60, 100%, 75%) 80%,
-        hsl(0, 100%, 75%) 100%,
-        transparent 120%);
-      filter: hue-rotate(var(--h-hue-rotate));
-      mix-blend-mode: var(--p-blend-mode);
-      opacity: var(--p-opacity);
-    }
-    .vh-stamp::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background: var(--h-svg-url) repeat;
-      background-size: var(--h-svg-size);
-      opacity: 1;
-      mix-blend-mode: overlay;
-    }
-    .vh-stamp span {
-      position: relative;
-      z-index: 10;
-      color: #111827;
-      font-family: ui-monospace, Consolas, monospace;
-      font-size: 9.5px;
-      font-weight: 700;
-      pointer-events: none;
-    }
-
-    /* Referans HTML ile Birebir Hologram Üst (TAŞIR) & Alt (GİZLER) Şeritler */
-    .vh-strip {
-      position: relative;
-      left: 0;
-      width: 100%;
-      height: 25px;
-      overflow: hidden;
-      z-index: 4;
-      opacity: 0.92;
-      transform: translateZ(28px);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      user-select: none;
-    }
-    .vh-strip-top {
-      border-top-left-radius: 12px;
-      border-top-right-radius: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-      cursor: grab;
-    }
-    .vh-strip-top:active { cursor: grabbing; }
-    .vh-strip-bottom {
-      border-bottom-left-radius: 12px;
-      border-bottom-right-radius: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.22);
-      cursor: pointer;
-    }
-    .vh-strip-bottom:hover { opacity: 1; }
-
-    .vh-strip::after {
-      content: '';
-      position: absolute;
-      inset: -200%;
-      z-index: 1;
-      pointer-events: none;
-      background: radial-gradient(400px circle at var(--h-mouse-x) var(--h-mouse-y),
-        hsl(290, 100%, 85%) 0%,
-        hsl(240, 100%, 80%) 20%,
-        hsl(180, 100%, 75%) 40%,
-        hsl(120, 100%, 75%) 60%,
-        hsl(60, 100%, 75%) 80%,
-        hsl(0, 100%, 75%) 100%,
-        transparent 120%);
-      filter: hue-rotate(var(--h-hue-rotate));
-      mix-blend-mode: var(--p-blend-mode);
-      opacity: var(--p-opacity);
-    }
-    .vh-strip::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background: var(--h-svg-url) repeat;
-      background-size: var(--h-svg-size);
-      opacity: 1;
-      mix-blend-mode: overlay;
-    }
-    .vh-strip .band-text {
-      position: relative;
-      z-index: 10;
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 10px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.96);
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
-      padding: 0 10px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Kart Gövdesi (TIKLAYINCA CİHAZI AÇAR) */
-    .vh-body {
-      position: relative;
-      z-index: 3;
+      gap: 4px;
+      min-width: 0;
       flex: 1 1 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 18px 14px 16px;
-      gap: 9px;
-      transform: translateZ(20px);
-      cursor: pointer;
     }
-    .vh-ico-box {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      position: relative;
-      overflow: hidden;
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-      background: radial-gradient(circle at var(--h-mouse-x, 50%) var(--h-mouse-y, 50%),
-        #f5d0fe 0%,
-        #bae6fd 28%,
-        #bbf7d0 56%,
-        #fef08a 80%,
-        #e2e8f0 100%);
-      filter: hue-rotate(var(--h-hue-rotate, 180deg));
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #0f172a;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.8);
-    }
-    .vh-ico-box svg {
-      width: 28px;
-      height: 28px;
-      stroke: #0f172a;
-      stroke-width: 1.5;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .vh-title {
-      font-size: 14.5px;
-      font-weight: 600;
-      line-height: 1.25;
-      color: #ffffff;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
-      margin: 0;
-    }
-    .vh-desc {
-      font-size: 11.5px;
-      line-height: 1.4;
-      color: rgba(241, 245, 249, 0.88);
-      margin: 0;
-      min-height: 32px;
-    }
-
-    /* Gizli Kartlar Alanı */
-    .nx-hidden-cards {
-      display: none;
-      margin-top: 8px;
-      padding: 12px 14px;
-      border: 1px solid var(--nx-border);
-      border-radius: 8px;
-      background: var(--nx-surface);
-    }
-    .nx-hidden-cards.is-open { display: block; }
-    .nx-hidden-cards-head {
+    .nx-vit-card-title {
       font-size: 13px;
       font-weight: 600;
-      margin: 0 0 8px;
+      line-height: 1.32;
       color: var(--nx-text);
+      overflow-wrap: break-word;
+      word-break: normal;
     }
-    .nx-hidden-cards-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    .nx-vit-card-sub {
+      margin-top: auto;
+      font-size: 11.5px;
+      color: var(--nx-accent);
+      font-weight: 500;
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      .vh-card-3d, .vh-card-wrap { transition: none !important; transform: none !important; }
+    .nx-vit-empty {
+      padding: 20px 12px;
+      text-align: center;
+      border: 1px solid var(--nx-border);
+      border-radius: 8px;
+      color: var(--nx-muted);
+      font-size: 13px;
+    }
+    @media (max-width: 480px) {
+      .nx-vit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .nx-vit-card-body {
+        padding: 7px 8px 8px;
+      }
+      .nx-vit-card-title {
+        font-size: 12px;
+      }
+      .nx-vit-card-sub {
+        font-size: 10.5px;
+      }
+      .nx-vit-search-wrap {
+        max-width: 100%;
+      }
     }
   </style>
-  <script src="/static/js/nx_ses_gorsellestirici.js?v=20261212v72"></script>
-  <script src="/static/js/core/sud_physical_device_ref.js?v=20261238" defer></script>
 </head>
-<body class="nx-vitrin-metal" data-cihaz-slug="vitrin">
-  <main class="nx-a5-wrap nx-vitrin-wrap">
+<body>
+  <main class="nx-a5-wrap">
     <header class="nx-a5-bar">
       <div class="nx-a5-bar-sol">
         <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Sudeloji Logo">
         <div class="nx-a5-title-group">
-          <span class="nx-a5-brand">27 Cihaz Hologram Kart Vitrini</span>
-          <span class="nx-a5-subtitle">Üst şerit taşır · alt şerit gizler · kart gövdesi açar · 375 desen arşivi</span>
+          <span class="nx-a5-brand">Sudeloji · Cihaz Vitrini</span>
+          <span class="nx-a5-subtitle">6 klinik grup · 27 cihaz stüdyo görseli ve açıklamalar</span>
         </div>
       </div>
       <nav class="nx-a5-bar-sag" aria-label="Gezinme">
-        <a class="nx-a5-nav-link" href="/index.html">
+        <a class="nx-a5-nav-link" href="/cihaz/index.html">
           <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-          <span>Geri</span>
+          <span>Cihazlar</span>
         </a>
         <a class="nx-a5-nav-link" href="/index.html" data-nx-ana="1">
           <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
@@ -481,627 +230,614 @@
 
     <section class="nx-a5-sec" aria-labelledby="vitrin-h1">
       <div class="nx-a5-sec-head">
-        <div class="nx-dev-head-bar">
-          <div class="nx-dev-head-center">
-            <h1 id="vitrin-h1">Sudeloji · 27 Klinik Odyoloji Cihaz Vitrini</h1>
-          </div>
+        <h1 id="vitrin-h1">27 Klinik Cihaz Vitrini</h1>
+        <span class="nx-a5-badge" id="vitGorunenSayac">27 Cihaz</span>
+      </div>
+
+      <div class="nx-vit-filter-bar" role="region" aria-label="Grup filtresi ve cihaz arama">
+        <div class="nx-vit-pills" id="vitGrupButonlar" role="group" aria-label="Cihaz Grupları">
+          <button type="button" class="nx-vit-pill is-active" data-grup="tumu" aria-pressed="true">Tümü (27)</button>
+          
+          <button type="button" class="nx-vit-pill" data-grup="saf-ses" aria-pressed="false">Saf Ses &amp; Konuşma (6)</button>
+          
+          <button type="button" class="nx-vit-pill" data-grup="orta-kulak" aria-pressed="false">Orta Kulak &amp; İmitans (3)</button>
+          
+          <button type="button" class="nx-vit-pill" data-grup="elektrofizyoloji" aria-pressed="false">Elektrofizyoloji (4)</button>
+          
+          <button type="button" class="nx-vit-pill" data-grup="vestibuler" aria-pressed="false">Vestibüler &amp; Denge (4)</button>
+          
+          <button type="button" class="nx-vit-pill" data-grup="isitme-cihazi" aria-pressed="false">İşitme Cihazı &amp; CI (6)</button>
+          
+          <button type="button" class="nx-vit-pill" data-grup="merkezi-akustik" aria-pressed="false">Merkezi &amp; Akustik (4)</button>
+          
+        </div>
+        <div class="nx-vit-search-wrap">
+          <input type="search" id="vitSearchInp" placeholder="Cihaz veya grup ara..." aria-label="Cihaz veya grup ara">
         </div>
       </div>
 
-      <!-- PANE 1: VİTRİN -->
-      <div id="paneVitrin" class="nx-dev-pane is-active">
-        <div class="nx-vitrin-bar-ctrl">
-          <div class="nx-vitrin-filtre" id="vitrinFiltreBar" role="group" aria-label="Klinik Grup Filtresi">
-            <button type="button" class="nx-vitrin-btn is-active" data-grup-filtre="ALL" aria-pressed="true">Tümü (27)</button>
-            <button type="button" class="nx-vitrin-btn" data-grup-filtre="saf-ses-konusma" aria-pressed="false">Saf Ses (6)</button>
-            <button type="button" class="nx-vitrin-btn" data-grup-filtre="orta-kulak-imitans" aria-pressed="false">Orta Kulak (3)</button>
-            <button type="button" class="nx-vitrin-btn" data-grup-filtre="elektrofizyoloji" aria-pressed="false">Elektrofizyoloji (4)</button>
-            <button type="button" class="nx-vitrin-btn" data-grup-filtre="vestibuler-denge" aria-pressed="false">Vestibüler (5)</button>
-            <button type="button" class="nx-vitrin-btn" data-grup-filtre="isitme-cihazi-tinnitus" aria-pressed="false">Cihaz &amp; İmplant (5)</button>
-            <button type="button" class="nx-vitrin-btn" data-grup-filtre="merkezi-akustik" aria-pressed="false">Merkezi (4)</button>
+      <div class="nx-vit-groups" id="vitGruplarHost">
+        
+        <section class="nx-vit-group" data-grup="saf-ses" aria-labelledby="grp-h-saf-ses">
+          <div class="nx-vit-grp-head">
+            <h2 class="nx-vit-grp-title" id="grp-h-saf-ses">1. Saf Ses ve Konuşma Testleri</h2>
+            <span class="nx-vit-grp-count">6 Cihaz</span>
           </div>
-          <div class="nx-vitrin-arac">
-            <label class="nx-vitrin-chk" title="İşaretliyse tüm kartlar fareyle birlikte açı yapar; kapalıysa yalnızca üzerine gelinen kart açı yapar">
-              <input type="checkbox" id="chkTumKartAci" checked>
-              <span>Tüm Kartlar Açı Yapsın</span>
-            </label>
-            <label class="nx-vitrin-chk" title="Metalik fırçalanmış nesnel kart yüzeyi">
-              <input type="checkbox" id="chkMetalikYuzey" checked>
-              <span>Metalik Yüzey</span>
-            </label>
-            <button type="button" class="nx-vitrin-btn" id="btnDesenDegistir">Desen Değiştir</button>
-            <button type="button" class="nx-vitrin-btn" id="btnKartTasiBilgi" aria-expanded="false">Kart Taşıma</button>
-            <button type="button" class="nx-vitrin-btn" id="btnSirayiSifirla">Sırayı Sıfırla</button>
-            <button type="button" class="nx-vitrin-btn" id="btnTumunuGoster" disabled>Gizli Yok</button>
+          <div class="nx-vit-grid">
+            
+            <a class="nx-vit-card"
+               href="/cihaz/ac40/index.html?ekran=aciklama"
+               data-slug="ac40"
+               data-ad="ac40 saf ses odyometresi 1. saf ses ve konuşma testleri"
+               data-grup="saf-ses">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/ac40.png?v=20261238"
+                     alt="AC40 Saf Ses Odyometresi"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/ac40.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">AC40 Saf Ses Odyometresi</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+            <a class="nx-vit-card"
+               href="/cihaz/konusma/index.html?ekran=aciklama"
+               data-slug="konusma"
+               data-ad="konuşma odyometrisi 1. saf ses ve konuşma testleri"
+               data-grup="saf-ses">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/konusma.png?v=20261238"
+                     alt="Konuşma Odyometrisi"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/konusma.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">Konuşma Odyometrisi</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+            <a class="nx-vit-card"
+               href="/cihaz/sisi/index.html?ekran=aciklama"
+               data-slug="sisi"
+               data-ad="sisi kısa artış duyarlılık i̇ndeksi 1. saf ses ve konuşma testleri"
+               data-grup="saf-ses">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/sisi.png?v=20261238"
+                     alt="SISI Kısa Artış Duyarlılık İndeksi"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/sisi.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">SISI Kısa Artış Duyarlılık İndeksi</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+            <a class="nx-vit-card"
+               href="/cihaz/ten/index.html?ekran=aciklama"
+               data-slug="ten"
+               data-ad="ten (hl) koklear ölü bölge testi 1. saf ses ve konuşma testleri"
+               data-grup="saf-ses">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/ten.png?v=20261238"
+                     alt="TEN (HL) Koklear Ölü Bölge Testi"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/ten.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">TEN (HL) Koklear Ölü Bölge Testi</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+            <a class="nx-vit-card"
+               href="/cihaz/snr/index.html?ekran=aciklama"
+               data-slug="snr"
+               data-ad="snr-50 gürültüde konuşma 1. saf ses ve konuşma testleri"
+               data-grup="saf-ses">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/snr.png?v=20261238"
+                     alt="SNR-50 Gürültüde Konuşma"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/snr.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">SNR-50 Gürültüde Konuşma</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+            <a class="nx-vit-card"
+               href="/cihaz/ling6/index.html?ekran=aciklama"
+               data-slug="ling6"
+               data-ad="ling-6 konuşma sesleri testi 1. saf ses ve konuşma testleri"
+               data-grup="saf-ses">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/ling6.png?v=20261238"
+                     alt="Ling-6 Konuşma Sesleri Testi"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/ling6.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">Ling-6 Konuşma Sesleri Testi</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
           </div>
-        </div>
-
-        <!-- Kartları Taşıma Bilgi Alanı -->
-        <div id="dragInfoSection" class="nx-drag-info-box" aria-live="polite">
-          <h2>Kart Kullanımı: Üst Bar Taşır · Alt Bar Gizler · Gövde Açar</h2>
-          <p>Üst hologram şeridinden tutup sürükleyerek sırayı değiştirin; alt hologram şeridine tıklayarak kartı gizleyin; kartın ortasına tıklayarak ilgili cihazı doğrudan açın.</p>
-          <div class="nx-drag-info-grid" id="dragInfoDemoGrid">
-            <div class="nx-info-demo-card nx-info-demo-1" draggable="true" data-demo="1">Üst Bar: Taşı</div>
-            <div class="nx-info-demo-card nx-info-demo-2" draggable="true" data-demo="2">Gövde: Aç</div>
-            <div class="nx-info-demo-card nx-info-demo-3" draggable="true" data-demo="3">Alt Bar: Gizle</div>
-            <div class="nx-info-demo-card nx-info-demo-4" draggable="true" data-demo="4">375 SVG Desen</div>
+        </section>
+        
+        <section class="nx-vit-group" data-grup="orta-kulak" aria-labelledby="grp-h-orta-kulak">
+          <div class="nx-vit-grp-head">
+            <h2 class="nx-vit-grp-title" id="grp-h-orta-kulak">2. Orta Kulak, İmitans ve Otoskopi</h2>
+            <span class="nx-vit-grp-count">3 Cihaz</span>
           </div>
-        </div>
-
-        <div id="vitrinCardsGrid" class="nx-vitrin-grid" aria-label="27 Klinik Odyoloji Cihaz Kartları"></div>
-
-        <div id="hiddenCardsSection" class="nx-hidden-cards">
-          <div class="nx-hidden-cards-head">Gizli Cihaz Kartları (Geri Getirmek İçin Tıklayın)</div>
-          <div id="hiddenCardList" class="nx-hidden-cards-list"></div>
-        </div>
+          <div class="nx-vit-grid">
+            
+            <a class="nx-vit-card"
+               href="/cihaz/timpanometri/index.html?ekran=aciklama"
+               data-slug="timpanometri"
+               data-ad="klinik timpanometri &amp; refleks 2. orta kulak, i̇mitans ve otoskopi"
+               data-grup="orta-kulak">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/timpanometri.png?v=20261238"
+                     alt="Klinik Timpanometri &amp; Refleks"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/timpanometri.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">Klinik Timpanometri &amp; Refleks</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+            <a class="nx-vit-card"
+               href="/cihaz/wbt/index.html?ekran=aciklama"
+               data-slug="wbt"
+               data-ad="geniş bant timpanometri (titan wbt) 2. orta kulak, i̇mitans ve otoskopi"
+               data-grup="orta-kulak">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/wbt.png?v=20261238"
+                     alt="Geniş Bant Timpanometri (Titan WBT)"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/wbt.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">Geniş Bant Timpanometri (Titan WBT)</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+            <a class="nx-vit-card"
+               href="/cihaz/otoskop/index.html?ekran=aciklama"
+               data-slug="otoskop"
+               data-ad="dijital video otoskopi 2. orta kulak, i̇mitans ve otoskopi"
+               data-grup="orta-kulak">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/otoskop.png?v=20261238"
+                     alt="Dijital Video Otoskopi"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/otoskop.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">Dijital Video Otoskopi</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+          </div>
+        </section>
+        
+        <section class="nx-vit-group" data-grup="elektrofizyoloji" aria-labelledby="grp-h-elektrofizyoloji">
+          <div class="nx-vit-grp-head">
+            <h2 class="nx-vit-grp-title" id="grp-h-elektrofizyoloji">3. Elektrofizyoloji ve Yenidoğan Tarama</h2>
+            <span class="nx-vit-grp-count">4 Cihaz</span>
+          </div>
+          <div class="nx-vit-grid">
+            
+            <a class="nx-vit-card"
+               href="/cihaz/abr/index.html?ekran=aciklama"
+               data-slug="abr"
+               data-ad="abr / bera i̇şitsel beyinsapı 3. elektrofizyoloji ve yenidoğan tarama"
+               data-grup="elektrofizyoloji">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/abr.png?v=20261238"
+                     alt="ABR / BERA İşitsel Beyinsapı"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/abr.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">ABR / BERA İşitsel Beyinsapı</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+            <a class="nx-vit-card"
+               href="/cihaz/oae/index.html?ekran=aciklama"
+               data-slug="oae"
+               data-ad="oae otoakustik emisyon 3. elektrofizyoloji ve yenidoğan tarama"
+               data-grup="elektrofizyoloji">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/oae.png?v=20261238"
+                     alt="OAE Otoakustik Emisyon"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/oae.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">OAE Otoakustik Emisyon</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+            <a class="nx-vit-card"
+               href="/cihaz/assr/index.html?ekran=aciklama"
+               data-slug="assr"
+               data-ad="assr çoklu-frekans kararlı durum 3. elektrofizyoloji ve yenidoğan tarama"
+               data-grup="elektrofizyoloji">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/assr.png?v=20261238"
+                     alt="ASSR Çoklu-Frekans Kararlı Durum"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/assr.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">ASSR Çoklu-Frekans Kararlı Durum</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+            <a class="nx-vit-card"
+               href="/cihaz/yenidogan-tarama/index.html?ekran=aciklama"
+               data-slug="yenidogan-tarama"
+               data-ad="yenidoğan i̇şitme taraması (udi̇tp) 3. elektrofizyoloji ve yenidoğan tarama"
+               data-grup="elektrofizyoloji">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/yenidogan-tarama.png?v=20261238"
+                     alt="Yenidoğan İşitme Taraması (UDİTP)"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/yenidogan-tarama.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">Yenidoğan İşitme Taraması (UDİTP)</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+          </div>
+        </section>
+        
+        <section class="nx-vit-group" data-grup="vestibuler" aria-labelledby="grp-h-vestibuler">
+          <div class="nx-vit-grp-head">
+            <h2 class="nx-vit-grp-title" id="grp-h-vestibuler">4. Vestibüler ve Denge Testleri</h2>
+            <span class="nx-vit-grp-count">4 Cihaz</span>
+          </div>
+          <div class="nx-vit-grid">
+            
+            <a class="nx-vit-card"
+               href="/cihaz/vhit/index.html?ekran=aciklama"
+               data-slug="vhit"
+               data-ad="vhit video head impulse test 4. vestibüler ve denge testleri"
+               data-grup="vestibuler">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/vhit.png?v=20261238"
+                     alt="vHIT Video Head Impulse Test"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/vhit.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">vHIT Video Head Impulse Test</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+            <a class="nx-vit-card"
+               href="/cihaz/vng/index.html?ekran=aciklama"
+               data-slug="vng"
+               data-ad="vng videonistagmografi 4. vestibüler ve denge testleri"
+               data-grup="vestibuler">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/vng.png?v=20261238"
+                     alt="VNG Videonistagmografi"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/vng.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">VNG Videonistagmografi</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+            <a class="nx-vit-card"
+               href="/cihaz/vemp/index.html?ekran=aciklama"
+               data-slug="vemp"
+               data-ad="cvemp / ovemp vestibüler miyojenik 4. vestibüler ve denge testleri"
+               data-grup="vestibuler">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/vemp.png?v=20261238"
+                     alt="cVEMP / oVEMP Vestibüler Miyojenik"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/vemp.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">cVEMP / oVEMP Vestibüler Miyojenik</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+            <a class="nx-vit-card"
+               href="/cihaz/vestibuler/index.html?ekran=aciklama"
+               data-slug="vestibuler"
+               data-ad="vestibüler denge &amp; kalorik lab 4. vestibüler ve denge testleri"
+               data-grup="vestibuler">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/vestibuler.png?v=20261238"
+                     alt="Vestibüler Denge &amp; Kalorik Lab"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/vestibuler.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">Vestibüler Denge &amp; Kalorik Lab</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+          </div>
+        </section>
+        
+        <section class="nx-vit-group" data-grup="isitme-cihazi" aria-labelledby="grp-h-isitme-cihazi">
+          <div class="nx-vit-grp-head">
+            <h2 class="nx-vit-grp-title" id="grp-h-isitme-cihazi">5. İşitme Cihazı, İmplant ve Tinnitus</h2>
+            <span class="nx-vit-grp-count">6 Cihaz</span>
+          </div>
+          <div class="nx-vit-grid">
+            
+            <a class="nx-vit-card"
+               href="/cihaz/rem-fit/index.html?ekran=aciklama"
+               data-slug="rem-fit"
+               data-ad="rem-fit gerçek kulak ölçümü 5. i̇şitme cihazı, i̇mplant ve tinnitus"
+               data-grup="isitme-cihazi">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/rem-fit.png?v=20261238"
+                     alt="REM-FIT Gerçek Kulak Ölçümü"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/rem-fit.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">REM-FIT Gerçek Kulak Ölçümü</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+            <a class="nx-vit-card"
+               href="/cihaz/hit/index.html?ekran=aciklama"
+               data-slug="hit"
+               data-ad="hit akustik test kutusu (iec 60118) 5. i̇şitme cihazı, i̇mplant ve tinnitus"
+               data-grup="isitme-cihazi">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/hit.png?v=20261238"
+                     alt="HIT Akustik Test Kutusu (IEC 60118)"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/hit.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">HIT Akustik Test Kutusu (IEC 60118)</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+            <a class="nx-vit-card"
+               href="/cihaz/coupler-box/index.html?ekran=aciklama"
+               data-slug="coupler-box"
+               data-ad="2cc / 711 coupler kalibrasyon kutusu 5. i̇şitme cihazı, i̇mplant ve tinnitus"
+               data-grup="isitme-cihazi">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/coupler-box.png?v=20261238"
+                     alt="2cc / 711 Coupler Kalibrasyon Kutusu"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/coupler-box.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">2cc / 711 Coupler Kalibrasyon Kutusu</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+            <a class="nx-vit-card"
+               href="/cihaz/koklear-implant/index.html?ekran=aciklama"
+               data-slug="koklear-implant"
+               data-ad="koklear i̇mplant map &amp; nrt 5. i̇şitme cihazı, i̇mplant ve tinnitus"
+               data-grup="isitme-cihazi">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/koklear-implant.png?v=20261238"
+                     alt="Koklear İmplant MAP &amp; NRT"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/koklear-implant.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">Koklear İmplant MAP &amp; NRT</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+            <a class="nx-vit-card"
+               href="/cihaz/vokoder/index.html?ekran=aciklama"
+               data-slug="vokoder"
+               data-ad="koklear i̇mplant vokoder simülatörü 5. i̇şitme cihazı, i̇mplant ve tinnitus"
+               data-grup="isitme-cihazi">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/vokoder.png?v=20261238"
+                     alt="Koklear İmplant Vokoder Simülatörü"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/vokoder.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">Koklear İmplant Vokoder Simülatörü</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+            <a class="nx-vit-card"
+               href="/cihaz/tinnitus/index.html?ekran=aciklama"
+               data-slug="tinnitus"
+               data-ad="tinnitus eşleştirme &amp; notch terapi 5. i̇şitme cihazı, i̇mplant ve tinnitus"
+               data-grup="isitme-cihazi">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/tinnitus.png?v=20261238"
+                     alt="Tinnitus Eşleştirme &amp; Notch Terapi"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/tinnitus.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">Tinnitus Eşleştirme &amp; Notch Terapi</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+          </div>
+        </section>
+        
+        <section class="nx-vit-group" data-grup="merkezi-akustik" aria-labelledby="grp-h-merkezi-akustik">
+          <div class="nx-vit-grp-head">
+            <h2 class="nx-vit-grp-title" id="grp-h-merkezi-akustik">6. Merkezi İşlemleme, Maskeleme ve Oda Akustiği</h2>
+            <span class="nx-vit-grp-count">4 Cihaz</span>
+          </div>
+          <div class="nx-vit-grid">
+            
+            <a class="nx-vit-card"
+               href="/cihaz/hood/index.html?ekran=aciklama"
+               data-slug="hood"
+               data-ad="hood maskeleme platosu 6. merkezi i̇şlemleme, maskeleme ve oda akustiği"
+               data-grup="merkezi-akustik">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/hood.png?v=20261238"
+                     alt="Hood Maskeleme Platosu"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/hood.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">Hood Maskeleme Platosu</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+            <a class="nx-vit-card"
+               href="/cihaz/rgdt/index.html?ekran=aciklama"
+               data-slug="rgdt"
+               data-ad="rgdt zamansal boşluk algı testi 6. merkezi i̇şlemleme, maskeleme ve oda akustiği"
+               data-grup="merkezi-akustik">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/rgdt.png?v=20261238"
+                     alt="RGDT Zamansal Boşluk Algı Testi"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/rgdt.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">RGDT Zamansal Boşluk Algı Testi</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+            <a class="nx-vit-card"
+               href="/cihaz/capd/index.html?ekran=aciklama"
+               data-slug="capd"
+               data-ad="capd merkezi i̇şitsel i̇şlemleme 6. merkezi i̇şlemleme, maskeleme ve oda akustiği"
+               data-grup="merkezi-akustik">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/capd.png?v=20261238"
+                     alt="CAPD Merkezi İşitsel İşlemleme"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/capd.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">CAPD Merkezi İşitsel İşlemleme</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+            <a class="nx-vit-card"
+               href="/cihaz/rt60/index.html?ekran=aciklama"
+               data-slug="rt60"
+               data-ad="rt60 oda akustiği &amp; çınlama süresi 6. merkezi i̇şlemleme, maskeleme ve oda akustiği"
+               data-grup="merkezi-akustik">
+              <div class="nx-vit-img-box">
+                <img src="/static/resimler/rt60.png?v=20261238"
+                     alt="RT60 Oda Akustiği &amp; Çınlama Süresi"
+                     loading="lazy"
+                     onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/rt60.svg';}">
+              </div>
+              <div class="nx-vit-card-body">
+                <div class="nx-vit-card-title">RT60 Oda Akustiği &amp; Çınlama Süresi</div>
+                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
+              </div>
+            </a>
+            
+          </div>
+        </section>
+        
       </div>
 
-      <!-- PANE 2: AÇIKLAMA -->
-      <div id="paneAciklama" class="nx-dev-pane">
-        <div class="nx-lcd">
-          <div class="nx-lcd-ust">
-            <span class="nx-lcd-kanal">27 Cihaz Hologram Kart Vitrini · Kullanım Rehberi</span>
-            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg></span>
-            <span class="nx-lcd-deger">27 Modül</span>
-          </div>
-        </div>
-        <div class="nx-aciklama-kutu">
-          <div class="nx-aciklama-bolum">
-            <h2 data-i18n="Vitrin Tanımı">Vitrin Tanımı</h2>
-            <p>27 klinik odyoloji cihazını metalik nesnel yüzey, fare takipli prizmatik hologram şerit/pul ve 375 parçalık SVG ikon döşeme arşiviyle sunan etkileşimli cihaz vitrinidir.</p>
-          </div>
-          <div class="nx-aciklama-bolum">
-            <h2 data-i18n="Ne Amaçlandığı">Ne Amaçlandığı</h2>
-            <p>Klinisyenin gereksiz buton kalabalığı olmadan üst şeritten sürükle-bırak sıralama yapmasını, alt şeritten kart gizlemesini ve doğrudan kart gövdesine dokunarak cihazı başlatmasını sağlar.</p>
-          </div>
-          <div class="nx-aciklama-bolum">
-            <h2 data-i18n="Nasıl Kullanılır">Nasıl Kullanılır</h2>
-            <ol class="nx-aciklama-adim">
-              <li><strong>Üst Hologram Barı:</strong> Tutup sürükleyerek kartların vitrin sırasını kalıcı olarak değiştirin.</li>
-              <li><strong>Kart Gövdesi:</strong> Tıkladığınızda ilgili cihazın konsol sayfası doğrudan açılır.</li>
-              <li><strong>Alt Hologram Barı:</strong> Tıkladığınızda ilgili kartı geçici olarak gizleyip alt listeye alır.</li>
-              <li><strong>Desen &amp; Açı:</strong> 375 SVG arşivinden her 15 saniyede bir 25 tekrarsız desen döşenir; üst tik ile tüm kartların mı yoksa yalnızca üzerine gelinen kartın mı açı yapacağını seçebilirsiniz.</li>
-            </ol>
-          </div>
-        </div>
-        <div class="nx-dev-act-grid" style="margin-bottom:0;">
-          <button type="button" class="nx-dev-act-btn is-primary" id="btnAciklamaVitrinDon" data-tick="1">
-            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10"/></svg></span>
-            <span>Vitrine Dön</span>
-          </button>
-        </div>
-      </div>
+      <div class="nx-vit-empty" id="vitBosSonuc" hidden>Arama kriterine uyan cihaz bulunamadı.</div>
 
       <div class="nx-a5-footer">
-        <span>Sudeloji · 27 Cihaz Hologram Kart Vitrini · 375 SVG Arşivi</span>
-        <a href="/cihaz/index.html">4 Klinik Üst Grup</a>
+        <span>Sudeloji · Görsele tıklayarak ilgili cihazın klinik açıklama ekranını açabilirsiniz</span>
+        <a href="/cihaz/index.html">Klinik Konsol Grupları</a>
       </div>
     </section>
   </main>
 
   <script>
-    var ORDER_KEY = "sud_vitrin_order_v1";
-    var HIDDEN_KEY = "sud_vitrin_hidden_v1";
-    var TUM_ACI_KEY = "sud_vitrin_tum_aci_v1";
-    var METALIK_KEY = "sud_vitrin_metalik_v1";
-    var aktifEkran = "kontrol";
+    (function () {
+      var aktifGrup = "tumu";
+      var araInp = document.getElementById("vitSearchInp");
+      var grupHost = document.getElementById("vitGrupButonlar");
+      var sayacEl = document.getElementById("vitGorunenSayac");
+      var bosEl = document.getElementById("vitBosSonuc");
+      var gruplar = Array.prototype.slice.call(document.querySelectorAll(".nx-vit-group"));
 
-    window.switchPane = function (ad) {
-      aktifEkran = (ad === "aciklama") ? "aciklama" : "kontrol";
-      var pv = document.getElementById("paneVitrin");
-      var pa = document.getElementById("paneAciklama");
-      if (pv) pv.classList.toggle("is-active", aktifEkran !== "aciklama");
-      if (pa) pa.classList.toggle("is-active", aktifEkran === "aciklama");
-      window.scrollTo(0, 0);
-    };
-
-    var CIHAZLAR_25 = [
-      { idx: 1, slug: "ac40", kod: "AC40", ad: "AC40 Saf Ses Odyometresi", grup: "saf-ses-konusma", grupAd: "Saf Ses & Konuşma", aciklama: "11 frekans, AC/BC, ABG ≥ 15 dB maskeleme uyarısı ve canlı odyogram.", svg: "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"3\"/><rect x=\"6\" y=\"9\" width=\"12\" height=\"7\" rx=\"1\"/><circle cx=\"10\" cy=\"21\" r=\"2.2\"/><path d=\"M7 14l2.5-2.5 2 1.5 3-3\"/>" },
-      { idx: 2, slug: "konusma", kod: "KON", ad: "Konuşma Odyometrisi", grup: "saf-ses-konusma", grupAd: "Saf Ses & Konuşma", aciklama: "SRT alıcı eşiği, WRS ayırt etme yüzdesi ve P-I performans eğrisi.", svg: "<rect x=\"12\" y=\"4\" width=\"8\" height=\"13\" rx=\"4\"/><path d=\"M8 14a8 8 0 0 0 16 0\"/><path d=\"M16 22v5M11 27h10\"/>" },
-      { idx: 3, slug: "sisi", kod: "SISI", ad: "SISI Duyarlılık İndeksi", grup: "saf-ses-konusma", grupAd: "Saf Ses & Konuşma", aciklama: "1 dB artışlı koklear recruitment analizi ve adım sayacı.", svg: "<rect x=\"4\" y=\"6\" width=\"24\" height=\"20\" rx=\"2.5\"/><path d=\"M7 21h4v-3h4v-3h4v-3h5\"/><circle cx=\"24\" cy=\"12\" r=\"1.5\"/>" },
-      { idx: 4, slug: "ten", kod: "TEN", ad: "TEN Ölü Bölge Taraması", grup: "saf-ses-konusma", grupAd: "Saf Ses & Konuşma", aciklama: "Eşit gürültü maskelemesi ile koklear ölü bölge kontrolü.", svg: "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><path d=\"M6 21c3-7 5-7 7-7 1.5 0 2.5 5 4 5s2.5-7 5-7 3 9 4 9\"/>" },
-      { idx: 5, slug: "snr", kod: "SNR", ad: "SNR Gürültüde Konuşma", grup: "saf-ses-konusma", grupAd: "Saf Ses & Konuşma", aciklama: "SNR-50 sinyal-gürültü eşik kaybı ve performans eğrisi.", svg: "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><path d=\"M6 19l2-3 2 5 2-6 2 4 2-8 2 9 2-4 2 2\"/>" },
-      { idx: 6, slug: "ling6", kod: "LNG6", ad: "Ling-6 Konuşma Sesleri", grup: "saf-ses-konusma", grupAd: "Saf Ses & Konuşma", aciklama: "250–6000 Hz arası altı temel konuşma sesi spektrum kontrolü.", svg: "<rect x=\"4\" y=\"5\" width=\"24\" height=\"22\" rx=\"2.5\"/><path d=\"M8 22v-6M11.2 22v-9M14.4 22v-12M17.6 22v-8M20.8 22v-11M24 22v-5\"/>" },
-
-      { idx: 7, slug: "timpanometri", kod: "TYMP", ad: "Timpanometri (İmmitans)", grup: "orta-kulak-imitans", grupAd: "Orta Kulak & İmitans", aciklama: "226 Hz Yetişkin / 1000 Hz Yenidoğan prob tonu ve Jerger Tip A–C.", svg: "<path d=\"M4 15h6l4-3v6l-4-3\"/><rect x=\"14\" y=\"6\" width=\"14\" height=\"20\" rx=\"2.5\"/><path d=\"M16 21c2.5 0 3.5-9 5-9s2.5 9 5 9\"/>" },
-      { idx: 8, slug: "otoskop", kod: "OTO", ad: "Video Otoskop & Membran", grup: "orta-kulak-imitans", grupAd: "Orta Kulak & İmitans", aciklama: "Buşon %0–100, kanal açıklığı, ışık üçgeni ve 4 kadran membran şeması.", svg: "<path d=\"M4 13l9 3v5l-9 3z\"/><circle cx=\"21\" cy=\"16\" r=\"7\"/><path d=\"M21 16l3.5 3.5\"/><circle cx=\"21\" cy=\"16\" r=\"1.5\"/>" },
-
-      { idx: 9, slug: "abr", kod: "ABR", ad: "ABR / BERA İşitsel Beyinsapı", grup: "elektrofizyoloji", grupAd: "Elektrofizyoloji", aciklama: "I-III-V dalga latansları, interpeak analizi ve nHL uyaran.", svg: "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><path d=\"M5 19l2.5-4 2 3 2.5-7 2.5 6 3-9 2.5 8 2-3 2.5 4h2.5\"/>" },
-      { idx: 10, slug: "oae", kod: "OAE", ad: "OAE (TEOAE / DPOAE)", grup: "elektrofizyoloji", grupAd: "Elektrofizyoloji", aciklama: "1k–6k Hz frekans bazlı SNR ≥ 6 dB PASS/REFER ve DP-Gram.", svg: "<path d=\"M15 16a3 3 0 1 1 3-3c0 3-4 5-7 3a7 7 0 0 1 9-10c4.5 1.5 6.5 6.5 5 11-1.2 3.8-4.5 6.5-8.5 7\"/><path d=\"M5 24c2-2 4-2 6 0\"/>" },
-      { idx: 11, slug: "assr", kod: "ASSR", ad: "ASSR Kararlı Durum Yanıtı", grup: "elektrofizyoloji", grupAd: "Elektrofizyoloji", aciklama: "Çoklu frekans modülasyonlu (80/40 Hz) tahmini odyogram.", svg: "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><path d=\"M6 16c1.5-5 3-5 4.5 0s3 5 4.5 0 3-5 4.5 0 3 5 4.5 0\"/>" },
-      { idx: 12, slug: "yenidogan-tarama", kod: "UDTP", ad: "Yenidoğan İşitme Tarama", grup: "elektrofizyoloji", grupAd: "Elektrofizyoloji", aciklama: "UDİTP TEOAE + AABR 35 dB nHL Sağ/Sol PASS/REFER tarama.", svg: "<rect x=\"4\" y=\"6\" width=\"24\" height=\"20\" rx=\"3\"/><path d=\"M8 14h5l2-4 2 8 2-4h5\"/><path d=\"M9 21h5M18 21h5\"/>" },
-
-      { idx: 13, slug: "vemp", kod: "VEMP", ad: "cVEMP / oVEMP Miyojenik", grup: "vestibuler-denge", grupAd: "Vestibüler & Denge", aciklama: "Sakkül / utrikül asimetri oranı ve P13/N23 dalga izi.", svg: "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><path d=\"M6 16h4l3-7 4 14 3-7h6\"/>" },
-      { idx: 14, slug: "vestibuler", kod: "KAL", ad: "Vestibüler Kalorik Test", grup: "vestibuler-denge", grupAd: "Vestibüler & Denge", aciklama: "Jongkees kanal parezisi, yön baskınlığı ve sıcak/soğuk yanıt.", svg: "<rect x=\"4\" y=\"9\" width=\"24\" height=\"12\" rx=\"4\"/><circle cx=\"11\" cy=\"15\" r=\"3\"/><circle cx=\"21\" cy=\"15\" r=\"3\"/>" },
-      { idx: 15, slug: "hit", kod: "vHIT", ad: "vHIT Baş Savurma Testi", grup: "vestibuler-denge", grupAd: "Vestibüler & Denge", aciklama: "6 yarım daire kanalı VOR kazancı ve yakalama sakkadı.", svg: "<circle cx=\"15\" cy=\"15\" r=\"9\"/><path d=\"M10 15c2-4 5-4 7 0s4 4 6-1\"/><circle cx=\"15\" cy=\"15\" r=\"2\"/>" },
-      { idx: 16, slug: "vng", kod: "VNG", ad: "VNG Videonistagmografi", grup: "vestibuler-denge", grupAd: "Vestibüler & Denge", aciklama: "Spontan, Gaze, Sakkad, Pursuit, Dix-Hallpike/Roll ve SPV (°/sn).", svg: "<rect x=\"4\" y=\"8\" width=\"24\" height=\"12\" rx=\"4\"/><circle cx=\"11\" cy=\"14\" r=\"3\"/><circle cx=\"21\" cy=\"14\" r=\"3\"/><path d=\"M6 25l3-3v3l3-3v3l3-3v3\"/>" },
-
-      { idx: 17, slug: "rem-fit", kod: "REM", ad: "REM-FIT Gerçek Kulak Ölçümü", grup: "isitme-cihazi-tinnitus", grupAd: "İşitme Cihazı & İmplant", aciklama: "NAL-NL2 / DSL v5.0 hedef, REAR eğrisi ve canlı RMS Sapma (dB).", svg: "<path d=\"M11 6a7 7 0 0 1 7 7c0 3.5-2.5 5-2.5 9a3 3 0 0 1-5 0\"/><path d=\"M18 14c3-1 6 1 9 5\"/>" },
-      { idx: 18, slug: "coupler-box", kod: "711", ad: "711 Coupler & Akustik Kutu", grup: "isitme-cihazi-tinnitus", grupAd: "İşitme Cihazı & İmplant", aciklama: "IEC 60318-4 OSPL90, FOG 50 dB, THD ve Pasif Akustik Mercek.", svg: "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><path d=\"M7 20l4-6 4 2 4-7 6 4\"/><circle cx=\"15\" cy=\"11\" r=\"2\"/>" },
-      { idx: 19, slug: "koklear-implant", kod: "MAP", ad: "Koklear İmplant MAP & NRT", grup: "isitme-cihazi-tinnitus", grupAd: "İşitme Cihazı & İmplant", aciklama: "22 kanallı elektrot empedans (kΩ), ECAP/NRT ve T/C programlama.", svg: "<circle cx=\"10\" cy=\"12\" r=\"5\"/><path d=\"M14 15l8 8c1.5 1.5 4 0 5-2\"/><path d=\"M7 22h18\"/>" },
-      { idx: 20, slug: "vokoder", kod: "VOK", ad: "Koklear Vokoder Simülatörü", grup: "isitme-cihazi-tinnitus", grupAd: "İşitme Cihazı & İmplant", aciklama: "Kanal bant sayısı, dinamik gürültü ve işitme simülasyonu.", svg: "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><path d=\"M7 21v-4M10.5 21v-8M14 21v-11M17.5 21v-6M21 21v-10\"/>" },
-      { idx: 21, slug: "tinnitus", kod: "TIN", ad: "Tinnitus Frekans & Şiddet", grup: "isitme-cihazi-tinnitus", grupAd: "İşitme Cihazı & İmplant", aciklama: "Pitch/loudness eşleme, rezidüel inhibisyon ve çentikli uyaran.", svg: "<path d=\"M12 5v10a4 4 0 0 0 8 0V5\"/><path d=\"M16 19v8M12 27h8M5 12h4M23 12h4\"/>" },
-
-      { idx: 22, slug: "rgdt", kod: "RGDT", ad: "RGDT Rastgele Aralık Tespiti", grup: "merkezi-akustik", grupAd: "Merkezi & Akustik", aciklama: "Milisaniye çift uyaran aralığı ile temporal çözünürlük eşiği.", svg: "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><rect x=\"7\" y=\"11\" width=\"4\" height=\"10\" rx=\"1\"/><rect x=\"21\" y=\"11\" width=\"4\" height=\"10\" rx=\"1\"/><path d=\"M12 16h8\"/>" },
-      { idx: 23, slug: "capd", kod: "CAPD", ad: "CAPD Merkezi İşlemleme", grup: "merkezi-akustik", grupAd: "Merkezi & Akustik", aciklama: "Dikotik sayılar, frekans örüntüsü ve kulaklar arası asimetri.", svg: "<path d=\"M6 17a10 10 0 0 1 20 0\"/><rect x=\"4\" y=\"16\" width=\"4\" height=\"8\" rx=\"2\"/><rect x=\"24\" y=\"16\" width=\"4\" height=\"8\" rx=\"2\"/>" },
-      { idx: 24, slug: "hood", kod: "HOOD", ad: "Hood Maskeleme Platosu", grup: "merkezi-akustik", grupAd: "Merkezi & Akustik", aciklama: "IA sınırına göre plato evreleri ve etkin maskeleme eğrisi.", svg: "<rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"2.5\"/><path d=\"M6 21l5-4h7l5-5h3\"/>" },
-      { idx: 25, slug: "rt60", kod: "RT60", ad: "RT60 Oda Çınlama Süresi", grup: "merkezi-akustik", grupAd: "Merkezi & Akustik", aciklama: "Sabine çınlama süresi hesabı, yutuculuk ve sönümleme eğrisi.", svg: "<path d=\"M6 10l10-5 10 5v12l-10 5-10-5z\"/><path d=\"M6 10l10 5 10-5M16 15v12\"/>" },
-      { idx: 26, slug: "vhit", kod: "vHIT", ad: "vHIT (ICS Impulse)", grup: "vestibuler-denge", grupAd: "Vestibüler & Denge", aciklama: "6 yarım daire kanalı, VOR kazancı (0.00–1.20) ve Covert/Overt sakkad.", svg: "<circle cx=\"16\" cy=\"16\" r=\"10\"/><path d=\"M9 16c2-5 5-5 7 0s5 5 7-1\"/><circle cx=\"16\" cy=\"16\" r=\"2.2\"/>" },
-      { idx: 27, slug: "wbt", kod: "WBT", ad: "Geniş Bant Timpanometri (Titan WBT)", grup: "orta-kulak-imitans", grupAd: "Orta Kulak & İmitans", aciklama: "226–8000 Hz absorbans eğrisi, 2B/3B yüzey ve Rezonans Frekansı (RF).", svg: "<path d=\"M4 22c4-11 9-15 14-15 4 0 7 3 10 9\"/><path d=\"M4 25h24\"/>" }
-    ];
-
-    /* Referans HTML ile Birebir 15x15 Hologram Mikro Izgara */
-    var HOLO_GRID_COLOR = "rgba(255, 255, 255, 0.2)";
-    var HOLO_GRID_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15"><rect width="1" height="15" fill="' + HOLO_GRID_COLOR + '"/><rect width="15" height="1" fill="' + HOLO_GRID_COLOR + '"/></svg>';
-    var HOLO_GRID_URL = 'url("data:image/svg+xml;base64,' + btoa(HOLO_GRID_SVG) + '")';
-
-    /* 375 Sayısal SVG Arşivinden Tekrarsız Fisher-Yates Deste Motoru */
-    var SVG_ARSIV = Array.isArray(window.SUD_VITRIN_SVG_ARSIV) && window.SUD_VITRIN_SVG_ARSIV.length
-      ? window.SUD_VITRIN_SVG_ARSIV.slice()
-      : ["circuit-board.svg", "architect.svg"];
-    var svgHavuz = [];
-    var sonAtananSet = {};
-    var aktifDesenHaritasi = {};
-
-    function karistir(arr) {
-      var k = arr.slice();
-      for (var i = k.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var t = k[i];
-        k[i] = k[j];
-        k[j] = t;
-      }
-      return k;
-    }
-
-    function havuzYenile(haricSet) {
-      var adaylar = SVG_ARSIV.filter(function (ad) { return !haricSet || !haricSet[ad]; });
-      var kalan = karistir(adaylar);
-      if (kalan.length < 25) {
-        var ekstra = karistir(SVG_ARSIV.filter(function (ad) { return kalan.indexOf(ad) === -1; }));
-        kalan = kalan.concat(ekstra);
-      }
-      svgHavuz = kalan;
-    }
-
-    function sonrakiTekrarsizDesenler(adet) {
-      if (svgHavuz.length < adet) {
-        havuzYenile(sonAtananSet);
-      }
-      var secilenler = svgHavuz.splice(0, adet);
-      sonAtananSet = {};
-      secilenler.forEach(function (ad) { sonAtananSet[ad] = true; });
-      return secilenler;
-    }
-
-    /* 3 Kat Küçük Döşeme Boyutu (22px, 28px, 34px) */
-    function kucukBoyutSec(dosyaAdi) {
-      if (!dosyaAdi || dosyaAdi.length < 13) return "22px";
-      if (dosyaAdi.length > 21) return "34px";
-      return "28px";
-    }
-
-    function desenleriUygula(yumusakGecis) {
-      var kartlar = Array.prototype.slice.call(document.querySelectorAll("#vitrinCardsGrid .vh-card-3d"));
-      if (!kartlar.length) return;
-      var liste = sonrakiTekrarsizDesenler(kartlar.length);
-      kartlar.forEach(function (cardEl, ix) {
-        var dosya = liste[ix % liste.length];
-        var urlStr = 'url("/static/img/vitrin_ikonlar/' + encodeURIComponent(dosya) + '")';
-        var boyut = kucukBoyutSec(dosya);
-        var slug = cardEl.closest("[data-card-slug]").getAttribute("data-card-slug");
-        aktifDesenHaritasi[slug] = dosya;
-        cardEl.setAttribute("data-svg-pattern", dosya);
-        if (yumusakGecis) {
-          cardEl.classList.add("is-swapping-pattern");
-          setTimeout(function () {
-            cardEl.style.setProperty("--c-svg-url", urlStr);
-            cardEl.style.setProperty("--c-svg-size", boyut);
-            cardEl.classList.remove("is-swapping-pattern");
-          }, 180);
-        } else {
-          cardEl.style.setProperty("--c-svg-url", urlStr);
-          cardEl.style.setProperty("--c-svg-size", boyut);
-        }
-      });
-    }
-
-    var aktifFiltre = "ALL";
-    var tumKartlarAci = true;
-    var metalikYuzey = true;
-    var cardStates = new WeakMap();
-    var suruklenenSlug = null;
-
-    function sirayiOku() {
-      var tumSlug = CIHAZLAR_25.map(function (c) { return c.slug; });
-      try {
-        var raw = localStorage.getItem(ORDER_KEY);
-        if (!raw) return tumSlug;
-        var arr = JSON.parse(raw);
-        if (!Array.isArray(arr)) return tumSlug;
-        var temiz = arr.filter(function (s) { return tumSlug.indexOf(s) !== -1; });
-        tumSlug.forEach(function (s) { if (temiz.indexOf(s) === -1) temiz.push(s); });
-        return temiz;
-      } catch (_) {
-        return tumSlug;
-      }
-    }
-    function sirayiKaydet(slugArr) {
-      try { localStorage.setItem(ORDER_KEY, JSON.stringify(slugArr)); } catch (_) {}
-    }
-    function gizliOku() {
-      try {
-        var raw = localStorage.getItem(HIDDEN_KEY);
-        var arr = raw ? JSON.parse(raw) : [];
-        return Array.isArray(arr) ? arr : [];
-      } catch (_) {
-        return [];
-      }
-    }
-    function gizliKaydet(arr) {
-      try { localStorage.setItem(HIDDEN_KEY, JSON.stringify(arr)); } catch (_) {}
-    }
-    function cihazBul(slug) {
-      for (var i = 0; i < CIHAZLAR_25.length; i++) {
-        if (CIHAZLAR_25[i].slug === slug) return CIHAZLAR_25[i];
-      }
-      return null;
-    }
-    function cihaziAc(slug) {
-      var hedef = "/cihaz/" + slug + "/index.html";
-      if (window.NexTRUstBar && typeof window.NexTRUstBar.pwaUrlCevir === "function") {
-        hedef = window.NexTRUstBar.pwaUrlCevir(hedef);
-      }
-      window.location.href = hedef;
-    }
-    function cihaziGizle(slug) {
-      var g = gizliOku();
-      if (g.indexOf(slug) === -1) {
-        g.push(slug);
-        gizliKaydet(g);
-        kartlariOlustur();
-      }
-    }
-
-    function kartlariOlustur() {
-      var grid = document.getElementById("vitrinCardsGrid");
-      if (!grid) return;
-      grid.innerHTML = "";
-      var sira = sirayiOku();
-      var gizliler = gizliOku();
-      var yeniDesenler = sonrakiTekrarsizDesenler(sira.length);
-
-      sira.forEach(function (slug, pos) {
-        var c = cihazBul(slug);
-        if (!c) return;
-        var gizliMi = gizliler.indexOf(c.slug) !== -1;
-        var grupUygun = (aktifFiltre === "ALL" || c.grup === aktifFiltre);
-
-        var wrap = document.createElement("div");
-        wrap.className = "vh-card-wrap";
-        wrap.setAttribute("data-card-slug", c.slug);
-        wrap.setAttribute("data-grup", c.grup);
-        wrap.hidden = gizliMi || !grupUygun;
-
-        var dosya = aktifDesenHaritasi[c.slug] || yeniDesenler[pos % yeniDesenler.length];
-        aktifDesenHaritasi[c.slug] = dosya;
-        var dokuUrl = 'url("/static/img/vitrin_ikonlar/' + encodeURIComponent(dosya) + '")';
-        var idMetin = "id: sud-dev-" + (c.idx < 10 ? "0" + c.idx : String(c.idx)) + " | " + c.slug;
-
-        var sabitRenkIdx = String((c.idx - 1) % 8);
-        wrap.innerHTML =
-          '<article class="vh-card-3d" data-grup="' + c.grup + '" data-vh-renk="' + sabitRenkIdx + '" data-svg-pattern="' + dosya + '">' +
-            '<div class="vh-strip vh-strip-top" draggable="true" title="Taşımak için üst şeritten tutup sürükleyin" aria-label="Sıralamak için sürükleyin">' +
-              '<span class="band-text">⋮⋮ ' + c.grupAd + '</span>' +
-            '</div>' +
-            '<div class="vh-stamp" aria-hidden="true"><span>' + c.kod + '</span></div>' +
-            '<div class="vh-body" role="link" tabindex="0" title="' + c.ad + ' cihazını aç">' +
-              '<span class="vh-ico-box" aria-hidden="true"><svg viewBox="0 0 32 32">' + c.svg + '</svg></span>' +
-              '<h2 class="vh-title">' + c.ad + '</h2>' +
-              '<p class="vh-desc">' + c.aciklama + '</p>' +
-            '</div>' +
-            '<div class="vh-strip vh-strip-bottom" role="button" tabindex="0" title="Kartı gizlemek için alt şeride tıklayın" aria-label="' + c.ad + ' kartını gizle">' +
-              '<span class="band-text">' + idMetin + ' · Gizle</span>' +
-            '</div>' +
-          '</article>';
-
-        var cardEl = wrap.querySelector(".vh-card-3d");
-        cardEl.style.setProperty("--c-svg-url", dokuUrl);
-        cardEl.style.setProperty("--c-svg-size", kucukBoyutSec(dosya));
-        cardEl.style.setProperty("--h-svg-url", HOLO_GRID_URL);
-        cardEl.style.setProperty("--h-svg-size", "100%");
-        cardStates.set(cardEl, { hovered: false, rx: 50, ry: 50 });
-
-        wrap.addEventListener("mouseenter", function () {
-          var st = cardStates.get(cardEl) || { hovered: false, rx: 50, ry: 50 };
-          st.hovered = true;
-          cardStates.set(cardEl, st);
-        });
-        wrap.addEventListener("mouseleave", function () {
-          var st = cardStates.get(cardEl) || { hovered: false, rx: 50, ry: 50 };
-          st.hovered = false;
-          cardStates.set(cardEl, st);
-          if (!tumKartlarAci) cardEl.style.transform = "perspective(1000px) translateZ(0px) rotateX(0deg) rotateY(0deg)";
-        });
-
-        /* ÜST BAR TAŞIR */
-        var topBar = wrap.querySelector(".vh-strip-top");
-        topBar.addEventListener("click", function (ev) {
-          ev.stopPropagation();
-        });
-        topBar.addEventListener("dragstart", function (ev) {
-          suruklenenSlug = c.slug;
-          wrap.classList.add("is-dragging");
-          if (ev.dataTransfer) {
-            ev.dataTransfer.effectAllowed = "move";
-            try { ev.dataTransfer.setData("text/plain", c.slug); } catch (_) {}
-          }
-        });
-        topBar.addEventListener("dragend", function () {
-          suruklenenSlug = null;
-          wrap.classList.remove("is-dragging");
-          document.querySelectorAll(".vh-card-wrap.is-drag-over").forEach(function (x) { x.classList.remove("is-drag-over"); });
-        });
-
-        wrap.addEventListener("dragover", function (ev) {
-          ev.preventDefault();
-          if (suruklenenSlug && suruklenenSlug !== c.slug) {
-            wrap.classList.add("is-drag-over");
-          }
-        });
-        wrap.addEventListener("dragleave", function () {
-          wrap.classList.remove("is-drag-over");
-        });
-        wrap.addEventListener("drop", function (ev) {
-          ev.preventDefault();
-          wrap.classList.remove("is-drag-over");
-          if (!suruklenenSlug || suruklenenSlug === c.slug) return;
-          var mevcut = sirayiOku();
-          var fromIx = mevcut.indexOf(suruklenenSlug);
-          var toIx = mevcut.indexOf(c.slug);
-          if (fromIx !== -1 && toIx !== -1) {
-            mevcut.splice(fromIx, 1);
-            mevcut.splice(toIx, 0, suruklenenSlug);
-            sirayiKaydet(mevcut);
-            kartlariOlustur();
-          }
-        });
-
-        /* ALT BAR GİZLER */
-        var bottomBar = wrap.querySelector(".vh-strip-bottom");
-        bottomBar.addEventListener("click", function (ev) {
-          ev.preventDefault();
-          ev.stopPropagation();
-          cihaziGizle(c.slug);
-        });
-        bottomBar.addEventListener("keydown", function (ev) {
-          if (ev.key === "Enter" || ev.key === " ") {
-            ev.preventDefault();
-            ev.stopPropagation();
-            cihaziGizle(c.slug);
-          }
-        });
-
-        /* KART GÖVDESİ TIKLANINCA AÇAR */
-        var bodyEl = wrap.querySelector(".vh-body");
-        bodyEl.addEventListener("click", function () {
-          cihaziAc(c.slug);
-        });
-        bodyEl.addEventListener("keydown", function (ev) {
-          if (ev.key === "Enter" || ev.key === " ") {
-            ev.preventDefault();
-            cihaziAc(c.slug);
-          }
-        });
-
-        grid.appendChild(wrap);
-      });
-
-      gizliListesiGuncelle();
-    }
-
-    function gizliListesiGuncelle() {
-      var gizliler = gizliOku();
-      var sec = document.getElementById("hiddenCardsSection");
-      var list = document.getElementById("hiddenCardList");
-      var tumBtn = document.getElementById("btnTumunuGoster");
-      if (tumBtn) {
-        tumBtn.disabled = gizliler.length === 0;
-        tumBtn.textContent = gizliler.length ? ("Tümünü Göster (" + gizliler.length + ")") : "Gizli Yok";
-      }
-      if (!sec || !list) return;
-      list.innerHTML = "";
-      if (!gizliler.length) {
-        sec.classList.remove("is-open");
-        return;
-      }
-      sec.classList.add("is-open");
-      gizliler.forEach(function (slug) {
-        var c = cihazBul(slug);
-        if (!c) return;
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "nx-vitrin-btn";
-        b.textContent = c.ad + " (Göster)";
-        b.addEventListener("click", function () {
-          var yeni = gizliOku().filter(function (x) { return x !== slug; });
-          gizliKaydet(yeni);
-          kartlariOlustur();
-        });
-        list.appendChild(b);
-      });
-    }
-
-    /* Referans HTML ile Birebir 3D Eğim & Hologram Animasyon Döngüsü (+ Jiroskop Desteği) */
-    var maxRotation = 15;
-    var dampingFactor = 0.15;
-    var currentAngle = 180;
-    var globalMouseX = window.innerWidth / 2;
-    var globalMouseY = window.innerHeight / 2;
-    var gyroAktif = false;
-    var gyroNx = 0;
-    var gyroNy = 0;
-    var gyroHue = 180;
-    document.addEventListener("mousemove", function (e) {
-      gyroAktif = false;
-      globalMouseX = e.clientX;
-      globalMouseY = e.clientY;
-    });
-    window.addEventListener("nx-holo-gyro", function (ev) {
-      var d = ev && ev.detail;
-      if (!d || d.kaynak !== "gyro") return;
-      gyroAktif = true;
-      gyroNx = d.nx;
-      gyroNy = d.ny;
-      gyroHue = d.hue;
-      globalMouseX = (window.innerWidth || 1024) * (d.px / 100);
-      globalMouseY = (window.innerHeight || 768) * (d.py / 100);
-    });
-
-    function animateEffects() {
-      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!reduceMotion) {
-        var centerScreenX = window.innerWidth / 2;
-        var centerScreenY = window.innerHeight / 2;
-        var angle = Math.atan2(globalMouseY - centerScreenY, globalMouseX - centerScreenX) * (180 / Math.PI);
-        var targetAngle = gyroAktif ? gyroHue : ((angle + 180) % 360);
-        var diff = targetAngle - currentAngle;
-        if (diff > 180) diff -= 360;
-        if (diff < -180) diff += 360;
-        currentAngle = (currentAngle + diff * dampingFactor + 360) % 360;
-        var hueRotateValue = currentAngle.toFixed(1) + "deg";
-
-        document.querySelectorAll("#vitrinCardsGrid .vh-card-wrap").forEach(function (wrap) {
-          if (wrap.hidden) return;
-          var card = wrap.querySelector(".vh-card-3d");
-          if (!card) return;
-          var rect = card.getBoundingClientRect();
-          if (!rect.width || !rect.height) return;
-
-          var state = cardStates.get(card) || { hovered: false, rx: 50, ry: 50 };
-          var shouldTilt = tumKartlarAci || state.hovered || gyroAktif;
-
-          if (shouldTilt) {
-            var limX, limY;
-            if (gyroAktif && !state.hovered) {
-              limX = Math.max(-1, Math.min(1, gyroNx));
-              limY = Math.max(-1, Math.min(1, gyroNy));
-            } else {
-              var offsetX = (globalMouseX - (rect.left + rect.width / 2)) / (rect.width / 2);
-              var offsetY = (globalMouseY - (rect.top + rect.height / 2)) / (rect.height / 2);
-              limX = Math.max(-1, Math.min(1, offsetX));
-              limY = Math.max(-1, Math.min(1, offsetY));
-            }
-            var rotateX = -limY * maxRotation;
-            var rotateY = limX * maxRotation;
-            var liftZ = state.hovered ? 30 : 0;
-            card.style.transform = "perspective(1000px) translateZ(" + liftZ + "px) rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg)";
-          } else {
-            card.style.transform = "perspective(1000px) translateZ(0px) rotateX(0deg) rotateY(0deg)";
-          }
-
-          var targetRelX = gyroAktif ? (50 + gyroNx * 46) : (((globalMouseX - rect.left) / rect.width) * 100);
-          var targetRelY = gyroAktif ? (50 + gyroNy * 46) : (((globalMouseY - rect.top) / rect.height) * 100);
-          state.rx += (targetRelX - state.rx) * (dampingFactor * 2);
-          state.ry += (targetRelY - state.ry) * (dampingFactor * 2);
-
-          card.style.setProperty("--h-mouse-x", state.rx.toFixed(2) + "%");
-          card.style.setProperty("--h-mouse-y", state.ry.toFixed(2) + "%");
-          card.style.setProperty("--h-hue-rotate", hueRotateValue);
-        });
-      }
-      requestAnimationFrame(animateEffects);
-    }
-
-    document.addEventListener("DOMContentLoaded", function () {
-      try {
-        var savedAci = localStorage.getItem(TUM_ACI_KEY);
-        if (savedAci !== null) tumKartlarAci = (savedAci === "1");
-        var savedMet = localStorage.getItem(METALIK_KEY);
-        if (savedMet !== null) metalikYuzey = (savedMet === "1");
-      } catch (_) {}
-
-      var chkAci = document.getElementById("chkTumKartAci");
-      if (chkAci) {
-        chkAci.checked = tumKartlarAci;
-        chkAci.addEventListener("change", function () {
-          tumKartlarAci = !!chkAci.checked;
-          try { localStorage.setItem(TUM_ACI_KEY, tumKartlarAci ? "1" : "0"); } catch (_) {}
-        });
-      }
-
-      var chkMet = document.getElementById("chkMetalikYuzey");
-      function uygulaMetalik() {
-        document.body.classList.toggle("nx-vitrin-metal", metalikYuzey);
-      }
-      if (chkMet) {
-        chkMet.checked = metalikYuzey;
-        uygulaMetalik();
-        chkMet.addEventListener("change", function () {
-          metalikYuzey = !!chkMet.checked;
-          uygulaMetalik();
-          try { localStorage.setItem(METALIK_KEY, metalikYuzey ? "1" : "0"); } catch (_) {}
-        });
-      }
-
-      document.querySelectorAll("#vitrinFiltreBar [data-grup-filtre]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          aktifFiltre = btn.getAttribute("data-grup-filtre") || "ALL";
-          document.querySelectorAll("#vitrinFiltreBar [data-grup-filtre]").forEach(function (b) {
-            var on = b === btn;
-            b.classList.toggle("is-active", on);
-            b.setAttribute("aria-pressed", on ? "true" : "false");
+      function uygula() {
+        var q = String((araInp && araInp.value) || "").trim().toLowerCase();
+        var toplamGorunen = 0;
+        gruplar.forEach(function (sec) {
+          var secGrup = sec.getAttribute("data-grup");
+          var grupEslesiyor = (aktifGrup === "tumu" || aktifGrup === secGrup);
+          var kartlar = Array.prototype.slice.call(sec.querySelectorAll(".nx-vit-card"));
+          var secGorunen = 0;
+          kartlar.forEach(function (kart) {
+            var metin = (kart.getAttribute("data-ad") || "") + " " + (kart.getAttribute("data-slug") || "");
+            var goster = grupEslesiyor && (!q || metin.indexOf(q) !== -1);
+            kart.hidden = !goster;
+            if (goster) secGorunen++;
           });
-          kartlariOlustur();
+          sec.hidden = (secGorunen === 0);
+          var cntEl = sec.querySelector(".nx-vit-grp-count");
+          if (cntEl) cntEl.textContent = secGorunen + " Cihaz";
+          toplamGorunen += secGorunen;
         });
-      });
+        if (sayacEl) sayacEl.textContent = toplamGorunen + " Cihaz";
+        if (bosEl) bosEl.hidden = (toplamGorunen > 0);
+      }
 
-      var btnDesen = document.getElementById("btnDesenDegistir");
-      if (btnDesen) btnDesen.addEventListener("click", function () { desenleriUygula(true); });
-
-      var btnInfo = document.getElementById("btnKartTasiBilgi");
-      var infoSec = document.getElementById("dragInfoSection");
-      if (btnInfo && infoSec) {
-        btnInfo.addEventListener("click", function () {
-          var acik = infoSec.classList.toggle("is-open");
-          btnInfo.classList.toggle("is-active", acik);
-          btnInfo.setAttribute("aria-expanded", acik ? "true" : "false");
+      if (grupHost) {
+        grupHost.addEventListener("click", function (ev) {
+          var btn = ev.target && ev.target.closest ? ev.target.closest(".nx-vit-pill") : null;
+          if (!btn) return;
+          aktifGrup = btn.getAttribute("data-grup") || "tumu";
+          Array.prototype.forEach.call(grupHost.querySelectorAll(".nx-vit-pill"), function (b) {
+            var secili = (b === btn);
+            b.classList.toggle("is-active", secili);
+            b.setAttribute("aria-pressed", secili ? "true" : "false");
+          });
+          uygula();
         });
       }
-      var btnReset = document.getElementById("btnSirayiSifirla");
-      if (btnReset) {
-        btnReset.addEventListener("click", function () {
-          try { localStorage.removeItem(ORDER_KEY); } catch (_) {}
-          kartlariOlustur();
-        });
-      }
-      var btnTum = document.getElementById("btnTumunuGoster");
-      if (btnTum) {
-        btnTum.addEventListener("click", function () {
-          gizliKaydet([]);
-          kartlariOlustur();
-        });
-      }
-      var btnAckDon = document.getElementById("btnAciklamaVitrinDon");
-      if (btnAckDon) btnAckDon.addEventListener("click", function () { window.switchPane("kontrol"); });
 
-      /* Örnek Kart Taşıma Demosu */
-      var demoSuruklenen = null;
-      document.querySelectorAll("#dragInfoDemoGrid .nx-info-demo-card").forEach(function (dc) {
-        dc.addEventListener("dragstart", function () { demoSuruklenen = dc; });
-        dc.addEventListener("dragover", function (ev) { ev.preventDefault(); });
-        dc.addEventListener("drop", function (ev) {
-          ev.preventDefault();
-          if (demoSuruklenen && demoSuruklenen !== dc && dc.parentNode) {
-            dc.parentNode.insertBefore(demoSuruklenen, dc);
-          }
-        });
-      });
-
-      kartlariOlustur();
-      setInterval(function () { desenleriUygula(true); }, 15000);
-      animateEffects();
-    });
+      if (araInp) {
+        araInp.addEventListener("input", uygula);
+      }
+    })();
   </script>
 </body>
 </html>

@@ -508,8 +508,70 @@
     /* Kullanici istegi uzerine cihaz kartlarina resim enjeksiyonu kaldirildi; yalnizca cihaz sayfası ust hero ve modal aktiftir. */
   }
 
+  function isExplanationRequested() {
+    try {
+      const sp = new URLSearchParams(global.location.search || "");
+      if (String(sp.get("ekran") || "").toLowerCase() === "aciklama") return true;
+    } catch {}
+    const h = String((global.location && global.location.hash) || "").toLowerCase();
+    return h === "#aciklama" || h === "#paneaciklama";
+  }
+
+  function openExplanationIfRequested(deviceCode) {
+    if (!isExplanationRequested()) return;
+    const kod = normDeviceCode(deviceCode) || resolveCurrentDeviceCode();
+    const ref = DEVICE_REF_MAP[kod] || DEVICE_REF_MAP.ac40;
+
+    const applyStaticPane = () => {
+      const p4 = document.getElementById("paneAciklama");
+      if (p4) {
+        ["paneKontrol", "paneGrafik", "paneAyarlar"].forEach((pid) => {
+          const el = document.getElementById(pid);
+          if (el) el.classList.remove("is-active");
+        });
+        p4.classList.add("is-active");
+        const bAck = document.getElementById("btnAciklamaAc");
+        if (bAck) bAck.classList.add("is-active");
+        const navAck = document.getElementById("nxBarAciklamaBtn");
+        if (navAck) navAck.classList.add("is-active");
+        const ov = document.getElementById("nxVakaBaglaOverlay");
+        if (ov) ov.remove();
+        try {
+          global.dispatchEvent(new CustomEvent("nx-ekran-degisti", {
+            detail: { ekran: "aciklama", baslik: "Cihaz Açıklama ve Protokol" },
+          }));
+        } catch {}
+        return true;
+      }
+      return false;
+    };
+
+    if (applyStaticPane()) {
+      global.setTimeout(applyStaticPane, 40);
+      return;
+    }
+
+    const k2Host = document.getElementById("sudK2DeviceHeroHost");
+    if (k2Host && !document.getElementById("sudK2InlineAciklama")) {
+      const portsHtml = (ref.portlar || []).map((pt) =>
+        `<li style="margin-bottom:4px;font-size:12px;line-height:1.45;"><strong>${esc(pt.ad)}:</strong> <span style="opacity:0.86;">${esc(pt.aciklama)}</span></li>`
+      ).join("");
+      const card = document.createElement("div");
+      card.id = "sudK2InlineAciklama";
+      card.style.cssText = "max-width:780px;margin:6px auto 12px;padding:12px 14px;border:1px solid var(--nx-border,#cbd5e1);border-radius:10px;background:var(--nx-surface,#ffffff);color:var(--nx-text-1,#0f172a);text-align:left;";
+      card.innerHTML = `
+        <div style="font-size:11.5px;color:var(--nx-muted,#64748b);">${esc(ref.kategori)} · Gerçek Klinik Karşılığı: <strong>${esc(ref.gercekCihaz)}</strong></div>
+        <h3 style="margin:4px 0 8px;font-size:15px;font-weight:700;">${esc(ref.baslik)} — Klinik Açıklama &amp; Protokol</h3>
+        <ul style="margin:0 0 8px;padding-left:18px;">${portsHtml}</ul>
+        <div style="font-size:12px;line-height:1.5;opacity:0.9;"><strong>Klinik Uygulama Notu:</strong> ${esc(ref.klinikNot)}</div>
+      `;
+      k2Host.appendChild(card);
+    }
+  }
+
   function initHeroListeners() {
     renderDeviceHero();
+    openExplanationIfRequested();
     document.addEventListener("click", (ev) => {
       const btn = ev.target && ev.target.closest ? ev.target.closest(".k2-dev-btn, [data-k2-dev]") : null;
       if (btn) {

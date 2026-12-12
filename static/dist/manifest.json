@@ -1,6 +1,6 @@
 {
   "product": "Sudeloji Production Bundle",
-  "built_at_utc": "2026-12-12T18:38:03Z",
+  "built_at_utc": "2026-12-12T19:09:47Z",
   "files": {
     "nx_ses_gorsellestirici.js": {
       "raw_bytes": 66979,
@@ -203,9 +203,9 @@
       "sha256_16": "60468e1fa89f356a"
     },
     "core/sud_physical_device_ref.js": {
-      "raw_bytes": 29383,
-      "min_bytes": 25991,
-      "sha256_16": "ab8789dd307f0a49"
+      "raw_bytes": 32304,
+      "min_bytes": 28555,
+      "sha256_16": "52acb53754d833c9"
     },
     "core/sud_pwa_install.js": {
       "raw_bytes": 10195,
@@ -298,7 +298,7 @@
       "sha256_16": "8b621883b18049f9"
     }
   },
-  "total_raw_bytes": 1973275,
-  "total_min_bytes": 1668576,
+  "total_raw_bytes": 1976196,
+  "total_min_bytes": 1671140,
   "verified_by_node": true
 }
