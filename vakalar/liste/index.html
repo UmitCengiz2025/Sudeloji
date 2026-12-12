@@ -101,9 +101,9 @@
     }
     .sud-btn[disabled], .sud-btn.is-disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
   </style>
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v52">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v67">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css?v=20261212v48">
-  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261212v42">
+  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261212v67">
   <link rel="stylesheet" href="/static/css/nx_sud_a5_uyum.css">
   <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
   <script src="/static/js/nx_glass_select.js?v=20261212v48"></script>
@@ -387,12 +387,30 @@
           `;
         }).join("");
 
+        function syncOlcumVaka(code, info) {
+          const norm = String(code || "").trim().toUpperCase();
+          if (!norm) return;
+          localStorage.setItem(ACTIVE_KEY, norm);
+          try { sessionStorage.setItem("sud_vaka_oturum_onay_v1", norm); } catch {}
+          try {
+            const cur = JSON.parse(localStorage.getItem("sud_kayit_ayarlari_v1") || "{}") || {};
+            cur.aktifVaka = norm;
+            if (info) {
+              if (info.patient_full_name !== undefined) cur.aktifVakaAd = String(info.patient_full_name || "");
+              if (info.age_months !== undefined && info.age_months !== null) cur.aktifVakaYas = String(info.age_months);
+              if (info.device_type !== undefined) cur.aktifVakaProfil = String(info.device_type || "");
+            }
+            localStorage.setItem("sud_kayit_ayarlari_v1", JSON.stringify(cur));
+          } catch {}
+        }
+
         host.querySelectorAll("[data-vk-act]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const code = btn.getAttribute("data-vk-act");
-            localStorage.setItem(ACTIVE_KEY, code);
+            const rowObj = allCasesCache.find((x) => String(x.case_code || "").toUpperCase() === String(code || "").toUpperCase()) || null;
+            syncOlcumVaka(code, rowObj);
             renderCaseList(document.getElementById("vkSearchInp")?.value || "");
-            window.SudOpakModal?.alert(`${code} aktif vaka seçildi. Oda, AC40 ve Gelişim ekranlarında bu kod kullanılabilir.`, { title: "Aktif Vaka Güncellendi", tone: "ok" });
+            window.SudOpakModal?.alert(`${code} aktif vaka seçildi. Tüm odyoloji cihazları, Oda ve Gelişim ekranları bu vaka ile açılacaktır.`, { title: "Aktif Vaka Güncellendi", tone: "ok" });
           });
         });
       }
@@ -529,6 +547,15 @@
               await fetch("/api/org/case-assignments", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(asgPayload) }).catch(() => {});
             }
             localStorage.setItem(ACTIVE_KEY, code);
+            try { sessionStorage.setItem("sud_vaka_oturum_onay_v1", code); } catch {}
+            try {
+              const cur = JSON.parse(localStorage.getItem("sud_kayit_ayarlari_v1") || "{}") || {};
+              cur.aktifVaka = code;
+              cur.aktifVakaAd = String(payload.patient_full_name || "");
+              cur.aktifVakaYas = payload.age_months ? String(payload.age_months) : "";
+              cur.aktifVakaProfil = String(payload.device_type || "normal");
+              localStorage.setItem("sud_kayit_ayarlari_v1", JSON.stringify(cur));
+            } catch {}
             document.getElementById("vkFormPill").textContent = "Kaydedildi";
             document.getElementById("vkFormPill").className = "status-pill ok";
             window.SudOpakModal?.alert(`${code} vaka bilgileri yerel SQLite veritabanına kaydedildi.`, { title: "Vaka Kaydedildi", tone: "ok" });

@@ -997,3 +997,276 @@
   flex-wrap: wrap;
   gap: 5px;
 }
+
+/* Cihaz Ekranı Canlı Vaka Şeridi & İşlem Öncesi Vaka Bağlama Modalı (0xCF Minimalist) */
+.nx-vaka-serit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 7px 11px;
+  margin-bottom: 8px;
+  border: 1px solid var(--nx-border);
+  border-radius: 8px;
+  background: var(--nx-surface-alt);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.nx-vaka-serit-sol {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-width: 0;
+  color: var(--nx-text);
+}
+
+.nx-vaka-ico {
+  width: 15px;
+  height: 15px;
+  stroke: var(--nx-accent, #1d4ed8);
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.nx-vaka-kod {
+  font-family: ui-monospace, Consolas, monospace;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--nx-text);
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--nx-border-strong);
+  background: var(--nx-surface);
+}
+
+.nx-vaka-meta {
+  color: var(--nx-muted);
+  font-size: 11.5px;
+}
+
+.nx-vaka-rozet {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--nx-border);
+  background: var(--nx-surface);
+  color: var(--nx-muted);
+}
+
+.nx-vaka-rozet.is-ok {
+  color: var(--nx-ok, #0f766e);
+  border-color: var(--nx-ok, #0f766e);
+}
+
+.nx-vaka-rozet.is-warn {
+  color: var(--nx-warn, #b45309);
+  border-color: var(--nx-warn, #b45309);
+}
+
+.nx-vaka-serit-sag {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nx-vaka-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--nx-border-strong);
+  background: var(--nx-surface);
+  color: var(--nx-text);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nx-vaka-btn:hover {
+  border-color: var(--nx-accent, #1d4ed8);
+}
+
+.nx-vaka-btn[hidden],
+.nx-vaka-modal-ov [hidden] {
+  display: none !important;
+}
+
+.nx-vaka-btn svg {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nx-vaka-modal-ov {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(15, 23, 42, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.nx-vaka-modal-ov[hidden] {
+  display: none !important;
+}
+
+.nx-vaka-modal {
+  width: min(560px, 100%);
+  max-height: min(88dvh, 680px);
+  overflow-y: auto;
+  border: 1px solid var(--nx-border-strong);
+  border-radius: 10px;
+  background: var(--nx-surface);
+  color: var(--nx-text);
+  padding: 14px 16px;
+  display: grid;
+  gap: 11px;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.28);
+}
+
+.nx-vaka-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--nx-border);
+}
+
+.nx-vaka-modal-head h2 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.nx-vaka-modal-sub {
+  margin: 0;
+  font-size: 12px;
+  color: var(--nx-muted);
+  line-height: 1.45;
+}
+
+.nx-vaka-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.nx-vaka-tab {
+  flex: 1 1 0;
+  padding: 6px 10px;
+  border: 1px solid var(--nx-border);
+  border-radius: 7px;
+  background: var(--nx-surface-alt);
+  color: var(--nx-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nx-vaka-tab.is-active {
+  border-color: var(--nx-accent, #1d4ed8);
+  background: var(--nx-accent-soft, rgba(29, 78, 216, 0.1));
+}
+
+.nx-vaka-list {
+  display: grid;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.nx-vaka-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--nx-border);
+  border-radius: 7px;
+  background: var(--nx-surface-alt);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  color: var(--nx-text);
+}
+
+.nx-vaka-row:hover,
+.nx-vaka-row.is-selected {
+  border-color: var(--nx-accent, #1d4ed8);
+}
+
+.nx-vaka-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 520px) {
+  .nx-vaka-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nx-vaka-field {
+  display: grid;
+  gap: 4px;
+}
+
+.nx-vaka-field label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--nx-muted);
+}
+
+.nx-vaka-profil-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.nx-vaka-pill-btn {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--nx-border);
+  background: var(--nx-surface-alt);
+  color: var(--nx-text);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nx-vaka-pill-btn.is-active {
+  border-color: var(--nx-accent, #1d4ed8);
+  background: var(--nx-accent-soft, rgba(29, 78, 216, 0.1));
+  font-weight: 600;
+}
+
+.nx-vaka-modal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--nx-border);
+  font-size: 11.5px;
+}
