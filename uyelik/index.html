@@ -39,7 +39,7 @@
   <script src="/static/js/role_gate_ui.js?v=20261212v50"></script>
   <script src="/static/js/nx_tactile_cihaz.js?v=20261212v43"></script>
   <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261212v51" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261212v53" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -213,6 +213,7 @@
             <input type="text" id="loginCode" class="nx-a5-input" placeholder="6 haneli kod" maxlength="6" inputmode="numeric">
             <button type="button" class="nx-a5-btn nx-a5-btn-compact nx-a5-btn-primary" id="btnLoginConfirm">Giriş Yap</button>
           </div>
+          <div id="loginInlineMsg" style="margin-top:7px;font-size:12px;color:var(--nx-text-2);line-height:1.45;"></div>
         </div>
 
         <div class="nx-a5-actions" style="margin-bottom:8px;">
@@ -419,7 +420,10 @@
         var data = {};
         try { data = await r.json(); } catch (_) {}
         if (!r.ok) {
-          throw new Error(data.error || ("İstek tamamlanamadı (" + r.status + ")"));
+          var errObj = new Error(data.error || ("İstek tamamlanamadı (" + r.status + ")"));
+          errObj.status = r.status;
+          errObj.data = data;
+          throw errObj;
         }
         return data;
       }
@@ -471,6 +475,34 @@
         return ciz;
       }
 
+      function loginMesajYaz(mesaj, hataMi, kayitYonlendir, kanal, hedef) {
+        goster(mesaj);
+        var box = document.getElementById("loginInlineMsg");
+        if (!box) return;
+        box.innerHTML = "";
+        if (!mesaj) return;
+        var sp = document.createElement("span");
+        sp.style.color = hataMi ? "var(--nx-warn, #b45309)" : "var(--nx-ok, #15803d)";
+        sp.textContent = String(mesaj);
+        box.appendChild(sp);
+        if (kayitYonlendir) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "nx-a5-btn nx-a5-btn-compact";
+          btn.style.marginLeft = "8px";
+          btn.id = "btnKayitSekmesineGit";
+          btn.textContent = "Üye Ol Sekmesine Geç →";
+          btn.addEventListener("click", function () {
+            sekmeAc("kayit");
+            if (hedef) {
+              if (kanal === "email") document.getElementById("regEmail").value = hedef;
+              else document.getElementById("regPhone").value = hedef;
+            }
+          });
+          box.appendChild(btn);
+        }
+      }
+
       icoSecBagla("grpKayitRol", "lblKayitRol", "clinical", function (v) { KAYIT_ROL = v; });
       var profRolCiz = icoSecBagla("grpProfRol", "lblProfRol", "clinical", function (v) { PROF_ROL = v; });
       var bilTipCiz = icoSecBagla("grpBilTip", null, "individual", function (v) { BIL_TIP = v; });
@@ -478,6 +510,16 @@
         LOGIN_KANAL = v;
         var lbl = document.getElementById("lblLoginHedef");
         var inp = document.getElementById("loginTarget");
+        var cinp = document.getElementById("loginCode");
+        var st = document.getElementById("loginOtpDurum");
+        if (inp) {
+          inp.value = "";
+          inp.type = v === "email" ? "email" : "tel";
+        }
+        if (cinp) cinp.value = "";
+        if (st) st.textContent = "Hazır";
+        otpDurum.login = { id: "", target: "", channel: v };
+        loginMesajYaz("", false, false);
         if (v === "email") {
           if (lbl) lbl.textContent = "Kayıtlı E-posta Adresi";
           if (inp) inp.placeholder = "ornek@klinik.com";
@@ -659,9 +701,13 @@
       document.getElementById("btnLoginSend").addEventListener("click", async function () {
         tik();
         var tgt = String(document.getElementById("loginTarget").value || "").trim();
-        if (!tgt) { goster("Lütfen kullanıcı adı, e-posta veya WhatsApp numaranızı girin."); return; }
+        if (!tgt) {
+          loginMesajYaz("Lütfen kullanıcı adı, e-posta veya WhatsApp numaranızı girin.", true, false);
+          return;
+        }
         var stEl = document.getElementById("loginOtpDurum");
-        stEl.textContent = "Gönderiliyor...";
+        stEl.textContent = "Denetleniyor...";
+        loginMesajYaz("Üyelik kaydı ve kanal kontrol ediliyor...", false, false);
         try {
           var res = await api("/api/auth/passwordless/request-otp", "POST", { channel: LOGIN_KANAL, identifier: tgt, target: tgt });
           otpDurum.login = {
@@ -671,10 +717,11 @@
             channel: res.resolved_channel || LOGIN_KANAL
           };
           stEl.textContent = res.delivery_status === "sent" ? "Kod Gönderildi" : (res.demo_code ? ("Test Kodu: " + res.demo_code) : "Kod Hazır");
-          goster(res.delivery_note || "Tek kullanımlık giriş kodu hazırlandı.");
+          loginMesajYaz(res.delivery_note || "Tek kullanımlık giriş kodu hazırlandı.", res.delivery_status === "failed", false);
         } catch (err) {
-          stEl.textContent = "Hata: " + String((err && err.message) || "Bağlantı hatası").slice(0, 56);
-          goster(err.message);
+          var kayitYok = Boolean((err && err.data && err.data.not_registered) || (err && err.status === 404));
+          stEl.textContent = kayitYok ? "Kayıt Bulunamadı" : ("Hata: " + String((err && err.message) || "Bağlantı hatası").slice(0, 44));
+          loginMesajYaz(err.message, true, kayitYok, LOGIN_KANAL, tgt);
         }
       });
 
@@ -682,7 +729,14 @@
         tik();
         var tgt = String(document.getElementById("loginTarget").value || "").trim();
         var kod = String(document.getElementById("loginCode").value || "").trim();
-        if (!otpDurum.login.id || !kod) { goster("Önce giriş kodu isteyip 6 haneli kodu girin."); return; }
+        var stEl = document.getElementById("loginOtpDurum");
+        if (!otpDurum.login.id || !kod) {
+          if (stEl) stEl.textContent = "Kod Eksik";
+          loginMesajYaz("Önce 'Kod Gönder' ile doğrulama kodu isteyin, ardından 6 haneli kodu girin.", true, false);
+          return;
+        }
+        if (stEl) stEl.textContent = "Doğrulanıyor...";
+        loginMesajYaz("Giriş kodu doğrulanıyor...", false, false);
         try {
           var res = await api("/api/auth/passwordless/verify", "POST", {
             channel: otpDurum.login.channel || LOGIN_KANAL,
@@ -700,9 +754,13 @@
           if (window.NexTRRoleGate) window.NexTRRoleGate.yenile();
           sekmeAc("profil");
           var devirNot = (res.switched_from && res.switched_from.length) ? " (Önceki cihaz HES oturumu kapatıldı)" : "";
-          goster("Giriş başarılı (" + (res.role || "uye") + "). Hoş geldiniz, " + (res.member.full_name || res.member.email) + "." + devirNot);
+          var basariMsg = "Giriş başarılı (" + (res.role || "uye") + "). Hoş geldiniz, " + (res.member.full_name || res.member.email) + "." + devirNot;
+          if (stEl) stEl.textContent = "Giriş Başarılı";
+          loginMesajYaz(basariMsg, false, false);
         } catch (err) {
-          goster(err.message);
+          if (stEl) stEl.textContent = "Doğrulama Hatası";
+          var kayitYok2 = Boolean((err && err.data && err.data.not_registered) || (err && err.status === 404));
+          loginMesajYaz(err.message, true, kayitYok2, LOGIN_KANAL, tgt);
         }
       });
 
