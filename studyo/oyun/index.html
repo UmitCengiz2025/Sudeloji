@@ -227,7 +227,7 @@
   <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v119" />
   <link rel="stylesheet" href="/static/css/sud_card_engrave.css?v=v102" />
 </head>
-<body data-app-mode="commercial" data-sud-console-page="1" data-focused-module="control" data-focused-device="" data-pure-cards="1" data-k1-sub="" data-k6-sub="" data-page-brief="K1 İşitsel Oyun Ekranı">
+<body data-app-mode="commercial" data-sud-console-page="1" data-focused-module="control" data-focused-device="" data-cihaz-slug="" data-pure-cards="1" data-k1-sub="" data-k6-sub="" data-page-brief="K1 İşitsel Oyun Ekranı">
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
@@ -263,6 +263,7 @@
     </div>
 
     <main class="views">
+      <div id="sudArgonVisMainHost" class="sud-argon-vis-main" style="width:100%;min-height:110px;display:flex;justify-content:center;align-items:center;padding:4px 10px;position:relative;z-index:10;" aria-label="Argon Canlı Ses Görselleştirici"></div>
       
         <style id="sud-topic-bar-style">
   .sud-topic-bar {
@@ -1092,9 +1093,16 @@
   
   <script src="/static/js/core/sud_audio_watchdog.js?v=v98"></script>
   <script src="/static/js/core/sud_maestro_coach.js?v=v115"></script>
+  <script src="/static/js/nx_ses_gorsellestirici.js?v=20261212v72"></script>
+  <script src="/static/js/core/sud_physical_device_ref.js?v=20261238"></script>
   <script src="/static/js/core/sud_command_lcd.js?v=v118"></script>
   <script src="/static/js/core/sud_card_engrave.js?v=v115"></script>
   <script src="/static/js/core/sud_clinical_commentary.js?v=v115"></script>
-  <script>window.SudI18n?.applyNow?.();</script>
+  <script>
+    window.SudI18n?.applyNow?.();
+    if (typeof window.nxArgonGorsellestiriciBagla === "function") {
+      window.nxArgonGorsellestiriciBagla({ container: "#sudArgonVisMainHost", mode: "waveform", ignoreStoredMode: true, height: 40, showControls: false, showStatus: false, autoBindRouter: true });
+    }
+  </script>
 </body>
 </html>

@@ -630,7 +630,7 @@
       document.getElementById("lcdSagPta").textContent = srStr;
       document.getElementById("lcdSolPta").textContent = slStr;
       document.getElementById("lcdGrafikPta").textContent = "Sağ: " + srStr + " · Sol: " + slStr;
-      var anaSso = sR !== null ? sR : sL;
+      var anaSso = (sR !== null && sL !== null) ? Math.min(sR, sL) : (sR !== null ? sR : sL);
       var whoStr = whoSinifla(anaSso);
       document.getElementById("lcdWho").textContent = whoStr;
       document.getElementById("lcdGrafikWho").textContent = whoStr;

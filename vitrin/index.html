@@ -797,8 +797,12 @@
       var bosEl = document.getElementById("vitBosSonuc");
       var gruplar = Array.prototype.slice.call(document.querySelectorAll(".nx-vit-group"));
 
+      function trNorm(s) {
+        return String(s || "").toLocaleLowerCase("tr-TR").replace(/\u0307/g, "").trim();
+      }
+
       function uygula() {
-        var q = String((araInp && araInp.value) || "").trim().toLowerCase();
+        var q = trNorm(araInp && araInp.value);
         var toplamGorunen = 0;
         gruplar.forEach(function (sec) {
           var secGrup = sec.getAttribute("data-grup");
@@ -806,7 +810,7 @@
           var kartlar = Array.prototype.slice.call(sec.querySelectorAll(".nx-vit-card"));
           var secGorunen = 0;
           kartlar.forEach(function (kart) {
-            var metin = (kart.getAttribute("data-ad") || "") + " " + (kart.getAttribute("data-slug") || "");
+            var metin = trNorm((kart.getAttribute("data-ad") || "") + " " + (kart.getAttribute("data-slug") || ""));
             var goster = grupEslesiyor && (!q || metin.indexOf(q) !== -1);
             kart.hidden = !goster;
             if (goster) secGorunen++;

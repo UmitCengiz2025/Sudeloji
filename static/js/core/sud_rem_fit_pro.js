@@ -288,8 +288,8 @@
       if (tb) {
         const picks = [500, 1000, 2000, 3000, 4000].map((f) => s.pts.find((x) => x.freq === f));
         tb.innerHTML = `
-          <tr>${picks.map((x) => `<td>REAR ${x.rear}</td>`).join("")}</tr>
-          <tr>${picks.map((x) => `<td style="color:${Math.abs(x.diff) <= 3 ? "#22c55e" : "#ef4444"};font-weight:700;">${x.diff >= 0 ? "+" : ""}${x.diff} dB</td>`).join("")}</tr>
+          <tr><th>REAR</th>${picks.map((x) => `<td>${x.rear}</td>`).join("")}</tr>
+          <tr><th>Fark</th>${picks.map((x) => `<td style="color:${Math.abs(x.diff) <= 3 ? "#22c55e" : "#ef4444"};font-weight:700;">${x.diff >= 0 ? "+" : ""}${x.diff} dB</td>`).join("")}</tr>
         `;
       }
     }
