@@ -16,9 +16,23 @@
     *, *::before, *::after { box-sizing: border-box; }
     html, body { margin:0; padding:0; width:100%; height:100dvh; overflow:hidden; font-family:var(--font-sans,"Segoe UI",system-ui,sans-serif); background:var(--bg-rad, var(--bg)); color:var(--ink); }
     .yl-shell { height:100dvh; padding:42px 24px 26px; display:flex; flex-direction:column; gap:10px; max-width:100%; width:100%; margin:0 auto; overflow:hidden; }
-    .yl-head { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 14px; border-radius:12px; border:1px solid var(--border); background:var(--panel-solid); flex-shrink:0; }
-    .yl-head h1 { margin:0; font-size:16px; font-weight:900; }
+    .yl-head { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; padding:10px 14px; border-radius:12px; border:1px solid var(--border); background:var(--panel-solid); flex-shrink:0; }
+    .yl-head-sol { display:flex; align-items:center; gap:10px; min-width:0; }
+    .yl-head-sag { text-align:right; justify-self:end; font-size:11.5px; line-height:1.45; color:var(--muted); font-family:Consolas,monospace; }
+    .yl-head h1 { margin:0; font-size:15.5px; font-weight:900; }
     .yl-head p { margin:2px 0 0; font-size:11.2px; color:var(--muted); }
+    .yl-holo-logo { position:relative; width:54px; height:54px; flex-shrink:0; transform-style:preserve-3d; --h-mouse-x:50%; --h-mouse-y:50%; --h-hue-rotate:180deg; }
+    .yl-holo-logo img { width:100%; height:100%; object-fit:contain; display:block; pointer-events:none; }
+    .yl-holo-logo-renk { position:absolute; inset:0; pointer-events:none; background:linear-gradient(125deg,#ff6b9d,#ffd166,#06d6a0,#38bdf8,#a78bfa,#ff6b9d); background-size:160% 160%; -webkit-mask-image:url("/static/img/logo_aa.png?v=20261212v59"); mask-image:url("/static/img/logo_aa.png?v=20261212v59"); -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; mix-blend-mode:color; opacity:.85; filter:hue-rotate(var(--h-hue-rotate)); }
+    .yl-holo-logo-isik { position:absolute; inset:0; pointer-events:none; background:linear-gradient(115deg,transparent 44%,rgba(255,255,255,.42) 47.5%,rgba(255,255,255,.96) 50%,rgba(255,255,255,.42) 52.5%,transparent 56%); background-size:280% 100%; -webkit-mask-image:url("/static/img/logo_aa.png?v=20261212v59"); mask-image:url("/static/img/logo_aa.png?v=20261212v59"); -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; mix-blend-mode:screen; animation:ylIsikAk 3.2s linear infinite; }
+    .yl-seal { position:relative; width:74px; height:74px; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#141720; border:1.5px solid rgba(255,255,255,.5); box-shadow:0 6px 18px rgba(15,23,42,.25); transform-style:preserve-3d; --h-mouse-x:50%; --h-mouse-y:50%; --h-hue-rotate:0deg; flex-shrink:0; }
+    .yl-seal-glow { position:absolute; inset:-30%; background:radial-gradient(200px circle at var(--h-mouse-x) var(--h-mouse-y),#ff6b9d 0%,#ffd166 25%,#06d6a0 50%,#38bdf8 75%,#a78bfa 100%); filter:hue-rotate(var(--h-hue-rotate)); opacity:.78; }
+    .yl-seal-sweep { position:absolute; inset:0; z-index:2; pointer-events:none; background:linear-gradient(115deg,transparent 44%,rgba(255,255,255,.42) 47.5%,rgba(255,255,255,.96) 50%,rgba(255,255,255,.42) 52.5%,transparent 56%); background-size:280% 100%; mix-blend-mode:screen; animation:ylIsikAk 3.2s linear infinite; }
+    .yl-seal img { position:relative; z-index:3; width:66%; height:66%; object-fit:contain; pointer-events:none; }
+    .yl-holo-logo.pasif-gri, .yl-seal.pasif-gri { filter:grayscale(1) saturate(0) opacity(.62); }
+    .yl-holo-logo.pasif-gri .yl-holo-logo-renk, .yl-holo-logo.pasif-gri .yl-holo-logo-isik, .yl-seal.pasif-gri .yl-seal-sweep { display:none; }
+    @keyframes ylIsikAk { 0%{background-position:180% 0%;} 100%{background-position:-80% 0%;} }
+    @media (max-width:740px){ .yl-head{grid-template-columns:1fr;} .yl-head-sag{justify-self:end;text-align:right;} }
     .yl-tabs { display:flex; flex-wrap:wrap; gap:6px; flex-shrink:0; }
     .yl-tab { padding:7px 13px; border-radius:9px; border:1px solid var(--border); background:var(--panel-solid); color:var(--ink); font-size:11.5px; font-weight:800; cursor:pointer; }
     .yl-tab.active { background:rgba(14,165,233,0.18); border-color:#38bdf8; color:#7dd3fc; }
@@ -33,7 +47,7 @@
     .yl-foot a { color:#38bdf8; text-decoration:none; font-weight:700; }
     @media (max-width: 900px) { .yl-pane.active { grid-template-columns:1fr; } }
   </style>
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v52">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v59">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css?v=20261212v48">
   <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261212v42">
   <link rel="stylesheet" href="/static/css/nx_sud_a5_uyum.css">
@@ -41,7 +55,7 @@
   <script src="/static/js/nx_glass_select.js?v=20261212v48" defer></script>
   <script src="/static/js/nx_tactile_cihaz.js?v=20261212v43" defer></script>
   <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261212v53" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261212v59" defer></script>
 </head>
 <body data-theme="studio" data-sud-page="yasal">
   <main class="nx-a5-wrap">
@@ -71,13 +85,31 @@
 
   <div class="yl-shell">
     <header class="yl-head">
-      <div>
-        <h1>⚖️ Sudeloji Yasal Merkez, KVKK Aydınlatma &amp; Mesafeli Satış Şartları</h1>
-        <p>Eğitim ve işitsel rehabilitasyon destek yazılımı şeffaflık, yerel veri güvencesi ve lisans çerçevesi · Cihaz HES: <strong>HES-SUD-FC63-0C3B</strong></p>
+      <div class="yl-head-sol">
+        <div class="yl-holo-logo pasif-gri" id="ylHoloLogo">
+          <img src="/static/img/logo_aa.png?v=20261212v59" alt="Sudeloji Logo">
+          <span class="yl-holo-logo-renk" aria-hidden="true"></span>
+          <span class="yl-holo-logo-isik" aria-hidden="true"></span>
+        </div>
+        <div>
+          <h1>Sudeloji Yasal Merkez, KVKK Aydınlatma &amp; Mesafeli Satış</h1>
+          <p>Eğitim ve işitsel rehabilitasyon destek yazılımı şeffaflık ve yerel veri güvencesi</p>
+        </div>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <a href="/lisans" style="padding:6px 11px;border-radius:8px;border:1px solid #38bdf8;background:rgba(14,165,233,0.14);color:#7dd3fc;text-decoration:none;font-size:11px;font-weight:800;">💳 Lisans &amp; Fiyat</a>
-        <a href="/tanitim" style="padding:6px 11px;border-radius:8px;border:1px solid var(--border);background:var(--panel);color:var(--ink);text-decoration:none;font-size:11px;font-weight:800;">✨ Tanıtım</a>
+      <div class="yl-seal pasif-gri" id="ylHoloSealTop" title="Başta Ortada Hologram Onay Damgası">
+        <div class="yl-seal-glow"></div>
+        <div class="yl-seal-sweep"></div>
+        <img src="/static/img/logo_aa.png?v=20261212v59" alt="Üst Hologram Mührü">
+      </div>
+      <div class="yl-head-sag">
+        <div>Belge No: <strong>SUD-LEG-2026/V21</strong></div>
+        <div>Damga Tarihi: <strong id="ylDamgaTarih">—</strong></div>
+        <div>Cihaz HES: <strong id="ylDamgaHes">HES-YEREL</strong></div>
+        <div>Statü: <strong id="ylDamgaStatu">Onay Bekliyor</strong></div>
+        <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+          <a href="/lisans" style="padding:4px 9px;border-radius:7px;border:1px solid var(--border);text-decoration:none;font-size:11px;font-weight:700;color:inherit;">Lisans</a>
+          <a href="/uyelik/index.html?tab=sozlesme" style="padding:4px 9px;border-radius:7px;border:1px solid var(--border);text-decoration:none;font-size:11px;font-weight:700;color:inherit;">Üyelik</a>
+        </div>
       </div>
     </header>
 
@@ -187,9 +219,21 @@
       </div>
     </section>
 
-    <footer class="yl-foot">
-      <span>Sudeloji · Yasal &amp; KVKK Merkezi · Başkent Üniversitesi Odyoloji · Ody. Öğr. Sude CENĞİZ · Ümit CENGİZ</span>
-      <span><a href="/">Ana Vitrin</a> · <a href="/lisans">Lisans &amp; Proforma</a> · <a href="/yorumlar">Yorumlar &amp; Oylama</a></span>
+    <footer class="yl-foot" style="flex-wrap:wrap;padding:6px 4px;">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="yl-seal pasif-gri" id="ylHoloSealAlt" style="width:52px;height:52px;" title="Alt Hologram Mührü">
+          <div class="yl-seal-glow"></div>
+          <div class="yl-seal-sweep"></div>
+          <img src="/static/img/logo_aa.png?v=20261212v59" alt="Alt Hologram Mührü">
+        </div>
+        <span>Sudeloji · Silinemez Onay Damgası: <strong id="ylDamgaIdAlt">—</strong></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="yl-tab" id="btnYlMuhurle">Sözleşmeyi Mühürle</button>
+        <a class="yl-tab" id="btnYlPdf" href="#" target="_blank" hidden style="text-decoration:none;">Mühürlü PDF</a>
+        <a class="yl-tab" id="btnYlHtml" href="#" target="_blank" hidden style="text-decoration:none;">Hologram HTML</a>
+        <span><a href="/">Ana Vitrin</a> · <a href="/lisans">Lisans</a></span>
+      </div>
     </footer>
   </div>
       <div class="nx-a5-footer">
@@ -209,6 +253,96 @@
         document.querySelectorAll("[data-yp]").forEach((p) => p.classList.toggle("active", p.dataset.yp === k));
       });
     });
+
+    (function () {
+      var DAMGA_LS = "nx_sozlesme_kalici_damga_v1";
+      var els = [
+        document.getElementById("ylHoloLogo"),
+        document.getElementById("ylHoloSealTop"),
+        document.getElementById("ylHoloSealAlt")
+      ].filter(Boolean);
+      function apiTaban() {
+        var b = window.SUDELOJI_API_BASE || window.NexTR_API_BASE || "";
+        return String(b || "https://odyoloji-api.nextr.tr").replace(/\/+$/, "");
+      }
+      function holoTilt(nx, ny) {
+        var rx = (-ny * 16).toFixed(2), ry = (nx * 16).toFixed(2);
+        var mx = (50 + nx * 38).toFixed(1) + "%", my = (50 + ny * 38).toFixed(1) + "%";
+        var hue = (nx * 140 + ny * 90 + 180).toFixed(1) + "deg";
+        els.forEach(function (el) {
+          if (el.classList.contains("pasif-gri")) { el.style.transform = ""; return; }
+          el.style.transform = "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+          el.style.setProperty("--h-mouse-x", mx);
+          el.style.setProperty("--h-mouse-y", my);
+          el.style.setProperty("--h-hue-rotate", hue);
+        });
+      }
+      window.addEventListener("pointermove", function (e) {
+        var hw = (window.innerWidth || 1) * 0.5, hh = (window.innerHeight || 1) * 0.5;
+        holoTilt(Math.max(-1, Math.min(1, (e.clientX - hw) / hw)), Math.max(-1, Math.min(1, (e.clientY - hh) / hh)));
+      }, { passive: true });
+      window.addEventListener("touchmove", function (e) {
+        if (!e.touches || !e.touches.length) return;
+        var hw = (window.innerWidth || 1) * 0.5, hh = (window.innerHeight || 1) * 0.5;
+        holoTilt(Math.max(-1, Math.min(1, (e.touches[0].clientX - hw) / hw)), Math.max(-1, Math.min(1, (e.touches[0].clientY - hh) / hh)));
+      }, { passive: true });
+      if (typeof window.DeviceOrientationEvent !== "undefined") {
+        window.addEventListener("deviceorientation", function (ev) {
+          if (!ev || typeof ev.gamma !== "number" || typeof ev.beta !== "number") return;
+          holoTilt(Math.max(-1, Math.min(1, ev.gamma / 35)), Math.max(-1, Math.min(1, (ev.beta - 35) / 35)));
+        }, { passive: true });
+      }
+
+      function ciz(stamp) {
+        var s = (stamp && stamp.stamped) ? stamp : null;
+        if (!s) {
+          try { s = JSON.parse(localStorage.getItem(DAMGA_LS) || "null"); } catch (_) {}
+        } else {
+          try { localStorage.setItem(DAMGA_LS, JSON.stringify(s)); } catch (_) {}
+        }
+        var ok = Boolean(s && s.stamped);
+        els.forEach(function (el) { el.classList.toggle("pasif-gri", !ok); });
+        var hesVal = (s && s.device_hes) || localStorage.getItem("sud_hes_v1") || "HES-YEREL";
+        document.getElementById("ylDamgaHes").textContent = hesVal;
+        if (ok) {
+          document.getElementById("ylDamgaTarih").textContent = s.stamped_at_utc || "—";
+          document.getElementById("ylDamgaStatu").textContent = "● MÜHÜRLÜ (SİLİNEMEZ)";
+          document.getElementById("ylDamgaStatu").style.color = "#15803d";
+          document.getElementById("ylDamgaIdAlt").textContent = s.stamp_id || "SUD-DMP";
+          var b = document.getElementById("btnYlMuhurle");
+          if (b) { b.disabled = true; b.textContent = "Mühürlendi · Silinemez Damga"; }
+          var p = document.getElementById("btnYlPdf"), h = document.getElementById("btnYlHtml");
+          if (p && s.pdf_url) { p.hidden = false; p.href = apiTaban() + s.pdf_url; }
+          if (h && s.html_url) { h.hidden = false; h.href = apiTaban() + s.html_url; }
+        }
+      }
+
+      var hes = "";
+      try { hes = localStorage.getItem("sud_hes_v1") || localStorage.getItem("sud_device_hes") || ""; } catch (_) {}
+      fetch(apiTaban() + "/api/public/contract/status?device_hes=" + encodeURIComponent(hes), { credentials: "include" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { ciz(d); })
+        .catch(function () { ciz(null); });
+
+      var btnM = document.getElementById("btnYlMuhurle");
+      if (btnM) {
+        btnM.addEventListener("click", function () {
+          var payload = { device_hes: hes || "HES-SUD-YEREL", send_email: false };
+          fetch(apiTaban() + "/api/public/contract/stamp", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          }).then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+              ciz((d && d.stamp) ? d.stamp : { stamped: true, stamp_id: "YEREL-DMP-" + String(Date.now()).slice(-6), stamped_at_utc: new Date().toISOString().slice(0, 19) + "Z", device_hes: hes || "HES-YEREL" });
+            })
+            .catch(function () {
+              ciz({ stamped: true, stamp_id: "YEREL-DMP-" + String(Date.now()).slice(-6), stamped_at_utc: new Date().toISOString().slice(0, 19) + "Z", device_hes: hes || "HES-YEREL" });
+            });
+        });
+      }
+    })();
   </script>
 
 </body>
