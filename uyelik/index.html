@@ -9,7 +9,7 @@
   <title>Üyelik, Giriş &amp; Sözleşmeler · Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v59">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v64">
   <style>
     .nx-a5-wrap{padding:8px 14px 14px;}
     .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;}
@@ -55,10 +55,10 @@
   <script src="/config.js?v=20261210v32"></script>
   <script src="/static/js/core/sud_static_api_shim.js?v=20261210v30"></script>
   <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
-  <script src="/static/js/role_gate_ui.js?v=20261212v59"></script>
+  <script src="/static/js/role_gate_ui.js?v=20261212v64"></script>
   <script src="/static/js/nx_tactile_cihaz.js?v=20261212v43"></script>
   <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261212v59" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261212v64" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -206,6 +206,7 @@
 
         <div class="nx-a5-actions" style="margin-bottom:8px;">
           <button type="button" class="nx-a5-btn nx-a5-btn-hatirla" id="btnRegBeniHatirla" aria-pressed="true">Beni Hatırla: Aktif</button>
+          <button type="button" class="nx-a5-btn nx-a5-btn-hatirla" id="btnRegHesOtoTani" aria-pressed="true">Bu Cihazı HES Koduyla Tanı: Aktif</button>
           <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnUyeKayitOl">Üyeliği Tamamla (30 Gün Deneme)</button>
           <a href="/index.html" class="nx-a5-btn" style="text-decoration:none;">Üyeliksiz Devam Et</a>
         </div>
@@ -242,7 +243,7 @@
         <div class="nx-a5-actions" style="margin-bottom:8px;">
           <button type="button" class="nx-a5-btn nx-a5-btn-hatirla" id="btnBeniHatirla" aria-pressed="true">Beni Hatırla: Aktif (Tekrar Kod İstemez)</button>
           <button type="button" class="nx-a5-btn nx-a5-btn-uyari" id="btnBeniUnutGiris">Beni Unut</button>
-          <button type="button" class="nx-a5-btn" id="btnCihazHesTani">Bu Cihazı HES Koduyla Tanı (Tek Cihaz)</button>
+          <button type="button" class="nx-a5-btn nx-a5-btn-hatirla" id="btnCihazHesTani" aria-pressed="true">Bu Cihazı HES Koduyla Tanı: Aktif (Tek Cihaz)</button>
           <a href="/index.html" class="nx-a5-btn" style="text-decoration:none;">Üyeliksiz Devam Et</a>
         </div>
         <div id="girisForgetConfirmHost" style="margin-bottom:8px;"></div>
@@ -516,9 +517,13 @@
       var beniHatirlaAktif = (window.NexTRRoleGate && typeof window.NexTRRoleGate.beniHatirlaDurumu === "function")
         ? window.NexTRRoleGate.beniHatirlaDurumu()
         : true;
+      var hesOtoTaniAktif = (window.NexTRRoleGate && typeof window.NexTRRoleGate.hesOtoTaniDurumu === "function")
+        ? window.NexTRRoleGate.hesOtoTaniDurumu()
+        : true;
 
       function beniHatirlaCiz(durum) {
         beniHatirlaAktif = Boolean(durum);
+        try { localStorage.setItem("nx_auth_remember_me", beniHatirlaAktif ? "1" : "0"); } catch (_) {}
         var bG = document.getElementById("btnBeniHatirla");
         var bR = document.getElementById("btnRegBeniHatirla");
         if (bG) {
@@ -530,6 +535,29 @@
         if (bR) {
           bR.setAttribute("aria-pressed", beniHatirlaAktif ? "true" : "false");
           bR.textContent = beniHatirlaAktif ? "Beni Hatırla: Aktif" : "Beni Hatırla: Kapalı";
+        }
+      }
+
+      function hesOtoTaniCiz(durum) {
+        hesOtoTaniAktif = Boolean(durum);
+        if (window.NexTRRoleGate && typeof window.NexTRRoleGate.hesOtoTaniAyarla === "function") {
+          window.NexTRRoleGate.hesOtoTaniAyarla(hesOtoTaniAktif);
+        } else {
+          try { localStorage.setItem("nx_hes_oto_tani", hesOtoTaniAktif ? "1" : "0"); } catch (_) {}
+        }
+        var bH = document.getElementById("btnCihazHesTani");
+        var bRH = document.getElementById("btnRegHesOtoTani");
+        if (bH) {
+          bH.setAttribute("aria-pressed", hesOtoTaniAktif ? "true" : "false");
+          bH.textContent = hesOtoTaniAktif
+            ? "Bu Cihazı HES Koduyla Tanı: Aktif (Tek Cihaz)"
+            : "Bu Cihazı HES Koduyla Tanı: Kapalı";
+        }
+        if (bRH) {
+          bRH.setAttribute("aria-pressed", hesOtoTaniAktif ? "true" : "false");
+          bRH.textContent = hesOtoTaniAktif
+            ? "Bu Cihazı HES Koduyla Tanı: Aktif"
+            : "Bu Cihazı HES Koduyla Tanı: Kapalı";
         }
       }
 
@@ -616,7 +644,8 @@
               await window.NexTRRoleGate.beniUnut();
             }
             uyeyiFormaBas(null);
-            beniHatirlaCiz(true);
+            beniHatirlaCiz(false);
+            hesOtoTaniCiz(false);
             sekmeAc("giris");
             loginMesajYaz("Cihaz belleği ve kayıtlı oturum sıfırlandı ('Beni Unut'). Yeniden giriş için doğrulama kodu gerekecektir.", false, false);
           }
@@ -624,6 +653,7 @@
       }
 
       beniHatirlaCiz(beniHatirlaAktif);
+      hesOtoTaniCiz(hesOtoTaniAktif);
       ["btnBeniHatirla", "btnRegBeniHatirla"].forEach(function (bid) {
         var bEl = document.getElementById(bid);
         if (bEl) {
@@ -998,7 +1028,7 @@
           }
           try { sessionStorage.setItem("nx_karsilama_gecildi", "1"); } catch (_) {}
           uyeyiFormaBas(res.member);
-          if (window.NexTRRoleGate) window.NexTRRoleGate.yenile();
+          if (window.NexTRRoleGate) await window.NexTRRoleGate.yenile();
           sekmeAc("profil");
           var mailNot = (res.contract_stamp && res.contract_stamp.email_note) ? (" " + res.contract_stamp.email_note) : "";
           goster("Üyelik kaydı tamamlandı (" + (res.member.member_id || "Yerel") + ")." + mailNot);
@@ -1106,7 +1136,7 @@
           }
           try { sessionStorage.setItem("nx_karsilama_gecildi", "1"); } catch (_) {}
           uyeyiFormaBas(res.member);
-          if (window.NexTRRoleGate) window.NexTRRoleGate.yenile();
+          if (window.NexTRRoleGate) await window.NexTRRoleGate.yenile();
           sekmeAc("profil");
           var devirNot = (res.switched_from && res.switched_from.length) ? " (Önceki cihaz HES oturumu kapatıldı)" : "";
           var basariMsg = "Giriş başarılı (" + (res.role || "uye") + "). Hoş geldiniz, " + (res.member.full_name || res.member.email) + "." + devirNot;
@@ -1119,35 +1149,70 @@
         }
       });
 
-      document.getElementById("btnCihazHesTani").addEventListener("click", async function () {
-        tik();
+      async function hesIleOtomatikGirisAc(sessizMi) {
         try {
-          var res = await api("/api/auth/hes-login", "POST", { device_hes: cihazHes, device_label: navigator.platform || "Web Tarayıcı", remember_me: beniHatirlaAktif });
+          var res = await api("/api/auth/hes-login", "POST", {
+            device_hes: cihazHes,
+            device_label: navigator.platform || "Web Tarayıcı",
+            remember_me: beniHatirlaAktif
+          });
           if (res.ok && res.member) {
             if (res.session_token) {
               oturumKaydetYerel(res.session_token);
             }
             try { sessionStorage.setItem("nx_karsilama_gecildi", "1"); } catch (_) {}
             uyeyiFormaBas(res.member);
-            if (window.NexTRRoleGate) window.NexTRRoleGate.yenile();
-            sekmeAc("profil");
-            goster("Tek cihaz HES ile oturum açıldı: " + (res.member.full_name || res.member.member_id));
-            return;
+            if (window.NexTRRoleGate) await window.NexTRRoleGate.yenile();
+            if (!sessizMi) {
+              sekmeAc("profil");
+              goster("Tek cihaz HES ile oturum açıldı: " + (res.member.full_name || res.member.member_id));
+            }
+            return true;
           }
         } catch (_) {}
-        try {
-          var rec = await api("/api/public/recognize", "POST", { device_hes: cihazHes });
-          if (rec.recognized && rec.member) {
-            uyeyiFormaBas(rec.member);
-            sekmeAc("profil");
-            goster("Cihaz HES kodu ile üye tanındı: " + (rec.member.full_name || rec.member.member_id));
-          } else {
-            goster("Bu cihaz HES koduna bağlı aktif üyelik bulunamadı; Üye Ol veya Giriş Yap sekmesini kullanın.");
+        if (!sessizMi) {
+          try {
+            var rec = await api("/api/public/recognize", "POST", { device_hes: cihazHes });
+            if (rec.recognized && rec.member) {
+              uyeyiFormaBas(rec.member);
+              sekmeAc("profil");
+              goster("Cihaz HES kodu ile üye tanındı: " + (rec.member.full_name || rec.member.member_id));
+              return true;
+            } else {
+              goster("Bu cihaz HES koduna bağlı aktif üyelik bulunamadı; Üye Ol veya Giriş Yap sekmesini kullanın.");
+            }
+          } catch (err) {
+            goster(err.message);
           }
-        } catch (err) {
-          goster(err.message);
+        }
+        return false;
+      }
+
+      document.getElementById("btnCihazHesTani").addEventListener("click", async function () {
+        tik();
+        var acikOturum = Boolean(window.NexTRRoleGate && window.NexTRRoleGate.durumAl && window.NexTRRoleGate.durumAl().authenticated);
+        if (hesOtoTaniAktif && !acikOturum && cihazHes) {
+          hesOtoTaniCiz(true);
+          await hesIleOtomatikGirisAc(false);
+          return;
+        }
+        hesOtoTaniCiz(!hesOtoTaniAktif);
+        if (hesOtoTaniAktif) {
+          await hesIleOtomatikGirisAc(false);
+        } else {
+          goster("Bu cihazı HES koduyla otomatik tanıma kapatıldı.");
         }
       });
+      var btnRegHesEl = document.getElementById("btnRegHesOtoTani");
+      if (btnRegHesEl) {
+        btnRegHesEl.addEventListener("click", function () {
+          tik();
+          hesOtoTaniCiz(!hesOtoTaniAktif);
+          goster(hesOtoTaniAktif
+            ? "Bu cihazı HES koduyla otomatik tanıma etkinleştirildi."
+            : "Bu cihazı HES koduyla otomatik tanıma kapatıldı.");
+        });
+      }
 
       var qrPollTimer = 0;
       function qrPollDurdur() {
@@ -1249,6 +1314,7 @@
             phone_verify_id: otpDurum.profPhone.verified ? otpDurum.profPhone.id : ""
           });
           uyeyiFormaBas(res.member);
+          if (window.NexTRRoleGate) await window.NexTRRoleGate.yenile();
           goster("Üye bilgileri ve doğrulama durumu güncellendi.");
         } catch (err) {
           goster(err.message);
@@ -1332,6 +1398,13 @@
         try {
           var h = await api("/api/health", "GET");
           cihazHes = h.device_hes || "";
+          if (cihazHes) {
+            if (window.NexTRRoleGate && typeof window.NexTRRoleGate.hesKaydet === "function") {
+              window.NexTRRoleGate.hesKaydet(cihazHes);
+            } else {
+              try { localStorage.setItem("sud_hes_v1", cihazHes); } catch (_) {}
+            }
+          }
           document.getElementById("pillHes").textContent = "HES: " + (cihazHes || "Yerel");
           var canliMi = (h.sqlite_journal_mode === "wal");
           var pSun = document.getElementById("pillSunucu");
@@ -1348,6 +1421,20 @@
           pm.textContent = "E-posta: " + (ch.email_ready ? "Hazır" : "Yapılandırılmadı");
           pm.className = "nx-uye-pill " + (ch.email_ready ? "ok" : "");
         } catch (_) {}
+
+        var manuelCikis = false;
+        try { manuelCikis = (sessionStorage.getItem("nx_manuel_cikis") === "1"); } catch (_) {}
+        if (!manuelCikis && beniHatirlaAktif && hesOtoTaniAktif && cihazHes) {
+          var otoOk = await hesIleOtomatikGirisAc(true);
+          if (otoOk) {
+            try {
+              var csHes = await api("/api/public/contract/status?member_id=" + encodeURIComponent((aktifUye && aktifUye.member_id) || "") + "&device_hes=" + encodeURIComponent(cihazHes), "GET");
+              damgaDurumCiz(csHes);
+            } catch (_) { damgaDurumCiz(null); }
+            if (!tabParam && !qrAp) sekmeAc("profil");
+            return;
+          }
+        }
 
         try {
           var rec = await api("/api/public/recognize", "POST", {
