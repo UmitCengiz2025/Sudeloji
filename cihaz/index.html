@@ -10,7 +10,7 @@
   <title>Klinik Cihazlar · Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261236">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261237">
   <link rel="stylesheet" href="/static/css/nx_glass_select.css?v=20261212v48">
   <script src="/config.js?v=20261210v32"></script>
   <script src="/static/js/core/sud_static_api_shim.js?v=20261210v32"></script>
@@ -18,9 +18,9 @@
   <script src="/static/js/nx_glass_select.js?v=20261212v48" defer></script>
   <script src="/static/js/nx_tactile_cihaz.js?v=20261212v43" defer></script>
   <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="/static/js/nx_ses_gorsellestirici.js?v=20261236"></script>
+  <script src="/static/js/nx_ses_gorsellestirici.js?v=20261237"></script>
   <script src="/static/js/nx_simge_secici.js?v=20261236"></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261236" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261237" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -47,7 +47,6 @@
       <div class="nx-a5-sec-head">
         <h1 id="cihaz-h1">Klinik Cihazlar — 4 Üst Grup</h1>
       </div>
-      <div id="nxOsArgonVisHost" data-no-swipe="1" aria-label="Argon Canlı Ses Grafiği"></div>
       <div class="nx-proj-grid nx-proj-grid-2" aria-label="4 Klinik Üst Grup">
         <a class="nx-proj-card" href="/cihaz/gruplar/saf-ses-konusma/index.html">
           <svg class="nx-proj-card-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3"/><rect x="6" y="9" width="12" height="7" rx="1"/><circle cx="10" cy="21" r="2.2"/><path d="M7 14l2.5-2.5 2 1.5 3-3"/><path d="M21 10h5"/><path d="M21 13h4"/></svg>
@@ -87,21 +86,5 @@
       </div>
     </section>
   </main>
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      var visEl = document.getElementById("nxOsArgonVisHost");
-      if (visEl && typeof window.nxArgonGorsellestiriciBagla === "function") {
-        window.nxArgonGorsellestiriciBagla({
-          container: visEl,
-          mode: "waveform",
-          ignoreStoredMode: true,
-          height: 40,
-          showControls: false,
-          showStatus: false,
-          autoBindRouter: true
-        });
-      }
-    });
-  </script>
 </body>
 </html>
