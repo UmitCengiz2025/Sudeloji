@@ -9,7 +9,7 @@
   <title>Üyelik, Giriş &amp; Sözleşmeler · Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v52">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261212v59">
   <style>
     .nx-a5-wrap{padding:8px 14px 14px;}
     .nx-a5-bar{margin-bottom:8px;padding:4px 0 6px;}
@@ -32,14 +32,19 @@
     .nx-uye-pane{display:none;}
     .nx-uye-pane.is-active{display:block;}
     .nx-a5-btn-compact{height:34px;padding:0 10px;font-size:12.5px;white-space:nowrap;}
+    .nx-uye-teyit-kutu{margin-top:8px;padding:8px 10px;border:1px solid var(--nx-border-strong, #94a3b8);border-radius:8px;background:var(--nx-surface-alt);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--nx-text);}
+    .nx-uye-teyit-yazi{flex:1 1 220px;line-height:1.45;}
+    .nx-uye-teyit-aksiyon{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+    .nx-a5-btn-hatirla[aria-pressed="true"]{border-color:var(--nx-ok, #15803d);color:var(--nx-ok, #15803d);background:var(--nx-surface);font-weight:600;}
+    .nx-a5-btn-uyari{border-color:var(--nx-warn, #b45309);color:var(--nx-warn, #b45309);}
   </style>
   <script src="/config.js?v=20261210v32"></script>
   <script src="/static/js/core/sud_static_api_shim.js?v=20261210v30"></script>
   <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
-  <script src="/static/js/role_gate_ui.js?v=20261212v50"></script>
+  <script src="/static/js/role_gate_ui.js?v=20261212v59"></script>
   <script src="/static/js/nx_tactile_cihaz.js?v=20261212v43"></script>
   <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261212v53" defer></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261212v59" defer></script>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -144,6 +149,7 @@
             <input type="text" id="regEmailCode" class="nx-a5-input" placeholder="6 haneli kod" maxlength="6" inputmode="numeric">
             <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnRegEmailVerify">Doğrula</button>
           </div>
+          <div id="regEmailConfirmHost"></div>
         </div>
 
         <div class="nx-ac-ctrl-kutu">
@@ -154,6 +160,7 @@
             <input type="text" id="regPhoneCode" class="nx-a5-input" placeholder="6 haneli kod" maxlength="6" inputmode="numeric">
             <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnRegPhoneVerify">Doğrula</button>
           </div>
+          <div id="regPhoneConfirmHost"></div>
         </div>
 
         <div class="nx-ac-ctrl-kutu">
@@ -184,6 +191,7 @@
         </div>
 
         <div class="nx-a5-actions" style="margin-bottom:8px;">
+          <button type="button" class="nx-a5-btn nx-a5-btn-hatirla" id="btnRegBeniHatirla" aria-pressed="true">Beni Hatırla: Aktif</button>
           <button type="button" class="nx-a5-btn nx-a5-btn-primary" id="btnUyeKayitOl">Üyeliği Tamamla (30 Gün Deneme)</button>
           <a href="/index.html" class="nx-a5-btn" style="text-decoration:none;">Üyeliksiz Devam Et</a>
         </div>
@@ -213,13 +221,17 @@
             <input type="text" id="loginCode" class="nx-a5-input" placeholder="6 haneli kod" maxlength="6" inputmode="numeric">
             <button type="button" class="nx-a5-btn nx-a5-btn-compact nx-a5-btn-primary" id="btnLoginConfirm">Giriş Yap</button>
           </div>
+          <div id="loginConfirmHost"></div>
           <div id="loginInlineMsg" style="margin-top:7px;font-size:12px;color:var(--nx-text-2);line-height:1.45;"></div>
         </div>
 
         <div class="nx-a5-actions" style="margin-bottom:8px;">
+          <button type="button" class="nx-a5-btn nx-a5-btn-hatirla" id="btnBeniHatirla" aria-pressed="true">Beni Hatırla: Aktif (Tekrar Kod İstemez)</button>
+          <button type="button" class="nx-a5-btn nx-a5-btn-uyari" id="btnBeniUnutGiris">Beni Unut</button>
           <button type="button" class="nx-a5-btn" id="btnCihazHesTani">Bu Cihazı HES Koduyla Tanı (Tek Cihaz)</button>
           <a href="/index.html" class="nx-a5-btn" style="text-decoration:none;">Üyeliksiz Devam Et</a>
         </div>
+        <div id="girisForgetConfirmHost" style="margin-bottom:8px;"></div>
 
         <!-- PC / TABLET KAREKOD -> MOBİLDEN LOGIN SİNYALİ (QR_LOGIN_BRIDGE) -->
         <div class="nx-ac-ctrl-kutu" id="qrLoginKutu">
@@ -316,6 +328,7 @@
             <input type="text" id="profEmailCode" class="nx-a5-input" placeholder="6 haneli kod" maxlength="6" inputmode="numeric">
             <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnProfEmailVerify">Doğrula</button>
           </div>
+          <div id="profEmailConfirmHost"></div>
         </div>
 
         <div class="nx-ac-ctrl-kutu">
@@ -326,6 +339,7 @@
             <input type="text" id="profPhoneCode" class="nx-a5-input" placeholder="6 haneli kod" maxlength="6" inputmode="numeric">
             <button type="button" class="nx-a5-btn nx-a5-btn-compact" id="btnProfPhoneVerify">Doğrula</button>
           </div>
+          <div id="profPhoneConfirmHost"></div>
         </div>
 
         <div class="nx-a5-actions" style="margin-bottom:8px;">
@@ -333,7 +347,9 @@
           <a href="/akademi/kota/index.html" class="nx-a5-btn" data-quota-only="1" style="text-decoration:none;">Kota &amp; Üye Yönetimi</a>
           <a href="/admin/index.html" class="nx-a5-btn" data-admin-only="1" style="text-decoration:none;">Yönetici Paneli (Admin) →</a>
           <button type="button" class="nx-a5-btn" id="btnUyeCikis">Üye Oturumunu Kapat</button>
+          <button type="button" class="nx-a5-btn nx-a5-btn-uyari" id="btnBeniUnutProfil">Beni Unut</button>
         </div>
+        <div id="profForgetConfirmHost" style="margin-bottom:8px;"></div>
       </div>
 
       <!-- SEKME 4: SÖZLEŞMELER -->
@@ -382,6 +398,133 @@
       };
       var aktifUye = null;
       var cihazHes = "";
+      var beniHatirlaAktif = (window.NexTRRoleGate && typeof window.NexTRRoleGate.beniHatirlaDurumu === "function")
+        ? window.NexTRRoleGate.beniHatirlaDurumu()
+        : true;
+
+      function beniHatirlaCiz(durum) {
+        beniHatirlaAktif = Boolean(durum);
+        var bG = document.getElementById("btnBeniHatirla");
+        var bR = document.getElementById("btnRegBeniHatirla");
+        if (bG) {
+          bG.setAttribute("aria-pressed", beniHatirlaAktif ? "true" : "false");
+          bG.textContent = beniHatirlaAktif
+            ? "Beni Hatırla: Aktif (Tekrar Kod İstemez)"
+            : "Beni Hatırla: Kapalı (Yalnız Bu Oturum)";
+        }
+        if (bR) {
+          bR.setAttribute("aria-pressed", beniHatirlaAktif ? "true" : "false");
+          bR.textContent = beniHatirlaAktif ? "Beni Hatırla: Aktif" : "Beni Hatırla: Kapalı";
+        }
+      }
+
+      function oturumKaydetYerel(tok) {
+        if (!tok) return;
+        if (window.NexTRRoleGate && typeof window.NexTRRoleGate.oturumSakla === "function") {
+          window.NexTRRoleGate.oturumSakla(tok, beniHatirlaAktif);
+        } else {
+          try {
+            if (beniHatirlaAktif) localStorage.setItem("sud_auth_session_token", tok);
+            else sessionStorage.setItem("sud_auth_session_token", tok);
+          } catch (_) {}
+        }
+      }
+
+      function onayKutusuKapat(hostId) {
+        var host = document.getElementById(hostId);
+        if (host) host.innerHTML = "";
+      }
+
+      function onayKutusuAc(hostId, mesajDomKurucu, onaylaMetin, vazgecMetin, onaylaCb) {
+        var host = document.getElementById(hostId);
+        if (!host) return;
+        host.innerHTML = "";
+        var box = document.createElement("div");
+        box.className = "nx-uye-teyit-kutu";
+        var yazi = document.createElement("div");
+        yazi.className = "nx-uye-teyit-yazi";
+        mesajDomKurucu(yazi);
+        var aks = document.createElement("div");
+        aks.className = "nx-uye-teyit-aksiyon";
+        var btnOk = document.createElement("button");
+        btnOk.type = "button";
+        btnOk.className = "nx-a5-btn nx-a5-btn-compact nx-a5-btn-primary";
+        btnOk.textContent = onaylaMetin || "Onayla";
+        var btnIptal = document.createElement("button");
+        btnIptal.type = "button";
+        btnIptal.className = "nx-a5-btn nx-a5-btn-compact";
+        btnIptal.textContent = vazgecMetin || "Vazgeç";
+        btnOk.addEventListener("click", function () {
+          tik();
+          onayKutusuKapat(hostId);
+          if (typeof onaylaCb === "function") onaylaCb();
+        });
+        btnIptal.addEventListener("click", function () {
+          tik();
+          onayKutusuKapat(hostId);
+        });
+        aks.appendChild(btnOk);
+        aks.appendChild(btnIptal);
+        box.appendChild(yazi);
+        box.appendChild(aks);
+        host.appendChild(box);
+      }
+
+      function hedefBicimlendir(kanal, ham) {
+        var s = String(ham || "").trim();
+        if (kanal === "email") return s.toLowerCase();
+        var d = s.replace(/\D+/g, "");
+        if (d.length === 10 && d.charAt(0) === "5") d = "90" + d;
+        else if (d.length === 11 && d.charAt(0) === "0") d = "90" + d.slice(1);
+        if (d.length === 12 && d.slice(0, 2) === "90") {
+          return "+" + d.slice(0, 2) + " " + d.slice(2, 5) + " " + d.slice(5, 8) + " " + d.slice(8, 10) + " " + d.slice(10, 12);
+        }
+        return s;
+      }
+
+      function beniUnutOnayIste(hostId) {
+        tik();
+        onayKutusuAc(
+          hostId,
+          function (el) {
+            var st = document.createElement("strong");
+            st.textContent = "İkinci Teyit (Beni Unut): ";
+            el.appendChild(st);
+            el.appendChild(document.createTextNode(
+              "Bu cihazdaki 'Beni Hatırla' kaydı ve kayıtlı oturumunuz tamamen silinecek; bir sonraki girişte yeniden doğrulama kodu gerekecektir. Emin misiniz?"
+            ));
+          },
+          "Evet, Beni Unut",
+          "Vazgeç",
+          async function () {
+            if (window.NexTRRoleGate && typeof window.NexTRRoleGate.beniUnut === "function") {
+              await window.NexTRRoleGate.beniUnut();
+            }
+            uyeyiFormaBas(null);
+            beniHatirlaCiz(true);
+            sekmeAc("giris");
+            loginMesajYaz("Cihaz belleği ve kayıtlı oturum sıfırlandı ('Beni Unut'). Yeniden giriş için doğrulama kodu gerekecektir.", false, false);
+          }
+        );
+      }
+
+      beniHatirlaCiz(beniHatirlaAktif);
+      ["btnBeniHatirla", "btnRegBeniHatirla"].forEach(function (bid) {
+        var bEl = document.getElementById(bid);
+        if (bEl) {
+          bEl.addEventListener("click", function () {
+            tik();
+            beniHatirlaCiz(!beniHatirlaAktif);
+            goster(beniHatirlaAktif
+              ? "Beni Hatırla etkin: Giriş yaptıktan sonra bu cihazda tekrar kod istenmeyecek."
+              : "Beni Hatırla kapatıldı: Oturum yalnızca mevcut tarayıcı oturumunda tutulacak.");
+          });
+        }
+      });
+      var bUnutG = document.getElementById("btnBeniUnutGiris");
+      if (bUnutG) bUnutG.addEventListener("click", function () { beniUnutOnayIste("girisForgetConfirmHost"); });
+      var bUnutP = document.getElementById("btnBeniUnutProfil");
+      if (bUnutP) bUnutP.addEventListener("click", function () { beniUnutOnayIste("profForgetConfirmHost"); });
 
       function goster(mesaj) {
         var el = document.getElementById("uyeSonuc");
@@ -519,6 +662,7 @@
         if (cinp) cinp.value = "";
         if (st) st.textContent = "Hazır";
         otpDurum.login = { id: "", target: "", channel: v };
+        onayKutusuKapat("loginConfirmHost");
         loginMesajYaz("", false, false);
         if (v === "email") {
           if (lbl) lbl.textContent = "Kayıtlı E-posta Adresi";
@@ -646,15 +790,60 @@
         }
       }
 
-      document.getElementById("btnRegEmailSend").addEventListener("click", function () { otpIste("email", "regEmail", "regEmailStatus", "regEmail"); });
+      function dogrulamaOnayliIste(kanal, hedefElId, durumElId, stateKey, confirmHostId) {
+        tik();
+        var ham = String(document.getElementById(hedefElId).value || "").trim();
+        if (!ham) {
+          goster("Önce ilgili alana " + (kanal === "email" ? "e-posta adresi" : "WhatsApp telefon numarası") + " girin.");
+          return;
+        }
+        if (kanal === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ham)) {
+          goster("Geçerli bir e-posta adresi girin.");
+          return;
+        }
+        if (kanal === "phone" && ham.replace(/\D+/g, "").length < 10) {
+          goster("En az 10 haneli geçerli bir WhatsApp numarası girin (ör. 05XX XXX XX XX).");
+          return;
+        }
+        var gosterimHedef = hedefBicimlendir(kanal, ham);
+        onayKutusuAc(
+          confirmHostId,
+          function (el) {
+            el.appendChild(document.createTextNode(
+              kanal === "email"
+                ? "Doğrulama kartı gönderilmeden önce e-posta adresini teyit edin: "
+                : "Doğrulama kartı gönderilmeden önce WhatsApp numarasını teyit edin: "
+            ));
+            var st = document.createElement("strong");
+            st.textContent = gosterimHedef;
+            el.appendChild(st);
+          },
+          "Onayla ve Gönder",
+          "Düzenle",
+          function () { otpIste(kanal, hedefElId, durumElId, stateKey); }
+        );
+      }
+
+      document.getElementById("btnRegEmailSend").addEventListener("click", function () { dogrulamaOnayliIste("email", "regEmail", "regEmailStatus", "regEmail", "regEmailConfirmHost"); });
       document.getElementById("btnRegEmailVerify").addEventListener("click", function () { otpDogrula("regEmail", "regEmailCode", "regEmailStatus"); });
-      document.getElementById("btnRegPhoneSend").addEventListener("click", function () { otpIste("phone", "regPhone", "regPhoneStatus", "regPhone"); });
+      document.getElementById("btnRegPhoneSend").addEventListener("click", function () { dogrulamaOnayliIste("phone", "regPhone", "regPhoneStatus", "regPhone", "regPhoneConfirmHost"); });
       document.getElementById("btnRegPhoneVerify").addEventListener("click", function () { otpDogrula("regPhone", "regPhoneCode", "regPhoneStatus"); });
 
-      document.getElementById("btnProfEmailSend").addEventListener("click", function () { otpIste("email", "profEmail", "profEmailVrfLbl", "profEmail"); });
+      document.getElementById("btnProfEmailSend").addEventListener("click", function () { dogrulamaOnayliIste("email", "profEmail", "profEmailVrfLbl", "profEmail", "profEmailConfirmHost"); });
       document.getElementById("btnProfEmailVerify").addEventListener("click", function () { otpDogrula("profEmail", "profEmailCode", "profEmailVrfLbl"); });
-      document.getElementById("btnProfPhoneSend").addEventListener("click", function () { otpIste("phone", "profPhone", "profPhoneVrfLbl", "profPhone"); });
+      document.getElementById("btnProfPhoneSend").addEventListener("click", function () { dogrulamaOnayliIste("phone", "profPhone", "profPhoneVrfLbl", "profPhone", "profPhoneConfirmHost"); });
       document.getElementById("btnProfPhoneVerify").addEventListener("click", function () { otpDogrula("profPhone", "profPhoneCode", "profPhoneVrfLbl"); });
+
+      [
+        ["regEmail", "regEmailConfirmHost"],
+        ["regPhone", "regPhoneConfirmHost"],
+        ["profEmail", "profEmailConfirmHost"],
+        ["profPhone", "profPhoneConfirmHost"],
+        ["loginTarget", "loginConfirmHost"]
+      ].forEach(function (pair) {
+        var inpEl = document.getElementById(pair[0]);
+        if (inpEl) inpEl.addEventListener("input", function () { onayKutusuKapat(pair[1]); });
+      });
 
       document.getElementById("btnUyeKayitOl").addEventListener("click", async function () {
         tik();
@@ -683,10 +872,11 @@
             phone_verify_id: otpDurum.regPhone.verified ? otpDurum.regPhone.id : "",
             email_verified: otpDurum.regEmail.verified,
             phone_verified: otpDurum.regPhone.verified,
+            remember_me: beniHatirlaAktif,
             consents: consents
           });
           if (res.session_token) {
-            try { localStorage.setItem("sud_auth_session_token", res.session_token); } catch (_) {}
+            oturumKaydetYerel(res.session_token);
           }
           try { sessionStorage.setItem("nx_karsilama_gecildi", "1"); } catch (_) {}
           uyeyiFormaBas(res.member);
@@ -698,8 +888,30 @@
         }
       });
 
+      async function loginOtpGercekGonder(tgt, kanalSec) {
+        var stEl = document.getElementById("loginOtpDurum");
+        stEl.textContent = "Gönderiliyor...";
+        loginMesajYaz("Tek kullanımlık doğrulama kartı gönderiliyor...", false, false);
+        try {
+          var res = await api("/api/auth/passwordless/request-otp", "POST", { channel: kanalSec || LOGIN_KANAL, identifier: tgt, target: tgt });
+          otpDurum.login = {
+            id: res.verify_id || "",
+            verified: false,
+            target: res.resolved_target || res.target || tgt,
+            channel: res.resolved_channel || kanalSec || LOGIN_KANAL
+          };
+          stEl.textContent = res.delivery_status === "sent" ? "Kod Gönderildi" : (res.demo_code ? ("Test Kodu: " + res.demo_code) : "Kod Hazır");
+          loginMesajYaz(res.delivery_note || "Tek kullanımlık giriş kodu hazırlandı.", res.delivery_status === "failed", false);
+        } catch (err) {
+          var kayitYok = Boolean((err && err.data && err.data.not_registered) || (err && err.status === 404));
+          stEl.textContent = kayitYok ? "Kayıt Bulunamadı" : ("Hata: " + String((err && err.message) || "Bağlantı hatası").slice(0, 44));
+          loginMesajYaz(err.message, true, kayitYok, LOGIN_KANAL, tgt);
+        }
+      }
+
       document.getElementById("btnLoginSend").addEventListener("click", async function () {
         tik();
+        onayKutusuKapat("loginConfirmHost");
         var tgt = String(document.getElementById("loginTarget").value || "").trim();
         if (!tgt) {
           loginMesajYaz("Lütfen kullanıcı adı, e-posta veya WhatsApp numaranızı girin.", true, false);
@@ -709,15 +921,38 @@
         stEl.textContent = "Denetleniyor...";
         loginMesajYaz("Üyelik kaydı ve kanal kontrol ediliyor...", false, false);
         try {
-          var res = await api("/api/auth/passwordless/request-otp", "POST", { channel: LOGIN_KANAL, identifier: tgt, target: tgt });
-          otpDurum.login = {
-            id: res.verify_id || "",
-            verified: false,
-            target: res.resolved_target || res.target || tgt,
-            channel: res.resolved_channel || LOGIN_KANAL
-          };
-          stEl.textContent = res.delivery_status === "sent" ? "Kod Gönderildi" : (res.demo_code ? ("Test Kodu: " + res.demo_code) : "Kod Hazır");
-          loginMesajYaz(res.delivery_note || "Tek kullanımlık giriş kodu hazırlandı.", res.delivery_status === "failed", false);
+          var chk = await api("/api/auth/passwordless/request-otp", "POST", {
+            channel: LOGIN_KANAL,
+            identifier: tgt,
+            target: tgt,
+            check_only: true
+          });
+          var cozumKanal = chk.resolved_channel || LOGIN_KANAL;
+          var cozumHedefHam = chk.resolved_target || tgt;
+          var cozumHedef = hedefBicimlendir(cozumKanal, cozumHedefHam);
+          var uyeAd = String(chk.member_name || "").trim();
+          stEl.textContent = "Son Onay Bekliyor";
+          loginMesajYaz("Kayıtlı hedef doğrulandı. Gönderim için son onayı verin.", false, false);
+          onayKutusuAc(
+            "loginConfirmHost",
+            function (el) {
+              var acik = document.createTextNode(
+                cozumKanal === "email"
+                  ? "Kayıtlı e-posta adresine doğrulama kartı gönderilsin mi? "
+                  : "Kayıtlı WhatsApp numarasına doğrulama kartı gönderilsin mi? "
+              );
+              el.appendChild(acik);
+              var st = document.createElement("strong");
+              st.textContent = cozumHedef;
+              el.appendChild(st);
+              if (uyeAd) {
+                el.appendChild(document.createTextNode(" (" + uyeAd + ")"));
+              }
+            },
+            "Onayla ve Gönder",
+            "Düzenle",
+            function () { loginOtpGercekGonder(cozumHedefHam, cozumKanal); }
+          );
         } catch (err) {
           var kayitYok = Boolean((err && err.data && err.data.not_registered) || (err && err.status === 404));
           stEl.textContent = kayitYok ? "Kayıt Bulunamadı" : ("Hata: " + String((err && err.message) || "Bağlantı hatası").slice(0, 44));
@@ -744,10 +979,11 @@
             verify_id: otpDurum.login.id,
             code: kod,
             device_hes: cihazHes,
-            device_label: navigator.platform || "Web Tarayıcı"
+            device_label: navigator.platform || "Web Tarayıcı",
+            remember_me: beniHatirlaAktif
           });
           if (res.session_token) {
-            try { localStorage.setItem("sud_auth_session_token", res.session_token); } catch (_) {}
+            oturumKaydetYerel(res.session_token);
           }
           try { sessionStorage.setItem("nx_karsilama_gecildi", "1"); } catch (_) {}
           uyeyiFormaBas(res.member);
@@ -767,10 +1003,10 @@
       document.getElementById("btnCihazHesTani").addEventListener("click", async function () {
         tik();
         try {
-          var res = await api("/api/auth/hes-login", "POST", { device_hes: cihazHes, device_label: navigator.platform || "Web Tarayıcı" });
+          var res = await api("/api/auth/hes-login", "POST", { device_hes: cihazHes, device_label: navigator.platform || "Web Tarayıcı", remember_me: beniHatirlaAktif });
           if (res.ok && res.member) {
             if (res.session_token) {
-              try { localStorage.setItem("sud_auth_session_token", res.session_token); } catch (_) {}
+              oturumKaydetYerel(res.session_token);
             }
             try { sessionStorage.setItem("nx_karsilama_gecildi", "1"); } catch (_) {}
             uyeyiFormaBas(res.member);
@@ -819,7 +1055,7 @@
               if (st.status === "approved" && st.session_token) {
                 qrPollDurdur();
                 lbl.textContent = "Onaylandı";
-                try { localStorage.setItem("sud_auth_session_token", st.session_token); } catch (_) {}
+                oturumKaydetYerel(st.session_token);
                 try { sessionStorage.setItem("nx_karsilama_gecildi", "1"); } catch (_) {}
                 if (window.NexTRRoleGate) await window.NexTRRoleGate.yenile();
                 var rec = await api("/api/public/recognize", "POST", { member_id: st.member_id || "" }).catch(function () { return {}; });
@@ -859,10 +1095,10 @@
         var pin = String(document.getElementById("acilAdminPin").value || "").trim();
         if (!pin) { goster("Yönetici PIN girin."); return; }
         try {
-          var res = await api("/api/auth/admin-login", "POST", { pin: pin, device_hes: cihazHes });
+          var res = await api("/api/auth/admin-login", "POST", { pin: pin, device_hes: cihazHes, remember_me: beniHatirlaAktif });
           if (res.session_token) {
+            oturumKaydetYerel(res.session_token);
             try {
-              localStorage.setItem("sud_auth_session_token", res.session_token);
               sessionStorage.setItem("sudeloji_admin_pin", pin);
               sessionStorage.setItem("nx_karsilama_gecildi", "1");
             } catch (_) {}
