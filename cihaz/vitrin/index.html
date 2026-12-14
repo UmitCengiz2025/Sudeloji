@@ -9,13 +9,13 @@
   <title>27 Klinik Cihaz Vitrini · Sudeloji</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261237">
-  <script src="/config.js?v=20261210v32"></script>
-  <script src="/static/js/core/sud_static_api_shim.js?v=20261210v32"></script>
-  <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
-  <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="/static/js/nx_ses_gorsellestirici.js?v=20261237"></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261237" defer></script>
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261247">
+  <script src="/config.js?v=20261247"></script>
+  <script src="/static/js/core/sud_static_api_shim.js?v=20261247"></script>
+  <script src="/static/js/nx_tema_tekil.js?v=20261247"></script>
+  <script src="/static/js/nx_ikon_yonetici.js?v=20261247"></script>
+  <script src="/static/js/nx_ses_gorsellestirici.js?v=20261247"></script>
+  <script src="/static/js/nx_ust_bar.js?v=20261247" defer></script>
   <style>
     .nx-vit-filter-bar {
       display: flex;
@@ -60,7 +60,7 @@
     .nx-vit-search-wrap {
       flex: 1 1 190px;
       max-width: 260px;
-      min-width: 150px;
+      min-width: 140px;
     }
     .nx-vit-search-wrap input {
       width: 100%;
@@ -72,6 +72,7 @@
       color: var(--nx-text);
       font-size: 12.5px;
       outline: none;
+      box-sizing: border-box;
     }
     .nx-vit-search-wrap input:focus {
       border-color: var(--nx-accent);
@@ -79,12 +80,19 @@
     .nx-vit-groups {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
     .nx-vit-group {
       display: flex;
       flex-direction: column;
       gap: 10px;
+      min-width: 0;
+    }
+    .nx-vit-group.is-dragging-grp {
+      opacity: 0.6;
+      outline: 2px dashed var(--nx-accent);
+      outline-offset: 4px;
+      border-radius: 8px;
     }
     .nx-vit-group[hidden] {
       display: none !important;
@@ -94,14 +102,50 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 0 2px 6px;
+      padding: 2px 2px 6px;
       border-bottom: 1px solid var(--nx-border);
+    }
+    .nx-vit-grp-sol {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .nx-vit-grp-drag,
+    .nx-vit-drag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--nx-border);
+      background: var(--nx-surface);
+      color: var(--nx-muted);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      flex: 0 0 auto;
+    }
+    .nx-vit-grp-drag:active,
+    .nx-vit-drag:active {
+      cursor: grabbing;
+      border-color: var(--nx-accent);
+      color: var(--nx-accent);
+    }
+    .nx-vit-grp-drag svg,
+    .nx-vit-drag svg {
+      width: 13px;
+      height: 13px;
+      fill: currentColor;
+      pointer-events: none;
     }
     .nx-vit-grp-title {
       margin: 0;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--nx-text);
+      overflow-wrap: break-word;
     }
     .nx-vit-grp-count {
       font-size: 11.5px;
@@ -115,11 +159,12 @@
     }
     .nx-vit-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 11px;
       width: 100%;
     }
     .nx-vit-card {
+      position: relative;
       display: flex;
       flex-direction: column;
       min-width: 0;
@@ -137,8 +182,62 @@
       transform: translateY(-2px);
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
     }
+    .nx-vit-card.is-dragging-card {
+      opacity: 0.55;
+      outline: 2px dashed var(--nx-accent);
+    }
     .nx-vit-card[hidden] {
       display: none !important;
+    }
+    .nx-vit-card-tools {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      right: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .nx-vit-card-tools > * {
+      pointer-events: auto;
+    }
+    .nx-vit-star {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--nx-border);
+      background: rgba(255, 255, 255, 0.88);
+      color: #64748b;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .nx-vit-star:hover {
+      border-color: #d97706;
+      color: #d97706;
+      transform: scale(1.06);
+    }
+    .nx-vit-star.is-fav {
+      background: #fef3c7;
+      border-color: #d97706;
+      color: #b45309;
+    }
+    .nx-vit-star svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      pointer-events: none;
+    }
+    .nx-vit-star.is-fav svg {
+      fill: #f59e0b;
+      stroke: #b45309;
     }
     .nx-vit-img-box {
       width: 100%;
@@ -155,28 +254,22 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      pointer-events: none;
     }
     .nx-vit-card-body {
-      padding: 9px 11px 10px;
+      padding: 8px 10px 9px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
       min-width: 0;
       flex: 1 1 auto;
     }
     .nx-vit-card-title {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      line-height: 1.32;
+      line-height: 1.3;
       color: var(--nx-text);
       overflow-wrap: break-word;
       word-break: normal;
-    }
-    .nx-vit-card-sub {
-      margin-top: auto;
-      font-size: 11.5px;
-      color: var(--nx-accent);
-      font-weight: 500;
     }
     .nx-vit-empty {
       padding: 20px 12px;
@@ -195,14 +288,17 @@
         padding: 7px 8px 8px;
       }
       .nx-vit-card-title {
-        font-size: 12px;
-      }
-      .nx-vit-card-sub {
-        font-size: 10.5px;
+        font-size: 11.5px;
       }
       .nx-vit-search-wrap {
         max-width: 100%;
       }
+    }
+    @media (max-width: 400px) {
+      .nx-a5-wrap { padding: 6px 8px 16px; }
+      .nx-a5-sec { padding: 9px 8px; }
+      .nx-vit-pill { font-size: 11px; padding: 4px 8px; }
+      .nx-vit-grp-title { font-size: 13px; }
     }
   </style>
 </head>
@@ -213,7 +309,7 @@
         <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Sudeloji Logo">
         <div class="nx-a5-title-group">
           <span class="nx-a5-brand">Sudeloji · Cihaz Vitrini</span>
-          <span class="nx-a5-subtitle">6 klinik grup · 27 cihaz stüdyo görseli ve açıklamalar</span>
+          <span class="nx-a5-subtitle">6 klinik grup · 27 cihaz · Favoriler &amp; tut-taşı sıralama</span>
         </div>
       </div>
       <nav class="nx-a5-bar-sag" aria-label="Gezinme">
@@ -237,6 +333,7 @@
       <div class="nx-vit-filter-bar" role="region" aria-label="Grup filtresi ve cihaz arama">
         <div class="nx-vit-pills" id="vitGrupButonlar" role="group" aria-label="Cihaz Grupları">
           <button type="button" class="nx-vit-pill is-active" data-grup="tumu" aria-pressed="true">Tümü (27)</button>
+          <button type="button" class="nx-vit-pill" data-grup="favorilerim" id="vitFavPill" aria-pressed="false">★ Favorilerim (0)</button>
           
           <button type="button" class="nx-vit-pill" data-grup="saf-ses" aria-pressed="false">Saf Ses &amp; Konuşma (6)</button>
           
@@ -257,10 +354,23 @@
       </div>
 
       <div class="nx-vit-groups" id="vitGruplarHost">
+        <section class="nx-vit-group" id="vitFavoriGrup" data-grup="favorilerim" aria-labelledby="grp-h-favorilerim" hidden>
+          <div class="nx-vit-grp-head">
+            <div class="nx-vit-grp-sol">
+              <h2 class="nx-vit-grp-title" id="grp-h-favorilerim">★ Favorilerim</h2>
+            </div>
+            <span class="nx-vit-grp-count" id="vitFavSayac">0 Cihaz</span>
+          </div>
+          <div class="nx-vit-grid" id="vitFavGrid"></div>
+        </section>
+
         
         <section class="nx-vit-group" data-grup="saf-ses" aria-labelledby="grp-h-saf-ses">
           <div class="nx-vit-grp-head">
-            <h2 class="nx-vit-grp-title" id="grp-h-saf-ses">1. Saf Ses ve Konuşma Testleri</h2>
+            <div class="nx-vit-grp-sol">
+              <span class="nx-vit-grp-drag" data-no-swipe="1" title="Grubu sürükleyerek sıralayın" aria-label="Grubu sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+              <h2 class="nx-vit-grp-title" id="grp-h-saf-ses">1. Saf Ses ve Konuşma Testleri</h2>
+            </div>
             <span class="nx-vit-grp-count">6 Cihaz</span>
           </div>
           <div class="nx-vit-grid">
@@ -270,15 +380,18 @@
                data-slug="ac40"
                data-ad="ac40 saf ses odyometresi 1. saf ses ve konuşma testleri"
                data-grup="saf-ses">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="ac40" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/ac40.png?v=20261238"
+                <img src="/static/resimler/ac40.png?v=20261247"
                      alt="AC40 Saf Ses Odyometresi"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/ac40.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">AC40 Saf Ses Odyometresi</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -287,15 +400,18 @@
                data-slug="konusma"
                data-ad="konuşma odyometrisi 1. saf ses ve konuşma testleri"
                data-grup="saf-ses">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="konusma" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/konusma.png?v=20261238"
+                <img src="/static/resimler/konusma.png?v=20261247"
                      alt="Konuşma Odyometrisi"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/konusma.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">Konuşma Odyometrisi</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -304,15 +420,18 @@
                data-slug="sisi"
                data-ad="sisi kısa artış duyarlılık i̇ndeksi 1. saf ses ve konuşma testleri"
                data-grup="saf-ses">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="sisi" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/sisi.png?v=20261238"
+                <img src="/static/resimler/sisi.png?v=20261247"
                      alt="SISI Kısa Artış Duyarlılık İndeksi"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/sisi.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">SISI Kısa Artış Duyarlılık İndeksi</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -321,15 +440,18 @@
                data-slug="ten"
                data-ad="ten (hl) koklear ölü bölge testi 1. saf ses ve konuşma testleri"
                data-grup="saf-ses">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="ten" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/ten.png?v=20261238"
+                <img src="/static/resimler/ten.png?v=20261247"
                      alt="TEN (HL) Koklear Ölü Bölge Testi"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/ten.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">TEN (HL) Koklear Ölü Bölge Testi</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -338,15 +460,18 @@
                data-slug="snr"
                data-ad="snr-50 gürültüde konuşma 1. saf ses ve konuşma testleri"
                data-grup="saf-ses">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="snr" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/snr.png?v=20261238"
+                <img src="/static/resimler/snr.png?v=20261247"
                      alt="SNR-50 Gürültüde Konuşma"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/snr.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">SNR-50 Gürültüde Konuşma</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -355,15 +480,18 @@
                data-slug="ling6"
                data-ad="ling-6 konuşma sesleri testi 1. saf ses ve konuşma testleri"
                data-grup="saf-ses">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="ling6" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/ling6.png?v=20261238"
+                <img src="/static/resimler/ling6.png?v=20261247"
                      alt="Ling-6 Konuşma Sesleri Testi"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/ling6.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">Ling-6 Konuşma Sesleri Testi</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -372,7 +500,10 @@
         
         <section class="nx-vit-group" data-grup="orta-kulak" aria-labelledby="grp-h-orta-kulak">
           <div class="nx-vit-grp-head">
-            <h2 class="nx-vit-grp-title" id="grp-h-orta-kulak">2. Orta Kulak, İmitans ve Otoskopi</h2>
+            <div class="nx-vit-grp-sol">
+              <span class="nx-vit-grp-drag" data-no-swipe="1" title="Grubu sürükleyerek sıralayın" aria-label="Grubu sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+              <h2 class="nx-vit-grp-title" id="grp-h-orta-kulak">2. Orta Kulak, İmitans ve Otoskopi</h2>
+            </div>
             <span class="nx-vit-grp-count">3 Cihaz</span>
           </div>
           <div class="nx-vit-grid">
@@ -382,15 +513,18 @@
                data-slug="timpanometri"
                data-ad="klinik timpanometri &amp; refleks 2. orta kulak, i̇mitans ve otoskopi"
                data-grup="orta-kulak">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="timpanometri" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/timpanometri.png?v=20261238"
+                <img src="/static/resimler/timpanometri.png?v=20261247"
                      alt="Klinik Timpanometri &amp; Refleks"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/timpanometri.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">Klinik Timpanometri &amp; Refleks</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -399,15 +533,18 @@
                data-slug="wbt"
                data-ad="geniş bant timpanometri (titan wbt) 2. orta kulak, i̇mitans ve otoskopi"
                data-grup="orta-kulak">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="wbt" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/wbt.png?v=20261238"
+                <img src="/static/resimler/wbt.png?v=20261247"
                      alt="Geniş Bant Timpanometri (Titan WBT)"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/wbt.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">Geniş Bant Timpanometri (Titan WBT)</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -416,15 +553,18 @@
                data-slug="otoskop"
                data-ad="dijital video otoskopi 2. orta kulak, i̇mitans ve otoskopi"
                data-grup="orta-kulak">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="otoskop" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/otoskop.png?v=20261238"
+                <img src="/static/resimler/otoskop.png?v=20261247"
                      alt="Dijital Video Otoskopi"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/otoskop.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">Dijital Video Otoskopi</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -433,7 +573,10 @@
         
         <section class="nx-vit-group" data-grup="elektrofizyoloji" aria-labelledby="grp-h-elektrofizyoloji">
           <div class="nx-vit-grp-head">
-            <h2 class="nx-vit-grp-title" id="grp-h-elektrofizyoloji">3. Elektrofizyoloji ve Yenidoğan Tarama</h2>
+            <div class="nx-vit-grp-sol">
+              <span class="nx-vit-grp-drag" data-no-swipe="1" title="Grubu sürükleyerek sıralayın" aria-label="Grubu sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+              <h2 class="nx-vit-grp-title" id="grp-h-elektrofizyoloji">3. Elektrofizyoloji ve Yenidoğan Tarama</h2>
+            </div>
             <span class="nx-vit-grp-count">4 Cihaz</span>
           </div>
           <div class="nx-vit-grid">
@@ -443,15 +586,18 @@
                data-slug="abr"
                data-ad="abr / bera i̇şitsel beyinsapı 3. elektrofizyoloji ve yenidoğan tarama"
                data-grup="elektrofizyoloji">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="abr" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/abr.png?v=20261238"
+                <img src="/static/resimler/abr.png?v=20261247"
                      alt="ABR / BERA İşitsel Beyinsapı"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/abr.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">ABR / BERA İşitsel Beyinsapı</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -460,15 +606,18 @@
                data-slug="oae"
                data-ad="oae otoakustik emisyon 3. elektrofizyoloji ve yenidoğan tarama"
                data-grup="elektrofizyoloji">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="oae" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/oae.png?v=20261238"
+                <img src="/static/resimler/oae.png?v=20261247"
                      alt="OAE Otoakustik Emisyon"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/oae.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">OAE Otoakustik Emisyon</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -477,15 +626,18 @@
                data-slug="assr"
                data-ad="assr çoklu-frekans kararlı durum 3. elektrofizyoloji ve yenidoğan tarama"
                data-grup="elektrofizyoloji">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="assr" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/assr.png?v=20261238"
+                <img src="/static/resimler/assr.png?v=20261247"
                      alt="ASSR Çoklu-Frekans Kararlı Durum"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/assr.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">ASSR Çoklu-Frekans Kararlı Durum</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -494,15 +646,18 @@
                data-slug="yenidogan-tarama"
                data-ad="yenidoğan i̇şitme taraması (udi̇tp) 3. elektrofizyoloji ve yenidoğan tarama"
                data-grup="elektrofizyoloji">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="yenidogan-tarama" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/yenidogan-tarama.png?v=20261238"
+                <img src="/static/resimler/yenidogan-tarama.png?v=20261247"
                      alt="Yenidoğan İşitme Taraması (UDİTP)"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/yenidogan-tarama.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">Yenidoğan İşitme Taraması (UDİTP)</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -511,7 +666,10 @@
         
         <section class="nx-vit-group" data-grup="vestibuler" aria-labelledby="grp-h-vestibuler">
           <div class="nx-vit-grp-head">
-            <h2 class="nx-vit-grp-title" id="grp-h-vestibuler">4. Vestibüler ve Denge Testleri</h2>
+            <div class="nx-vit-grp-sol">
+              <span class="nx-vit-grp-drag" data-no-swipe="1" title="Grubu sürükleyerek sıralayın" aria-label="Grubu sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+              <h2 class="nx-vit-grp-title" id="grp-h-vestibuler">4. Vestibüler ve Denge Testleri</h2>
+            </div>
             <span class="nx-vit-grp-count">4 Cihaz</span>
           </div>
           <div class="nx-vit-grid">
@@ -521,15 +679,18 @@
                data-slug="vhit"
                data-ad="vhit video head impulse test 4. vestibüler ve denge testleri"
                data-grup="vestibuler">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="vhit" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/vhit.png?v=20261238"
+                <img src="/static/resimler/vhit.png?v=20261247"
                      alt="vHIT Video Head Impulse Test"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/vhit.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">vHIT Video Head Impulse Test</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -538,15 +699,18 @@
                data-slug="vng"
                data-ad="vng videonistagmografi 4. vestibüler ve denge testleri"
                data-grup="vestibuler">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="vng" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/vng.png?v=20261238"
+                <img src="/static/resimler/vng.png?v=20261247"
                      alt="VNG Videonistagmografi"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/vng.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">VNG Videonistagmografi</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -555,15 +719,18 @@
                data-slug="vemp"
                data-ad="cvemp / ovemp vestibüler miyojenik 4. vestibüler ve denge testleri"
                data-grup="vestibuler">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="vemp" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/vemp.png?v=20261238"
+                <img src="/static/resimler/vemp.png?v=20261247"
                      alt="cVEMP / oVEMP Vestibüler Miyojenik"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/vemp.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">cVEMP / oVEMP Vestibüler Miyojenik</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -572,15 +739,18 @@
                data-slug="vestibuler"
                data-ad="vestibüler denge &amp; kalorik lab 4. vestibüler ve denge testleri"
                data-grup="vestibuler">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="vestibuler" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/vestibuler.png?v=20261238"
+                <img src="/static/resimler/vestibuler.png?v=20261247"
                      alt="Vestibüler Denge &amp; Kalorik Lab"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/vestibuler.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">Vestibüler Denge &amp; Kalorik Lab</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -589,7 +759,10 @@
         
         <section class="nx-vit-group" data-grup="isitme-cihazi" aria-labelledby="grp-h-isitme-cihazi">
           <div class="nx-vit-grp-head">
-            <h2 class="nx-vit-grp-title" id="grp-h-isitme-cihazi">5. İşitme Cihazı, İmplant ve Tinnitus</h2>
+            <div class="nx-vit-grp-sol">
+              <span class="nx-vit-grp-drag" data-no-swipe="1" title="Grubu sürükleyerek sıralayın" aria-label="Grubu sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+              <h2 class="nx-vit-grp-title" id="grp-h-isitme-cihazi">5. İşitme Cihazı, İmplant ve Tinnitus</h2>
+            </div>
             <span class="nx-vit-grp-count">6 Cihaz</span>
           </div>
           <div class="nx-vit-grid">
@@ -599,15 +772,18 @@
                data-slug="rem-fit"
                data-ad="rem-fit gerçek kulak ölçümü 5. i̇şitme cihazı, i̇mplant ve tinnitus"
                data-grup="isitme-cihazi">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="rem-fit" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/rem-fit.png?v=20261238"
+                <img src="/static/resimler/rem-fit.png?v=20261247"
                      alt="REM-FIT Gerçek Kulak Ölçümü"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/rem-fit.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">REM-FIT Gerçek Kulak Ölçümü</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -616,15 +792,18 @@
                data-slug="hit"
                data-ad="hit akustik test kutusu (iec 60118) 5. i̇şitme cihazı, i̇mplant ve tinnitus"
                data-grup="isitme-cihazi">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="hit" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/hit.png?v=20261238"
+                <img src="/static/resimler/hit.png?v=20261247"
                      alt="HIT Akustik Test Kutusu (IEC 60118)"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/hit.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">HIT Akustik Test Kutusu (IEC 60118)</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -633,15 +812,18 @@
                data-slug="coupler-box"
                data-ad="2cc / 711 coupler kalibrasyon kutusu 5. i̇şitme cihazı, i̇mplant ve tinnitus"
                data-grup="isitme-cihazi">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="coupler-box" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/coupler-box.png?v=20261238"
+                <img src="/static/resimler/coupler-box.png?v=20261247"
                      alt="2cc / 711 Coupler Kalibrasyon Kutusu"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/coupler-box.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">2cc / 711 Coupler Kalibrasyon Kutusu</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -650,15 +832,18 @@
                data-slug="koklear-implant"
                data-ad="koklear i̇mplant map &amp; nrt 5. i̇şitme cihazı, i̇mplant ve tinnitus"
                data-grup="isitme-cihazi">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="koklear-implant" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/koklear-implant.png?v=20261238"
+                <img src="/static/resimler/koklear-implant.png?v=20261247"
                      alt="Koklear İmplant MAP &amp; NRT"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/koklear-implant.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">Koklear İmplant MAP &amp; NRT</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -667,15 +852,18 @@
                data-slug="vokoder"
                data-ad="koklear i̇mplant vokoder simülatörü 5. i̇şitme cihazı, i̇mplant ve tinnitus"
                data-grup="isitme-cihazi">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="vokoder" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/vokoder.png?v=20261238"
+                <img src="/static/resimler/vokoder.png?v=20261247"
                      alt="Koklear İmplant Vokoder Simülatörü"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/vokoder.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">Koklear İmplant Vokoder Simülatörü</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -684,15 +872,18 @@
                data-slug="tinnitus"
                data-ad="tinnitus eşleştirme &amp; notch terapi 5. i̇şitme cihazı, i̇mplant ve tinnitus"
                data-grup="isitme-cihazi">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="tinnitus" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/tinnitus.png?v=20261238"
+                <img src="/static/resimler/tinnitus.png?v=20261247"
                      alt="Tinnitus Eşleştirme &amp; Notch Terapi"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/tinnitus.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">Tinnitus Eşleştirme &amp; Notch Terapi</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -701,7 +892,10 @@
         
         <section class="nx-vit-group" data-grup="merkezi-akustik" aria-labelledby="grp-h-merkezi-akustik">
           <div class="nx-vit-grp-head">
-            <h2 class="nx-vit-grp-title" id="grp-h-merkezi-akustik">6. Merkezi İşlemleme, Maskeleme ve Oda Akustiği</h2>
+            <div class="nx-vit-grp-sol">
+              <span class="nx-vit-grp-drag" data-no-swipe="1" title="Grubu sürükleyerek sıralayın" aria-label="Grubu sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+              <h2 class="nx-vit-grp-title" id="grp-h-merkezi-akustik">6. Merkezi İşlemleme, Maskeleme ve Oda Akustiği</h2>
+            </div>
             <span class="nx-vit-grp-count">4 Cihaz</span>
           </div>
           <div class="nx-vit-grid">
@@ -711,15 +905,18 @@
                data-slug="hood"
                data-ad="hood maskeleme platosu 6. merkezi i̇şlemleme, maskeleme ve oda akustiği"
                data-grup="merkezi-akustik">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="hood" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/hood.png?v=20261238"
+                <img src="/static/resimler/hood.png?v=20261247"
                      alt="Hood Maskeleme Platosu"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/hood.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">Hood Maskeleme Platosu</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -728,15 +925,18 @@
                data-slug="rgdt"
                data-ad="rgdt zamansal boşluk algı testi 6. merkezi i̇şlemleme, maskeleme ve oda akustiği"
                data-grup="merkezi-akustik">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="rgdt" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/rgdt.png?v=20261238"
+                <img src="/static/resimler/rgdt.png?v=20261247"
                      alt="RGDT Zamansal Boşluk Algı Testi"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/rgdt.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">RGDT Zamansal Boşluk Algı Testi</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -745,15 +945,18 @@
                data-slug="capd"
                data-ad="capd merkezi i̇şitsel i̇şlemleme 6. merkezi i̇şlemleme, maskeleme ve oda akustiği"
                data-grup="merkezi-akustik">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="capd" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/capd.png?v=20261238"
+                <img src="/static/resimler/capd.png?v=20261247"
                      alt="CAPD Merkezi İşitsel İşlemleme"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/capd.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">CAPD Merkezi İşitsel İşlemleme</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -762,15 +965,18 @@
                data-slug="rt60"
                data-ad="rt60 oda akustiği &amp; çınlama süresi 6. merkezi i̇şlemleme, maskeleme ve oda akustiği"
                data-grup="merkezi-akustik">
+              <div class="nx-vit-card-tools" data-no-swipe="1">
+                <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
+                <button type="button" class="nx-vit-star" data-no-swipe="1" data-fav-slug="rt60" title="Favorilere ekle / çıkar" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg></button>
+              </div>
               <div class="nx-vit-img-box">
-                <img src="/static/resimler/rt60.png?v=20261238"
+                <img src="/static/resimler/rt60.png?v=20261247"
                      alt="RT60 Oda Akustiği &amp; Çınlama Süresi"
                      loading="lazy"
                      onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src='/static/img/devices/rt60.svg';}">
               </div>
               <div class="nx-vit-card-body">
                 <div class="nx-vit-card-title">RT60 Oda Akustiği &amp; Çınlama Süresi</div>
-                <div class="nx-vit-card-sub">Açıklama &amp; Protokol &rarr;</div>
               </div>
             </a>
             
@@ -779,10 +985,10 @@
         
       </div>
 
-      <div class="nx-vit-empty" id="vitBosSonuc" hidden>Arama kriterine uyan cihaz bulunamadı.</div>
+      <div class="nx-vit-empty" id="vitBosSonuc" hidden>Arama kriterine uyan veya favoride cihaz bulunamadı.</div>
 
       <div class="nx-a5-footer">
-        <span>Sudeloji · Görsele tıklayarak ilgili cihazın klinik açıklama ekranını açabilirsiniz</span>
+        <span>Sudeloji · Görsele tıklayarak cihazı açın; ⋮⋮ ile grup/kart sıralayın; ★ ile favoriye ekleyin</span>
         <a href="/cihaz/index.html">Klinik Konsol Grupları</a>
       </div>
     </section>
@@ -790,22 +996,124 @@
 
   <script>
     (function () {
+      var FAV_KEY = "nx_vitrin_favoriler_v1";
+      var GRP_KEY = "nx_vitrin_grup_sira_v1";
+      var KART_KEY = "nx_vitrin_kart_sira_v1";
+
       var aktifGrup = "tumu";
       var araInp = document.getElementById("vitSearchInp");
       var grupHost = document.getElementById("vitGrupButonlar");
       var sayacEl = document.getElementById("vitGorunenSayac");
       var bosEl = document.getElementById("vitBosSonuc");
-      var gruplar = Array.prototype.slice.call(document.querySelectorAll(".nx-vit-group"));
+      var gruplarHost = document.getElementById("vitGruplarHost");
+      var favGrup = document.getElementById("vitFavoriGrup");
+      var favGrid = document.getElementById("vitFavGrid");
+      var favPill = document.getElementById("vitFavPill");
+      var favSayac = document.getElementById("vitFavSayac");
 
       function trNorm(s) {
         return String(s || "").toLocaleLowerCase("tr-TR").replace(/\u0307/g, "").trim();
       }
+      function okuJson(k, def) {
+        try { var r = localStorage.getItem(k); if (r) return JSON.parse(r); } catch (_) {}
+        return def;
+      }
+      function yazJson(k, v) {
+        try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+      }
+
+      var favlar = okuJson(FAV_KEY, []);
+      if (!Array.isArray(favlar)) favlar = [];
+      var kartSiraMap = okuJson(KART_KEY, {});
+      if (!kartSiraMap || typeof kartSiraMap !== "object") kartSiraMap = {};
+
+      function siraKaydetGrup() {
+        var ids = Array.prototype.slice.call(gruplarHost.querySelectorAll(".nx-vit-group[data-grup]"))
+          .map(function (s) { return s.getAttribute("data-grup"); })
+          .filter(function (id) { return id && id !== "favorilerim"; });
+        yazJson(GRP_KEY, ids);
+      }
+
+      function siraKaydetKartlar(sec) {
+        var gid = sec.getAttribute("data-grup");
+        if (!gid) return;
+        var slugs = Array.prototype.slice.call(sec.querySelectorAll(".nx-vit-card[data-slug]"))
+          .map(function (c) { return c.getAttribute("data-slug"); })
+          .filter(Boolean);
+        kartSiraMap[gid] = slugs;
+        yazJson(KART_KEY, kartSiraMap);
+        if (gid === "favorilerim") {
+          favlar = slugs.slice();
+          yazJson(FAV_KEY, favlar);
+        }
+      }
+
+      function siraYukle() {
+        var gSira = okuJson(GRP_KEY, []);
+        if (Array.isArray(gSira) && gSira.length) {
+          gSira.forEach(function (gid) {
+            if (gid === "favorilerim") return;
+            var sec = gruplarHost.querySelector('.nx-vit-group[data-grup="' + gid + '"]');
+            if (sec) gruplarHost.appendChild(sec);
+          });
+        }
+        Array.prototype.forEach.call(gruplarHost.querySelectorAll(".nx-vit-group"), function (sec) {
+          var gid = sec.getAttribute("data-grup");
+          var list = kartSiraMap[gid];
+          var grid = sec.querySelector(".nx-vit-grid");
+          if (!grid || !Array.isArray(list) || !list.length) return;
+          list.forEach(function (slug) {
+            var card = grid.querySelector('.nx-vit-card[data-slug="' + slug + '"]');
+            if (card) grid.appendChild(card);
+          });
+        });
+      }
+
+      function yildizlariGuncelle() {
+        Array.prototype.forEach.call(document.querySelectorAll(".nx-vit-star[data-fav-slug]"), function (btn) {
+          var slug = btn.getAttribute("data-fav-slug");
+          var isF = favlar.indexOf(slug) !== -1;
+          btn.classList.toggle("is-fav", isF);
+          btn.setAttribute("aria-pressed", isF ? "true" : "false");
+        });
+      }
+
+      function favoriGrubunuCiz() {
+        if (!favGrid || !favGrup) return;
+        favGrid.innerHTML = "";
+        favlar.forEach(function (slug) {
+          var orij = gruplarHost.querySelector('.nx-vit-group:not(#vitFavoriGrup) .nx-vit-card[data-slug="' + slug + '"]');
+          if (!orij) return;
+          var klon = orij.cloneNode(true);
+          klon.setAttribute("data-grup", "favorilerim");
+          klon.hidden = false;
+          favGrid.appendChild(klon);
+        });
+        if (favPill) favPill.textContent = "★ Favorilerim (" + favlar.length + ")";
+        if (favSayac) favSayac.textContent = favlar.length + " Cihaz";
+        yildizlariGuncelle();
+      }
+
+      function toggleFavori(slug) {
+        if (!slug) return;
+        var idx = favlar.indexOf(slug);
+        if (idx === -1) favlar.push(slug);
+        else favlar.splice(idx, 1);
+        yazJson(FAV_KEY, favlar);
+        favoriGrubunuCiz();
+        uygula();
+      }
 
       function uygula() {
         var q = trNorm(araInp && araInp.value);
-        var toplamGorunen = 0;
+        var benzersizGorunen = {};
+        var gruplar = Array.prototype.slice.call(gruplarHost.querySelectorAll(".nx-vit-group"));
         gruplar.forEach(function (sec) {
           var secGrup = sec.getAttribute("data-grup");
+          if (secGrup === "favorilerim" && favlar.length === 0) {
+            sec.hidden = true;
+            return;
+          }
           var grupEslesiyor = (aktifGrup === "tumu" || aktifGrup === secGrup);
           var kartlar = Array.prototype.slice.call(sec.querySelectorAll(".nx-vit-card"));
           var secGorunen = 0;
@@ -813,16 +1121,95 @@
             var metin = trNorm((kart.getAttribute("data-ad") || "") + " " + (kart.getAttribute("data-slug") || ""));
             var goster = grupEslesiyor && (!q || metin.indexOf(q) !== -1);
             kart.hidden = !goster;
-            if (goster) secGorunen++;
+            if (goster) {
+              secGorunen++;
+              benzersizGorunen[kart.getAttribute("data-slug")] = true;
+            }
           });
           sec.hidden = (secGorunen === 0);
           var cntEl = sec.querySelector(".nx-vit-grp-count");
           if (cntEl) cntEl.textContent = secGorunen + " Cihaz";
-          toplamGorunen += secGorunen;
         });
-        if (sayacEl) sayacEl.textContent = toplamGorunen + " Cihaz";
-        if (bosEl) bosEl.hidden = (toplamGorunen > 0);
+        var topSayi = Object.keys(benzersizGorunen).length;
+        if (sayacEl) sayacEl.textContent = topSayi + " Cihaz";
+        if (bosEl) bosEl.hidden = (topSayi > 0);
       }
+
+      gruplarHost.addEventListener("click", function (ev) {
+        var star = ev.target && ev.target.closest ? ev.target.closest(".nx-vit-star") : null;
+        if (star) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          toggleFavori(star.getAttribute("data-fav-slug"));
+          return;
+        }
+        var drag = ev.target && ev.target.closest ? ev.target.closest(".nx-vit-drag, .nx-vit-grp-drag") : null;
+        if (drag) {
+          ev.preventDefault();
+          ev.stopPropagation();
+        }
+      });
+
+      /* Tut-Taşı Sıralama (Pointer Events: hem fare hem dokunmatik) */
+      var surukle = null;
+      gruplarHost.addEventListener("pointerdown", function (ev) {
+        var cardHandle = ev.target && ev.target.closest ? ev.target.closest(".nx-vit-drag") : null;
+        var grpHandle = ev.target && ev.target.closest ? ev.target.closest(".nx-vit-grp-drag") : null;
+        if (!cardHandle && !grpHandle) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+
+        if (cardHandle) {
+          var card = cardHandle.closest(".nx-vit-card");
+          var sec = card && card.closest(".nx-vit-group");
+          if (!card || !sec) return;
+          card.classList.add("is-dragging-card");
+          surukle = { tip: "kart", el: card, sec: sec, grid: sec.querySelector(".nx-vit-grid") };
+        } else if (grpHandle) {
+          var gSec = grpHandle.closest(".nx-vit-group");
+          if (!gSec || gSec.id === "vitFavoriGrup") return;
+          gSec.classList.add("is-dragging-grp");
+          surukle = { tip: "grup", el: gSec };
+        }
+        if (ev.target && ev.target.setPointerCapture) {
+          try { ev.target.setPointerCapture(ev.pointerId); } catch (_) {}
+        }
+      });
+
+      window.addEventListener("pointermove", function (ev) {
+        if (!surukle) return;
+        var elAlt = document.elementFromPoint(ev.clientX, ev.clientY);
+        if (!elAlt) return;
+        if (surukle.tip === "kart") {
+          var hedefKart = elAlt.closest ? elAlt.closest(".nx-vit-card") : null;
+          if (!hedefKart || hedefKart === surukle.el) return;
+          var hedefGrid = hedefKart.closest(".nx-vit-grid");
+          if (hedefGrid !== surukle.grid) return;
+          var rect = hedefKart.getBoundingClientRect();
+          var once = (ev.clientX < rect.left + rect.width / 2) || (ev.clientY < rect.top + rect.height / 2);
+          surukle.grid.insertBefore(surukle.el, once ? hedefKart : hedefKart.nextSibling);
+        } else if (surukle.tip === "grup") {
+          var hedefGrup = elAlt.closest ? elAlt.closest(".nx-vit-group") : null;
+          if (!hedefGrup || hedefGrup === surukle.el || hedefGrup.id === "vitFavoriGrup") return;
+          var gRect = hedefGrup.getBoundingClientRect();
+          var gOnce = ev.clientY < gRect.top + gRect.height / 2;
+          gruplarHost.insertBefore(surukle.el, gOnce ? hedefGrup : hedefGrup.nextSibling);
+        }
+      });
+
+      function bitirSurukle() {
+        if (!surukle) return;
+        if (surukle.tip === "kart") {
+          surukle.el.classList.remove("is-dragging-card");
+          siraKaydetKartlar(surukle.sec);
+        } else if (surukle.tip === "grup") {
+          surukle.el.classList.remove("is-dragging-grp");
+          siraKaydetGrup();
+        }
+        surukle = null;
+      }
+      window.addEventListener("pointerup", bitirSurukle);
+      window.addEventListener("pointercancel", bitirSurukle);
 
       if (grupHost) {
         grupHost.addEventListener("click", function (ev) {
@@ -841,6 +1228,10 @@
       if (araInp) {
         araInp.addEventListener("input", uygula);
       }
+
+      siraYukle();
+      favoriGrubunuCiz();
+      uygula();
     })();
   </script>
 </body>

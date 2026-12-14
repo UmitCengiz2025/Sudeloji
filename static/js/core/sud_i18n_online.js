@@ -104,6 +104,45 @@
     return clean;
   }
 
+  const FLAG_SVG_MAP = {
+    "tr": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="36" height="24" fill="#E30A17"/><circle cx="14.2" cy="12" r="5.6" fill="#fff"/><circle cx="15.7" cy="12" r="4.5" fill="#E30A17"/><polygon points="21.2,9.2 22.0,11.3 24.2,11.3 22.4,12.6 23.1,14.8 21.2,13.5 19.3,14.8 20.0,12.6 18.2,11.3 20.4,11.3" fill="#fff"/></svg>',
+    "en": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="36" height="24" fill="#012169"/><path d="M0,0 36,24 M36,0 0,24" stroke="#fff" stroke-width="4.8"/><path d="M0,0 36,24 M36,0 0,24" stroke="#C8102E" stroke-width="2.4"/><path d="M18,0 V24 M0,12 H36" stroke="#fff" stroke-width="7.2"/><path d="M18,0 V24 M0,12 H36" stroke="#C8102E" stroke-width="4.2"/></svg>',
+    "de": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="36" height="8" fill="#111"/><rect y="8" width="36" height="8" fill="#DD0000"/><rect y="16" width="36" height="8" fill="#FFCE00"/></svg>',
+    "fr": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="12" height="24" fill="#002395"/><rect x="12" width="12" height="24" fill="#fff"/><rect x="24" width="12" height="24" fill="#ED2939"/></svg>',
+    "es": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="36" height="24" fill="#AA151B"/><rect y="6" width="36" height="12" fill="#F1BF00"/><rect x="9" y="8.5" width="4" height="7" rx="1" fill="#AA151B"/></svg>',
+    "ar": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="36" height="24" fill="#006C35"/><path d="M8,9 H28 M11,12 H25 M10,16.5 H26 M24,15 L27,16.5 L24,18" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>',
+    "ru": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="36" height="8" fill="#fff"/><rect y="8" width="36" height="8" fill="#0039A6"/><rect y="16" width="36" height="8" fill="#D52B1E"/></svg>',
+    "zh-CN": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="36" height="24" fill="#DE2910"/><polygon points="7.5,3.5 8.6,6.8 12,6.8 9.2,8.8 10.3,12 7.5,10 4.7,12 5.8,8.8 3,6.8 6.4,6.8" fill="#FFDE00"/><circle cx="14" cy="4.2" r="1.1" fill="#FFDE00"/><circle cx="16.2" cy="6.6" r="1.1" fill="#FFDE00"/><circle cx="16.2" cy="9.8" r="1.1" fill="#FFDE00"/><circle cx="14" cy="12.2" r="1.1" fill="#FFDE00"/></svg>',
+    "ja": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><circle cx="18" cy="12" r="6.5" fill="#BC002D"/></svg>',
+    "ko": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><path d="M18,6 A6,6 0 0,1 18,18 A3,3 0 0,1 18,12 A3,3 0 0,0 18,6 Z" fill="#CD2E3A"/><path d="M18,18 A6,6 0 0,1 18,6 A3,3 0 0,1 18,12 A3,3 0 0,0 18,18 Z" fill="#0047A0"/><path d="M5,6 L9,4 M6,8 L10,6 M26,4 L30,6 M26,6 L30,8 M5,18 L9,20 M6,16 L10,18 M26,20 L30,18 M26,18 L30,16" stroke="#111" stroke-width="1.3"/></svg>',
+    "it": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="12" height="24" fill="#009246"/><rect x="12" width="12" height="24" fill="#fff"/><rect x="24" width="12" height="24" fill="#CE2B37"/></svg>',
+    "pt": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="36" height="24" fill="#009C3B"/><polygon points="18,3 33,12 18,21 3,12" fill="#FFDF00"/><circle cx="18" cy="12" r="5" fill="#002776"/><path d="M13.5,11.5 Q18,10 22.5,12.8" stroke="#fff" stroke-width="1.2" fill="none"/></svg>',
+    "nl": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="36" height="8" fill="#AE1C28"/><rect y="8" width="36" height="8" fill="#fff"/><rect y="16" width="36" height="8" fill="#21468B"/></svg>',
+    "pl": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="36" height="12" fill="#fff"/><rect y="12" width="36" height="12" fill="#DC143C"/></svg>',
+    "az": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="36" height="8" fill="#00B5E2"/><rect y="8" width="36" height="8" fill="#EF3340"/><rect y="16" width="36" height="8" fill="#509E2F"/><circle cx="17.2" cy="12" r="3.1" fill="#fff"/><circle cx="18.2" cy="12" r="2.4" fill="#EF3340"/><polygon points="21,10.5 21.5,11.5 22.5,12 21.5,12.5 21,13.5 20.5,12.5 19.5,12 20.5,11.5" fill="#fff"/></svg>',
+    "fa": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="36" height="8" fill="#239F40"/><rect y="8" width="36" height="8" fill="#fff"/><rect y="16" width="36" height="8" fill="#DA0000"/><circle cx="18" cy="12" r="2.2" fill="none" stroke="#DA0000" stroke-width="1.3"/></svg>',
+    "uk": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="36" height="12" fill="#005BBB"/><rect y="12" width="36" height="12" fill="#FFD500"/></svg>',
+    "el": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="36" height="24" fill="#0D5EAF"/><rect y="2.7" width="36" height="2.7" fill="#fff"/><rect y="8.1" width="36" height="2.7" fill="#fff"/><rect y="13.5" width="36" height="2.7" fill="#fff"/><rect y="18.9" width="36" height="2.7" fill="#fff"/><rect width="13.5" height="13.5" fill="#0D5EAF"/><rect x="5.4" width="2.7" height="13.5" fill="#fff"/><rect y="5.4" width="13.5" height="2.7" fill="#fff"/></svg>',
+    "sv": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="36" height="24" fill="#006AA7"/><rect x="10" width="4.5" height="24" fill="#FECC00"/><rect y="9.8" width="36" height="4.5" fill="#FECC00"/></svg>',
+    "hi": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="36" height="8" fill="#FF9933"/><rect y="8" width="36" height="8" fill="#fff"/><rect y="16" width="36" height="8" fill="#138808"/><circle cx="18" cy="12" r="2.7" fill="none" stroke="#000080" stroke-width="1.2"/></svg>',
+    "id": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="36" height="12" fill="#CE1126"/><rect y="12" width="36" height="12" fill="#fff"/></svg>',
+    "vi": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="36" height="24" fill="#DA251D"/><polygon points="18,5.5 19.6,10.3 24.6,10.3 20.5,13.2 22.1,18 18,15.1 13.9,18 15.5,13.2 11.4,10.3 16.4,10.3" fill="#FF0"/></svg>',
+    "ro": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="12" height="24" fill="#002B7F"/><rect x="12" width="12" height="24" fill="#FCD116"/><rect x="24" width="12" height="24" fill="#CE1126"/></svg>',
+    "bg": '<svg viewBox="0 0 36 24" class="nx-flag-svg" aria-hidden="true"><rect width="36" height="8" fill="#fff"/><rect y="8" width="36" height="8" fill="#00966E"/><rect y="16" width="36" height="8" fill="#D62612"/></svg>',
+  };
+
+  function getFlagSvg(code) {
+    const raw = String(code || "tr").trim();
+    if (FLAG_SVG_MAP[raw]) return FLAG_SVG_MAP[raw];
+    const low = raw.toLowerCase();
+    for (const k of Object.keys(FLAG_SVG_MAP)) {
+      if (k.toLowerCase() === low || k.toLowerCase().split("-")[0] === low.split("-")[0]) {
+        return FLAG_SVG_MAP[k];
+      }
+    }
+    return FLAG_SVG_MAP.tr;
+  }
+
   const FALLBACK_LANGS = [
     { code: "tr",    name: "Türkçe",           flag: "🇹🇷", rtl: false },
     { code: "en",    name: "English",          flag: "🇬🇧", rtl: false },
@@ -864,7 +903,7 @@
     const list = languages.filter((l) => !q || `${l.name} ${l.code}`.toLowerCase().includes(q));
     grid.innerHTML = list.map((l) => `
       <button type="button" class="sud-lang-item${l.code === currentLang ? " active" : ""}" data-pick-lang="${l.code}">
-        <span class="sud-lang-flag">${l.flag}</span>
+        <span class="sud-lang-flag" style="display:inline-flex;width:24px;height:16px;border-radius:3px;overflow:hidden;border:1px solid rgba(15,23,42,.18);flex:0 0 auto;">${getFlagSvg(l.code)}</span>
         <span>${l.name}</span>
         <span class="sud-lang-code">${l.code}</span>
       </button>
@@ -903,7 +942,7 @@
       <div class="sud-lang-pack-box${compact ? " is-compact" : ""}" data-no-translate="1">
         <div class="sud-lang-pack-top">
           <div class="sud-lang-pack-title">
-            <span class="sud-lang-pack-badge">${curMeta.flag} ${curMeta.name} (${curMeta.code.toUpperCase()})</span>
+            <span class="sud-lang-pack-badge" style="display:inline-flex;align-items:center;gap:6px;"><span style="display:inline-flex;width:22px;height:15px;border-radius:3px;overflow:hidden;border:1px solid rgba(15,23,42,.18);">${getFlagSvg(curMeta.code)}</span> ${curMeta.name} (${curMeta.code.toUpperCase()})</span>
             <span class="status-pill ${readyNow ? "ok" : "warn"}" id="sudLangPackStatusPill">${readyNow ? "✓ Paket Önbellekte Hazır" : "İndirilmeye Hazır"}</span>
           </div>
           ${compact ? '<a class="sud-btn" href="/ayarlar/dil">Tam Görünüm →</a>' : ""}
@@ -913,7 +952,7 @@
           <select id="sudLangPackSelect" class="f-select" data-keep-select="1" aria-label="Dil Seçimi">${optionsHtml}</select>
           <button type="button" class="sud-btn is-teal" id="sudLangPackDownloadBtn">🌐 Seçili Paketi İndir &amp; Uygula</button>
           <button type="button" class="sud-btn" id="sudLangPackReDlBtn" title="Yazı ve ses paketini sıfırdan indir">↻ Yeniden İndir</button>
-          <button type="button" class="sud-btn" id="sudLangOpenAllModalBtn">Tüm Diller (25)</button>
+          <button type="button" class="sud-btn" id="sudLangOpenAllModalBtn">Tüm Diller (24)</button>
         </div>
 
         <div id="sudLangDlBarWrap" class="sud-lang-dl-wrap" data-no-translate="1">
@@ -1410,6 +1449,8 @@
 
   global.SudI18n = {
     getLang: () => currentLang,
+    getFlagSvg,
+    FLAG_SVG_MAP,
     getBcp47,
     pickBestVoice,
     translateText,

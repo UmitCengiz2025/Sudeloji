@@ -1053,6 +1053,8 @@ const pat = /(^|[.!?]\s+)(?:\d+[.)]\s*|(?:birinci|ikinci|üçüncü)(?:\s+adım)
 s = s.replace(pat, (_, sep) => sep || "");
 s = s.replace(/(^|[.!?]\s+)([a-zçğıöşü])/g, (_, sep, ch) => (sep || "") + ch.toLocaleUpperCase("tr-TR"));
 s = s.replace(/\s*\bNeden\?\s*/g, " ");
+s = s.replace(/\(\s*(?:Odyolog|Klinik\s+Odyolog|Akademisyen|Öğrenci|Veli|Yönetici|Admin|Kullanıcı)\s*\)/gi, "");
+s = s.replace(/(?:[,.\-·—]\s*|\s+)(?:Odyolog|Klinik\s+Odyolog|Akademisyen|Öğrenci|Veli|Yönetici)\s*[.!?]?\s*$/gi, "");
 return s.replace(/\s+/g, " ").trim();
 }
 let langRespeakTimer = 0;

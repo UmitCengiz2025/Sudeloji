@@ -1165,7 +1165,7 @@ const tabBar = document.querySelector(".k2-tabs");
 const panelsHost = document.querySelector(".k2-panels, #k2Panels");
 if (tabBar && panelsHost && panelsHost.dataset.sudTabSwipe !== "1") {
 panelsHost.dataset.sudTabSwipe = "1";
-const NO_SWIPE = 'input, textarea, select, option, [type="range"], canvas, [data-no-swipe], #nxOsArgonVisHost, #sudArgonVisMainHost, #sudEdgeArgonVisHost, #nxMainArgonVisHost, .nx-vis-sahne, .nx-vis-kokpit';
+const NO_SWIPE = 'input, textarea, select, option, [type="range"], canvas, [data-no-swipe], .nx-vit-drag, .nx-vit-grp-drag, .nx-vit-star, [draggable="true"], #nxOsArgonVisHost, #nxTopArgonWaveHost, #sudArgonVisMainHost, #sudEdgeArgonVisHost, #nxMainArgonVisHost, .nx-vis-sahne, .nx-vis-kokpit';
 let sActive = false, sX = 0, sY = 0;
 const stepTab = (dir) => {
 const tabs = Array.from(tabBar.querySelectorAll("[data-k2-tab]")).filter((el) => el.offsetParent !== null);

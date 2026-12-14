@@ -1,6 +1,6 @@
 {
   "product": "Sudeloji Production Bundle",
-  "built_at_utc": "2026-12-12T22:22:24Z",
+  "built_at_utc": "2026-12-14T22:21:46Z",
   "files": {
     "nx_ses_gorsellestirici.js": {
       "raw_bytes": 66979,
@@ -133,9 +133,9 @@
       "sha256_16": "7df649d6d424458b"
     },
     "core/sud_command_lcd.js": {
-      "raw_bytes": 140121,
-      "min_bytes": 120842,
-      "sha256_16": "95696f65e3b0196c"
+      "raw_bytes": 140423,
+      "min_bytes": 121085,
+      "sha256_16": "12bc7faf4d04157b"
     },
     "core/sud_edge_guard.js": {
       "raw_bytes": 14555,
@@ -143,9 +143,9 @@
       "sha256_16": "d307999acec20c7c"
     },
     "core/sud_edge_shell.js": {
-      "raw_bytes": 68147,
-      "min_bytes": 58284,
-      "sha256_16": "e95912e3ad129b26"
+      "raw_bytes": 68203,
+      "min_bytes": 58340,
+      "sha256_16": "f838a2934918c5e2"
     },
     "core/sud_hit_pro.js": {
       "raw_bytes": 19371,
@@ -158,9 +158,9 @@
       "sha256_16": "ffe344ff7dba483e"
     },
     "core/sud_i18n_online.js": {
-      "raw_bytes": 56286,
-      "min_bytes": 47158,
-      "sha256_16": "4446db8d5bcce77c"
+      "raw_bytes": 63866,
+      "min_bytes": 54580,
+      "sha256_16": "3214bc4c70eaf9d5"
     },
     "core/sud_k1_games_holo.js": {
       "raw_bytes": 70328,
@@ -203,9 +203,9 @@
       "sha256_16": "60468e1fa89f356a"
     },
     "core/sud_physical_device_ref.js": {
-      "raw_bytes": 32304,
-      "min_bytes": 28555,
-      "sha256_16": "52acb53754d833c9"
+      "raw_bytes": 32257,
+      "min_bytes": 28310,
+      "sha256_16": "a3bd96a247a0ae3b"
     },
     "core/sud_pwa_install.js": {
       "raw_bytes": 10195,
@@ -278,9 +278,9 @@
       "sha256_16": "6fa83ab57ea63dad"
     },
     "core/sud_viewport_fit.js": {
-      "raw_bytes": 65021,
-      "min_bytes": 53511,
-      "sha256_16": "188b140926dea02b"
+      "raw_bytes": 65108,
+      "min_bytes": 53598,
+      "sha256_16": "596575336cf402d4"
     },
     "core/sud_wbt_pro.js": {
       "raw_bytes": 18032,
@@ -298,7 +298,7 @@
       "sha256_16": "8b621883b18049f9"
     }
   },
-  "total_raw_bytes": 1976217,
-  "total_min_bytes": 1671161,
+  "total_raw_bytes": 1984195,
+  "total_min_bytes": 1678724,
   "verified_by_node": true
 }

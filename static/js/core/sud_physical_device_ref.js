@@ -463,43 +463,39 @@
   }
 
   function renderDeviceHero(deviceCode) {
+    /* Görev B: Aktif ölçüm/kontrol cihaz sayfalarından stüdyo görseli kaldırıldı.
+       Stüdyo görseli yalnızca Vitrin, Fiziksel Cihaz modalı ve ?ekran=aciklama (Açıklama sekmesi) içinde gösterilir. */
     const kod = normDeviceCode(deviceCode) || resolveCurrentDeviceCode();
     const ref = DEVICE_REF_MAP[kod] || DEVICE_REF_MAP.ac40;
     const fb = ref.fallbackSvg || ("/static/img/devices/" + ref.kod + ".svg");
 
     const buildHeroHtml = () => `
-      <div class="sud-dev-hero" data-cihaz-hero="${esc(ref.kod)}" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:4px auto 10px;padding:6px 8px;width:100%;text-align:center;">
-        <img src="${esc(ref.img)}?v=20261238" alt="${esc(ref.baslik)}" data-fb="${esc(fb)}"
+      <div class="sud-dev-hero sud-dev-hero-aciklama" data-cihaz-hero="${esc(ref.kod)}" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:4px auto 10px;padding:6px 8px;width:100%;text-align:center;">
+        <img src="${esc(ref.img)}?v=20261247" alt="${esc(ref.baslik)}" data-fb="${esc(fb)}"
           onclick="window.SudPhysicalDeviceRef&&window.SudPhysicalDeviceRef.open('${esc(ref.kod)}')"
           onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src=this.dataset.fb;}"
-          style="display:block;max-height:220px;width:auto;max-width:100%;object-fit:contain;border-radius:12px;cursor:pointer;border:none;box-shadow:0 6px 20px rgba(15,23,42,0.08);" />
-        <div style="font-size:11.5px;color:var(--nx-muted,#64748b);line-height:1.3;">${esc(ref.kategori)} · Stüdyo Referans Görünümü</div>
+          style="display:block;max-height:190px;width:auto;max-width:100%;object-fit:contain;border-radius:10px;cursor:pointer;border:none;box-shadow:0 6px 20px rgba(15,23,42,0.08);" />
       </div>`;
 
-    const k2Host = document.getElementById("sudK2DeviceHeroHost");
-    if (k2Host) {
-      k2Host.innerHTML = buildHeroHtml();
-      return;
-    }
+    document.querySelectorAll(".sud-dev-hero-wrap").forEach((el) => el.remove());
 
-    const viewK2 = document.getElementById("view-k2");
-    if (viewK2) {
-      let host = viewK2.querySelector(".sud-dev-hero-wrap");
-      if (!host) {
-        host = document.createElement("div");
-        host.className = "sud-dev-hero-wrap";
-        viewK2.insertBefore(host, viewK2.firstChild);
+    const paneAciklama = document.getElementById("paneAciklama");
+    if (paneAciklama) {
+      if (!paneAciklama.querySelector(".sud-dev-hero")) {
+        const kutu = paneAciklama.querySelector(".nx-aciklama-kutu");
+        const wrap = document.createElement("div");
+        wrap.innerHTML = buildHeroHtml();
+        if (wrap.firstElementChild) {
+          paneAciklama.insertBefore(wrap.firstElementChild, kutu || paneAciklama.lastElementChild);
+        }
       }
-      host.innerHTML = buildHeroHtml();
       return;
     }
 
-    const secHead = document.querySelector(".nx-a5-sec .nx-a5-sec-head");
-    if (secHead && secHead.parentNode && !document.querySelector(".sud-dev-hero")) {
-      const wrap = document.createElement("div");
-      wrap.innerHTML = buildHeroHtml();
-      if (wrap.firstElementChild) {
-        secHead.parentNode.insertBefore(wrap.firstElementChild, secHead.nextSibling);
+    if (isExplanationRequested()) {
+      const k2Host = document.getElementById("sudK2DeviceHeroHost");
+      if (k2Host) {
+        k2Host.innerHTML = buildHeroHtml();
       }
     }
   }

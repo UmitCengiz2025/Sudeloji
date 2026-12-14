@@ -1303,7 +1303,7 @@
     if (!target || target.__sudFourWayBound) return;
     target.__sudFourWayBound = true;
 
-    const NO_SWIPE_SEL = 'input, textarea, select, option, [type="range"], canvas, [data-no-swipe], .nx-vis-sahne, .nx-vis-kokpit, #nxOsArgonVisHost, #sudArgonVisMainHost, #sudEdgeArgonVisHost, #nxMainArgonVisHost';
+    const NO_SWIPE_SEL = 'input, textarea, select, option, [type="range"], canvas, [data-no-swipe], .nx-vit-drag, .nx-vit-grp-drag, .nx-vit-star, [draggable="true"], #nxOsArgonVisHost, #nxTopArgonWaveHost, #sudArgonVisMainHost, #sudEdgeArgonVisHost, #nxMainArgonVisHost';
     let sActive = false, sX = 0, sY = 0, sSource = null;
 
     const finish = (ex, ey, ev) => {
