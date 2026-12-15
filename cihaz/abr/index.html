@@ -1155,15 +1155,27 @@
       --ch-light-c: #e5dadd;
     }
 
-    /* Tam 100dvh Grid Kilidi (Alt ve Yatay Taşma Önleyici) */
+    /* Tam 100svh / 100dvh / visualViewport Grid Kilidi (Alt ve Yatay Taşma Önleyici) */
     html, body {
       width: 100vw;
+      height: 100svh;
       height: 100dvh;
+      height: var(--app-vh, 100svh);
       max-width: 100vw;
-      max-height: 100dvh;
+      max-height: var(--app-vh, 100svh);
+      min-height: 0 !important;
       overflow: hidden;
     }
-    .ac40-viewport { width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh; overflow: hidden; }
+    .ac40-viewport {
+      width: 100vw;
+      height: 100svh;
+      height: 100dvh;
+      height: var(--app-vh, 100svh);
+      max-width: 100vw;
+      max-height: var(--app-vh, 100svh);
+      min-height: 0 !important;
+      overflow: hidden;
+    }
     .ac40-unibody {
       display: grid !important;
       grid-template-columns: minmax(0, 1fr);
@@ -1171,19 +1183,23 @@
       height: 100%;
       width: 100%;
       min-width: 0;
-      min-height: 0;
+      min-height: 0 !important;
       overflow: hidden;
       border-top: 3px solid var(--ch-accent, #1d4ed8);
     }
-    .ac40-unibody > * { min-width: 0; max-width: 100%; }
+    .ac40-unibody > * { min-width: 0; min-height: 0 !important; max-width: 100%; }
     body[data-chassis-family="electrophysiology"] .ac40-unibody {
       border-top-width: 3px;
       border-image: linear-gradient(90deg, #4f46e5 0%, #4f46e5 65%, #d97706 65%, #d97706 100%) 1;
     }
+    .ac40-oled-deck, .ac40-deck-controls,
+    .ac40-oled-col, .ac40-oled-center, .ac40-deck-col,
+    .ac40-chart-wrap {
+      min-height: 0 !important;
+    }
     .ac40-oled-deck, .ac40-deck-controls {
       flex: initial !important;
       height: 100%;
-      min-height: 0;
     }
     .ac40-oled-deck { grid-template-columns: minmax(0, 23fr) minmax(0, 52fr) minmax(0, 25fr); }
     .ac40-deck-controls { grid-template-columns: minmax(0, 31fr) minmax(0, 38fr) minmax(0, 31fr); }
@@ -1255,20 +1271,27 @@
         grid-template-rows: auto auto minmax(0, 0.94fr) minmax(0, 1.06fr);
         gap: 4px;
       }
-      .ac40-oled-deck { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-      .ac40-deck-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .ac40-oled-deck {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+      }
+      .ac40-deck-controls {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) minmax(0, 1.04fr);
+      }
       .ac40-side-lower { grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); }
       .ac40-side-lower.is-right { grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); }
     }
 
     @media (orientation: landscape) and (max-height: 560px) {
       .ac40-unibody {
-        grid-template-rows: auto auto minmax(0, 0.98fr) minmax(0, 1.02fr);
+        grid-template-rows: auto auto minmax(0, 0.96fr) minmax(0, 1.04fr);
         padding: 3px 5px;
         gap: 3px;
       }
       .ac40-oled-deck { grid-template-columns: minmax(0, 23fr) minmax(0, 52fr) minmax(0, 25fr); }
       .ac40-deck-controls { grid-template-columns: minmax(0, 34fr) minmax(0, 32fr) minmax(0, 34fr); }
+      .ac40-deck-col { gap: 2px; padding: 3px; }
       .ac40-side-lower { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); }
       .ac40-side-lower.is-right { grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); }
       .ac40-hud-dock {
@@ -1407,16 +1430,117 @@
       color: #ffffff;
     }
 
-    /* Anti-glare koyu OLED cam içinde metalik gümüş çerçeve uyumu */
+    /* ========= AYDINLIK DOKUNMATİK TIBBİ LCD PANEL (CLINICAL DAYLIGHT LCD) ========= */
     html[data-chassis-theme="light"] .ac40-oled-deck {
-      border: 1.5px solid #94a3b8;
-      box-shadow: inset 0 3px 12px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.95);
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%) !important;
+      border: 1px solid #94a3b8 !important;
+      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.08), 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+    }
+    html[data-chassis-theme="light"] .ac40-oled-col,
+    html[data-chassis-theme="light"] .ac40-oled-center {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    html[data-chassis-theme="light"] #oledCenter {
+      background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%) !important;
     }
     html[data-chassis-theme="light"] .ac40-oled-deck .ac40-sec-bar {
-      background: rgba(255, 255, 255, 0.08);
-      color: #cbd5e1;
-      border: 1px solid transparent;
+      background: rgba(15, 23, 42, 0.05) !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
     }
+    html[data-chassis-theme="light"] .ac40-oled-title,
+    html[data-chassis-theme="light"] .ac40-oled-meta,
+    html[data-chassis-theme="light"] .ac40-oled-bar-top,
+    html[data-chassis-theme="light"] .ac40-oled-bar-bot {
+      color: #0f172a !important;
+    }
+    html[data-chassis-theme="light"] .ac40-oled-meta,
+    html[data-chassis-theme="light"] .ac40-oled-bar-bot {
+      color: #334155 !important;
+    }
+    html[data-chassis-theme="light"] .ac40-oled-db {
+      color: #0f172a !important;
+    }
+    html[data-chassis-theme="light"] .ac40-oled-db small {
+      color: #475569 !important;
+    }
+    html[data-chassis-theme="light"] .ac40-metric-card,
+    html[data-chassis-theme="light"] .ac40-plateau-box,
+    html[data-chassis-theme="light"] .ac40-subview,
+    html[data-chassis-theme="light"] .ac40-sub-card {
+      background: #f8fafc !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    html[data-chassis-theme="light"] .ac40-metric-hdr {
+      color: #334155 !important;
+    }
+    html[data-chassis-theme="light"] .ac40-ear-pill.is-r {
+      background: #fee2e2 !important;
+      color: #b91c1c !important;
+      border: 1px solid #fca5a5 !important;
+    }
+    html[data-chassis-theme="light"] .ac40-ear-pill.is-l {
+      background: #dbeafe !important;
+      color: #1d4ed8 !important;
+      border: 1px solid #93c5fd !important;
+    }
+    html[data-chassis-theme="light"] .ac40-lamp {
+      background: #e2e8f0 !important;
+      color: #334155 !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+    html[data-chassis-theme="light"] .ac40-lamp.is-on {
+      background: #fef3c7 !important;
+      color: #92400e !important;
+      border-color: #f59e0b !important;
+    }
+    html[data-chassis-theme="light"] .ac40-lamp.is-pat.is-resp,
+    html[data-chassis-theme="light"] .ac40-lamp.is-resp {
+      background: #d1fae5 !important;
+      color: #065f46 !important;
+      border-color: #10b981 !important;
+    }
+    html[data-chassis-theme="light"] .ac40-oled-tab,
+    html[data-chassis-theme="light"] .ac40-sub-btn {
+      background: #f1f5f9 !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    html[data-chassis-theme="light"] .ac40-oled-tab.is-on,
+    html[data-chassis-theme="light"] .ac40-sub-btn.is-on {
+      background: var(--ch-accent-soft) !important;
+      border-color: var(--ch-accent) !important;
+      color: var(--ch-accent) !important;
+    }
+    html[data-chassis-theme="light"] .ac40-sub-btn.is-warn {
+      background: #fef3c7 !important;
+      border-color: #d97706 !important;
+      color: #92400e !important;
+    }
+    html[data-chassis-theme="light"] .ac40-warn-badge.is-mask-req {
+      background: #fef3c7 !important;
+      border-color: #d97706 !important;
+      color: #92400e !important;
+    }
+    html[data-chassis-theme="light"] .ac40-warn-badge.is-overmask {
+      background: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #991b1b !important;
+    }
+    /* Şablonlardaki inline koyu-tema renk öbeklerini Aydınlık LCD kontrastına çek */
+    html[data-chassis-theme="light"] .ac40-oled-deck [style*="#fca5a5"] { color: #b91c1c !important; }
+    html[data-chassis-theme="light"] .ac40-oled-deck [style*="#93c5fd"] { color: #1d4ed8 !important; }
+    html[data-chassis-theme="light"] .ac40-oled-deck [style*="#5eead4"],
+    html[data-chassis-theme="light"] .ac40-oled-deck [style*="#6ee7b7"] { color: #0f766e !important; }
+    html[data-chassis-theme="light"] .ac40-oled-deck [style*="#94a3b8"] { color: #475569 !important; }
+    html[data-chassis-theme="light"] #lossTypeLbl,
+    html[data-chassis-theme="light"] #valRms65,
+    html[data-chassis-theme="light"] #valJongkees { color: #0f766e !important; }
+    html[data-chassis-theme="light"] #abgVal.is-warn { color: #b45309 !important; }
+    html[data-chassis-theme="light"] .ac40-diag-lbl { color: #334155 !important; }
 
     /* Fiziksel Metalik Açık Gövde Tuş ve Enkoder Alanı */
     html[data-chassis-theme="light"] .ac40-deck-col {
@@ -1532,6 +1656,291 @@
       color: #0f172a;
     }
     html[data-chassis-theme="light"] .ac40-tooltip-title { color: var(--ch-accent, #1d4ed8); }
+
+    /* ========= v105: SÜRÜKLENEBİLİR MASKE PLATOSU BARI ========= */
+    .ac40-plateau-bar.is-interactive {
+      position: relative;
+      height: 15px;
+      cursor: ew-resize;
+      touch-action: none;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.48) 0%, rgba(245, 158, 11, 0.48) 30%, rgba(16, 185, 129, 0.62) 30%, rgba(16, 185, 129, 0.62) 72%, rgba(239, 68, 68, 0.62) 72%, rgba(239, 68, 68, 0.62) 100%);
+      border: 1px solid rgba(15, 23, 42, 0.25);
+    }
+    .ac40-plateau-bar.is-interactive::before {
+      content: "";
+      position: absolute;
+      inset: -6px 0;
+    }
+    .ac40-plateau-bar.is-interactive .ac40-plateau-needle {
+      width: 10px;
+      top: -2px;
+      bottom: -2px;
+      border-radius: 4px;
+      background: #0f172a;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.42);
+      pointer-events: none;
+    }
+    html[data-chassis-theme="dark"] .ac40-plateau-bar.is-interactive {
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+    html[data-chassis-theme="dark"] .ac40-plateau-bar.is-interactive .ac40-plateau-needle {
+      background: #f8fafc;
+      border-color: #0f172a;
+      box-shadow: 0 0 6px rgba(248, 250, 252, 0.9);
+    }
+    @media (orientation: landscape) and (max-height: 560px) {
+      .ac40-plateau-bar.is-interactive { height: 11px; }
+    }
+
+    /* ========= v105: CANLI ORTAM GÜRÜLTÜ VU-METRESİ (ÜST BAR KAPSÜL + POPOVER) ========= */
+    .ac40-vu-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .ac40-vu-mini-track {
+      position: relative;
+      width: 34px;
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, 0.22);
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.28) 0%, rgba(16, 185, 129, 0.28) 54%, rgba(245, 158, 11, 0.34) 54%, rgba(245, 158, 11, 0.34) 72%, rgba(239, 68, 68, 0.38) 72%, rgba(239, 68, 68, 0.38) 100%);
+      flex: 0 0 auto;
+    }
+    .ac40-vu-mini-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: #10b981;
+      transition: width 80ms linear, background-color 120ms ease;
+    }
+    .ac40-vu-mini-fill.is-warn { background: #f59e0b; }
+    .ac40-vu-mini-fill.is-loud { background: #ef4444; }
+    .ac40-vu-mini-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #0f172a;
+      transform: translateX(-50%);
+      left: 38.5%;
+      z-index: 2;
+    }
+    html[data-chassis-theme="dark"] .ac40-vu-mini-track { border-color: rgba(148, 163, 184, 0.32); }
+    html[data-chassis-theme="dark"] .ac40-vu-mini-marker { background: #f8fafc; }
+    @media (max-width: 440px) and (orientation: portrait) {
+      .ac40-vu-mini-track { width: 22px; height: 6px; }
+      #ambMicTxt { font-size: 7.5px; }
+    }
+
+    .ac40-vu-popover {
+      position: fixed;
+      top: 46px;
+      right: 8px;
+      width: min(352px, calc(100vw - 16px));
+      max-height: calc(var(--app-vh, 100svh) - 60px);
+      overflow-y: auto;
+      z-index: 88;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
+      font-size: 11.5px;
+      user-select: text;
+    }
+    .ac40-vu-popover.is-open { display: flex; }
+    html[data-chassis-theme="dark"] .ac40-vu-popover {
+      background: #101722;
+      border-color: rgba(148, 163, 184, 0.28);
+      color: #f1f5f9;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+    }
+    .ac40-vu-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.26);
+      padding-bottom: 6px;
+    }
+    .ac40-vu-close {
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #0f172a;
+      border-radius: 6px;
+      width: 24px;
+      height: 24px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    html[data-chassis-theme="dark"] .ac40-vu-close {
+      background: #1e293b;
+      border-color: rgba(148, 163, 184, 0.3);
+      color: #f8fafc;
+    }
+    .ac40-vu-read-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ac40-vu-live-num {
+      font-size: 16px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .ac40-vu-zone-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      border: 1px solid #10b981;
+      background: #ecfdf5;
+      color: #065f46;
+    }
+    .ac40-vu-zone-badge.is-warn { border-color: #d97706; background: #fffbeb; color: #92400e; }
+    .ac40-vu-zone-badge.is-loud { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+    .ac40-vu-bar-wrap {
+      position: relative;
+      height: 18px;
+      border-radius: 6px;
+      border: 1px solid #94a3b8;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    html[data-chassis-theme="dark"] .ac40-vu-bar-wrap {
+      background: #0b111a;
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+    .ac40-vu-bar-zones {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .ac40-vu-bar-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: rgba(16, 185, 129, 0.72);
+      transition: width 70ms linear, background-color 120ms ease;
+    }
+    .ac40-vu-bar-fill.is-warn { background: rgba(245, 158, 11, 0.78); }
+    .ac40-vu-bar-fill.is-loud { background: rgba(239, 68, 68, 0.85); }
+    .ac40-vu-thresh-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2.5px;
+      background: #0f172a;
+      transform: translateX(-50%);
+      z-index: 4;
+      pointer-events: none;
+    }
+    html[data-chassis-theme="dark"] .ac40-vu-thresh-line { background: #ffffff; }
+    .ac40-vu-thresh-tag {
+      position: absolute;
+      top: 1px;
+      right: 4px;
+      font-size: 9px;
+      font-weight: 800;
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 0 3px;
+      border-radius: 3px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    html[data-chassis-theme="dark"] .ac40-vu-thresh-tag {
+      color: #f8fafc;
+      background: rgba(15, 23, 42, 0.78);
+    }
+    .ac40-vu-alarm {
+      display: none;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #dc2626;
+      background: #fef2f2;
+      color: #991b1b;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ac40-vu-alarm.is-vis { display: block; }
+    html[data-chassis-theme="dark"] .ac40-vu-alarm {
+      background: rgba(185, 28, 28, 0.25);
+      color: #fecaca;
+    }
+    .ac40-vu-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .ac40-vu-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+    .ac40-vu-range {
+      width: 100%;
+      accent-color: var(--ch-accent, #1d4ed8);
+      cursor: pointer;
+    }
+    .ac40-vu-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .ac40-vu-btn {
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ac40-vu-btn.is-active {
+      background: var(--ch-accent, #1d4ed8);
+      border-color: var(--ch-accent, #1d4ed8);
+      color: #ffffff;
+    }
+    html[data-chassis-theme="dark"] .ac40-vu-btn {
+      background: #1e293b;
+      border-color: rgba(148, 163, 184, 0.28);
+      color: #f8fafc;
+    }
+    .ac40-vu-note {
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: #f8fafc;
+      color: #334155;
+      font-size: 10.5px;
+      line-height: 1.4;
+    }
+    html[data-chassis-theme="dark"] .ac40-vu-note {
+      background: #0b111a;
+      color: #cbd5e1;
+    }
   </style>
 </head>
 <body data-chassis-family="electrophysiology" data-default-model="abr" data-device-slug="abr" data-custom-brand="0" data-device-intro="Interacoustics Eclipse ABR işitsel beyinsapı sistemi açıldı. Elektrot empedansını kontrol ederek I, III ve V. dalga eşiklerini kaydedebilirsiniz.">
@@ -2747,9 +3156,10 @@
           svg.setAttribute("viewBox", "0 0 " + cw + " " + ch);
         }
 
-        var isLight = !!forceStaticGeom;
+        var isLight = !!forceStaticGeom || (document.documentElement.getAttribute("data-chassis-theme") !== "dark");
         var gridCol = isLight ? "#cbd5e1" : "rgba(148,163,184,0.16)";
-        var txtCol = isLight ? "#475569" : "#94a3b8";
+        var txtCol = isLight ? "#0f172a" : "#94a3b8";
+        var cardBg = isLight ? "#f8fafc" : "rgba(15,23,36,0.78)";
         var plotW = geom.W - geom.padL - geom.padR;
         var plotH = geom.H - geom.padT - geom.padB;
         var out = [];
@@ -2773,14 +3183,14 @@
             if (oaeObj) {
               out.push('<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + yDp.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(2, y0 - yDp).toFixed(1) + '" rx="3" fill="' + (b.pass ? "rgba(16,185,129,0.55)" : "rgba(239,68,68,0.45)") + '" stroke="' + (b.pass ? "#10b981" : "#ef4444") + '" stroke-width="1.2"/>');
               out.push('<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + yNf.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(2, y0 - yNf).toFixed(1) + '" fill="rgba(100,116,139,0.62)"/>');
-              out.push('<text x="' + cx.toFixed(1) + '" y="' + Math.max(geom.padT + 9, yDp - 4).toFixed(1) + '" text-anchor="middle" fill="' + (b.pass ? "#6ee7b7" : "#fca5a5") + '" font-size="8.5" font-weight="800">' + (b.snr > 0 ? "+" : "") + b.snr.toFixed(1) + ' dB</text>');
+              out.push('<text x="' + cx.toFixed(1) + '" y="' + Math.max(geom.padT + 9, yDp - 4).toFixed(1) + '" text-anchor="middle" fill="' + (b.pass ? (isLight ? "#047857" : "#6ee7b7") : (isLight ? "#b91c1c" : "#fca5a5")) + '" font-size="8.5" font-weight="800">' + (b.snr > 0 ? "+" : "") + b.snr.toFixed(1) + ' dB</text>');
             }
             out.push('<text x="' + cx.toFixed(1) + '" y="' + (geom.H - 6) + '" text-anchor="middle" fill="' + txtCol + '" font-size="8.5">' + b.khz + 'k</text>');
           });
           if (!oaeObj) {
             out.push('<text x="' + (geom.padL + plotW / 2).toFixed(1) + '" y="' + (geom.padT + plotH / 2).toFixed(1) + '" text-anchor="middle" fill="' + txtCol + '" font-size="10">OAE RUN tuşuna basarak 1.5–6 kHz DP-Gram ölçün</text>');
           } else {
-            out.push('<text x="' + (geom.W - geom.padR - 4) + '" y="' + (geom.padT + 12) + '" text-anchor="end" fill="' + (oaeObj.verdict === "PASS" ? "#6ee7b7" : "#fca5a5") + '" font-size="10" font-weight="800">' + oaeObj.mode + ': ' + oaeObj.verdict + ' (SNR ≥ 6 dB)</text>');
+            out.push('<text x="' + (geom.W - geom.padR - 4) + '" y="' + (geom.padT + 12) + '" text-anchor="end" fill="' + (oaeObj.verdict === "PASS" ? (isLight ? "#047857" : "#6ee7b7") : (isLight ? "#b91c1c" : "#fca5a5")) + '" font-size="10" font-weight="800">' + oaeObj.mode + ': ' + oaeObj.verdict + ' (SNR ≥ 6 dB)</text>');
           }
           svg.innerHTML = out.join("");
           return;
@@ -2805,13 +3215,13 @@
               var y = geom.padT + (pt.ehl / 110) * plotH;
               return (idx === 0 ? "M" : "L") + x.toFixed(1) + "," + y.toFixed(1);
             }).join(" ");
-            var strokeC = state.ear === "R" ? "#ef4444" : "#3b82f6";
+            var strokeC = state.ear === "R" ? "#dc2626" : "#1d4ed8";
             out.push('<path d="' + dAssr + '" fill="none" stroke="' + strokeC + '" stroke-width="2.2"/>');
             assrPts.forEach(function (pt, idx) {
               var x = geom.padL + cwA * (idx + 0.5);
               var y = geom.padT + (pt.ehl / 110) * plotH;
               out.push('<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4" fill="' + strokeC + '" stroke="#ffffff" stroke-width="1.2"/>');
-              out.push('<text x="' + x.toFixed(1) + '" y="' + (y - 7).toFixed(1) + '" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-weight="800">' + pt.ehl + ' eHL</text>');
+              out.push('<text x="' + x.toFixed(1) + '" y="' + (y - 7).toFixed(1) + '" text-anchor="middle" fill="' + txtCol + '" font-size="8.5" font-weight="800">' + pt.ehl + ' eHL</text>');
             });
           } else {
             out.push('<text x="' + (geom.padL + plotW / 2).toFixed(1) + '" y="' + (geom.padT + plotH / 2).toFixed(1) + '" text-anchor="middle" fill="' + txtCol + '" font-size="10">ASSR RUN basarak 500–4000 Hz tahmini eHL eğrisi oluşturun</text>');
@@ -2825,14 +3235,14 @@
           var aabr35 = state.abrTraces[state.ear][35];
           var aabrOk = aabr35 && aabr35.lats && aabr35.lats.V !== null;
           var ansdWarn = oaeS && oaeS.verdict === "PASS" && aabr35 && !aabrOk;
-          out.push('<rect x="' + geom.padL + '" y="' + (geom.padT + 8) + '" width="' + (plotW * 0.46).toFixed(1) + '" height="' + (plotH - 18).toFixed(1) + '" rx="8" fill="rgba(15,23,36,0.78)" stroke="rgba(148,163,184,0.28)"/>');
-          out.push('<rect x="' + (geom.padL + plotW * 0.52).toFixed(1) + '" y="' + (geom.padT + 8) + '" width="' + (plotW * 0.46).toFixed(1) + '" height="' + (plotH - 18).toFixed(1) + '" rx="8" fill="rgba(15,23,36,0.78)" stroke="rgba(148,163,184,0.28)"/>');
-          out.push('<text x="' + (geom.padL + plotW * 0.23).toFixed(1) + '" y="' + (geom.padT + 36) + '" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="800">TEOAE TARAMA</text>');
-          out.push('<text x="' + (geom.padL + plotW * 0.23).toFixed(1) + '" y="' + (geom.padT + 66) + '" text-anchor="middle" fill="' + (oaeS ? (oaeS.verdict === "PASS" ? "#6ee7b7" : "#fca5a5") : "#cbd5e1") + '" font-size="16" font-weight="800">' + (oaeS ? oaeS.verdict : "BEKLİYOR") + '</text>');
-          out.push('<text x="' + (geom.padL + plotW * 0.75).toFixed(1) + '" y="' + (geom.padT + 36) + '" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="800">aABR (35 dB nHL)</text>');
-          out.push('<text x="' + (geom.padL + plotW * 0.75).toFixed(1) + '" y="' + (geom.padT + 66) + '" text-anchor="middle" fill="' + (aabr35 ? (aabrOk ? "#6ee7b7" : "#fca5a5") : "#cbd5e1") + '" font-size="16" font-weight="800">' + (aabr35 ? (aabrOk ? "PASS" : "REFER") : "BEKLİYOR") + '</text>');
+          out.push('<rect x="' + geom.padL + '" y="' + (geom.padT + 8) + '" width="' + (plotW * 0.46).toFixed(1) + '" height="' + (plotH - 18).toFixed(1) + '" rx="8" fill="' + cardBg + '" stroke="' + gridCol + '"/>');
+          out.push('<rect x="' + (geom.padL + plotW * 0.52).toFixed(1) + '" y="' + (geom.padT + 8) + '" width="' + (plotW * 0.46).toFixed(1) + '" height="' + (plotH - 18).toFixed(1) + '" rx="8" fill="' + cardBg + '" stroke="' + gridCol + '"/>');
+          out.push('<text x="' + (geom.padL + plotW * 0.23).toFixed(1) + '" y="' + (geom.padT + 36) + '" text-anchor="middle" fill="' + (isLight ? "#334155" : "#94a3b8") + '" font-size="10" font-weight="800">TEOAE TARAMA</text>');
+          out.push('<text x="' + (geom.padL + plotW * 0.23).toFixed(1) + '" y="' + (geom.padT + 66) + '" text-anchor="middle" fill="' + (oaeS ? (oaeS.verdict === "PASS" ? (isLight ? "#047857" : "#6ee7b7") : (isLight ? "#b91c1c" : "#fca5a5")) : txtCol) + '" font-size="16" font-weight="800">' + (oaeS ? oaeS.verdict : "BEKLİYOR") + '</text>');
+          out.push('<text x="' + (geom.padL + plotW * 0.75).toFixed(1) + '" y="' + (geom.padT + 36) + '" text-anchor="middle" fill="' + (isLight ? "#334155" : "#94a3b8") + '" font-size="10" font-weight="800">aABR (35 dB nHL)</text>');
+          out.push('<text x="' + (geom.padL + plotW * 0.75).toFixed(1) + '" y="' + (geom.padT + 66) + '" text-anchor="middle" fill="' + (aabr35 ? (aabrOk ? (isLight ? "#047857" : "#6ee7b7") : (isLight ? "#b91c1c" : "#fca5a5")) : txtCol) + '" font-size="16" font-weight="800">' + (aabr35 ? (aabrOk ? "PASS" : "REFER") : "BEKLİYOR") + '</text>');
           if (ansdWarn) {
-            out.push('<text x="' + (geom.padL + plotW / 2).toFixed(1) + '" y="' + (geom.H - 22) + '" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-weight="800">! DİKKAT: OAE PASS + aABR REFER -> Nöropati / ANSD Şüphesi</text>');
+            out.push('<text x="' + (geom.padL + plotW / 2).toFixed(1) + '" y="' + (geom.H - 22) + '" text-anchor="middle" fill="' + (isLight ? "#b45309" : "#fbbf24") + '" font-size="9.5" font-weight="800">! DİKKAT: OAE PASS + aABR REFER -> Nöropati / ANSD Şüphesi</text>');
           }
           svg.innerHTML = out.join("");
           return;
@@ -2847,7 +3257,7 @@
 
         var tracesObj = state.abrTraces[state.ear];
         var dbs = Object.keys(tracesObj).map(Number).sort(function (a, b) { return b - a; });
-        var earCol = state.ear === "R" ? "#ef4444" : "#3b82f6";
+        var earCol = state.ear === "R" ? (isLight ? "#dc2626" : "#ef4444") : (isLight ? "#1d4ed8" : "#3b82f6");
 
         if (!dbs.length) {
           out.push('<text x="' + (geom.padL + plotW / 2).toFixed(1) + '" y="' + (geom.padT + plotH / 2).toFixed(1) + '" text-anchor="middle" fill="' + txtCol + '" font-size="10">START / STOP ile ' + state.abrDb + ' dB nHL ABR ortalaması başlatın</text>');
@@ -2861,7 +3271,7 @@
             var baseY = geom.padT + stepY * (rowIdx + 0.54);
             var isCurDb = (dbVal === state.abrDb);
             out.push('<line x1="' + geom.padL + '" y1="' + baseY.toFixed(1) + '" x2="' + (geom.W - geom.padR) + '" y2="' + baseY.toFixed(1) + '" stroke="' + gridCol + '" stroke-dasharray="2 3" stroke-width="0.8"/>');
-            out.push('<text x="' + (geom.padL - 5) + '" y="' + (baseY + 3).toFixed(1) + '" text-anchor="end" fill="' + (isCurDb ? "#fbbf24" : txtCol) + '" font-size="8.5" font-weight="800">' + dbVal + '</text>');
+            out.push('<text x="' + (geom.padL - 5) + '" y="' + (baseY + 3).toFixed(1) + '" text-anchor="end" fill="' + (isCurDb ? (isLight ? "#b45309" : "#fbbf24") : txtCol) + '" font-size="8.5" font-weight="800">' + dbVal + '</text>');
 
             var dWave = tr.pts.map(function (pt, idx) {
               var x = msToX(pt.t, geom);
@@ -2875,7 +3285,7 @@
               var dB = trB.pts.map(function (pt, idx) {
                 return (idx === 0 ? "M" : "L") + msToX(pt.t, geom).toFixed(1) + "," + (baseY - pt.y * uvScale).toFixed(1);
               }).join(" ");
-              out.push('<path d="' + dB + '" fill="none" stroke="#94a3b8" stroke-width="1.0" stroke-dasharray="3 2" opacity="0.7"/>');
+              out.push('<path d="' + dB + '" fill="none" stroke="#64748b" stroke-width="1.0" stroke-dasharray="3 2" opacity="0.75"/>');
             }
 
             if (state.cmOverlay && isCurDb && !forceStaticGeom) {
@@ -2883,7 +3293,7 @@
               var dC = trCond.pts.map(function (pt, idx) {
                 return (idx === 0 ? "M" : "L") + msToX(pt.t, geom).toFixed(1) + "," + (baseY - pt.y * uvScale).toFixed(1);
               }).join(" ");
-              out.push('<path d="' + dC + '" fill="none" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="4 2"/>');
+              out.push('<path d="' + dC + '" fill="none" stroke="' + (isLight ? "#b45309" : "#fbbf24") + '" stroke-width="1.4" stroke-dasharray="4 2"/>');
             }
 
             // Kullanıcı Dalga İşaretçileri (I, III, V)
@@ -2891,8 +3301,9 @@
             ["I", "III", "V"].forEach(function (w) {
               if (typeof mk[w] !== "number") return;
               var mx = msToX(mk[w], geom);
-              out.push('<line x1="' + mx.toFixed(1) + '" y1="' + (baseY - uvScale * 0.85).toFixed(1) + '" x2="' + mx.toFixed(1) + '" y2="' + (baseY + 8).toFixed(1) + '" stroke="#5eead4" stroke-width="1.2"/>');
-              out.push('<text x="' + mx.toFixed(1) + '" y="' + (baseY - uvScale * 0.85 - 2).toFixed(1) + '" text-anchor="middle" fill="#5eead4" font-size="8.5" font-weight="800">' + w + '</text>');
+              var mkCol = isLight ? "#0f766e" : "#5eead4";
+              out.push('<line x1="' + mx.toFixed(1) + '" y1="' + (baseY - uvScale * 0.85).toFixed(1) + '" x2="' + mx.toFixed(1) + '" y2="' + (baseY + 8).toFixed(1) + '" stroke="' + mkCol + '" stroke-width="1.2"/>');
+              out.push('<text x="' + mx.toFixed(1) + '" y="' + (baseY - uvScale * 0.85 - 2).toFixed(1) + '" text-anchor="middle" fill="' + mkCol + '" font-size="8.5" font-weight="800">' + w + '</text>');
             });
           });
         }
@@ -2902,15 +3313,16 @@
           ["I", "III", "V"].forEach(function (w) {
             if (typeof state.ghostMarkers[w] !== "number") return;
             var gx = msToX(state.ghostMarkers[w], geom);
-            out.push('<line x1="' + gx.toFixed(1) + '" y1="' + geom.padT + '" x2="' + gx.toFixed(1) + '" y2="' + (geom.H - geom.padB) + '" stroke="#14b8a6" stroke-dasharray="4 3" stroke-width="1.3"/>');
-            out.push('<text x="' + gx.toFixed(1) + '" y="' + (geom.padT + 9) + '" text-anchor="middle" fill="#5eead4" font-size="8">G-' + w + '</text>');
+            var gCol = isLight ? "#0f766e" : "#5eead4";
+            out.push('<line x1="' + gx.toFixed(1) + '" y1="' + geom.padT + '" x2="' + gx.toFixed(1) + '" y2="' + (geom.H - geom.padB) + '" stroke="#0d9488" stroke-dasharray="4 3" stroke-width="1.3"/>');
+            out.push('<text x="' + gx.toFixed(1) + '" y="' + (geom.padT + 9) + '" text-anchor="middle" fill="' + gCol + '" font-size="8">G-' + w + '</text>');
           });
         }
 
         // Hassas Latans İmleci
         if (!forceStaticGeom) {
           var curX = msToX(state.cursorMs, geom);
-          out.push('<line x1="' + curX.toFixed(1) + '" y1="' + geom.padT + '" x2="' + curX.toFixed(1) + '" y2="' + (geom.H - geom.padB) + '" stroke="rgba(251,191,36,0.62)" stroke-width="1.3"/>');
+          out.push('<line x1="' + curX.toFixed(1) + '" y1="' + geom.padT + '" x2="' + curX.toFixed(1) + '" y2="' + (geom.H - geom.padB) + '" stroke="' + (isLight ? "#b45309" : "rgba(251,191,36,0.62)") + '" stroke-width="1.3"/>');
         }
 
         svg.innerHTML = out.join("");
@@ -2933,6 +3345,7 @@
               : (state.viewMode === "assr" ? "ECLIPSE ASSR · ÇOKLU FREKANS NESNEL EŞİK ANALİZÖRÜ" : "ECLIPSE ABR · İŞİTSEL BEYİNSAPI ELEKTROFİZYOLOJİ SİSTEMİ");
         }
         document.getElementById("casePillTxt").textContent = "Vaka: " + ac.case_code;
+        if (window.SudelojiAmbientVU) window.SudelojiAmbientVU.setAcousticContext({ transducer: "insert", freqHz: 2000 });
         renderAmbientBadge();
 
         // Bölüm 1: Sol OLED
@@ -3347,6 +3760,7 @@
          9. ORTAM MİKROFONU (dBA), VAKA ARŞİVİ, YEDEKLEME & A4 RAPOR
          ===================================================================== */
       function renderAmbientBadge() {
+        if (window.SudelojiAmbientVU) { window.SudelojiAmbientVU.render(); return; }
         var btn = document.getElementById("btnAmbientMic"), txt = document.getElementById("ambMicTxt"), det = document.getElementById("ambLiveDetail");
         if (!btn || !txt) return;
         btn.classList.remove("is-quiet", "is-warn", "is-loud");
@@ -3758,7 +4172,6 @@
       document.getElementById("btnCaseDrawer").addEventListener("click", function (ev) { ev.stopPropagation(); playMembraneClick(); openCaseModal("maestro"); });
       document.getElementById("btnMaestroPickCase").addEventListener("click", function (ev) { ev.stopPropagation(); playMembraneClick(); openCaseModal("maestro"); });
       document.getElementById("maestroBanner").addEventListener("click", function (ev) { if (ev.target && ev.target.closest && ev.target.closest("button")) return; playMembraneClick(); openCaseModal("maestro"); });
-      document.getElementById("btnAmbientMic").addEventListener("click", function (ev) { ev.stopPropagation(); playMembraneClick(); toggleAmbientMic(); });
       document.getElementById("btnClinicalReport").addEventListener("click", function (ev) { ev.stopPropagation(); playMembraneClick(); openReportModal(); });
       document.getElementById("btnCloseCaseModal").addEventListener("click", closeAllModals);
       document.getElementById("btnCloseReportModal").addEventListener("click", closeAllModals);
@@ -3868,6 +4281,8 @@
         var roTarget = document.getElementById("oledChartWrap");
         if (roTarget) new ResizeObserver(function () { renderEpChartToSvg(document.getElementById("epSvg"), false); }).observe(roTarget);
       }
+      window.addEventListener("sudeloji-chassis-theme-change", function () { renderEpChartToSvg(document.getElementById("epSvg"), false); });
+      window.addEventListener("sudeloji-viewport-sync", function () { renderEpChartToSvg(document.getElementById("epSvg"), false); });
 
       getCasesList();
       bindRotaryWheel("dialWheelLeft", "left");
@@ -3878,7 +4293,7 @@
     })();
   </script>
   <script>
-    /* ========= v104-MT5-UNCHAINED RUNTIME: VARSAYILAN AYDINLIK GÖVDE, OTOMATİK TAM EKRAN & SESLİ TANITIM ========= */
+    /* ========= v105-CLINICAL-LCD-VU RUNTIME: VISUALVIEWPORT TAM EKRAN, AYDINLIK LCD & CANLI VU-METRE ========= */
     (function () {
       "use strict";
       var THEME_KEY = "sudeloji_chassis_theme_v1";
@@ -3886,14 +4301,56 @@
       var introText = (document.body.getAttribute("data-device-intro") || "").trim();
       var introSpoken = false;
       var fsTriedAuto = false;
+      var fsAttemptCount = 0;
+      var userExitedFs = false;
+      var wasFullscreen = false;
 
       try {
         localStorage.removeItem(THEME_KEY);
         localStorage.removeItem("sudeloji_chassis_dark");
       } catch (_) {}
 
+      function syncVisualViewportHeight() {
+        try {
+          var vv = window.visualViewport;
+          var h = (vv && vv.height > 120) ? vv.height : (window.innerHeight || document.documentElement.clientHeight || 800);
+          var rounded = Math.max(240, Math.floor(h));
+          document.documentElement.style.setProperty("--app-vh", rounded + "px");
+          window.dispatchEvent(new CustomEvent("sudeloji-viewport-sync", { detail: { height: rounded } }));
+        } catch (_) {}
+      }
+
+      syncVisualViewportHeight();
+      window.addEventListener("resize", syncVisualViewportHeight);
+      window.addEventListener("orientationchange", function () {
+        syncVisualViewportHeight();
+        setTimeout(syncVisualViewportHeight, 120);
+        setTimeout(syncVisualViewportHeight, 320);
+      });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", syncVisualViewportHeight);
+        window.visualViewport.addEventListener("scroll", syncVisualViewportHeight);
+      }
+      document.addEventListener("fullscreenchange", function () {
+        var nowFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+        if (wasFullscreen && !nowFs) userExitedFs = true;
+        wasFullscreen = nowFs;
+        syncVisualViewportHeight();
+        setTimeout(syncVisualViewportHeight, 100);
+      });
+      document.addEventListener("webkitfullscreenchange", function () {
+        var nowFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+        if (wasFullscreen && !nowFs) userExitedFs = true;
+        wasFullscreen = nowFs;
+        syncVisualViewportHeight();
+      });
+
       function getChassisTheme() {
         return currentTheme;
+      }
+
+      function isLightTheme() {
+        return currentTheme !== "dark";
       }
 
       function paintDialTheme(theme) {
@@ -3964,6 +4421,9 @@
         if (metaScheme) metaScheme.setAttribute("content", next);
         updateThemeBtn(next);
         paintDialTheme(next);
+        try {
+          window.dispatchEvent(new CustomEvent("sudeloji-chassis-theme-change", { detail: { theme: next } }));
+        } catch (_) {}
       }
 
       function speakDeviceIntro(fromGesture) {
@@ -3985,33 +4445,37 @@
       }
 
       function tryAutoFullscreen(ev, isInitial) {
-        if (fsTriedAuto) return;
+        if (fsTriedAuto || userExitedFs || navigator.webdriver) return;
         var tgt = ev && ev.target;
         if (tgt && tgt.closest && (tgt.closest("#btnBackVitrin") || tgt.closest("#btnFsToggle"))) return;
         try {
-          if (document.fullscreenElement || document.webkitFullscreenElement) {
+          if (document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement) {
             fsTriedAuto = true;
+            wasFullscreen = true;
             return;
+          }
+          if (!isInitial) {
+            fsAttemptCount++;
+            if (fsAttemptCount > 3) { fsTriedAuto = true; return; }
           }
           var el = document.documentElement;
           if (el.requestFullscreen) {
             var p = el.requestFullscreen({ navigationUI: "hide" });
             if (p && typeof p.then === "function") {
-              p.then(function () { fsTriedAuto = true; }).catch(function () {
-                if (!isInitial) {
-                  el.requestFullscreen().then(function () { fsTriedAuto = true; }).catch(function () { fsTriedAuto = true; });
+              p.then(function () { fsTriedAuto = true; wasFullscreen = true; syncVisualViewportHeight(); }).catch(function () {
+                if (!isInitial && el.requestFullscreen) {
+                  el.requestFullscreen().then(function () { fsTriedAuto = true; wasFullscreen = true; syncVisualViewportHeight(); }).catch(function () {});
                 }
               });
-            } else if (!isInitial) {
-              fsTriedAuto = true;
             }
           } else if (el.webkitRequestFullscreen) {
             el.webkitRequestFullscreen();
-            if (!isInitial) fsTriedAuto = true;
+            if (!isInitial) { fsTriedAuto = true; wasFullscreen = true; }
+          } else if (el.msRequestFullscreen) {
+            el.msRequestFullscreen();
+            if (!isInitial) { fsTriedAuto = true; wasFullscreen = true; }
           }
-        } catch (_) {
-          if (!isInitial) fsTriedAuto = true;
-        }
+        } catch (_) {}
       }
 
       function onFirstUserGesture(ev) {
@@ -4020,7 +4484,7 @@
         if (!(tgt && tgt.closest && (tgt.closest("#btnBackVitrin") || tgt.closest("#btnAudioToggle")))) {
           speakDeviceIntro(true);
         }
-        if (fsTriedAuto && (introSpoken || !introText)) {
+        if ((fsTriedAuto || navigator.webdriver || fsAttemptCount > 3) && (introSpoken || !introText)) {
           ["pointerdown", "touchstart", "click", "keydown"].forEach(function (name) {
             document.removeEventListener(name, onFirstUserGesture, true);
           });
@@ -4040,7 +4504,448 @@
         if (subEl) subEl.textContent = introText;
       }
 
+      /* ========= MERKEZİ CANLI ORTAM GÜRÜLTÜ VU-METRESİ (IEC 61672 + ISO 8253-1 DİNAMİK MOD) ========= */
+      var VU_CFG_KEY = "sudeloji_vu_cfg_v1";
+      var VU_NOTE_TEXT = "Standart sessiz kabin ortam gürültü sınırı varsayılan 45 dB(A)'dır. Eşik aşıldığında özellikle hava yolu eşik ölçümlerinde maskeleme etkisi oluşabilir.";
+      var ISO_BASE_AIR_MAP = { 125: 34, 250: 36, 500: 38, 750: 40, 1000: 42, 1500: 44, 2000: 46, 3000: 49, 4000: 52, 6000: 54, 8000: 55 };
+      var TRANS_NAMES = { air: "TDH39 Air", insert: "Insert", bone: "B71 Bone", sf: "Serbest Alan SF" };
+
+      function readVuCfg() {
+        try {
+          var raw = localStorage.getItem(VU_CFG_KEY);
+          if (raw) {
+            var p = JSON.parse(raw);
+            if (p && typeof p === "object") return p;
+          }
+        } catch (_) {}
+        return {};
+      }
+      var savedVuCfg = readVuCfg();
+
+      var vuState = {
+        manualThresholdDb: (typeof savedVuCfg.manualThresholdDb === "number" && savedVuCfg.manualThresholdDb >= 30 && savedVuCfg.manualThresholdDb <= 65) ? Math.round(savedVuCfg.manualThresholdDb) : 45,
+        dynamicIso: !!savedVuCfg.dynamicIso,
+        transducer: "air",
+        freqHz: 1000,
+        micActive: false,
+        micStatus: "off",
+        liveDba: null,
+        testDba: null,
+        offsetDb: (typeof savedVuCfg.offsetDb === "number") ? Math.max(-25, Math.min(25, savedVuCfg.offsetDb)) : 0,
+        lastAlarmSpokenAt: 0,
+        ALARM_COOLDOWN_MS: 15000
+      };
+
+      function saveVuCfg() {
+        try {
+          localStorage.setItem(VU_CFG_KEY, JSON.stringify({
+            manualThresholdDb: vuState.manualThresholdDb,
+            dynamicIso: vuState.dynamicIso,
+            offsetDb: vuState.offsetDb
+          }));
+        } catch (_) {}
+      }
+
+      function computeDynamicIsoLimit(transducer, freqHz) {
+        var f = Number(freqHz) || 1000;
+        var keys = [125, 250, 500, 750, 1000, 1500, 2000, 3000, 4000, 6000, 8000];
+        var base = 42;
+        if (typeof ISO_BASE_AIR_MAP[f] === "number") {
+          base = ISO_BASE_AIR_MAP[f];
+        } else if (f <= keys[0]) {
+          base = ISO_BASE_AIR_MAP[keys[0]];
+        } else if (f >= keys[keys.length - 1]) {
+          base = ISO_BASE_AIR_MAP[keys[keys.length - 1]];
+        } else {
+          for (var i = 0; i < keys.length - 1; i++) {
+            if (f >= keys[i] && f <= keys[i + 1]) {
+              var u = Math.log(f / keys[i]) / Math.log(keys[i + 1] / keys[i]);
+              base = Math.round(ISO_BASE_AIR_MAP[keys[i]] + (ISO_BASE_AIR_MAP[keys[i + 1]] - ISO_BASE_AIR_MAP[keys[i]]) * u);
+              break;
+            }
+          }
+        }
+        var t = String(transducer || "air").toLowerCase();
+        var delta = 0;
+        if (t === "insert" || t === "ins") delta = 11;
+        else if (t === "bone") delta = -6;
+        else if (t === "sf") delta = -9;
+        return Math.max(30, Math.min(65, Math.round(base + delta)));
+      }
+
+      function getActiveThresholdDb() {
+        return vuState.dynamicIso ? computeDynamicIsoLimit(vuState.transducer, vuState.freqHz) : vuState.manualThresholdDb;
+      }
+
+      function getEffectiveDba() {
+        if (vuState.testDba !== null) return vuState.testDba;
+        return vuState.liveDba;
+      }
+
+      function vuPctFromDba(val) {
+        return Math.max(0, Math.min(100, ((val - 20) / 65) * 100));
+      }
+
+      function speakVuAlarmIfNeeded(level, thresh) {
+        if (level === null || level <= thresh) return;
+        var audioBtn = document.getElementById("btnAudioToggle");
+        if (audioBtn && !audioBtn.classList.contains("is-active")) return;
+        var mvBtn = document.getElementById("btnMaestroVoice");
+        if (mvBtn && /Kapalı/i.test(mvBtn.textContent || "")) return;
+        var now = Date.now();
+        if (now - vuState.lastAlarmSpokenAt < vuState.ALARM_COOLDOWN_MS) return;
+        vuState.lastAlarmSpokenAt = now;
+        var msg = "Dikkat! Kabin ortam gürültüsü belirlenen " + Math.round(thresh) + " desibel sınırını aştı, ölçüm güvenilirliği etkilenebilir.";
+        try {
+          if (window.speechSynthesis && typeof SpeechSynthesisUtterance !== "undefined") {
+            var u = new SpeechSynthesisUtterance(msg);
+            u.lang = "tr-TR";
+            u.rate = 1.02;
+            window.speechSynthesis.speak(u);
+          }
+        } catch (_) {}
+      }
+
+      var vuPopoverEl = null;
+      function buildVuDom() {
+        var btn = document.getElementById("btnAmbientMic");
+        if (btn && !btn.querySelector("#ambVuMiniBar")) {
+          btn.classList.add("ac40-vu-pill");
+          btn.setAttribute("title", "Canlı Ortam Gürültü VU-Metresi dB(A) · Ayar & ISO Modu");
+          btn.innerHTML =
+            '<span class="ac40-pill-dot"></span>' +
+            '<span class="ac40-vu-mini-track" id="ambVuMiniBar">' +
+              '<span class="ac40-vu-mini-fill" id="ambVuMiniFill"></span>' +
+              '<span class="ac40-vu-mini-marker" id="ambVuMiniMarker"></span>' +
+            '</span>' +
+            '<span id="ambMicTxt">VU · 45 dB(A)</span>';
+        }
+        if (!document.getElementById("ambVuPopover")) {
+          var pop = document.createElement("aside");
+          pop.id = "ambVuPopover";
+          pop.className = "ac40-vu-popover";
+          pop.setAttribute("aria-hidden", "true");
+          pop.setAttribute("aria-label", "Ortam Gürültü VU-Metre Kontrolü");
+          pop.innerHTML =
+            '<div class="ac40-vu-hdr">' +
+              '<span>Ortam Gürültü VU-Metresi dB(A)</span>' +
+              '<button type="button" class="ac40-vu-close" id="btnCloseVuPop" aria-label="Kapat">×</button>' +
+            '</div>' +
+            '<div class="ac40-vu-read-row">' +
+              '<span class="ac40-vu-live-num" id="ambVuLiveReadout">— / 45 dB(A)</span>' +
+              '<span class="ac40-vu-zone-badge" id="ambVuZoneBadge">BEKLİYOR</span>' +
+            '</div>' +
+            '<div class="ac40-vu-bar-wrap" id="ambVuBarWrap">' +
+              '<div class="ac40-vu-bar-zones" id="ambVuBarZones"></div>' +
+              '<div class="ac40-vu-bar-fill" id="ambVuBarFill"></div>' +
+              '<div class="ac40-vu-thresh-line" id="ambVuThreshLine"></div>' +
+              '<span class="ac40-vu-thresh-tag" id="ambVuThreshTag">Sınır: 45 dB(A)</span>' +
+            '</div>' +
+            '<div class="ac40-vu-alarm" id="ambVuAlarmBanner"></div>' +
+            '<div class="ac40-vu-actions">' +
+              '<button type="button" class="ac40-vu-btn" id="btnVuMicToggle">Mikrofonu Aç</button>' +
+              '<button type="button" class="ac40-vu-btn" id="ambVuIsoToggle">Dinamik ISO 8253-1: Kapalı</button>' +
+            '</div>' +
+            '<div class="ac40-vu-row">' +
+              '<div class="ac40-vu-row-head"><span>İzin Verilen Kabin Gürültü Sınırı</span><span id="ambVuThreshValTxt">45 dB(A)</span></div>' +
+              '<input type="range" class="ac40-vu-range" id="ambVuThreshSlider" min="30" max="65" step="1" value="45">' +
+              '<span id="ambVuIsoInfo" style="font-size:10px;opacity:0.82;"></span>' +
+            '</div>' +
+            '<div class="ac40-vu-row">' +
+              '<div class="ac40-vu-row-head"><span>Test Seviyesi (Mikrofonsuz Doğrulama)</span><span id="ambVuTestValTxt">Kapalı</span></div>' +
+              '<div style="display:flex;gap:6px;align-items:center;">' +
+                '<input type="range" class="ac40-vu-range" id="ambVuTestSlider" min="20" max="85" step="0.5" value="34">' +
+                '<button type="button" class="ac40-vu-btn" id="btnVuTestOff" style="padding:3px 7px;font-size:10px;">Sıfırla</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="ac40-vu-note" id="ambVuNoteText">' + VU_NOTE_TEXT + '</div>';
+          document.body.appendChild(pop);
+          vuPopoverEl = pop;
+        } else {
+          vuPopoverEl = document.getElementById("ambVuPopover");
+        }
+      }
+
+      function renderAmbientVU() {
+        buildVuDom();
+        var thresh = getActiveThresholdDb();
+        var level = getEffectiveDba();
+        var zone = "off";
+        if (level !== null) {
+          if (level > thresh) zone = "loud";
+          else if (level >= thresh - 5) zone = "warn";
+          else zone = "quiet";
+        }
+
+        var btn = document.getElementById("btnAmbientMic");
+        var txt = document.getElementById("ambMicTxt");
+        if (btn && txt) {
+          btn.classList.remove("is-quiet", "is-warn", "is-loud");
+          if (zone === "quiet") btn.classList.add("is-quiet");
+          else if (zone === "warn") btn.classList.add("is-warn");
+          else if (zone === "loud") btn.classList.add("is-loud");
+          txt.textContent = level !== null ? (level.toFixed(1) + " / " + thresh + " dB(A)") : ("VU · " + thresh + " dB(A)");
+        }
+
+        var safeEndPct = vuPctFromDba(Math.max(20, thresh - 5)).toFixed(1);
+        var threshPct = vuPctFromDba(thresh).toFixed(1);
+        var fillPct = level !== null ? vuPctFromDba(level).toFixed(1) : "0";
+        var zoneGrad = "linear-gradient(90deg, rgba(16,185,129,0.28) 0%, rgba(16,185,129,0.28) " + safeEndPct + "%, rgba(245,158,11,0.34) " + safeEndPct + "%, rgba(245,158,11,0.34) " + threshPct + "%, rgba(239,68,68,0.40) " + threshPct + "%, rgba(239,68,68,0.40) 100%)";
+
+        var miniTrack = document.getElementById("ambVuMiniBar");
+        var miniFill = document.getElementById("ambVuMiniFill");
+        var miniMark = document.getElementById("ambVuMiniMarker");
+        if (miniTrack) miniTrack.style.background = zoneGrad;
+        if (miniMark) miniMark.style.left = threshPct + "%";
+        if (miniFill) {
+          miniFill.style.width = fillPct + "%";
+          miniFill.classList.toggle("is-warn", zone === "warn");
+          miniFill.classList.toggle("is-loud", zone === "loud");
+        }
+
+        var readEl = document.getElementById("ambVuLiveReadout");
+        var zBadge = document.getElementById("ambVuZoneBadge");
+        var zonesEl = document.getElementById("ambVuBarZones");
+        var barFill = document.getElementById("ambVuBarFill");
+        var lineEl = document.getElementById("ambVuThreshLine");
+        var tagEl = document.getElementById("ambVuThreshTag");
+        var alarmEl = document.getElementById("ambVuAlarmBanner");
+        var thValTxt = document.getElementById("ambVuThreshValTxt");
+        var thSlider = document.getElementById("ambVuThreshSlider");
+        var isoBtn = document.getElementById("ambVuIsoToggle");
+        var isoInfo = document.getElementById("ambVuIsoInfo");
+        var micBtn = document.getElementById("btnVuMicToggle");
+        var testValTxt = document.getElementById("ambVuTestValTxt");
+        var det = document.getElementById("ambLiveDetail");
+
+        if (readEl) readEl.textContent = (level !== null ? level.toFixed(1) : "—") + " / " + thresh + " dB(A)";
+        if (zBadge) {
+          zBadge.classList.remove("is-warn", "is-loud");
+          if (zone === "loud") { zBadge.textContent = "LİMİT AŞILDI"; zBadge.classList.add("is-loud"); }
+          else if (zone === "warn") { zBadge.textContent = "DİKKAT"; zBadge.classList.add("is-warn"); }
+          else if (zone === "quiet") { zBadge.textContent = "GÜVENLİ"; }
+          else { zBadge.textContent = vuState.micStatus === "denied" ? "MİK İZİNSİZ" : "BEKLİYOR"; }
+        }
+        if (zonesEl) zonesEl.style.background = zoneGrad;
+        if (barFill) {
+          barFill.style.width = fillPct + "%";
+          barFill.classList.toggle("is-warn", zone === "warn");
+          barFill.classList.toggle("is-loud", zone === "loud");
+        }
+        if (lineEl) lineEl.style.left = threshPct + "%";
+        if (tagEl) tagEl.textContent = "Sınır: " + thresh + " dB(A)";
+        if (thValTxt) thValTxt.textContent = thresh + " dB(A)" + (vuState.dynamicIso ? " (ISO)" : "");
+        if (thSlider) {
+          thSlider.value = String(thresh);
+          thSlider.disabled = !!vuState.dynamicIso;
+        }
+        if (isoBtn) {
+          isoBtn.classList.toggle("is-active", !!vuState.dynamicIso);
+          isoBtn.textContent = "Dinamik ISO 8253-1: " + (vuState.dynamicIso ? "Açık" : "Kapalı");
+        }
+        if (isoInfo) {
+          var tLbl = TRANS_NAMES[vuState.transducer] || vuState.transducer;
+          isoInfo.textContent = vuState.dynamicIso
+            ? ("Aktif bağlam: " + tLbl + " · " + vuState.freqHz + " Hz -> ISO Sınırı " + thresh + " dB(A)")
+            : ("Manuel sınır aktif (" + tLbl + " · " + vuState.freqHz + " Hz)");
+        }
+        if (micBtn) {
+          micBtn.classList.toggle("is-active", !!vuState.micActive);
+          micBtn.textContent = vuState.micActive ? "Mikrofonu Durdur" : "Mikrofonu Aç";
+        }
+        if (testValTxt) testValTxt.textContent = vuState.testDba !== null ? (vuState.testDba.toFixed(1) + " dB(A)") : "Kapalı";
+        if (alarmEl) {
+          var over = (level !== null && level > thresh);
+          alarmEl.classList.toggle("is-vis", over);
+          alarmEl.textContent = over ? ("DİKKAT: Kabin ortam gürültüsü (" + level.toFixed(1) + " dB(A)) belirlenen " + thresh + " dB(A) sınırını aştı; ölçüm güvenilirliği etkilenebilir!") : "";
+        }
+        if (det) {
+          det.textContent = level !== null
+            ? ("Ortam Gürültüsü: " + level.toFixed(1) + " / " + thresh + " dB(A) [" + (zone === "loud" ? "LİMİT AŞILDI" : (zone === "warn" ? "DİKKAT" : "GÜVENLİ")) + "]")
+            : ("Ortam Gürültüsü: Kapalı · Eşik: " + thresh + " dB(A)" + (vuState.dynamicIso ? " (Dinamik ISO)" : ""));
+        }
+        speakVuAlarmIfNeeded(level, thresh);
+      }
+
+      var vuStream = null, vuCtx = null, vuAnalyser = null, vuRaf = 0, vuBuf = null;
+      function vuAWeightDb(freqHz) {
+        if (freqHz < 10) return -80;
+        var f2 = freqHz * freqHz;
+        var num = 12194 * 12194 * f2 * f2;
+        var d1 = f2 + 20.6 * 20.6;
+        var d2 = Math.sqrt((f2 + 107.7 * 107.7) * (f2 + 737.9 * 737.9));
+        var d3 = f2 + 12194 * 12194;
+        var ra = num / Math.max(1e-12, d1 * d2 * d3);
+        return 20 * (Math.log(Math.max(1e-12, ra)) / Math.LN10) + 2.0;
+      }
+      function stopVuMic() {
+        if (vuRaf) { cancelAnimationFrame(vuRaf); vuRaf = 0; }
+        if (vuStream) {
+          try { vuStream.getTracks().forEach(function (t) { t.stop(); }); } catch (_) {}
+          vuStream = null;
+        }
+        if (vuCtx) { try { vuCtx.close(); } catch (_) {} vuCtx = null; }
+        vuAnalyser = null;
+        vuState.micActive = false;
+        vuState.micStatus = "off";
+        vuState.liveDba = null;
+        renderAmbientVU();
+      }
+      function tickVuMic() {
+        if (!vuAnalyser || !vuBuf || !vuCtx) return;
+        vuAnalyser.getFloatFrequencyData(vuBuf);
+        var binHz = vuCtx.sampleRate / (vuAnalyser.fftSize || 2048);
+        var sumP = 0;
+        for (var i = 1; i < vuBuf.length; i++) {
+          var f = i * binHz;
+          if (f < 20 || f > 16000) continue;
+          var dbv = vuBuf[i];
+          if (!Number.isFinite(dbv) || dbv < -130) continue;
+          sumP += Math.pow(10, (dbv + vuAWeightDb(f)) / 10);
+        }
+        var dbfsA = sumP > 0 ? 10 * (Math.log(sumP) / Math.LN10) : -90;
+        var raw = Math.max(20.0, Math.min(85.0, dbfsA + 94.0 + (vuState.offsetDb || 0)));
+        vuState.liveDba = vuState.liveDba === null ? Math.round(raw * 10) / 10 : Math.round((vuState.liveDba * 0.75 + raw * 0.25) * 10) / 10;
+        renderAmbientVU();
+        vuRaf = requestAnimationFrame(tickVuMic);
+      }
+      function toggleVuMic() {
+        if (vuStream || vuRaf) { stopVuMic(); return; }
+        if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+          vuState.micStatus = "unsupported"; vuState.micActive = false; renderAmbientVU(); return;
+        }
+        navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (stream) {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) { stream.getTracks().forEach(function (t) { t.stop(); }); vuState.micStatus = "unsupported"; renderAmbientVU(); return; }
+          vuStream = stream;
+          vuCtx = new Ctx();
+          var src = vuCtx.createMediaStreamSource(stream);
+          vuAnalyser = vuCtx.createAnalyser();
+          vuAnalyser.fftSize = 2048;
+          src.connect(vuAnalyser);
+          vuBuf = new Float32Array(vuAnalyser.frequencyBinCount);
+          vuState.micActive = true;
+          vuState.micStatus = "active";
+          tickVuMic();
+        }).catch(function () {
+          vuState.micStatus = "denied"; vuState.micActive = false; renderAmbientVU();
+        });
+      }
+
+      function toggleVuPopover(forceOpen) {
+        buildVuDom();
+        if (!vuPopoverEl) return;
+        var open = typeof forceOpen === "boolean" ? forceOpen : !vuPopoverEl.classList.contains("is-open");
+        vuPopoverEl.classList.toggle("is-open", open);
+        vuPopoverEl.setAttribute("aria-hidden", open ? "false" : "true");
+        if (open) {
+          var pill = document.getElementById("btnAmbientMic");
+          if (pill) {
+            var r = pill.getBoundingClientRect();
+            vuPopoverEl.style.top = Math.min(window.innerHeight - 260, Math.max(36, Math.round(r.bottom + 6))) + "px";
+          }
+          renderAmbientVU();
+        }
+      }
+
+      function bindVuEvents() {
+        buildVuDom();
+        var oldPill = document.getElementById("btnAmbientMic");
+        if (oldPill && oldPill.parentNode) {
+          // Şablonların kendi eski mic click dinleyicisi ile çakışmayı sıfırla
+          var cleanPill = oldPill.cloneNode(true);
+          oldPill.parentNode.replaceChild(cleanPill, oldPill);
+          cleanPill.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            toggleVuPopover();
+          });
+        }
+        var closeBtn = document.getElementById("btnCloseVuPop");
+        if (closeBtn) closeBtn.addEventListener("click", function (ev) { ev.stopPropagation(); toggleVuPopover(false); });
+        var micBtn = document.getElementById("btnVuMicToggle");
+        if (micBtn) micBtn.addEventListener("click", function (ev) { ev.stopPropagation(); toggleVuMic(); });
+        var isoBtn = document.getElementById("ambVuIsoToggle");
+        if (isoBtn) isoBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          vuState.dynamicIso = !vuState.dynamicIso;
+          saveVuCfg();
+          renderAmbientVU();
+        });
+        var thSlider = document.getElementById("ambVuThreshSlider");
+        if (thSlider) thSlider.addEventListener("input", function (ev) {
+          ev.stopPropagation();
+          vuState.dynamicIso = false;
+          vuState.manualThresholdDb = Math.max(30, Math.min(65, Math.round(Number(ev.target.value) || 45)));
+          saveVuCfg();
+          renderAmbientVU();
+        });
+        var testSlider = document.getElementById("ambVuTestSlider");
+        if (testSlider) testSlider.addEventListener("input", function (ev) {
+          ev.stopPropagation();
+          vuState.testDba = Math.max(20, Math.min(85, Math.round((Number(ev.target.value) || 34) * 10) / 10));
+          renderAmbientVU();
+        });
+        var testOffBtn = document.getElementById("btnVuTestOff");
+        if (testOffBtn) testOffBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          vuState.testDba = null;
+          renderAmbientVU();
+        });
+        document.addEventListener("pointerdown", function (ev) {
+          if (!vuPopoverEl || !vuPopoverEl.classList.contains("is-open")) return;
+          if (ev.target && ev.target.closest && (ev.target.closest("#ambVuPopover") || ev.target.closest("#btnAmbientMic"))) return;
+          toggleVuPopover(false);
+        });
+      }
+
+      window.SudelojiAmbientVU = {
+        render: renderAmbientVU,
+        togglePopover: toggleVuPopover,
+        toggleMic: toggleVuMic,
+        stopMic: stopVuMic,
+        setThreshold: function (db) {
+          vuState.dynamicIso = false;
+          vuState.manualThresholdDb = Math.max(30, Math.min(65, Math.round(Number(db) || 45)));
+          saveVuCfg();
+          renderAmbientVU();
+          return getActiveThresholdDb();
+        },
+        setDynamicIso: function (on) {
+          vuState.dynamicIso = !!on;
+          saveVuCfg();
+          renderAmbientVU();
+          return getActiveThresholdDb();
+        },
+        setTestLevel: function (db) {
+          vuState.testDba = db === null ? null : Math.max(20, Math.min(85, Math.round(Number(db) * 10) / 10));
+          renderAmbientVU();
+        },
+        setOffset: function (off) {
+          vuState.offsetDb = Math.max(-25, Math.min(25, Number(off) || 0));
+          saveVuCfg();
+          renderAmbientVU();
+        },
+        setAcousticContext: function (ctxObj) {
+          if (!ctxObj) return;
+          var changed = false;
+          if (ctxObj.transducer && ctxObj.transducer !== vuState.transducer) { vuState.transducer = String(ctxObj.transducer); changed = true; }
+          if (ctxObj.freqHz && Number(ctxObj.freqHz) !== vuState.freqHz) { vuState.freqHz = Number(ctxObj.freqHz); changed = true; }
+          if (changed) renderAmbientVU();
+        },
+        computeDynamicIsoLimit: computeDynamicIsoLimit,
+        getState: function () {
+          return Object.assign({}, vuState, {
+            activeThresholdDb: getActiveThresholdDb(),
+            effectiveDba: getEffectiveDba(),
+            noteText: VU_NOTE_TEXT
+          });
+        }
+      };
+
       applyChassisTheme("light");
+      bindVuEvents();
+      renderAmbientVU();
       tryAutoFullscreen(null, true);
       ["pointerdown", "touchstart", "click", "keydown"].forEach(function (name) {
         document.addEventListener(name, onFirstUserGesture, true);
@@ -4050,6 +4955,8 @@
       window.SudelojiV103 = {
         setTheme: applyChassisTheme,
         getTheme: getChassisTheme,
+        isLightTheme: isLightTheme,
+        syncViewport: syncVisualViewportHeight,
         speakIntro: speakDeviceIntro,
         getIntroText: function () { return introText; },
         lockDefaultLightFullscreen: true
@@ -4057,6 +4964,11 @@
       window.SudelojiV104 = {
         lockDefaultLightFullscreen: true,
         defaultTheme: "light"
+      };
+      window.SudelojiV105 = {
+        clinicalDaylightLcd: true,
+        visualViewportLock: true,
+        ambientVuMeter: true
       };
     })();
   </script>
