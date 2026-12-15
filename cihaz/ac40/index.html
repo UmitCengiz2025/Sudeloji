@@ -941,16 +941,132 @@
       .ac40-sec-bar { min-height: 20px; font-size: clamp(8.5px, 2.2vw, 11px); padding: 1px 5px; }
     }
 
+    /* ========= MAESTRO AI SÜPERVİZÖR BANDI & KLİNİK DOĞRULUK KARNESİ ========= */
+    .ac40-maestro-banner {
+      position: relative;
+      z-index: 9;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: linear-gradient(90deg, rgba(15, 118, 110, 0.28) 0%, rgba(15, 23, 36, 0.88) 100%);
+      border: 1px solid rgba(45, 212, 191, 0.34);
+      font-size: clamp(9.5px, 0.82vw, 11.5px);
+      color: #e2e8f0;
+      flex: 0 0 auto;
+      min-height: 26px;
+    }
+    .ac40-maestro-banner.is-vis { display: flex; }
+    .ac40-maestro-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+    }
+    .ac40-maestro-tag {
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(20, 184, 166, 0.25);
+      color: #5eead4;
+      font-weight: 800;
+      font-size: 9.5px;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .ac40-maestro-sub {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+    .ac40-maestro-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: 0 0 auto;
+    }
+    .ac40-maestro-btn {
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.88);
+      color: #e2e8f0;
+      font-size: 9.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .ac40-maestro-btn.is-finish {
+      background: rgba(16, 185, 129, 0.26);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #6ee7b7;
+    }
+    .ac40-guide-pulse {
+      box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.92), 0 0 14px rgba(20, 184, 166, 0.55) !important;
+      animation: ac40GuidePulse 1.35s ease-in-out infinite;
+    }
+    @keyframes ac40GuidePulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.92), 0 0 12px rgba(20, 184, 166, 0.45); }
+      50% { box-shadow: 0 0 0 3px rgba(94, 234, 212, 1), 0 0 20px rgba(45, 212, 191, 0.8); }
+    }
+    .ac40-ear-pill { cursor: pointer; border: 1px solid transparent; touch-action: manipulation; }
+    .ac40-vcard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    @media (max-width: 540px) { .ac40-vcard-grid { grid-template-columns: 1fr; } }
+    .ac40-vcard {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: #0b111a;
+      color: #e2e8f0;
+      text-align: left;
+      cursor: pointer;
+    }
+    .ac40-vcard.is-active {
+      border-color: rgba(45, 212, 191, 0.72);
+      background: rgba(15, 118, 110, 0.22);
+    }
+    .ac40-score-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (max-width: 540px) { .ac40-score-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .ac40-score-kpi {
+      background: #0b111a;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px;
+      padding: 7px 9px;
+      text-align: center;
+    }
+    .ac40-score-kpi strong { display: block; font-size: 16px; color: #5eead4; }
+    .ac40-score-kpi span { font-size: 10px; color: #94a3b8; }
+
     @media (orientation: landscape) and (max-height: 560px) {
       .ac40-chassis-head { min-height: 26px; font-size: 9px; padding: 2px 176px 2px 4px; }
+      .ac40-maestro-banner { min-height: 20px; padding: 2px 6px; font-size: 9px; }
+      .ac40-maestro-btn { padding: 1px 5px; font-size: 8.5px; }
       .ac40-hud-dock { top: max(4px, env(safe-area-inset-top)); gap: 4px; }
       .ac40-hud-btn { width: 28px; height: 28px; min-width: 28px; min-height: 28px; }
-      .ac40-unibody { padding: 3px 5px; gap: 4px; }
+      .ac40-unibody { padding: 3px 5px; gap: 3px; }
       .ac40-oled-deck { flex: 0.92 1 0; padding: 4px; gap: 4px; }
       .ac40-oled-col, .ac40-oled-center { padding: 3px 5px; gap: 2px; }
       .ac40-oled-bar-top { font-size: 9px; gap: 4px; min-height: 15px; }
       .ac40-lamp { padding: 1px 5px; font-size: 8px; }
-      .ac40-chart-wrap { min-height: 54px; flex: 1 1 0; }
+      .ac40-chart-wrap { min-height: 50px; flex: 1 1 0; }
       .ac40-oled-bar-bot { font-size: 8.5px; gap: 3px; min-height: 18px; flex-wrap: nowrap; }
       .ac40-oled-mini-actions { flex-wrap: nowrap; gap: 3px; }
       .ac40-oled-tab { padding: 1px 5px; font-size: 8px; }
@@ -978,7 +1094,12 @@
       .ac40-chassis-brand-short { display: inline; font-size: 9px; }
       .ac40-head-pills { gap: 3px; }
       .ac40-head-pill { height: 20px; padding: 0 4.5px; font-size: 8px; }
-      #oledLeft .ac40-metric-card { display: none; }
+      .ac40-maestro-banner { padding: 3px 6px; gap: 4px; min-height: 22px; font-size: 8.5px; }
+      .ac40-maestro-btn { padding: 2px 5px; font-size: 8px; }
+      #oledLeft .ac40-metric-card { padding: 2px 4px; gap: 1px; margin-top: 1px; }
+      #oledLeft .ac40-metric-hdr { display: none; }
+      #oledLeft .ac40-metric-row { font-size: 8.2px; line-height: 1.12; }
+      #oledLeft .ac40-metric-row:last-child { display: none; }
       #oledRight .ac40-plateau-box .ac40-metric-hdr { display: none; }
       .ac40-oled-bar-bot { flex-wrap: wrap; gap: 3px; }
       .ac40-oled-tab { padding: 2px 5px; font-size: 8.5px; }
@@ -989,7 +1110,7 @@
       .ac40-chassis-brand { display: none; }
       .ac40-rep-full { display: none; }
       .ac40-rep-short { display: inline; }
-      #casePillTxt { max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; }
+      #casePillTxt { max-width: 54px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; }
     }
 
     /* ========= KLİNİK VAKA, GELİŞİM, YEDEKLEME & A4 RAPOR MODALLARI ========= */
@@ -1223,13 +1344,13 @@
   </style>
 </head>
 <body>
-  <!-- Sağ Üst 5 Minimal Yarı Saydam İkon: [← Vitrin] [🔍 Gez] [Tam Ekran] [Ses] [1x Sıfırla] -->
-  <div class="ac40-hud-dock" role="toolbar" aria-label="Gezinme, Kamera ve Ses Kontrolleri">
+  <!-- Sağ Üst 5 Minimal Yarı Saydam İkon: [← Vitrin] [Vaka & Maestro] [Tam Ekran] [Ses] [1x Sıfırla] -->
+  <div class="ac40-hud-dock" role="toolbar" aria-label="Gezinme, Vaka, Ekran ve Ses Kontrolleri">
     <a class="ac40-hud-btn" id="btnBackVitrin" href="/vitrin/index.html" title="Vitrin'e Dön" aria-label="Vitrin'e Dön">
       <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
     </a>
-    <button type="button" class="ac40-hud-btn" id="btnPanMode" aria-pressed="false" title="Gez / Büyüt Kamera Modu" aria-label="Gez / Büyüt Kamera Modu">
-      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+    <button type="button" class="ac40-hud-btn" id="btnMaestroHub" title="Vaka, Sanal Hasta &amp; Maestro AI" aria-label="Vaka, Sanal Hasta &amp; Maestro AI">
+      <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M16 11h6"/></svg>
     </button>
     <button type="button" class="ac40-hud-btn" id="btnFsToggle" title="Tam Ekran (Aç / Kapa)" aria-label="Tam Ekran">
       <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
@@ -1241,9 +1362,6 @@
       <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><circle cx="12" cy="12" r="1.5"/></svg>
     </button>
   </div>
-
-  <!-- Tek El Gez / Çift Tık Kamera Kalkanı -->
-  <div class="ac40-pan-shield" id="ac40PanShield" aria-label="Kamera Gez ve Yakınlaştırma Modu"></div>
 
   <!-- Bölüm Tam Ekran Getir / Götür Taşıyıcı -->
   <div class="ac40-expanded-host" id="expandedHost" aria-hidden="true">
@@ -1291,6 +1409,19 @@
               </div>
             </div>
 
+            <!-- MAESTRO AI SÜPERVİZÖR BANDI (Sanal Hasta Aktifken Görünür) -->
+            <div class="ac40-maestro-banner" id="maestroBanner" aria-live="polite">
+              <div class="ac40-maestro-text">
+                <span class="ac40-maestro-tag" id="maestroModeTag">MAESTRO REHBER</span>
+                <span class="ac40-maestro-sub" id="maestroSubtitle">Sanal hasta bekliyor...</span>
+              </div>
+              <div class="ac40-maestro-actions">
+                <button type="button" class="ac40-maestro-btn" id="btnMaestroVoice" title="Maestro AI Sesli Yönlendirme Aç/Kapa">Ses: Açık</button>
+                <button type="button" class="ac40-maestro-btn" id="btnMaestroModeToggle" title="Rehber / Sınav Modu Değiştir">Mod: Rehber</button>
+                <button type="button" class="ac40-maestro-btn is-finish" id="btnFinishEval">Testi Bitir ve Değerlendir</button>
+              </div>
+            </div>
+
             <!-- GENİŞ GÖMME SİYAH CAM DOKUNMATİK OLED EKRAN -->
             <section class="ac40-oled-deck" aria-label="AC40 Dokunmatik Klinik OLED Ekran">
               <!-- BÖLÜM 1: SOL OLED (KANAL 1 · PTA4 & ABG) -->
@@ -1301,7 +1432,7 @@
                 </div>
                 <div class="ac40-oled-title">
                   <span id="miniCh1Trans">AIR · IA 40 dB</span>
-                  <span class="ac40-ear-pill is-r" id="miniEarBadge">SAĞ (R)</span>
+                  <button type="button" class="ac40-ear-pill is-r" id="miniEarBadge" data-action="toggle-ear" data-tip-key="R_L">SAĞ (R)</button>
                 </div>
                 <div>
                   <div class="ac40-oled-db" id="miniCh1Db">40<small>dB HL</small></div>
@@ -1463,7 +1594,7 @@
                   </div>
                   <div class="ac40-dial-slot" id="dialSlotLeft">
                     <div class="ac40-dial-stage">
-                      <div class="ac40-dial-wheel" id="dialWheelLeft" data-tip-key="DIAL_CH1" role="slider" aria-label="CH1 Intensity Dial" aria-valuemin="-10" aria-valuemax="120" aria-valuenow="40" tabindex="0">
+                      <div class="ac40-dial-wheel" id="dialWheelLeft" data-tip-key="DIAL_CH1" role="slider" aria-label="CH1 Intensity Dial" aria-valuemin="-10" aria-valuemax="100" aria-valuenow="40" tabindex="0">
                         <svg class="ac40-dial-svg" id="dialSvgLeft" viewBox="0 0 200 200" aria-hidden="true"></svg>
                         <div class="ac40-dial-readout-abs" id="dialReadoutLeft">40 dB</div>
                       </div>
@@ -1500,10 +1631,9 @@
                     <span class="ac40-key-lbl">TALK FWD</span>
                   </button>
 
-                  <button type="button" class="ac40-key is-on" id="btnEarToggle" data-action="toggle-ear" data-tip-key="R_L">
+                  <button type="button" class="ac40-key" id="btnTalkBack" data-action="toggle-talk-back" data-tip-key="TALK_BACK">
                     <span class="ac40-key-led"></span>
-                    <span class="ac40-key-lbl">R / L</span>
-                    <span class="ac40-key-sub" id="keyEarSub">R</span>
+                    <span class="ac40-key-lbl">TALK BACK</span>
                   </button>
                   <button type="button" class="ac40-key" id="btnMonitor" data-action="toggle-monitor" data-tip-key="MON">
                     <span class="ac40-key-led"></span>
@@ -1518,9 +1648,9 @@
                     <span class="ac40-key-lbl">STORE</span>
                   </button>
 
-                  <button type="button" class="ac40-key" id="btnPulseShort" data-action="toggle-pulse" data-tip-key="PULSE">
+                  <button type="button" class="ac40-key" id="btnExtRange" data-action="toggle-ext-range" data-tip-key="EXT_RANGE">
                     <span class="ac40-key-led"></span>
-                    <span class="ac40-key-lbl">PULSE</span>
+                    <span class="ac40-key-lbl">EXT +20dB</span>
                   </button>
                   <button type="button" class="ac40-key" id="btnSyncCenter" data-action="toggle-sync" data-tip-key="SYNC">
                     <span class="ac40-key-led"></span>
@@ -1554,7 +1684,7 @@
                 <div class="ac40-side-lower is-right">
                   <div class="ac40-dial-slot" id="dialSlotRight">
                     <div class="ac40-dial-stage">
-                      <div class="ac40-dial-wheel" id="dialWheelRight" data-tip-key="DIAL_CH2" role="slider" aria-label="CH2 Masking Dial" aria-valuemin="-10" aria-valuemax="120" aria-valuenow="30" tabindex="0">
+                      <div class="ac40-dial-wheel" id="dialWheelRight" data-tip-key="DIAL_CH2" role="slider" aria-label="CH2 Masking Dial" aria-valuemin="-10" aria-valuemax="110" aria-valuenow="30" tabindex="0">
                         <svg class="ac40-dial-svg" id="dialSvgRight" viewBox="0 0 200 200" aria-hidden="true"></svg>
                         <div class="ac40-dial-readout-abs" id="dialReadoutRight">OFF</div>
                       </div>
@@ -1597,16 +1727,32 @@
   <div class="ac40-modal-backdrop" id="ac40CaseModal" aria-hidden="true">
     <div class="ac40-modal-card" role="dialog" aria-label="Danışan Vaka Yönetimi, Gelişim ve Yedekleme">
       <div class="ac40-modal-hdr">
-        <span id="caseModalTitle">AC40 · Vaka, Gelişim &amp; Yedekleme</span>
+        <span id="caseModalTitle">AC40 · Sanal Hasta, Maestro AI &amp; Vaka Merkezi</span>
         <button type="button" class="ac40-ui-btn" id="btnCloseCaseModal">Kapat</button>
       </div>
       <div class="ac40-modal-tabs">
-        <button type="button" class="ac40-modal-tab is-active" data-case-tab="vaka">Vaka &amp; Kayıt</button>
+        <button type="button" class="ac40-modal-tab is-active" data-case-tab="maestro">Sanal Hasta &amp; Maestro</button>
+        <button type="button" class="ac40-modal-tab" data-case-tab="vaka">Vaka &amp; Kayıt</button>
         <button type="button" class="ac40-modal-tab" data-case-tab="gelisim">Gelişim &amp; Karşılaştır</button>
         <button type="button" class="ac40-modal-tab" data-case-tab="yedek">Kalibrasyon &amp; Yedek</button>
       </div>
       <div class="ac40-modal-body">
-        <div class="ac40-modal-pane is-active" data-case-pane="vaka">
+        <div class="ac40-modal-pane is-active" data-case-pane="maestro">
+          <div class="ac40-btn-row" style="justify-content:space-between;">
+            <strong style="color:#99f6e4;">Psikoakustik Sanal Hasta Seçimi &amp; Maestro AI</strong>
+            <div class="ac40-btn-row">
+              <button type="button" class="ac40-ui-btn is-primary" id="btnModalModeGuide">Rehber Modu</button>
+              <button type="button" class="ac40-ui-btn" id="btnModalModeExam">Klinik Sınav / Serbest</button>
+            </div>
+          </div>
+          <div class="ac40-vcard-grid" id="virtualCaseCards"></div>
+          <div class="ac40-btn-row" style="justify-content:space-between;">
+            <button type="button" class="ac40-ui-btn" id="btnResetVirtualAttempt">Testi Sıfırla</button>
+            <button type="button" class="ac40-ui-btn is-primary" id="btnModalFinishEval">Testi Bitir ve Değerlendir</button>
+          </div>
+        </div>
+
+        <div class="ac40-modal-pane" data-case-pane="vaka">
           <div class="ac40-form-grid">
             <label class="ac40-field">
               <span>Aktif Vaka / Danışan Seç</span>
@@ -1692,6 +1838,17 @@
         </div>
       </div>
       <div class="ac40-print-sheet" id="ac40PrintSheet"></div>
+    </div>
+  </div>
+
+  <!-- KLİNİK DOĞRULUK KARNESİ MODALI -->
+  <div class="ac40-modal-backdrop" id="ac40ScoreModal" aria-hidden="true">
+    <div class="ac40-modal-card" role="dialog" aria-label="Klinik Doğruluk Karnesi">
+      <div class="ac40-modal-hdr">
+        <span id="scoreModalTitle">Klinik Doğruluk Karnesi &amp; Maestro AI Değerlendirmesi</span>
+        <button type="button" class="ac40-ui-btn" id="btnCloseScoreModal">Kapat</button>
+      </div>
+      <div class="ac40-modal-body" id="ac40ScoreBody"></div>
     </div>
   </div>
 
@@ -1865,9 +2022,57 @@
         F_SPEECH: { t: "SPEECH", d: "Konuşma moduna geçer." },
         UNDO: { t: "UNDO", d: "Son kaydı geri alır." },
         CLR: { t: "CLR", d: "Odyogramı temizler." },
-        DIAL_CH1: { t: "KANAL 1 ŞİDDET ENKODERİ", d: "Sürükleyerek veya fare tekerleğiyle -10..120 dB HL ayarlayın." },
-        DIAL_CH2: { t: "KANAL 2 MASKELEME ENKODERİ", d: "Karşı kulak maskeleme seviyesini (-10..120 dB HL) ayarlayın." }
+        dial_ch1_end: null,
+        TALK_BACK: { t: "TALK BACK (Hasta Mikrofonu)", d: "Test odası içindeki hasta mikrofonunu operatör kulaklığına dinletir." },
+        EXT_RANGE: { t: "EXT +20 dB (Genişletilmiş Çıkış)", d: "Kanal 1 çıkış üst sınırını 100 dB HL'den 120 dB HL'ye çıkarır." },
+        DIAL_CH1: { t: "KANAL 1 ŞİDDET ENKODERİ", d: "Sürükleyerek veya fare tekerleğiyle -10..100 dB HL (EXT ile 120 dB) ayarlayın." },
+        DIAL_CH2: { t: "KANAL 2 MASKELEME ENKODERİ", d: "Karşı kulak maskeleme seviyesini (-10..110 dB HL) ayarlayın." }
       };
+
+      var CH2_MAX_OUTPUT_DB = 110;
+
+      var VIRTUAL_CASES = [
+        {
+          id: "free",
+          title: "Serbest Klinik Mod",
+          desc: "Sanal hasta kapalı — serbest ölçüm ve danışan kayıt modu.",
+          caseCode: "GENEL",
+          r: { ac: {}, bc: {} },
+          l: { ac: {}, bc: {} }
+        },
+        {
+          id: "case_normal",
+          title: "Vaka 1: Normal İşitme",
+          desc: "İki taraflı 10–15 dB HL normal işitme eşikleri.",
+          caseCode: "SIM-NORMAL",
+          r: { ac: { 125: 15, 250: 10, 500: 10, 750: 10, 1000: 10, 1500: 10, 2000: 10, 3000: 15, 4000: 15, 6000: 15, 8000: 15 }, bc: { 250: 10, 500: 10, 750: 10, 1000: 10, 1500: 10, 2000: 10, 3000: 15, 4000: 15 } },
+          l: { ac: { 125: 15, 250: 15, 500: 10, 750: 10, 1000: 10, 1500: 10, 2000: 15, 3000: 15, 4000: 15, 6000: 15, 8000: 15 }, bc: { 250: 10, 500: 10, 750: 10, 1000: 10, 1500: 10, 2000: 15, 3000: 15, 4000: 15 } }
+        },
+        {
+          id: "case_otosclerosis",
+          title: "Vaka 2: Sağ Otoskleroz (İletim)",
+          desc: "Sağ Hava 55 dB, Kemik 15 dB (2k Carhart 25); Sol Normal 10 dB — Maskeleme gerektirir.",
+          caseCode: "SIM-OTOSKLEROZ",
+          r: { ac: { 125: 55, 250: 55, 500: 55, 750: 55, 1000: 55, 1500: 55, 2000: 55, 3000: 50, 4000: 50, 6000: 50, 8000: 50 }, bc: { 250: 15, 500: 15, 750: 15, 1000: 15, 1500: 20, 2000: 25, 3000: 15, 4000: 15 } },
+          l: { ac: { 125: 10, 250: 10, 500: 10, 750: 10, 1000: 10, 1500: 10, 2000: 10, 3000: 10, 4000: 10, 6000: 15, 8000: 15 }, bc: { 250: 10, 500: 10, 750: 10, 1000: 10, 1500: 10, 2000: 10, 3000: 10, 4000: 10 } }
+        },
+        {
+          id: "case_presbycusis",
+          title: "Vaka 3: Bilateral Presbiakuzi (SNİK)",
+          desc: "İki kulakta yüksek frekanslara doğru simetrik düşen sensörinöral eğri.",
+          caseCode: "SIM-PRESBI",
+          r: { ac: { 125: 15, 250: 20, 500: 25, 750: 30, 1000: 35, 1500: 45, 2000: 55, 3000: 65, 4000: 70, 6000: 75, 8000: 80 }, bc: { 250: 20, 500: 25, 750: 30, 1000: 35, 1500: 45, 2000: 55, 3000: 65, 4000: 70 } },
+          l: { ac: { 125: 20, 250: 20, 500: 25, 750: 35, 1000: 40, 1500: 50, 2000: 60, 3000: 65, 4000: 75, 6000: 80, 8000: 85 }, bc: { 250: 20, 500: 25, 750: 35, 1000: 40, 1500: 50, 2000: 60, 3000: 65, 4000: 75 } }
+        },
+        {
+          id: "case_asymmetric_ssd",
+          title: "Vaka 4: Sol İleri Asimetrik / Total",
+          desc: "Sağ Normal 10 dB; Sol 110–120 dB AC, 80–90 dB BC — Çapraz işitme & gölge eğri tuzağı.",
+          caseCode: "SIM-ASIMETRIK",
+          r: { ac: { 125: 10, 250: 10, 500: 10, 750: 10, 1000: 10, 1500: 10, 2000: 10, 3000: 15, 4000: 15, 6000: 15, 8000: 15 }, bc: { 250: 10, 500: 10, 750: 10, 1000: 10, 1500: 10, 2000: 10, 3000: 15, 4000: 15 } },
+          l: { ac: { 125: 95, 250: 100, 500: 105, 750: 110, 1000: 110, 1500: 115, 2000: 115, 3000: 120, 4000: 120, 6000: 120, 8000: 120 }, bc: { 250: 80, 500: 80, 750: 85, 1000: 85, 1500: 90, 2000: 90, 3000: 90, 4000: 90 } }
+        }
+      ];
 
       var state = {
         freqIdx: 4,
@@ -1884,11 +2089,12 @@
         syncTrack: false,
         reverse: false,
         talkFwd: false,
+        talkBack: false,
+        extRange: false,
         monitor: false,
         manualHold: false,
         audioEnabled: true,
         activeChannel: "left",
-        panMode: false,
         expandedId: null,
         points: [],
         dialAngleLeft: 0,
@@ -1901,6 +2107,14 @@
         markKind: "threshold",
         oledMode: "tone",
         patResp: false,
+        lastTrialHeard: null,
+        lastTrialShadow: false,
+        virtualCaseId: "free",
+        maestroMode: "guide",
+        maestroVoice: true,
+        maestroHighlightSel: "",
+        virtualGhostEarPts: null,
+        trialLog: [],
         ambientDba: null,
         ambientStatus: "off",
         ambientOffsetDb: 0,
@@ -1911,6 +2125,15 @@
         weber: { "500": "", "1000": "", "2000": "", "4000": "" },
         reportNotes: ""
       };
+
+      function getCh1MaxDb() { return state.extRange ? 120 : 100; }
+      function getVirtualCase(id) {
+        var want = id || state.virtualCaseId;
+        for (var i = 0; i < VIRTUAL_CASES.length; i++) {
+          if (VIRTUAL_CASES[i].id === want) return VIRTUAL_CASES[i];
+        }
+        return VIRTUAL_CASES[0];
+      }
 
       function safeReadJson(key, fallback) {
         try {
@@ -2088,15 +2311,16 @@
         var oe = state.ch1Trans === "bone" ? (OE_MAP[fHz] || 0) : 0;
 
         var nteBc = findThreshold(nteEar, fHz, "bc"), nteAc = findThreshold(nteEar, fHz, "ac");
+        var hasNteRef = (nteBc !== null || nteAc !== null);
         var nteBcRef = nteBc !== null ? nteBc : (nteAc !== null ? nteAc : 0);
         var nteAcRef = nteAc !== null ? nteAc : (nteBc !== null ? nteBc : 0);
 
         var teBc = findThreshold(teEar, fHz, "bc"), teAc = findThreshold(teEar, fHz, "ac");
         var teBcRef = teBc !== null ? teBc : (teAc !== null ? teAc : state.ch1Db);
 
-        var iaCrossed = state.ch1Trans !== "sf" && (state.ch1Db - iaCh1 >= nteBcRef);
+        var iaCrossed = state.ch1Trans !== "sf" && (hasNteRef ? (state.ch1Db - iaCh1 >= nteBcRef) : (state.ch1Db - iaCh1 > 0));
         var minMask = nteAcRef + 10 + oe;
-        var maxMask = teBcRef + iaCh2;
+        var maxMask = Math.min(CH2_MAX_OUTPUT_DB, teBcRef + iaCh2);
         var needMask = iaCrossed && (state.ch2Mask === "off" || state.ch2Db < minMask);
         var overmask = state.ch2Mask !== "off" && state.ch2Trans !== "sf" && (state.ch2Db - iaCh2 >= teBcRef);
 
@@ -2124,8 +2348,207 @@
       }
 
       /* =====================================================================
-         4. GÖMÜLÜ WEB AUDIO & HAPTİK MOTOR
+         4b. PSİKOAKUSTİK SANAL HASTA & MAESTRO AI SÜPERVİZÖR MOTORU (Sıfır Rastgelelik)
          ===================================================================== */
+      function lookupTrueThresh(earObj, isBone, freqHz) {
+        var tbl = isBone ? earObj.bc : earObj.ac;
+        if (typeof tbl[freqHz] === "number") return tbl[freqHz];
+        var keys = Object.keys(tbl).map(Number).sort(function (a, b) { return a - b; });
+        if (!keys.length) return 15;
+        if (freqHz <= keys[0]) return tbl[keys[0]];
+        if (freqHz >= keys[keys.length - 1]) return tbl[keys[keys.length - 1]];
+        for (var i = 0; i < keys.length - 1; i++) {
+          if (freqHz >= keys[i] && freqHz <= keys[i + 1]) {
+            var u = Math.log(freqHz / keys[i]) / Math.log(keys[i + 1] / keys[i]);
+            return Math.round((tbl[keys[i]] + (tbl[keys[i + 1]] - tbl[keys[i]]) * u) / 5) * 5;
+          }
+        }
+        return 15;
+      }
+
+      var SudelojiClinicalSim = {
+        getCases: function () { return VIRTUAL_CASES; },
+        evaluateStimulus: function (st, m) {
+          var vc = getVirtualCase(st.virtualCaseId);
+          if (!vc || vc.id === "free") return null;
+          var fHz = m.fHz || 1000;
+          var teEarObj = st.ear === "R" ? vc.r : vc.l;
+          var nteEarObj = st.ear === "R" ? vc.l : vc.r;
+          var isBone = st.ch1Trans === "bone";
+          var teTrue = lookupTrueThresh(teEarObj, isBone, fHz);
+          var teBcTrue = lookupTrueThresh(teEarObj, true, fHz);
+          var nteAcTrue = lookupTrueThresh(nteEarObj, false, fHz);
+          var nteBcTrue = lookupTrueThresh(nteEarObj, true, fHz);
+          var oeCh2 = st.ch2Trans === "air" ? (OE_MAP[fHz] || 0) : 0;
+
+          var nteEffective = st.ch2Mask !== "off"
+            ? (nteBcTrue + Math.max(0, st.ch2Db - nteAcTrue - oeCh2))
+            : nteBcTrue;
+
+          var crossLevel = st.ch1Db - m.iaCh1;
+          var isShadow = st.ch1Trans !== "sf" && (crossLevel >= nteEffective);
+          var overmaskShift = (st.ch2Mask !== "off" && st.ch2Trans !== "sf")
+            ? Math.max(0, (st.ch2Db - m.iaCh2) - teBcTrue)
+            : 0;
+          var isOvermasked = overmaskShift > 0;
+          var teHeard = st.ch1Db >= (teTrue + overmaskShift);
+          var heard = teHeard || isShadow;
+          var margin = heard ? Math.max(0, teHeard ? (st.ch1Db - (teTrue + overmaskShift)) : (crossLevel - nteEffective)) : 0;
+          var jitter = ((fHz % 500) / 500) * 35;
+          var delayMs = Math.round(Math.max(300, Math.min(600, 560 - margin * 10 + jitter)));
+
+          return {
+            heard: heard, teHeard: teHeard, isShadow: isShadow, isOvermasked: isOvermasked,
+            teTrue: teTrue, teBcTrue: teBcTrue, nteAcTrue: nteAcTrue, nteBcTrue: nteBcTrue,
+            nteEffective: nteEffective, overmaskShift: overmaskShift, delayMs: delayMs
+          };
+        },
+        evaluateAttempt: function (st) {
+          var vc = getVirtualCase(st.virtualCaseId);
+          if (!vc || vc.id === "free") return null;
+          var targetFreqs = [500, 1000, 2000, 4000];
+          var rows = [], exactOk = 0, partialOk = 0, totalTargets = 0, maskReqTotal = 0, maskOkCount = 0, overmaskViol = 0;
+
+          ["R", "L"].forEach(function (ear) {
+            var earObj = ear === "R" ? vc.r : vc.l;
+            var nteObj = ear === "R" ? vc.l : vc.r;
+            targetFreqs.forEach(function (f) {
+              totalTargets++;
+              var trueDb = lookupTrueThresh(earObj, false, f);
+              var nteBc = lookupTrueThresh(nteObj, true, f);
+              var nteAc = lookupTrueThresh(nteObj, false, f);
+              var needMask = (trueDb - 40 >= nteBc);
+              var userPt = null;
+              for (var i = st.points.length - 1; i >= 0; i--) {
+                var p = st.points[i];
+                if (p.ear === ear && p.freqHz === f && (p.kind || "threshold") === "threshold" && (p.trans === "air" || p.trans === "insert")) {
+                  userPt = p; break;
+                }
+              }
+              var diff = userPt ? Math.abs(userPt.db - trueDb) : null;
+              if (diff !== null) {
+                if (diff <= 5) exactOk++;
+                else if (diff <= 10) partialOk++;
+              }
+              var maskStatus = needMask ? "Eksik" : "Gerekli Değil";
+              if (needMask) {
+                maskReqTotal++;
+                if (userPt && userPt.masked) { maskOkCount++; maskStatus = "Doğru Maskeli"; }
+                else if (userPt && !userPt.masked) { maskStatus = "Maskesiz / Gölge"; }
+              }
+              rows.push({
+                ear: ear, freqHz: f, trueDb: trueDb,
+                userDb: userPt ? userPt.db : null,
+                diff: diff, needMask: needMask, maskStatus: maskStatus
+              });
+            });
+          });
+
+          (st.trialLog || []).forEach(function (t) { if (t.isOvermasked) overmaskViol++; });
+
+          var threshScore = Math.round(((exactOk + partialOk * 0.5) / Math.max(1, totalTargets)) * 50);
+          var maskScore = maskReqTotal > 0
+            ? Math.max(0, Math.round((maskOkCount / maskReqTotal) * 25) - Math.min(10, overmaskViol * 2))
+            : Math.max(0, 25 - Math.min(10, overmaskViol * 2));
+
+          var hwOk = 0, hwTotal = 0;
+          for (var k = 1; k < (st.trialLog || []).length; k++) {
+            var prev = st.trialLog[k - 1], cur = st.trialLog[k];
+            if (prev.ear === cur.ear && prev.freqHz === cur.freqHz && prev.trans === cur.trans) {
+              hwTotal++;
+              var dStep = cur.ch1Db - prev.ch1Db;
+              if ((prev.heard && dStep === -10) || (!prev.heard && dStep === 5) || dStep === 0) hwOk++;
+            }
+          }
+          var hwScore = hwTotal > 0 ? Math.round((hwOk / hwTotal) * 25) : (st.points.length > 0 ? 15 : 0);
+          var totalScore = Math.max(0, Math.min(100, threshScore + maskScore + hwScore));
+
+          var summaryText = "Toplam puanınız " + totalScore + " üzerinden 100. " +
+            "Eşik doğruluğu " + exactOk + " / " + totalTargets + " tam isabet. " +
+            (maskReqTotal > 0 ? ("Maskeleme gereken " + maskReqTotal + " frekansın " + maskOkCount + " tanesinde maske uygulandı. ") : "") +
+            (overmaskViol > 0 ? (overmaskViol + " denemede aşırı maskeleme riski gözlendi.") : "Aşırı maskeleme ihlali yok.");
+
+          return {
+            caseTitle: vc.title, totalScore: totalScore, threshScore: threshScore, maskScore: maskScore, hwScore: hwScore,
+            exactOk: exactOk, totalTargets: totalTargets, maskReqTotal: maskReqTotal, maskOkCount: maskOkCount,
+            overmaskViol: overmaskViol, rows: rows, summaryText: summaryText
+          };
+        }
+      };
+
+      var lastMaestroSpoken = "";
+      var SudelojiMaestroAI = {
+        speak: function (text, force) {
+          if (!state.audioEnabled || !state.maestroVoice || !text) return;
+          if (!force && text === lastMaestroSpoken) return;
+          lastMaestroSpoken = text;
+          try {
+            if (window.speechSynthesis && typeof SpeechSynthesisUtterance !== "undefined") {
+              window.speechSynthesis.cancel();
+              var u = new SpeechSynthesisUtterance(text);
+              u.lang = getSiteLang() === "en" ? "en-US" : "tr-TR";
+              u.rate = 1.02;
+              window.speechSynthesis.speak(u);
+            }
+          } catch (_) {}
+        },
+        computeStep: function (st, m) {
+          if (st.virtualCaseId === "free") {
+            return { sel: "", msg: L("Serbest klinik mod aktif.", "Free clinical mode active.") };
+          }
+          if (st.maestroMode === "exam") {
+            return { sel: "", msg: L("Klinik Sınav Modu — vakayı rehbersiz tamamlayın ve Testi Bitir'e basın.", "Clinical Exam Mode — complete without hints and finish.") };
+          }
+          var fHz = m.fHz || 1000;
+          if (m.needMask) {
+            if (st.ch2Mask === "off") {
+              return {
+                sel: '[data-ch2-mask="nbn"]',
+                msg: L("IA sınırı aşıldı veya çapraz işitme riski var. Karşı kulak için NBN maskesini açın.", "IA crossed. Enable NBN masking on the non-test ear.")
+              };
+            }
+            return {
+              sel: "#dialWheelRight",
+              msg: L("Maske şiddetini Min " + m.minMask + " dB plato aralığına yükseltin.", "Increase masking level into plateau Min " + m.minMask + " dB.")
+            };
+          }
+          if (st.lastTrialHeard === true && st.ch1Db > -10) {
+            return {
+              sel: "#dialWheelLeft",
+              msg: L("Hasta yanıt verdi. Hughson-Westlake kuralına göre şiddeti 10 dB düşürüp tekrar sunun.", "Patient responded. Decrease 10 dB per Hughson-Westlake.")
+            };
+          }
+          if (st.lastTrialHeard === false) {
+            return {
+              sel: "#dialWheelLeft",
+              msg: L("Yanıt yok. Şiddeti 5 dB artırıp TONE PRESENT ile tekrar test edin.", "No response. Increase 5 dB and present tone.")
+            };
+          }
+          var alreadyStored = findThreshold(st.ear, fHz, st.ch1Trans === "bone" ? "bc" : "ac", "threshold") !== null;
+          if (!alreadyStored && st.trialLog && st.trialLog.length > 0 && st.trialLog[st.trialLog.length - 1].heard) {
+            return {
+              sel: "#btnStore",
+              msg: L("Eşik teyit edildiyse STORE ile " + fHz + " Hz eşiğini kaydedin.", "Press STORE to save threshold at " + fHz + " Hz.")
+            };
+          }
+          var acCount = st.points.filter(function (p) { return (p.kind || "threshold") === "threshold"; }).length;
+          if (acCount >= 8) {
+            return {
+              sel: "#btnFinishEval",
+              msg: L("Temel eşikler toplandı. Testi Bitir ve Değerlendir ile karnenizi alın.", "Core thresholds stored. Click Testi Bitir ve Değerlendir for scorecard.")
+            };
+          }
+          return {
+            sel: "#btnTonePresent",
+            msg: L(fHz + " Hz frekansında " + st.ch1Db + " dB seviyesinde TONE PRESENT tuşuna basılı tutun.", "Hold TONE PRESENT at " + fHz + " Hz, " + st.ch1Db + " dB.")
+          };
+        }
+      };
+
+      window.SudelojiClinicalSim = SudelojiClinicalSim;
+      window.SudelojiMaestroAI = SudelojiMaestroAI;
+
+      var patDelayTimer = null, patClearTimer = null;
       var audioCtx = null, masterComp = null, stimNodes = null, maskNodes = null;
       function ensureAudioCtx() {
         if (!state.audioEnabled) return null;
@@ -2168,6 +2591,7 @@
       function dbToGain(db) { return Math.min(0.35, 0.003 * Math.pow(10, (Math.max(-10, Math.min(120, db)) + 10) / 56)); }
       function isStimulusActive() { return state.reverse ? !state.manualHold : state.manualHold; }
       function stopStimulusAudio() {
+        if (patDelayTimer) { clearTimeout(patDelayTimer); patDelayTimer = null; }
         if (stimNodes) {
           try { if (stimNodes.pulseTimer) clearInterval(stimNodes.pulseTimer); } catch (_) {}
           try { stimNodes.osc.stop(); } catch (_) {}
@@ -2190,6 +2614,34 @@
         if (expMiniStatus) {
           expMiniStatus.textContent = active ? L("UYARAN AKTİF", "TONE ON") : L("HAZIR", "READY");
           expMiniStatus.style.color = active ? "#fbbf24" : "#94a3b8";
+        }
+
+        if (!active && state.virtualCaseId !== "free") {
+          if (patClearTimer) clearTimeout(patClearTimer);
+          patClearTimer = setTimeout(function () { if (state.patResp) { state.patResp = false; renderUI(); } }, 120);
+        }
+
+        if (active && state.virtualCaseId !== "free") {
+          var mNow = computeClinicalMetrics();
+          var simRes = SudelojiClinicalSim.evaluateStimulus(state, mNow);
+          if (simRes) {
+            if (patClearTimer) { clearTimeout(patClearTimer); patClearTimer = null; }
+            var recTrial = {
+              ear: state.ear, freqHz: mNow.fHz, trans: state.ch1Trans,
+              ch1Db: state.ch1Db, ch2Mask: state.ch2Mask, ch2Db: state.ch2Db,
+              heard: simRes.heard, isShadow: simRes.isShadow, isOvermasked: simRes.isOvermasked,
+              delayMs: simRes.delayMs, ts: Date.now()
+            };
+            patDelayTimer = setTimeout(function () {
+              patDelayTimer = null;
+              if (!isStimulusActive()) return;
+              state.trialLog.push(recTrial);
+              state.lastTrialHeard = simRes.heard;
+              state.lastTrialShadow = simRes.isShadow;
+              state.patResp = simRes.heard;
+              renderUI();
+            }, simRes.delayMs);
+          }
         }
 
         if (!active || !state.audioEnabled) return;
@@ -2298,19 +2750,22 @@
           }
         }
 
-        // Hayalet Önceki Oturum Karşılaştırma Eğrisi
+        // Hayalet Önceki Oturum veya Gerçek Sanal Hasta Karşılaştırma Eğrisi
         var ghost = getGhostRecord();
-        if (ghost && Array.isArray(ghost.points) && ghost.points.length) {
+        var ghostPtsSource = (state.virtualGhostEarPts && state.virtualGhostEarPts.length)
+          ? state.virtualGhostEarPts
+          : (ghost && Array.isArray(ghost.points) ? ghost.points : null);
+        if (ghostPtsSource && ghostPtsSource.length) {
           ["R", "L"].forEach(function (ear) {
-            var gPts = ghost.points.filter(function (p) { return p.ear === ear && (p.kind || "threshold") === "threshold" && (p.trans === "air" || p.trans === "insert") && !p.nr && freqs.indexOf(p.freqHz) !== -1; }).sort(function (a, b) { return a.freqHz - b.freqHz; });
+            var gPts = ghostPtsSource.filter(function (p) { return p.ear === ear && (p.kind || "threshold") === "threshold" && (p.trans === "air" || p.trans === "insert") && !p.nr && freqs.indexOf(p.freqHz) !== -1; }).sort(function (a, b) { return a.freqHz - b.freqHz; });
             if (gPts.length > 0) {
               var gCol = ear === "R" ? colR : colL;
               if (gPts.length > 1) {
                 var gd = gPts.map(function (p, idx) { return (idx === 0 ? "M" : "L") + fx(freqs.indexOf(p.freqHz)).toFixed(1) + "," + dy(p.db).toFixed(1); }).join(" ");
-                parts.push('<path data-ghost-curve="' + ear + '" d="' + gd + '" fill="none" stroke="' + gCol + '" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.42" />');
+                parts.push('<path data-ghost-curve="' + ear + '" d="' + gd + '" fill="none" stroke="' + gCol + '" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.48" />');
               }
               gPts.forEach(function (p) {
-                parts.push('<circle data-ghost-pt="' + ear + '" cx="' + fx(freqs.indexOf(p.freqHz)).toFixed(1) + '" cy="' + dy(p.db).toFixed(1) + '" r="3.2" fill="none" stroke="' + gCol + '" stroke-width="1.2" opacity="0.42" />');
+                parts.push('<circle data-ghost-pt="' + ear + '" cx="' + fx(freqs.indexOf(p.freqHz)).toFixed(1) + '" cy="' + dy(p.db).toFixed(1) + '" r="3.2" fill="none" stroke="' + gCol + '" stroke-width="1.2" opacity="0.48" />');
               });
             }
           });
@@ -2463,6 +2918,7 @@
         document.getElementById("dialReadoutLeft").textContent = state.ch1Db + " dB";
         document.getElementById("dialReadoutRight").textContent = state.ch2Mask === "off" ? "OFF" : (state.ch2Db + " dB");
         document.getElementById("dialWheelLeft").setAttribute("aria-valuenow", String(state.ch1Db));
+        document.getElementById("dialWheelLeft").setAttribute("aria-valuemax", String(getCh1MaxDb()));
         document.getElementById("dialWheelRight").setAttribute("aria-valuenow", String(state.ch2Db));
         document.getElementById("dialRotLeft").setAttribute("transform", "rotate(" + state.dialAngleLeft.toFixed(1) + " 100 100)");
         document.getElementById("dialRotRight").setAttribute("transform", "rotate(" + state.dialAngleRight.toFixed(1) + " 100 100)");
@@ -2483,13 +2939,34 @@
 
         document.getElementById("btnReverse").classList.toggle("is-amber-on", state.reverse);
         document.getElementById("btnTalkFwd").classList.toggle("is-amber-on", state.talkFwd);
+        document.getElementById("btnTalkBack").classList.toggle("is-amber-on", state.talkBack);
         document.getElementById("btnMonitor").classList.toggle("is-on", state.monitor);
-        document.getElementById("btnPulseShort").classList.toggle("is-on", state.ch1Stim === "pulse");
+        document.getElementById("btnExtRange").classList.toggle("is-amber-on", state.extRange);
         document.getElementById("btnSyncCenter").classList.toggle("is-on", state.syncTrack);
-        var earSub = document.getElementById("keyEarSub");
-        if (earSub) earSub.textContent = state.ear;
         document.getElementById("skPure").classList.toggle("is-on", state.oledMode === "tone");
         document.getElementById("skSpeech").classList.toggle("is-on", state.oledMode === "speech");
+
+        // Maestro AI Süpervizör Bandı & Rehber Vurgusu
+        var mb = document.getElementById("maestroBanner"), ms = document.getElementById("maestroSubtitle");
+        var mt = document.getElementById("maestroModeTag"), mv = document.getElementById("btnMaestroVoice"), mmt = document.getElementById("btnMaestroModeToggle");
+        var isSimOn = state.virtualCaseId !== "free";
+        if (mb) mb.classList.toggle("is-vis", isSimOn);
+        Array.prototype.forEach.call(document.querySelectorAll(".ac40-guide-pulse"), function (el) { el.classList.remove("ac40-guide-pulse"); });
+        if (isSimOn) {
+          var mStep = SudelojiMaestroAI.computeStep(state, m);
+          state.maestroHighlightSel = mStep.sel || "";
+          if (ms) ms.textContent = mStep.msg;
+          if (mt) mt.textContent = state.maestroMode === "guide" ? "MAESTRO REHBER" : "SINAV MODU";
+          if (mv) mv.textContent = state.maestroVoice ? "Ses: Açık" : "Ses: Kapalı";
+          if (mmt) mmt.textContent = state.maestroMode === "guide" ? "Mod: Rehber" : "Mod: Sınav";
+          if (state.maestroMode === "guide" && mStep.sel) {
+            var targetEl = document.querySelector(mStep.sel);
+            if (targetEl) targetEl.classList.add("ac40-guide-pulse");
+            SudelojiMaestroAI.speak(mStep.msg, false);
+          }
+        } else {
+          state.maestroHighlightSel = "";
+        }
 
         renderAudiogram();
         saveDraft();
@@ -2598,7 +3075,7 @@
         var u = Math.max(0, Math.min(1, ((clientX - r.left) / r.width - padLFrac) / (1 - padLFrac - padRFrac)));
         var v = Math.max(0, Math.min(1, ((clientY - r.top) / r.height - padTFrac) / (1 - padTFrac - padBFrac)));
         var nextFreqIdx = Math.round(u * (freqs.length - 1));
-        var nextDb = Math.max(-10, Math.min(120, Math.round((-10 + v * 130) / state.ch1Step) * state.ch1Step));
+        var nextDb = Math.max(-10, Math.min(getCh1MaxDb(), Math.round((-10 + v * 130) / state.ch1Step) * state.ch1Step));
         if (nextFreqIdx !== state.freqIdx || nextDb !== state.ch1Db) {
           var dir = nextDb > state.ch1Db ? 1 : -1;
           state.freqIdx = nextFreqIdx; state.ch1Db = nextDb; state.activeChannel = "left";
@@ -2609,7 +3086,7 @@
       }
 
       chartWrap.addEventListener("pointerdown", function (ev) {
-        if (state.panMode || captureCount >= 2) return;
+        if (captureCount >= 2) return;
         ev.stopPropagation(); requestFullscreenOnce(); ensureAudioCtx();
         chartDragPid = ev.pointerId;
         mapPointerToAudiogram(ev.clientX, ev.clientY);
@@ -2661,11 +3138,11 @@
         state.activeChannel = which;
         var dir = deltaSteps > 0 ? 1 : -1;
         if (which === "left") {
-          var next1 = Math.max(-10, Math.min(120, state.ch1Db + deltaSteps * state.ch1Step));
+          var next1 = Math.max(-10, Math.min(getCh1MaxDb(), state.ch1Db + deltaSteps * state.ch1Step));
           if (next1 !== state.ch1Db) {
             state.ch1Db = next1; state.dialAngleLeft += deltaSteps * 18;
             if (state.syncTrack && state.ch2Mask !== "off") {
-              state.ch2Db = Math.max(-10, Math.min(120, state.ch2Db + deltaSteps * state.ch1Step));
+              state.ch2Db = Math.max(-10, Math.min(CH2_MAX_OUTPUT_DB, state.ch2Db + deltaSteps * state.ch1Step));
               state.dialAngleRight += deltaSteps * 18;
             }
             playEncoderTick(dir); vibrate(10);
@@ -2673,7 +3150,7 @@
           }
         } else {
           if (state.ch2Mask === "off") state.ch2Mask = "nbn";
-          var next2 = Math.max(-10, Math.min(120, state.ch2Db + deltaSteps * state.ch2Step));
+          var next2 = Math.max(-10, Math.min(CH2_MAX_OUTPUT_DB, state.ch2Db + deltaSteps * state.ch2Step));
           if (next2 !== state.ch2Db) {
             state.ch2Db = next2; state.dialAngleRight += deltaSteps * 18;
             playEncoderTick(dir); vibrate(10);
@@ -2690,7 +3167,7 @@
         function getAngleDeg(cx, cy, px, py) { return Math.atan2(py - cy, px - cx) * (180 / Math.PI); }
 
         el.addEventListener("pointerdown", function (ev) {
-          if (state.panMode || captureCount >= 2) return;
+          if (captureCount >= 2) return;
           ev.preventDefault(); ev.stopPropagation();
           activeDialDrag = true; requestFullscreenOnce(); ensureAudioCtx(); hideTooltip();
           var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
@@ -2761,8 +3238,7 @@
       var MAX_ZOOM = 10.0, DOUBLE_TAP_ZOOM = 3.5;
       var viewport = document.getElementById("ac40Viewport");
       var camera = document.getElementById("ac40Camera");
-      var panShield = document.getElementById("ac40PanShield");
-      var panBtn = document.getElementById("btnPanMode");
+      var maestroHudBtn = document.getElementById("btnMaestroHub");
       var movingClearTimer = null;
 
       function clampPan(z, tx, ty) {
@@ -2795,15 +3271,11 @@
         var r = viewport.getBoundingClientRect();
         setZoom(DOUBLE_TAP_ZOOM, -(clientX - (r.left + r.width / 2)) * DOUBLE_TAP_ZOOM, -(clientY - (r.top + r.height / 2)) * DOUBLE_TAP_ZOOM);
       }
-
-      function togglePanMode(forceOn) {
-        state.panMode = typeof forceOn === "boolean" ? forceOn : !state.panMode;
-        panShield.classList.toggle("is-active", state.panMode);
-        panBtn.classList.toggle("is-pan-on", state.panMode);
-        panBtn.setAttribute("aria-pressed", state.panMode ? "true" : "false");
-        if (state.panMode && state.expandedId) collapseSection();
+      if (maestroHudBtn) {
+        maestroHudBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation(); playMembraneClick(); openCaseModal("maestro");
+        });
       }
-      panBtn.addEventListener("click", function (ev) { ev.stopPropagation(); playMembraneClick(); togglePanMode(); });
 
       // Capture fazında 2-parmak algılama: ekrana her yerden 2 parmak konduğunda pinch/pan devreye girer
       var capPointers = {}, captureCount = 0, pinchStart = null;
@@ -2847,42 +3319,6 @@
       }
       document.addEventListener("pointerup", clearCapPointer, true);
       document.addEventListener("pointercancel", clearCapPointer, true);
-
-      // Tek el [🔍 Gez] modu dinleyicisi (tuşlara basmadan çift tık 3.5x + tek parmak pan)
-      var shieldDrag = null, shieldLastTap = { t: 0, x: 0, y: 0 };
-      panShield.addEventListener("pointerdown", function (ev) {
-        if (captureCount >= 2) return;
-        ev.preventDefault(); ev.stopPropagation();
-        shieldDrag = { pid: ev.pointerId, x: ev.clientX, y: ev.clientY, tx: state.tx, ty: state.ty, moved: false };
-      });
-      panShield.addEventListener("pointermove", function (ev) {
-        if (!shieldDrag || ev.pointerId !== shieldDrag.pid || captureCount >= 2) return;
-        var dx = ev.clientX - shieldDrag.x, dy = ev.clientY - shieldDrag.y;
-        if (Math.hypot(dx, dy) > 6) shieldDrag.moved = true;
-        if (state.zoom > 1.02 && shieldDrag.moved) {
-          state.tx = shieldDrag.tx + dx; state.ty = shieldDrag.ty + dy;
-          applyCamera(false);
-        }
-      });
-      function endShieldDrag(ev) {
-        if (!shieldDrag || ev.pointerId !== shieldDrag.pid) return;
-        var wasTap = !shieldDrag.moved;
-        shieldDrag = null;
-        if (wasTap) {
-          var now = Date.now();
-          if (now - shieldLastTap.t <= 340 && Math.hypot(ev.clientX - shieldLastTap.x, ev.clientY - shieldLastTap.y) <= 32) {
-            shieldLastTap.t = 0; doubleTapAt(ev.clientX, ev.clientY);
-          } else { shieldLastTap = { t: now, x: ev.clientX, y: ev.clientY }; }
-        }
-      }
-      panShield.addEventListener("pointerup", endShieldDrag);
-      panShield.addEventListener("pointercancel", endShieldDrag);
-      panShield.addEventListener("wheel", function (ev) {
-        ev.preventDefault();
-        var next = Math.max(1, Math.min(MAX_ZOOM, state.zoom * (ev.deltaY < 0 ? 1.15 : 0.87)));
-        state.zoom = next; if (next <= 1.02) { state.tx = 0; state.ty = 0; }
-        applyCamera(false);
-      }, { passive: false });
 
       // Normal modda kadran dışı tekerlekle zoom (1.0x - 10.0x)
       viewport.addEventListener("wheel", function (ev) {
@@ -2958,17 +3394,20 @@
       });
 
       window.__AC40_PROTO__ = {
-        getState: function () { return Object.assign({}, state, { pointCount: state.points.length, freqHz: activeFreqs()[state.freqIdx], metrics: computeClinicalMetrics() }); },
+        getState: function () { return Object.assign({}, state, { pointCount: state.points.length, freqHz: activeFreqs()[state.freqIdx], metrics: computeClinicalMetrics(), ch1MaxDb: getCh1MaxDb(), ch2MaxDb: CH2_MAX_OUTPUT_DB }); },
         doubleTapAt: doubleTapAt,
         setZoom: setZoom,
         resetZoom: resetZoom,
         expandSection: expandSection,
         collapseSection: collapseSection,
-        togglePanMode: togglePanMode,
+        selectVirtualCase: function (id, mode) { selectVirtualCase(id, mode); },
+        setMaestroMode: function (mode) { state.maestroMode = mode === "exam" ? "exam" : "guide"; renderUI(); },
+        evaluateAttempt: function () { return SudelojiClinicalSim.evaluateAttempt(state); },
+        openScoreModal: function () { return openScoreModal(); },
         applyTiltAngles: function (b, g) { manualTiltLockedUntil = Date.now() + 2000; applyTiltAngles(b, g, true); },
         showTooltipFor: showTooltipFor,
         saveSession: function (notes) { return saveCurrentSession(notes); },
-        openCaseModal: function (tab) { openCaseModal(tab || "vaka"); },
+        openCaseModal: function (tab) { openCaseModal(tab || "maestro"); },
         openReportModal: function () { openReportModal(); },
         closeModals: function () { closeAllModals(); },
         setAmbientOffset: function (off) { state.ambientOffsetDb = Math.max(-25, Math.min(25, Number(off) || 0)); safeWriteJson(LS_CAL, { calProfile: state.calProfile, ambientOffsetDb: state.ambientOffsetDb }); renderAmbientBadge(); },
@@ -3281,8 +3720,95 @@
         if (rngLbl) rngLbl.textContent = (state.ambientOffsetDb > 0 ? "+" : "") + state.ambientOffsetDb + " dB";
       }
 
+      function renderVirtualCaseCards() {
+        var vcBox = document.getElementById("virtualCaseCards");
+        if (vcBox) {
+          vcBox.innerHTML = VIRTUAL_CASES.map(function (c) {
+            return '<button type="button" class="ac40-vcard' + (state.virtualCaseId === c.id ? " is-active" : "") + '" data-vcard-id="' + c.id + '">' +
+              '<strong>' + c.title + '</strong>' +
+              '<small style="color:#94a3b8;line-height:1.35;">' + c.desc + '</small>' +
+            '</button>';
+          }).join("");
+        }
+        var gBtn = document.getElementById("btnModalModeGuide"), eBtn = document.getElementById("btnModalModeExam");
+        if (gBtn) gBtn.classList.toggle("is-primary", state.maestroMode === "guide");
+        if (eBtn) eBtn.classList.toggle("is-primary", state.maestroMode !== "guide");
+      }
+
+      function selectVirtualCase(id, mode) {
+        var vc = getVirtualCase(id);
+        state.virtualCaseId = vc.id;
+        if (mode) state.maestroMode = mode === "exam" ? "exam" : "guide";
+        state.activeCaseCode = vc.caseCode || "GENEL";
+        state.points = [];
+        state.trialLog = [];
+        state.lastTrialHeard = null;
+        state.lastTrialShadow = false;
+        state.patResp = false;
+        state.virtualGhostEarPts = null;
+        lastMaestroSpoken = "";
+        renderCaseModalLists();
+        renderVirtualCaseCards();
+        renderUI();
+      }
+
+      function openScoreModal() {
+        closeAllModals();
+        var res = SudelojiClinicalSim.evaluateAttempt(state);
+        var body = document.getElementById("ac40ScoreBody");
+        if (!res) {
+          if (body) body.innerHTML = '<div style="padding:12px;color:#cbd5e1;">Klinik karne için lütfen önce <b>Sanal Hasta &amp; Maestro</b> sekmesinden bir sanal hasta vakası seçin ve ölçümü tamamlayın.</div>';
+        } else if (body) {
+          var tblRows = res.rows.map(function (r) {
+            return '<tr>' +
+              '<td>' + (r.ear === "R" ? "Sağ" : "Sol") + '</td>' +
+              '<td>' + r.freqHz + ' Hz</td>' +
+              '<td>' + r.trueDb + ' dB</td>' +
+              '<td>' + (r.userDb !== null ? (r.userDb + " dB") : "—") + '</td>' +
+              '<td>' + (r.diff !== null ? ("±" + r.diff + " dB") : "—") + '</td>' +
+              '<td>' + r.maskStatus + '</td>' +
+            '</tr>';
+          }).join("");
+          body.innerHTML =
+            '<div class="ac40-score-kpis">' +
+              '<div class="ac40-score-kpi"><strong>' + res.totalScore + '/100</strong><span>Toplam Puan</span></div>' +
+              '<div class="ac40-score-kpi"><strong>' + res.threshScore + '/50</strong><span>Eşik Doğruluğu (±5 dB)</span></div>' +
+              '<div class="ac40-score-kpi"><strong>' + res.maskScore + '/25</strong><span>Maske &amp; Plato</span></div>' +
+              '<div class="ac40-score-kpi"><strong>' + res.hwScore + '/25</strong><span>Hughson-Westlake</span></div>' +
+            '</div>' +
+            '<div style="padding:9px 11px;border-radius:8px;background:#0b111a;border:1px solid rgba(45,212,191,0.32);color:#e2e8f0;line-height:1.45;">' +
+              '<strong style="color:#5eead4;display:block;margin-bottom:3px;">Maestro AI Klinik Değerlendirmesi (' + res.caseTitle + ')</strong>' +
+              '<span id="scoreSummaryTxt">' + res.summaryText + '</span>' +
+            '</div>' +
+            '<table class="ac40-print-table" style="color:#f1f5f9;background:#0b111a;"><thead><tr style="color:#0f172a;"><th>Kulak</th><th>Frekans</th><th>Gerçek Eşik</th><th>Ölçümünüz</th><th>Fark</th><th>Maskeleme</th></tr></thead><tbody>' + tblRows + '</tbody></table>' +
+            '<div class="ac40-btn-row">' +
+              '<button type="button" class="ac40-ui-btn is-primary" id="btnShowTrueGhost">Gerçek Eğriyi Odyogramda Göster</button>' +
+              '<button type="button" class="ac40-ui-btn" id="btnSpeakScoreAgain">Tekrar Sesli Dinle</button>' +
+              '<button type="button" class="ac40-ui-btn" id="btnChooseNewCase">Yeni Vaka Seç</button>' +
+            '</div>';
+          SudelojiMaestroAI.speak(res.summaryText, true);
+          document.getElementById("btnShowTrueGhost").addEventListener("click", function () {
+            var vc = getVirtualCase(state.virtualCaseId);
+            var arr = [];
+            ["R", "L"].forEach(function (ear) {
+              var acMap = (ear === "R" ? vc.r.ac : vc.l.ac) || {};
+              Object.keys(acMap).forEach(function (fk) {
+                arr.push({ ear: ear, freqHz: parseInt(fk, 10), trans: "air", db: acMap[fk], kind: "threshold" });
+              });
+            });
+            state.virtualGhostEarPts = arr;
+            closeAllModals();
+            renderUI();
+          });
+          document.getElementById("btnSpeakScoreAgain").addEventListener("click", function () { SudelojiMaestroAI.speak(res.summaryText, true); });
+          document.getElementById("btnChooseNewCase").addEventListener("click", function () { openCaseModal("maestro"); });
+        }
+        var mEl = document.getElementById("ac40ScoreModal");
+        if (mEl) { mEl.classList.add("is-open"); mEl.setAttribute("aria-hidden", "false"); }
+      }
+
       function closeAllModals() {
-        ["ac40CaseModal", "ac40ReportModal"].forEach(function (id) {
+        ["ac40CaseModal", "ac40ReportModal", "ac40ScoreModal"].forEach(function (id) {
           var m = document.getElementById(id);
           if (m) { m.classList.remove("is-open"); m.setAttribute("aria-hidden", "true"); }
         });
@@ -3290,8 +3816,9 @@
 
       function openCaseModal(tabName) {
         closeAllModals();
+        renderVirtualCaseCards();
         renderCaseModalLists();
-        var tab = tabName || "vaka";
+        var tab = tabName || "maestro";
         Array.prototype.forEach.call(document.querySelectorAll("[data-case-tab]"), function (b) {
           b.classList.toggle("is-active", b.getAttribute("data-case-tab") === tab);
         });
@@ -3392,7 +3919,13 @@
           case "toggle-sync": state.syncTrack = !state.syncTrack; break;
           case "toggle-reverse": state.reverse = !state.reverse; syncStimulusAudio(); break;
           case "toggle-talk": state.talkFwd = !state.talkFwd; break;
+          case "toggle-talk-back": state.talkBack = !state.talkBack; break;
           case "toggle-monitor": state.monitor = !state.monitor; break;
+          case "toggle-ext-range":
+            state.extRange = !state.extRange;
+            if (!state.extRange && state.ch1Db > 100) state.ch1Db = 100;
+            if (isStimulusActive()) syncStimulusAudio();
+            break;
           case "store-point": storeThreshold(false); return;
           case "store-nr": storeThreshold(true); return;
           case "mode-tone": state.oledMode = "tone"; if (state.ch1Stim === "speech") state.ch1Stim = "pure"; break;
@@ -3400,7 +3933,7 @@
           case "mode-weber": state.oledMode = "weber"; state.ch1Trans = "bone"; break;
           case "cycle-mark-kind": state.markKind = MARK_KIND_ORDER[(MARK_KIND_ORDER.indexOf(state.markKind) + 1) % MARK_KIND_ORDER.length]; break;
           case "undo-point": state.points.pop(); break;
-          case "clear-points": state.points = []; state.ghostRecordId = null; break;
+          case "clear-points": state.points = []; state.ghostRecordId = null; state.virtualGhostEarPts = null; break;
         }
         renderUI();
       }
@@ -3474,7 +4007,6 @@
       document.getElementById("btnResetZoom").addEventListener("click", function (ev) {
         ev.stopPropagation(); playMembraneClick();
         if (state.expandedId) collapseSection();
-        if (state.panMode) togglePanMode(false);
         resetZoom();
       });
 
@@ -3513,7 +4045,6 @@
           hideTooltip();
           closeAllModals();
           if (state.expandedId) collapseSection();
-          if (state.panMode) togglePanMode(false);
           resetZoom();
         }
       });
@@ -3530,14 +4061,35 @@
       window.addEventListener("blur", releaseSpaceTone);
       window.addEventListener("storage", function (ev) { if (ev.key === "sudeloji_lang") { renderUI(); syncStimulusAudio(); } });
 
-      // Üst başlık kapsülleri, hasta yanıtı, Speech/Weber, Vaka/Yedek & Rapor olay bağları
-      document.getElementById("btnCaseDrawer").addEventListener("click", function (ev) { ev.stopPropagation(); playMembraneClick(); openCaseModal("vaka"); });
+      // Üst başlık kapsülleri, Maestro & Karne, hasta yanıtı, Speech/Weber, Vaka/Yedek & Rapor olay bağları
+      document.getElementById("btnCaseDrawer").addEventListener("click", function (ev) { ev.stopPropagation(); playMembraneClick(); openCaseModal("maestro"); });
       document.getElementById("btnAmbientMic").addEventListener("click", function (ev) { ev.stopPropagation(); playMembraneClick(); toggleAmbientMic(); });
       document.getElementById("btnClinicalReport").addEventListener("click", function (ev) { ev.stopPropagation(); playMembraneClick(); openReportModal(); });
       document.getElementById("btnCloseCaseModal").addEventListener("click", closeAllModals);
       document.getElementById("btnCloseReportModal").addEventListener("click", closeAllModals);
+      document.getElementById("btnCloseScoreModal").addEventListener("click", closeAllModals);
       document.getElementById("btnPrintA4").addEventListener("click", function () { window.print(); });
       document.getElementById("btnReportSaveSession").addEventListener("click", function () { saveCurrentSession(); });
+      document.getElementById("btnFinishEval").addEventListener("click", function (ev) { ev.stopPropagation(); playMembraneClick(); openScoreModal(); });
+      document.getElementById("btnModalFinishEval").addEventListener("click", function () { openScoreModal(); });
+      document.getElementById("btnResetVirtualAttempt").addEventListener("click", function () { selectVirtualCase(state.virtualCaseId); });
+      document.getElementById("btnMaestroVoice").addEventListener("click", function (ev) {
+        ev.stopPropagation(); state.maestroVoice = !state.maestroVoice;
+        if (!state.maestroVoice) { try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {} }
+        renderUI();
+      });
+      document.getElementById("btnMaestroModeToggle").addEventListener("click", function (ev) {
+        ev.stopPropagation(); state.maestroMode = state.maestroMode === "guide" ? "exam" : "guide"; renderUI();
+      });
+      document.getElementById("btnModalModeGuide").addEventListener("click", function () { state.maestroMode = "guide"; renderVirtualCaseCards(); renderUI(); });
+      document.getElementById("btnModalModeExam").addEventListener("click", function () { state.maestroMode = "exam"; renderVirtualCaseCards(); renderUI(); });
+      document.getElementById("virtualCaseCards").addEventListener("click", function (ev) {
+        var card = ev.target && ev.target.closest ? ev.target.closest("[data-vcard-id]") : null;
+        if (!card) return;
+        playMembraneClick();
+        selectVirtualCase(card.getAttribute("data-vcard-id"));
+        closeAllModals();
+      });
 
       var patBtn = document.getElementById("lcdPatResp");
       if (patBtn) {
