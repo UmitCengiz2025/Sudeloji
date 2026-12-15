@@ -485,7 +485,7 @@
       flex: 1 1 0;
       min-height: 0;
       display: grid;
-      grid-template-columns: 28% 44% 28%;
+      grid-template-columns: 31% 38% 31%;
       grid-template-areas: "k1 center k2";
       gap: 7px;
       transform-style: preserve-3d;
@@ -525,7 +525,7 @@
       display: grid;
       grid-template-columns: 36% 64%;
       gap: 6px;
-      align-items: center;
+      align-items: stretch;
       transform-style: preserve-3d;
     }
     .ac40-side-lower.is-right { grid-template-columns: 64% 36%; }
@@ -638,20 +638,34 @@
       position: relative;
       width: 100%;
       height: 100%;
+      min-width: 0;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 3px;
       transform: translateZ(18px) translate3d(var(--px), var(--py), 0);
       touch-action: none;
       user-select: none;
+    }
+
+    .ac40-dial-stage {
+      flex: 1 1 0;
       min-height: 0;
+      min-width: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      container-type: size;
     }
 
     .ac40-dial-wheel {
       position: relative;
-      width: min(86%, 22dvh);
-      max-width: 170px;
+      width: min(92cqmin, 170px);
+      height: min(92cqmin, 170px);
+      flex: 0 0 auto;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
       cursor: grab;
@@ -686,9 +700,10 @@
     }
 
     .ac40-dial-nudge {
+      flex: 0 0 auto;
       display: flex;
       gap: 6px;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .ac40-nudge-btn {
@@ -774,8 +789,8 @@
     }
 
     .ac40-expanded-slot .ac40-dial-wheel {
-      width: min(52vw, 38dvh);
-      max-width: 280px;
+      width: min(92cqmin, 280px);
+      height: min(92cqmin, 280px);
     }
 
     .ac40-expanded-slot .ac40-oled-db {
@@ -783,7 +798,7 @@
     }
 
     .ac40-expanded-slot .ac40-chip-btn {
-      height: clamp(36px, 6dvh, 54px);
+      height: clamp(26px, 7.5dvh, 48px);
     }
 
     /* ========= SAMSUNG A32 VE DİKEY TABLET PORTRE ADAPTİF KONSOL (@media orientation: portrait) ========= */
@@ -826,19 +841,32 @@
       .ac40-chip-btn { height: clamp(19px, 2.7dvh, 30px); }
       .ac40-side-lower { grid-template-columns: 44% 56%; gap: 4px; }
       .ac40-side-lower.is-right { grid-template-columns: 56% 44%; }
-      .ac40-dial-wheel { width: min(92%, 11.5dvh); max-width: 120px; }
+      .ac40-dial-wheel { width: min(92cqmin, 128px); height: min(92cqmin, 128px); }
       .ac40-dial-readout-abs { font-size: clamp(9.5px, 2.6vw, 13px); }
       .ac40-nudge-btn { min-width: 24px; min-height: 19px; font-size: 11px; padding: 0 6px; }
       .ac40-sec-bar { min-height: 20px; font-size: clamp(8.5px, 2.2vw, 11px); padding: 1px 5px; }
     }
 
-    @media (max-width: 720px) and (orientation: landscape) {
-      .ac40-chassis-head { min-height: 30px; font-size: 9px; padding: 2px 175px 2px 4px; }
-      .ac40-unibody { padding: 4px; gap: 4px; }
-      .ac40-oled-deck { padding: 4px; gap: 4px; }
-      .ac40-deck-controls { gap: 4px; }
+    @media (orientation: landscape) and (max-height: 560px) {
+      .ac40-chassis-head { min-height: 26px; font-size: 9px; padding: 2px 176px 2px 4px; }
+      .ac40-hud-dock { top: max(4px, env(safe-area-inset-top)); gap: 4px; }
+      .ac40-hud-btn { width: 28px; height: 28px; min-width: 28px; min-height: 28px; }
+      .ac40-unibody { padding: 3px 5px; gap: 4px; }
+      .ac40-oled-deck { flex: 0.88 1 0; padding: 4px; gap: 4px; }
+      .ac40-oled-col, .ac40-oled-center { padding: 3px 5px; gap: 2px; }
+      .ac40-oled-db { font-size: clamp(14px, 4.4dvh, 22px); }
+      .ac40-metric-card, .ac40-plateau-box { padding: 2px 5px; gap: 2px; font-size: 8.5px; }
+      .ac40-deck-controls { flex: 1.15 1 0; grid-template-columns: 34% 32% 34%; gap: 4px; }
       .ac40-deck-col { padding: 4px; gap: 3px; }
-      .ac40-hud-btn { width: 30px; height: 30px; min-width: 30px; min-height: 30px; }
+      .ac40-sec-bar { min-height: 17px; padding: 1px 5px; font-size: 9px; }
+      .ac40-chip-btn { height: clamp(18px, 4.8dvh, 22px); padding: 1px 2px; }
+      .ac40-side-lower { grid-template-columns: 46% 54%; gap: 4px; }
+      .ac40-side-lower.is-right { grid-template-columns: 54% 46%; }
+      .ac40-side-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 3px; }
+      .ac40-dial-nudge { margin-top: 1px; gap: 4px; }
+      .ac40-nudge-btn { min-width: 24px; min-height: 17px; padding: 0 6px; font-size: 11px; }
+      .ac40-dial-readout-abs { font-size: clamp(9.5px, 2.8dvh, 13px); }
+      .ac40-key-led { top: 2px; right: 3px; width: 5px; height: 5px; }
       .ac40-chart-exp-controls { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
@@ -1054,9 +1082,11 @@
                     </button>
                   </div>
                   <div class="ac40-dial-slot" id="dialSlotLeft">
-                    <div class="ac40-dial-wheel" id="dialWheelLeft" data-tip-key="DIAL_CH1" role="slider" aria-label="CH1 Intensity Dial" aria-valuemin="-10" aria-valuemax="120" aria-valuenow="40" tabindex="0">
-                      <svg class="ac40-dial-svg" id="dialSvgLeft" viewBox="0 0 200 200" aria-hidden="true"></svg>
-                      <div class="ac40-dial-readout-abs" id="dialReadoutLeft">40 dB</div>
+                    <div class="ac40-dial-stage">
+                      <div class="ac40-dial-wheel" id="dialWheelLeft" data-tip-key="DIAL_CH1" role="slider" aria-label="CH1 Intensity Dial" aria-valuemin="-10" aria-valuemax="120" aria-valuenow="40" tabindex="0">
+                        <svg class="ac40-dial-svg" id="dialSvgLeft" viewBox="0 0 200 200" aria-hidden="true"></svg>
+                        <div class="ac40-dial-readout-abs" id="dialReadoutLeft">40 dB</div>
+                      </div>
                     </div>
                     <div class="ac40-dial-nudge">
                       <button type="button" class="ac40-nudge-btn" data-dial-step="left:-1" data-tip-key="DIAL_CH1" aria-label="CH1 -">−</button>
@@ -1143,9 +1173,11 @@
                 </div>
                 <div class="ac40-side-lower is-right">
                   <div class="ac40-dial-slot" id="dialSlotRight">
-                    <div class="ac40-dial-wheel" id="dialWheelRight" data-tip-key="DIAL_CH2" role="slider" aria-label="CH2 Masking Dial" aria-valuemin="-10" aria-valuemax="120" aria-valuenow="30" tabindex="0">
-                      <svg class="ac40-dial-svg" id="dialSvgRight" viewBox="0 0 200 200" aria-hidden="true"></svg>
-                      <div class="ac40-dial-readout-abs" id="dialReadoutRight">OFF</div>
+                    <div class="ac40-dial-stage">
+                      <div class="ac40-dial-wheel" id="dialWheelRight" data-tip-key="DIAL_CH2" role="slider" aria-label="CH2 Masking Dial" aria-valuemin="-10" aria-valuemax="120" aria-valuenow="30" tabindex="0">
+                        <svg class="ac40-dial-svg" id="dialSvgRight" viewBox="0 0 200 200" aria-hidden="true"></svg>
+                        <div class="ac40-dial-readout-abs" id="dialReadoutRight">OFF</div>
+                      </div>
                     </div>
                     <div class="ac40-dial-nudge">
                       <button type="button" class="ac40-nudge-btn" data-dial-step="right:-1" data-tip-key="DIAL_CH2" aria-label="CH2 -">−</button>
