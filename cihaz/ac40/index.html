@@ -194,14 +194,61 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
       padding: 2px 212px 2px 4px;
       font-size: clamp(9.5px, 0.9vw, 12px);
       font-weight: 700;
-      letter-spacing: 0.08em;
-      color: rgba(226, 232, 240, 0.68);
+      letter-spacing: 0.06em;
+      color: rgba(226, 232, 240, 0.72);
       flex: 0 0 auto;
       min-height: 36px;
     }
+    .ac40-chassis-brand {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .ac40-chassis-brand-short { display: none; }
+    .ac40-head-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: 0 0 auto;
+    }
+    .ac40-head-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(15, 23, 36, 0.86);
+      color: #e2e8f0;
+      font-size: clamp(8.5px, 0.76vw, 10.5px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .ac40-head-pill:active { transform: translateY(1px); }
+    .ac40-head-pill.is-report { border-color: rgba(45, 212, 191, 0.35); color: #99f6e4; }
+    .ac40-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #64748b;
+      flex: 0 0 auto;
+    }
+    .ac40-head-pill.is-quiet .ac40-pill-dot { background: #10b981; box-shadow: 0 0 6px #10b981; }
+    .ac40-head-pill.is-quiet { color: #a7f3d0; border-color: rgba(16, 185, 129, 0.45); }
+    .ac40-head-pill.is-warn .ac40-pill-dot { background: #f59e0b; box-shadow: 0 0 6px #f59e0b; }
+    .ac40-head-pill.is-warn { color: #fde68a; border-color: rgba(245, 158, 11, 0.45); }
+    .ac40-head-pill.is-loud .ac40-pill-dot { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+    .ac40-head-pill.is-loud { color: #fecaca; border-color: rgba(239, 68, 68, 0.55); }
+    .ac40-rep-short { display: none; }
 
     /* ========= BÖLÜM ÜST KENAR ÇUBUĞU (TAM EKRAN GETİR / GÖTÜR) ========= */
     .ac40-sec-bar {
@@ -386,6 +433,53 @@
 
     .ac40-lamp.is-on { background: rgba(245, 158, 11, 0.22); color: #fbbf24; }
     .ac40-lamp.is-on .ac40-lamp-dot { background: #f59e0b; box-shadow: 0 0 7px #f59e0b; }
+    .ac40-lamp.is-pat { cursor: pointer; touch-action: none; border: 1px solid rgba(148, 163, 184, 0.2); }
+    .ac40-lamp.is-pat.is-resp { background: rgba(16, 185, 129, 0.26); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.55); }
+    .ac40-lamp.is-pat.is-resp .ac40-lamp-dot { background: #10b981; box-shadow: 0 0 7px #10b981; }
+
+    .ac40-subview {
+      display: none;
+      flex: 1 1 0;
+      min-height: 0;
+      flex-direction: column;
+      gap: 6px;
+      padding: 4px;
+      overflow-y: auto;
+      background: rgba(9, 14, 22, 0.65);
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .ac40-subview.is-active { display: flex; }
+    .ac40-subview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .ac40-sub-card {
+      background: rgba(15, 23, 36, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 6px;
+      padding: 5px 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 10px;
+      color: #e2e8f0;
+    }
+    .ac40-sub-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+    .ac40-sub-btn {
+      padding: 3px 7px;
+      border-radius: 4px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #1e293b;
+      color: #f1f5f9;
+      font-size: 9.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .ac40-sub-btn.is-on { background: rgba(16, 185, 129, 0.26); border-color: rgba(16, 185, 129, 0.6); color: #6ee7b7; }
+    .ac40-sub-btn.is-warn { background: rgba(245, 158, 11, 0.22); border-color: rgba(245, 158, 11, 0.55); color: #fde68a; }
 
     .ac40-chart-wrap {
       position: relative;
@@ -852,11 +946,17 @@
       .ac40-hud-dock { top: max(4px, env(safe-area-inset-top)); gap: 4px; }
       .ac40-hud-btn { width: 28px; height: 28px; min-width: 28px; min-height: 28px; }
       .ac40-unibody { padding: 3px 5px; gap: 4px; }
-      .ac40-oled-deck { flex: 0.88 1 0; padding: 4px; gap: 4px; }
+      .ac40-oled-deck { flex: 0.92 1 0; padding: 4px; gap: 4px; }
       .ac40-oled-col, .ac40-oled-center { padding: 3px 5px; gap: 2px; }
+      .ac40-oled-bar-top { font-size: 9px; gap: 4px; min-height: 15px; }
+      .ac40-lamp { padding: 1px 5px; font-size: 8px; }
+      .ac40-chart-wrap { min-height: 54px; flex: 1 1 0; }
+      .ac40-oled-bar-bot { font-size: 8.5px; gap: 3px; min-height: 18px; flex-wrap: nowrap; }
+      .ac40-oled-mini-actions { flex-wrap: nowrap; gap: 3px; }
+      .ac40-oled-tab { padding: 1px 5px; font-size: 8px; }
       .ac40-oled-db { font-size: clamp(14px, 4.4dvh, 22px); }
       .ac40-metric-card, .ac40-plateau-box { padding: 2px 5px; gap: 2px; font-size: 8.5px; }
-      .ac40-deck-controls { flex: 1.15 1 0; grid-template-columns: 34% 32% 34%; gap: 4px; }
+      .ac40-deck-controls { flex: 1.12 1 0; grid-template-columns: 34% 32% 34%; gap: 4px; }
       .ac40-deck-col { padding: 4px; gap: 3px; }
       .ac40-sec-bar { min-height: 17px; padding: 1px 5px; font-size: 9px; }
       .ac40-chip-btn { height: clamp(18px, 4.8dvh, 22px); padding: 1px 2px; }
@@ -871,9 +971,232 @@
     }
 
     @media (max-width: 560px) and (orientation: portrait) {
+      .ac40-hud-dock { gap: 4px; }
+      .ac40-hud-btn { width: 30px; height: 30px; min-width: 30px; min-height: 30px; }
+      .ac40-chassis-head { padding: 2px 176px 2px 2px; min-height: 32px; gap: 3px; }
+      .ac40-chassis-brand-full { display: none; }
+      .ac40-chassis-brand-short { display: inline; font-size: 9px; }
+      .ac40-head-pills { gap: 3px; }
+      .ac40-head-pill { height: 20px; padding: 0 4.5px; font-size: 8px; }
       #oledLeft .ac40-metric-card { display: none; }
       #oledRight .ac40-plateau-box .ac40-metric-hdr { display: none; }
+      .ac40-oled-bar-bot { flex-wrap: wrap; gap: 3px; }
+      .ac40-oled-tab { padding: 2px 5px; font-size: 8.5px; }
       .ac40-chart-exp-controls { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 440px) and (orientation: portrait) {
+      .ac40-chassis-brand { display: none; }
+      .ac40-rep-full { display: none; }
+      .ac40-rep-short { display: inline; }
+      #casePillTxt { max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; }
+    }
+
+    /* ========= KLİNİK VAKA, GELİŞİM, YEDEKLEME & A4 RAPOR MODALLARI ========= */
+    .ac40-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 82;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)) 8px;
+      background: rgba(4, 8, 14, 0.78);
+      backdrop-filter: blur(8px);
+    }
+    .ac40-modal-backdrop.is-open { display: flex; }
+    .ac40-modal-card {
+      width: min(760px, 100%);
+      max-height: calc(100dvh - 16px);
+      display: flex;
+      flex-direction: column;
+      background: #101722;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 12px;
+      color: #f1f5f9;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+    .ac40-modal-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #0b111a;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .ac40-modal-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 8px 12px 0 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      flex-wrap: wrap;
+    }
+    .ac40-modal-tab {
+      padding: 6px 10px;
+      border-radius: 6px 6px 0 0;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ac40-modal-tab.is-active {
+      background: #162030;
+      border-color: rgba(148, 163, 184, 0.22);
+      border-bottom-color: #162030;
+      color: #5eead4;
+    }
+    .ac40-modal-body {
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .ac40-modal-pane { display: none; flex-direction: column; gap: 10px; }
+    .ac40-modal-pane.is-active { display: flex; }
+    .ac40-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 520px) { .ac40-form-grid { grid-template-columns: 1fr; } }
+    .ac40-field { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: #cbd5e1; }
+    .ac40-input, .ac40-select, .ac40-textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #0b111a;
+      color: #f8fafc;
+      font-size: 12px;
+      font-family: inherit;
+    }
+    .ac40-btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .ac40-ui-btn {
+      padding: 7px 11px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ac40-ui-btn.is-primary { background: #0f766e; border-color: #14b8a6; color: #f0fdfa; }
+    .ac40-ui-btn.is-danger { background: rgba(185, 28, 28, 0.35); border-color: rgba(239, 68, 68, 0.5); color: #fecaca; }
+    .ac40-record-list { display: flex; flex-direction: column; gap: 6px; }
+    .ac40-record-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #0b111a;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    /* ========= A4 RAPOR & YAZDIRMA SAYFASI ========= */
+    .ac40-report-card {
+      width: min(860px, 100%);
+      max-height: calc(100dvh - 16px);
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .ac40-report-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .ac40-print-sheet {
+      padding: 16px 18px;
+      overflow-y: auto;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+    .ac40-print-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .ac40-print-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 620px) { .ac40-print-grid { grid-template-columns: 1fr; } }
+    .ac40-print-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #f8fafc;
+    }
+    .ac40-print-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+      margin: 8px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .ac40-print-table th, .ac40-print-table td {
+      border: 1px solid #cbd5e1;
+      padding: 4px 5px;
+      text-align: center;
+    }
+    .ac40-print-table th { background: #e2e8f0; font-weight: 800; }
+    .ac40-print-notes {
+      width: 100%;
+      min-height: 54px;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 11px;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .ac40-print-legal {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 9.5px;
+      color: #475569;
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      html, body { background: #ffffff !important; height: auto !important; overflow: visible !important; }
+      body > *:not(#ac40ReportModal) { display: none !important; }
+      #ac40ReportModal { position: static !important; display: block !important; background: #ffffff !important; padding: 0 !important; }
+      .ac40-report-card { width: 100% !important; max-height: none !important; box-shadow: none !important; border-radius: 0 !important; }
+      .ac40-report-toolbar { display: none !important; }
+      .ac40-print-sheet { overflow: visible !important; padding: 0 !important; }
     }
 
     /* ========= UZUN BASMA TÜRKÇE KLİNİK İPUCU ========= */
@@ -950,8 +1273,22 @@
             <div class="ac40-specular" aria-hidden="true"></div>
 
             <div class="ac40-chassis-head">
-              <span>INTERACOUSTICS AC40 · CLINICAL OLED CONSOLE</span>
-              <span>ISO 8253-1 / ANSI S3.6</span>
+              <span class="ac40-chassis-brand">
+                <span class="ac40-chassis-brand-full">INTERACOUSTICS AC40 · CLINICAL OLED CONSOLE</span>
+                <span class="ac40-chassis-brand-short">AC40</span>
+              </span>
+              <div class="ac40-head-pills">
+                <button type="button" class="ac40-head-pill" id="btnCaseDrawer" title="Vaka Seç, Gelişim &amp; Yedekleme">
+                  <span id="casePillTxt">Vaka: GENEL</span>
+                </button>
+                <button type="button" class="ac40-head-pill" id="btnAmbientMic" title="Canlı Ortam Gürültüsü (dBA) Aç / Kapa">
+                  <span class="ac40-pill-dot"></span>
+                  <span id="ambMicTxt">MİK KAPALI</span>
+                </button>
+                <button type="button" class="ac40-head-pill is-report" id="btnClinicalReport" title="A4 Klinik Odyogram &amp; Değerlendirme Raporu">
+                  <span id="repPillTxt"><span class="ac40-rep-full">Rapor / PDF</span><span class="ac40-rep-short">PDF</span></span>
+                </button>
+              </div>
             </div>
 
             <!-- GENİŞ GÖMME SİYAH CAM DOKUNMATİK OLED EKRAN -->
@@ -970,13 +1307,15 @@
                   <div class="ac40-oled-db" id="miniCh1Db">40<small>dB HL</small></div>
                   <div class="ac40-oled-meta">
                     <span id="miniCh1Stim">PURE · 5 dB</span>
+                    <span id="miniCh1Retspl">RETSPL 7.0</span>
                   </div>
                 </div>
                 <div class="ac40-metric-card">
                   <div class="ac40-metric-hdr"><span>PTA4 (500–4k Hz)</span><span id="ptaClassLbl">Kayıt Bekliyor</span></div>
                   <div class="ac40-metric-row"><span style="color:#fca5a5;">SAĞ (O)</span><span id="ptaRightVal">—</span></div>
                   <div class="ac40-metric-row"><span style="color:#93c5fd;">SOL (X)</span><span id="ptaLeftVal">—</span></div>
-                  <div class="ac40-metric-row"><span>ABG (Hava-Kemik)</span><span class="ac40-abg-val" id="abgVal">—</span></div>
+                  <div class="ac40-metric-row"><span>ABG / Asimetri</span><span class="ac40-abg-val" id="abgVal">—</span></div>
+                  <div class="ac40-metric-row"><span id="lossTypeLbl" style="color:#5eead4;">Tip: Bekleniyor</span><span id="ghostDeltaLbl" style="color:#94a3b8;">—</span></div>
                 </div>
               </div>
 
@@ -989,19 +1328,60 @@
                 <div class="ac40-oled-bar-top">
                   <span id="lcdFreqHead">1000 Hz · Saf Ses</span>
                   <span id="lcdChHead">K1: 40 dB (R) | K2: KAPALI</span>
-                  <span class="ac40-lamp" id="lcdToneLamp">
-                    <span class="ac40-lamp-dot"></span>
-                    <span id="lcdToneLampTxt">HAZIR</span>
+                  <span style="display:inline-flex;align-items:center;gap:4px;">
+                    <button type="button" class="ac40-lamp is-pat" id="lcdPatResp" title="Hasta Yanıtı (Basılı Tut veya P)">
+                      <span class="ac40-lamp-dot"></span>
+                      <span id="lcdPatRespTxt">YANIT</span>
+                    </button>
+                    <span class="ac40-lamp" id="lcdToneLamp">
+                      <span class="ac40-lamp-dot"></span>
+                      <span id="lcdToneLampTxt">HAZIR</span>
+                    </span>
                   </span>
                 </div>
-                <div class="ac40-chart-wrap" id="oledChartWrap" title="Dokun & Sürükle: İmleç | Çift Tık: STORE">
-                  <svg class="ac40-audiogram-svg" id="audiogramSvg" viewBox="0 0 520 214" preserveAspectRatio="none" aria-label="Dokunmatik ISO 8253-1 Odyogram"></svg>
+                <div class="ac40-chart-wrap" id="oledChartWrap" title="Dokun &amp; Sürükle: İmleç | Çift Tık: STORE">
+                  <svg class="ac40-audiogram-svg" id="audiogramSvg" viewBox="0 0 520 214" aria-label="Dokunmatik ISO 8253-1 Odyogram"></svg>
+                </div>
+                <div class="ac40-subview" id="oledSpeechView" aria-label="Konuşma Odyometrisi SRT ve WRS">
+                  <div class="ac40-subview-grid">
+                    <div class="ac40-sub-card">
+                      <strong>SRT (Konuşmayı Alma Eşiği)</strong>
+                      <div class="ac40-sub-row">
+                        <span id="srtSummaryLbl">SAĞ: — · SOL: —</span>
+                        <button type="button" class="ac40-sub-btn is-on" id="btnStoreSrt">Aktif K1 dB'yi SRT Kaydet</button>
+                      </div>
+                      <div id="srtMatchLbl" style="color:#94a3b8;">SRT / PTA4 uyum bekleniyor</div>
+                    </div>
+                    <div class="ac40-sub-card">
+                      <strong>WRS / SD (% Kelime Ayırt Etme)</strong>
+                      <div class="ac40-sub-row">
+                        <span id="wrsSummaryLbl">Doğru: 0 / 0 (%—)</span>
+                        <span id="wrsEarAllLbl" style="color:#94a3b8;">R: — | L: —</span>
+                      </div>
+                      <div class="ac40-sub-row">
+                        <button type="button" class="ac40-sub-btn is-on" id="btnWrsHit">+ Doğru</button>
+                        <button type="button" class="ac40-sub-btn is-warn" id="btnWrsMiss">+ Yanlış</button>
+                        <button type="button" class="ac40-sub-btn" id="btnWrsReset">Sıfırla</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="ac40-subview" id="oledWeberView" aria-label="Weber Lateralizasyon Testi">
+                  <div class="ac40-sub-card">
+                    <div class="ac40-sub-row">
+                      <strong>WEBER LATERALİZASYON TESTİ</strong>
+                      <span id="weberSummaryLbl" style="color:#5eead4;">Kayıt bekleniyor</span>
+                    </div>
+                    <div class="ac40-subview-grid" id="weberGrid"></div>
+                  </div>
                 </div>
                 <div class="ac40-oled-bar-bot">
                   <span id="lcdStoreCount">Kayıtlı Eşik: 0</span>
                   <div class="ac40-oled-mini-actions">
                     <button type="button" class="ac40-oled-tab is-on" id="skPure" data-action="mode-tone" data-tip-key="F_TONE">TONE</button>
                     <button type="button" class="ac40-oled-tab" id="skSpeech" data-action="mode-speech" data-tip-key="F_SPEECH">SPEECH</button>
+                    <button type="button" class="ac40-oled-tab" id="skWeber" data-action="mode-weber">WEBER</button>
+                    <button type="button" class="ac40-oled-tab" id="btnMarkKind" data-action="cycle-mark-kind" title="İşaret Tipi: EŞİK / UCL / MCL / CİHAZLI">EŞİK</button>
                     <button type="button" class="ac40-oled-tab" id="skEar" data-action="toggle-ear" data-tip-key="R_L">R / L</button>
                     <button type="button" class="ac40-oled-tab" id="skUndo" data-action="undo-point" data-tip-key="UNDO">UNDO</button>
                     <button type="button" class="ac40-oled-tab" id="skClear" data-action="clear-points" data-tip-key="CLR">CLR</button>
@@ -1213,6 +1593,108 @@
 
   <div class="ac40-tooltip" id="ac40Tooltip" role="tooltip" aria-hidden="true"></div>
 
+  <!-- VAKA, GELİŞİM & YEDEKLEME MODALI -->
+  <div class="ac40-modal-backdrop" id="ac40CaseModal" aria-hidden="true">
+    <div class="ac40-modal-card" role="dialog" aria-label="Danışan Vaka Yönetimi, Gelişim ve Yedekleme">
+      <div class="ac40-modal-hdr">
+        <span id="caseModalTitle">AC40 · Vaka, Gelişim &amp; Yedekleme</span>
+        <button type="button" class="ac40-ui-btn" id="btnCloseCaseModal">Kapat</button>
+      </div>
+      <div class="ac40-modal-tabs">
+        <button type="button" class="ac40-modal-tab is-active" data-case-tab="vaka">Vaka &amp; Kayıt</button>
+        <button type="button" class="ac40-modal-tab" data-case-tab="gelisim">Gelişim &amp; Karşılaştır</button>
+        <button type="button" class="ac40-modal-tab" data-case-tab="yedek">Kalibrasyon &amp; Yedek</button>
+      </div>
+      <div class="ac40-modal-body">
+        <div class="ac40-modal-pane is-active" data-case-pane="vaka">
+          <div class="ac40-form-grid">
+            <label class="ac40-field">
+              <span>Aktif Vaka / Danışan Seç</span>
+              <select class="ac40-select" id="selActiveCase"></select>
+            </label>
+            <label class="ac40-field">
+              <span>Hızlı Arama (Kod / Ad)</span>
+              <input type="text" class="ac40-input" id="inpCaseSearch" placeholder="Örn: VAKA-2026">
+            </label>
+          </div>
+          <div class="ac40-btn-row">
+            <button type="button" class="ac40-ui-btn is-primary" id="btnSaveSession">Aktif Oturumu Kaydet</button>
+            <button type="button" class="ac40-ui-btn" id="btnSyncCasesApi">Sunucu Senkronize Et</button>
+            <span id="caseSyncStatus" style="font-size:11px;color:#94a3b8;">Yerel Arşiv Hazır</span>
+          </div>
+          <div style="border-top:1px solid rgba(148,163,184,0.16);padding-top:8px;">
+            <strong style="display:block;margin-bottom:6px;color:#99f6e4;">Yeni Vaka Oluştur / Güncelle</strong>
+            <div class="ac40-form-grid">
+              <label class="ac40-field"><span>Vaka Kodu</span><input type="text" class="ac40-input" id="inpCaseCode" placeholder="VAKA-001"></label>
+              <label class="ac40-field"><span>Ad Soyad / Baş Harf</span><input type="text" class="ac40-input" id="inpPatientName" placeholder="Danışan adı"></label>
+              <label class="ac40-field"><span>Yaş (Ay)</span><input type="number" class="ac40-input" id="inpAgeMonths" placeholder="360"></label>
+              <label class="ac40-field"><span>Cihaz Durumu</span>
+                <select class="ac40-select" id="inpDeviceType">
+                  <option value="normal">Doğal / Cihazsız</option>
+                  <option value="hearing_aid">İşitme Cihazlı</option>
+                  <option value="cochlear">Koklear İmplantlı</option>
+                </select>
+              </label>
+            </div>
+            <label class="ac40-field" style="margin-top:6px;"><span>Vaka Notu</span><input type="text" class="ac40-input" id="inpCaseNotes" placeholder="Klinik anamnez / not"></label>
+            <div class="ac40-btn-row" style="margin-top:8px;">
+              <button type="button" class="ac40-ui-btn is-primary" id="btnCreateCase">Vaka Kaydet ve Seç</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ac40-modal-pane" data-case-pane="gelisim">
+          <div class="ac40-btn-row" style="justify-content:space-between;">
+            <span id="ghostStatusTxt" style="color:#cbd5e1;">Karşılaştırma katmanı kapalı</span>
+            <button type="button" class="ac40-ui-btn" id="btnClearGhost">Karşılaştırmayı Kapat</button>
+          </div>
+          <div class="ac40-record-list" id="caseRecordList"></div>
+        </div>
+
+        <div class="ac40-modal-pane" data-case-pane="yedek">
+          <div class="ac40-form-grid">
+            <label class="ac40-field">
+              <span>ISO 389 RETSPL Transdüser Profili</span>
+              <select class="ac40-select" id="selCalProfile">
+                <option value="tdh39">TDH-39 (Supra-aural · IA 40 dB)</option>
+                <option value="dd45">DD45 (Supra-aural · IA 40 dB)</option>
+                <option value="er3a">ER-3A (Insert · IA 60 dB)</option>
+                <option value="hda300">HDA-300 (Circum-aural · IA 45 dB)</option>
+                <option value="b71">B71 (Kemik Vibratörü · IA 0 dB)</option>
+              </select>
+            </label>
+            <label class="ac40-field">
+              <span>Ortam Mikrofon Referans Ofseti: <strong id="ambOffsetLbl">0 dB</strong></span>
+              <input type="range" id="rngAmbOffset" min="-25" max="25" step="1" value="0">
+            </label>
+          </div>
+          <div id="ambLiveDetail" style="padding:8px;border-radius:6px;background:#0b111a;border:1px solid rgba(148,163,184,0.16);">Ortam gürültüsü durumu: MİK KAPALI</div>
+          <div class="ac40-btn-row">
+            <button type="button" class="ac40-ui-btn is-primary" id="btnExportJsonBackup">Yerel JSON Yedek İndir</button>
+            <button type="button" class="ac40-ui-btn" id="btnImportJsonBackup">JSON Yedek Geri Yükle</button>
+            <button type="button" class="ac40-ui-btn" id="btnCloudZipBackup">Sunucu Vaka ZIP Yedeği</button>
+            <input type="file" id="inpRestoreJsonFile" accept="application/json,.json" style="display:none;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A4 KLİNİK ODYOGRAM & DEĞERLENDİRME RAPORU MODALI -->
+  <div class="ac40-modal-backdrop" id="ac40ReportModal" aria-hidden="true">
+    <div class="ac40-report-card" role="dialog" aria-label="A4 Klinik Odyogram Raporu">
+      <div class="ac40-report-toolbar">
+        <strong>A4 Klinik Odyogram &amp; Değerlendirme Raporu</strong>
+        <div class="ac40-btn-row">
+          <button type="button" class="ac40-ui-btn is-primary" id="btnPrintA4">Yazdır / PDF Kaydet</button>
+          <button type="button" class="ac40-ui-btn" id="btnReportSaveSession">Oturumu Kaydet</button>
+          <button type="button" class="ac40-ui-btn" id="btnCloseReportModal">Kapat</button>
+        </div>
+      </div>
+      <div class="ac40-print-sheet" id="ac40PrintSheet"></div>
+    </div>
+  </div>
+
   <script>
     (function () {
       "use strict";
@@ -1336,6 +1818,21 @@
       var STIM_CODES = { pure: "PURE", warble: "WARBLE", pulse: "PULSE", cont: "CONT", speech: "SPEECH" };
       var MASK_CODES = { off: "OFF", nbn: "NBN", wn: "WN", sn: "SPEECH" };
 
+      var ISO389_RETSPL = {
+        tdh39:  { label: "TDH-39",  ia: 40, map: { 125: 45.0, 250: 25.5, 500: 11.5, 750: 7.5, 1000: 7.0, 1500: 6.5, 2000: 9.0, 3000: 10.0, 4000: 9.5, 6000: 15.5, 8000: 13.0 } },
+        dd45:   { label: "DD45",    ia: 40, map: { 125: 47.5, 250: 27.0, 500: 13.0, 750: 8.5, 1000: 6.0, 1500: 8.0, 2000: 8.0, 3000: 8.0, 4000: 9.0, 6000: 20.5, 8000: 12.0 } },
+        er3a:   { label: "ER-3A",   ia: 60, map: { 125: 26.0, 250: 14.0, 500: 5.5,  750: 2.0, 1000: 0.0, 1500: 2.0, 2000: 3.0, 3000: 3.5,  4000: 5.5, 6000: 2.0,  8000: 0.0 } },
+        hda300: { label: "HDA-300", ia: 45, map: { 125: 27.0, 250: 16.0, 500: 9.5,  750: 7.0, 1000: 5.5, 1500: 5.5, 2000: 4.5, 3000: 2.5,  4000: 7.5, 6000: 14.0, 8000: 14.0 } },
+        b71:    { label: "B71",     ia: 0,  map: { 125: 67.0, 250: 67.0, 500: 58.0, 750: 48.5, 1000: 42.5, 1500: 36.5, 2000: 31.0, 3000: 30.0, 4000: 35.5, 6000: 40.0, 8000: 40.0 } }
+      };
+      var MARK_KIND_ORDER = ["threshold", "ucl", "mcl", "aided"];
+      var MARK_KIND_LABELS = { threshold: "EŞİK", ucl: "UCL", mcl: "MCL", aided: "CİHAZLI" };
+      var LS_CASES = "sudeloji_ac40_cases_v1";
+      var LS_RECORDS = "sudeloji_ac40_records_v1";
+      var LS_ACTIVE_CASE = "sudeloji_ac40_active_case_v1";
+      var LS_CAL = "sudeloji_ac40_cal_v1";
+      var LS_DRAFT = "sudeloji_ac40_draft_v1";
+
       var KEY_TIPS = {
         TONE_PRESENT: { t: "TONE PRESENT (Uyaran Ver)", d: "Basılı tutulduğu sürece seçili frekans ve şiddette uyaran gönderir." },
         STORE: { t: "STORE (Eşik Kaydet)", d: "Aktif frekans ve şiddeti canlı odyograma işler; PTA4 ve ABG güncellenir." },
@@ -1400,8 +1897,104 @@
         tx: 0,
         ty: 0,
         gyroBeta: 0,
-        gyroGamma: 0
+        gyroGamma: 0,
+        markKind: "threshold",
+        oledMode: "tone",
+        patResp: false,
+        ambientDba: null,
+        ambientStatus: "off",
+        ambientOffsetDb: 0,
+        calProfile: "tdh39",
+        activeCaseCode: "GENEL",
+        ghostRecordId: null,
+        speech: { R: { srt: null, hits: 0, total: 0, levelDb: 50 }, L: { srt: null, hits: 0, total: 0, levelDb: 50 } },
+        weber: { "500": "", "1000": "", "2000": "", "4000": "" },
+        reportNotes: ""
       };
+
+      function safeReadJson(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) { return fallback; }
+      }
+      function safeWriteJson(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+      }
+      function getRetsplDb(freqHz) {
+        var profKey = state.ch1Trans === "bone" ? "b71" : (state.ch1Trans === "insert" && state.calProfile === "er3a" ? "er3a" : state.calProfile);
+        var prof = ISO389_RETSPL[profKey] || ISO389_RETSPL.tdh39;
+        var m = prof.map;
+        if (typeof m[freqHz] === "number") return m[freqHz];
+        var keys = STD_FREQS;
+        for (var i = 0; i < keys.length - 1; i++) {
+          if (freqHz >= keys[i] && freqHz <= keys[i + 1]) {
+            var u = Math.log(freqHz / keys[i]) / Math.log(keys[i + 1] / keys[i]);
+            return Math.round((m[keys[i]] + (m[keys[i + 1]] - m[keys[i]]) * u) * 10) / 10;
+          }
+        }
+        return m[8000];
+      }
+      function getCasesList() {
+        var list = safeReadJson(LS_CASES, null);
+        if (!Array.isArray(list) || !list.length) {
+          list = [{ case_code: "GENEL", patient_full_name: "Genel Klinik Oturumu", age_months: null, device_type: "normal", notes: "" }];
+          safeWriteJson(LS_CASES, list);
+        }
+        return list;
+      }
+      function getRecordsList() {
+        var list = safeReadJson(LS_RECORDS, []);
+        return Array.isArray(list) ? list : [];
+      }
+      function getActiveCaseObj() {
+        var list = getCasesList();
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].case_code === state.activeCaseCode) return list[i];
+        }
+        return list[0];
+      }
+      function getGhostRecord() {
+        if (!state.ghostRecordId) return null;
+        var recs = getRecordsList();
+        for (var i = 0; i < recs.length; i++) {
+          if (recs[i].id === state.ghostRecordId) return recs[i];
+        }
+        return null;
+      }
+      function saveDraft() {
+        safeWriteJson(LS_ACTIVE_CASE, state.activeCaseCode);
+        safeWriteJson(LS_DRAFT, {
+          activeCaseCode: state.activeCaseCode,
+          points: state.points,
+          speech: state.speech,
+          weber: state.weber,
+          reportNotes: state.reportNotes,
+          markKind: state.markKind
+        });
+      }
+      function restoreDraftAndCal() {
+        var cal = safeReadJson(LS_CAL, null);
+        if (cal && typeof cal === "object") {
+          if (ISO389_RETSPL[cal.calProfile]) state.calProfile = cal.calProfile;
+          if (typeof cal.ambientOffsetDb === "number" && Number.isFinite(cal.ambientOffsetDb)) {
+            state.ambientOffsetDb = Math.max(-25, Math.min(25, cal.ambientOffsetDb));
+          }
+        }
+        try {
+          var ac = localStorage.getItem(LS_ACTIVE_CASE);
+          if (ac) state.activeCaseCode = String(JSON.parse(ac));
+        } catch (_) {}
+        var dr = safeReadJson(LS_DRAFT, null);
+        if (dr && typeof dr === "object") {
+          if (Array.isArray(dr.points)) state.points = dr.points;
+          if (dr.speech && dr.speech.R && dr.speech.L) state.speech = dr.speech;
+          if (dr.weber && typeof dr.weber === "object") state.weber = Object.assign({ "500": "", "1000": "", "2000": "", "4000": "" }, dr.weber);
+          if (typeof dr.reportNotes === "string") state.reportNotes = dr.reportNotes;
+          if (MARK_KIND_ORDER.indexOf(dr.markKind) !== -1) state.markKind = dr.markKind;
+        }
+        getCasesList();
+      }
 
       function activeFreqs() { return state.hfMode ? HF_FREQS : STD_FREQS; }
       function activeFreqLabels() { return state.hfMode ? HF_LABELS : STD_LABELS; }
@@ -1414,24 +2007,66 @@
       /* =====================================================================
          3. ISO 8253-1 / ANSI S3.6 KLİNİK HESAPLAMA MOTORU
          ===================================================================== */
-      function findThreshold(ear, freqHz, modeGroup) {
+      function findThreshold(ear, freqHz, modeGroup, kindFilter) {
+        var wantKind = kindFilter || "threshold";
         for (var i = state.points.length - 1; i >= 0; i--) {
           var p = state.points[i];
-          if (p.ear !== ear || p.freqHz !== freqHz) continue;
+          var pKind = p.kind || "threshold";
+          if (p.ear !== ear || p.freqHz !== freqHz || pKind !== wantKind) continue;
           if (modeGroup === "bc" && p.trans === "bone") return p.db;
           if (modeGroup === "ac" && (p.trans === "air" || p.trans === "insert")) return p.db;
         }
         return null;
       }
 
-      function computePta4(ear) {
+      function computePta4FromPoints(ptsArr, ear, modeGroup) {
         var vals = [];
         [500, 1000, 2000, 4000].forEach(function (f) {
-          var d = findThreshold(ear, f, "ac");
-          if (d !== null) vals.push(d);
+          for (var i = ptsArr.length - 1; i >= 0; i--) {
+            var p = ptsArr[i];
+            if (p.ear !== ear || p.freqHz !== f || (p.kind || "threshold") !== "threshold") continue;
+            if (modeGroup === "bc" && p.trans === "bone") { vals.push(p.db); break; }
+            if (modeGroup === "ac" && (p.trans === "air" || p.trans === "insert")) { vals.push(p.db); break; }
+          }
         });
         if (!vals.length) return null;
         return Math.round((vals.reduce(function (a, b) { return a + b; }, 0) / vals.length) * 10) / 10;
+      }
+
+      function computePta4(ear) {
+        return computePta4FromPoints(state.points, ear, "ac");
+      }
+
+      function computeEarAbgAvg(ear) {
+        var s = 0, c = 0;
+        activeFreqs().forEach(function (f) {
+          var a = findThreshold(ear, f, "ac"), b = findThreshold(ear, f, "bc");
+          if (a !== null && b !== null) { s += (a - b); c++; }
+        });
+        return c > 0 ? Math.round(s / c) : null;
+      }
+
+      function classifyLossType(acPta, bcPta, avgAbg) {
+        if (acPta === null) return L("Bekleniyor", "Waiting");
+        if (acPta <= 20 && (avgAbg === null || avgAbg < 15)) return L("Normal", "Normal");
+        if (avgAbg !== null && avgAbg >= 15) {
+          return (bcPta !== null && bcPta > 20) ? L("Mikst", "Mixed") : L("İletim", "Conductive");
+        }
+        return L("Sensörinöral", "Sensorineural");
+      }
+
+      function classifyConfig(ear) {
+        var p500 = findThreshold(ear, 500, "ac"), p1k = findThreshold(ear, 1000, "ac");
+        var p2k = findThreshold(ear, 2000, "ac"), p4k = findThreshold(ear, 4000, "ac"), p8k = findThreshold(ear, 8000, "ac");
+        if (p4k !== null && p2k !== null && p8k !== null && (p4k - p2k >= 15) && (p4k - p8k >= 10)) return L("4 kHz Çentik", "4 kHz Notch");
+        if (p500 !== null && (p4k !== null || p8k !== null)) {
+          var hi = p8k !== null ? p8k : p4k;
+          if (hi - p500 >= 20) return L("YF Düşüşlü", "HF Sloping");
+          if (p500 - hi >= 15) return L("Yükselen", "Rising");
+          return L("Düz (Flat)", "Flat");
+        }
+        if (p1k !== null) return L("Kısmi Kayıt", "Partial");
+        return "—";
       }
 
       function classifyLoss(pta) {
@@ -1447,7 +2082,9 @@
       function computeClinicalMetrics() {
         var fHz = activeFreqs()[state.freqIdx] || 1000;
         var teEar = state.ear, nteEar = teEar === "R" ? "L" : "R";
-        var iaCh1 = IA_MAP[state.ch1Trans], iaCh2 = IA_MAP[state.ch2Trans];
+        var insIa = state.calProfile === "er3a" ? 60 : IA_MAP.insert;
+        var iaCh1 = state.ch1Trans === "insert" ? insIa : IA_MAP[state.ch1Trans];
+        var iaCh2 = state.ch2Trans === "insert" ? insIa : IA_MAP[state.ch2Trans];
         var oe = state.ch1Trans === "bone" ? (OE_MAP[fHz] || 0) : 0;
 
         var nteBc = findThreshold(nteEar, fHz, "bc"), nteAc = findThreshold(nteEar, fHz, "ac");
@@ -1463,17 +2100,27 @@
         var needMask = iaCrossed && (state.ch2Mask === "off" || state.ch2Db < minMask);
         var overmask = state.ch2Mask !== "off" && state.ch2Trans !== "sf" && (state.ch2Db - iaCh2 >= teBcRef);
 
-        var curAbg = (teAc !== null && teBc !== null) ? (teAc - teBc) : null;
-        if (curAbg === null) {
-          var s = 0, c = 0;
-          activeFreqs().forEach(function (f) {
-            var a = findThreshold(teEar, f, "ac"), b = findThreshold(teEar, f, "bc");
-            if (a !== null && b !== null) { s += (a - b); c++; }
-          });
-          if (c > 0) curAbg = Math.round(s / c);
-        }
+        var curAbg = (teAc !== null && teBc !== null) ? (teAc - teBc) : computeEarAbgAvg(teEar);
+        var ptaR = computePta4("R"), ptaL = computePta4("L");
+        var bcPtaR = computePta4FromPoints(state.points, "R", "bc");
+        var bcPtaL = computePta4FromPoints(state.points, "L", "bc");
+        var abgR = computeEarAbgAvg("R"), abgL = computeEarAbgAvg("L");
+        var lossTypeR = classifyLossType(ptaR, bcPtaR, abgR);
+        var lossTypeL = classifyLossType(ptaL, bcPtaL, abgL);
+        var asymmetryDb = (ptaR !== null && ptaL !== null) ? Math.round(Math.abs(ptaR - ptaL) * 10) / 10 : null;
+        var ghost = getGhostRecord();
+        var ghostPtaR = ghost && Array.isArray(ghost.points) ? computePta4FromPoints(ghost.points, "R", "ac") : null;
+        var ghostPtaL = ghost && Array.isArray(ghost.points) ? computePta4FromPoints(ghost.points, "L", "ac") : null;
 
-        return { fHz: fHz, iaCh1: iaCh1, iaCh2: iaCh2, oe: oe, minMask: minMask, maxMask: maxMask, needMask: needMask, overmask: overmask, ptaR: computePta4("R"), ptaL: computePta4("L"), abg: curAbg };
+        return {
+          fHz: fHz, iaCh1: iaCh1, iaCh2: iaCh2, oe: oe, minMask: minMask, maxMask: maxMask,
+          needMask: needMask, overmask: overmask, ptaR: ptaR, ptaL: ptaL, abg: curAbg,
+          abgR: abgR, abgL: abgL, lossTypeR: lossTypeR, lossTypeL: lossTypeL,
+          asymmetryDb: asymmetryDb, configR: classifyConfig("R"), configL: classifyConfig("L"),
+          retsplDb: getRetsplDb(fHz),
+          ghostDeltaR: (ptaR !== null && ghostPtaR !== null) ? Math.round((ptaR - ghostPtaR) * 10) / 10 : null,
+          ghostDeltaL: (ptaL !== null && ghostPtaL !== null) ? Math.round((ptaL - ghostPtaL) * 10) / 10 : null
+        };
       }
 
       /* =====================================================================
@@ -1599,63 +2246,129 @@
       }
 
       /* =====================================================================
-         5. ISO 8253-1 SVG ODYOGRAM & DOĞRUDAN DOKUNMATİK ETKİLEŞİM
+         5. ISO 8253-1 DİNAMİK ORANLI SVG ODYOGRAM & KONUŞMA / WEBER GÖRÜNÜMÜ
          ===================================================================== */
-      var CHART_GEOM = { W: 520, H: 214, padL: 34, padR: 16, padT: 14, padB: 22 };
+      var CHART_GEOM = { W: 520, H: 214, padL: 32, padR: 12, padT: 12, padB: 20 };
 
-      function renderAudiogram() {
-        var svg = document.getElementById("audiogramSvg");
+      function syncChartViewportMetrics() {
+        var wrap = document.getElementById("oledChartWrap"), svg = document.getElementById("audiogramSvg");
+        if (!wrap || !svg) return;
+        var r = wrap.getBoundingClientRect();
+        if (r.width >= 80 && r.height >= 40) {
+          var W = Math.max(220, Math.round(r.width)), H = Math.max(76, Math.round(r.height));
+          CHART_GEOM.W = W;
+          CHART_GEOM.H = H;
+          CHART_GEOM.padL = W < 310 ? 24 : 32;
+          CHART_GEOM.padR = W < 310 ? 8 : 12;
+          CHART_GEOM.padT = H < 120 ? 8 : 12;
+          CHART_GEOM.padB = H < 120 ? 15 : 20;
+          svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+        }
+      }
+
+      function renderAudiogramToSvg(svg, lightMode, geomOverride) {
         if (!svg) return;
         var freqs = activeFreqs(), labels = activeFreqLabels();
-        var W = CHART_GEOM.W, H = CHART_GEOM.H, padL = CHART_GEOM.padL, padR = CHART_GEOM.padR, padT = CHART_GEOM.padT, padB = CHART_GEOM.padB;
-        var plotW = W - padL - padR, plotH = H - padT - padB;
+        var G = geomOverride || CHART_GEOM;
+        var W = G.W, H = G.H, padL = G.padL, padR = G.padR, padT = G.padT, padB = G.padB;
+        var plotW = Math.max(40, W - padL - padR), plotH = Math.max(30, H - padT - padB);
         function fx(idx) { return padL + (idx / Math.max(1, freqs.length - 1)) * plotW; }
         function dy(db) { return padT + ((db + 10) / 130) * plotH; }
 
-        var parts = ['<rect x="' + padL + '" y="' + dy(-10).toFixed(1) + '" width="' + plotW + '" height="' + (dy(20) - dy(-10)).toFixed(1) + '" fill="rgba(16, 185, 129, 0.08)" />'];
+        var gridCol = lightMode ? "#cbd5e1" : "rgba(148,163,184,0.18)";
+        var txtCol = lightMode ? "#334155" : "#94a3b8";
+        var colR = lightMode ? "#dc2626" : "#ef4444";
+        var colL = lightMode ? "#2563eb" : "#3b82f6";
+        var colSf = lightMode ? "#059669" : "#10b981";
+        var tickFs = (H < 120 || W < 300) ? "8" : "9.4";
+
+        var parts = ['<rect x="' + padL + '" y="' + dy(-10).toFixed(1) + '" width="' + plotW + '" height="' + (dy(20) - dy(-10)).toFixed(1) + '" fill="' + (lightMode ? "rgba(16,185,129,0.10)" : "rgba(16, 185, 129, 0.08)") + '" />'];
         for (var db = -10; db <= 120; db += 10) {
           var y = dy(db).toFixed(1);
-          parts.push('<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="' + (db === 20 ? "rgba(16,185,129,0.34)" : "rgba(148,163,184,0.18)") + '" stroke-width="' + (db === 0 || db === 20 ? "1.2" : "0.75") + '" />');
-          if (db % 20 === 0 || db === -10) parts.push('<text x="' + (padL - 6) + '" y="' + (parseFloat(y) + 3.2) + '" text-anchor="end" fill="#94a3b8" font-size="9.2" font-weight="700">' + db + '</text>');
+          parts.push('<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="' + (db === 20 ? "rgba(16,185,129,0.38)" : gridCol) + '" stroke-width="' + (db === 0 || db === 20 ? "1.1" : "0.7") + '" />');
+          if (db % 20 === 0 || (H >= 130 && db === -10)) {
+            parts.push('<text x="' + (padL - 5) + '" y="' + (parseFloat(y) + 3) + '" text-anchor="end" fill="' + txtCol + '" font-size="' + tickFs + '" font-weight="700">' + db + '</text>');
+          }
         }
         for (var i = 0; i < freqs.length; i++) {
           var x = fx(i).toFixed(1);
-          parts.push('<line x1="' + x + '" y1="' + padT + '" x2="' + x + '" y2="' + (H - padB) + '" stroke="' + (i === state.freqIdx ? "rgba(251,191,36,0.46)" : "rgba(148,163,184,0.18)") + '" stroke-width="' + (i === state.freqIdx ? "1.35" : "0.75") + '" />');
+          parts.push('<line x1="' + x + '" y1="' + padT + '" x2="' + x + '" y2="' + (H - padB) + '" stroke="' + (!lightMode && i === state.freqIdx ? "rgba(251,191,36,0.46)" : gridCol) + '" stroke-width="' + (!lightMode && i === state.freqIdx ? "1.35" : "0.7") + '" />');
           if (!state.hfMode || (i % 2 === 0 || i === state.freqIdx || i === freqs.length - 1)) {
-            parts.push('<text x="' + x + '" y="' + (H - 6) + '" text-anchor="middle" fill="' + (i === state.freqIdx ? "#fbbf24" : "#94a3b8") + '" font-size="' + (state.hfMode ? "8.2" : "9.4") + '" font-weight="700">' + labels[i] + '</text>');
+            parts.push('<text x="' + x + '" y="' + (H - 5) + '" text-anchor="middle" fill="' + (!lightMode && i === state.freqIdx ? "#fbbf24" : txtCol) + '" font-size="' + (state.hfMode ? "7.8" : tickFs) + '" font-weight="700">' + labels[i] + '</text>');
           }
         }
+
+        // Hayalet Önceki Oturum Karşılaştırma Eğrisi
+        var ghost = getGhostRecord();
+        if (ghost && Array.isArray(ghost.points) && ghost.points.length) {
+          ["R", "L"].forEach(function (ear) {
+            var gPts = ghost.points.filter(function (p) { return p.ear === ear && (p.kind || "threshold") === "threshold" && (p.trans === "air" || p.trans === "insert") && !p.nr && freqs.indexOf(p.freqHz) !== -1; }).sort(function (a, b) { return a.freqHz - b.freqHz; });
+            if (gPts.length > 0) {
+              var gCol = ear === "R" ? colR : colL;
+              if (gPts.length > 1) {
+                var gd = gPts.map(function (p, idx) { return (idx === 0 ? "M" : "L") + fx(freqs.indexOf(p.freqHz)).toFixed(1) + "," + dy(p.db).toFixed(1); }).join(" ");
+                parts.push('<path data-ghost-curve="' + ear + '" d="' + gd + '" fill="none" stroke="' + gCol + '" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.42" />');
+              }
+              gPts.forEach(function (p) {
+                parts.push('<circle data-ghost-pt="' + ear + '" cx="' + fx(freqs.indexOf(p.freqHz)).toFixed(1) + '" cy="' + dy(p.db).toFixed(1) + '" r="3.2" fill="none" stroke="' + gCol + '" stroke-width="1.2" opacity="0.42" />');
+              });
+            }
+          });
+        }
+
+        // Aktif Hava Yolu ve Cihazlı (Aided) Bağlantı Eğrileri
         ["R", "L"].forEach(function (ear) {
-          var acPts = state.points.filter(function (p) { return p.ear === ear && (p.trans === "air" || p.trans === "insert") && !p.nr && freqs.indexOf(p.freqHz) !== -1; }).sort(function (a, b) { return a.freqHz - b.freqHz; });
+          var acPts = state.points.filter(function (p) { return p.ear === ear && (p.kind || "threshold") === "threshold" && (p.trans === "air" || p.trans === "insert") && !p.nr && freqs.indexOf(p.freqHz) !== -1; }).sort(function (a, b) { return a.freqHz - b.freqHz; });
           if (acPts.length > 1) {
             var d = acPts.map(function (p, idx) { return (idx === 0 ? "M" : "L") + fx(freqs.indexOf(p.freqHz)).toFixed(1) + "," + dy(p.db).toFixed(1); }).join(" ");
-            parts.push('<path d="' + d + '" fill="none" stroke="' + (ear === "R" ? "#ef4444" : "#3b82f6") + '" stroke-width="2.0" stroke-dasharray="' + (ear === "L" ? "5 3" : "none") + '" />');
+            parts.push('<path d="' + d + '" fill="none" stroke="' + (ear === "R" ? colR : colL) + '" stroke-width="2.0" stroke-dasharray="' + (ear === "L" ? "5 3" : "none") + '" />');
+          }
+          var aidPts = state.points.filter(function (p) { return p.ear === ear && p.kind === "aided" && !p.nr && freqs.indexOf(p.freqHz) !== -1; }).sort(function (a, b) { return a.freqHz - b.freqHz; });
+          if (aidPts.length > 1) {
+            var ad = aidPts.map(function (p, idx) { return (idx === 0 ? "M" : "L") + fx(freqs.indexOf(p.freqHz)).toFixed(1) + "," + dy(p.db).toFixed(1); }).join(" ");
+            parts.push('<path d="' + ad + '" fill="none" stroke="' + colSf + '" stroke-width="1.6" stroke-dasharray="4 2" />');
           }
         });
+
+        // Tüm Semboller (O/Δ/X/□/</>/[/]/S + UCL u + MCL m + Aided A + NO RESP okları)
         state.points.forEach(function (p) {
           var fIdx = freqs.indexOf(p.freqHz); if (fIdx === -1) return;
-          var px = fx(fIdx), py = dy(p.db), col = p.trans === "sf" ? "#10b981" : (p.ear === "R" ? "#ef4444" : "#3b82f6");
-          if (p.trans === "bone") {
+          var px = fx(fIdx), py = dy(p.db), pKind = p.kind || "threshold";
+          var col = (pKind === "aided" || p.trans === "sf") ? colSf : (p.ear === "R" ? colR : colL);
+          if (pKind === "ucl") {
+            parts.push('<text data-sym="u" data-ear="' + p.ear + '" x="' + px.toFixed(1) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="middle" fill="' + col + '" font-size="11.5" font-weight="800">u</text>');
+          } else if (pKind === "mcl") {
+            parts.push('<text data-sym="m" data-ear="' + p.ear + '" x="' + px.toFixed(1) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="middle" fill="' + col + '" font-size="11" font-weight="800">m</text>');
+          } else if (pKind === "aided") {
+            parts.push('<text data-sym="A" data-ear="' + p.ear + '" x="' + px.toFixed(1) + '" y="' + (py + 4.5).toFixed(1) + '" text-anchor="middle" fill="' + col + '" font-size="12" font-weight="800">A</text>');
+          } else if (p.trans === "bone") {
             var sym = p.ear === "R" ? (p.masked ? "[" : "<") : (p.masked ? "]" : ">");
-            parts.push('<text data-sym="' + sym + '" data-ear="' + p.ear + '" x="' + (px + (p.ear === "R" ? -6 : 6)).toFixed(1) + '" y="' + (py + 4.5).toFixed(1) + '" text-anchor="middle" fill="' + col + '" font-size="14" font-weight="800">' + sym + '</text>');
+            parts.push('<text data-sym="' + sym + '" data-ear="' + p.ear + '" x="' + (px + (p.ear === "R" ? -6 : 6)).toFixed(1) + '" y="' + (py + 4.5).toFixed(1) + '" text-anchor="middle" fill="' + col + '" font-size="13.5" font-weight="800">' + sym + '</text>');
           } else if (p.trans === "sf") {
             parts.push('<text data-sym="S" data-ear="' + p.ear + '" x="' + px.toFixed(1) + '" y="' + (py + 4.5).toFixed(1) + '" text-anchor="middle" fill="' + col + '" font-size="12" font-weight="800">S</text>');
           } else if (p.ear === "R") {
-            if (p.masked) parts.push('<polygon data-sym="Δ" data-ear="R" points="' + px.toFixed(1) + ',' + (py - 6).toFixed(1) + ' ' + (px - 5.5).toFixed(1) + ',' + (py + 4.8).toFixed(1) + ' ' + (px + 5.5).toFixed(1) + ',' + (py + 4.8).toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="2" />');
-            else parts.push('<circle data-sym="O" data-ear="R" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="5.2" fill="none" stroke="' + col + '" stroke-width="2" />');
+            if (p.masked) parts.push('<polygon data-sym="Δ" data-ear="R" points="' + px.toFixed(1) + ',' + (py - 5.6).toFixed(1) + ' ' + (px - 5.2).toFixed(1) + ',' + (py + 4.5).toFixed(1) + ' ' + (px + 5.2).toFixed(1) + ',' + (py + 4.5).toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="1.9" />');
+            else parts.push('<circle data-sym="O" data-ear="R" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="4.9" fill="none" stroke="' + col + '" stroke-width="1.9" />');
           } else {
-            if (p.masked) parts.push('<rect data-sym="□" data-ear="L" x="' + (px - 4.8).toFixed(1) + '" y="' + (py - 4.8).toFixed(1) + '" width="9.6" height="9.6" fill="none" stroke="' + col + '" stroke-width="2" />');
-            else parts.push('<path data-sym="X" data-ear="L" d="M' + (px - 4.8).toFixed(1) + ',' + (py - 4.8).toFixed(1) + ' L' + (px + 4.8).toFixed(1) + ',' + (py + 4.8).toFixed(1) + ' M' + (px + 4.8).toFixed(1) + ',' + (py - 4.8).toFixed(1) + ' L' + (px - 4.8).toFixed(1) + ',' + (py + 4.8).toFixed(1) + '" stroke="' + col + '" stroke-width="2" />');
+            if (p.masked) parts.push('<rect data-sym="□" data-ear="L" x="' + (px - 4.6).toFixed(1) + '" y="' + (py - 4.6).toFixed(1) + '" width="9.2" height="9.2" fill="none" stroke="' + col + '" stroke-width="1.9" />');
+            else parts.push('<path data-sym="X" data-ear="L" d="M' + (px - 4.6).toFixed(1) + ',' + (py - 4.6).toFixed(1) + ' L' + (px + 4.6).toFixed(1) + ',' + (py + 4.6).toFixed(1) + ' M' + (px + 4.6).toFixed(1) + ',' + (py - 4.6).toFixed(1) + ' L' + (px - 4.6).toFixed(1) + ',' + (py + 4.6).toFixed(1) + '" stroke="' + col + '" stroke-width="1.9" />');
           }
           if (p.nr) {
             var dirX = p.ear === "R" ? -1 : 1, sx = px + dirX * 4, sy = py + 4, ex = px + dirX * 11, ey = py + 11;
-            parts.push('<g data-nr-arrow="' + p.ear + '"><line x1="' + sx.toFixed(1) + '" y1="' + sy.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="' + col + '" stroke-width="1.8" /><polyline points="' + (ex - dirX * 4).toFixed(1) + ',' + ey.toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1) + ' ' + ex.toFixed(1) + ',' + (ey - 4).toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="1.6" /></g>');
+            parts.push('<g data-nr-arrow="' + p.ear + '"><line x1="' + sx.toFixed(1) + '" y1="' + sy.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="' + col + '" stroke-width="1.7" /><polyline points="' + (ex - dirX * 4).toFixed(1) + ',' + ey.toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1) + ' ' + ex.toFixed(1) + ',' + (ey - 4).toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="1.6" /></g>');
           }
         });
-        var cx = fx(state.freqIdx), cy = dy(state.ch1Db), curCol = state.ear === "R" ? "#fca5a5" : "#93c5fd";
-        parts.push('<line x1="' + (cx - 8).toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + (cx + 8).toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="' + curCol + '" stroke-width="1.4" opacity="0.95" />');
-        parts.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="7" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="2.5 2" />');
+        if (!lightMode) {
+          var cx = fx(state.freqIdx), cy = dy(state.ch1Db), curCol = state.ear === "R" ? "#fca5a5" : "#93c5fd";
+          parts.push('<line x1="' + (cx - 8).toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + (cx + 8).toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="' + curCol + '" stroke-width="1.4" opacity="0.95" />');
+          parts.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="6.8" fill="none" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="2.5 2" />');
+        }
         svg.innerHTML = parts.join("");
+      }
+
+      function renderAudiogram() {
+        syncChartViewportMetrics();
+        renderAudiogramToSvg(document.getElementById("audiogramSvg"), false, CHART_GEOM);
       }
 
       /* =====================================================================
@@ -1681,14 +2394,53 @@
         document.getElementById("miniCh1Db").innerHTML = state.ch1Db + "<small>dB HL</small>";
         document.getElementById("miniCh1Trans").textContent = TRANS_CODES[state.ch1Trans] + (state.ch1Trans === "sf" ? " · SERBEST" : (" · IA " + m.iaCh1 + " dB"));
         document.getElementById("miniCh1Stim").textContent = STIM_CODES[state.ch1Stim] + " · " + state.ch1Step + " dB";
+        var retsplEl = document.getElementById("miniCh1Retspl");
+        if (retsplEl) retsplEl.textContent = "RETSPL " + m.retsplDb.toFixed(1);
 
         document.getElementById("ptaRightVal").textContent = m.ptaR !== null ? (m.ptaR + " dB (" + classifyLoss(m.ptaR) + ")") : "—";
         document.getElementById("ptaLeftVal").textContent = m.ptaL !== null ? (m.ptaL + " dB (" + classifyLoss(m.ptaL) + ")") : "—";
         var curPta = state.ear === "R" ? m.ptaR : m.ptaL;
         document.getElementById("ptaClassLbl").textContent = curPta !== null ? classifyLoss(curPta) : L("Kayıt Bekliyor", "Waiting");
         var abgEl = document.getElementById("abgVal");
-        abgEl.textContent = m.abg !== null ? (m.abg + " dB") : "—";
-        abgEl.classList.toggle("is-warn", m.abg !== null && m.abg >= 15);
+        var asymTxt = m.asymmetryDb !== null ? (" / " + (m.asymmetryDb >= 15 ? ("! " + m.asymmetryDb) : m.asymmetryDb) + " dB") : "";
+        abgEl.textContent = (m.abg !== null ? (m.abg + " dB") : "—") + asymTxt;
+        abgEl.classList.toggle("is-warn", (m.abg !== null && m.abg >= 15) || (m.asymmetryDb !== null && m.asymmetryDb >= 15));
+
+        var ltEl = document.getElementById("lossTypeLbl");
+        if (ltEl) {
+          var activeType = state.ear === "R" ? m.lossTypeR : m.lossTypeL;
+          var activeCfg = state.ear === "R" ? m.configR : m.configL;
+          ltEl.textContent = activeType + (activeCfg !== "—" ? (" · " + activeCfg) : "");
+        }
+        var gdEl = document.getElementById("ghostDeltaLbl");
+        if (gdEl) {
+          var dlt = state.ear === "R" ? m.ghostDeltaR : m.ghostDeltaL;
+          gdEl.textContent = dlt !== null ? ("Δ " + (dlt > 0 ? "+" : "") + dlt + " dB") : "—";
+          gdEl.style.color = dlt === null ? "#94a3b8" : (dlt < 0 ? "#6ee7b7" : (dlt > 0 ? "#fca5a5" : "#cbd5e1"));
+        }
+
+        // Üst başlık vaka & ortam kapsülleri
+        var caseBtn = document.getElementById("casePillTxt");
+        if (caseBtn) caseBtn.textContent = state.activeCaseCode + " (" + state.points.length + ")";
+        renderAmbientBadge();
+
+        // OLED Merkez Mod Görünümleri (TONE / SPEECH / WEBER)
+        var cw = document.getElementById("oledChartWrap"), sv = document.getElementById("oledSpeechView"), wv = document.getElementById("oledWeberView");
+        if (cw) cw.style.display = state.oledMode === "tone" ? "" : "none";
+        if (sv) sv.classList.toggle("is-active", state.oledMode === "speech");
+        if (wv) wv.classList.toggle("is-active", state.oledMode === "weber");
+
+        var patEl = document.getElementById("lcdPatResp");
+        if (patEl) patEl.classList.toggle("is-resp", !!state.patResp);
+
+        var mkBtn = document.getElementById("btnMarkKind");
+        if (mkBtn) {
+          mkBtn.textContent = MARK_KIND_LABELS[state.markKind] || "EŞİK";
+          mkBtn.classList.toggle("is-on", state.markKind !== "threshold");
+        }
+        var wTab = document.getElementById("skWeber");
+        if (wTab) wTab.classList.toggle("is-on", state.oledMode === "weber");
+        renderSpeechAndWeberViews();
 
         document.getElementById("miniMaskBadge").textContent = state.ch2Mask === "off" ? L("MASKE KAPALI", "MASK OFF") : MASK_CODES[state.ch2Mask];
         document.getElementById("miniCh2Db").innerHTML = state.ch2Mask === "off" ? (L("KAPALI", "OFF") + "<small></small>") : (state.ch2Db + "<small>dB HL</small>");
@@ -1736,10 +2488,11 @@
         document.getElementById("btnSyncCenter").classList.toggle("is-on", state.syncTrack);
         var earSub = document.getElementById("keyEarSub");
         if (earSub) earSub.textContent = state.ear;
-        document.getElementById("skPure").classList.toggle("is-on", state.ch1Stim !== "speech");
-        document.getElementById("skSpeech").classList.toggle("is-on", state.ch1Stim === "speech");
+        document.getElementById("skPure").classList.toggle("is-on", state.oledMode === "tone");
+        document.getElementById("skSpeech").classList.toggle("is-on", state.oledMode === "speech");
 
         renderAudiogram();
+        saveDraft();
       }
 
       /* =====================================================================
@@ -2213,19 +2966,405 @@
         collapseSection: collapseSection,
         togglePanMode: togglePanMode,
         applyTiltAngles: function (b, g) { manualTiltLockedUntil = Date.now() + 2000; applyTiltAngles(b, g, true); },
-        showTooltipFor: showTooltipFor
+        showTooltipFor: showTooltipFor,
+        saveSession: function (notes) { return saveCurrentSession(notes); },
+        openCaseModal: function (tab) { openCaseModal(tab || "vaka"); },
+        openReportModal: function () { openReportModal(); },
+        closeModals: function () { closeAllModals(); },
+        setAmbientOffset: function (off) { state.ambientOffsetDb = Math.max(-25, Math.min(25, Number(off) || 0)); safeWriteJson(LS_CAL, { calProfile: state.calProfile, ambientOffsetDb: state.ambientOffsetDb }); renderAmbientBadge(); },
+        setGhostRecord: function (id) { state.ghostRecordId = id || null; renderUI(); },
+        getRecords: function () { return getRecordsList(); },
+        getCases: function () { return getCasesList(); },
+        buildBackupPayload: function () { return buildBackupPayloadObj(); },
+        restoreBackupPayload: function (obj) { return restoreBackupObj(obj); }
       };
 
       /* =====================================================================
-         13. KLİNİK EYLEMLER, UZUN BASMA & KLAVYE KISAYOLLARI
+         13. KLİNİK EYLEMLER, ORTAM MİKROFONU (dBA), VAKA/YEDEK, KONUŞMA, WEBER & A4 RAPOR
          ===================================================================== */
+      function renderAmbientBadge() {
+        var btn = document.getElementById("btnAmbientMic"), txt = document.getElementById("ambMicTxt");
+        var det = document.getElementById("ambLiveDetail");
+        if (!btn || !txt) return;
+        btn.classList.remove("is-quiet", "is-warn", "is-loud");
+        if (state.ambientDba !== null) {
+          var v = state.ambientDba.toFixed(1);
+          txt.textContent = v + " dBA";
+          if (state.ambientDba < 35) btn.classList.add("is-quiet");
+          else if (state.ambientDba <= 45) btn.classList.add("is-warn");
+          else btn.classList.add("is-loud");
+          if (det) det.textContent = "Canlı Ortam Gürültüsü (IEC 61672 A-ağırlıklı): " + v + " dBA (Ofset: " + state.ambientOffsetDb + " dB)";
+        } else {
+          var lbl = state.ambientStatus === "denied" ? "MİK İZİNSİZ" : (state.ambientStatus === "unsupported" ? "MİK YOK" : "MİK KAPALI");
+          txt.textContent = lbl;
+          if (det) det.textContent = "Ortam gürültüsü durumu: " + lbl + " (Referans Ofset: " + state.ambientOffsetDb + " dB)";
+        }
+      }
+
+      var ambStream = null, ambCtx = null, ambAnalyser = null, ambRaf = 0, ambFreqBuf = null;
+      function aWeightDb(freqHz) {
+        if (freqHz < 10) return -80;
+        var f2 = freqHz * freqHz;
+        var num = 12194 * 12194 * f2 * f2;
+        var d1 = f2 + 20.6 * 20.6;
+        var d2 = Math.sqrt((f2 + 107.7 * 107.7) * (f2 + 737.9 * 737.9));
+        var d3 = f2 + 12194 * 12194;
+        var ra = num / Math.max(1e-12, d1 * d2 * d3);
+        return 20 * (Math.log(Math.max(1e-12, ra)) / Math.LN10) + 2.0;
+      }
+
+      function stopAmbientMic() {
+        if (ambRaf) { cancelAnimationFrame(ambRaf); ambRaf = 0; }
+        if (ambStream) {
+          try { ambStream.getTracks().forEach(function (t) { t.stop(); }); } catch (_) {}
+          ambStream = null;
+        }
+        if (ambCtx) { try { ambCtx.close(); } catch (_) {} ambCtx = null; }
+        ambAnalyser = null;
+        state.ambientDba = null;
+        state.ambientStatus = "off";
+        renderAmbientBadge();
+      }
+
+      function tickAmbientMic() {
+        if (!ambAnalyser || !ambFreqBuf || !ambCtx) return;
+        ambAnalyser.getFloatFrequencyData(ambFreqBuf);
+        var binHz = ambCtx.sampleRate / (ambAnalyser.fftSize || 2048);
+        var sumPower = 0;
+        for (var i = 1; i < ambFreqBuf.length; i++) {
+          var f = i * binHz;
+          if (f < 20 || f > 16000) continue;
+          var dbVal = ambFreqBuf[i];
+          if (!Number.isFinite(dbVal) || dbVal < -130) continue;
+          var wDb = dbVal + aWeightDb(f);
+          sumPower += Math.pow(10, wDb / 10);
+        }
+        var dbfsA = sumPower > 0 ? 10 * (Math.log(sumPower) / Math.LN10) : -90;
+        var rawDba = Math.max(20.0, Math.min(105.0, dbfsA + 94.0 + (state.ambientOffsetDb || 0)));
+        state.ambientDba = state.ambientDba === null ? Math.round(rawDba * 10) / 10 : Math.round((state.ambientDba * 0.75 + rawDba * 0.25) * 10) / 10;
+        renderAmbientBadge();
+        ambRaf = requestAnimationFrame(tickAmbientMic);
+      }
+
+      function toggleAmbientMic() {
+        if (ambStream || ambRaf) { stopAmbientMic(); return; }
+        if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+          state.ambientStatus = "unsupported"; state.ambientDba = null; renderAmbientBadge(); return;
+        }
+        navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (stream) {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) { stream.getTracks().forEach(function (t) { t.stop(); }); state.ambientStatus = "unsupported"; renderAmbientBadge(); return; }
+          ambStream = stream;
+          ambCtx = new Ctx();
+          var src = ambCtx.createMediaStreamSource(stream);
+          ambAnalyser = ambCtx.createAnalyser();
+          ambAnalyser.fftSize = 2048;
+          src.connect(ambAnalyser);
+          ambFreqBuf = new Float32Array(ambAnalyser.frequencyBinCount);
+          state.ambientStatus = "active";
+          tickAmbientMic();
+        }).catch(function () {
+          state.ambientStatus = "denied"; state.ambientDba = null; renderAmbientBadge();
+        });
+      }
+
+      function renderSpeechAndWeberViews() {
+        var spR = state.speech.R, spL = state.speech.L;
+        var srtEl = document.getElementById("srtSummaryLbl"), srtMatchEl = document.getElementById("srtMatchLbl");
+        if (srtEl) srtEl.textContent = "SAĞ: " + (spR.srt !== null ? spR.srt + " dB" : "—") + " · SOL: " + (spL.srt !== null ? spL.srt + " dB" : "—");
+        if (srtMatchEl) {
+          var actSp = state.speech[state.ear];
+          var ptaEar = computePta4(state.ear);
+          if (actSp.srt !== null && ptaEar !== null) {
+            var diff = Math.round(Math.abs(actSp.srt - ptaEar) * 10) / 10;
+            srtMatchEl.textContent = state.ear + " SRT–PTA4 Farkı: " + diff + " dB (" + (diff <= 10 ? "Uyumlu" : "Tutarsızlık / Kontrol") + ")";
+            srtMatchEl.style.color = diff <= 10 ? "#6ee7b7" : "#fbbf24";
+          } else {
+            srtMatchEl.textContent = "SRT / PTA4 uyum bekleniyor";
+            srtMatchEl.style.color = "#94a3b8";
+          }
+        }
+        var wrsEl = document.getElementById("wrsSummaryLbl"), wrsAllEl = document.getElementById("wrsEarAllLbl");
+        var actSp2 = state.speech[state.ear];
+        var pctAct = actSp2.total > 0 ? Math.round((actSp2.hits / actSp2.total) * 100) : null;
+        if (wrsEl) wrsEl.textContent = state.ear + " Doğru: " + actSp2.hits + " / " + actSp2.total + " (" + (pctAct !== null ? ("%" + pctAct) : "%—") + ")";
+        var pR = spR.total > 0 ? ("%" + Math.round((spR.hits / spR.total) * 100)) : "—";
+        var pL = spL.total > 0 ? ("%" + Math.round((spL.hits / spL.total) * 100)) : "—";
+        if (wrsAllEl) wrsAllEl.textContent = "R: " + pR + " | L: " + pL;
+
+        var wg = document.getElementById("weberGrid"), ws = document.getElementById("weberSummaryLbl");
+        if (wg) {
+          var wFreqs = ["500", "1000", "2000", "4000"];
+          var wHtml = [];
+          wFreqs.forEach(function (wf) {
+            var cur = state.weber[wf] || "";
+            wHtml.push(
+              '<div class="ac40-sub-card">' +
+                '<div class="ac40-sub-row"><strong>' + wf + ' Hz</strong><span>' + (cur || "—") + '</span></div>' +
+                '<div class="ac40-sub-row">' +
+                  '<button type="button" class="ac40-sub-btn' + (cur === "R" ? " is-on" : "") + '" data-weber-f="' + wf + '" data-weber-v="R">← SAĞ</button>' +
+                  '<button type="button" class="ac40-sub-btn' + (cur === "M" ? " is-on" : "") + '" data-weber-f="' + wf + '" data-weber-v="M">↔ ORTA</button>' +
+                  '<button type="button" class="ac40-sub-btn' + (cur === "L" ? " is-on" : "") + '" data-weber-f="' + wf + '" data-weber-v="L">SOL →</button>' +
+                  '<button type="button" class="ac40-sub-btn" data-weber-f="' + wf + '" data-weber-v="">—</button>' +
+                '</div>' +
+              '</div>'
+            );
+          });
+          wg.innerHTML = wHtml.join("");
+        }
+        if (ws) {
+          var vals = Object.keys(state.weber).map(function (k) { return state.weber[k] ? (k + ":" + state.weber[k]) : ""; }).filter(Boolean);
+          ws.textContent = vals.length ? vals.join(" · ") : "Kayıt bekleniyor";
+        }
+      }
+
+      function getApiBase() {
+        try {
+          if (window.location && window.location.port === "5055") return window.location.origin;
+          var custom = localStorage.getItem("nx_odyoloji_api_url");
+          return custom || "https://odyoloji-api.nextr.tr";
+        } catch (_) { return "https://odyoloji-api.nextr.tr"; }
+      }
+      function canAutoSyncBackend() {
+        return !!(window.location && window.location.port === "5055");
+      }
+      function apiFetch(path, opts) {
+        var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        var tid = controller ? setTimeout(function () { controller.abort(); }, 2200) : null;
+        var cfg = Object.assign({ method: "GET", headers: { "Content-Type": "application/json" } }, opts || {});
+        if (controller) cfg.signal = controller.signal;
+        return fetch(getApiBase() + path, cfg).then(function (r) {
+          if (tid) clearTimeout(tid);
+          return r.json().then(function (d) { return { ok: r.ok, status: r.status, data: d }; });
+        }).catch(function () {
+          if (tid) clearTimeout(tid);
+          return { ok: false, status: 0, data: null };
+        });
+      }
+
+      var sessionSaveSeq = 0;
+      function saveCurrentSession(customNote) {
+        var m = computeClinicalMetrics();
+        sessionSaveSeq += 1;
+        var recId = "ac40_" + Date.now() + "_" + sessionSaveSeq;
+        var rec = {
+          id: recId,
+          case_code: state.activeCaseCode,
+          recorded_at: new Date().toISOString(),
+          transducer: state.calProfile,
+          ambient_dba: state.ambientDba,
+          ambient_offset_db: state.ambientOffsetDb,
+          points: JSON.parse(JSON.stringify(state.points)),
+          speech: JSON.parse(JSON.stringify(state.speech)),
+          weber: JSON.parse(JSON.stringify(state.weber)),
+          notes: typeof customNote === "string" ? customNote : state.reportNotes,
+          metrics: {
+            ptaR: m.ptaR, ptaL: m.ptaL, abgR: m.abgR, abgL: m.abgL,
+            lossTypeR: m.lossTypeR, lossTypeL: m.lossTypeL, asymmetryDb: m.asymmetryDb
+          }
+        };
+        var list = getRecordsList();
+        list.unshift(rec);
+        safeWriteJson(LS_RECORDS, list);
+        if (canAutoSyncBackend()) {
+          syncSessionToBackend(rec);
+        }
+        renderCaseModalLists();
+        renderUI();
+        return rec;
+      }
+
+      function syncSessionToBackend(rec) {
+        return apiFetch("/api/device-measurements", {
+          method: "POST",
+          body: JSON.stringify({
+            client_record_id: rec.id,
+            case_code: rec.case_code,
+            device_slug: "ac40",
+            device_name: "Interacoustics AC40 OLED",
+            ear: state.ear,
+            mode: state.ch1Trans,
+            lcd_main: "PTA R:" + (rec.metrics.ptaR !== null ? rec.metrics.ptaR : "-") + " L:" + (rec.metrics.ptaL !== null ? rec.metrics.ptaL : "-"),
+            lcd_detail: "ABG R:" + (rec.metrics.abgR !== null ? rec.metrics.abgR : "-") + " dBA:" + (rec.ambient_dba !== null ? rec.ambient_dba : "-"),
+            summary: rec.metrics.lossTypeR + " / " + rec.metrics.lossTypeL,
+            values: { pta_r: rec.metrics.ptaR, pta_l: rec.metrics.ptaL, abg_r: rec.metrics.abgR, abg_l: rec.metrics.abgL, ambient_dba: rec.ambient_dba, transducer: rec.transducer, speech: rec.speech, weber: rec.weber },
+            points: rec.points,
+            recorded_at: rec.recorded_at
+          })
+        });
+      }
+
+      function syncAllWithServer() {
+        var st = document.getElementById("caseSyncStatus");
+        if (st) st.textContent = "Sunucu ile senkronize ediliyor...";
+        apiFetch("/api/cases").then(function (res) {
+          if (res.ok && res.data && Array.isArray(res.data.cases)) {
+            var localList = getCasesList();
+            var map = {};
+            localList.forEach(function (c) { map[c.case_code] = c; });
+            res.data.cases.forEach(function (c) {
+              if (c && c.case_code) map[c.case_code] = Object.assign(map[c.case_code] || {}, c);
+            });
+            safeWriteJson(LS_CASES, Object.keys(map).map(function (k) { return map[k]; }));
+            renderCaseModalLists();
+            if (st) st.textContent = "Sunucu senkronize edildi (" + Object.keys(map).length + " vaka)";
+          } else {
+            if (st) st.textContent = "Sunucu erişilemedi — Yerel Arşiv aktif";
+          }
+        });
+      }
+
+      function buildBackupPayloadObj() {
+        return {
+          schema: "sudeloji_ac40_backup_v1",
+          exported_at: new Date().toISOString(),
+          active_case_code: state.activeCaseCode,
+          calibration: { calProfile: state.calProfile, ambientOffsetDb: state.ambientOffsetDb },
+          cases: getCasesList(),
+          records: getRecordsList(),
+          draft: safeReadJson(LS_DRAFT, null)
+        };
+      }
+      function restoreBackupObj(obj) {
+        if (!obj || typeof obj !== "object" || !Array.isArray(obj.cases) || !Array.isArray(obj.records)) return false;
+        safeWriteJson(LS_CASES, obj.cases);
+        safeWriteJson(LS_RECORDS, obj.records);
+        if (obj.calibration) {
+          if (ISO389_RETSPL[obj.calibration.calProfile]) state.calProfile = obj.calibration.calProfile;
+          if (typeof obj.calibration.ambientOffsetDb === "number") state.ambientOffsetDb = Math.max(-25, Math.min(25, obj.calibration.ambientOffsetDb));
+          safeWriteJson(LS_CAL, { calProfile: state.calProfile, ambientOffsetDb: state.ambientOffsetDb });
+        }
+        if (obj.active_case_code) state.activeCaseCode = String(obj.active_case_code);
+        renderCaseModalLists();
+        renderUI();
+        return true;
+      }
+
+      function renderCaseModalLists() {
+        var sel = document.getElementById("selActiveCase"), srchEl = document.getElementById("inpCaseSearch");
+        var q = srchEl ? srchEl.value.trim().toLowerCase() : "";
+        var cases = getCasesList().filter(function (c) {
+          return !q || (String(c.case_code || "").toLowerCase().indexOf(q) !== -1) || (String(c.patient_full_name || "").toLowerCase().indexOf(q) !== -1);
+        });
+        if (sel) {
+          sel.innerHTML = cases.map(function (c) {
+            return '<option value="' + c.case_code.replace(/"/g, "&quot;") + '"' + (c.case_code === state.activeCaseCode ? " selected" : "") + '>' + c.case_code + (c.patient_full_name ? (" — " + c.patient_full_name) : "") + '</option>';
+          }).join("");
+        }
+        var recBox = document.getElementById("caseRecordList"), gs = document.getElementById("ghostStatusTxt");
+        var recs = getRecordsList().filter(function (r) { return r.case_code === state.activeCaseCode; });
+        var ghost = getGhostRecord();
+        if (gs) gs.textContent = ghost ? ("Karşılaştırma Aktif: " + ghost.recorded_at.slice(0, 16).replace("T", " ")) : "Karşılaştırma katmanı kapalı";
+        if (recBox) {
+          if (!recs.length) {
+            recBox.innerHTML = '<div style="padding:10px;color:#94a3b8;text-align:center;">Bu vaka için kayıtlı oturum henüz yok.</div>';
+          } else {
+            recBox.innerHTML = recs.map(function (r) {
+              var isGhost = state.ghostRecordId === r.id;
+              var dt = String(r.recorded_at || "").slice(0, 16).replace("T", " ");
+              var ptaTxt = "R:" + (r.metrics && r.metrics.ptaR !== null ? r.metrics.ptaR : "—") + " · L:" + (r.metrics && r.metrics.ptaL !== null ? r.metrics.ptaL : "—");
+              return '<div class="ac40-record-item">' +
+                '<div><strong>' + dt + '</strong> · <span>' + ptaTxt + '</span>' + (r.ambient_dba !== null && r.ambient_dba !== undefined ? (' · ' + r.ambient_dba + ' dBA') : '') + '<br><small style="color:#94a3b8;">' + ((r.points && r.points.length) || 0) + ' eşik · ' + (r.transducer || "tdh39").toUpperCase() + '</small></div>' +
+                '<div class="ac40-btn-row">' +
+                  '<button type="button" class="ac40-ui-btn" data-rec-load="' + r.id + '">Yükle</button>' +
+                  '<button type="button" class="ac40-ui-btn ' + (isGhost ? "is-primary" : "") + '" data-rec-ghost="' + r.id + '">' + (isGhost ? "Karşılaştırılıyor" : "Karşılaştır") + '</button>' +
+                  '<button type="button" class="ac40-ui-btn is-danger" data-rec-del="' + r.id + '">Sil</button>' +
+                '</div>' +
+              '</div>';
+            }).join("");
+          }
+        }
+        var cpSel = document.getElementById("selCalProfile");
+        if (cpSel) cpSel.value = state.calProfile;
+        var rng = document.getElementById("rngAmbOffset"), rngLbl = document.getElementById("ambOffsetLbl");
+        if (rng) rng.value = String(state.ambientOffsetDb);
+        if (rngLbl) rngLbl.textContent = (state.ambientOffsetDb > 0 ? "+" : "") + state.ambientOffsetDb + " dB";
+      }
+
+      function closeAllModals() {
+        ["ac40CaseModal", "ac40ReportModal"].forEach(function (id) {
+          var m = document.getElementById(id);
+          if (m) { m.classList.remove("is-open"); m.setAttribute("aria-hidden", "true"); }
+        });
+      }
+
+      function openCaseModal(tabName) {
+        closeAllModals();
+        renderCaseModalLists();
+        var tab = tabName || "vaka";
+        Array.prototype.forEach.call(document.querySelectorAll("[data-case-tab]"), function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-case-tab") === tab);
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-case-pane]"), function (p) {
+          p.classList.toggle("is-active", p.getAttribute("data-case-pane") === tab);
+        });
+        var m = document.getElementById("ac40CaseModal");
+        if (m) { m.classList.add("is-open"); m.setAttribute("aria-hidden", "false"); }
+      }
+
+      function openReportModal() {
+        closeAllModals();
+        var m = computeClinicalMetrics(), ac = getActiveCaseObj(), freqs = STD_FREQS;
+        var ambStr = state.ambientDba !== null ? (state.ambientDba.toFixed(1) + " dBA") : "Ölçülmedi (Mikrofon Kapalı)";
+        var spR = state.speech.R, spL = state.speech.L;
+        var wrsR = spR.total > 0 ? ("%" + Math.round((spR.hits / spR.total) * 100) + " (" + spR.hits + "/" + spR.total + ")") : "—";
+        var wrsL = spL.total > 0 ? ("%" + Math.round((spL.hits / spL.total) * 100) + " (" + spL.hits + "/" + spL.total + ")") : "—";
+        var weberStr = Object.keys(state.weber).map(function (k) { return state.weber[k] ? (k + "Hz:" + state.weber[k]) : ""; }).filter(Boolean).join(" · ") || "—";
+
+        function rowCells(ear, modeGroup, kindFilter) {
+          return freqs.map(function (f) {
+            var v = findThreshold(ear, f, modeGroup, kindFilter);
+            return "<td>" + (v !== null ? v : "—") + "</td>";
+          }).join("");
+        }
+
+        var sheet = document.getElementById("ac40PrintSheet");
+        if (sheet) {
+          sheet.innerHTML =
+            '<div class="ac40-print-hdr">' +
+              '<div><strong style="font-size:15px;">INTERACOUSTICS AC40 · KLİNİK ODYOMETRİ RAPORU</strong><br><span>ISO 8253-1 / ANSI S3.6 · ISO 389 (' + (ISO389_RETSPL[state.calProfile] ? ISO389_RETSPL[state.calProfile].label : "TDH-39") + ')</span></div>' +
+              '<div style="text-align:right;"><strong>Vaka: ' + ac.case_code + '</strong><br><span>' + (ac.patient_full_name || "Danışan") + ' · ' + new Date().toLocaleString("tr-TR") + '</span></div>' +
+            '</div>' +
+            '<div class="ac40-print-grid">' +
+              '<div class="ac40-print-box"><svg id="printAudiogramSvg" viewBox="0 0 460 220" style="width:100%;height:auto;display:block;background:#ffffff;border:1px solid #cbd5e1;border-radius:4px;"></svg></div>' +
+              '<div class="ac40-print-box">' +
+                '<strong>Klinik Bulgular &amp; Ölçüm Parametreleri</strong><br>' +
+                'Sağ PTA4: <b>' + (m.ptaR !== null ? m.ptaR + " dB (" + classifyLoss(m.ptaR) + ")" : "—") + '</b> · Tip: <b>' + m.lossTypeR + '</b> · Konfig: <b>' + m.configR + '</b><br>' +
+                'Sol PTA4: <b>' + (m.ptaL !== null ? m.ptaL + " dB (" + classifyLoss(m.ptaL) + ")" : "—") + '</b> · Tip: <b>' + m.lossTypeL + '</b> · Konfig: <b>' + m.configL + '</b><br>' +
+                'ABG (R / L): <b>' + (m.abgR !== null ? m.abgR : "—") + ' / ' + (m.abgL !== null ? m.abgL : "—") + ' dB</b> · Asimetri: <b>' + (m.asymmetryDb !== null ? m.asymmetryDb + " dB" : "—") + '</b><br>' +
+                'Konuşma SRT (R/L): <b>' + (spR.srt !== null ? spR.srt + " dB" : "—") + ' / ' + (spL.srt !== null ? spL.srt + " dB" : "—") + '</b><br>' +
+                'WRS / SD (R/L): <b>' + wrsR + ' / ' + wrsL + '</b><br>' +
+                'Weber: <b>' + weberStr + '</b><br>' +
+                'Ortam Gürültüsü: <b>' + ambStr + '</b>' +
+              '</div>' +
+            '</div>' +
+            '<table class="ac40-print-table"><thead><tr><th>Kanal / Mod</th>' + STD_LABELS.map(function (l) { return "<th>" + l + "</th>"; }).join("") + '</tr></thead><tbody>' +
+              '<tr><th>Sağ Hava (AC)</th>' + rowCells("R", "ac", "threshold") + '</tr>' +
+              '<tr><th>Sağ Kemik (BC)</th>' + rowCells("R", "bc", "threshold") + '</tr>' +
+              '<tr><th>Sağ UCL</th>' + rowCells("R", "ac", "ucl") + '</tr>' +
+              '<tr><th>Sol Hava (AC)</th>' + rowCells("L", "ac", "threshold") + '</tr>' +
+              '<tr><th>Sol Kemik (BC)</th>' + rowCells("L", "bc", "threshold") + '</tr>' +
+              '<tr><th>Sol UCL</th>' + rowCells("L", "ac", "ucl") + '</tr>' +
+            '</tbody></table>' +
+            '<label style="display:block;font-weight:700;margin-top:6px;">Uzman / Akademik Değerlendirme Notu</label>' +
+            '<textarea class="ac40-print-notes" id="inpReportNotes" placeholder="Klinik değerlendirme, maskeleme ve cihaz önerisi notları...">' + (state.reportNotes || "").replace(/</g, "&lt;") + '</textarea>' +
+            '<div class="ac40-print-legal">YASAL UYARI &amp; KAPSAM: Bu çıktı Sudeloji / NexTR eğitim, akademik laboratuvar simülasyonu ve işitsel rehabilitasyon takip modülü tarafından üretilmiştir. Tıbbi cihaz sertifikalı kesin klinik tanı yerine geçmez; klinik karar yetkili odyolog / KBB uzmanına aittir.</div>';
+          renderAudiogramToSvg(document.getElementById("printAudiogramSvg"), true, { W: 460, H: 220, padL: 34, padR: 12, padT: 14, padB: 22 });
+          var rn = document.getElementById("inpReportNotes");
+          if (rn) rn.addEventListener("input", function () { state.reportNotes = rn.value; saveDraft(); });
+        }
+        var mod = document.getElementById("ac40ReportModal");
+        if (mod) { mod.classList.add("is-open"); mod.setAttribute("aria-hidden", "false"); }
+      }
+
       function storeThreshold(nrFlag) {
         var fHz = activeFreqs()[state.freqIdx], existingIdx = -1;
+        var kind = state.markKind || "threshold";
         for (var i = 0; i < state.points.length; i++) {
           var p = state.points[i];
-          if (p.freqHz === fHz && p.ear === state.ear && p.trans === state.ch1Trans) { existingIdx = i; break; }
+          if (p.freqHz === fHz && p.ear === state.ear && p.trans === state.ch1Trans && (p.kind || "threshold") === kind) { existingIdx = i; break; }
         }
-        var rec = { freqHz: fHz, ear: state.ear, trans: state.ch1Trans, db: state.ch1Db, nr: !!nrFlag, masked: state.ch2Mask !== "off" };
+        var rec = { freqHz: fHz, ear: state.ear, trans: state.ch1Trans, db: state.ch1Db, nr: !!nrFlag, masked: state.ch2Mask !== "off", kind: kind };
         if (existingIdx !== -1) state.points[existingIdx] = rec; else state.points.push(rec);
         renderUI();
       }
@@ -2256,10 +3395,12 @@
           case "toggle-monitor": state.monitor = !state.monitor; break;
           case "store-point": storeThreshold(false); return;
           case "store-nr": storeThreshold(true); return;
-          case "mode-tone": state.ch1Stim = "pure"; break;
-          case "mode-speech": state.ch1Stim = "speech"; break;
+          case "mode-tone": state.oledMode = "tone"; if (state.ch1Stim === "speech") state.ch1Stim = "pure"; break;
+          case "mode-speech": state.oledMode = "speech"; state.ch1Stim = "speech"; break;
+          case "mode-weber": state.oledMode = "weber"; state.ch1Trans = "bone"; break;
+          case "cycle-mark-kind": state.markKind = MARK_KIND_ORDER[(MARK_KIND_ORDER.indexOf(state.markKind) + 1) % MARK_KIND_ORDER.length]; break;
           case "undo-point": state.points.pop(); break;
-          case "clear-points": state.points = []; break;
+          case "clear-points": state.points = []; state.ghostRecordId = null; break;
         }
         renderUI();
       }
@@ -2349,6 +3490,10 @@
       var spaceHeldByKey = false;
       window.addEventListener("keydown", function (ev) {
         if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+        if (ev.target && /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName)) {
+          if (ev.key === "Escape") closeAllModals();
+          return;
+        }
         if (ev.code === "Space") {
           ev.preventDefault(); if (ev.repeat || spaceHeldByKey) return;
           spaceHeldByKey = true; ensureAudioCtx(); playMembraneClick();
@@ -2358,6 +3503,7 @@
         else if (ev.key === "ArrowLeft") { ev.preventDefault(); handleAction("freq-down"); }
         else if (ev.key === "ArrowUp") { ev.preventDefault(); ensureAudioCtx(); stepChannelDb(state.activeChannel || "left", 1); }
         else if (ev.key === "ArrowDown") { ev.preventDefault(); ensureAudioCtx(); stepChannelDb(state.activeChannel || "left", -1); }
+        else if ((ev.key === "p" || ev.key === "P") && !ev.repeat) { state.patResp = true; renderUI(); }
         else if ((ev.key === "s" || ev.key === "S") && !ev.repeat) {
           ev.preventDefault();
           var sb = document.getElementById("btnStore");
@@ -2365,6 +3511,7 @@
           handleAction("store-point");
         } else if (ev.key === "Escape") {
           hideTooltip();
+          closeAllModals();
           if (state.expandedId) collapseSection();
           if (state.panMode) togglePanMode(false);
           resetZoom();
@@ -2372,13 +3519,164 @@
       });
 
       function releaseSpaceTone() {
+        if (state.patResp) { state.patResp = false; renderUI(); }
         if (!spaceHeldByKey) return;
         spaceHeldByKey = false; state.manualHold = false; syncStimulusAudio();
       }
-      window.addEventListener("keyup", function (ev) { if (ev.code === "Space") { ev.preventDefault(); releaseSpaceTone(); } });
+      window.addEventListener("keyup", function (ev) {
+        if (ev.code === "Space") { ev.preventDefault(); releaseSpaceTone(); }
+        if (ev.key === "p" || ev.key === "P") { state.patResp = false; renderUI(); }
+      });
       window.addEventListener("blur", releaseSpaceTone);
       window.addEventListener("storage", function (ev) { if (ev.key === "sudeloji_lang") { renderUI(); syncStimulusAudio(); } });
 
+      // Üst başlık kapsülleri, hasta yanıtı, Speech/Weber, Vaka/Yedek & Rapor olay bağları
+      document.getElementById("btnCaseDrawer").addEventListener("click", function (ev) { ev.stopPropagation(); playMembraneClick(); openCaseModal("vaka"); });
+      document.getElementById("btnAmbientMic").addEventListener("click", function (ev) { ev.stopPropagation(); playMembraneClick(); toggleAmbientMic(); });
+      document.getElementById("btnClinicalReport").addEventListener("click", function (ev) { ev.stopPropagation(); playMembraneClick(); openReportModal(); });
+      document.getElementById("btnCloseCaseModal").addEventListener("click", closeAllModals);
+      document.getElementById("btnCloseReportModal").addEventListener("click", closeAllModals);
+      document.getElementById("btnPrintA4").addEventListener("click", function () { window.print(); });
+      document.getElementById("btnReportSaveSession").addEventListener("click", function () { saveCurrentSession(); });
+
+      var patBtn = document.getElementById("lcdPatResp");
+      if (patBtn) {
+        patBtn.addEventListener("pointerdown", function (ev) { ev.stopPropagation(); state.patResp = true; renderUI(); });
+        ["pointerup", "pointercancel", "pointerleave"].forEach(function (evName) {
+          patBtn.addEventListener(evName, function () { if (state.patResp) { state.patResp = false; renderUI(); } });
+        });
+      }
+
+      document.getElementById("btnStoreSrt").addEventListener("click", function () {
+        state.speech[state.ear].srt = state.ch1Db;
+        playMembraneClick(); renderUI();
+      });
+      document.getElementById("btnWrsHit").addEventListener("click", function () {
+        state.speech[state.ear].hits++; state.speech[state.ear].total++; state.speech[state.ear].levelDb = state.ch1Db;
+        playMembraneClick(); renderUI();
+      });
+      document.getElementById("btnWrsMiss").addEventListener("click", function () {
+        state.speech[state.ear].total++; state.speech[state.ear].levelDb = state.ch1Db;
+        playMembraneClick(); renderUI();
+      });
+      document.getElementById("btnWrsReset").addEventListener("click", function () {
+        state.speech[state.ear].hits = 0; state.speech[state.ear].total = 0;
+        playMembraneClick(); renderUI();
+      });
+      document.getElementById("weberGrid").addEventListener("click", function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest("[data-weber-f]") : null;
+        if (!btn) return;
+        state.weber[btn.getAttribute("data-weber-f")] = btn.getAttribute("data-weber-v");
+        playMembraneClick(); renderUI();
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll("[data-case-tab]"), function (b) {
+        b.addEventListener("click", function () { openCaseModal(b.getAttribute("data-case-tab")); });
+      });
+      document.getElementById("selActiveCase").addEventListener("change", function (ev) {
+        state.activeCaseCode = ev.target.value || "GENEL";
+        state.ghostRecordId = null;
+        renderCaseModalLists(); renderUI();
+      });
+      document.getElementById("inpCaseSearch").addEventListener("input", renderCaseModalLists);
+      document.getElementById("btnCreateCase").addEventListener("click", function () {
+        var codeEl = document.getElementById("inpCaseCode"), nameEl = document.getElementById("inpPatientName");
+        var ageEl = document.getElementById("inpAgeMonths"), devEl = document.getElementById("inpDeviceType"), noteEl = document.getElementById("inpCaseNotes");
+        var code = (codeEl.value || ("VAKA-" + String(Date.now()).slice(-4))).trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+        if (!code) return;
+        var list = getCasesList().filter(function (c) { return c.case_code !== code; });
+        var rec = {
+          case_code: code,
+          patient_full_name: (nameEl.value || "").trim(),
+          age_months: ageEl.value ? parseInt(ageEl.value, 10) : null,
+          device_type: devEl.value || "normal",
+          notes: (noteEl.value || "").trim()
+        };
+        list.unshift(rec);
+        safeWriteJson(LS_CASES, list);
+        state.activeCaseCode = code;
+        state.ghostRecordId = null;
+        if (canAutoSyncBackend()) apiFetch("/api/cases", { method: "POST", body: JSON.stringify(rec) });
+        renderCaseModalLists(); renderUI();
+      });
+      document.getElementById("btnSaveSession").addEventListener("click", function () { saveCurrentSession(); });
+      document.getElementById("btnSyncCasesApi").addEventListener("click", syncAllWithServer);
+      document.getElementById("btnClearGhost").addEventListener("click", function () { state.ghostRecordId = null; renderCaseModalLists(); renderUI(); });
+
+      document.getElementById("caseRecordList").addEventListener("click", function (ev) {
+        var t = ev.target;
+        var loadId = t.getAttribute("data-rec-load"), ghostId = t.getAttribute("data-rec-ghost"), delId = t.getAttribute("data-rec-del");
+        var recs = getRecordsList();
+        if (loadId) {
+          for (var i = 0; i < recs.length; i++) {
+            if (recs[i].id === loadId) {
+              state.points = JSON.parse(JSON.stringify(recs[i].points || []));
+              if (recs[i].speech) state.speech = JSON.parse(JSON.stringify(recs[i].speech));
+              if (recs[i].weber) state.weber = JSON.parse(JSON.stringify(recs[i].weber));
+              state.reportNotes = recs[i].notes || "";
+              closeAllModals(); renderUI(); break;
+            }
+          }
+        } else if (ghostId) {
+          state.ghostRecordId = state.ghostRecordId === ghostId ? null : ghostId;
+          renderCaseModalLists(); renderUI();
+        } else if (delId) {
+          var next = recs.filter(function (r) { return r.id !== delId; });
+          if (state.ghostRecordId === delId) state.ghostRecordId = null;
+          safeWriteJson(LS_RECORDS, next);
+          renderCaseModalLists(); renderUI();
+        }
+      });
+
+      document.getElementById("selCalProfile").addEventListener("change", function (ev) {
+        state.calProfile = ISO389_RETSPL[ev.target.value] ? ev.target.value : "tdh39";
+        safeWriteJson(LS_CAL, { calProfile: state.calProfile, ambientOffsetDb: state.ambientOffsetDb });
+        renderUI();
+      });
+      document.getElementById("rngAmbOffset").addEventListener("input", function (ev) {
+        state.ambientOffsetDb = parseInt(ev.target.value, 10) || 0;
+        safeWriteJson(LS_CAL, { calProfile: state.calProfile, ambientOffsetDb: state.ambientOffsetDb });
+        document.getElementById("ambOffsetLbl").textContent = (state.ambientOffsetDb > 0 ? "+" : "") + state.ambientOffsetDb + " dB";
+        renderAmbientBadge();
+      });
+      document.getElementById("btnExportJsonBackup").addEventListener("click", function () {
+        var blob = new Blob([JSON.stringify(buildBackupPayloadObj(), null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob), a = document.createElement("a");
+        a.href = url; a.download = "sudeloji_ac40_yedek_" + new Date().toISOString().slice(0, 10) + ".json";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+      document.getElementById("btnImportJsonBackup").addEventListener("click", function () {
+        document.getElementById("inpRestoreJsonFile").click();
+      });
+      document.getElementById("inpRestoreJsonFile").addEventListener("change", function (ev) {
+        var f = ev.target.files && ev.target.files[0]; if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try { if (restoreBackupObj(JSON.parse(String(reader.result || "{}")))) renderCaseModalLists(); } catch (_) {}
+        };
+        reader.readAsText(f);
+      });
+      document.getElementById("btnCloudZipBackup").addEventListener("click", function () {
+        var st = document.getElementById("caseSyncStatus");
+        apiFetch("/api/cases/" + encodeURIComponent(state.activeCaseCode) + "/cloud-backup", { method: "POST" }).then(function (res) {
+          if (res.ok && res.data && res.data.download_url) {
+            window.open(getApiBase() + res.data.download_url, "_blank");
+            if (st) st.textContent = "Sunucu ZIP yedeği oluşturuldu";
+          } else {
+            if (st) st.textContent = "Sunucu ZIP yedeği için yerel sunucu (:5055) gerekli";
+          }
+        });
+      });
+
+      if (typeof ResizeObserver !== "undefined") {
+        var roTarget = document.getElementById("oledChartWrap");
+        if (roTarget) {
+          new ResizeObserver(function () { renderAudiogram(); }).observe(roTarget);
+        }
+      }
+
+      restoreDraftAndCal();
       bindRotaryWheel("dialWheelLeft", "left");
       bindRotaryWheel("dialWheelRight", "right");
       initGyro();
