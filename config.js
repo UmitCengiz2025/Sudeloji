@@ -171,6 +171,31 @@
   }
 
   cfg.detectActiveTunnel = detectActiveTunnel;
+
+  // [v88] Portal Ana API (api.nextr.tr <-> 127.0.0.1:5000) 3-Kademeli Akilli Yonlendirici
+  function _isLocalHost() {
+    try {
+      var h = String((global.location && global.location.hostname) || "").toLowerCase();
+      return h === "127.0.0.1" || h === "localhost" || h === "::1";
+    } catch (_) {
+      return false;
+    }
+  }
+  function portalApiCandidates() {
+    return _isLocalHost()
+      ? ["http://127.0.0.1:5000", "https://api.nextr.tr"]
+      : ["https://api.nextr.tr", "http://127.0.0.1:5000"];
+  }
+  cfg.PORTAL_API_CANDIDATES = portalApiCandidates();
+  cfg.PORTAL_API_BASE = cfg.PORTAL_API_CANDIDATES[0];
+  cfg.API_BASE = cfg.PORTAL_API_BASE;
+  cfg.getPortalApiCandidates = portalApiCandidates;
+  global.NexTRApiRouter = {
+    isLocal: _isLocalHost,
+    getCandidates: portalApiCandidates,
+    getBase: function () { return cfg.PORTAL_API_BASE || portalApiCandidates()[0]; }
+  };
+
   if (cfg.AUTO_DETECT) {
     global.setTimeout(function () { detectActiveTunnel(false); }, 80);
   }
