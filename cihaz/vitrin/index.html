@@ -17,66 +17,6 @@
   <script src="/static/js/nx_ses_gorsellestirici.js?v=20261247"></script>
   <script src="/static/js/nx_ust_bar.js?v=20261247" defer></script>
   <style>
-    .nx-vit-filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--nx-border);
-    }
-    .nx-vit-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-    .nx-vit-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      border-radius: 7px;
-      border: 1px solid var(--nx-border);
-      background: var(--nx-surface);
-      color: var(--nx-text-2);
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
-    }
-    .nx-vit-pill:hover {
-      border-color: var(--nx-accent);
-      color: var(--nx-text);
-    }
-    .nx-vit-pill.is-active {
-      background: var(--nx-accent-soft);
-      border-color: var(--nx-accent);
-      color: var(--nx-accent);
-      font-weight: 600;
-    }
-    .nx-vit-search-wrap {
-      flex: 1 1 190px;
-      max-width: 260px;
-      min-width: 140px;
-    }
-    .nx-vit-search-wrap input {
-      width: 100%;
-      height: 32px;
-      padding: 4px 10px;
-      border-radius: 7px;
-      border: 1px solid var(--nx-border);
-      background: var(--nx-surface);
-      color: var(--nx-text);
-      font-size: 12.5px;
-      outline: none;
-      box-sizing: border-box;
-    }
-    .nx-vit-search-wrap input:focus {
-      border-color: var(--nx-accent);
-    }
     .nx-vit-groups {
       display: flex;
       flex-direction: column;
@@ -290,14 +230,10 @@
       .nx-vit-card-title {
         font-size: 11.5px;
       }
-      .nx-vit-search-wrap {
-        max-width: 100%;
-      }
     }
     @media (max-width: 400px) {
       .nx-a5-wrap { padding: 6px 8px 16px; }
       .nx-a5-sec { padding: 9px 8px; }
-      .nx-vit-pill { font-size: 11px; padding: 4px 8px; }
       .nx-vit-grp-title { font-size: 13px; }
     }
   </style>
@@ -330,29 +266,6 @@
         <span class="nx-a5-badge" id="vitGorunenSayac">27 Cihaz</span>
       </div>
 
-      <div class="nx-vit-filter-bar" role="region" aria-label="Grup filtresi ve cihaz arama">
-        <div class="nx-vit-pills" id="vitGrupButonlar" role="group" aria-label="Cihaz Grupları">
-          <button type="button" class="nx-vit-pill is-active" data-grup="tumu" aria-pressed="true">Tümü (27)</button>
-          <button type="button" class="nx-vit-pill" data-grup="favorilerim" id="vitFavPill" aria-pressed="false">★ Favorilerim (0)</button>
-          
-          <button type="button" class="nx-vit-pill" data-grup="saf-ses" aria-pressed="false">Saf Ses &amp; Konuşma (6)</button>
-          
-          <button type="button" class="nx-vit-pill" data-grup="orta-kulak" aria-pressed="false">Orta Kulak &amp; İmitans (3)</button>
-          
-          <button type="button" class="nx-vit-pill" data-grup="elektrofizyoloji" aria-pressed="false">Elektrofizyoloji (4)</button>
-          
-          <button type="button" class="nx-vit-pill" data-grup="vestibuler" aria-pressed="false">Vestibüler &amp; Denge (4)</button>
-          
-          <button type="button" class="nx-vit-pill" data-grup="isitme-cihazi" aria-pressed="false">İşitme Cihazı &amp; CI (6)</button>
-          
-          <button type="button" class="nx-vit-pill" data-grup="merkezi-akustik" aria-pressed="false">Merkezi &amp; Akustik (4)</button>
-          
-        </div>
-        <div class="nx-vit-search-wrap">
-          <input type="search" id="vitSearchInp" placeholder="Cihaz veya grup ara..." aria-label="Cihaz veya grup ara">
-        </div>
-      </div>
-
       <div class="nx-vit-groups" id="vitGruplarHost">
         <section class="nx-vit-group" id="vitFavoriGrup" data-grup="favorilerim" aria-labelledby="grp-h-favorilerim" hidden>
           <div class="nx-vit-grp-head">
@@ -375,11 +288,13 @@
           </div>
           <div class="nx-vit-grid">
             
+            
             <a class="nx-vit-card"
-               href="/cihaz/ac40/index.html?ekran=aciklama"
+               href="/cihaz/ac40/index.html"
                data-slug="ac40"
                data-ad="ac40 saf ses odyometresi 1. saf ses ve konuşma testleri"
                data-grup="saf-ses">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -398,11 +313,13 @@
               </div>
             </a>
             
+            
             <a class="nx-vit-card"
                href="/cihaz/konusma/index.html?ekran=aciklama"
                data-slug="konusma"
                data-ad="konuşma odyometrisi 1. saf ses ve konuşma testleri"
                data-grup="saf-ses">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -421,11 +338,13 @@
               </div>
             </a>
             
+            
             <a class="nx-vit-card"
                href="/cihaz/sisi/index.html?ekran=aciklama"
                data-slug="sisi"
                data-ad="sisi kısa artış duyarlılık i̇ndeksi 1. saf ses ve konuşma testleri"
                data-grup="saf-ses">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -444,11 +363,13 @@
               </div>
             </a>
             
+            
             <a class="nx-vit-card"
                href="/cihaz/ten/index.html?ekran=aciklama"
                data-slug="ten"
                data-ad="ten (hl) koklear ölü bölge testi 1. saf ses ve konuşma testleri"
                data-grup="saf-ses">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -467,11 +388,13 @@
               </div>
             </a>
             
+            
             <a class="nx-vit-card"
                href="/cihaz/snr/index.html?ekran=aciklama"
                data-slug="snr"
                data-ad="snr-50 gürültüde konuşma 1. saf ses ve konuşma testleri"
                data-grup="saf-ses">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -490,11 +413,13 @@
               </div>
             </a>
             
+            
             <a class="nx-vit-card"
                href="/cihaz/ling6/index.html?ekran=aciklama"
                data-slug="ling6"
                data-ad="ling-6 konuşma sesleri testi 1. saf ses ve konuşma testleri"
                data-grup="saf-ses">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -526,11 +451,13 @@
           </div>
           <div class="nx-vit-grid">
             
+            
             <a class="nx-vit-card"
                href="/cihaz/timpanometri/index.html?ekran=aciklama"
                data-slug="timpanometri"
                data-ad="klinik timpanometri &amp; refleks 2. orta kulak, i̇mitans ve otoskopi"
                data-grup="orta-kulak">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -549,11 +476,13 @@
               </div>
             </a>
             
+            
             <a class="nx-vit-card"
                href="/cihaz/wbt/index.html?ekran=aciklama"
                data-slug="wbt"
                data-ad="geniş bant timpanometri (titan wbt) 2. orta kulak, i̇mitans ve otoskopi"
                data-grup="orta-kulak">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -572,11 +501,13 @@
               </div>
             </a>
             
+            
             <a class="nx-vit-card"
                href="/cihaz/otoskop/index.html?ekran=aciklama"
                data-slug="otoskop"
                data-ad="dijital video otoskopi 2. orta kulak, i̇mitans ve otoskopi"
                data-grup="orta-kulak">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -608,11 +539,13 @@
           </div>
           <div class="nx-vit-grid">
             
+            
             <a class="nx-vit-card"
                href="/cihaz/abr/index.html?ekran=aciklama"
                data-slug="abr"
                data-ad="abr / bera i̇şitsel beyinsapı 3. elektrofizyoloji ve yenidoğan tarama"
                data-grup="elektrofizyoloji">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -631,11 +564,13 @@
               </div>
             </a>
             
+            
             <a class="nx-vit-card"
                href="/cihaz/oae/index.html?ekran=aciklama"
                data-slug="oae"
                data-ad="oae otoakustik emisyon 3. elektrofizyoloji ve yenidoğan tarama"
                data-grup="elektrofizyoloji">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -654,11 +589,13 @@
               </div>
             </a>
             
+            
             <a class="nx-vit-card"
                href="/cihaz/assr/index.html?ekran=aciklama"
                data-slug="assr"
                data-ad="assr çoklu-frekans kararlı durum 3. elektrofizyoloji ve yenidoğan tarama"
                data-grup="elektrofizyoloji">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -677,11 +614,13 @@
               </div>
             </a>
             
+            
             <a class="nx-vit-card"
                href="/cihaz/yenidogan-tarama/index.html?ekran=aciklama"
                data-slug="yenidogan-tarama"
                data-ad="yenidoğan i̇şitme taraması (udi̇tp) 3. elektrofizyoloji ve yenidoğan tarama"
                data-grup="elektrofizyoloji">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -713,11 +652,13 @@
           </div>
           <div class="nx-vit-grid">
             
+            
             <a class="nx-vit-card"
                href="/cihaz/vhit/index.html?ekran=aciklama"
                data-slug="vhit"
                data-ad="vhit video head impulse test 4. vestibüler ve denge testleri"
                data-grup="vestibuler">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -736,11 +677,13 @@
               </div>
             </a>
             
+            
             <a class="nx-vit-card"
                href="/cihaz/vng/index.html?ekran=aciklama"
                data-slug="vng"
                data-ad="vng videonistagmografi 4. vestibüler ve denge testleri"
                data-grup="vestibuler">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -759,11 +702,13 @@
               </div>
             </a>
             
+            
             <a class="nx-vit-card"
                href="/cihaz/vemp/index.html?ekran=aciklama"
                data-slug="vemp"
                data-ad="cvemp / ovemp vestibüler miyojenik 4. vestibüler ve denge testleri"
                data-grup="vestibuler">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -782,11 +727,13 @@
               </div>
             </a>
             
+            
             <a class="nx-vit-card"
                href="/cihaz/vestibuler/index.html?ekran=aciklama"
                data-slug="vestibuler"
                data-ad="vestibüler denge &amp; kalorik lab 4. vestibüler ve denge testleri"
                data-grup="vestibuler">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -818,11 +765,13 @@
           </div>
           <div class="nx-vit-grid">
             
+            
             <a class="nx-vit-card"
                href="/cihaz/rem-fit/index.html?ekran=aciklama"
                data-slug="rem-fit"
                data-ad="rem-fit gerçek kulak ölçümü 5. i̇şitme cihazı, i̇mplant ve tinnitus"
                data-grup="isitme-cihazi">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -841,11 +790,13 @@
               </div>
             </a>
             
+            
             <a class="nx-vit-card"
                href="/cihaz/hit/index.html?ekran=aciklama"
                data-slug="hit"
                data-ad="hit akustik test kutusu (iec 60118) 5. i̇şitme cihazı, i̇mplant ve tinnitus"
                data-grup="isitme-cihazi">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -864,11 +815,13 @@
               </div>
             </a>
             
+            
             <a class="nx-vit-card"
                href="/cihaz/coupler-box/index.html?ekran=aciklama"
                data-slug="coupler-box"
                data-ad="2cc / 711 coupler kalibrasyon kutusu 5. i̇şitme cihazı, i̇mplant ve tinnitus"
                data-grup="isitme-cihazi">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -887,11 +840,13 @@
               </div>
             </a>
             
+            
             <a class="nx-vit-card"
                href="/cihaz/koklear-implant/index.html?ekran=aciklama"
                data-slug="koklear-implant"
                data-ad="koklear i̇mplant map &amp; nrt 5. i̇şitme cihazı, i̇mplant ve tinnitus"
                data-grup="isitme-cihazi">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -910,11 +865,13 @@
               </div>
             </a>
             
+            
             <a class="nx-vit-card"
                href="/cihaz/vokoder/index.html?ekran=aciklama"
                data-slug="vokoder"
                data-ad="koklear i̇mplant vokoder simülatörü 5. i̇şitme cihazı, i̇mplant ve tinnitus"
                data-grup="isitme-cihazi">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -933,11 +890,13 @@
               </div>
             </a>
             
+            
             <a class="nx-vit-card"
                href="/cihaz/tinnitus/index.html?ekran=aciklama"
                data-slug="tinnitus"
                data-ad="tinnitus eşleştirme &amp; notch terapi 5. i̇şitme cihazı, i̇mplant ve tinnitus"
                data-grup="isitme-cihazi">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -969,11 +928,13 @@
           </div>
           <div class="nx-vit-grid">
             
+            
             <a class="nx-vit-card"
                href="/cihaz/hood/index.html?ekran=aciklama"
                data-slug="hood"
                data-ad="hood maskeleme platosu 6. merkezi i̇şlemleme, maskeleme ve oda akustiği"
                data-grup="merkezi-akustik">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -992,11 +953,13 @@
               </div>
             </a>
             
+            
             <a class="nx-vit-card"
                href="/cihaz/rgdt/index.html?ekran=aciklama"
                data-slug="rgdt"
                data-ad="rgdt zamansal boşluk algı testi 6. merkezi i̇şlemleme, maskeleme ve oda akustiği"
                data-grup="merkezi-akustik">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -1015,11 +978,13 @@
               </div>
             </a>
             
+            
             <a class="nx-vit-card"
                href="/cihaz/capd/index.html?ekran=aciklama"
                data-slug="capd"
                data-ad="capd merkezi i̇şitsel i̇şlemleme 6. merkezi i̇şlemleme, maskeleme ve oda akustiği"
                data-grup="merkezi-akustik">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -1038,11 +1003,13 @@
               </div>
             </a>
             
+            
             <a class="nx-vit-card"
                href="/cihaz/rt60/index.html?ekran=aciklama"
                data-slug="rt60"
                data-ad="rt60 oda akustiği &amp; çınlama süresi 6. merkezi i̇şlemleme, maskeleme ve oda akustiği"
                data-grup="merkezi-akustik">
+            
               <div class="nx-vit-card-tools" data-no-swipe="1">
                 <span class="nx-vit-drag" data-no-swipe="1" title="Kartı tut-taşı ile sırala" aria-label="Kartı sırala"><svg viewBox="0 0 16 16"><circle cx="5" cy="3.5" r="1.2"/><circle cx="11" cy="3.5" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12.5" r="1.2"/><circle cx="11" cy="12.5" r="1.2"/></svg></span>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -1081,20 +1048,13 @@
       var GRP_KEY = "nx_vitrin_grup_sira_v1";
       var KART_KEY = "nx_vitrin_kart_sira_v1";
 
-      var aktifGrup = "tumu";
-      var araInp = document.getElementById("vitSearchInp");
-      var grupHost = document.getElementById("vitGrupButonlar");
       var sayacEl = document.getElementById("vitGorunenSayac");
       var bosEl = document.getElementById("vitBosSonuc");
       var gruplarHost = document.getElementById("vitGruplarHost");
       var favGrup = document.getElementById("vitFavoriGrup");
       var favGrid = document.getElementById("vitFavGrid");
-      var favPill = document.getElementById("vitFavPill");
       var favSayac = document.getElementById("vitFavSayac");
 
-      function trNorm(s) {
-        return String(s || "").toLocaleLowerCase("tr-TR").replace(/\u0307/g, "").trim();
-      }
       function okuJson(k, def) {
         try { var r = localStorage.getItem(k); if (r) return JSON.parse(r); } catch (_) {}
         return def;
@@ -1170,7 +1130,6 @@
           klon.hidden = false;
           favGrid.appendChild(klon);
         });
-        if (favPill) favPill.textContent = "★ Favorilerim (" + favlar.length + ")";
         if (favSayac) favSayac.textContent = favlar.length + " Cihaz";
         yildizlariGuncelle();
       }
@@ -1186,7 +1145,6 @@
       }
 
       function uygula() {
-        var q = trNorm(araInp && araInp.value);
         var benzersizGorunen = {};
         var gruplar = Array.prototype.slice.call(gruplarHost.querySelectorAll(".nx-vit-group"));
         gruplar.forEach(function (sec) {
@@ -1195,17 +1153,12 @@
             sec.hidden = true;
             return;
           }
-          var grupEslesiyor = (aktifGrup === "tumu" || aktifGrup === secGrup);
           var kartlar = Array.prototype.slice.call(sec.querySelectorAll(".nx-vit-card"));
           var secGorunen = 0;
           kartlar.forEach(function (kart) {
-            var metin = trNorm((kart.getAttribute("data-ad") || "") + " " + (kart.getAttribute("data-slug") || ""));
-            var goster = grupEslesiyor && (!q || metin.indexOf(q) !== -1);
-            kart.hidden = !goster;
-            if (goster) {
-              secGorunen++;
-              benzersizGorunen[kart.getAttribute("data-slug")] = true;
-            }
+            kart.hidden = false;
+            secGorunen++;
+            benzersizGorunen[kart.getAttribute("data-slug")] = true;
           });
           sec.hidden = (secGorunen === 0);
           var cntEl = sec.querySelector(".nx-vit-grp-count");
@@ -1221,8 +1174,16 @@
         if (btn3d) {
           ev.preventDefault();
           ev.stopPropagation();
+          var targetSlug = String(btn3d.getAttribute("data-vit-3d-slug") || "").toLowerCase();
+          if (targetSlug === "ac40") {
+            var ac40Card = btn3d.closest(".nx-vit-card");
+            if (ac40Card && ac40Card.getAttribute("href")) {
+              window.location.href = ac40Card.getAttribute("href");
+            }
+            return;
+          }
           if (window.SudDeviceSim3D && typeof window.SudDeviceSim3D.openModal === "function") {
-            window.SudDeviceSim3D.openModal(btn3d.getAttribute("data-vit-3d-slug"));
+            window.SudDeviceSim3D.openModal(targetSlug);
           }
           return;
         }
@@ -1300,24 +1261,6 @@
       }
       window.addEventListener("pointerup", bitirSurukle);
       window.addEventListener("pointercancel", bitirSurukle);
-
-      if (grupHost) {
-        grupHost.addEventListener("click", function (ev) {
-          var btn = ev.target && ev.target.closest ? ev.target.closest(".nx-vit-pill") : null;
-          if (!btn) return;
-          aktifGrup = btn.getAttribute("data-grup") || "tumu";
-          Array.prototype.forEach.call(grupHost.querySelectorAll(".nx-vit-pill"), function (b) {
-            var secili = (b === btn);
-            b.classList.toggle("is-active", secili);
-            b.setAttribute("aria-pressed", secili ? "true" : "false");
-          });
-          uygula();
-        });
-      }
-
-      if (araInp) {
-        araInp.addEventListener("input", uygula);
-      }
 
       siraYukle();
       favoriGrubunuCiz();
