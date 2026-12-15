@@ -4,29 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#e9ecef">
-  <title>Interacoustics AC40 · Tam Ekran 2.5D/3D Ön Panel Prototipi</title>
+  <meta name="theme-color" content="#d4dce6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Interacoustics AC40 · Klinik Odyometre</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
+  <link rel="manifest" href="/manifest.json">
   <style>
     :root {
-      --bg-stage: #d8dee6;
-      --bg-bar: rgba(248, 250, 252, 0.94);
-      --border-1px: rgba(15, 23, 42, 0.14);
+      --bg-stage: #d4dce6;
       --ink-1: #0f172a;
       --ink-2: #475569;
       --accent: #0f766e;
-      --accent-soft: rgba(15, 118, 110, 0.12);
-      --amber: #b45309;
-      --crimson: #b91c1c;
-      --lcd-bg: #111920;
-      --lcd-grid: rgba(148, 163, 184, 0.22);
       --lcd-ink: #e2e8f0;
       --gx: 0;
       --gy: 0;
       --sh-x: 0px;
-      --sh-y: 5px;
+      --sh-y: 7px;
       --spec-x: 50%;
-      --spec-y: 28%;
+      --spec-y: 26%;
     }
 
     *, *::before, *::after {
@@ -37,7 +34,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      width: 100%;
+      width: 100vw;
       height: 100dvh;
       overflow: hidden;
       background: var(--bg-stage);
@@ -46,127 +43,74 @@
       user-select: none;
     }
 
-    .ac40-app {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      height: 100dvh;
-      overflow: hidden;
-    }
-
-    /* Üst Minimalist Kontrol Şeridi */
-    .ac40-topbar {
-      flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 10px;
-      background: var(--bg-bar);
-      border-bottom: 1px solid var(--border-1px);
-      z-index: 40;
-      min-height: 44px;
-    }
-
-    .ac40-top-left,
-    .ac40-top-right {
+    /* Sağ Üstte Yalnızca 3 Minimal Yarı Saydam HUD İkonu */
+    .ac40-hud-dock {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      right: max(10px, env(safe-area-inset-right));
+      z-index: 60;
       display: flex;
       align-items: center;
       gap: 6px;
-      min-width: 0;
-      flex-wrap: wrap;
+      pointer-events: auto;
     }
 
-    .ac40-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      min-height: 32px;
-      padding: 4px 9px;
-      border-radius: 6px;
-      border: 1px solid var(--border-1px);
-      background: #ffffff;
-      color: var(--ink-1);
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .ac40-back:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .ac40-brand {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .ac40-brand-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink-1);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .ac40-brand-sub {
-      font-size: 10.5px;
-      color: var(--ink-2);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .ac40-tool-btn {
+    .ac40-hud-btn {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(15, 23, 42, 0.46);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #f8fafc;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      min-height: 32px;
-      padding: 4px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border-1px);
-      background: #ffffff;
-      color: var(--ink-2);
-      font-size: 11.5px;
-      font-weight: 600;
       cursor: pointer;
-      white-space: nowrap;
-      transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+      touch-action: manipulation;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
     }
 
-    .ac40-tool-btn:hover {
-      border-color: var(--accent);
-      color: var(--ink-1);
+    .ac40-hud-btn:hover {
+      background: rgba(15, 23, 42, 0.72);
+      border-color: rgba(255, 255, 255, 0.45);
     }
 
-    .ac40-tool-btn.is-active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
+    .ac40-hud-btn:active {
+      transform: scale(0.94);
     }
 
-    .ac40-tool-btn.is-reset {
-      background: #0f172a;
-      border-color: #0f172a;
-      color: #ffffff;
+    .ac40-hud-btn.is-active {
+      background: rgba(15, 118, 110, 0.78);
+      border-color: rgba(167, 243, 208, 0.6);
     }
 
-    /* Tam Ekran 2.5D/3D Sahne */
+    .ac40-hud-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+
+    /* Tam Ekran 100vw x 100dvh Sahne (Sıfır Üst/Alt Boşluk) */
     .ac40-viewport {
       position: relative;
-      flex: 1 1 auto;
-      min-height: 0;
-      width: 100%;
+      width: 100vw;
+      height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 42%, #e8edf3 0%, #cfd7e2 100%);
+      background: radial-gradient(circle at 50% 42%, #e8edf3 0%, #c8d2df 100%);
       touch-action: none;
     }
 
@@ -178,9 +122,12 @@
       align-items: center;
       justify-content: center;
       transform-origin: center center;
-      will-change: transform;
-      padding: 8px;
+      padding: 0;
       pointer-events: none;
+    }
+
+    .ac40-camera.is-moving {
+      will-change: transform;
     }
 
     .ac40-camera.is-animated {
@@ -194,20 +141,19 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      perspective: 1200px;
+      perspective: 1150px;
       transform-style: preserve-3d;
       pointer-events: none;
     }
 
-    /* 1248x832 = tam 3:2 kasa oranı kilidi */
+    /* 1248x832 = tam 3:2 ortografik kasa oranı (ekranı maksimum doldurur) */
     .ac40-board {
       position: relative;
-      width: min(100%, calc((100dvh - 122px) * 1.5));
+      width: min(100vw, calc(100dvh * 1.5));
       aspect-ratio: 3 / 2;
-      max-height: 100%;
+      max-height: 100dvh;
       transform-style: preserve-3d;
       transform: rotateX(calc(var(--gy) * 1deg)) rotateY(calc(var(--gx) * 1deg));
-      transition: transform 90ms ease-out;
       container-type: inline-size;
       border-radius: 12px;
       pointer-events: auto;
@@ -222,106 +168,26 @@
       z-index: 1;
       pointer-events: none;
       border-radius: 12px;
-      filter: drop-shadow(calc(var(--sh-x) * 1.4) calc(var(--sh-y) * 2.2) 18px rgba(15, 23, 42, 0.24));
+      filter: drop-shadow(calc(var(--sh-x) * 1.6) calc(var(--sh-y) * 2.2) 22px rgba(15, 23, 42, 0.28));
     }
 
+    /* Belirgin Işık Kırılması (Specular Glare) Katmanı */
     .ac40-specular {
       position: absolute;
-      inset: 3%;
+      inset: 2%;
       z-index: 2;
       pointer-events: none;
-      border-radius: 10px;
+      border-radius: 12px;
       background: radial-gradient(
         circle at var(--spec-x) var(--spec-y),
-        rgba(255, 255, 255, 0.22) 0%,
-        rgba(255, 255, 255, 0.05) 36%,
-        transparent 70%
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.11) 30%,
+        transparent 68%
       );
       mix-blend-mode: soft-light;
     }
 
-    /* Bölge Akıllı Zoom Rehber Katmanları */
-    .ac40-zone-guide {
-      position: absolute;
-      z-index: 4;
-      border-radius: 10px;
-      border: 1px dashed rgba(15, 118, 110, 0.28);
-      background: transparent;
-      pointer-events: auto;
-      cursor: zoom-in;
-      transition: border-color 0.16s ease, background-color 0.16s ease;
-    }
-
-    .ac40-zone-guide:hover {
-      border-color: rgba(15, 118, 110, 0.72);
-      background: rgba(15, 118, 110, 0.04);
-    }
-
-    .ac40-zone-guide.is-focused {
-      border-color: rgba(15, 118, 110, 0.85);
-      border-style: solid;
-      pointer-events: none;
-    }
-
-    .ac40-zone-tag {
-      position: absolute;
-      top: -0.9cqi;
-      left: 1.0cqi;
-      padding: 0.18cqi 0.6cqi;
-      border-radius: 4px;
-      background: rgba(15, 23, 42, 0.82);
-      color: #f8fafc;
-      font-size: 0.92cqi;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      pointer-events: auto;
-      cursor: pointer;
-    }
-
-    /* Sabit Yüzen Tüm Panel (1x) Köşe Düğmesi */
-    .ac40-corner-reset {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      z-index: 35;
-      min-width: 44px;
-      min-height: 44px;
-      padding: 8px 13px;
-      border-radius: 9px;
-      border: 1px solid rgba(15, 23, 42, 0.26);
-      background: rgba(15, 23, 42, 0.9);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.24);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      touch-action: manipulation;
-    }
-
-    .ac40-corner-reset:hover {
-      background: #0f766e;
-      border-color: #0f766e;
-    }
-
-    .ac40-corner-zoom-badge {
-      position: absolute;
-      left: 12px;
-      bottom: 12px;
-      z-index: 35;
-      padding: 6px 10px;
-      border-radius: 7px;
-      border: 1px solid var(--border-1px);
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--ink-1);
-      font-size: 11px;
-      font-weight: 600;
-      pointer-events: none;
-    }
-
-    /* ========= BÖLGE 1: ANA DİJİTAL LCD EKRAN (Milimetrik kasa yuvası: left 32.77%, top 20.55%, w 34.38%, h 19.23%) ========= */
+    /* ========= BÖLGE 1: ANA KLİNİK LCD EKRAN (Milimetrik kasa yuvası) ========= */
     .ac40-lcd-screen {
       position: absolute;
       left: 32.77%;
@@ -332,13 +198,13 @@
       background: linear-gradient(180deg, #0d151c 0%, #131f2a 100%);
       border-radius: 4px;
       border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 0.65cqi 0.85cqi;
+      padding: 0.6cqi 0.8cqi;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       color: var(--lcd-ink);
       overflow: hidden;
-      transform: translateZ(2px);
+      transform: translateZ(4px);
       box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
     }
 
@@ -346,30 +212,29 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.4cqi;
-      font-size: 0.9cqi;
+      gap: 0.35cqi;
+      font-size: 0.86cqi;
       font-weight: 700;
       border-bottom: 1px solid rgba(148, 163, 184, 0.22);
-      padding-bottom: 0.28cqi;
+      padding-bottom: 0.25cqi;
       flex: 0 0 auto;
     }
 
     .ac40-lcd-lamp {
       display: inline-flex;
       align-items: center;
-      gap: 0.35cqi;
-      padding: 0.12cqi 0.5cqi;
+      gap: 0.32cqi;
+      padding: 0.1cqi 0.45cqi;
       border-radius: 999px;
       background: rgba(148, 163, 184, 0.14);
       color: #94a3b8;
-      font-size: 0.82cqi;
+      font-size: 0.78cqi;
       font-weight: 700;
-      transition: background-color 0.08s ease, color 0.08s ease;
     }
 
     .ac40-lcd-lamp-dot {
-      width: 0.62cqi;
-      height: 0.62cqi;
+      width: 0.58cqi;
+      height: 0.58cqi;
       border-radius: 999px;
       background: #475569;
     }
@@ -389,26 +254,25 @@
       position: relative;
       flex: 1 1 auto;
       min-height: 0;
-      display: grid;
-      grid-template-columns: 1fr;
-      margin-top: 0.25cqi;
+      margin-top: 0.2cqi;
     }
 
     .ac40-audiogram-svg {
       width: 100%;
       height: 100%;
       display: block;
+      shape-rendering: geometricPrecision;
     }
 
     .ac40-lcd-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.4cqi;
-      font-size: 0.82cqi;
+      gap: 0.35cqi;
+      font-size: 0.78cqi;
       color: #94a3b8;
       border-top: 1px solid rgba(148, 163, 184, 0.2);
-      padding-top: 0.22cqi;
+      padding-top: 0.2cqi;
       flex: 0 0 auto;
     }
 
@@ -422,7 +286,7 @@
       display: inline;
     }
 
-    /* Üst Sol & Sağ Kanal Mini Ekranları (left 11.78% & 76.36%, top 23.44%, w 11.70%, h 13.34%) */
+    /* Üst Sol & Sağ Mini Ekranlar */
     .ac40-mini-lcd {
       position: absolute;
       top: 23.44%;
@@ -432,13 +296,13 @@
       background: #141c24;
       border: 1px solid rgba(15, 23, 42, 0.35);
       border-radius: 5px;
-      padding: 0.55cqi 0.65cqi;
+      padding: 0.52cqi 0.62cqi;
       color: #e2e8f0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.55), var(--sh-x) var(--sh-y) 6px rgba(15, 23, 42, 0.14);
-      transform: translateZ(3px);
+      transform: translateZ(5px);
+      box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.55), var(--sh-x) var(--sh-y) 8px rgba(15, 23, 42, 0.16);
     }
 
     .ac40-mini-lcd.is-left { left: 11.78%; }
@@ -448,7 +312,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.82cqi;
+      font-size: 0.76cqi;
       font-weight: 700;
       color: #94a3b8;
     }
@@ -464,7 +328,7 @@
     }
 
     .ac40-mini-db small {
-      font-size: 0.9cqi;
+      font-size: 0.85cqi;
       font-weight: 600;
       color: #94a3b8;
       margin-left: 0.15cqi;
@@ -474,45 +338,46 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.78cqi;
+      font-size: 0.74cqi;
       font-weight: 600;
       color: #cbd5e1;
       border-top: 1px solid rgba(148, 163, 184, 0.22);
-      padding-top: 0.2cqi;
+      padding-top: 0.18cqi;
     }
 
     .ac40-ear-badge {
-      padding: 0.08cqi 0.38cqi;
+      padding: 0.08cqi 0.36cqi;
       border-radius: 3px;
       font-weight: 800;
-      font-size: 0.82cqi;
+      font-size: 0.76cqi;
     }
     .ac40-ear-badge.is-r { background: rgba(220, 38, 38, 0.24); color: #fca5a5; }
     .ac40-ear-badge.is-l { background: rgba(37, 99, 235, 0.26); color: #93c5fd; }
 
-    /* ========= FİZİKSEL MEMBRAN TUŞ KATMANLARI ========= */
+    /* ========= FİZİKSEL MEMBRAN TUŞLAR (translateZ(18px) Belirgin 3D Kabartma) ========= */
     .ac40-key {
       position: absolute;
-      z-index: 12;
+      z-index: 16;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.12cqi;
-      padding: 0.2cqi 0.25cqi;
+      gap: 0.1cqi;
+      padding: 0.18cqi 0.22cqi;
       border-radius: 5px;
-      border: 1px solid rgba(15, 23, 42, 0.24);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(235, 238, 242, 0.92) 100%);
+      border: 1px solid rgba(15, 23, 42, 0.26);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(232, 237, 243, 0.96) 100%);
       color: #0f172a;
       cursor: pointer;
       touch-action: none;
       user-select: none;
-      transform: translateZ(5px);
-      box-shadow: calc(var(--sh-x) * 0.45) calc(var(--sh-y) * 0.45) 4px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transform: translateZ(18px);
+      box-shadow:
+        calc(var(--sh-x) * 0.75) calc(var(--sh-y) * 0.75) 7px rgba(15, 23, 42, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
       transition: transform 0.07s ease, background-color 0.1s ease, border-color 0.1s ease;
     }
 
-    /* Mobilde dokunma konforu için görünmez minimal hedef genişletme */
     .ac40-key::after {
       content: "";
       position: absolute;
@@ -525,12 +390,12 @@
 
     .ac40-key:active,
     .ac40-key.is-pressed {
-      transform: translateZ(2px) scale(0.96);
-      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.22);
+      transform: translateZ(12px) scale(0.965);
+      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.25);
     }
 
     .ac40-key.is-on {
-      background: linear-gradient(180deg, #e6f4f1 0%, #d1ece6 100%);
+      background: linear-gradient(180deg, #e6f4f1 0%, #ccebe4 100%);
       border-color: var(--accent);
       color: #064e3b;
     }
@@ -542,52 +407,52 @@
     }
 
     .ac40-key-led {
-      width: 0.55cqi;
-      height: 0.55cqi;
+      width: 0.54cqi;
+      height: 0.54cqi;
       border-radius: 999px;
       background: #94a3b8;
-      border: 1px solid rgba(15, 23, 42, 0.2);
+      border: 1px solid rgba(15, 23, 42, 0.22);
       flex: 0 0 auto;
     }
 
     .ac40-key.is-on .ac40-key-led {
       background: #10b981;
-      box-shadow: 0 0 5px rgba(16, 185, 129, 0.75);
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.8);
     }
 
     .ac40-key.is-amber-on .ac40-key-led {
       background: #f59e0b;
-      box-shadow: 0 0 6px rgba(245, 158, 11, 0.85);
+      box-shadow: 0 0 7px rgba(245, 158, 11, 0.9);
     }
 
     .ac40-key-lbl {
       font-size: 0.82cqi;
       font-weight: 800;
-      line-height: 1.05;
+      line-height: 1.04;
       text-align: center;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.02em;
     }
 
     .ac40-key-sub {
-      font-size: 0.66cqi;
-      font-weight: 600;
+      font-size: 0.62cqi;
+      font-weight: 700;
       color: #475569;
       line-height: 1;
       text-align: center;
     }
 
-    /* Ekran Altı Soft Fonksiyon Tuşları & Şerit Seçiciler */
+    /* Ekran Altı Fonksiyon Tuşları (Uluslararası İngilizce Etiket) */
     .ac40-softkeys {
       position: absolute;
       left: 31.2%;
       top: 41.2%;
       width: 37.6%;
       height: 4.3%;
-      z-index: 12;
+      z-index: 16;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 0.55cqi;
-      transform: translateZ(4px);
+      transform: translateZ(18px);
     }
 
     .ac40-softkey {
@@ -595,14 +460,15 @@
       align-items: center;
       justify-content: center;
       border-radius: 4px;
-      border: 1px solid rgba(15, 23, 42, 0.24);
-      background: #f1f5f9;
+      border: 1px solid rgba(15, 23, 42, 0.26);
+      background: linear-gradient(180deg, #f8fafc 0%, #e6ebf1 100%);
       color: #0f172a;
-      font-size: 0.8cqi;
-      font-weight: 700;
+      font-size: 0.78cqi;
+      font-weight: 800;
+      letter-spacing: 0.02em;
       cursor: pointer;
       touch-action: none;
-      box-shadow: 0 2px 3px rgba(15, 23, 42, 0.14);
+      box-shadow: calc(var(--sh-x) * 0.55) calc(var(--sh-y) * 0.55) 5px rgba(15, 23, 42, 0.2);
     }
 
     .ac40-softkey.is-on {
@@ -615,16 +481,16 @@
       transform: scale(0.96);
     }
 
-    /* Kanal 1 & Kanal 2 Doğrudan Seçim Şeritleri (Mini LCD altında kasa yüzeyine gömülü) */
+    /* Kanal 1 & Kanal 2 Doğrudan Seçim Şeritleri */
     .ac40-strip {
       position: absolute;
       top: 38.4%;
       height: 8.6%;
-      z-index: 11;
+      z-index: 15;
       display: flex;
       flex-direction: column;
       gap: 0.35cqi;
-      transform: translateZ(4px);
+      transform: translateZ(18px);
     }
     .ac40-strip.is-left { left: 9.8%; width: 17.5%; }
     .ac40-strip.is-right { left: 72.7%; width: 17.5%; }
@@ -645,16 +511,17 @@
       align-items: center;
       justify-content: center;
       border-radius: 4px;
-      border: 1px solid rgba(15, 23, 42, 0.22);
-      background: rgba(248, 250, 252, 0.9);
+      border: 1px solid rgba(15, 23, 42, 0.24);
+      background: rgba(248, 250, 252, 0.94);
       color: #1e293b;
-      font-size: 0.72cqi;
-      font-weight: 700;
+      font-size: 0.70cqi;
+      font-weight: 800;
+      letter-spacing: 0.015em;
       cursor: pointer;
       touch-action: none;
-      padding: 0 0.2cqi;
+      padding: 0 0.16cqi;
       white-space: nowrap;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+      box-shadow: calc(var(--sh-x) * 0.45) calc(var(--sh-y) * 0.45) 4px rgba(15, 23, 42, 0.18);
     }
 
     .ac40-chip-btn.is-on {
@@ -663,14 +530,13 @@
       color: #ffffff;
     }
 
-    /* ========= TIRTIKLI DÖNER POTANSİYOMETRE ENKODERLERİ ========= */
+    /* ========= KESKİN VEKTÖREL (SVG) DÖNER POTANSİYOMETRE ENKODERLERİ (translateZ(18px)) ========= */
     .ac40-dial-slot {
       position: absolute;
-      top: 57.6%;
       width: 15.8%;
       aspect-ratio: 1 / 1;
-      z-index: 15;
-      transform: translate(-50%, -50%) translateZ(9px);
+      z-index: 20;
+      transform: translate(-50%, -50%) translateZ(18px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -678,24 +544,17 @@
       user-select: none;
     }
 
-    /* Kasa yuvası merkezleri: Sol 26.36%, Sağ 74.44%, Y 69.62% */
     .ac40-dial-slot.is-left { left: 26.36%; top: 69.59%; }
     .ac40-dial-slot.is-right { left: 74.44%; top: 69.65%; }
 
     .ac40-dial-wheel {
       position: relative;
-      width: 86%;
-      height: 86%;
+      width: 88%;
+      height: 88%;
       border-radius: 50%;
       cursor: grab;
       touch-action: none;
-      background:
-        radial-gradient(circle at 38% 32%, #ffffff 0%, #e4e7eb 48%, #c9cfd8 100%);
-      border: 1.5px solid rgba(15, 23, 42, 0.34);
-      box-shadow:
-        calc(var(--sh-x) * 1.1) calc(var(--sh-y) * 1.2) 10px rgba(15, 23, 42, 0.34),
-        inset 0 2px 3px rgba(255, 255, 255, 0.9),
-        inset 0 -3px 6px rgba(15, 23, 42, 0.18);
+      filter: drop-shadow(calc(var(--sh-x) * 1.45) calc(var(--sh-y) * 1.55) 11px rgba(15, 23, 42, 0.42));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -705,80 +564,50 @@
       cursor: grabbing;
     }
 
-    /* Çevresel tırtık dişleri */
-    .ac40-dial-knurl {
-      position: absolute;
-      inset: 3%;
-      border-radius: 50%;
-      background: repeating-conic-gradient(
-        from 0deg,
-        rgba(15, 23, 42, 0.18) 0deg 4deg,
-        transparent 4deg 10deg
-      );
-      mask: radial-gradient(circle, transparent 58%, #000 59%);
-      -webkit-mask: radial-gradient(circle, transparent 58%, #000 59%);
+    .ac40-dial-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      shape-rendering: geometricPrecision;
       pointer-events: none;
     }
 
-    .ac40-dial-cap {
-      position: relative;
-      width: 66%;
-      height: 66%;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #f8fafc 0%, #dde2e8 72%, #cbd2db 100%);
-      border: 1px solid rgba(15, 23, 42, 0.2);
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.85), 0 2px 4px rgba(15, 23, 42, 0.18);
+    .ac40-dial-readout-abs {
+      position: absolute;
+      inset: 0;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      pointer-events: none;
-    }
-
-    .ac40-dial-finger-dimple {
-      position: absolute;
-      top: 12%;
-      left: 50%;
-      width: 18%;
-      height: 18%;
-      transform: translateX(-50%);
-      border-radius: 50%;
-      background: radial-gradient(circle at 60% 60%, #e2e8f0 0%, #94a3b8 100%);
-      border: 1px solid rgba(15, 23, 42, 0.25);
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.35);
-    }
-
-    .ac40-dial-readout {
-      margin-top: 22%;
-      font-size: 1.05cqi;
+      padding-top: 16%;
+      font-size: 1.08cqi;
       font-weight: 800;
       color: #0f172a;
       font-variant-numeric: tabular-nums;
       pointer-events: none;
     }
 
-    /* Tekerlek altında dokunma dostu ince +/- adım yardımcısı */
     .ac40-dial-nudge {
       position: absolute;
       bottom: -14%;
       display: flex;
       gap: 0.45cqi;
-      z-index: 16;
+      z-index: 22;
     }
 
     .ac40-nudge-btn {
+      position: relative;
       min-width: 2.3cqi;
       min-height: 1.9cqi;
-      padding: 0.15cqi 0.5cqi;
+      padding: 0.14cqi 0.5cqi;
       border-radius: 4px;
-      border: 1px solid rgba(15, 23, 42, 0.26);
-      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(15, 23, 42, 0.28);
+      background: rgba(255, 255, 255, 0.94);
       color: #0f172a;
-      font-size: 0.85cqi;
+      font-size: 0.86cqi;
       font-weight: 800;
       cursor: pointer;
       touch-action: none;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
+      box-shadow: calc(var(--sh-x) * 0.4) calc(var(--sh-y) * 0.4) 4px rgba(15, 23, 42, 0.2);
     }
 
     .ac40-nudge-btn::after {
@@ -787,345 +616,378 @@
       inset: -4px;
     }
 
-    /* Alt Kurumsal Yasal Bilgilendirme Bandı */
-    .ac40-legal-bar {
-      flex: 0 0 auto;
-      background: var(--bg-bar);
-      border-top: 1px solid var(--border-1px);
-      padding: 6px 12px;
-      font-size: 10.5px;
-      line-height: 1.35;
-      color: var(--ink-2);
-      text-align: center;
-      z-index: 40;
+    /* ========= UZUN BASMA (LONG-PRESS) TÜRKÇE KLİNİK BİLGİ BALONCUĞU ========= */
+    .ac40-tooltip {
+      position: fixed;
+      z-index: 90;
+      max-width: min(290px, calc(100vw - 24px));
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(8px);
+      color: #f8fafc;
+      font-size: 12px;
+      line-height: 1.42;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.36);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px) scale(0.98);
+      transition: opacity 0.14s ease, transform 0.14s ease;
     }
 
-    .ac40-legal-bar strong {
-      color: var(--ink-1);
+    .ac40-tooltip.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
-    @media (max-width: 768px) {
-      .ac40-topbar {
-        padding: 4px 8px;
-        gap: 4px;
-      }
-      .ac40-brand-sub {
-        display: none;
-      }
-      .ac40-tool-btn {
-        font-size: 10.5px;
-        padding: 3px 6px;
-        min-height: 30px;
-      }
-      .ac40-board {
-        width: min(100%, calc((100dvh - 150px) * 1.5));
-      }
-      .ac40-legal-bar {
-        font-size: 9.5px;
-        padding: 5px 8px;
-      }
-      .ac40-corner-reset {
-        bottom: 8px;
-        right: 8px;
-        padding: 6px 10px;
-        min-height: 44px;
-      }
-      .ac40-corner-zoom-badge {
-        bottom: 8px;
-        left: 8px;
-      }
+    .ac40-tooltip-title {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #5eead4;
+      margin-bottom: 2px;
+      letter-spacing: 0.02em;
     }
 
-    @media (max-width: 420px) {
-      .ac40-top-right {
-        gap: 3px;
-      }
-      .ac40-legal-bar {
-        font-size: 8.8px;
-        line-height: 1.28;
+    @media (max-width: 640px) {
+      .ac40-hud-btn {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        min-height: 38px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="ac40-app">
-    <header class="ac40-topbar">
-      <div class="ac40-top-left">
-        <a class="ac40-back" href="/vitrin/index.html">← Vitrin</a>
-        <div class="ac40-brand">
-          <span class="ac40-brand-title">Interacoustics AC40 · Klinik Odyometre</span>
-          <span class="ac40-brand-sub">2.5D/3D Fiziksel Ön Panel Prototipi</span>
-        </div>
-      </div>
-      <div class="ac40-top-right">
-        <button type="button" class="ac40-tool-btn" data-focus-zone="screen" title="Üst Ekran Bölgesine Yakınlaş">Ekran</button>
-        <button type="button" class="ac40-tool-btn" data-focus-zone="ch1" title="Kanal 1 Sol Panele Yakınlaş">Sol K1</button>
-        <button type="button" class="ac40-tool-btn" data-focus-zone="center" title="Orta Kontrol Merkezine Yakınlaş">Orta</button>
-        <button type="button" class="ac40-tool-btn" data-focus-zone="ch2" title="Kanal 2 Maskeleme Paneline Yakınlaş">Sağ K2</button>
-        <button type="button" class="ac40-tool-btn is-reset" id="btnResetTop" title="Tüm Paneli Göster (1x)">Tüm Panel (1x)</button>
-        <button type="button" class="ac40-tool-btn is-active" id="btnAudioToggle" aria-pressed="true" title="Web Audio Mekanik Tik & Uyaran Sesi">Ses: Açık</button>
-        <button type="button" class="ac40-tool-btn" id="btnGyroToggle" title="Jiroskop Derinlik Sensörü (±10°)">Jiro: Beklemede</button>
-      </div>
-    </header>
-
-    <main class="ac40-viewport" id="ac40Viewport">
-      <div class="ac40-camera is-animated" id="ac40Camera">
-        <div class="ac40-tilt" id="ac40Tilt">
-          <div class="ac40-board" id="ac40Board">
-            <img class="ac40-chassis-img" id="ac40ChassisImg" src="/static/img/devices/ac40_panel_base.png?v=20261250" alt="Interacoustics AC40 Boş Klinik Odyometre Kasası">
-            <div class="ac40-specular" aria-hidden="true"></div>
-
-            <!-- 4 Akıllı Odak Bölgesi Rehber Çerçeveleri -->
-            <div class="ac40-zone-guide" data-zone-frame="screen" style="left:31%; top:18.5%; width:38%; height:27.5%;">
-              <span class="ac40-zone-tag" data-focus-zone="screen">1 · Ekran</span>
-            </div>
-            <div class="ac40-zone-guide" data-zone-frame="ch1" style="left:8.8%; top:21%; width:26%; height:64%;">
-              <span class="ac40-zone-tag" data-focus-zone="ch1">2 · Kanal 1</span>
-            </div>
-            <div class="ac40-zone-guide" data-zone-frame="center" style="left:35%; top:47%; width:30%; height:37%;">
-              <span class="ac40-zone-tag" data-focus-zone="center">3 · Kontrol</span>
-            </div>
-            <div class="ac40-zone-guide" data-zone-frame="ch2" style="left:65.8%; top:21%; width:25.4%; height:64%;">
-              <span class="ac40-zone-tag" data-focus-zone="ch2" style="left:auto; right:1.0cqi;">4 · Kanal 2</span>
-            </div>
-
-            <!-- ÜST SOL MİNİ KANAL 1 EKRANI -->
-            <div class="ac40-mini-lcd is-left" aria-live="polite">
-              <div class="ac40-mini-top">
-                <span>KANAL 1</span>
-                <span class="ac40-ear-badge is-r" id="miniEarBadge">SAĞ (R)</span>
-              </div>
-              <div class="ac40-mini-db" id="miniCh1Db">40<small>dB HL</small></div>
-              <div class="ac40-mini-bot">
-                <span id="miniCh1Trans">TDH39</span>
-                <span id="miniCh1Stim">PURE</span>
-                <span id="miniCh1Step">5 dB</span>
-              </div>
-            </div>
-
-            <!-- ÜST ORTA ANA KLİNİK LCD & ODYOGRAM EKRANI -->
-            <div class="ac40-lcd-screen" aria-label="AC40 Canlı Dijital Odyogram Ekranı">
-              <div class="ac40-lcd-head">
-                <span id="lcdFreqHead">1000 Hz · Saf Ses</span>
-                <span id="lcdChHead">K1: 40 dB (R) | K2: OFF</span>
-                <span class="ac40-lcd-lamp" id="lcdToneLamp">
-                  <span class="ac40-lcd-lamp-dot"></span>
-                  <span id="lcdToneLampTxt">HAZIR</span>
-                </span>
-              </div>
-              <div class="ac40-lcd-body">
-                <svg class="ac40-audiogram-svg" id="audiogramSvg" viewBox="0 0 440 164" preserveAspectRatio="none" aria-label="ISO/ANSI Odyogram"></svg>
-              </div>
-              <div class="ac40-lcd-foot">
-                <span id="lcdStoreCount">Kayıtlı Eşik: 0</span>
-                <span class="ac40-lcd-mask-warn" id="lcdMaskWarn">! MASKE GEREKLİ</span>
-                <span id="lcdModeState">CONTINUOUS · 5 dB</span>
-              </div>
-            </div>
-
-            <!-- ÜST SAĞ MİNİ KANAL 2 MASKE EKRANI -->
-            <div class="ac40-mini-lcd is-right" aria-live="polite">
-              <div class="ac40-mini-top">
-                <span>KANAL 2</span>
-                <span id="miniMaskBadge">MASK OFF</span>
-              </div>
-              <div class="ac40-mini-db" id="miniCh2Db">OFF<small></small></div>
-              <div class="ac40-mini-bot">
-                <span id="miniCh2Trans">INS</span>
-                <span id="miniCh2Sync">SERBEST</span>
-                <span id="miniCh2Step">5 dB</span>
-              </div>
-            </div>
-
-            <!-- EKRAN ALTI YUMUŞAK FONKSİYON TUŞLARI -->
-            <div class="ac40-softkeys">
-              <button type="button" class="ac40-softkey is-on" id="skPure" data-action="mode-tone">Saf Ses</button>
-              <button type="button" class="ac40-softkey" id="skSpeech" data-action="mode-speech">Konuşma</button>
-              <button type="button" class="ac40-softkey" id="skEar" data-action="toggle-ear">Sağ / Sol</button>
-              <button type="button" class="ac40-softkey" id="skUndo" data-action="undo-point">Son Sil</button>
-              <button type="button" class="ac40-softkey" id="skClear" data-action="clear-points">Temizle</button>
-            </div>
-
-            <!-- KANAL 1 DOĞRUDAN DÖNÜŞTÜRÜCÜ & UYARAN ŞERİDİ -->
-            <div class="ac40-strip is-left">
-              <div class="ac40-strip-row">
-                <button type="button" class="ac40-chip-btn is-on" data-ch1-trans="air">TDH39</button>
-                <button type="button" class="ac40-chip-btn" data-ch1-trans="insert">ER-3A</button>
-                <button type="button" class="ac40-chip-btn" data-ch1-trans="bone">B71</button>
-                <button type="button" class="ac40-chip-btn" data-ch1-trans="sf">SF</button>
-              </div>
-              <div class="ac40-strip-row is-5">
-                <button type="button" class="ac40-chip-btn is-on" data-ch1-stim="pure">Pure</button>
-                <button type="button" class="ac40-chip-btn" data-ch1-stim="warble">Warb</button>
-                <button type="button" class="ac40-chip-btn" data-ch1-stim="pulse">Pulse</button>
-                <button type="button" class="ac40-chip-btn" data-ch1-stim="cont">Cont</button>
-                <button type="button" class="ac40-chip-btn" data-ch1-stim="speech">Spch</button>
-              </div>
-            </div>
-
-            <!-- KANAL 2 DOĞRUDAN MASKE & DÖNÜŞTÜRÜCÜ ŞERİDİ -->
-            <div class="ac40-strip is-right">
-              <div class="ac40-strip-row">
-                <button type="button" class="ac40-chip-btn" data-ch2-trans="air">TDH39</button>
-                <button type="button" class="ac40-chip-btn is-on" data-ch2-trans="insert">ER-3A</button>
-                <button type="button" class="ac40-chip-btn" data-ch2-trans="bone">B71</button>
-                <button type="button" class="ac40-chip-btn" data-ch2-trans="sf">SF</button>
-              </div>
-              <div class="ac40-strip-row">
-                <button type="button" class="ac40-chip-btn is-on" data-ch2-mask="off">OFF</button>
-                <button type="button" class="ac40-chip-btn" data-ch2-mask="nbn">NBN</button>
-                <button type="button" class="ac40-chip-btn" data-ch2-mask="wn">WN</button>
-                <button type="button" class="ac40-chip-btn" data-ch2-mask="sn">SN</button>
-              </div>
-            </div>
-
-            <!-- SOL PANEL FİZİKSEL MEMBRAN TUŞLARI (Koordinatlar ac40_panel_base.png'den ölçüldü) -->
-            <button type="button" class="ac40-key is-on" id="k1AirIns" data-action="k1-air-ins" style="left:11.8%; top:49.2%; width:5.1%; height:5.2%;">
-              <span class="ac40-key-led"></span>
-              <span class="ac40-key-lbl">AIR/INS</span>
-            </button>
-            <button type="button" class="ac40-key" id="k1BoneSf" data-action="k1-bone-sf" style="left:18.3%; top:49.2%; width:5.1%; height:5.2%;">
-              <span class="ac40-key-led"></span>
-              <span class="ac40-key-lbl">BONE/SF</span>
-            </button>
-            <button type="button" class="ac40-key is-on" id="k1StimCycle" data-action="k1-stim-cycle" style="left:11.8%; top:57.6%; width:5.1%; height:5.2%;">
-              <span class="ac40-key-led"></span>
-              <span class="ac40-key-lbl">WARB/PLS</span>
-            </button>
-            <button type="button" class="ac40-key" id="k1Step" data-action="k1-step" style="left:11.8%; top:75.5%; width:5.1%; height:5.2%;">
-              <span class="ac40-key-led"></span>
-              <span class="ac40-key-lbl">5 / 1 dB</span>
-            </button>
-
-            <!-- ORTA KONTROL MERKEZİ FİZİKSEL MEMBRAN TUŞLARI -->
-            <button type="button" class="ac40-key" id="btnFreqDown" data-action="freq-down" style="left:35.5%; top:50.6%; width:5.1%; height:5.2%;">
-              <span class="ac40-key-lbl">FREQ −</span>
-              <span class="ac40-key-sub">Azalt</span>
-            </button>
-            <button type="button" class="ac40-key" id="btnFreqUp" data-action="freq-up" style="left:42.0%; top:50.6%; width:5.1%; height:5.2%;">
-              <span class="ac40-key-lbl">FREQ +</span>
-              <span class="ac40-key-sub">Artır</span>
-            </button>
-
-            <button type="button" class="ac40-key" id="btnReverse" data-action="toggle-reverse" style="left:52.7%; top:50.6%; width:5.1%; height:5.2%;">
-              <span class="ac40-key-led"></span>
-              <span class="ac40-key-lbl">REVERSE</span>
-            </button>
-            <button type="button" class="ac40-key" id="btnTalkFwd" data-action="toggle-talk" style="left:59.3%; top:50.6%; width:5.1%; height:5.2%;">
-              <span class="ac40-key-led"></span>
-              <span class="ac40-key-lbl">TALK FWD</span>
-            </button>
-
-            <button type="button" class="ac40-key is-on" id="btnEarToggle" data-action="toggle-ear" style="left:35.5%; top:58.8%; width:5.1%; height:5.2%;">
-              <span class="ac40-key-led"></span>
-              <span class="ac40-key-lbl">R / L</span>
-              <span class="ac40-key-sub" id="keyEarSub">Sağ</span>
-            </button>
-            <button type="button" class="ac40-key" id="btnMonitor" data-action="toggle-monitor" style="left:42.0%; top:58.8%; width:5.1%; height:5.2%;">
-              <span class="ac40-key-led"></span>
-              <span class="ac40-key-lbl">MONITOR</span>
-            </button>
-
-            <button type="button" class="ac40-key" id="btnNoResp" data-action="store-nr" style="left:52.7%; top:58.8%; width:5.1%; height:5.2%;">
-              <span class="ac40-key-lbl">NO RESP</span>
-              <span class="ac40-key-sub">NR Kayıt</span>
-            </button>
-            <button type="button" class="ac40-key is-on" id="btnStore" data-action="store-point" style="left:59.3%; top:58.8%; width:5.1%; height:5.2%;">
-              <span class="ac40-key-led"></span>
-              <span class="ac40-key-lbl">STORE</span>
-              <span class="ac40-key-sub">Eşik İşle</span>
-            </button>
-
-            <button type="button" class="ac40-key" id="btnPulseShort" data-action="toggle-pulse" style="left:35.5%; top:75.5%; width:5.1%; height:5.2%;">
-              <span class="ac40-key-led"></span>
-              <span class="ac40-key-lbl">MAN/PLS</span>
-            </button>
-            <button type="button" class="ac40-key" id="btnSyncCenter" data-action="toggle-sync" style="left:42.0%; top:75.5%; width:5.1%; height:5.2%;">
-              <span class="ac40-key-led"></span>
-              <span class="ac40-key-lbl">SYNC</span>
-            </button>
-            <button type="button" class="ac40-key" id="btnTonePresent" data-action="tone-present" style="left:52.7%; top:75.3%; width:11.7%; height:5.6%;">
-              <span class="ac40-key-led"></span>
-              <span class="ac40-key-lbl">TONE PRESENT</span>
-              <span class="ac40-key-sub">Basılı Tut · Uyaran Ver</span>
-            </button>
-
-            <!-- SAĞ PANEL FİZİKSEL MEMBRAN TUŞLARI -->
-            <button type="button" class="ac40-key" id="k2Trans" data-action="k2-trans" style="left:76.5%; top:49.2%; width:5.1%; height:5.2%;">
-              <span class="ac40-key-led"></span>
-              <span class="ac40-key-lbl">K2 DÖN.</span>
-            </button>
-            <button type="button" class="ac40-key" id="k2Mask" data-action="k2-mask-cycle" style="left:83.1%; top:49.2%; width:5.1%; height:5.2%;">
-              <span class="ac40-key-led"></span>
-              <span class="ac40-key-lbl">MASK</span>
-            </button>
-            <button type="button" class="ac40-key" id="k2Sync" data-action="toggle-sync" style="left:83.1%; top:57.6%; width:5.1%; height:5.2%;">
-              <span class="ac40-key-led"></span>
-              <span class="ac40-key-lbl">K1+K2</span>
-            </button>
-            <button type="button" class="ac40-key" id="k2Step" data-action="k2-step" style="left:83.1%; top:75.5%; width:5.1%; height:5.2%;">
-              <span class="ac40-key-led"></span>
-              <span class="ac40-key-lbl">5 / 1 dB</span>
-            </button>
-
-            <!-- SOL POTANSİYOMETRE ENKODER TEKERLEĞİ (Kanal 1 dB HL) -->
-            <div class="ac40-dial-slot is-left" id="dialSlotLeft">
-              <div class="ac40-dial-wheel" id="dialWheelLeft" role="slider" aria-label="Kanal 1 Şiddet Potansiyometresi" aria-valuemin="-10" aria-valuemax="120" aria-valuenow="40" tabindex="0">
-                <div class="ac40-dial-knurl"></div>
-                <div class="ac40-dial-cap" id="dialCapLeft">
-                  <div class="ac40-dial-finger-dimple"></div>
-                  <div class="ac40-dial-readout" id="dialReadoutLeft">40 dB</div>
-                </div>
-              </div>
-              <div class="ac40-dial-nudge">
-                <button type="button" class="ac40-nudge-btn" data-dial-step="left:-1" aria-label="Kanal 1 Azalt">−</button>
-                <button type="button" class="ac40-nudge-btn" data-dial-step="left:1" aria-label="Kanal 1 Artır">+</button>
-              </div>
-            </div>
-
-            <!-- SAĞ POTANSİYOMETRE ENKODER TEKERLEĞİ (Kanal 2 Maskeleme dB HL) -->
-            <div class="ac40-dial-slot is-right" id="dialSlotRight">
-              <div class="ac40-dial-wheel" id="dialWheelRight" role="slider" aria-label="Kanal 2 Maskeleme Potansiyometresi" aria-valuemin="-10" aria-valuemax="120" aria-valuenow="30" tabindex="0">
-                <div class="ac40-dial-knurl"></div>
-                <div class="ac40-dial-cap" id="dialCapRight">
-                  <div class="ac40-dial-finger-dimple"></div>
-                  <div class="ac40-dial-readout" id="dialReadoutRight">30 dB</div>
-                </div>
-              </div>
-              <div class="ac40-dial-nudge">
-                <button type="button" class="ac40-nudge-btn" data-dial-step="right:-1" aria-label="Kanal 2 Azalt">−</button>
-                <button type="button" class="ac40-nudge-btn" data-dial-step="right:1" aria-label="Kanal 2 Artır">+</button>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-
-      <div class="ac40-corner-zoom-badge" id="zoomStatusBadge">Görünüm: 1.0x (Tüm Panel)</div>
-      <button type="button" class="ac40-corner-reset" id="btnResetCorner">Tüm Panel (1x)</button>
-    </main>
-
-    <footer class="ac40-legal-bar" role="contentinfo">
-      <strong>Yasal Bilgilendirme:</strong> Bu yazılım ve arayüz, yalnızca eğitim, simülasyon ve ön inceleme amaçlı geliştirilmiş dijital bir modeldir. Tıbbi bir cihaz niteliği taşımamaktadır; herhangi bir ulusal veya uluslararası kuruluştan kalibrasyon ve akreditasyon onayı bulunmamaktadır. Klinik teşhis, tedavi planlaması veya gerçek medikal cihazların kalibrasyon/ayar süreçlerinde referans olarak kullanılamaz.
-    </footer>
+  <!-- Sağ Üst 3 Minimal Yarı Saydam İkon: [Tam Ekran] [Ses] [1x Sıfırla] -->
+  <div class="ac40-hud-dock" role="toolbar" aria-label="Görünüm ve Ses Kontrolleri">
+    <button type="button" class="ac40-hud-btn" id="btnFsToggle" title="Tam Ekran (Aç / Kapa)" aria-label="Tam Ekran">
+      <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    </button>
+    <button type="button" class="ac40-hud-btn is-active" id="btnAudioToggle" aria-pressed="true" title="Ses Aç / Kapa" aria-label="Ses Aç / Kapa">
+      <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+    </button>
+    <button type="button" class="ac40-hud-btn" id="btnResetZoom" title="1x Sıfırla" aria-label="1x Sıfırla">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><circle cx="12" cy="12" r="1.5"/></svg>
+    </button>
   </div>
+
+  <main class="ac40-viewport" id="ac40Viewport">
+    <div class="ac40-camera" id="ac40Camera">
+      <div class="ac40-tilt" id="ac40Tilt">
+        <div class="ac40-board" id="ac40Board">
+          <img class="ac40-chassis-img" id="ac40ChassisImg" src="/static/img/devices/ac40_panel_base.png?v=20261250" alt="Interacoustics AC40">
+          <div class="ac40-specular" aria-hidden="true"></div>
+
+          <!-- ÜST SOL MİNİ KANAL 1 EKRANI -->
+          <div class="ac40-mini-lcd is-left" aria-live="polite">
+            <div class="ac40-mini-top">
+              <span id="miniCh1Lbl">KANAL 1</span>
+              <span class="ac40-ear-badge is-r" id="miniEarBadge">SAĞ (R)</span>
+            </div>
+            <div class="ac40-mini-db" id="miniCh1Db">40<small>dB HL</small></div>
+            <div class="ac40-mini-bot">
+              <span id="miniCh1Trans">AIR</span>
+              <span id="miniCh1Stim">PURE</span>
+              <span id="miniCh1Step">5 dB</span>
+            </div>
+          </div>
+
+          <!-- ÜST ORTA ANA KLİNİK LCD & ODYOGRAM EKRANI -->
+          <div class="ac40-lcd-screen" aria-label="AC40 Dijital Odyogram Ekranı">
+            <div class="ac40-lcd-head">
+              <span id="lcdFreqHead">1000 Hz · Saf Ses</span>
+              <span id="lcdChHead">K1: 40 dB (R) | K2: KAPALI</span>
+              <span class="ac40-lcd-lamp" id="lcdToneLamp">
+                <span class="ac40-lcd-lamp-dot"></span>
+                <span id="lcdToneLampTxt">HAZIR</span>
+              </span>
+            </div>
+            <div class="ac40-lcd-body">
+              <svg class="ac40-audiogram-svg" id="audiogramSvg" viewBox="0 0 440 164" preserveAspectRatio="none" aria-label="ISO/ANSI Odyogram"></svg>
+            </div>
+            <div class="ac40-lcd-foot">
+              <span id="lcdStoreCount">Kayıtlı Eşik: 0</span>
+              <span class="ac40-lcd-mask-warn" id="lcdMaskWarn">! MASKE GEREKLİ</span>
+              <span id="lcdModeState">SÜREKLİ · 5 dB</span>
+            </div>
+          </div>
+
+          <!-- ÜST SAĞ MİNİ KANAL 2 MASKE EKRANI -->
+          <div class="ac40-mini-lcd is-right" aria-live="polite">
+            <div class="ac40-mini-top">
+              <span id="miniCh2Lbl">KANAL 2</span>
+              <span id="miniMaskBadge">KAPALI</span>
+            </div>
+            <div class="ac40-mini-db" id="miniCh2Db">OFF<small></small></div>
+            <div class="ac40-mini-bot">
+              <span id="miniCh2Trans">INS</span>
+              <span id="miniCh2Sync">SERBEST</span>
+              <span id="miniCh2Step">5 dB</span>
+            </div>
+          </div>
+
+          <!-- EKRAN ALTI FİZİKSEL FONKSİYON TUŞLARI (İngilizce Klinik Standart) -->
+          <div class="ac40-softkeys">
+            <button type="button" class="ac40-softkey is-on" id="skPure" data-action="mode-tone" data-tip-key="F_TONE">TONE</button>
+            <button type="button" class="ac40-softkey" id="skSpeech" data-action="mode-speech" data-tip-key="F_SPEECH">SPEECH</button>
+            <button type="button" class="ac40-softkey" id="skEar" data-action="toggle-ear" data-tip-key="R_L">R / L</button>
+            <button type="button" class="ac40-softkey" id="skUndo" data-action="undo-point" data-tip-key="UNDO">UNDO</button>
+            <button type="button" class="ac40-softkey" id="skClear" data-action="clear-points" data-tip-key="CLR">CLR</button>
+          </div>
+
+          <!-- KANAL 1 DOĞRUDAN DÖNÜŞTÜRÜCÜ & UYARAN ŞERİDİ -->
+          <div class="ac40-strip is-left">
+            <div class="ac40-strip-row">
+              <button type="button" class="ac40-chip-btn is-on" data-ch1-trans="air" data-tip-key="AIR">AIR</button>
+              <button type="button" class="ac40-chip-btn" data-ch1-trans="insert" data-tip-key="INS">INS</button>
+              <button type="button" class="ac40-chip-btn" data-ch1-trans="bone" data-tip-key="BONE">BONE</button>
+              <button type="button" class="ac40-chip-btn" data-ch1-trans="sf" data-tip-key="SF">SF</button>
+            </div>
+            <div class="ac40-strip-row is-5">
+              <button type="button" class="ac40-chip-btn is-on" data-ch1-stim="pure" data-tip-key="PURE">PURE</button>
+              <button type="button" class="ac40-chip-btn" data-ch1-stim="warble" data-tip-key="WARBLE">WARBLE</button>
+              <button type="button" class="ac40-chip-btn" data-ch1-stim="pulse" data-tip-key="PULSE">PULSE</button>
+              <button type="button" class="ac40-chip-btn" data-ch1-stim="cont" data-tip-key="CONT">CONT</button>
+              <button type="button" class="ac40-chip-btn" data-ch1-stim="speech" data-tip-key="SPEECH">SPEECH</button>
+            </div>
+          </div>
+
+          <!-- KANAL 2 DOĞRUDAN MASKE & DÖNÜŞTÜRÜCÜ ŞERİDİ -->
+          <div class="ac40-strip is-right">
+            <div class="ac40-strip-row">
+              <button type="button" class="ac40-chip-btn" data-ch2-trans="air" data-tip-key="CH2_TRANS">AIR</button>
+              <button type="button" class="ac40-chip-btn is-on" data-ch2-trans="insert" data-tip-key="CH2_TRANS">INS</button>
+              <button type="button" class="ac40-chip-btn" data-ch2-trans="bone" data-tip-key="CH2_TRANS">BONE</button>
+              <button type="button" class="ac40-chip-btn" data-ch2-trans="sf" data-tip-key="CH2_TRANS">SF</button>
+            </div>
+            <div class="ac40-strip-row">
+              <button type="button" class="ac40-chip-btn is-on" data-ch2-mask="off" data-tip-key="MASK_OFF">OFF</button>
+              <button type="button" class="ac40-chip-btn" data-ch2-mask="nbn" data-tip-key="NBN">NBN</button>
+              <button type="button" class="ac40-chip-btn" data-ch2-mask="wn" data-tip-key="WN">WN</button>
+              <button type="button" class="ac40-chip-btn" data-ch2-mask="sn" data-tip-key="SN">SPEECH</button>
+            </div>
+          </div>
+
+          <!-- SOL PANEL FİZİKSEL MEMBRAN TUŞLARI -->
+          <button type="button" class="ac40-key is-on" id="k1AirIns" data-action="k1-air-ins" data-tip-key="AIR" style="left:11.8%; top:49.2%; width:5.1%; height:5.2%;">
+            <span class="ac40-key-led"></span>
+            <span class="ac40-key-lbl">AIR/INS</span>
+          </button>
+          <button type="button" class="ac40-key" id="k1BoneSf" data-action="k1-bone-sf" data-tip-key="BONE" style="left:18.3%; top:49.2%; width:5.1%; height:5.2%;">
+            <span class="ac40-key-led"></span>
+            <span class="ac40-key-lbl">BONE/SF</span>
+          </button>
+          <button type="button" class="ac40-key" id="k1HfToggle" data-action="toggle-hf" data-tip-key="HF" style="left:11.8%; top:57.6%; width:5.1%; height:5.2%;">
+            <span class="ac40-key-led"></span>
+            <span class="ac40-key-lbl">HF</span>
+            <span class="ac40-key-sub">9–16k</span>
+          </button>
+          <button type="button" class="ac40-key" id="k1Step" data-action="k1-step" data-tip-key="STEP_DB" style="left:11.8%; top:75.5%; width:5.1%; height:5.2%;">
+            <span class="ac40-key-led"></span>
+            <span class="ac40-key-lbl">5/1 dB</span>
+          </button>
+
+          <!-- ORTA KONTROL MERKEZİ FİZİKSEL MEMBRAN TUŞLARI -->
+          <button type="button" class="ac40-key" id="btnFreqDown" data-action="freq-down" data-tip-key="FREQ_DOWN" style="left:35.5%; top:50.6%; width:5.1%; height:5.2%;">
+            <span class="ac40-key-lbl">FREQ −</span>
+            <span class="ac40-key-sub">Hz</span>
+          </button>
+          <button type="button" class="ac40-key" id="btnFreqUp" data-action="freq-up" data-tip-key="FREQ_UP" style="left:42.0%; top:50.6%; width:5.1%; height:5.2%;">
+            <span class="ac40-key-lbl">FREQ +</span>
+            <span class="ac40-key-sub">Hz</span>
+          </button>
+
+          <button type="button" class="ac40-key" id="btnReverse" data-action="toggle-reverse" data-tip-key="REV" style="left:52.7%; top:50.6%; width:5.1%; height:5.2%;">
+            <span class="ac40-key-led"></span>
+            <span class="ac40-key-lbl">REV</span>
+          </button>
+          <button type="button" class="ac40-key" id="btnTalkFwd" data-action="toggle-talk" data-tip-key="TALK_FWD" style="left:59.3%; top:50.6%; width:5.1%; height:5.2%;">
+            <span class="ac40-key-led"></span>
+            <span class="ac40-key-lbl">TALK FWD</span>
+          </button>
+
+          <button type="button" class="ac40-key is-on" id="btnEarToggle" data-action="toggle-ear" data-tip-key="R_L" style="left:35.5%; top:58.8%; width:5.1%; height:5.2%;">
+            <span class="ac40-key-led"></span>
+            <span class="ac40-key-lbl">R / L</span>
+            <span class="ac40-key-sub" id="keyEarSub">R</span>
+          </button>
+          <button type="button" class="ac40-key" id="btnMonitor" data-action="toggle-monitor" data-tip-key="MON" style="left:42.0%; top:58.8%; width:5.1%; height:5.2%;">
+            <span class="ac40-key-led"></span>
+            <span class="ac40-key-lbl">MON</span>
+          </button>
+
+          <button type="button" class="ac40-key" id="btnNoResp" data-action="store-nr" data-tip-key="NO_RESP" style="left:52.7%; top:58.8%; width:5.1%; height:5.2%;">
+            <span class="ac40-key-lbl">NO RESP</span>
+            <span class="ac40-key-sub">NR</span>
+          </button>
+          <button type="button" class="ac40-key is-on" id="btnStore" data-action="store-point" data-tip-key="STORE" style="left:59.3%; top:58.8%; width:5.1%; height:5.2%;">
+            <span class="ac40-key-led"></span>
+            <span class="ac40-key-lbl">STORE</span>
+          </button>
+
+          <button type="button" class="ac40-key" id="btnPulseShort" data-action="toggle-pulse" data-tip-key="PULSE" style="left:35.5%; top:75.5%; width:5.1%; height:5.2%;">
+            <span class="ac40-key-led"></span>
+            <span class="ac40-key-lbl">PULSE</span>
+          </button>
+          <button type="button" class="ac40-key" id="btnSyncCenter" data-action="toggle-sync" data-tip-key="SYNC" style="left:42.0%; top:75.5%; width:5.1%; height:5.2%;">
+            <span class="ac40-key-led"></span>
+            <span class="ac40-key-lbl">SYNC</span>
+          </button>
+          <button type="button" class="ac40-key" id="btnTonePresent" data-action="tone-present" data-tip-key="TONE_PRESENT" style="left:52.7%; top:75.3%; width:11.7%; height:5.6%;">
+            <span class="ac40-key-led"></span>
+            <span class="ac40-key-lbl">TONE PRESENT</span>
+          </button>
+
+          <!-- SAĞ PANEL FİZİKSEL MEMBRAN TUŞLARI -->
+          <button type="button" class="ac40-key" id="k2Trans" data-action="k2-trans" data-tip-key="CH2_TRANS" style="left:76.5%; top:49.2%; width:5.1%; height:5.2%;">
+            <span class="ac40-key-led"></span>
+            <span class="ac40-key-lbl">CH2 OUT</span>
+          </button>
+          <button type="button" class="ac40-key" id="k2Mask" data-action="k2-mask-cycle" data-tip-key="MASK_CYCLE" style="left:83.1%; top:49.2%; width:5.1%; height:5.2%;">
+            <span class="ac40-key-led"></span>
+            <span class="ac40-key-lbl">MASK</span>
+          </button>
+          <button type="button" class="ac40-key" id="k2Sync" data-action="toggle-sync" data-tip-key="SYNC" style="left:83.1%; top:57.6%; width:5.1%; height:5.2%;">
+            <span class="ac40-key-led"></span>
+            <span class="ac40-key-lbl">SYNC</span>
+          </button>
+          <button type="button" class="ac40-key" id="k2Step" data-action="k2-step" data-tip-key="STEP_DB" style="left:83.1%; top:75.5%; width:5.1%; height:5.2%;">
+            <span class="ac40-key-led"></span>
+            <span class="ac40-key-lbl">5/1 dB</span>
+          </button>
+
+          <!-- SOL POTANSİYOMETRE ENKODER TEKERLEĞİ (Keskin SVG Vektörel Kadran) -->
+          <div class="ac40-dial-slot is-left" id="dialSlotLeft">
+            <div class="ac40-dial-wheel" id="dialWheelLeft" data-tip-key="DIAL_CH1" role="slider" aria-label="CH1 Intensity Dial" aria-valuemin="-10" aria-valuemax="120" aria-valuenow="40" tabindex="0">
+              <svg class="ac40-dial-svg" id="dialSvgLeft" viewBox="0 0 200 200" aria-hidden="true"></svg>
+              <div class="ac40-dial-readout-abs" id="dialReadoutLeft">40 dB</div>
+            </div>
+            <div class="ac40-dial-nudge">
+              <button type="button" class="ac40-nudge-btn" data-dial-step="left:-1" data-tip-key="DIAL_CH1" aria-label="CH1 -">−</button>
+              <button type="button" class="ac40-nudge-btn" data-dial-step="left:1" data-tip-key="DIAL_CH1" aria-label="CH1 +">+</button>
+            </div>
+          </div>
+
+          <!-- SAĞ POTANSİYOMETRE ENKODER TEKERLEĞİ (Keskin SVG Vektörel Kadran) -->
+          <div class="ac40-dial-slot is-right" id="dialSlotRight">
+            <div class="ac40-dial-wheel" id="dialWheelRight" data-tip-key="DIAL_CH2" role="slider" aria-label="CH2 Masking Dial" aria-valuemin="-10" aria-valuemax="120" aria-valuenow="30" tabindex="0">
+              <svg class="ac40-dial-svg" id="dialSvgRight" viewBox="0 0 200 200" aria-hidden="true"></svg>
+              <div class="ac40-dial-readout-abs" id="dialReadoutRight">OFF</div>
+            </div>
+            <div class="ac40-dial-nudge">
+              <button type="button" class="ac40-nudge-btn" data-dial-step="right:-1" data-tip-key="DIAL_CH2" aria-label="CH2 -">−</button>
+              <button type="button" class="ac40-nudge-btn" data-dial-step="right:1" data-tip-key="DIAL_CH2" aria-label="CH2 +">+</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Uzun Basma Türkçe Klinik Bilgi Baloncuğu -->
+  <div class="ac40-tooltip" id="ac40Tooltip" role="tooltip" aria-hidden="true"></div>
 
   <script>
     (function () {
       "use strict";
 
       /* =====================================================================
-         1. DURUM MODELİ & KLİNİK SABİTLER (SIFIR SİMÜLASYON / GERÇEK DURUM)
+         1. VEKTÖREL SVG KADRAN OLUŞTURUCU (5.0x Zoom'da Jilet Keskinliğinde)
          ===================================================================== */
-      var FREQS = [125, 250, 500, 750, 1000, 1500, 2000, 3000, 4000, 6000, 8000];
-      var FREQ_LABELS = ["125", "250", "500", "750", "1k", "1.5k", "2k", "3k", "4k", "6k", "8k"];
-      var TRANS_LABELS = { air: "TDH39", insert: "ER-3A", bone: "B71", sf: "SF" };
-      var STIM_LABELS = { pure: "PURE", warble: "WARBLE", pulse: "PULSE", cont: "CONT", speech: "SPEECH" };
-      var MASK_LABELS = { off: "OFF", nbn: "NBN", wn: "WN", sn: "SPEECH N" };
+      function buildRotaryDialSvg(svgId, rotGroupId) {
+        var svg = document.getElementById(svgId);
+        if (!svg) return;
+        var ticks = [];
+        for (var i = 0; i < 36; i++) {
+          var a = (i * 10) * Math.PI / 180;
+          var x1 = (100 + Math.cos(a) * 86).toFixed(2);
+          var y1 = (100 + Math.sin(a) * 86).toFixed(2);
+          var x2 = (100 + Math.cos(a) * 95).toFixed(2);
+          var y2 = (100 + Math.sin(a) * 95).toFixed(2);
+          ticks.push('<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="rgba(15,23,42,0.28)" stroke-width="3.2" stroke-linecap="round"/>');
+        }
+        var gid = svgId.replace("dialSvg", "grad");
+        svg.innerHTML =
+          '<defs>' +
+            '<radialGradient id="' + gid + 'Outer" cx="38%" cy="32%" r="68%">' +
+              '<stop offset="0%" stop-color="#ffffff"/>' +
+              '<stop offset="55%" stop-color="#e3e7ed"/>' +
+              '<stop offset="100%" stop-color="#c3cad4"/>' +
+            '</radialGradient>' +
+            '<radialGradient id="' + gid + 'Cap" cx="36%" cy="30%" r="70%">' +
+              '<stop offset="0%" stop-color="#f8fafc"/>' +
+              '<stop offset="72%" stop-color="#dce2ea"/>' +
+              '<stop offset="100%" stop-color="#c6ced8"/>' +
+            '</radialGradient>' +
+          '</defs>' +
+          '<g id="' + rotGroupId + '" transform="rotate(0 100 100)">' +
+            '<circle cx="100" cy="100" r="97" fill="url(#' + gid + 'Outer)" stroke="rgba(15,23,42,0.36)" stroke-width="2.5"/>' +
+            ticks.join("") +
+            '<circle cx="100" cy="100" r="78" fill="none" stroke="rgba(15,23,42,0.12)" stroke-width="1.5"/>' +
+            '<circle cx="100" cy="41" r="11" fill="#cbd5e1" stroke="rgba(15,23,42,0.28)" stroke-width="1.6"/>' +
+          '</g>' +
+          '<circle cx="100" cy="100" r="64" fill="url(#' + gid + 'Cap)" stroke="rgba(15,23,42,0.20)" stroke-width="1.6"/>' +
+          '<circle cx="100" cy="100" r="61" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1"/>';
+      }
+
+      buildRotaryDialSvg("dialSvgLeft", "dialRotLeft");
+      buildRotaryDialSvg("dialSvgRight", "dialRotRight");
+
+      /* =====================================================================
+         2. KLİNİK DURUM & DİL SÖZLÜĞÜ (İngilizce Tuşlar + Türkçe LCD/İpucu)
+         ===================================================================== */
+      var STD_FREQS = [125, 250, 500, 750, 1000, 1500, 2000, 3000, 4000, 6000, 8000];
+      var STD_LABELS = ["125", "250", "500", "750", "1k", "1.5k", "2k", "3k", "4k", "6k", "8k"];
+      var HF_FREQS = [125, 250, 500, 750, 1000, 1500, 2000, 3000, 4000, 6000, 8000, 9000, 10000, 11200, 12500, 14000, 16000];
+      var HF_LABELS = ["125", "250", "500", "750", "1k", "1.5k", "2k", "3k", "4k", "6k", "8k", "9k", "10k", "11.2k", "12.5k", "14k", "16k"];
+
+      var TRANS_CODES = { air: "AIR", insert: "INS", bone: "BONE", sf: "SF" };
+      var STIM_CODES = { pure: "PURE", warble: "WARBLE", pulse: "PULSE", cont: "CONT", speech: "SPEECH" };
+      var MASK_CODES = { off: "OFF", nbn: "NBN", wn: "WN", sn: "SPEECH" };
+
+      var KEY_TIPS = {
+        TONE_PRESENT: { t: "TONE PRESENT (Uyaran Ver)", d: "Basılı tutulduğu sürece seçili frekans ve şiddette uyaran gönderir; LCD üzerinde uyarı lambasını yakar." },
+        STORE: { t: "STORE (Eşik Kaydet)", d: "Aktif frekans ve şiddet değerini seçili kulak ve iletim yolu için canlı odyograma kaydeder." },
+        NO_RESP: { t: "NO RESP (Yanıt Yok)", d: "Hastadan tepki alınamadığında mevcut dB seviyesine Yanıt Yok (NR) ok işareti ekler." },
+        REV: { t: "REV (Uyaran Tersleme)", d: "Uyaranı kesikli değil sürekli açık moda geçirir; TONE PRESENT basıldığında sesi geçici susturur." },
+        TALK_FWD: { t: "TALK FWD (İleri Konuşma)", d: "Odyometrist mikrofonunu test odasındaki hasta kulaklığına/hoparlörüne iletir." },
+        MON: { t: "MON (Monitör)", d: "Hastaya gönderilen uyaran ve maskeleme sesinin operatör tarafından dinlenmesini sağlar." },
+        R_L: { t: "R / L (Sağ / Sol Kulak)", d: "Test edilen kulağı Sağ (Kırmızı O) ve Sol (Mavi X) arasında değiştirir." },
+        FREQ_DOWN: { t: "FREQ − (Frekansı Düşür)", d: "Test frekansını bir alt ISO/ANSI odyometrik basamağa düşürür." },
+        FREQ_UP: { t: "FREQ + (Frekansı Yükselt)", d: "Test frekansını bir üst ISO/ANSI odyometrik basamağa (HF açıkken 16 kHz'e kadar) çıkarır." },
+        AIR: { t: "AIR / INS (Hava Yolu · TDH39 / Insert)", d: "Kulaküstü (TDH39) veya kulak içi (ER-3A Insert) hava yolu dönüştürücüsünü seçer." },
+        INS: { t: "INS (ER-3A Insert Kulaklık)", d: "Yüksek interaural atenüasyon (60 dB) sağlayan kulak içi insert kulaklığı etkinleştirir." },
+        BONE: { t: "BONE / SF (Kemik Yolu · B71 / Serbest Alan)", d: "Mastoid kemik vibratörü (B71) veya kabin içi serbest alan (SF) hoparlörünü seçer." },
+        SF: { t: "SF (Sound Field · Serbest Alan)", d: "İşitme cihazlı veya pediatrik ölçümler için kabin hoparlör çıkışını açar." },
+        PURE: { t: "PURE (Saf Ses Uyaranı)", d: "Standart saf sinüzoidal ton uyaranı üretir." },
+        WARBLE: { t: "WARBLE (Frekans Modülasyonlu Ton)", d: "Duran dalgaları önlemek için ±%5 frekans modülasyonlu (warble) ton verir." },
+        PULSE: { t: "PULSE (Darbeli Ton)", d: "Tinnituslu hastalarda ayırt etmeyi kolaylaştırmak için kesik darbeli ton gönderir." },
+        CONT: { t: "CONT (Sürekli Mod)", d: "Tone Present sırasında kesintisiz sabit taşıyıcı uyaran sağlar." },
+        SPEECH: { t: "SPEECH (Konuşma Odyometrisi)", d: "SRT ve kelime ayırt etme testleri için konuşma bandı uyaranını seçer." },
+        HF: { t: "HF (Yüksek Frekans · 9–16 kHz)", d: "Ototoksisite ve gürültü takibi için 9 kHz – 16 kHz yüksek frekans bandını açar." },
+        STEP_DB: { t: "5 / 1 dB (Adım Hassasiyeti)", d: "Şiddet kadranının her çevirmede 5 dB veya hassas 1 dB adımla ilerlemesini belirler." },
+        CH2_TRANS: { t: "CH2 OUT (Kanal 2 Dönüştürücü)", d: "Maskeleme gürültüsünün verileceği karşı kulak dönüştürücüsünü (AIR/INS/BONE/SF) seçer." },
+        MASK_CYCLE: { t: "MASK (Maskeleme Tipi)", d: "Karşı kulak maskelemesini OFF, NBN, WN ve SPEECH NOISE arasında döndürür." },
+        MASK_OFF: { t: "OFF (Maskeleme Kapalı)", d: "Kanal 2 maskeleme çıkışını devre dışı bırakır." },
+        NBN: { t: "NBN (Dar Bant Gürültü)", d: "Seçili test frekansı merkezli 1/3 oktav dar bant maskeleme gürültüsü üretir." },
+        WN: { t: "WN (Beyaz Gürültü)", d: "Geniş spektrumlu beyaz gürültü (White Noise) maskelemesi verir." },
+        SN: { t: "SPEECH (Konuşma Gürültüsü)", d: "Konuşma spektrumuna ağırlıklı maskeleme gürültüsü uygular." },
+        SYNC: { t: "SYNC (Kanal 1 + 2 Senkron)", d: "Kanal 1 şiddeti değiştirildiğinde Kanal 2 maskeleme seviyesini eşit adımla kilitler." },
+        F_TONE: { t: "TONE (Saf Ses Modu)", d: "Cihazı saf ses eşik tarama (Pure Tone) moduna alır." },
+        F_SPEECH: { t: "SPEECH (Konuşma Modu)", d: "Cihazı konuşma eşiği (SRT/WRS) moduna geçirir." },
+        UNDO: { t: "UNDO (Son Kaydı Sil)", d: "Odyograma işlenen en son eşik noktasını geri alır." },
+        CLR: { t: "CLR (Odyogramı Temizle)", d: "Mevcut odyogram üzerindeki tüm kayıtlı eşik işaretlerini temizler." },
+        DIAL_CH1: { t: "KANAL 1 ŞİDDET ENKODERİ", d: "Sürükleyerek -10 dB ile 120 dB HL arasında uyaran şiddetini ayarlayın; +/- düğmeleriyle ince adım verin." },
+        DIAL_CH2: { t: "KANAL 2 MASKELEME ENKODERİ", d: "Sürükleyerek karşı kulak maskeleme seviyesini (-10..120 dB HL) ayarlayın." }
+      };
 
       var state = {
         freqIdx: 4, // 1000 Hz
+        hfMode: false,
         ear: "R",
         ch1Db: 40,
         ch1Step: 5,
@@ -1141,19 +1003,39 @@
         monitor: false,
         manualHold: false,
         audioEnabled: true,
-        points: [], // { freqIdx, ear, trans, db, nr, masked }
+        points: [], // { freqHz, ear, trans, db, nr, masked }
         dialAngleLeft: 0,
         dialAngleRight: 0,
         zoom: 1,
         tx: 0,
         ty: 0,
-        activeZone: null,
         gyroBeta: 0,
         gyroGamma: 0
       };
 
+      function activeFreqs() {
+        return state.hfMode ? HF_FREQS : STD_FREQS;
+      }
+
+      function activeFreqLabels() {
+        return state.hfMode ? HF_LABELS : STD_LABELS;
+      }
+
+      function getSiteLang() {
+        try {
+          var v = (localStorage.getItem("sudeloji_lang") || "tr").toLowerCase();
+          return v.indexOf("en") === 0 ? "en" : "tr";
+        } catch (_) {
+          return "tr";
+        }
+      }
+
+      function L(trTxt, enTxt) {
+        return getSiteLang() === "en" ? enTxt : trTxt;
+      }
+
       /* =====================================================================
-         2. GÖMÜLÜ SIFIR BAĞIMLILIKLI WEB AUDIO & HAPTİK MOTORU
+         3. GÖMÜLÜ SIFIR BAĞIMLILIKLI WEB AUDIO & HAPTİK MOTORU
          ===================================================================== */
       var audioCtx = null;
       var masterComp = null;
@@ -1179,13 +1061,10 @@
 
       function vibrate(ms) {
         try {
-          if (navigator && typeof navigator.vibrate === "function") {
-            navigator.vibrate(ms);
-          }
+          if (navigator && typeof navigator.vibrate === "function") navigator.vibrate(ms);
         } catch (_) {}
       }
 
-      /* 15-20 ms tok mekanik enkoder tıkırtısı */
       function playEncoderTick(dir) {
         var ctx = ensureAudioCtx();
         if (!ctx || !masterComp) return;
@@ -1196,7 +1075,7 @@
           var ch = buf.getChannelData(0);
           for (var i = 0; i < len; i++) {
             var env = Math.exp(-i / (len * 0.24));
-            var tone = Math.sin((i / ctx.sampleRate) * Math.PI * 2 * (dir > 0 ? 1550 : 1320));
+            var tone = Math.sin((i / ctx.sampleRate) * Math.PI * 2 * (dir > 0 ? 1560 : 1320));
             var snap = Math.sin((i / ctx.sampleRate) * Math.PI * 2 * 310);
             ch[i] = (tone * 0.55 + snap * 0.45) * env;
           }
@@ -1204,7 +1083,7 @@
           src.buffer = buf;
           var bp = ctx.createBiquadFilter();
           bp.type = "bandpass";
-          bp.frequency.value = dir > 0 ? 1650 : 1420;
+          bp.frequency.value = dir > 0 ? 1660 : 1420;
           bp.Q.value = 2.6;
           var gain = ctx.createGain();
           gain.gain.setValueAtTime(0.28, now);
@@ -1217,7 +1096,6 @@
         } catch (_) {}
       }
 
-      /* Membran tuş dokunsal klik sesi (15 ms) */
       function playMembraneClick() {
         var ctx = ensureAudioCtx();
         if (!ctx || !masterComp) return;
@@ -1238,7 +1116,6 @@
       }
 
       function dbToGain(db) {
-        // Klinik güvenliği koruyarak kulaklık/hoparlör için ölçekli seviye (max ~0.35)
         var norm = Math.max(-10, Math.min(120, db));
         return Math.min(0.35, 0.003 * Math.pow(10, (norm + 10) / 56));
       }
@@ -1270,7 +1147,7 @@
         var presentBtn = document.getElementById("btnTonePresent");
 
         if (lamp) lamp.classList.toggle("is-on", active);
-        if (lampTxt) lampTxt.textContent = active ? "UYARAN AKTİF" : "HAZIR";
+        if (lampTxt) lampTxt.textContent = active ? L("UYARAN AKTİF", "TONE ON") : L("HAZIR", "READY");
         if (presentBtn) presentBtn.classList.toggle("is-amber-on", active);
 
         if (!active || !state.audioEnabled) return;
@@ -1279,10 +1156,10 @@
 
         try {
           var now = ctx.currentTime;
-          var freq = FREQS[state.freqIdx];
+          var freq = activeFreqs()[state.freqIdx] || 1000;
           var osc = ctx.createOscillator();
           osc.type = state.ch1Stim === "speech" ? "sawtooth" : "sine";
-          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.setValueAtTime(Math.min(freq, ctx.sampleRate * 0.45), now);
 
           var lfo = null;
           if (state.ch1Stim === "warble") {
@@ -1326,14 +1203,11 @@
             pulseTimer = setInterval(function () {
               if (!audioCtx || !stimNodes) return;
               pulseHigh = !pulseHigh;
-              var t = audioCtx.currentTime;
-              gain.gain.setTargetAtTime(pulseHigh ? targetGain : 0.0001, t, 0.015);
+              gain.gain.setTargetAtTime(pulseHigh ? targetGain : 0.0001, audioCtx.currentTime, 0.015);
             }, 220);
           }
-
           stimNodes = { osc: osc, lfo: lfo, gain: gain, pulseTimer: pulseTimer };
 
-          // Kanal 2 Maskeleme Gürültüsü (karşı kulakta)
           if (state.ch2Mask !== "off") {
             var nLen = ctx.sampleRate * 2;
             var nBuf = ctx.createBuffer(1, nLen, ctx.sampleRate);
@@ -1348,7 +1222,7 @@
             var nFilt = ctx.createBiquadFilter();
             if (state.ch2Mask === "nbn") {
               nFilt.type = "bandpass";
-              nFilt.frequency.value = freq;
+              nFilt.frequency.value = Math.min(freq, 12000);
               nFilt.Q.value = 4.0;
             } else if (state.ch2Mask === "sn") {
               nFilt.type = "lowpass";
@@ -1378,59 +1252,57 @@
       }
 
       /* =====================================================================
-         3. ISO/ANSI CANLI ODYOGRAM & LCD ÇİZİCİ
+         4. CANLI ISO/ANSI & YÜKSEK FREKANS SVG ODYOGRAM ÇİZİCİ
          ===================================================================== */
       function renderAudiogram() {
         var svg = document.getElementById("audiogramSvg");
         if (!svg) return;
+        var freqs = activeFreqs();
+        var labels = activeFreqLabels();
         var W = 440, H = 164;
-        var padL = 32, padR = 14, padT = 14, padB = 18;
+        var padL = 30, padR = 12, padT = 13, padB = 18;
         var plotW = W - padL - padR;
         var plotH = H - padT - padB;
 
-        function fx(idx) {
-          return padL + (idx / (FREQS.length - 1)) * plotW;
-        }
-        function dy(db) {
-          return padT + ((db + 10) / 130) * plotH;
-        }
+        function fx(idx) { return padL + (idx / Math.max(1, freqs.length - 1)) * plotW; }
+        function dy(db) { return padT + ((db + 10) / 130) * plotH; }
 
         var parts = [];
-        // Arka plan & dB çizgileri (-10 .. 120)
         for (var db = -10; db <= 120; db += 10) {
           var y = dy(db).toFixed(1);
-          var isZero = db === 0 || db === 20;
-          parts.push('<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="' + (db === 20 ? "rgba(16,185,129,0.28)" : "rgba(148,163,184,0.18)") + '" stroke-width="' + (isZero ? "1.1" : "0.7") + '" />');
+          var isKey = db === 0 || db === 20;
+          parts.push('<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="' + (db === 20 ? "rgba(16,185,129,0.28)" : "rgba(148,163,184,0.18)") + '" stroke-width="' + (isKey ? "1.1" : "0.7") + '" />');
           if (db % 20 === 0 || db === -10) {
-            parts.push('<text x="' + (padL - 5) + '" y="' + (parseFloat(y) + 3) + '" text-anchor="end" fill="#94a3b8" font-size="8.5" font-weight="600">' + db + '</text>');
+            parts.push('<text x="' + (padL - 5) + '" y="' + (parseFloat(y) + 3) + '" text-anchor="end" fill="#94a3b8" font-size="8.2" font-weight="600">' + db + '</text>');
           }
         }
-        // Normal işitme koridoru (-10..20 dB)
         parts.push('<rect x="' + padL + '" y="' + dy(-10).toFixed(1) + '" width="' + plotW + '" height="' + (dy(20) - dy(-10)).toFixed(1) + '" fill="rgba(16, 185, 129, 0.07)" />');
 
-        // Frekans dikey çizgileri
-        for (var i = 0; i < FREQS.length; i++) {
+        for (var i = 0; i < freqs.length; i++) {
           var x = fx(i).toFixed(1);
-          parts.push('<line x1="' + x + '" y1="' + padT + '" x2="' + x + '" y2="' + (H - padB) + '" stroke="' + (i === state.freqIdx ? "rgba(251,191,36,0.4)" : "rgba(148,163,184,0.18)") + '" stroke-width="' + (i === state.freqIdx ? "1.2" : "0.7") + '" />');
-          parts.push('<text x="' + x + '" y="' + (H - 5) + '" text-anchor="middle" fill="' + (i === state.freqIdx ? "#fbbf24" : "#94a3b8") + '" font-size="8.5" font-weight="700">' + FREQ_LABELS[i] + '</text>');
+          parts.push('<line x1="' + x + '" y1="' + padT + '" x2="' + x + '" y2="' + (H - padB) + '" stroke="' + (i === state.freqIdx ? "rgba(251,191,36,0.42)" : "rgba(148,163,184,0.18)") + '" stroke-width="' + (i === state.freqIdx ? "1.2" : "0.7") + '" />');
+          var showLbl = !state.hfMode || (i % 2 === 0 || i === state.freqIdx || i === freqs.length - 1);
+          if (showLbl) {
+            parts.push('<text x="' + x + '" y="' + (H - 5) + '" text-anchor="middle" fill="' + (i === state.freqIdx ? "#fbbf24" : "#94a3b8") + '" font-size="' + (state.hfMode ? "7.2" : "8.3") + '" font-weight="700">' + labels[i] + '</text>');
+          }
         }
 
-        // Bağlantı çizgileri (Sağ/Sol Hava Yolu)
         ["R", "L"].forEach(function (ear) {
           var acPts = state.points
-            .filter(function (p) { return p.ear === ear && (p.trans === "air" || p.trans === "insert") && !p.nr; })
-            .sort(function (a, b) { return a.freqIdx - b.freqIdx; });
+            .filter(function (p) { return p.ear === ear && (p.trans === "air" || p.trans === "insert") && !p.nr && freqs.indexOf(p.freqHz) !== -1; })
+            .sort(function (a, b) { return a.freqHz - b.freqHz; });
           if (acPts.length > 1) {
             var d = acPts.map(function (p, idx) {
-              return (idx === 0 ? "M" : "L") + fx(p.freqIdx).toFixed(1) + "," + dy(p.db).toFixed(1);
+              return (idx === 0 ? "M" : "L") + fx(freqs.indexOf(p.freqHz)).toFixed(1) + "," + dy(p.db).toFixed(1);
             }).join(" ");
             parts.push('<path d="' + d + '" fill="none" stroke="' + (ear === "R" ? "#ef4444" : "#3b82f6") + '" stroke-width="1.6" stroke-dasharray="' + (ear === "L" ? "4 2" : "none") + '" />');
           }
         });
 
-        // Kaydedilen Eşik Sembolleri
         state.points.forEach(function (p) {
-          var px = fx(p.freqIdx), py = dy(p.db);
+          var fIdx = freqs.indexOf(p.freqHz);
+          if (fIdx === -1) return;
+          var px = fx(fIdx), py = dy(p.db);
           var col = p.ear === "R" ? "#f87171" : "#60a5fa";
           if (p.trans === "sf") col = "#34d399";
           if (p.trans === "bone") {
@@ -1456,59 +1328,65 @@
           }
         });
 
-        // Aktif Frekans + Şiddet İmleci
         var cx = fx(state.freqIdx), cy = dy(state.ch1Db);
         var curCol = state.ear === "R" ? "#fca5a5" : "#93c5fd";
         parts.push('<line x1="' + (cx - 7).toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + (cx + 7).toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="' + curCol + '" stroke-width="1.2" opacity="0.9" />');
         parts.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="6" fill="none" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="2 2" />');
-
         svg.innerHTML = parts.join("");
       }
 
       /* =====================================================================
-         4. ARAYÜZ SENKRONİZASYONU
+         5. ARAYÜZ SENKRONİZASYONU (Türkçe/İngilizce Dijital LCD)
          ===================================================================== */
       function renderUI() {
-        var f = FREQS[state.freqIdx];
-        document.getElementById("lcdFreqHead").textContent = f + " Hz · " + (state.ch1Stim === "speech" ? "Konuşma" : "Saf Ses");
-        document.getElementById("lcdChHead").textContent =
-          "K1: " + state.ch1Db + " dB (" + state.ear + ") | K2: " + (state.ch2Mask === "off" ? "OFF" : state.ch2Db + " " + MASK_LABELS[state.ch2Mask]);
-        document.getElementById("lcdStoreCount").textContent = "Kayıtlı Eşik: " + state.points.length;
-        document.getElementById("lcdModeState").textContent =
-          (state.reverse ? "REVERSE" : STIM_LABELS[state.ch1Stim]) + " · " + state.ch1Step + " dB";
+        var freqs = activeFreqs();
+        if (state.freqIdx >= freqs.length) state.freqIdx = freqs.length - 1;
+        var f = freqs[state.freqIdx];
+        var fTxt = f >= 1000 && f % 1000 === 0 ? (f / 1000) + "000 Hz" : f + " Hz";
 
-        // Maske gerekli uyarısı (basit IA kuralı: K1 > 40 dB ve K2 OFF ise uyar)
+        var stimTrMap = { pure: "Saf Ses", warble: "Warble Ton", pulse: "Darbeli", cont: "Sürekli", speech: "Konuşma" };
+        var stimEnMap = { pure: "Pure Tone", warble: "Warble", pulse: "Pulsed", cont: "Continuous", speech: "Speech" };
+
+        document.getElementById("lcdFreqHead").textContent =
+          fTxt + " · " + (state.hfMode ? "HF · " : "") + L(stimTrMap[state.ch1Stim], stimEnMap[state.ch1Stim]);
+        document.getElementById("lcdChHead").textContent =
+          L("K1: ", "CH1: ") + state.ch1Db + " dB (" + state.ear + ") | " +
+          L("K2: ", "CH2: ") + (state.ch2Mask === "off" ? L("KAPALI", "OFF") : state.ch2Db + " " + MASK_CODES[state.ch2Mask]);
+        document.getElementById("lcdStoreCount").textContent = L("Kayıtlı Eşik: ", "Stored: ") + state.points.length;
+        document.getElementById("lcdModeState").textContent =
+          (state.reverse ? L("TERS (SÜREKLİ)", "REV") : L(stimTrMap[state.ch1Stim].toUpperCase(), STIM_CODES[state.ch1Stim])) +
+          " · " + state.ch1Step + " dB";
+
         var iaThreshold = state.ch1Trans === "insert" ? 60 : (state.ch1Trans === "bone" ? 0 : 40);
         var needMask = state.ch2Mask === "off" && state.ch1Db >= iaThreshold && state.ch1Trans !== "sf";
-        document.getElementById("lcdMaskWarn").classList.toggle("is-vis", needMask);
+        var warnEl = document.getElementById("lcdMaskWarn");
+        warnEl.textContent = L("! MASKE GEREKLİ", "! MASK REQUIRED");
+        warnEl.classList.toggle("is-vis", needMask);
 
-        // Sol Mini LCD
+        document.getElementById("miniCh1Lbl").textContent = L("KANAL 1", "CHANNEL 1");
+        document.getElementById("miniCh2Lbl").textContent = L("KANAL 2", "CHANNEL 2");
         var earBadge = document.getElementById("miniEarBadge");
-        earBadge.textContent = state.ear === "R" ? "SAĞ (R)" : "SOL (L)";
+        earBadge.textContent = state.ear === "R" ? L("SAĞ (R)", "RIGHT (R)") : L("SOL (L)", "LEFT (L)");
         earBadge.className = "ac40-ear-badge " + (state.ear === "R" ? "is-r" : "is-l");
         document.getElementById("miniCh1Db").innerHTML = state.ch1Db + "<small>dB HL</small>";
-        document.getElementById("miniCh1Trans").textContent = TRANS_LABELS[state.ch1Trans];
-        document.getElementById("miniCh1Stim").textContent = STIM_LABELS[state.ch1Stim];
+        document.getElementById("miniCh1Trans").textContent = TRANS_CODES[state.ch1Trans];
+        document.getElementById("miniCh1Stim").textContent = STIM_CODES[state.ch1Stim];
         document.getElementById("miniCh1Step").textContent = state.ch1Step + " dB";
 
-        // Sağ Mini LCD
-        document.getElementById("miniMaskBadge").textContent = state.ch2Mask === "off" ? "MASK OFF" : MASK_LABELS[state.ch2Mask];
-        document.getElementById("miniCh2Db").innerHTML = state.ch2Mask === "off" ? "OFF<small></small>" : (state.ch2Db + "<small>dB HL</small>");
-        document.getElementById("miniCh2Trans").textContent = TRANS_LABELS[state.ch2Trans];
-        document.getElementById("miniCh2Sync").textContent = state.syncTrack ? "SYNC" : "SERBEST";
+        document.getElementById("miniMaskBadge").textContent = state.ch2Mask === "off" ? L("MASKE KAPALI", "MASK OFF") : MASK_CODES[state.ch2Mask];
+        document.getElementById("miniCh2Db").innerHTML = state.ch2Mask === "off" ? (L("KAPALI", "OFF") + "<small></small>") : (state.ch2Db + "<small>dB HL</small>");
+        document.getElementById("miniCh2Trans").textContent = TRANS_CODES[state.ch2Trans];
+        document.getElementById("miniCh2Sync").textContent = state.syncTrack ? L("SENKRON", "SYNC") : L("SERBEST", "INDEP");
         document.getElementById("miniCh2Step").textContent = state.ch2Step + " dB";
 
-        // Potansiyometre okumaları & dönme açıları
+        // Vektörel SVG kadran dönüşü & keskin metin
         document.getElementById("dialReadoutLeft").textContent = state.ch1Db + " dB";
         document.getElementById("dialReadoutRight").textContent = state.ch2Mask === "off" ? "OFF" : (state.ch2Db + " dB");
         document.getElementById("dialWheelLeft").setAttribute("aria-valuenow", String(state.ch1Db));
         document.getElementById("dialWheelRight").setAttribute("aria-valuenow", String(state.ch2Db));
-        document.getElementById("dialWheelLeft").style.transform = "rotate(" + state.dialAngleLeft.toFixed(1) + "deg)";
-        document.getElementById("dialCapLeft").style.transform = "rotate(" + (-state.dialAngleLeft).toFixed(1) + "deg)";
-        document.getElementById("dialWheelRight").style.transform = "rotate(" + state.dialAngleRight.toFixed(1) + "deg)";
-        document.getElementById("dialCapRight").style.transform = "rotate(" + (-state.dialAngleRight).toFixed(1) + "deg)";
+        document.getElementById("dialRotLeft").setAttribute("transform", "rotate(" + state.dialAngleLeft.toFixed(1) + " 100 100)");
+        document.getElementById("dialRotRight").setAttribute("transform", "rotate(" + state.dialAngleRight.toFixed(1) + " 100 100)");
 
-        // Şerit butonları
         Array.prototype.forEach.call(document.querySelectorAll("[data-ch1-trans]"), function (b) {
           b.classList.toggle("is-on", b.getAttribute("data-ch1-trans") === state.ch1Trans);
         });
@@ -1522,10 +1400,9 @@
           b.classList.toggle("is-on", b.getAttribute("data-ch2-mask") === state.ch2Mask);
         });
 
-        // Membran LED durumları
         document.getElementById("k1AirIns").classList.toggle("is-on", state.ch1Trans === "air" || state.ch1Trans === "insert");
         document.getElementById("k1BoneSf").classList.toggle("is-on", state.ch1Trans === "bone" || state.ch1Trans === "sf");
-        document.getElementById("k1StimCycle").classList.toggle("is-on", state.ch1Stim !== "pure");
+        document.getElementById("k1HfToggle").classList.toggle("is-on", state.hfMode);
         document.getElementById("k1Step").classList.toggle("is-on", state.ch1Step === 1);
         document.getElementById("k2Trans").classList.toggle("is-on", state.ch2Mask !== "off");
         document.getElementById("k2Mask").classList.toggle("is-on", state.ch2Mask !== "off");
@@ -1537,7 +1414,7 @@
         document.getElementById("btnMonitor").classList.toggle("is-on", state.monitor);
         document.getElementById("btnPulseShort").classList.toggle("is-on", state.ch1Stim === "pulse");
         document.getElementById("btnSyncCenter").classList.toggle("is-on", state.syncTrack);
-        document.getElementById("keyEarSub").textContent = state.ear === "R" ? "Sağ" : "Sol";
+        document.getElementById("keyEarSub").textContent = state.ear;
         document.getElementById("skPure").classList.toggle("is-on", state.ch1Stim !== "speech");
         document.getElementById("skSpeech").classList.toggle("is-on", state.ch1Stim === "speech");
 
@@ -1545,7 +1422,44 @@
       }
 
       /* =====================================================================
-         5. POTANSİYOMETRE DÖNDÜRME FİZİĞİ (Dokunma Çakışması Korumalı)
+         6. UZUN BASMA (LONG-PRESS) TÜRKÇE KLİNİK İPUCU BALONCUĞU
+         ===================================================================== */
+      var tooltipEl = document.getElementById("ac40Tooltip");
+      var tipTimer = null;
+      var tipHideTimer = null;
+
+      function hideTooltip() {
+        if (!tooltipEl) return;
+        tooltipEl.classList.remove("is-open");
+        tooltipEl.setAttribute("aria-hidden", "true");
+        if (tipHideTimer) { clearTimeout(tipHideTimer); tipHideTimer = null; }
+      }
+
+      function showTooltipFor(el) {
+        if (!el || !tooltipEl) return;
+        var key = el.getAttribute("data-tip-key");
+        var info = KEY_TIPS[key];
+        if (!info) return;
+        tooltipEl.innerHTML = '<span class="ac40-tooltip-title">' + info.t + '</span>' + info.d;
+        tooltipEl.classList.add("is-open");
+        tooltipEl.setAttribute("aria-hidden", "false");
+
+        var r = el.getBoundingClientRect();
+        var tw = tooltipEl.offsetWidth || 260;
+        var th = tooltipEl.offsetHeight || 68;
+        var left = Math.max(12, Math.min(window.innerWidth - tw - 12, r.left + r.width / 2 - tw / 2));
+        var top = r.top - th - 10;
+        if (top < 12) top = Math.min(window.innerHeight - th - 12, r.bottom + 10);
+        tooltipEl.style.left = left.toFixed(0) + "px";
+        tooltipEl.style.top = top.toFixed(0) + "px";
+
+        vibrate(12);
+        if (tipHideTimer) clearTimeout(tipHideTimer);
+        tipHideTimer = setTimeout(hideTooltip, 4200);
+      }
+
+      /* =====================================================================
+         7. POTANSİYOMETRE DÖNDÜRME FİZİĞİ
          ===================================================================== */
       function stepChannelDb(which, deltaSteps) {
         if (!deltaSteps) return;
@@ -1577,10 +1491,13 @@
         renderUI();
       }
 
+      var activeDialDrag = false;
+
       function bindRotaryWheel(elId, which) {
         var el = document.getElementById(elId);
         if (!el) return;
         var drag = null;
+        var lpTimer = null;
 
         function getAngleDeg(cx, cy, px, py) {
           return Math.atan2(py - cy, px - cx) * (180 / Math.PI);
@@ -1589,7 +1506,10 @@
         el.addEventListener("pointerdown", function (ev) {
           ev.preventDefault();
           ev.stopPropagation();
+          activeDialDrag = true;
+          requestFullscreenOnce();
           ensureAudioCtx();
+          hideTooltip();
           var r = el.getBoundingClientRect();
           var cx = r.left + r.width / 2;
           var cy = r.top + r.height / 2;
@@ -1597,10 +1517,17 @@
             pid: ev.pointerId,
             cx: cx,
             cy: cy,
+            startX: ev.clientX,
+            startY: ev.clientY,
             lastAngle: getAngleDeg(cx, cy, ev.clientX, ev.clientY),
             lastY: ev.clientY,
-            accum: 0
+            accum: 0,
+            moved: false
           };
+          if (lpTimer) clearTimeout(lpTimer);
+          lpTimer = setTimeout(function () {
+            if (drag && !drag.moved) showTooltipFor(el);
+          }, 500);
           if (el.setPointerCapture) {
             try { el.setPointerCapture(ev.pointerId); } catch (_) {}
           }
@@ -1610,6 +1537,10 @@
           if (!drag || ev.pointerId !== drag.pid) return;
           ev.preventDefault();
           ev.stopPropagation();
+          if (Math.hypot(ev.clientX - drag.startX, ev.clientY - drag.startY) > 6) {
+            drag.moved = true;
+            if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
+          }
           var ang = getAngleDeg(drag.cx, drag.cy, ev.clientX, ev.clientY);
           var da = ang - drag.lastAngle;
           if (da > 180) da -= 360;
@@ -1618,25 +1549,20 @@
           drag.lastAngle = ang;
           drag.lastY = ev.clientY;
           drag.accum += (Math.abs(da) > Math.abs(dy) * 0.4 ? da : dy);
-          var stepDeg = 16;
-          while (drag.accum >= stepDeg) {
-            drag.accum -= stepDeg;
-            stepChannelDb(which, 1);
-          }
-          while (drag.accum <= -stepDeg) {
-            drag.accum += stepDeg;
-            stepChannelDb(which, -1);
-          }
+          var stepDeg = 15;
+          while (drag.accum >= stepDeg) { drag.accum -= stepDeg; stepChannelDb(which, 1); }
+          while (drag.accum <= -stepDeg) { drag.accum += stepDeg; stepChannelDb(which, -1); }
         });
 
         function endDrag(ev) {
+          if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
           if (!drag || ev.pointerId !== drag.pid) return;
           ev.stopPropagation();
           drag = null;
+          activeDialDrag = false;
         }
         el.addEventListener("pointerup", endDrag);
         el.addEventListener("pointercancel", endDrag);
-
         el.addEventListener("touchstart", function (ev) { ev.stopPropagation(); }, { passive: false });
         el.addEventListener("touchmove", function (ev) { ev.stopPropagation(); }, { passive: false });
 
@@ -1648,84 +1574,145 @@
         }, { passive: false });
 
         el.addEventListener("keydown", function (ev) {
-          if (ev.key === "ArrowUp" || ev.key === "ArrowRight") {
-            ev.preventDefault();
-            stepChannelDb(which, 1);
-          } else if (ev.key === "ArrowDown" || ev.key === "ArrowLeft") {
-            ev.preventDefault();
-            stepChannelDb(which, -1);
-          }
+          if (ev.key === "ArrowUp" || ev.key === "ArrowRight") { ev.preventDefault(); stepChannelDb(which, 1); }
+          else if (ev.key === "ArrowDown" || ev.key === "ArrowLeft") { ev.preventDefault(); stepChannelDb(which, -1); }
         });
       }
 
       /* =====================================================================
-         6. BÖLGESEL AKILLI ZOOM (SMART-ZONE FOCUS), PINCH-TO-ZOOM & PAN
+         8. FULLSCREEN API (Mobil Durum & Bildirim Çubuğu Gizleme)
          ===================================================================== */
-      var viewport = document.getElementById("ac40Viewport");
-      var camera = document.getElementById("ac40Camera");
-      var board = document.getElementById("ac40Board");
-      var zoomBadge = document.getElementById("zoomStatusBadge");
+      var fsAttemptedAuto = false;
+      var fsBtn = document.getElementById("btnFsToggle");
 
-      // Bölge merkez ofsetleri (pano ortasına göre %): (50 - zoneCenterPct)
-      var ZONES = {
-        screen: { label: "1 · Ekran & Fonksiyon", scale: 2.30, xPct: 50.0, yPct: 32.0 },
-        ch1:    { label: "2 · Sol Panel (K1)",    scale: 2.22, xPct: 20.5, yPct: 59.5 },
-        center: { label: "3 · Kontrol Merkezi",   scale: 2.32, xPct: 50.0, yPct: 64.0 },
-        ch2:    { label: "4 · Sağ Panel (K2)",    scale: 2.22, xPct: 79.5, yPct: 59.5 }
-      };
+      function isFullscreenNow() {
+        return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+      }
 
-      function applyCamera(animate) {
-        if (animate) camera.classList.add("is-animated");
-        else camera.classList.remove("is-animated");
-        camera.style.transform =
-          "translate3d(" + state.tx.toFixed(1) + "px, " + state.ty.toFixed(1) + "px, 0) scale(" + state.zoom.toFixed(3) + ")";
-        var zoneTxt = state.activeZone && ZONES[state.activeZone] ? (" · " + ZONES[state.activeZone].label) : " (Tüm Panel)";
-        zoomBadge.textContent = "Görünüm: " + state.zoom.toFixed(1) + "x" + zoneTxt;
+      function syncFsBtn() {
+        if (fsBtn) fsBtn.classList.toggle("is-active", isFullscreenNow());
+      }
 
-        Array.prototype.forEach.call(document.querySelectorAll("[data-focus-zone]"), function (b) {
-          b.classList.toggle("is-active", b.getAttribute("data-focus-zone") === state.activeZone);
-        });
-        Array.prototype.forEach.call(document.querySelectorAll("[data-zone-frame]"), function (f) {
-          f.classList.toggle("is-focused", f.getAttribute("data-zone-frame") === state.activeZone);
+      function requestFullscreenSafe() {
+        try {
+          var el = document.documentElement;
+          if (el.requestFullscreen) {
+            el.requestFullscreen({ navigationUI: "hide" }).catch(function () {
+              el.requestFullscreen().catch(function () {});
+            });
+          } else if (el.webkitRequestFullscreen) {
+            el.webkitRequestFullscreen();
+          } else if (el.msRequestFullscreen) {
+            el.msRequestFullscreen();
+          }
+        } catch (_) {}
+      }
+
+      function exitFullscreenSafe() {
+        try {
+          if (document.exitFullscreen) document.exitFullscreen().catch(function () {});
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+          else if (document.msExitFullscreen) document.msExitFullscreen();
+        } catch (_) {}
+      }
+
+      function requestFullscreenOnce() {
+        if (fsAttemptedAuto || navigator.webdriver) return;
+        fsAttemptedAuto = true;
+        if (!isFullscreenNow()) requestFullscreenSafe();
+      }
+
+      document.addEventListener("fullscreenchange", syncFsBtn);
+      document.addEventListener("webkitfullscreenchange", syncFsBtn);
+      if (fsBtn) {
+        fsBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          playMembraneClick();
+          if (isFullscreenNow()) exitFullscreenSafe();
+          else requestFullscreenSafe();
         });
       }
 
-      function focusZone(zoneKey) {
-        var z = ZONES[zoneKey];
-        if (!z) return resetZoom();
-        // CSS transform animasyonundan etkilenmeyen gerçek düzen boyutunu kullan
-        var baseW = board.offsetWidth || board.getBoundingClientRect().width;
-        var baseH = board.offsetHeight || board.getBoundingClientRect().height;
-        var dx = (0.5 - z.xPct / 100) * baseW * z.scale;
-        var dy = (0.5 - z.yPct / 100) * baseH * z.scale;
-        state.zoom = z.scale;
-        state.tx = dx;
-        state.ty = dy;
-        state.activeZone = zoneKey;
-        playMembraneClick();
-        vibrate(10);
-        applyCamera(true);
+      /* =====================================================================
+         9. 5.0X KESKİN VEKTÖREL ZOOM, 3.5X ÇİFT DOKUNUŞ & PAN
+         ===================================================================== */
+      var MAX_ZOOM = 5.0;
+      var DOUBLE_TAP_ZOOM = 3.5;
+      var viewport = document.getElementById("ac40Viewport");
+      var camera = document.getElementById("ac40Camera");
+      var movingClearTimer = null;
+
+      function clampPan(z, tx, ty) {
+        if (z <= 1.01) return { x: 0, y: 0 };
+        var vw = viewport.clientWidth || window.innerWidth;
+        var vh = viewport.clientHeight || window.innerHeight;
+        var maxX = vw * (z - 1) * 0.55;
+        var maxY = vh * (z - 1) * 0.55;
+        return {
+          x: Math.max(-maxX, Math.min(maxX, tx)),
+          y: Math.max(-maxY, Math.min(maxY, ty))
+        };
+      }
+
+      function applyCamera(animate) {
+        camera.classList.add("is-moving");
+        if (animate) camera.classList.add("is-animated");
+        else camera.classList.remove("is-animated");
+
+        var c = clampPan(state.zoom, state.tx, state.ty);
+        state.tx = c.x;
+        state.ty = c.y;
+        camera.style.transform =
+          "translate3d(" + state.tx.toFixed(1) + "px, " + state.ty.toFixed(1) + "px, 0) scale(" + state.zoom.toFixed(3) + ")";
+
+        if (movingClearTimer) clearTimeout(movingClearTimer);
+        movingClearTimer = setTimeout(function () {
+          // Hareket durduğunda will-change kaldırılır -> tarayıcı SVG/yazıları 5x net rasterize eder
+          camera.classList.remove("is-moving");
+        }, animate ? 390 : 120);
       }
 
       function resetZoom() {
         state.zoom = 1;
         state.tx = 0;
         state.ty = 0;
-        state.activeZone = null;
         applyCamera(true);
       }
 
-      // Pinch-to-zoom & 1-parmak/fare pan (tuşlar/enkoderler hariç)
+      function setZoom(z, tx, ty) {
+        state.zoom = Math.max(1, Math.min(MAX_ZOOM, z));
+        if (typeof tx === "number") state.tx = tx;
+        if (typeof ty === "number") state.ty = ty;
+        applyCamera(true);
+      }
+
+      function doubleTapAt(clientX, clientY) {
+        hideTooltip();
+        if (state.zoom >= 1.35) {
+          resetZoom();
+          return;
+        }
+        var r = viewport.getBoundingClientRect();
+        var vcx = r.left + r.width / 2;
+        var vcy = r.top + r.height / 2;
+        var tx = -(clientX - vcx) * DOUBLE_TAP_ZOOM;
+        var ty = -(clientY - vcy) * DOUBLE_TAP_ZOOM;
+        setZoom(DOUBLE_TAP_ZOOM, tx, ty);
+      }
+
       var pointers = {};
       var panStart = null;
       var pinchStart = null;
+      var lastTap = { t: 0, x: 0, y: 0 };
 
-      function isInteractiveTarget(t) {
-        return !!(t && t.closest && t.closest("button, .ac40-dial-wheel, .ac40-dial-slot, .ac40-softkeys, .ac40-strip, .ac40-corner-reset"));
+      function isDialOrPresent(t) {
+        return !!(t && t.closest && t.closest(".ac40-dial-wheel, .ac40-dial-slot, #btnTonePresent, .ac40-hud-dock"));
       }
 
       viewport.addEventListener("pointerdown", function (ev) {
-        if (isInteractiveTarget(ev.target)) return;
+        requestFullscreenOnce();
+        hideTooltip();
+        if (isDialOrPresent(ev.target)) return;
         pointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
         var keys = Object.keys(pointers);
         if (keys.length === 2) {
@@ -1760,19 +1747,17 @@
           var dist = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
           var midX = (p1.x + p2.x) / 2;
           var midY = (p1.y + p2.y) / 2;
-          state.zoom = Math.max(1, Math.min(3.2, pinchStart.zoom * (dist / pinchStart.dist)));
+          state.zoom = Math.max(1, Math.min(MAX_ZOOM, pinchStart.zoom * (dist / pinchStart.dist)));
           state.tx = pinchStart.tx + (midX - pinchStart.midX);
           state.ty = pinchStart.ty + (midY - pinchStart.midY);
-          state.activeZone = null;
           applyCamera(false);
         } else if (keys.length === 1 && panStart && panStart.pid === ev.pointerId) {
           var dx = ev.clientX - panStart.x;
           var dy = ev.clientY - panStart.y;
-          if (Math.hypot(dx, dy) > 6) panStart.moved = true;
+          if (Math.hypot(dx, dy) > 8) panStart.moved = true;
           if (state.zoom > 1.02 && panStart.moved) {
             state.tx = panStart.tx + dx;
             state.ty = panStart.ty + dy;
-            state.activeZone = null;
             applyCamera(false);
           }
         }
@@ -1783,10 +1768,14 @@
         delete pointers[ev.pointerId];
         if (Object.keys(pointers).length < 2) pinchStart = null;
         if (Object.keys(pointers).length === 0) panStart = null;
-        if (wasTap) {
-          var guide = ev.target && ev.target.closest ? ev.target.closest("[data-zone-frame]") : null;
-          if (guide) {
-            focusZone(guide.getAttribute("data-zone-frame"));
+
+        if (wasTap && !isDialOrPresent(ev.target)) {
+          var now = Date.now();
+          if (now - lastTap.t <= 320 && Math.hypot(ev.clientX - lastTap.x, ev.clientY - lastTap.y) <= 32) {
+            lastTap.t = 0;
+            doubleTapAt(ev.clientX, ev.clientY);
+          } else {
+            lastTap = { t: now, x: ev.clientX, y: ev.clientY };
           }
         }
       }
@@ -1794,114 +1783,131 @@
       viewport.addEventListener("pointercancel", onPointerUpViewport);
 
       viewport.addEventListener("wheel", function (ev) {
-        if (isInteractiveTarget(ev.target)) return;
+        if (ev.target && ev.target.closest && ev.target.closest(".ac40-dial-wheel")) return;
         ev.preventDefault();
-        var factor = ev.deltaY < 0 ? 1.12 : 0.89;
-        var next = Math.max(1, Math.min(3.2, state.zoom * factor));
+        var factor = ev.deltaY < 0 ? 1.14 : 0.87;
+        var next = Math.max(1, Math.min(MAX_ZOOM, state.zoom * factor));
         state.zoom = next;
-        if (next <= 1.02) { state.tx = 0; state.ty = 0; state.activeZone = null; }
+        if (next <= 1.02) { state.tx = 0; state.ty = 0; }
         applyCamera(false);
       }, { passive: false });
 
       /* =====================================================================
-         7. JİROSKOP DERİNLİK & DİNAMİK GÖLGE MOTORU (±10° CLAMPING)
+         10. JİROSKOP DERİNLİK MOTORU (±18° CLAMPING + AKICI rAF LERP)
          ===================================================================== */
-      var gyroBtn = document.getElementById("btnGyroToggle");
       var gyroBase = null;
-      var gyroEnabled = false;
+      var targetTilt = { b: 0, g: 0 };
+      var currTilt = { b: 0, g: 0 };
+      var tiltRaf = null;
 
-      function clamp10(v) {
-        return Math.max(-10, Math.min(10, v));
+      function clamp18(v) {
+        return Math.max(-18, Math.min(18, v));
       }
 
-      function applyTiltAngles(rawBeta, rawGamma) {
-        var gx = clamp10(rawGamma);
-        var gy = clamp10(rawBeta);
-        state.gyroGamma = gx;
-        state.gyroBeta = gy;
+      function writeTiltStyles(b, g) {
+        state.gyroBeta = b;
+        state.gyroGamma = g;
         var root = document.documentElement.style;
-        // Ters perspektif düzeltmesi ve yumuşak ±10° fiziksel açı
-        root.setProperty("--gx", (gx * 0.55).toFixed(2));
-        root.setProperty("--gy", (-gy * 0.55).toFixed(2));
-        root.setProperty("--sh-x", (-gx * 0.65).toFixed(2) + "px");
-        root.setProperty("--sh-y", (5 + gy * 0.45).toFixed(2) + "px");
-        root.setProperty("--spec-x", (50 + gx * 2.6).toFixed(1) + "%");
-        root.setProperty("--spec-y", (28 - gy * 2.0).toFixed(1) + "%");
+        root.setProperty("--gx", (g * 0.72).toFixed(2));
+        root.setProperty("--gy", (-b * 0.72).toFixed(2));
+        root.setProperty("--sh-x", (-g * 0.78).toFixed(2) + "px");
+        root.setProperty("--sh-y", (7 + b * 0.52).toFixed(2) + "px");
+        root.setProperty("--spec-x", (50 + g * 2.8).toFixed(1) + "%");
+        root.setProperty("--spec-y", (26 - b * 2.2).toFixed(1) + "%");
+      }
+
+      function tickTilt() {
+        var db = targetTilt.b - currTilt.b;
+        var dg = targetTilt.g - currTilt.g;
+        if (Math.abs(db) < 0.04 && Math.abs(dg) < 0.04) {
+          currTilt.b = targetTilt.b;
+          currTilt.g = targetTilt.g;
+          writeTiltStyles(currTilt.b, currTilt.g);
+          tiltRaf = null;
+          return;
+        }
+        currTilt.b += db * 0.28;
+        currTilt.g += dg * 0.28;
+        writeTiltStyles(currTilt.b, currTilt.g);
+        tiltRaf = requestAnimationFrame(tickTilt);
+      }
+
+      function applyTiltAngles(rawBeta, rawGamma, immediate) {
+        var b = clamp18(rawBeta);
+        var g = clamp18(rawGamma);
+        targetTilt.b = b;
+        targetTilt.g = g;
+        if (immediate) {
+          currTilt.b = b;
+          currTilt.g = g;
+          if (tiltRaf) { cancelAnimationFrame(tiltRaf); tiltRaf = null; }
+          writeTiltStyles(b, g);
+        } else if (!tiltRaf) {
+          tiltRaf = requestAnimationFrame(tickTilt);
+        }
       }
 
       function handleDeviceOrientation(ev) {
         if (typeof ev.beta !== "number" || typeof ev.gamma !== "number") return;
-        if (!gyroBase) {
-          gyroBase = { beta: ev.beta, gamma: ev.gamma };
-        }
-        var relB = ev.beta - gyroBase.beta;
-        var relG = ev.gamma - gyroBase.gamma;
-        applyTiltAngles(relB, relG);
+        if (!gyroBase) gyroBase = { beta: ev.beta, gamma: ev.gamma };
+        applyTiltAngles(ev.beta - gyroBase.beta, ev.gamma - gyroBase.gamma, false);
       }
 
-      function enableGyro(fromUserClick) {
-        if (typeof DeviceOrientationEvent === "undefined") {
-          gyroBtn.textContent = "Jiro: Fare";
-          return;
-        }
-        if (fromUserClick && typeof DeviceOrientationEvent.requestPermission === "function") {
-          DeviceOrientationEvent.requestPermission().then(function (res) {
-            if (res === "granted") {
-              gyroBase = null;
-              window.addEventListener("deviceorientation", handleDeviceOrientation);
-              gyroEnabled = true;
-              gyroBtn.textContent = "Jiro: ±10° Açık";
-              gyroBtn.classList.add("is-active");
-            }
-          }).catch(function () {});
+      function initGyro() {
+        if (typeof DeviceOrientationEvent === "undefined") return;
+        if (typeof DeviceOrientationEvent.requestPermission === "function") {
+          var askOnce = function () {
+            document.removeEventListener("pointerdown", askOnce);
+            DeviceOrientationEvent.requestPermission().then(function (res) {
+              if (res === "granted") {
+                gyroBase = null;
+                window.addEventListener("deviceorientation", handleDeviceOrientation);
+              }
+            }).catch(function () {});
+          };
+          document.addEventListener("pointerdown", askOnce, { once: true });
         } else {
-          gyroBase = null;
           window.addEventListener("deviceorientation", handleDeviceOrientation);
-          gyroEnabled = true;
-          gyroBtn.textContent = "Jiro: ±10° Açık";
-          gyroBtn.classList.add("is-active");
         }
       }
 
-      // Masaüstü önizleme için çok hafif fare eğimi (yalnızca aktif jiroskop sensör verisi yokken)
+      var manualTiltLockedUntil = 0;
+
+      // Masaüstünde sensör yokken hafif eğim derinliği (tekerlek sürüklerken altımdan kaymasını önle)
       viewport.addEventListener("mousemove", function (ev) {
-        if (gyroBase !== null) return;
+        if (gyroBase !== null || activeDialDrag || Date.now() < manualTiltLockedUntil) return;
         var r = viewport.getBoundingClientRect();
         var nx = ((ev.clientX - r.left) / Math.max(1, r.width) - 0.5) * 14;
         var ny = ((ev.clientY - r.top) / Math.max(1, r.height) - 0.5) * 14;
-        applyTiltAngles(ny, nx);
+        applyTiltAngles(ny, nx, false);
       });
 
-      // Test & hata ayıklama için güvenli API (sadece salt okunur durum / clamp testi)
       window.__AC40_PROTO__ = {
-        getState: function () {
-          return Object.assign({}, state, { pointCount: state.points.length });
-        },
-        focusZone: focusZone,
+        getState: function () { return Object.assign({}, state, { pointCount: state.points.length, freqHz: activeFreqs()[state.freqIdx] }); },
+        doubleTapAt: doubleTapAt,
+        setZoom: setZoom,
         resetZoom: resetZoom,
-        applyTiltAngles: applyTiltAngles
+        applyTiltAngles: function (b, g) {
+          manualTiltLockedUntil = Date.now() + 2000;
+          applyTiltAngles(b, g, true);
+        },
+        showTooltipFor: showTooltipFor
       };
 
       /* =====================================================================
-         8. KLİNİK EYLEM BAĞLANTILARI
+         11. KLİNİK EYLEM & UZUN BASMA BAĞLANTILARI
          ===================================================================== */
       function storeThreshold(nrFlag) {
+        var fHz = activeFreqs()[state.freqIdx];
         var existingIdx = -1;
         for (var i = 0; i < state.points.length; i++) {
           var p = state.points[i];
-          if (p.freqIdx === state.freqIdx && p.ear === state.ear && p.trans === state.ch1Trans) {
+          if (p.freqHz === fHz && p.ear === state.ear && p.trans === state.ch1Trans) {
             existingIdx = i;
             break;
           }
         }
-        var rec = {
-          freqIdx: state.freqIdx,
-          ear: state.ear,
-          trans: state.ch1Trans,
-          db: state.ch1Db,
-          nr: !!nrFlag,
-          masked: state.ch2Mask !== "off"
-        };
+        var rec = { freqHz: fHz, ear: state.ear, trans: state.ch1Trans, db: state.ch1Db, nr: !!nrFlag, masked: state.ch2Mask !== "off" };
         if (existingIdx !== -1) state.points[existingIdx] = rec;
         else state.points.push(rec);
         renderUI();
@@ -1911,9 +1917,10 @@
         ensureAudioCtx();
         playMembraneClick();
         vibrate(18);
+        var freqs = activeFreqs();
         switch (action) {
           case "freq-up":
-            if (state.freqIdx < FREQS.length - 1) state.freqIdx++;
+            if (state.freqIdx < freqs.length - 1) state.freqIdx++;
             if (isStimulusActive()) syncStimulusAudio();
             break;
           case "freq-down":
@@ -1930,12 +1937,12 @@
           case "k1-bone-sf":
             state.ch1Trans = state.ch1Trans === "bone" ? "sf" : "bone";
             break;
-          case "k1-stim-cycle": {
-            var order = ["pure", "warble", "pulse", "cont", "speech"];
-            state.ch1Stim = order[(order.indexOf(state.ch1Stim) + 1) % order.length];
+          case "toggle-hf":
+            state.hfMode = !state.hfMode;
+            if (!state.hfMode && state.freqIdx >= STD_FREQS.length) state.freqIdx = STD_FREQS.length - 1;
+            else if (state.hfMode && state.freqIdx < STD_FREQS.length) state.freqIdx = STD_FREQS.length; // 9 kHz'e atla
             if (isStimulusActive()) syncStimulusAudio();
             break;
-          }
           case "toggle-pulse":
             state.ch1Stim = state.ch1Stim === "pulse" ? "pure" : "pulse";
             if (isStimulusActive()) syncStimulusAudio();
@@ -1992,23 +1999,69 @@
         renderUI();
       }
 
+      // Uzun basma + normal basış yöneticisi (tuş & şerit butonları için ortak)
+      function attachButtonHandlers(btn, onNormalClick) {
+        var press = null;
+        btn.addEventListener("pointerdown", function (ev) {
+          ev.stopPropagation();
+          requestFullscreenOnce();
+          press = { x: ev.clientX, y: ev.clientY, longFired: false };
+          if (tipTimer) clearTimeout(tipTimer);
+          tipTimer = setTimeout(function () {
+            if (press) {
+              press.longFired = true;
+              showTooltipFor(btn);
+            }
+          }, 450);
+        });
+        btn.addEventListener("pointermove", function (ev) {
+          if (!press) return;
+          if (Math.hypot(ev.clientX - press.x, ev.clientY - press.y) > 10) {
+            if (tipTimer) { clearTimeout(tipTimer); tipTimer = null; }
+          }
+        });
+        var cancelPress = function () {
+          if (tipTimer) { clearTimeout(tipTimer); tipTimer = null; }
+        };
+        btn.addEventListener("pointercancel", cancelPress);
+        btn.addEventListener("pointerleave", cancelPress);
+        btn.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          if (tipTimer) { clearTimeout(tipTimer); tipTimer = null; }
+          if (press && press.longFired) {
+            press = null;
+            return;
+          }
+          press = null;
+          onNormalClick();
+        });
+      }
+
       Array.prototype.forEach.call(document.querySelectorAll("[data-action]"), function (btn) {
         var action = btn.getAttribute("data-action");
         if (action === "tone-present") {
+          var tpTipTimer = null;
           btn.addEventListener("pointerdown", function (ev) {
             ev.preventDefault();
             ev.stopPropagation();
+            requestFullscreenOnce();
             ensureAudioCtx();
             playMembraneClick();
             vibrate(18);
             state.manualHold = true;
             syncStimulusAudio();
+            if (tpTipTimer) clearTimeout(tpTipTimer);
+            tpTipTimer = setTimeout(function () {
+              if (state.manualHold) showTooltipFor(btn);
+            }, 650);
             if (btn.setPointerCapture) {
               try { btn.setPointerCapture(ev.pointerId); } catch (_) {}
             }
           });
           var relTone = function (ev) {
             ev.stopPropagation();
+            if (tpTipTimer) { clearTimeout(tpTipTimer); tpTipTimer = null; }
             if (!state.manualHold) return;
             state.manualHold = false;
             syncStimulusAudio();
@@ -2018,34 +2071,20 @@
           btn.addEventListener("pointerleave", relTone);
           return;
         }
-
-        btn.addEventListener("pointerdown", function (ev) {
-          ev.stopPropagation();
-        });
-        btn.addEventListener("click", function (ev) {
-          ev.preventDefault();
-          ev.stopPropagation();
-          handleAction(action);
-        });
+        attachButtonHandlers(btn, function () { handleAction(action); });
       });
 
       Array.prototype.forEach.call(document.querySelectorAll("[data-ch1-trans]"), function (btn) {
-        btn.addEventListener("click", function (ev) {
-          ev.stopPropagation();
-          ensureAudioCtx();
-          playMembraneClick();
-          vibrate(18);
+        attachButtonHandlers(btn, function () {
+          ensureAudioCtx(); playMembraneClick(); vibrate(18);
           state.ch1Trans = btn.getAttribute("data-ch1-trans");
           renderUI();
         });
       });
 
       Array.prototype.forEach.call(document.querySelectorAll("[data-ch1-stim]"), function (btn) {
-        btn.addEventListener("click", function (ev) {
-          ev.stopPropagation();
-          ensureAudioCtx();
-          playMembraneClick();
-          vibrate(18);
+        attachButtonHandlers(btn, function () {
+          ensureAudioCtx(); playMembraneClick(); vibrate(18);
           state.ch1Stim = btn.getAttribute("data-ch1-stim");
           if (isStimulusActive()) syncStimulusAudio();
           renderUI();
@@ -2053,22 +2092,16 @@
       });
 
       Array.prototype.forEach.call(document.querySelectorAll("[data-ch2-trans]"), function (btn) {
-        btn.addEventListener("click", function (ev) {
-          ev.stopPropagation();
-          ensureAudioCtx();
-          playMembraneClick();
-          vibrate(18);
+        attachButtonHandlers(btn, function () {
+          ensureAudioCtx(); playMembraneClick(); vibrate(18);
           state.ch2Trans = btn.getAttribute("data-ch2-trans");
           renderUI();
         });
       });
 
       Array.prototype.forEach.call(document.querySelectorAll("[data-ch2-mask]"), function (btn) {
-        btn.addEventListener("click", function (ev) {
-          ev.stopPropagation();
-          ensureAudioCtx();
-          playMembraneClick();
-          vibrate(18);
+        attachButtonHandlers(btn, function () {
+          ensureAudioCtx(); playMembraneClick(); vibrate(18);
           state.ch2Mask = btn.getAttribute("data-ch2-mask");
           if (isStimulusActive()) syncStimulusAudio();
           renderUI();
@@ -2076,29 +2109,13 @@
       });
 
       Array.prototype.forEach.call(document.querySelectorAll("[data-dial-step]"), function (btn) {
-        btn.addEventListener("pointerdown", function (ev) { ev.stopPropagation(); });
-        btn.addEventListener("click", function (ev) {
-          ev.preventDefault();
-          ev.stopPropagation();
+        attachButtonHandlers(btn, function () {
           var parts = btn.getAttribute("data-dial-step").split(":");
           stepChannelDb(parts[0], parseInt(parts[1], 10));
         });
       });
 
-      Array.prototype.forEach.call(document.querySelectorAll("[data-focus-zone]"), function (btn) {
-        btn.addEventListener("click", function (ev) {
-          ev.preventDefault();
-          ev.stopPropagation();
-          focusZone(btn.getAttribute("data-focus-zone"));
-        });
-      });
-
-      document.getElementById("btnResetTop").addEventListener("click", function (ev) {
-        ev.stopPropagation();
-        playMembraneClick();
-        resetZoom();
-      });
-      document.getElementById("btnResetCorner").addEventListener("click", function (ev) {
+      document.getElementById("btnResetZoom").addEventListener("click", function (ev) {
         ev.stopPropagation();
         playMembraneClick();
         resetZoom();
@@ -2108,29 +2125,25 @@
         ev.stopPropagation();
         state.audioEnabled = !state.audioEnabled;
         var b = ev.currentTarget;
-        b.textContent = state.audioEnabled ? "Ses: Açık" : "Ses: Kapalı";
         b.classList.toggle("is-active", state.audioEnabled);
         b.setAttribute("aria-pressed", state.audioEnabled ? "true" : "false");
         if (!state.audioEnabled) stopStimulusAudio();
         else { ensureAudioCtx(); playMembraneClick(); }
       });
 
-      gyroBtn.addEventListener("click", function (ev) {
-        ev.stopPropagation();
-        playMembraneClick();
-        enableGyro(true);
+      window.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape") { hideTooltip(); resetZoom(); }
       });
 
-      window.addEventListener("keydown", function (ev) {
-        if (ev.key === "Escape") resetZoom();
+      window.addEventListener("storage", function (ev) {
+        if (ev.key === "sudeloji_lang") { renderUI(); syncStimulusAudio(); }
       });
 
       bindRotaryWheel("dialWheelLeft", "left");
       bindRotaryWheel("dialWheelRight", "right");
-
-      // Başlat
-      enableGyro(false);
+      initGyro();
       renderUI();
+      syncStimulusAudio();
       applyCamera(false);
     })();
   </script>
