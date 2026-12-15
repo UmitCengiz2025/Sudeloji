@@ -1,489 +1,1216 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="light">
+<html lang="tr">
 <head>
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ffffff">
-  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
-
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>VNG Videonistagmografi · Sudeloji</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1e242c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>VNG · Videonistagmografi &amp; Kalorik Konsolu</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261243">
-  <link rel="stylesheet" href="/static/css/nx_glass_select.css?v=20261212v48">
-  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261212v67">
-  <style>.nx-a5-wrap{padding:8px 14px 12px;} .nx-a5-bar{margin-bottom:6px;padding:4px 0 6px;} .nx-konusan-cizgi-bar{margin-bottom:6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:6px;} .nx-a5-footer{margin-top:6px;padding-top:6px;} .nx-lcd{padding:8px 12px;margin-bottom:8px;} .nx-tick-inline-bar{padding:6px 10px;margin-bottom:8px;} .nx-a5-result{padding:7px 10px;font-size:12.5px;}</style>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="/config.js?v=20261210v32"></script>
-  <script src="/static/js/core/sud_static_api_shim.js?v=20261210v32"></script>
-  <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
-  <script src="/static/js/nx_glass_select.js?v=20261212v48"></script>
-  <script src="/static/js/nx_tactile_cihaz.js?v=20261212v43"></script>
-  <script src="/static/js/nx_ses_motoru.js?v=20261209v14"></script>
-  <script src="/static/js/nx_olcum_kayit.js?v=20261212v67" defer></script>
-  <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261243" defer></script>
-  <script src="/static/js/nx_ses_gorsellestirici.js?v=20261212v72"></script>
-  <script src="/static/js/core/sud_physical_device_ref.js?v=20261238" defer></script>
-  <script src="/static/js/core/device_sim_3d.js?v=20261248" defer></script>
+  <style>
+    :root {
+      --bg-stage: #1c222b;
+      --ink-light: #e2e8f0;
+      --oled-bg: #070b10;
+      --oled-line: rgba(148, 163, 184, 0.16);
+      --sh-x: 0px;
+      --sh-y: 7px;
+      --px: 0px;
+      --py: 0px;
+      --spec-x: 50%;
+      --spec-y: 22%;
+    }
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; width: 100vw; height: 100dvh; overflow: hidden; background: var(--bg-stage); color: var(--ink-light); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; user-select: none; }
+
+    .ac40-hud-dock { position: fixed; top: max(6px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); z-index: 70; display: flex; align-items: center; gap: 5px; pointer-events: auto; }
+    .ac40-hud-btn { width: 34px; height: 34px; min-width: 34px; min-height: 34px; padding: 0; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(12, 18, 28, 0.58); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #f1f5f9; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); transition: background-color 0.12s ease, transform 0.08s ease; }
+    .ac40-hud-btn:active { transform: scale(0.94); }
+    .ac40-hud-btn.is-active { background: rgba(15, 118, 110, 0.84); border-color: rgba(110, 231, 183, 0.5); }
+    .ac40-hud-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+
+    .ac40-viewport { position: relative; width: 100vw; height: 100dvh; display: flex; align-items: stretch; justify-content: stretch; overflow: hidden; background: #1c222b; touch-action: none; }
+    .ac40-camera { position: relative; width: 100%; height: 100%; display: flex; align-items: stretch; justify-content: stretch; transform-origin: center center; pointer-events: none; }
+    .ac40-camera.is-animated { transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .ac40-tilt { position: relative; width: 100%; height: 100%; perspective: 1400px; transform-style: preserve-3d; pointer-events: none; }
+    .ac40-board { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; container-type: inline-size; pointer-events: auto; }
+    .ac40-unibody { position: relative; width: 100%; height: 100%; background: linear-gradient(162deg, #3c4450 0%, #2b313c 48%, #20252f 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 6px rgba(0, 0, 0, 0.55); transform-style: preserve-3d; padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+    .ac40-grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.04; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E"); z-index: 1; }
+    .ac40-specular { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at var(--spec-x) var(--spec-y), rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 36%, transparent 72%); mix-blend-mode: soft-light; }
+
+    .ac40-chassis-head { position: relative; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 212px 2px 4px; font-size: clamp(9.5px, 0.9vw, 12px); font-weight: 700; letter-spacing: 0.06em; color: rgba(226, 232, 240, 0.72); flex: 0 0 auto; min-height: 36px; }
+    .ac40-chassis-brand { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .ac40-chassis-brand-short { display: none; }
+    .ac40-head-pills { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+    .ac40-head-pill { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 7px; border-radius: 6px; border: 1px solid rgba(148, 163, 184, 0.24); background: rgba(15, 23, 36, 0.86); color: #e2e8f0; font-size: clamp(8.5px, 0.76vw, 10.5px); font-weight: 700; letter-spacing: 0.02em; cursor: pointer; white-space: nowrap; touch-action: manipulation; }
+    .ac40-head-pill.is-report { border-color: rgba(45, 212, 191, 0.35); color: #99f6e4; }
+    .ac40-pill-dot { width: 6px; height: 6px; border-radius: 999px; background: #64748b; flex: 0 0 auto; }
+    .ac40-rep-short { display: none; }
+
+    .ac40-sec-bar { position: relative; flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 22px; padding: 2px 6px; border-radius: 5px; background: rgba(255, 255, 255, 0.06); color: #cbd5e1; font-size: clamp(9.5px, 0.85vw, 11.5px); font-weight: 700; letter-spacing: 0.04em; cursor: pointer; touch-action: manipulation; }
+    .ac40-sec-bar svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; flex: 0 0 auto; opacity: 0.82; }
+
+    .ac40-oled-deck { position: relative; z-index: 10; flex: 1.05 1 0; min-height: 0; border-radius: 10px; background: linear-gradient(180deg, #06090e 0%, #0b1119 100%); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: inset 0 3px 14px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.12); padding: 6px; display: grid; grid-template-columns: 23% 52% 25%; grid-template-areas: "left center right"; gap: 6px; overflow: hidden; transform: translateZ(4px) translate3d(calc(var(--px) * 0.35), calc(var(--py) * 0.35), 0); }
+    .ac40-oled-col, .ac40-oled-center { display: flex; flex-direction: column; justify-content: space-between; background: rgba(15, 23, 36, 0.56); border: 1px solid var(--oled-line); border-radius: 7px; padding: 5px 7px; min-width: 0; min-height: 0; overflow: hidden; gap: 4px; }
+    #oledLeft { grid-area: left; }
+    #oledCenter { grid-area: center; background: rgba(7, 12, 19, 0.88); }
+    #oledRight { grid-area: right; }
+
+    .ac40-oled-title { display: flex; align-items: center; justify-content: space-between; font-size: clamp(9.5px, 0.8vw, 11.5px); font-weight: 700; color: #94a3b8; gap: 4px; }
+    .ac40-ear-pill { padding: 1px 6px; border-radius: 3px; font-weight: 800; font-size: clamp(9px, 0.78vw, 11px); cursor: pointer; border: 1px solid transparent; touch-action: manipulation; }
+    .ac40-ear-pill.is-r { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+    .ac40-ear-pill.is-l { background: rgba(59, 130, 246, 0.24); color: #93c5fd; }
+    .ac40-oled-db { font-size: clamp(19px, 2.2vw, 32px); font-weight: 800; line-height: 1.05; color: #f8fafc; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .ac40-oled-db small { font-size: clamp(9.5px, 0.85vw, 12px); font-weight: 600; color: #94a3b8; margin-left: 3px; }
+    .ac40-oled-meta { display: flex; align-items: center; justify-content: space-between; font-size: clamp(8.8px, 0.75vw, 10.8px); color: #cbd5e1; font-weight: 600; gap: 4px; flex-wrap: wrap; }
+
+    .ac40-metric-card, .ac40-plateau-box { background: rgba(8, 12, 18, 0.76); border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 5px; padding: 4px 6px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .ac40-metric-hdr { font-size: clamp(8.4px, 0.7vw, 10px); font-weight: 700; color: #94a3b8; display: flex; justify-content: space-between; gap: 4px; }
+    .ac40-metric-row { display: flex; align-items: baseline; justify-content: space-between; font-size: clamp(9px, 0.78vw, 11px); font-weight: 700; font-variant-numeric: tabular-nums; gap: 4px; }
+
+    .vest-diag-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; margin-top: 2px; }
+    .vest-pick-btn { padding: 3px 2px; border-radius: 4px; border: 1px solid rgba(148, 163, 184, 0.24); background: rgba(30, 41, 59, 0.78); color: #cbd5e1; font-size: clamp(8px, 0.68vw, 9.6px); font-weight: 800; text-align: center; cursor: pointer; touch-action: manipulation; }
+    .vest-pick-btn.is-on { background: rgba(20, 184, 166, 0.30); border-color: rgba(45, 212, 191, 0.78); color: #5eead4; }
+
+    .ac40-oled-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: clamp(9.5px, 0.85vw, 12px); font-weight: 700; color: #f1f5f9; flex: 0 0 auto; }
+    .ac40-lamp { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px; background: rgba(148, 163, 184, 0.14); color: #94a3b8; font-size: clamp(8.5px, 0.72vw, 10.2px); font-weight: 700; white-space: nowrap; }
+    .ac40-lamp-dot { width: 7px; height: 7px; border-radius: 999px; background: #475569; }
+    .ac40-lamp.is-on { background: rgba(245, 158, 11, 0.22); color: #fbbf24; }
+    .ac40-lamp.is-on .ac40-lamp-dot { background: #f59e0b; box-shadow: 0 0 7px #f59e0b; }
+    .ac40-lamp.is-resp { background: rgba(16, 185, 129, 0.26); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.5); }
+    .ac40-lamp.is-resp .ac40-lamp-dot { background: #10b981; box-shadow: 0 0 7px #10b981; }
+    .ac40-lamp.is-bad { background: rgba(239, 68, 68, 0.24); color: #fecaca; border: 1px solid rgba(239, 68, 68, 0.5); }
+    .ac40-lamp.is-bad .ac40-lamp-dot { background: #ef4444; box-shadow: 0 0 7px #ef4444; }
+
+    .ac40-chart-wrap { position: relative; flex: 1 1 auto; min-height: 84px; cursor: crosshair; touch-action: none; }
+    .ac40-audiogram-svg { width: 100%; height: 100%; display: block; shape-rendering: geometricPrecision; text-rendering: geometricPrecision; }
+    .ac40-oled-bar-bot { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: clamp(9px, 0.74vw, 11px); color: #94a3b8; flex: 0 0 auto; }
+    .ac40-oled-mini-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+    .ac40-oled-tab { padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(148, 163, 184, 0.24); background: rgba(30, 41, 59, 0.72); color: #cbd5e1; font-size: clamp(8.8px, 0.72vw, 10.8px); font-weight: 700; cursor: pointer; touch-action: none; }
+    .ac40-oled-tab.is-on { background: rgba(16, 185, 129, 0.22); border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7; }
+    .ac40-plateau-bar { position: relative; height: 8px; border-radius: 999px; background: linear-gradient(90deg, rgba(239, 68, 68, 0.45) 0%, rgba(245, 158, 11, 0.45) 42%, rgba(16, 185, 129, 0.65) 100%); border: 1px solid rgba(148, 163, 184, 0.24); }
+    .ac40-plateau-needle { position: absolute; top: -2px; bottom: -2px; width: 5px; border-radius: 2px; background: #f8fafc; box-shadow: 0 0 6px rgba(248, 250, 252, 0.9); transform: translateX(-50%); left: 50%; transition: left 90ms ease; }
+
+    .ac40-deck-controls { position: relative; z-index: 12; flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 31% 38% 31%; grid-template-areas: "k1 center k2"; gap: 7px; transform-style: preserve-3d; }
+    #deckCh1 { grid-area: k1; } #deckCenter { grid-area: center; } #deckCh2 { grid-area: k2; }
+    .ac40-deck-col { background: rgba(18, 22, 29, 0.56); border: 1px solid rgba(255, 255, 255, 0.09); box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.45); border-radius: 9px; padding: 6px; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; min-width: 0; min-height: 0; overflow: hidden; transform-style: preserve-3d; }
+    .ac40-strip-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; flex: 0 0 auto; }
+    .ac40-side-lower { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 36% 64%; gap: 6px; align-items: stretch; transform-style: preserve-3d; }
+    .ac40-side-lower.is-right { grid-template-columns: 64% 36%; }
+    .ac40-side-keys { height: 100%; min-height: 0; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 4px; transform-style: preserve-3d; }
+    .ac40-center-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 5px; transform-style: preserve-3d; }
+
+    .ac40-key, .ac40-chip-btn { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px 3px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.10); background: linear-gradient(180deg, #3c434f 0%, #2d333d 100%); color: #e2e8f0; cursor: pointer; touch-action: none; user-select: none; min-height: 0; transform: translateZ(18px) translate3d(var(--px), var(--py), 0); box-shadow: calc(var(--sh-x) * 0.65) calc(var(--sh-y) * 0.65) 7px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14); transition: transform 75ms ease, box-shadow 75ms ease; }
+    .ac40-chip-btn { height: clamp(22px, 3.3dvh, 36px); border-radius: 5px; }
+    .ac40-key::after { content: ""; position: absolute; inset: -3px; }
+    .ac40-key:active, .ac40-chip-btn:active { transform: translateZ(16.5px) translate3d(var(--px), calc(var(--py) + 1.5px), 0); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), inset 0 2px 6px rgba(0, 0, 0, 0.62); }
+    .ac40-key-wide { grid-column: span 2; background: linear-gradient(180deg, #47505e 0%, #343b46 100%); }
+    .ac40-key-led { position: absolute; top: 4px; right: 5px; width: 6px; height: 6px; border-radius: 999px; background: #1e293b; border: 1px solid rgba(0, 0, 0, 0.6); pointer-events: none; }
+    .ac40-key.is-on .ac40-key-led, .ac40-chip-btn.is-on .ac40-key-led { background: radial-gradient(circle at 35% 35%, #a7f3d0 0%, #10b981 55%, #047857 100%); box-shadow: 0 0 6px rgba(16, 185, 129, 0.9), 0 0 12px rgba(16, 185, 129, 0.45); }
+    .ac40-key.is-amber-on .ac40-key-led { background: radial-gradient(circle at 35% 35%, #fef08a 0%, #f59e0b 55%, #b45309 100%); box-shadow: 0 0 7px rgba(245, 158, 11, 0.95), 0 0 14px rgba(245, 158, 11, 0.5); }
+    .ac40-key-svg, .ac40-chip-svg { width: 100%; height: 100%; display: block; overflow: visible; pointer-events: none; shape-rendering: geometricPrecision; text-rendering: geometricPrecision; }
+    .ac40-key-svg text, .ac40-chip-svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; fill: currentColor; }
+
+    .ac40-dial-slot { position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; transform: translateZ(18px) translate3d(var(--px), var(--py), 0); touch-action: none; user-select: none; }
+    .ac40-dial-stage { flex: 1 1 0; min-height: 0; min-width: 0; width: 100%; display: flex; align-items: center; justify-content: center; container-type: size; }
+    .ac40-dial-wheel { position: relative; width: min(92cqmin, 170px); height: min(92cqmin, 170px); flex: 0 0 auto; aspect-ratio: 1 / 1; border-radius: 50%; cursor: grab; touch-action: none; filter: drop-shadow(calc(var(--sh-x) * 1.35) calc(var(--sh-y) * 1.45) 11px rgba(0, 0, 0, 0.58)); display: flex; align-items: center; justify-content: center; }
+    .ac40-dial-svg { width: 100%; height: 100%; display: block; shape-rendering: geometricPrecision; pointer-events: none; }
+    .ac40-dial-readout-abs { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-top: 15%; font-size: clamp(10px, 1.0vw, 14px); font-weight: 800; color: #f1f5f9; font-variant-numeric: tabular-nums; pointer-events: none; text-align: center; }
+    .ac40-dial-nudge { flex: 0 0 auto; display: flex; gap: 6px; margin-top: 2px; }
+    .ac40-nudge-btn { min-width: 28px; min-height: 22px; padding: 1px 8px; border-radius: 5px; border: 1px solid rgba(255, 255, 255, 0.14); background: linear-gradient(180deg, #3c434f 0%, #2a303a 100%); color: #f1f5f9; font-size: 12px; font-weight: 800; cursor: pointer; touch-action: none; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35); }
+
+    .ac40-expanded-host { position: fixed; inset: 0; z-index: 48; display: none; flex-direction: column; gap: 8px; background: #0d1219; padding: max(46px, calc(env(safe-area-inset-top) + 46px)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
+    .ac40-expanded-host.is-open { display: flex; }
+    .ac40-expanded-mini { flex: 0 0 auto; display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 6px 10px; border-radius: 8px; background: rgba(15, 23, 36, 0.85); border: 1px solid rgba(148, 163, 184, 0.22); font-size: 12px; font-weight: 700; color: #e2e8f0; }
+    .ac40-expanded-mini.is-vis { display: flex; }
+    .ac40-chart-exp-controls { flex: 0 0 auto; display: none; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; padding: 4px 0; }
+    .ac40-chart-exp-controls.is-vis { display: grid; }
+    .ac40-exp-ctl-btn { min-height: 40px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.14); background: linear-gradient(180deg, #3c434f 0%, #2a303a 100%); color: #f8fafc; font-size: 11px; font-weight: 800; cursor: pointer; touch-action: none; }
+    .ac40-expanded-slot { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+    .ac40-expanded-slot > .is-expanded { width: 100% !important; height: 100% !important; flex: 1 1 auto !important; }
+    .ac40-expanded-slot .ac40-dial-wheel { width: min(92cqmin, 280px); height: min(92cqmin, 280px); }
+
+    @media (orientation: portrait) {
+      .ac40-unibody { padding: max(4px, env(safe-area-inset-top)) 6px max(6px, env(safe-area-inset-bottom)) 6px; gap: 5px; }
+      .ac40-chassis-head { font-size: 9px; padding: 4px 212px 2px 2px; min-height: 36px; }
+      .ac40-oled-deck { flex: 0 0 46%; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; grid-template-areas: "left right" "center center"; gap: 5px; padding: 5px; }
+      #oledLeft, #oledRight { padding: 4px 6px; }
+      .ac40-oled-db { font-size: clamp(15px, 4.4vw, 24px); }
+      .ac40-oled-meta { font-size: clamp(8.2px, 2.2vw, 10.5px); }
+      .ac40-deck-controls { flex: 1 1 0; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1.05fr; grid-template-areas: "k1 k2" "center center"; gap: 5px; }
+      .ac40-deck-col { padding: 4px; gap: 4px; }
+      .ac40-chip-btn { height: clamp(19px, 2.7dvh, 30px); }
+      .ac40-side-lower { grid-template-columns: 44% 56%; gap: 4px; }
+      .ac40-side-lower.is-right { grid-template-columns: 56% 44%; }
+      .ac40-dial-wheel { width: min(92cqmin, 128px); height: min(92cqmin, 128px); }
+      .ac40-dial-readout-abs { font-size: clamp(9px, 2.5vw, 12.5px); }
+      .ac40-nudge-btn { min-width: 24px; min-height: 19px; font-size: 11px; padding: 0 6px; }
+      .ac40-sec-bar { min-height: 20px; font-size: clamp(8.5px, 2.2vw, 11px); padding: 1px 5px; }
+    }
+
+    .ac40-maestro-banner { position: relative; z-index: 9; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 8px; border-radius: 7px; background: linear-gradient(90deg, rgba(15, 118, 110, 0.28) 0%, rgba(15, 23, 36, 0.88) 100%); border: 1px solid rgba(45, 212, 191, 0.34); font-size: clamp(9.5px, 0.82vw, 11.5px); color: #e2e8f0; flex: 0 0 auto; min-height: 26px; cursor: pointer; }
+    .ac40-maestro-text { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; overflow: hidden; }
+    .ac40-maestro-tag { padding: 1px 6px; border-radius: 4px; background: rgba(20, 184, 166, 0.25); color: #5eead4; font-weight: 800; font-size: 9.5px; white-space: nowrap; flex: 0 0 auto; }
+    .ac40-maestro-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: #f1f5f9; }
+    .ac40-maestro-actions { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+    .ac40-maestro-btn { padding: 2px 7px; border-radius: 5px; border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(15, 23, 42, 0.88); color: #e2e8f0; font-size: 9.5px; font-weight: 700; cursor: pointer; white-space: nowrap; touch-action: manipulation; }
+    .ac40-maestro-btn.is-finish { background: rgba(16, 185, 129, 0.26); border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7; }
+    .ac40-guide-pulse { box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.92), 0 0 14px rgba(20, 184, 166, 0.55) !important; animation: ac40GuidePulse 1.35s ease-in-out infinite; }
+    @keyframes ac40GuidePulse { 0%, 100% { box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.92), 0 0 12px rgba(20, 184, 166, 0.45); } 50% { box-shadow: 0 0 0 3px rgba(94, 234, 212, 1), 0 0 20px rgba(45, 212, 191, 0.8); } }
+
+    .ac40-vcard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    @media (max-width: 540px) { .ac40-vcard-grid { grid-template-columns: 1fr; } }
+    .ac40-vcard { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22); background: #0b111a; color: #e2e8f0; text-align: left; cursor: pointer; }
+    .ac40-vcard.is-active { border-color: rgba(45, 212, 191, 0.72); background: rgba(15, 118, 110, 0.22); }
+    .ac40-score-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    @media (max-width: 540px) { .ac40-score-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .ac40-score-kpi { background: #0b111a; border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 8px; padding: 7px 9px; text-align: center; }
+    .ac40-score-kpi strong { display: block; font-size: 16px; color: #5eead4; }
+    .ac40-score-kpi span { font-size: 10px; color: #94a3b8; }
+
+    @media (orientation: landscape) and (max-height: 560px) {
+      .ac40-chassis-head { min-height: 26px; font-size: 9px; padding: 2px 176px 2px 4px; }
+      .ac40-maestro-banner { min-height: 20px; padding: 2px 6px; font-size: 9px; }
+      .ac40-maestro-btn { padding: 1px 5px; font-size: 8.5px; }
+      .ac40-hud-dock { top: max(4px, env(safe-area-inset-top)); gap: 4px; }
+      .ac40-hud-btn { width: 28px; height: 28px; min-width: 28px; min-height: 28px; }
+      .ac40-unibody { padding: 3px 5px; gap: 3px; }
+      .ac40-oled-deck { flex: 0.98 1 0; padding: 4px; gap: 4px; }
+      .ac40-oled-col, .ac40-oled-center { padding: 3px 5px; gap: 2px; }
+      .ac40-oled-bar-top { font-size: 9px; gap: 4px; min-height: 15px; }
+      .ac40-lamp { padding: 1px 5px; font-size: 8px; }
+      .ac40-chart-wrap { min-height: 50px; flex: 1 1 0; }
+      .ac40-oled-bar-bot { font-size: 8.5px; gap: 3px; min-height: 18px; flex-wrap: nowrap; }
+      .ac40-oled-mini-actions { flex-wrap: nowrap; gap: 3px; }
+      .ac40-oled-tab { padding: 1px 5px; font-size: 8px; }
+      .ac40-oled-db { font-size: clamp(12px, 3.8dvh, 19px); }
+      .ac40-oled-meta { font-size: 7.6px; }
+      .ac40-metric-card, .ac40-plateau-box { padding: 2px 4px; gap: 1px; font-size: 8px; }
+      .ac40-metric-hdr, .ac40-metric-row { font-size: 8px; line-height: 1.1; }
+      #oledRight .ac40-plateau-box .ac40-metric-hdr { display: none; }
+      .ac40-plateau-bar { height: 5px; }
+      .vest-diag-grid { margin-top: 1px; gap: 2px; }
+      .vest-pick-btn { padding: 1px; font-size: 7.4px; }
+      .ac40-deck-controls { flex: 1.06 1 0; grid-template-columns: 34% 32% 34%; gap: 4px; }
+      .ac40-deck-col { padding: 4px; gap: 3px; }
+      .ac40-sec-bar { min-height: 17px; padding: 1px 5px; font-size: 9px; }
+      .ac40-chip-btn { height: clamp(18px, 4.8dvh, 22px); padding: 1px 2px; }
+      .ac40-side-lower { grid-template-columns: 46% 54%; gap: 4px; }
+      .ac40-side-lower.is-right { grid-template-columns: 54% 46%; }
+      .ac40-side-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 3px; }
+      .ac40-dial-nudge { margin-top: 1px; gap: 4px; }
+      .ac40-nudge-btn { min-width: 24px; min-height: 17px; padding: 0 6px; font-size: 11px; }
+      .ac40-dial-readout-abs { font-size: clamp(9px, 2.5dvh, 12px); }
+      .ac40-key-led { top: 2px; right: 3px; width: 5px; height: 5px; }
+      .ac40-chart-exp-controls { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) and (orientation: portrait) {
+      .ac40-hud-dock { gap: 4px; }
+      .ac40-hud-btn { width: 30px; height: 30px; min-width: 30px; min-height: 30px; }
+      .ac40-chassis-head { padding: 2px 176px 2px 2px; min-height: 32px; gap: 3px; }
+      .ac40-chassis-brand-full { display: none; }
+      .ac40-chassis-brand-short { display: inline; font-size: 9px; }
+      .ac40-head-pills { gap: 3px; }
+      .ac40-head-pill { height: 20px; padding: 0 4.5px; font-size: 8px; }
+      .ac40-maestro-banner { padding: 2px 5px; gap: 3px; min-height: 22px; font-size: 8px; }
+      .ac40-maestro-tag { font-size: 7.5px; padding: 1px 4px; }
+      .ac40-maestro-actions { gap: 2.5px; }
+      .ac40-maestro-btn { padding: 1.5px 4px; font-size: 7.4px; }
+      #oledLeft .ac40-metric-card, #oledRight .ac40-plateau-box { padding: 2px 4px; gap: 1px; margin-top: 1px; }
+      #oledLeft .ac40-metric-hdr { display: none; }
+      #oledLeft .ac40-metric-row { font-size: 7.8px; line-height: 1.12; }
+      #oledRight .ac40-plateau-box .ac40-metric-hdr { display: none; }
+      .vest-pick-btn { padding: 1.5px 1px; font-size: 7.5px; }
+      .ac40-oled-bar-bot { flex-wrap: wrap; gap: 3px; }
+      .ac40-oled-tab { padding: 1.5px 4.5px; font-size: 8px; }
+      .ac40-chart-exp-controls { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 440px) and (orientation: portrait) {
+      .ac40-chassis-brand { display: none; }
+      .ac40-rep-full { display: none; }
+      .ac40-rep-short { display: inline; }
+      #casePillTxt { max-width: 54px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; }
+    }
+
+    .ac40-modal-backdrop { position: fixed; inset: 0; z-index: 82; display: none; align-items: center; justify-content: center; padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)) 8px; background: rgba(4, 8, 14, 0.78); backdrop-filter: blur(8px); }
+    .ac40-modal-backdrop.is-open { display: flex; }
+    .ac40-modal-card { width: min(760px, 100%); max-height: calc(100dvh - 16px); display: flex; flex-direction: column; background: #101722; border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 12px; color: #f1f5f9; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); overflow: hidden; }
+    .ac40-modal-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: #0b111a; border-bottom: 1px solid rgba(148, 163, 184, 0.16); font-size: 13px; font-weight: 800; }
+    .ac40-modal-tabs { display: flex; gap: 4px; padding: 8px 12px 0 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); flex-wrap: wrap; }
+    .ac40-modal-tab { padding: 6px 10px; border-radius: 6px 6px 0 0; border: 1px solid transparent; background: transparent; color: #94a3b8; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .ac40-modal-tab.is-active { background: #162030; border-color: rgba(148, 163, 184, 0.22); border-bottom-color: #162030; color: #5eead4; }
+    .ac40-modal-body { padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 12px; }
+    .ac40-modal-pane { display: none; flex-direction: column; gap: 10px; }
+    .ac40-modal-pane.is-active { display: flex; }
+    .ac40-btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .ac40-ui-btn { padding: 7px 11px; border-radius: 6px; border: 1px solid rgba(148, 163, 184, 0.25); background: #1e293b; color: #f8fafc; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .ac40-ui-btn.is-primary { background: #0f766e; border-color: #14b8a6; color: #f0fdfa; }
+    .ac40-record-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-radius: 8px; background: #0b111a; border: 1px solid rgba(148, 163, 184, 0.16); }
+
+    .ac40-report-card { width: min(860px, 100%); max-height: calc(100dvh - 16px); display: flex; flex-direction: column; background: #ffffff; color: #0f172a; border-radius: 10px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); }
+    .ac40-report-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 10px 14px; background: #0f172a; color: #f8fafc; }
+    .ac40-print-sheet { padding: 16px 18px; overflow-y: auto; background: #ffffff; color: #0f172a; font-size: 11.5px; line-height: 1.45; }
+    .ac40-print-hdr { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .ac40-print-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+    @media (max-width: 620px) { .ac40-print-grid { grid-template-columns: 1fr; } }
+    .ac40-print-box { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; background: #f8fafc; }
+    .ac40-print-legal { margin-top: 8px; padding-top: 6px; border-top: 1px solid #e2e8f0; font-size: 9.5px; color: #475569; }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      html, body { background: #ffffff !important; height: auto !important; overflow: visible !important; }
+      body > *:not(#vestReportModal) { display: none !important; }
+      #vestReportModal { position: static !important; display: block !important; background: #ffffff !important; padding: 0 !important; }
+      .ac40-report-card { width: 100% !important; max-height: none !important; box-shadow: none !important; border-radius: 0 !important; }
+      .ac40-report-toolbar { display: none !important; }
+      .ac40-print-sheet { overflow: visible !important; padding: 0 !important; }
+    }
+  </style>
 </head>
-<body data-cihaz-slug="vng">
-  <main class="nx-a5-wrap">
-  <header class="nx-a5-bar">
-    <div class="nx-a5-bar-sol">
-      <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Sudeloji Logo">
-      <div class="nx-a5-title-group">
-        <span class="nx-a5-brand">VNG Videonistagmografi</span>
-        <span class="nx-a5-subtitle">Okülomotor, pozisyonel manevralar ve SPV yavaş faz hızı</span>
+<body data-default-model="vng">
+  <div class="ac40-hud-dock" role="toolbar" aria-label="Gezinme, Vaka, Ekran ve Ses Kontrolleri">
+    <a class="ac40-hud-btn" id="btnBackVitrin" href="/vitrin/index.html" title="Vitrin'e Dön" aria-label="Vitrin'e Dön">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    </a>
+    <button type="button" class="ac40-hud-btn" id="btnMaestroHub" title="Vaka, Sanal Hasta &amp; Maestro AI" aria-label="Vaka, Sanal Hasta &amp; Maestro AI">
+      <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M16 11h6"/></svg>
+    </button>
+    <button type="button" class="ac40-hud-btn" id="btnFsToggle" title="Tam Ekran" aria-label="Tam Ekran">
+      <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    </button>
+    <button type="button" class="ac40-hud-btn is-active" id="btnAudioToggle" aria-pressed="true" title="Ses Aç / Kapa" aria-label="Ses Aç / Kapa">
+      <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+    </button>
+    <button type="button" class="ac40-hud-btn" id="btnResetZoom" title="1x Sıfırla" aria-label="1x Sıfırla">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><circle cx="12" cy="12" r="1.5"/></svg>
+    </button>
+  </div>
+
+  <div class="ac40-expanded-host" id="expandedHost" aria-hidden="true">
+    <div class="ac40-expanded-mini" id="expandedMiniBar">
+      <span id="expMiniInfo">vHIT · R-LAT · 210 °/sn</span>
+      <span id="expMiniStatus" style="color:#fbbf24;">HAZIR</span>
+    </div>
+    <div class="ac40-expanded-slot" id="expandedSlot"></div>
+    <div class="ac40-chart-exp-controls" id="chartExpandedControls">
+      <button type="button" class="ac40-exp-ctl-btn" data-exp-act="eye-cal">EYE CAL</button>
+      <button type="button" class="ac40-exp-ctl-btn" data-exp-act="run-impulse">IMPULSE</button>
+      <button type="button" class="ac40-exp-ctl-btn" data-exp-act="run-6ch">RUN 6-CH</button>
+      <button type="button" class="ac40-exp-ctl-btn" data-exp-act="cal-all">CAL ALL</button>
+      <button type="button" class="ac40-exp-ctl-btn" data-exp-act="dh-right">DH SAĞ</button>
+      <button type="button" class="ac40-exp-ctl-btn" data-exp-act="dh-left">DH SOL</button>
+      <button type="button" class="ac40-exp-ctl-btn" data-exp-act="spontan">SPONTAN</button>
+      <button type="button" class="ac40-exp-ctl-btn" data-exp-act="clear-all">TEMİZLE</button>
+    </div>
+  </div>
+
+  <main class="ac40-viewport" id="ac40Viewport">
+    <div class="ac40-camera" id="ac40Camera">
+      <div class="ac40-tilt" id="ac40Tilt">
+        <div class="ac40-board" id="ac40Board">
+          <div class="ac40-unibody" id="ac40Unibody">
+            <div class="ac40-grain" aria-hidden="true"></div>
+            <div class="ac40-specular" aria-hidden="true"></div>
+
+            <div class="ac40-chassis-head">
+              <span class="ac40-chassis-brand">
+                <span class="ac40-chassis-brand-full" id="chassisBrandFull">ICS IMPULSE / EYESEECAM · vHIT, VNG &amp; KALORİK OLED</span>
+                <span class="ac40-chassis-brand-short">vHIT / VNG</span>
+              </span>
+              <div class="ac40-head-pills">
+                <button type="button" class="ac40-head-pill" id="btnCaseDrawer"><span id="casePillTxt">Vaka: GENEL</span></button>
+                <button type="button" class="ac40-head-pill" id="btnAmbientMic"><span class="ac40-pill-dot"></span><span id="ambMicTxt">MİK KAPALI</span></button>
+                <button type="button" class="ac40-head-pill is-report" id="btnClinicalReport"><span class="ac40-rep-full">Rapor / PDF</span><span class="ac40-rep-short">PDF</span></button>
+              </div>
+            </div>
+
+            <div class="ac40-maestro-banner" id="maestroBanner" aria-live="polite">
+              <div class="ac40-maestro-text">
+                <span class="ac40-maestro-tag" id="maestroModeTag">MAESTRO AI</span>
+                <span class="ac40-maestro-sub" id="maestroSubtitle">Sanal hasta seçin veya EYE CAL ile göz kamera kalibrasyonu yapın.</span>
+              </div>
+              <div class="ac40-maestro-actions">
+                <button type="button" class="ac40-maestro-btn" id="btnMaestroPickCase">Vaka Seç</button>
+                <button type="button" class="ac40-maestro-btn" id="btnMaestroVoice">Ses: Açık</button>
+                <button type="button" class="ac40-maestro-btn" id="btnMaestroModeToggle" style="display:none;">Mod: Rehber</button>
+                <button type="button" class="ac40-maestro-btn is-finish" id="btnFinishEval" style="display:none;">Testi Bitir ve Değerlendir</button>
+              </div>
+            </div>
+
+            <section class="ac40-oled-deck" aria-label="Vestibüler vHIT ve VNG Ekranı">
+              <!-- BÖLÜM 1: SOL OLED (VOR KAZANCI & JONGKEES) -->
+              <div class="ac40-oled-col" id="oledLeft">
+                <div class="ac40-sec-bar" data-expand-target="oledLeft">
+                  <span>VOR KAZANCI &amp; JONGKEES</span>
+                  <svg viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                </div>
+                <div class="ac40-oled-title">
+                  <span id="miniVestChannel">vHIT · R-LAT</span>
+                  <button type="button" class="ac40-ear-pill is-r" id="miniEarBadge" data-action="toggle-canal-side">SAĞ (R)</button>
+                </div>
+                <div>
+                  <div class="ac40-oled-db" id="miniGainVal">—<small>VOR Gain</small></div>
+                  <div class="ac40-oled-meta">
+                    <span id="miniVelInfo">Baş: 210 °/sn</span>
+                    <span id="miniCalBadge">KAMERA: BEKLİYOR</span>
+                  </div>
+                </div>
+                <div class="ac40-metric-card" id="vestMetricCard">
+                  <div class="ac40-metric-hdr"><span>VESTİBÜLER ÖZET</span><span id="vestTestCnt">0 Test</span></div>
+                  <div class="ac40-metric-row"><span>R / L LAT Gain</span><span id="valLatGains">— / —</span></div>
+                  <div class="ac40-metric-row"><span>Sakkad (Cov/Ovt)</span><span id="valSaccades">—</span></div>
+                  <div class="ac40-metric-row"><span>Spontan / D-H SPV</span><span id="valSpvRow">—</span></div>
+                  <div class="ac40-metric-row"><span>Jongkees %CP/%DP</span><span id="valJongkees" style="color:#5eead4;">—</span></div>
+                </div>
+              </div>
+
+              <!-- BÖLÜM 2: MERKEZ OLED (vHIT / VNG / KALORİK / 6-KANAL HEX) -->
+              <div class="ac40-oled-center" id="oledCenter">
+                <div class="ac40-sec-bar" data-expand-target="oledCenter">
+                  <span id="centerTitleLbl">CANLI vHIT BAŞ-GÖZ HIZI (6 KANAL)</span>
+                  <svg viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                </div>
+                <div class="ac40-oled-bar-top">
+                  <span id="lcdModeHead">vHIT · R-LAT · 210 °/sn</span>
+                  <span id="lcdLiveReadout">Bakış: 0° · Fiksasyon: KAPALI</span>
+                  <span style="display:inline-flex;align-items:center;gap:4px;">
+                    <span class="ac40-lamp is-on" id="lcdCalLamp"><span class="ac40-lamp-dot"></span><span id="lcdCalTxt">CAL YOK</span></span>
+                    <span class="ac40-lamp" id="lcdStatLamp"><span class="ac40-lamp-dot"></span><span id="lcdStatTxt">HAZIR</span></span>
+                  </span>
+                </div>
+                <div class="ac40-chart-wrap" id="oledChartWrap">
+                  <svg class="ac40-audiogram-svg" id="vestSvg" viewBox="0 0 520 214" aria-label="vHIT, VNG ve Kalorik Grafik"></svg>
+                </div>
+                <div class="ac40-oled-bar-bot">
+                  <span id="lcdStoreCount">vHIT: 0/6 | Kalorik: 0/4</span>
+                  <div class="ac40-oled-mini-actions">
+                    <button type="button" class="ac40-oled-tab is-on" id="tabVhit" data-oled-tab="vhit">vHIT</button>
+                    <button type="button" class="ac40-oled-tab" id="tabVng" data-oled-tab="vng">VNG</button>
+                    <button type="button" class="ac40-oled-tab" id="tabCal" data-oled-tab="cal">CAL</button>
+                    <button type="button" class="ac40-oled-tab" id="tabHex" data-oled-tab="hex">HEX</button>
+                    <button type="button" class="ac40-oled-tab" id="tabClear" data-action="clear-all">CLR</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BÖLÜM 3: SAĞ OLED (BULGU & KLİNİK TANI SEÇİCİ) -->
+              <div class="ac40-oled-col" id="oledRight">
+                <div class="ac40-sec-bar" data-expand-target="oledRight">
+                  <span>BULGU &amp; KLİNİK TANI</span>
+                  <svg viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                </div>
+                <div class="ac40-oled-title">
+                  <span id="miniRightMode">VOR &amp; SPV ANALİZİ</span>
+                  <span class="ac40-lamp" id="miniPathLamp"><span class="ac40-lamp-dot"></span><span id="miniPathTxt">HAZIR</span></span>
+                </div>
+                <div>
+                  <div class="ac40-oled-db" id="miniSpvBig">0.0<small>°/sn SPV</small></div>
+                  <div class="ac40-oled-meta">
+                    <span id="miniSaccadeLbl">Sakkad: —</span>
+                    <span id="miniDhState">Dix-Hallpike: —</span>
+                  </div>
+                </div>
+                <div class="ac40-plateau-box">
+                  <div class="ac40-metric-hdr"><span>VOR / SİMETRİ İNDEKSİ</span><span id="vestSymLbl">—</span></div>
+                  <div class="ac40-plateau-bar"><div class="ac40-plateau-needle" id="vestQualityNeedle"></div></div>
+                  <div class="ac40-metric-hdr" style="margin-top:2px;"><span>KLİNİK TANI SEÇİMİ</span><span id="vestDiagPickedLbl" style="color:#5eead4;">Seçilmedi</span></div>
+                  <div class="vest-diag-grid" id="vestDiagSelector">
+                    <button type="button" class="vest-pick-btn" data-vest-diag="normal">Normal</button>
+                    <button type="button" class="vest-pick-btn" data-vest-diag="neuritis_r">Sağ Nörit</button>
+                    <button type="button" class="vest-pick-btn" data-vest-diag="bppv_r">Sağ BPPV</button>
+                    <button type="button" class="vest-pick-btn" data-vest-diag="bilateral">Bilateral VP</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ALT DONANIM KONTROL GÜVERTESİ -->
+            <section class="ac40-deck-controls" aria-label="vHIT ve VNG Fiziksel Konsol Kontrolleri">
+              <div class="ac40-deck-col" id="deckCh1">
+                <div class="ac40-sec-bar" data-expand-target="deckCh1">
+                  <span>vHIT KANALLARI &amp; HIZ</span>
+                  <svg viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                </div>
+                <div class="ac40-strip-row">
+                  <button type="button" class="ac40-chip-btn is-on" data-vhit-canal="R-LAT"><span class="ac40-key-led"></span>R-LAT</button>
+                  <button type="button" class="ac40-chip-btn" data-vhit-canal="L-LAT"><span class="ac40-key-led"></span>L-LAT</button>
+                  <button type="button" class="ac40-chip-btn" data-vhit-canal="R-ANT"><span class="ac40-key-led"></span>RALP</button>
+                  <button type="button" class="ac40-chip-btn" data-vhit-canal="L-ANT"><span class="ac40-key-led"></span>LARP</button>
+                </div>
+                <div class="ac40-strip-row">
+                  <button type="button" class="ac40-chip-btn is-on" data-oled-tab="vhit"><span class="ac40-key-led"></span>vHIT</button>
+                  <button type="button" class="ac40-chip-btn" data-oled-tab="vng"><span class="ac40-key-led"></span>VNG</button>
+                  <button type="button" class="ac40-chip-btn" data-oled-tab="cal"><span class="ac40-key-led"></span>CAL</button>
+                  <button type="button" class="ac40-chip-btn" data-oled-tab="hex"><span class="ac40-key-led"></span>HEX</button>
+                </div>
+                <div class="ac40-side-lower">
+                  <div class="ac40-side-keys">
+                    <button type="button" class="ac40-key" id="btnEyeCal" data-action="eye-cal"><span class="ac40-key-led"></span><span class="ac40-key-lbl">EYE CAL</span></button>
+                    <button type="button" class="ac40-key" id="btnGazeToggle" data-action="gaze-cycle"><span class="ac40-key-led"></span><span class="ac40-key-lbl">GAZE L/R</span></button>
+                    <button type="button" class="ac40-key" id="btnDhRight" data-action="dh-right"><span class="ac40-key-led"></span><span class="ac40-key-lbl">DH SAĞ</span></button>
+                    <button type="button" class="ac40-key" id="btnDhLeft" data-action="dh-left"><span class="ac40-key-led"></span><span class="ac40-key-lbl">DH SOL</span></button>
+                  </div>
+                  <div class="ac40-dial-slot" id="dialSlotLeft">
+                    <div class="ac40-dial-stage">
+                      <div class="ac40-dial-wheel" id="dialWheelLeft" role="slider" aria-label="Baş Hızı (°/sn)" aria-valuemin="120" aria-valuemax="260" aria-valuenow="210" tabindex="0">
+                        <svg class="ac40-dial-svg" id="dialSvgLeft" viewBox="0 0 200 200" aria-hidden="true"></svg>
+                        <div class="ac40-dial-readout-abs" id="dialReadoutLeft">210 °/s</div>
+                      </div>
+                    </div>
+                    <div class="ac40-dial-nudge">
+                      <button type="button" class="ac40-nudge-btn" data-dial-step="left:-1" aria-label="Hız -">−</button>
+                      <button type="button" class="ac40-nudge-btn" data-dial-step="left:1" aria-label="Hız +">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ac40-deck-col" id="deckCenter">
+                <div class="ac40-sec-bar" data-expand-target="deckCenter">
+                  <span>VESTİBÜLER EYLEM MERKEZİ</span>
+                  <svg viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                </div>
+                <div class="ac40-center-grid">
+                  <button type="button" class="ac40-key" id="btnCalRw" data-cal-irr="rw"><span class="ac40-key-led"></span><span class="ac40-key-lbl">RW 44°C</span></button>
+                  <button type="button" class="ac40-key" id="btnCalLw" data-cal-irr="lw"><span class="ac40-key-led"></span><span class="ac40-key-lbl">LW 44°C</span></button>
+                  <button type="button" class="ac40-key" id="btnCalRc" data-cal-irr="rc"><span class="ac40-key-led"></span><span class="ac40-key-lbl">RC 30°C</span></button>
+                  <button type="button" class="ac40-key" id="btnCalLc" data-cal-irr="lc"><span class="ac40-key-led"></span><span class="ac40-key-lbl">LC 30°C</span></button>
+
+                  <button type="button" class="ac40-key" id="btnSpontan" data-action="spontan"><span class="ac40-key-led"></span><span class="ac40-key-lbl">SPONTAN</span></button>
+                  <button type="button" class="ac40-key" id="btnRun6Ch" data-action="run-6ch"><span class="ac40-key-led"></span><span class="ac40-key-lbl">RUN 6-CH</span></button>
+                  <button type="button" class="ac40-key" id="btnCalAll" data-action="cal-all"><span class="ac40-key-led"></span><span class="ac40-key-lbl">CAL ALL</span></button>
+                  <button type="button" class="ac40-key" id="btnGhostRef" data-action="toggle-ghost"><span class="ac40-key-led"></span><span class="ac40-key-lbl">GHOST REF</span></button>
+
+                  <button type="button" class="ac40-key" id="btnSaveRec" data-action="save-session"><span class="ac40-key-lbl">SAVE REC</span></button>
+                  <button type="button" class="ac40-key" id="btnClearAll" data-action="clear-all"><span class="ac40-key-lbl">CLR ALL</span></button>
+                  <button type="button" class="ac40-key ac40-key-wide is-on" id="btnStartStop" data-action="run-impulse">
+                    <span class="ac40-key-led"></span><span class="ac40-key-lbl">IMPULSE / RUN</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ac40-deck-col" id="deckCh2">
+                <div class="ac40-sec-bar" data-expand-target="deckCh2">
+                  <span>DİKEY KANALLAR &amp; BAKIŞ</span>
+                  <svg viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                </div>
+                <div class="ac40-strip-row">
+                  <button type="button" class="ac40-chip-btn" data-vhit-canal="R-ANT"><span class="ac40-key-led"></span>R-ANT</button>
+                  <button type="button" class="ac40-chip-btn" data-vhit-canal="L-POST"><span class="ac40-key-led"></span>L-POST</button>
+                  <button type="button" class="ac40-chip-btn" data-vhit-canal="L-ANT"><span class="ac40-key-led"></span>L-ANT</button>
+                  <button type="button" class="ac40-chip-btn" data-vhit-canal="R-POST"><span class="ac40-key-led"></span>R-POST</button>
+                </div>
+                <div class="ac40-strip-row">
+                  <button type="button" class="ac40-chip-btn is-on" data-fix-mode="off"><span class="ac40-key-led"></span>FIX OFF</button>
+                  <button type="button" class="ac40-chip-btn" data-fix-mode="on"><span class="ac40-key-led"></span>FIX ON</button>
+                  <button type="button" class="ac40-chip-btn is-on" id="btnShowOvert" data-action="toggle-overt"><span class="ac40-key-led"></span>OVERT</button>
+                  <button type="button" class="ac40-chip-btn is-on" id="btnShowCovert" data-action="toggle-covert"><span class="ac40-key-led"></span>COVERT</button>
+                </div>
+                <div class="ac40-side-lower is-right">
+                  <div class="ac40-dial-slot" id="dialSlotRight">
+                    <div class="ac40-dial-stage">
+                      <div class="ac40-dial-wheel" id="dialWheelRight" role="slider" aria-label="Bakış Açısı (°)" aria-valuemin="-30" aria-valuemax="30" aria-valuenow="0" tabindex="0">
+                        <svg class="ac40-dial-svg" id="dialSvgRight" viewBox="0 0 200 200" aria-hidden="true"></svg>
+                        <div class="ac40-dial-readout-abs" id="dialReadoutRight">0°</div>
+                      </div>
+                    </div>
+                    <div class="ac40-dial-nudge">
+                      <button type="button" class="ac40-nudge-btn" data-dial-step="right:-1" aria-label="Açı -">−</button>
+                      <button type="button" class="ac40-nudge-btn" data-dial-step="right:1" aria-label="Açı +">+</button>
+                    </div>
+                  </div>
+                  <div class="ac40-side-keys">
+                    <button type="button" class="ac40-key" id="btnJongkees" data-action="show-caloric"><span class="ac40-key-led"></span><span class="ac40-key-lbl">JONGKEES</span></button>
+                    <button type="button" class="ac40-key" id="btnAlexLaw" data-action="show-vng"><span class="ac40-key-led"></span><span class="ac40-key-lbl">ALEX LAW</span></button>
+                    <button type="button" class="ac40-key" data-action="undo-last"><span class="ac40-key-lbl">UNDO</span></button>
+                    <button type="button" class="ac40-key" id="btnAutoSeq" data-action="toggle-auto"><span class="ac40-key-led"></span><span class="ac40-key-lbl">AUTO SEQ</span></button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
       </div>
     </div>
-    <nav class="nx-a5-bar-sag" aria-label="Gezinme">
-      <a class="nx-a5-nav-link" href="/index.html" data-nx-ana="1">
-        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
-        <span>Ana Sayfa</span>
-      </a>
-    </nav>
-  </header>
-    <section class="nx-a5-sec" aria-labelledby="mod-h1">
-      <div class="nx-a5-sec-head">
-        <div class="nx-dev-head-bar">
-          <div class="nx-dev-head-center">
-            <h1 id="mod-h1">VNG Videonistagmografi</h1>
-          </div>
-        </div>
-      </div>
-
-      <!-- BÖLÜM 1: CİHAZ KONTROL EKRANI (A5 TEK EKRAN) -->
-      <div id="paneKontrol" class="nx-dev-pane is-active">
-        <div class="nx-lcd" aria-live="polite">
-          <div class="nx-lcd-ust">
-            <span class="nx-lcd-kanal" id="lcdKanal">Spontan Nistagmus · Sağ · Fiksasyonsuz</span>
-            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="12" rx="4"/><circle cx="11" cy="14" r="3"/><circle cx="21" cy="14" r="3"/><path d="M6 25l3-3v3l3-3v3l3-3v3l3-3v3l3-3v3"/></svg></span>
-            <span class="nx-lcd-deger" id="lcdDeger">1.5 °/sn SPV</span>
-          </div>
-          <div class="nx-lcd-alt" id="lcdAlt"><span>Klinik Karar: <strong id="lcdVngKarar">Normal (&lt; 2 °/sn)</strong></span><span>Fiksasyon: <strong id="lcdVngFiks">%35</strong></span></div>
-        </div>
-
-        <div class="nx-dual-bar-grid">
-          <div class="nx-dual-cell" id="devKnobHost"></div>
-          <div class="nx-dual-cell" id="secKnobHost"></div>
-          <div class="nx-ton-wrap">
-            <button type="button" class="nx-ton-btn" id="btnTetik" data-no-tick="1" aria-label="HEDEF"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
-            <span class="nx-ton-lbl" id="tetikLbl" hidden aria-hidden="true">HEDEF</span>
-          </div>
-        </div>
-
-        <div class="nx-dev-act-grid">
-          <button type="button" class="nx-dev-act-btn is-primary" id="btnIsaretle" data-tick="1" title="Ölçümü İşaretle ve Otomatik Kaydet">
-            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span>
-            <span>İşaretle</span>
-          </button>
-          <button type="button" class="nx-dev-act-btn" id="btnIsaretYenile" data-tick="1" title="İşaretlemeyi Yenile / Sıfırla">
-            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
-            <span>Yenile</span>
-          </button>
-          <button type="button" class="nx-dev-act-btn" id="btnGrafikAc" data-tick="1" title="Grafik Ekranı">
-            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6"/><path d="M4 18h16"/><path d="M7 14l4-4 3 3 5-5"/></svg></span>
-            <span>Grafik</span>
-          </button>
-          <button type="button" class="nx-dev-act-btn" id="btnAyarAc" data-tick="1" title="Ayarlar Ekranı">
-            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span>
-            <span>Ayarlar</span>
-          </button>
-        </div>
-
-        <div class="nx-a5-result" id="sonucMetin">VNG protokolü hazır...</div>
-      </div>
-
-      <!-- BÖLÜM 2: CANLI GRAFİK EKRANI (AYRI A5 EKRAN) -->
-      <div id="paneGrafik" class="nx-dev-pane">
-        <div class="nx-lcd">
-          <div class="nx-lcd-ust">
-            <span class="nx-lcd-kanal">VNG Videonistagmografi · SPV (°/sn) &amp; Göz İzi</span>
-            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="12" rx="4"/><circle cx="11" cy="14" r="3"/><circle cx="21" cy="14" r="3"/><path d="M6 25l3-3v3l3-3v3l3-3v3l3-3v3l3-3v3"/></svg></span>
-            <span class="nx-lcd-deger" id="lcdGrafikVal">1.5 °/sn SPV</span>
-          </div>
-          <div class="nx-lcd-alt"><span>VNG Kararı: <strong id="lcdGrafikKarar">Normal</strong></span></div>
-        </div>
-        <svg id="modulGrafik" viewBox="0 0 740 270" width="100%" height="270" role="img" aria-label="VNG SPV ve nistagmus grafiği" style="display:block;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);margin-bottom:10px;"></svg>
-        <div class="nx-dev-act-grid" style="margin-bottom:0;">
-          <button type="button" class="nx-dev-act-btn is-primary" id="btnKontrolDon" data-tick="1" title="Kontrol Ekranı">
-            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1.5"/><circle cx="15" cy="13" r="2"/><path d="M7 10h10"/></svg></span>
-            <span>Kontrol</span>
-          </button>
-          <button type="button" class="nx-dev-act-btn" id="btnGrafikGeriAl" data-tick="1" title="Son İşaretlemeyi Geri Al">
-            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>
-            <span>Geri Al</span>
-          </button>
-          <button type="button" class="nx-dev-act-btn" id="btnGrafikYenile" data-tick="1" title="İşaretlemeyi Yenile / Sıfırla">
-            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
-            <span>Yenile</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- BÖLÜM 3: CİHAZ AYARLARI EKRANI (AYRI A5 EKRAN) -->
-      <div id="paneAyarlar" class="nx-dev-pane">
-        <div class="nx-lcd">
-          <div class="nx-lcd-ust">
-            <span class="nx-lcd-kanal">VNG Videonistagmografi · Cihaz Ayarları</span>
-            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="12" rx="4"/><circle cx="11" cy="14" r="3"/><circle cx="21" cy="14" r="3"/><path d="M6 25l3-3v3l3-3v3l3-3v3l3-3v3l3-3v3"/></svg></span>
-            <span class="nx-lcd-deger" id="lcdAyarVal">—</span>
-          </div>
-        </div>
-        <div class="nx-ac-ctrl-kutu">
-          <div class="nx-ac-ctrl-ust">
-            <span>VNG Test Protokolü</span>
-            <strong data-opt-lbl="1">Spontan Nistagmus</strong>
-          </div>
-          <div class="nx-opt-ico-grid" id="protSel" data-nx-opt-group="1" role="group" aria-label="VNG Test Protokolü">
-            <button type="button" class="nx-opt-ico-btn is-active" data-value="SPONTAN" data-selected="1" aria-pressed="true" data-label="Spontan Nistagmus" title="Spontan Nistagmus">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/></svg></span>
-              <span>Spontan</span>
-            </button>
-            <button type="button" class="nx-opt-ico-btn" data-value="GAZE" aria-pressed="false" data-label="Gaze Bakış" title="Gaze Bakış">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/><path d="M11 6l-6 6 6 6"/></svg></span>
-              <span>Gaze</span>
-            </button>
-            <button type="button" class="nx-opt-ico-btn" data-value="SAKKAD" aria-pressed="false" data-label="Sakkad Takip" title="Sakkad Takip">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16h5V8h6v8h5"/></svg></span>
-              <span>Sakkad</span>
-            </button>
-            <button type="button" class="nx-opt-ico-btn" data-value="PURSUIT" aria-pressed="false" data-label="Smooth Pursuit" title="Smooth Pursuit">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 6-5 9 0s6 5 9 0"/></svg></span>
-              <span>Pursuit</span>
-            </button>
-            <button type="button" class="nx-opt-ico-btn" data-value="DIX" aria-pressed="false" data-label="Dix-Hallpike" title="Dix-Hallpike">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h9l5-8"/><circle cx="15" cy="7" r="2"/></svg></span>
-              <span>Dix-Hallpike</span>
-            </button>
-            <button type="button" class="nx-opt-ico-btn" data-value="ROLL" aria-pressed="false" data-label="Supine Roll" title="Supine Roll">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5"/><path d="M20 12a8 8 0 0 1-14 5"/><path d="M18 4v4h-4"/></svg></span>
-              <span>Supine Roll</span>
-            </button>
-          </div>
-        </div>
-        <div class="nx-ac-ctrl-kutu">
-          <div class="nx-ac-ctrl-ust">
-            <span>Taraf / Pozisyon</span>
-            <strong data-opt-lbl="1">Sağ</strong>
-          </div>
-          <div class="nx-opt-ico-grid" id="modSel" data-nx-opt-group="1" role="group" aria-label="Taraf">
-            <button type="button" class="nx-opt-ico-btn is-active" data-value="R" data-selected="1" aria-pressed="true" data-label="Sağ" title="Sağ">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6a5 5 0 0 1 8 4c0 3-2 4-2 7a2.5 2.5 0 0 1-5 0"/><path d="M6 12h4"/><path d="M8 10v4"/></svg></span>
-              <span>Sağ</span>
-            </button>
-            <button type="button" class="nx-opt-ico-btn" data-value="L" aria-pressed="false" data-label="Sol" title="Sol">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6a5 5 0 0 0-8 4c0 3 2 4 2 7a2.5 2.5 0 0 0 5 0"/><path d="M14 12h4"/></svg></span>
-              <span>Sol</span>
-            </button>
-            <button type="button" class="nx-opt-ico-btn" data-value="BILAT" aria-pressed="false" data-label="Bilateral" title="Bilateral">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/></svg></span>
-              <span>Bilateral</span>
-            </button>
-          </div>
-        </div>
-        <div class="nx-ac-ctrl-kutu">
-          <div class="nx-ac-ctrl-ust">
-            <span>Fiksasyon &amp; Vurma Yönü</span>
-            <strong data-opt-lbl="1">Fiksasyonsuz</strong>
-          </div>
-          <div class="nx-opt-ico-grid" id="turSel" data-nx-opt-group="1" role="group" aria-label="Fiksasyon Modu">
-            <button type="button" class="nx-opt-ico-btn is-active" data-value="NOFIX" data-selected="1" aria-pressed="true" data-label="Fiksasyonsuz" title="Fiksasyonsuz">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/><path d="M4 4l16 16"/></svg></span>
-              <span>Fiksasyonsuz</span>
-            </button>
-            <button type="button" class="nx-opt-ico-btn" data-value="FIX" aria-pressed="false" data-label="Fiksasyonlu" title="Fiksasyonlu">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg></span>
-              <span>Fiksasyonlu</span>
-            </button>
-          </div>
-        </div>
-        <div class="nx-ac-ctrl-kutu">
-          <div class="nx-ac-ctrl-ust">
-            <span>Nistagmus Hızlı Faz Yönü</span>
-            <strong data-opt-lbl="1">Sağa Vuran</strong>
-          </div>
-          <div class="nx-opt-ico-grid" id="yonSel" data-nx-opt-group="1" data-nx-klinik-ek="1" role="group" aria-label="Nistagmus Yönü">
-            <button type="button" class="nx-opt-ico-btn is-active" data-value="SAGA" data-selected="1" aria-pressed="true" data-label="Sağa Vuran" title="Sağa Vuran">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-              <span>Sağa</span>
-            </button>
-            <button type="button" class="nx-opt-ico-btn" data-value="SOLA" aria-pressed="false" data-label="Sola Vuran" title="Sola Vuran">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></span>
-              <span>Sola</span>
-            </button>
-            <button type="button" class="nx-opt-ico-btn" data-value="TORS" aria-pressed="false" data-label="Yukarı / Torsiyonel" title="Yukarı / Torsiyonel">
-              <span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></span>
-              <span>Torsiyonel</span>
-            </button>
-          </div>
-        </div>
-        <div class="nx-save-bar" id="nxOlcumKayitBar" style="margin-bottom:10px;"></div>
-        <div class="nx-dev-act-grid" style="margin-bottom:0;">
-          <button type="button" class="nx-dev-act-btn is-primary" id="btnAyarKontrolDon" data-tick="1" title="Kontrol Ekranı">
-            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1.5"/><circle cx="15" cy="13" r="2"/><path d="M7 10h10"/></svg></span>
-            <span>Kontrol</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- BÖLÜM 4: CİHAZ KLİNİK AÇIKLAMA & PROTOKOL EKRANI (AYRI A5 EKRAN) -->
-      <div id="paneAciklama" class="nx-dev-pane">
-        <div class="nx-lcd">
-          <div class="nx-lcd-ust">
-            <span class="nx-lcd-kanal">VNG Videonistagmografi · Klinik Açıklama</span>
-            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="12" rx="4"/><circle cx="11" cy="14" r="3"/><circle cx="21" cy="14" r="3"/><path d="M6 25l3-3v3l3-3v3l3-3v3l3-3v3l3-3v3"/></svg></span>
-            <span class="nx-lcd-deger">Klinik Rehber</span>
-          </div>
-        </div>
-        
-        <!-- SUD-ACIKLAMA-HERO-START -->
-        <div class="sud-dev-hero sud-dev-hero-aciklama" data-cihaz-hero="vng" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:4px auto 10px;padding:6px 8px;width:100%;text-align:center;">
-          <img src="/static/resimler/vng.png?v=20261247" alt="VNG Videonistagmografi" data-fb="/static/img/devices/vng.svg" onclick="window.SudPhysicalDeviceRef&&window.SudPhysicalDeviceRef.open('vng')" onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src=this.dataset.fb;}" style="display:block;max-height:190px;width:auto;max-width:100%;object-fit:contain;border-radius:10px;cursor:pointer;border:none;box-shadow:0 6px 20px rgba(15,23,42,0.08);" />
-        </div>
-        <!-- SUD-ACIKLAMA-HERO-END -->
-        <div class="nx-aciklama-kutu">
-          <div class="nx-aciklama-bolum">
-            <h2 data-i18n="Cihaz Tanımı">Cihaz Tanımı</h2>
-            <p>Kızılötesi video kameralı gözlüklerle karanlıkta ve görsel fiksasyon altında göz hareketlerini takip ederek yavaş faz hızını (SPV °/sn) ve nistagmus yönünü sayısallaştıran videonistagmografi cihazıdır.</p>
-          </div>
-          <div class="nx-aciklama-bolum">
-            <h2 data-i18n="Ne Amaçlandığı">Ne Amaçlandığı</h2>
-            <p>Periferik ve santral vestibüler patolojileri ayırt etmek, okülomotor sakkad/pursuit takibini değerlendirmek ve Dix-Hallpike ile Supine Roll manevralarıyla BPPV tanısı koymaktır.</p>
-          </div>
-          <div class="nx-aciklama-bolum">
-            <h2 data-i18n="Bu Kontrol ile Ne Nasıl Yapılır">Bu Kontrol ile Ne Nasıl Yapılır</h2>
-            <ol class="nx-aciklama-adim">
-              <li>Ayarlar ekranından (veya yıldızla favoriye ekleyip LCD altından) Spontan, Gaze, Sakkad, Smooth Pursuit, Dix-Hallpike veya Supine Roll protokolünü seçin.</li>
-              <li>Ana ayar düğmesiyle ölçülen SPV (°/sn) hızını, ikincil ayar düğmesiyle fiksasyon baskılama oranını (%) belirleyin.</li>
-              <li>Ayarlar ekranından test edilen tarafı, fiksasyon durumunu ve hızlı faz yönünü seçin.</li>
-              <li>İşaretle ile ölçümü kaydedin; Grafik ekranından nistagmus testere dişi izini ve 6 protokol SPV karşılaştırmasını inceleyin.</li>
-            </ol>
-          </div>
-        </div>
-        <div class="nx-dev-act-grid" style="margin-bottom:0;">
-          <button type="button" class="nx-dev-act-btn is-primary" id="btnAciklamaKontrolDon" data-tick="1" title="Kontrol Ekranı">
-            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1.5"/><circle cx="15" cy="13" r="2"/><path d="M7 10h10"/></svg></span>
-            <span data-i18n="Kontrol">Kontrol</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="nx-a5-footer">
-        <span>Sudeloji Klinik Odyoloji · Modüler Cihaz Konsolu</span>
-      </div>
-    </section>
   </main>
-  <script>
-    var aktifEkran = "kontrol";
-    function switchPane(ad) {
-      aktifEkran = ad || "kontrol";
-      ["paneKontrol", "paneGrafik", "paneAyarlar", "paneAciklama"].forEach(function (id, ix) {
-        var el = document.getElementById(id);
-        var keys = ["kontrol", "grafik", "ayarlar", "aciklama"];
-        if (el) el.classList.toggle("is-active", aktifEkran === keys[ix]);
-      });
-      var navAck = document.getElementById("nxBarAciklamaBtn");
-      if (navAck) navAck.classList.toggle("is-active", aktifEkran === "aciklama");
-      window.scrollTo(0, 0);
-      try {
-        var adEtiket = aktifEkran === "grafik" ? "Canlı Grafik Ekranı" : (aktifEkran === "ayarlar" ? "Cihaz Ayarları" : (aktifEkran === "aciklama" ? "Cihaz Açıklama ve Protokol" : "Cihaz Kontrol Ekranı"));
-        window.dispatchEvent(new CustomEvent("nx-ekran-degisti", { detail: { ekran: aktifEkran, baslik: adEtiket } }));
-      } catch (_) {}
-    }
-    window.switchPane = switchPane;
-    function svgTemiz(svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); }
-    function svgEl(tag, attrs) {
-      var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
-      for (var k in attrs) el.setAttribute(k, attrs[k]);
-      return el;
-    }
-    function eksenCiz(svg, xLabel, yLabel) {
-      svgTemiz(svg);
-      for (var gx = 60; gx <= 700; gx += 80) svg.appendChild(svgEl("line", { x1: gx, y1: 18, x2: gx, y2: 235, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
-      for (var gy = 18; gy <= 235; gy += 43) svg.appendChild(svgEl("line", { x1: 60, y1: gy, x2: 700, y2: gy, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
-      var tX = svgEl("text", { x: 380, y: 258, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11" }); tX.textContent = xLabel; svg.appendChild(tX);
-      var tY = svgEl("text", { x: 18, y: 126, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11", transform: "rotate(-90 18 126)" }); tY.textContent = yLabel; svg.appendChild(tY);
-    }
 
-    var VNG_PROTS = ["SPONTAN", "GAZE", "SAKKAD", "PURSUIT", "DIX", "ROLL"];
-    var VNG_AD = { SPONTAN: "Spontan Nistagmus", GAZE: "Gaze Bakış", SAKKAD: "Sakkad Takip", PURSUIT: "Smooth Pursuit", DIX: "Dix-Hallpike", ROLL: "Supine Roll" };
-    var spvMap = { SPONTAN: 1.5, GAZE: 1.8, SAKKAD: 3.0, PURSUIT: 2.2, DIX: 8.5, ROLL: 2.5 };
-    var secProt = "SPONTAN";
-    var anaVal = spvMap[secProt];
-    var secKulak = "R";
-    var secMod = "NOFIX";
-    var secYon = "SAGA";
-    var secIkincil = 35;
-    var anaCtrl = null;
-    var secCtrl = null;
+  <!-- MODALLAR (SCRIPT ÖNCESİ) -->
+  <div class="ac40-modal-backdrop" id="vestCaseModal" aria-hidden="true">
+    <div class="ac40-modal-card" role="dialog" aria-label="Vestibüler Sanal Hasta &amp; Maestro Merkezi">
+      <div class="ac40-modal-hdr">
+        <span>ICS Impulse / VNG · Sanal Hasta, Maestro AI &amp; Vaka Merkezi</span>
+        <button type="button" class="ac40-ui-btn" id="btnCloseCaseModal">Kapat</button>
+      </div>
+      <div class="ac40-modal-tabs">
+        <button type="button" class="ac40-modal-tab is-active" data-case-tab="maestro">Sanal Hasta &amp; Maestro</button>
+        <button type="button" class="ac40-modal-tab" data-case-tab="gelisim">Kayıtlı Testler</button>
+      </div>
+      <div class="ac40-modal-body">
+        <div class="ac40-modal-pane is-active" data-case-pane="maestro">
+          <div class="ac40-btn-row" style="justify-content:space-between;">
+            <strong style="color:#99f6e4;">Vestibüler Patolojik Sanal Hasta Seçimi</strong>
+            <div class="ac40-btn-row">
+              <button type="button" class="ac40-ui-btn is-primary" id="btnModalModeGuide">Rehber Modu</button>
+              <button type="button" class="ac40-ui-btn" id="btnModalModeExam">Klinik Sınav / Serbest</button>
+            </div>
+          </div>
+          <div class="ac40-vcard-grid" id="virtualCaseCards"></div>
+          <div class="ac40-btn-row" style="justify-content:space-between;">
+            <button type="button" class="ac40-ui-btn" id="btnResetVirtualAttempt">Testi Sıfırla</button>
+            <button type="button" class="ac40-ui-btn is-primary" id="btnModalFinishEval">Testi Bitir ve Değerlendir</button>
+          </div>
+        </div>
+        <div class="ac40-modal-pane" data-case-pane="gelisim">
+          <div class="ac40-record-list" id="caseRecordList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    function vngKarar() {
-      var esik = (secProt === "DIX" || secProt === "ROLL") ? 5.0 : 2.0;
-      if (anaVal >= esik) {
-        return (secProt === "DIX" || secProt === "ROLL") ? "Pozitif BPPV Bulgusu (≥ 5 °/sn)" : "Patolojik Nistagmus (> 2 °/sn)";
-      }
-      return "Normal Sınırda (< " + esik.toFixed(1) + " °/sn)";
-    }
-    function syncVngQuick() {
-      var ps = document.getElementById("protSel");
-      if (ps && ps.value !== secProt) ps.value = secProt;
-    }
-    function guncelleHepsi() {
-      spvMap[secProt] = anaVal;
-      var lcdK = document.getElementById("lcdKanal");
-      var lcdD = document.getElementById("lcdDeger");
-      var lcdAlt = document.getElementById("lcdAlt");
-      var sonuc = document.getElementById("sonucMetin");
-      var svg = document.getElementById("modulGrafik");
-      var kAd = secKulak === "R" ? "Sağ" : (secKulak === "L" ? "Sol" : "Bilateral");
-      var fAd = secMod === "FIX" ? "Fiksasyonlu" : "Fiksasyonsuz";
-      var karar = vngKarar();
-      lcdK.textContent = (VNG_AD[secProt] || secProt) + " · " + kAd + " · " + fAd;
-      lcdD.textContent = anaVal.toFixed(1) + " °/sn SPV";
-      lcdAlt.innerHTML = "<span>Karar: <strong id=\"lcdVngKarar\">" + karar + "</strong></span><span>Fiksasyon Baskı: <strong id=\"lcdVngFiks\">%" + secIkincil + "</strong></span>";
-      var gk = document.getElementById("lcdGrafikKarar");
-      if (gk) gk.textContent = karar;
-      var gv = document.getElementById("lcdGrafikVal");
-      if (gv) gv.textContent = lcdD.textContent;
-      var av = document.getElementById("lcdAyarVal");
-      if (av) av.textContent = lcdK.textContent;
-      sonuc.innerHTML = "<strong>" + (VNG_AD[secProt] || secProt) + " (" + kAd + "):</strong> SPV = " + anaVal.toFixed(1) + " °/sn, Fiksasyon = %" + secIkincil + " · <strong>" + karar + "</strong>.";
+  <div class="ac40-modal-backdrop" id="vestReportModal" aria-hidden="true">
+    <div class="ac40-report-card" role="dialog" aria-label="A4 Klinik Vestibüler Raporu">
+      <div class="ac40-report-toolbar">
+        <strong>A4 Klinik Vestibüler (vHIT · VNG · Kalorik) Raporu</strong>
+        <div class="ac40-btn-row">
+          <button type="button" class="ac40-ui-btn is-primary" id="btnPrintA4">Yazdır / PDF Kaydet</button>
+          <button type="button" class="ac40-ui-btn" id="btnCloseReportModal">Kapat</button>
+        </div>
+      </div>
+      <div class="ac40-print-sheet" id="vestPrintSheet"></div>
+    </div>
+  </div>
 
-      eksenCiz(svg, "VNG Test Protokolleri & Nistagmus İzi", "SPV (°/sn)");
-      var limitY = 235 - Math.min(180, (2.0 / 40) * 185);
-      svg.appendChild(svgEl("line", { x1: 60, y1: limitY.toFixed(1), x2: 700, y2: limitY.toFixed(1), stroke: "var(--nx-muted)", "stroke-width": "1.2", "stroke-dasharray": "5 3" }));
-      VNG_PROTS.forEach(function (pr, i) {
-        var v = Number(spvMap[pr]) || 0;
-        var h = Math.max(8, Math.min(185, (v / 40) * 185));
-        var bx = 82 + i * 102;
-        var esik = (pr === "DIX" || pr === "ROLL") ? 5.0 : 2.0;
-        svg.appendChild(svgEl("rect", { x: bx, y: 235 - h, width: 52, height: h, rx: 4, fill: v >= esik ? "var(--nx-bad,#dc2626)" : "var(--nx-accent)", stroke: pr === secProt ? "var(--nx-text)" : "none", "stroke-width": pr === secProt ? "1.6" : "0", style: "cursor:pointer;", "data-svg-vng-prot": pr }));
-        var fl = svgEl("text", { x: bx + 26, y: 248, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "9.5" }); fl.textContent = pr; svg.appendChild(fl);
-      });
-      var trace = [];
-      var yonCarpan = secYon === "SOLA" ? -1 : 1;
-      for (var t = 0; t <= 16; t++) {
-        var px = 70 + t * 39;
-        var saw = ((t % 2 === 0) ? -1 : 1) * yonCarpan * Math.min(18, Math.max(3, anaVal * 0.8));
-        trace.push(px + "," + (48 + saw).toFixed(1));
-      }
-      svg.appendChild(svgEl("polyline", { points: trace.join(" "), fill: "none", stroke: "var(--nx-accent)", "stroke-width": "1.8" }));
-      syncVngQuick();
-    }
-    window.guncelleHepsi = guncelleHepsi;
+  <div class="ac40-modal-backdrop" id="vestScoreModal" aria-hidden="true">
+    <div class="ac40-modal-card" role="dialog" aria-label="Vestibüler Doğruluk Karnesi">
+      <div class="ac40-modal-hdr">
+        <span>Vestibüler Doğruluk Karnesi &amp; Maestro AI</span>
+        <button type="button" class="ac40-ui-btn" id="btnCloseScoreModal">Kapat</button>
+      </div>
+      <div class="ac40-modal-body" id="vestScoreBody"></div>
+    </div>
+  </div>
 
-    document.addEventListener("DOMContentLoaded", function () {
-      anaCtrl = window.NexTRTactile.mountKnobSlider({
-        container: "devKnobHost", min: 0, max: 40, step: 0.5, value: anaVal,
-        unit: "°/sn", label: "Yavaş Faz Hızı — SPV (0.5 °/sn Adım)", knobLabel: "SPV",
-        onChange: function (v) { anaVal = Number(v); guncelleHepsi(); }
-      });
-      secCtrl = window.NexTRTactile.mountKnobSlider({
-        container: "secKnobHost", min: 0, max: 100, step: 1, value: 35,
-        unit: "%", label: "Fiksasyon İndeksi / Sakkad Doğruluğu (%)", knobLabel: "FİKS",
-        onChange: function (v) { secIkincil = Number(v); guncelleHepsi(); }
-      });
-      function secVngProt(p) {
-        secProt = p || "SPONTAN";
-        anaVal = Number(spvMap[secProt]) || 1.5;
-        if (anaCtrl && typeof anaCtrl.setValue === "function") anaCtrl.setValue(anaVal, true);
-        if (window.NexTRTactile) window.NexTRTactile.tick(0, 0.8);
-        guncelleHepsi();
-      }
-      document.getElementById("protSel").addEventListener("change", function (e) { secVngProt(e.target.value); });
-      document.getElementById("modulGrafik").addEventListener("click", function (ev) {
-        var sp = ev.target && ev.target.getAttribute ? ev.target.getAttribute("data-svg-vng-prot") : "";
-        if (sp) secVngProt(sp);
-      });
-      document.getElementById("modSel").addEventListener("change", function (e) { secKulak = e.target.value; guncelleHepsi(); });
-      document.getElementById("turSel").addEventListener("change", function (e) { secMod = e.target.value; guncelleHepsi(); });
-      document.getElementById("yonSel").addEventListener("change", function (e) { secYon = e.target.value; guncelleHepsi(); });
-      document.getElementById("btnTetik").addEventListener("click", function (e) {
-        var btn = e.currentTarget;
-        if (window.NexTRSesMotoru && window.NexTRSesMotoru.caliyorMu()) { window.NexTRSesMotoru.tonDurdur(); btn.classList.remove("is-active"); return; }
-        if (window.NexTRSesMotoru) { window.NexTRSesMotoru.tonBaslat({ freq: 800, db: 45, mod: "kesikli", kulak: secKulak === "L" ? "L" : "R" }); btn.classList.add("is-active"); }
-      });
-      document.getElementById("btnGrafikAc").addEventListener("click", function () { guncelleHepsi(); switchPane("grafik"); });
-      document.getElementById("btnKontrolDon").addEventListener("click", function () { switchPane("kontrol"); });
-      document.getElementById("btnAyarAc").addEventListener("click", function () { switchPane("ayarlar"); });
-      document.getElementById("btnAyarKontrolDon").addEventListener("click", function () { switchPane("kontrol"); });
-      document.getElementById("btnAciklamaKontrolDon").addEventListener("click", function () { switchPane("kontrol"); });
-      guncelleHepsi();
-    });
-
-    window.NX_CIHAZ_SNAPSHOT = function () {
-      return {
-        cihazSlug: "vng", cihazAd: "VNG Videonistagmografi", kulak: String(secKulak), mod: String(secProt),
-        lcdAna: (document.getElementById("lcdDeger") || {}).textContent || "",
-        lcdDetay: (document.getElementById("lcdKanal") || {}).textContent || "",
-        ozet: (document.getElementById("sonucMetin") || {}).textContent || "",
-        degerler: { protokol: secProt, spvDegSec: anaVal, fiksasyonYuzde: secIkincil, taraf: secKulak, fiksasyonModu: secMod, yon: secYon, klinikDurum: vngKarar(), protokolSpvMap: Object.assign({}, spvMap) },
-        noktalar: []
-      };
-    };
-    window.NX_AI_KONTROL = {
-      komut: function (q) {
-        if (q.indexOf("grafik") !== -1) { guncelleHepsi(); switchPane("grafik"); return "VNG grafiği açıldı."; }
-        if (q.indexOf("ayar") !== -1) { switchPane("ayarlar"); return "VNG ayarları açıldı."; }
-        return null;
-      }
-    };
-  </script>
   <script>
     (function () {
-      var isaretler = [];
-      function noktaSayaciCiz() {
-        var svg = document.getElementById("modulGrafik"); if (!svg) return;
-        var eski = svg.querySelectorAll(".nx-mark-overlay"); for (var i = 0; i < eski.length; i++) eski[i].remove();
-        if (!isaretler.length) return;
-        var g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "nx-mark-overlay");
-        isaretler.forEach(function (it, idx) {
-          var cx = 75 + (idx % 10) * 62, cy = 34 + Math.floor(idx / 10) * 26;
-          var c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-          c.setAttribute("cx", String(cx)); c.setAttribute("cy", String(cy)); c.setAttribute("r", "5"); c.setAttribute("fill", "var(--nx-ok)"); c.setAttribute("data-mark-idx", String(idx)); c.style.cursor = "pointer"; g.appendChild(c);
-          var t = document.createElementNS("http://www.w3.org/2000/svg", "text");
-          t.setAttribute("x", String(cx + 8)); t.setAttribute("y", String(cy + 4)); t.setAttribute("fill", "var(--nx-text)"); t.setAttribute("font-size", "10.5"); t.setAttribute("font-weight", "600"); t.setAttribute("data-mark-idx", String(idx)); t.style.cursor = "pointer"; t.textContent = String(it.lcdAna || ("#" + (idx + 1))).slice(0, 14); g.appendChild(t);
-        });
-        svg.appendChild(g);
+      "use strict";
+
+      function buildRotaryDialSvg(svgId, rotGroupId) {
+        var svg = document.getElementById(svgId); if (!svg) return;
+        var ticks = [];
+        for (var i = 0; i < 36; i++) {
+          var a = (i * 10) * Math.PI / 180;
+          ticks.push('<line x1="' + (100 + Math.cos(a) * 84).toFixed(2) + '" y1="' + (100 + Math.sin(a) * 84).toFixed(2) + '" x2="' + (100 + Math.cos(a) * 95).toFixed(2) + '" y2="' + (100 + Math.sin(a) * 95).toFixed(2) + '" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round"/>');
+        }
+        var gid = svgId.replace("dialSvg", "grad");
+        svg.innerHTML = '<defs><radialGradient id="' + gid + 'Outer" cx="38%" cy="32%" r="70%"><stop offset="0%" stop-color="#525b68"/><stop offset="60%" stop-color="#343b45"/><stop offset="100%" stop-color="#1e232a"/></radialGradient><radialGradient id="' + gid + 'Cap" cx="36%" cy="30%" r="72%"><stop offset="0%" stop-color="#3a424e"/><stop offset="72%" stop-color="#252b34"/><stop offset="100%" stop-color="#181c22"/></radialGradient></defs><g id="' + rotGroupId + '" transform="rotate(0 100 100)"><circle cx="100" cy="100" r="97" fill="url(#' + gid + 'Outer)" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>' + ticks.join("") + '<circle cx="100" cy="100" r="76" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.4"/><circle cx="100" cy="40" r="10.5" fill="#64748b" stroke="rgba(15,23,42,0.7)" stroke-width="1.5"/></g><circle cx="100" cy="100" r="64" fill="url(#' + gid + 'Cap)" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>';
       }
-      document.addEventListener("DOMContentLoaded", function () {
-        var bI = document.getElementById("btnIsaretle"), bY = document.getElementById("btnIsaretYenile"), bGY = document.getElementById("btnGrafikYenile"), bGG = document.getElementById("btnGrafikGeriAl"), bGA = document.getElementById("btnGrafikAc"), svgM = document.getElementById("modulGrafik");
-        function isaretleVeKaydet() {
-          var snap = window.NX_CIHAZ_SNAPSHOT();
-          isaretler.push({ sira: isaretler.length + 1, tarih: new Date().toISOString(), kulak: snap.kulak, mod: snap.mod, lcdAna: snap.lcdAna, degerler: snap.degerler });
-          snap.noktalar = isaretler.slice();
-          if (window.NexTROlcumKayit && window.NexTROlcumKayit.otomatikIsaretleKaydet) window.NexTROlcumKayit.otomatikIsaretleKaydet(snap);
-          var sm = document.getElementById("sonucMetin"); if (sm) sm.textContent = "✓ İşaretlendi ve Kaydedildi (#" + isaretler.length + " · " + snap.lcdAna + ")";
-          noktaSayaciCiz();
-        }
-        function isaretGeriAl() {
-          if (!isaretler.length) return;
-          isaretler.pop();
-          if (isaretler.length > 0 && window.NexTROlcumKayit) { var snap = window.NX_CIHAZ_SNAPSHOT(); snap.noktalar = isaretler.slice(); window.NexTROlcumKayit.otomatikIsaretleKaydet(snap); }
-          else if (window.NexTROlcumKayit) window.NexTROlcumKayit.otomatikIsaretSil("vng");
-          noktaSayaciCiz();
-        }
-        function isaretYenile() {
-          isaretler = [];
-          if (window.NexTROlcumKayit) window.NexTROlcumKayit.otomatikIsaretYenile("vng");
-          guncelleHepsi(); noktaSayaciCiz();
-          var sm = document.getElementById("sonucMetin"); if (sm) sm.textContent = "İşaretleme yenilendi · yeni ölçüm bekleniyor.";
-        }
-        if (bI) bI.addEventListener("click", isaretleVeKaydet);
-        if (bY) bY.addEventListener("click", isaretYenile);
-        if (bGY) bGY.addEventListener("click", isaretYenile);
-        if (bGG) bGG.addEventListener("click", isaretGeriAl);
-        if (bGA) bGA.addEventListener("click", function () { setTimeout(noktaSayaciCiz, 20); });
-        if (svgM) svgM.addEventListener("click", function (ev) {
-          var mi = ev.target && ev.target.getAttribute ? ev.target.getAttribute("data-mark-idx") : null;
-          if (mi === null || mi === "") return;
-          var ix = Number(mi); if (!isFinite(ix) || ix < 0 || ix >= isaretler.length) return;
-          isaretler.splice(ix, 1); noktaSayaciCiz();
+      buildRotaryDialSvg("dialSvgLeft", "dialRotLeft");
+      buildRotaryDialSvg("dialSvgRight", "dialRotRight");
+
+      function hydrateVectorButtonLabels() {
+        var ns = "http://www.w3.org/2000/svg";
+        Array.prototype.forEach.call(document.querySelectorAll(".ac40-key"), function (btn) {
+          var lbl = btn.querySelector(".ac40-key-lbl"); if (!lbl) return;
+          var mainTxt = lbl.textContent.trim(), isWide = btn.classList.contains("ac40-key-wide"), vbW = isWide ? 240 : 120, vbH = 66;
+          var svg = document.createElementNS(ns, "svg");
+          svg.setAttribute("class", "ac40-key-svg"); svg.setAttribute("viewBox", "0 0 " + vbW + " " + vbH); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("text-rendering", "geometricPrecision");
+          var tMain = document.createElementNS(ns, "text");
+          tMain.setAttribute("x", String(vbW / 2)); tMain.setAttribute("y", "41"); tMain.setAttribute("text-anchor", "middle"); tMain.setAttribute("font-weight", "800");
+          tMain.setAttribute("font-size", mainTxt.length > 9 ? "18" : (mainTxt.length > 6 ? "21" : "24")); tMain.textContent = mainTxt; svg.appendChild(tMain);
+          lbl.remove(); btn.appendChild(svg);
         });
-      });
+        Array.prototype.forEach.call(document.querySelectorAll(".ac40-chip-btn"), function (btn) {
+          var led = btn.querySelector(".ac40-key-led"), txt = btn.textContent.trim(); if (!txt) return;
+          var svg = document.createElementNS(ns, "svg");
+          svg.setAttribute("class", "ac40-chip-svg"); svg.setAttribute("viewBox", "0 0 110 40"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("text-rendering", "geometricPrecision");
+          var t = document.createElementNS(ns, "text");
+          t.setAttribute("x", "55"); t.setAttribute("y", "27"); t.setAttribute("text-anchor", "middle"); t.setAttribute("font-weight", "800");
+          t.setAttribute("font-size", txt.length > 6 ? "16" : "19"); t.textContent = txt; svg.appendChild(t);
+          btn.textContent = ""; if (led) btn.appendChild(led); btn.appendChild(svg);
+        });
+      }
+      hydrateVectorButtonLabels();
+
+      /* =====================================================================
+         2. VESTİBÜLER SABİTLER & 4 PATOLOJİK SANAL HASTA (Sıfır Rastgelelik)
+         ===================================================================== */
+      var CANALS = ["R-LAT", "L-LAT", "R-ANT", "L-POST", "L-ANT", "R-POST"];
+      var DEFAULT_MODE_RAW = (document.body.getAttribute("data-default-model") || "vhit").toLowerCase();
+      var DEFAULT_MODE = DEFAULT_MODE_RAW === "vng" ? "vng" : (DEFAULT_MODE_RAW === "caloric" ? "cal" : "vhit");
+      var LS_RECORDS = "sudeloji_vest_records_v1";
+
+      var VIRTUAL_CASES = [
+        {
+          id: "free", title: "Serbest Klinik Mod", caseCode: "GENEL",
+          desc: "Temiz 0 impuls başlangıcı — serbest 6-kanal vHIT, VNG/Dix-Hallpike ve Kalorik.",
+          gains: { "R-LAT": 0.98, "L-LAT": 0.97, "R-ANT": 0.96, "L-POST": 0.95, "L-ANT": 0.96, "R-POST": 0.97 },
+          saccadeCanals: {}, spontanSpv: 0.2, dhRightSpv: 0.5, dhLeftSpv: 0.4,
+          caloric: { rw: 24, rc: 22, lw: 23, lc: 23 }, trueDiag: "normal",
+          trueDesc: "Normal Vestibüler Sistem"
+        },
+        {
+          id: "case_vest_normal", title: "Vaka 1: Normal Vestibüler Sistem", caseCode: "SIM-VEST-NORMAL",
+          desc: "Tüm 6 kanal VOR Kazancı 0.96–0.99, sakkad yok, spontan SPV < 1 °/sn, Kalorik simetrik.",
+          gains: { "R-LAT": 0.98, "L-LAT": 0.97, "R-ANT": 0.96, "L-POST": 0.96, "L-ANT": 0.97, "R-POST": 0.99 },
+          saccadeCanals: {}, spontanSpv: 0.3, dhRightSpv: 0.4, dhLeftSpv: 0.5,
+          caloric: { rw: 24, rc: 22, lw: 23, lc: 23 }, trueDiag: "normal",
+          trueDesc: "Normal Vestibüler Sistem (VOR ~0.98, CP %0)"
+        },
+        {
+          id: "case_vest_neuritis", title: "Vaka 2: Sağ Akut Vestibüler Nörit", caseCode: "SIM-VEST-NORIT",
+          desc: "Sağ Lateral VOR Gain 0.42 + Overt/Covert sakkadlar, sola vuran spontan nistagmus (8.4 °/sn), Kalorik %45 Sağ Parezi.",
+          gains: { "R-LAT": 0.42, "L-LAT": 0.95, "R-ANT": 0.48, "L-POST": 0.92, "L-ANT": 0.94, "R-POST": 0.89 },
+          saccadeCanals: { "R-LAT": { overt: 1.0, covert: 0.85 }, "R-ANT": { overt: 0.8, covert: 0.65 } },
+          spontanSpv: -8.4, dhRightSpv: -8.0, dhLeftSpv: -8.2,
+          caloric: { rw: 6, rc: 7, lw: 17, lc: 17 }, trueDiag: "neuritis_r",
+          trueDesc: "Sağ Akut Vestibüler Nörit (R-LAT 0.42 + Kalorik %45 Sağ Parezi)"
+        },
+        {
+          id: "case_bppv_post_r", title: "Vaka 3: Sağ Arka Kanal BPPV", caseCode: "SIM-VEST-BPPV",
+          desc: "vHIT ve Kalorik normal; Sağ Dix-Hallpike manevrasında latanslı, yorulan yukarı-sağa vuran nistagmus (18.5 °/sn).",
+          gains: { "R-LAT": 0.96, "L-LAT": 0.97, "R-ANT": 0.95, "L-POST": 0.94, "L-ANT": 0.96, "R-POST": 0.95 },
+          saccadeCanals: {}, spontanSpv: 0.4, dhRightSpv: 18.5, dhLeftSpv: 0.8,
+          caloric: { rw: 21, rc: 20, lw: 22, lc: 21 }, trueDiag: "bppv_r",
+          trueDesc: "Sağ Arka Kanal BPPV (Dix-Hallpike Pozitif 18.5 °/sn)"
+        },
+        {
+          id: "case_bilateral_vp", title: "Vaka 4: Bilateral Vestibülopati", caseCode: "SIM-VEST-BILAT",
+          desc: "Her iki tarafta düşük VOR kazancı (R-LAT 0.38, L-LAT 0.41) + bilateral sakkadlar; bilateral kalorik hipofonksiyon.",
+          gains: { "R-LAT": 0.38, "L-LAT": 0.41, "R-ANT": 0.44, "L-POST": 0.47, "L-ANT": 0.45, "R-POST": 0.48 },
+          saccadeCanals: { "R-LAT": { overt: 1.0, covert: 0.8 }, "L-LAT": { overt: 0.95, covert: 0.75 }, "R-ANT": { overt: 0.7, covert: 0.6 }, "L-ANT": { overt: 0.7, covert: 0.6 } },
+          spontanSpv: 0.2, dhRightSpv: 0.3, dhLeftSpv: 0.3,
+          caloric: { rw: 4, rc: 4, lw: 5, lc: 4 }, trueDiag: "bilateral",
+          trueDesc: "Bilateral Vestibülopati (Bilateral Düşük VOR < 0.50)"
+        }
+      ];
+
+      var state = {
+        oledView: DEFAULT_MODE,
+        activeCanal: "R-LAT",
+        headVel: 210,
+        gazeDeg: 0,
+        fixation: false,
+        showOvert: true,
+        showCovert: true,
+        autoSeq: false,
+        showGhost: false,
+        eyeCalDone: false,
+        vhitRecorded: {},
+        vngMode: "spontan",
+        vngTraceSpv: null,
+        vngDhTested: { right: false, left: false },
+        calRecorded: { rw: null, lw: null, rc: null, lc: null },
+        userDiag: "",
+        impulseRunning: false,
+        impulseProg: 1,
+        virtualCaseId: "free",
+        maestroMode: "guide",
+        maestroVoice: true,
+        expandedId: null,
+        dialAngleLeft: 0,
+        dialAngleRight: 0,
+        zoom: 1, tx: 0, ty: 0,
+        audioEnabled: true, audioUnlocked: false,
+        ambientDba: null, activeCaseCode: "GENEL"
+      };
+
+      function getVirtualCase(id) { var w = id || state.virtualCaseId; for (var i = 0; i < VIRTUAL_CASES.length; i++) if (VIRTUAL_CASES[i].id === w) return VIRTUAL_CASES[i]; return VIRTUAL_CASES[0]; }
+      function safeReadJson(k, fb) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (_) { return fb; } }
+      function safeWriteJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+      function getSiteLang() { try { return (localStorage.getItem("sudeloji_lang") || "tr").toLowerCase().indexOf("en") === 0 ? "en" : "tr"; } catch (_) { return "tr"; } }
+      function L(tr, en) { return getSiteLang() === "en" ? en : tr; }
+
+      /* =====================================================================
+         3. vHIT, VNG & JONGKEES KALORİK FİZİK MOTORU (Sıfır Rastgelelik)
+         ===================================================================== */
+      function computeImpulseTrace(vc, canal, peakVel) {
+        var gain = vc.gains[canal] !== undefined ? vc.gains[canal] : 0.96;
+        var sac = vc.saccadeCanals[canal] || null;
+        var pts = [];
+        for (var t = 0; t <= 550; t += 5) {
+          // Baş hızı impulsu: 40-175 ms arası çan eğrisi
+          var h = t < 35 ? 0 : peakVel * Math.exp(-Math.pow((t - 95) / 36, 2));
+          var e = h * gain;
+          // Covert (95-155 ms) ve Overt (220-340 ms) yakalama sakkadları
+          if (sac && sac.covert && state.showCovert && t >= 90 && t <= 170) {
+            e += sac.covert * peakVel * 0.58 * Math.exp(-Math.pow((t - 125) / 14, 2));
+          }
+          if (sac && sac.overt && state.showOvert && t >= 210 && t <= 360) {
+            e += sac.overt * peakVel * 0.68 * Math.exp(-Math.pow((t - 265) / 18, 2));
+          }
+          pts.push({ t: t, h: Math.round(h * 10) / 10, e: Math.round(e * 10) / 10 });
+        }
+        return { canal: canal, gain: gain, hasOvert: !!(sac && sac.overt), hasCovert: !!(sac && sac.covert), peakVel: peakVel, pts: pts };
+      }
+
+      function computeJongkees() {
+        var rw = state.calRecorded.rw, lw = state.calRecorded.lw, rc = state.calRecorded.rc, lc = state.calRecorded.lc;
+        if (rw === null || lw === null || rc === null || lc === null) return null;
+        var sum = rw + lw + rc + lc;
+        if (sum <= 0) return { cp: 0, dp: 0, total: 0, label: "Arefleksi" };
+        // Standart Jongkees formülü: CP = ((RW+RC) - (LW+LC)) / sum * 100  (negatif => sağ parezi)
+        var cp = Math.round((((rw + rc) - (lw + lc)) / sum) * 1000) / 10;
+        var dp = Math.round((((rw + lc) - (lw + rc)) / sum) * 1000) / 10;
+        var label = sum < 24 ? "Bilateral Hipofonksiyon" : (cp <= -22 ? ("Sağ Parezi (%" + Math.abs(cp).toFixed(0) + ")") : (cp >= 22 ? ("Sol Parezi (%" + cp.toFixed(0) + ")") : "Simetrik"));
+        return { cp: cp, dp: dp, total: sum, label: label };
+      }
+
+      var impRaf = 0;
+      function runLiveImpulse(canalOverride) {
+        if (impRaf) { cancelAnimationFrame(impRaf); impRaf = 0; }
+        if (canalOverride) state.activeCanal = canalOverride;
+        if (state.oledView !== "vhit" && state.oledView !== "hex") state.oledView = "vhit";
+        var vc = getVirtualCase(state.virtualCaseId), canal = state.activeCanal, vel = state.headVel;
+        state.impulseRunning = true; state.impulseProg = 0;
+        var t0 = performance.now();
+        playShortImpulseTone();
+        function tick(now) {
+          var frac = Math.min(1, (now - t0) / 650);
+          state.impulseProg = frac;
+          state.vhitRecorded[canal] = computeImpulseTrace(vc, canal, vel);
+          if (frac >= 1) { impRaf = 0; state.impulseRunning = false; renderUI(); return; }
+          renderUI(); impRaf = requestAnimationFrame(tick);
+        }
+        renderUI(); impRaf = requestAnimationFrame(tick);
+      }
+
+      function runAll6Canals() {
+        var vc = getVirtualCase(state.virtualCaseId);
+        CANALS.forEach(function (c) { state.vhitRecorded[c] = computeImpulseTrace(vc, c, state.headVel); });
+        state.impulseRunning = false; state.impulseProg = 1;
+        state.oledView = "hex";
+        playShortImpulseTone();
+        renderUI();
+      }
+
+      function runCaloricIrrigation(irrKey) {
+        var vc = getVirtualCase(state.virtualCaseId);
+        state.calRecorded[irrKey] = vc.caloric[irrKey];
+        state.oledView = "cal";
+        playShortImpulseTone();
+        renderUI();
+      }
+
+      function runAllCaloric() {
+        var vc = getVirtualCase(state.virtualCaseId);
+        ["rw", "lw", "rc", "lc"].forEach(function (k) { state.calRecorded[k] = vc.caloric[k]; });
+        state.oledView = "cal";
+        playShortImpulseTone();
+        renderUI();
+      }
+
+      function runVngTest(kind) {
+        var vc = getVirtualCase(state.virtualCaseId);
+        state.vngMode = kind; state.oledView = "vng";
+        if (kind === "dh_r") { state.vngDhTested.right = true; state.vngTraceSpv = vc.dhRightSpv; }
+        else if (kind === "dh_l") { state.vngDhTested.left = true; state.vngTraceSpv = vc.dhLeftSpv; }
+        else { state.vngTraceSpv = vc.spontanSpv * (state.fixation ? 0.35 : 1.0); }
+        playShortImpulseTone();
+        renderUI();
+      }
+
+      var SudelojiVestSim = {
+        getCases: function () { return VIRTUAL_CASES; },
+        getState: function () {
+          return Object.assign({}, state, {
+            vhitCount: Object.keys(state.vhitRecorded).length,
+            caloricCount: ["rw", "lw", "rc", "lc"].filter(function (k) { return state.calRecorded[k] !== null; }).length,
+            jongkees: computeJongkees()
+          });
+        },
+        selectCase: function (id, mode) { selectVirtualCase(id, mode); },
+        calibrateEye: function () { state.eyeCalDone = true; renderUI(); },
+        runImpulseNow: function (canal) { var vc = getVirtualCase(state.virtualCaseId), c = canal || state.activeCanal; state.activeCanal = c; state.vhitRecorded[c] = computeImpulseTrace(vc, c, state.headVel); state.impulseRunning = false; state.impulseProg = 1; renderUI(); },
+        runAllCanals: function () { runAll6Canals(); },
+        runDixHallpike: function (side) { runVngTest(side === "left" ? "dh_l" : "dh_r"); },
+        runCaloricAll: function () { runAllCaloric(); },
+        evaluateAttempt: function () {
+          var vc = getVirtualCase(state.virtualCaseId);
+          if (!vc || vc.id === "free") return null;
+
+          // 1. Klinik Tanı Doğruluğu (40 puan)
+          var diagScore = state.userDiag === vc.trueDiag ? 40 : 0;
+          // 2. Bilateral vHIT (R-LAT + L-LAT dahil kapsam, 30 puan)
+          var vCount = Object.keys(state.vhitRecorded).length;
+          var hasBilateralLat = !!(state.vhitRecorded["R-LAT"] && state.vhitRecorded["L-LAT"]);
+          var vhitScore = hasBilateralLat ? (vCount >= 4 ? 30 : 24) : (vCount > 0 ? 12 : 0);
+          // 3. Prosedür (EYE CAL 10p + VNG/Dix-Hallpike/Kalorik 20p) = 30 puan
+          var calDone = ["rw", "lw", "rc", "lc"].filter(function (k) { return state.calRecorded[k] !== null; }).length === 4;
+          var dhDone = !!(state.vngDhTested.right || state.vngDhTested.left);
+          var vngDone = state.vngTraceSpv !== null;
+          var procScore = (state.eyeCalDone ? 10 : 0) + ((calDone || dhDone || vngDone) ? 20 : 0);
+          var totalScore = Math.max(0, Math.min(100, diagScore + vhitScore + procScore));
+
+          var jg = computeJongkees();
+          var summaryText = "Toplam puanınız " + totalScore + " üzerinden 100. " +
+            "Gerçek tanı: " + vc.trueDesc + ". " +
+            (jg ? ("Kalorik Jongkees: " + jg.label + ". ") : "") +
+            "Tanı puanı " + diagScore + "/40, vHIT kapsamı " + vhitScore + "/30, Prosedür " + procScore + "/30.";
+
+          return {
+            caseTitle: vc.title, trueDesc: vc.trueDesc, userDiag: state.userDiag || "—",
+            totalScore: totalScore, diagScore: diagScore, vhitScore: vhitScore, procScore: procScore,
+            jongkees: jg, summaryText: summaryText
+          };
+        }
+      };
+
+      var lastMaestroSpoken = "";
+      var SudelojiMaestroAI = {
+        speak: function (text, force) {
+          if (!state.audioEnabled || !state.maestroVoice || !text) return;
+          if (!force && text === lastMaestroSpoken) return;
+          lastMaestroSpoken = text;
+          try { if (window.speechSynthesis && typeof SpeechSynthesisUtterance !== "undefined") { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = getSiteLang() === "en" ? "en-US" : "tr-TR"; u.rate = 1.02; window.speechSynthesis.speak(u); } } catch (_) {}
+        },
+        computeStep: function (st) {
+          if (st.virtualCaseId === "free") return { sel: "", msg: L("Serbest vestibüler mod aktif. EYE CAL ile kamera kalibrasyonu yapabilirsiniz.", "Free vestibular mode active.") };
+          if (st.maestroMode === "exam") return { sel: "", msg: L("Klinik Sınav Modu — testi rehbersiz tamamlayın.", "Exam mode.") };
+          if (!st.eyeCalDone) return { sel: "#btnEyeCal", msg: L("Önce EYE CAL tuşuna basarak göz takip kamera kalibrasyonunu yapın.", "Press EYE CAL first.") };
+          if (!st.vhitRecorded["R-LAT"] || !st.vhitRecorded["L-LAT"]) return { sel: "#btnRun6Ch", msg: L("Sağ ve Sol Lateral vHIT (veya RUN 6-CH) ile tüm yarım daire kanallarını ölçün.", "Measure bilateral vHIT canals.") };
+          var vc = getVirtualCase(st.virtualCaseId);
+          if (vc.id === "case_bppv_post_r" && !st.vngDhTested.right) return { sel: "#btnDhRight", msg: L("vHIT normal çıktı! Pozisyonel vertigo için DH SAĞ (Dix-Hallpike) testini çalıştırın.", "Run Right Dix-Hallpike test.") };
+          var calDone = ["rw", "lw", "rc", "lc"].filter(function (k) { return st.calRecorded[k] !== null; }).length === 4;
+          if (vc.id !== "case_bppv_post_r" && !calDone) return { sel: "#btnCalAll", msg: L("Jongkees %CP/%DP parezi hesabı için CAL ALL kalorik bataryasını çalıştırın.", "Run CAL ALL for Jongkees %CP/%DP.") };
+          if (!st.userDiag) return { sel: "#vestDiagSelector", msg: L("VOR kazancı, sakkadlar, SPV ve Kalorik sonuçlarına göre sağ panelden Klinik Tanıyı seçin.", "Select clinical diagnosis on the right panel.") };
+          return { sel: "#btnFinishEval", msg: L("Değerlendirme hazır! Testi Bitir ve Değerlendir tuşuna basın.", "Ready! Click Testi Bitir ve Değerlendir.") };
+        }
+      };
+
+      window.SudelojiVestSim = SudelojiVestSim;
+      window.SudelojiMaestroAI = SudelojiMaestroAI;
+
+      var audioCtx = null, masterComp = null;
+      function ensureAudioCtx() { if (!state.audioEnabled) return null; var Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return null; if (!audioCtx) { audioCtx = new Ctx(); masterComp = audioCtx.createDynamicsCompressor(); masterComp.connect(audioCtx.destination); } if (audioCtx.state === "suspended") audioCtx.resume().catch(function () {}); return audioCtx; }
+      function playMembraneClick() { var ctx = ensureAudioCtx(); if (!ctx || !masterComp) return; try { var now = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.type = "triangle"; o.frequency.setValueAtTime(620, now); o.frequency.exponentialRampToValueAtTime(190, now + 0.015); g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.016); o.connect(g); g.connect(masterComp); o.start(now); o.stop(now + 0.017); } catch (_) {} }
+      function playShortImpulseTone() { var ctx = ensureAudioCtx(); if (!ctx || !masterComp) return; try { var now = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.setValueAtTime(880, now); o.frequency.exponentialRampToValueAtTime(1320, now + 0.06); g.gain.setValueAtTime(0.08, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.07); o.connect(g); g.connect(masterComp); o.start(now); o.stop(now + 0.08); } catch (_) {} }
+
+      /* =====================================================================
+         4. DİNAMİK 1:1 SVG vHIT / VNG / KALORİK / 6-KANAL HEX ÇİZİMİ
+         ===================================================================== */
+      function renderVestChartToSvg(svg, forceStaticGeom) {
+        if (!svg) return;
+        var geom;
+        if (forceStaticGeom) { geom = { W: 460, H: 215, padL: 42, padR: 14, padT: 14, padB: 24 }; }
+        else {
+          var rect = svg.getBoundingClientRect();
+          var cw = Math.max(240, Math.round(rect.width || 520)), ch = Math.max(120, Math.round(rect.height || 214));
+          var compact = cw < 320 || ch < 140;
+          geom = { W: cw, H: ch, padL: compact ? 34 : 42, padR: compact ? 10 : 16, padT: compact ? 10 : 14, padB: compact ? 18 : 23 };
+          svg.setAttribute("viewBox", "0 0 " + cw + " " + ch);
+        }
+        var isLight = !!forceStaticGeom, gridCol = isLight ? "#cbd5e1" : "rgba(148,163,184,0.16)", txtCol = isLight ? "#475569" : "#94a3b8";
+        var plotW = geom.W - geom.padL - geom.padR, plotH = geom.H - geom.padT - geom.padB, out = [];
+        var vc = getVirtualCase(state.virtualCaseId);
+
+        if (state.oledView === "cal" && !forceStaticGeom) {
+          var keys = [
+            { k: "rw", lbl: "RW 44°C", col: "#ef4444" },
+            { k: "rc", lbl: "RC 30°C", col: "#f97316" },
+            { k: "lw", lbl: "LW 44°C", col: "#3b82f6" },
+            { k: "lc", lbl: "LC 30°C", col: "#06b6d4" }
+          ];
+          [0, 10, 20, 30].forEach(function (spv) {
+            var y = geom.padT + (1 - spv / 32) * plotH;
+            out.push('<line x1="' + geom.padL + '" y1="' + y.toFixed(1) + '" x2="' + (geom.W - geom.padR) + '" y2="' + y.toFixed(1) + '" stroke="' + gridCol + '" stroke-width="1"/>');
+            out.push('<text x="' + (geom.padL - 4) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" fill="' + txtCol + '" font-size="8.5">' + spv + '</text>');
+          });
+          var cwC = plotW / 4, y0 = geom.padT + plotH;
+          keys.forEach(function (item, idx) {
+            var val = state.calRecorded[item.k], cx = geom.padL + cwC * (idx + 0.5), bw = Math.min(34, cwC * 0.48);
+            if (val !== null) {
+              var y = geom.padT + (1 - Math.min(32, val) / 32) * plotH;
+              out.push('<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(2, y0 - y).toFixed(1) + '" rx="3" fill="' + item.col + '" opacity="0.72"/>');
+              out.push('<text x="' + cx.toFixed(1) + '" y="' + Math.max(geom.padT + 10, y - 4).toFixed(1) + '" text-anchor="middle" fill="#f8fafc" font-size="9" font-weight="800">' + val + ' °/s</text>');
+            }
+            out.push('<text x="' + cx.toFixed(1) + '" y="' + (geom.H - 6) + '" text-anchor="middle" fill="' + txtCol + '" font-size="8.5">' + item.lbl + '</text>');
+          });
+          var jg = computeJongkees();
+          if (jg) out.push('<text x="' + (geom.W - geom.padR - 4) + '" y="' + (geom.padT + 12) + '" text-anchor="end" fill="#5eead4" font-size="10" font-weight="800">CP: ' + jg.cp + '% · ' + jg.label + '</text>');
+          svg.innerHTML = out.join("");
+          return;
+        }
+
+        if (state.oledView === "hex" && !forceStaticGeom) {
+          var cols = plotW / 3, rows = plotH / 2;
+          CANALS.forEach(function (cn, idx) {
+            var cIdx = idx % 3, rIdx = Math.floor(idx / 3);
+            var bx = geom.padL + cIdx * cols + 4, by = geom.padT + rIdx * rows + 4, bw = cols - 8, bh = rows - 8;
+            var rec = state.vhitRecorded[cn];
+            var gTxt = rec ? rec.gain.toFixed(2) : "—";
+            var low = rec && rec.gain < 0.78;
+            out.push('<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="6" fill="rgba(15,23,36,0.85)" stroke="' + (low ? "#ef4444" : "rgba(16,185,129,0.45)") + '" stroke-width="1.3"/>');
+            out.push('<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by + bh * 0.38).toFixed(1) + '" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="800">' + cn + '</text>');
+            out.push('<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by + bh * 0.75).toFixed(1) + '" text-anchor="middle" fill="' + (low ? "#fca5a5" : "#6ee7b7") + '" font-size="13" font-weight="800">' + gTxt + '</text>');
+          });
+          svg.innerHTML = out.join("");
+          return;
+        }
+
+        if (state.oledView === "vng" && !forceStaticGeom) {
+          var spv = state.vngTraceSpv !== null ? state.vngTraceSpv : vc.spontanSpv;
+          var midY = geom.padT + plotH * 0.5;
+          out.push('<line x1="' + geom.padL + '" y1="' + midY.toFixed(1) + '" x2="' + (geom.W - geom.padR) + '" y2="' + midY.toFixed(1) + '" stroke="' + gridCol + '" stroke-width="1"/>');
+          var dVng = [];
+          for (var s = 0; s <= 100; s++) {
+            var sec = s * 0.1;
+            var x = geom.padL + (sec / 10) * plotW;
+            var amp = Math.min(plotH * 0.36, Math.abs(spv) * 2.2);
+            if (state.vngMode === "dh_r" && sec < 2.5) amp *= 0.1;
+            else if (state.vngMode === "dh_r") amp *= Math.max(0.25, 1 - (sec - 2.5) * 0.08);
+            var phase = (sec * (1.2 + Math.min(2.0, Math.abs(spv) * 0.12))) % 1;
+            var saw = (spv >= 0 ? 1 : -1) * ((phase < 0.8 ? (phase / 0.8) : (1 - (phase - 0.8) / 0.2)) * 2 - 1);
+            dVng.push((s === 0 ? "M" : "L") + x.toFixed(1) + "," + (midY - saw * amp).toFixed(1));
+          }
+          out.push('<path d="' + dVng.join(" ") + '" fill="none" stroke="' + (Math.abs(spv) > 4 ? "#f59e0b" : "#38bdf8") + '" stroke-width="2"/>');
+          out.push('<text x="' + (geom.W - geom.padR - 4) + '" y="' + (geom.padT + 12) + '" text-anchor="end" fill="#e2e8f0" font-size="9.5" font-weight="800">' + state.vngMode.toUpperCase() + ' · SPV: ' + spv.toFixed(1) + ' °/sn</text>');
+          svg.innerHTML = out.join("");
+          return;
+        }
+
+        // VARSAYILAN: vHIT (0 - 550 ms, 0 - 300 °/sn)
+        [0, 100, 200, 300, 400, 500].forEach(function (ms) {
+          var x = geom.padL + (ms / 550) * plotW;
+          out.push('<line x1="' + x.toFixed(1) + '" y1="' + geom.padT + '" x2="' + x.toFixed(1) + '" y2="' + (geom.H - geom.padB) + '" stroke="' + gridCol + '" stroke-width="1"/>');
+          out.push('<text x="' + x.toFixed(1) + '" y="' + (geom.H - 6) + '" text-anchor="middle" fill="' + txtCol + '" font-size="8.5">' + ms + '</text>');
+        });
+        [0, 100, 200, 300].forEach(function (vel) {
+          var y = geom.padT + (1 - vel / 300) * plotH;
+          out.push('<line x1="' + geom.padL + '" y1="' + y.toFixed(1) + '" x2="' + (geom.W - geom.padR) + '" y2="' + y.toFixed(1) + '" stroke="' + gridCol + '" stroke-width="1"/>');
+          out.push('<text x="' + (geom.padL - 4) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" fill="' + txtCol + '" font-size="8.5">' + vel + '</text>');
+        });
+
+        var rec = state.vhitRecorded[state.activeCanal];
+        if (!rec) {
+          out.push('<text x="' + (geom.padL + plotW / 2).toFixed(1) + '" y="' + (geom.padT + plotH / 2).toFixed(1) + '" text-anchor="middle" fill="' + txtCol + '" font-size="10">IMPULSE / RUN basarak ' + state.activeCanal + ' VOR kazancını ölçün</text>');
+        } else {
+          var maxIdx = state.impulseRunning ? Math.max(3, Math.round(state.impulseProg * rec.pts.length)) : rec.pts.length;
+          var slice = rec.pts.slice(0, maxIdx);
+          var dHead = slice.map(function (pt, i) { return (i === 0 ? "M" : "L") + (geom.padL + (pt.t / 550) * plotW).toFixed(1) + "," + (geom.padT + (1 - Math.min(300, pt.h) / 300) * plotH).toFixed(1); }).join(" ");
+          var dEye = slice.map(function (pt, i) { return (i === 0 ? "M" : "L") + (geom.padL + (pt.t / 550) * plotW).toFixed(1) + "," + (geom.padT + (1 - Math.min(300, pt.e) / 300) * plotH).toFixed(1); }).join(" ");
+          out.push('<path d="' + dHead + '" fill="none" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.6"/>');
+          out.push('<path d="' + dEye + '" fill="none" stroke="' + (state.activeCanal.indexOf("R-") === 0 ? "#ef4444" : "#3b82f6") + '" stroke-width="2.4"/>');
+          out.push('<text x="' + (geom.W - geom.padR - 4) + '" y="' + (geom.padT + 12) + '" text-anchor="end" fill="' + (rec.gain < 0.78 ? "#fca5a5" : "#6ee7b7") + '" font-size="10" font-weight="800">VOR Gain: ' + rec.gain.toFixed(2) + (rec.hasOvert ? " · Overt" : "") + (rec.hasCovert ? " · Covert" : "") + '</text>');
+        }
+        svg.innerHTML = out.join("");
+      }
+
+      function renderUI() {
+        var ac = { case_code: state.activeCaseCode }, vc = getVirtualCase(state.virtualCaseId);
+        var rec = state.vhitRecorded[state.activeCanal], jg = computeJongkees();
+        document.getElementById("casePillTxt").textContent = "Vaka: " + ac.case_code;
+        document.getElementById("miniVestChannel").textContent = state.oledView.toUpperCase() + " · " + state.activeCanal;
+        var eb = document.getElementById("miniEarBadge"), isRight = state.activeCanal.indexOf("R-") === 0;
+        eb.textContent = isRight ? "SAĞ (R)" : "SOL (L)"; eb.className = "ac40-ear-pill " + (isRight ? "is-r" : "is-l");
+
+        document.getElementById("miniGainVal").innerHTML = (rec ? rec.gain.toFixed(2) : "—") + '<small>VOR Gain</small>';
+        document.getElementById("miniVelInfo").textContent = "Baş: " + state.headVel + " °/sn";
+        document.getElementById("miniCalBadge").textContent = state.eyeCalDone ? "KAMERA: OK" : "KAMERA: BEKLİYOR";
+
+        var rLat = state.vhitRecorded["R-LAT"], lLat = state.vhitRecorded["L-LAT"];
+        document.getElementById("valLatGains").textContent = (rLat ? rLat.gain.toFixed(2) : "—") + " / " + (lLat ? lLat.gain.toFixed(2) : "—");
+        document.getElementById("valSaccades").textContent = rec ? ((rec.hasCovert ? "Cov+" : "Cov-") + " / " + (rec.hasOvert ? "Ovt+" : "Ovt-")) : "—";
+        var spvShown = state.vngTraceSpv !== null ? state.vngTraceSpv.toFixed(1) + " °/sn" : "—";
+        document.getElementById("valSpvRow").textContent = spvShown;
+        document.getElementById("valJongkees").textContent = jg ? ("CP " + jg.cp + "%") : "—";
+
+        var vCount = Object.keys(state.vhitRecorded).length;
+        var calCount = ["rw", "lw", "rc", "lc"].filter(function (k) { return state.calRecorded[k] !== null; }).length;
+        document.getElementById("vestTestCnt").textContent = (vCount + calCount) + " Test";
+        document.getElementById("lcdStoreCount").textContent = "vHIT: " + vCount + "/6 | Kalorik: " + calCount + "/4";
+        document.getElementById("lcdModeHead").textContent = state.oledView.toUpperCase() + " · " + state.activeCanal + " · " + state.headVel + " °/sn";
+        document.getElementById("lcdLiveReadout").textContent = "Bakış: " + state.gazeDeg + "° · Fiksasyon: " + (state.fixation ? "AÇIK" : "KAPALI");
+
+        var calLamp = document.getElementById("lcdCalLamp"), calTxt = document.getElementById("lcdCalTxt");
+        calLamp.classList.toggle("is-resp", state.eyeCalDone); calLamp.classList.toggle("is-on", !state.eyeCalDone);
+        calTxt.textContent = state.eyeCalDone ? "CAL OK" : "CAL YOK";
+
+        document.getElementById("miniSpvBig").innerHTML = (state.vngTraceSpv !== null ? Math.abs(state.vngTraceSpv).toFixed(1) : "0.0") + '<small>°/sn SPV</small>';
+        document.getElementById("miniSaccadeLbl").textContent = rec ? ("Sakkad: " + (rec.hasOvert || rec.hasCovert ? "POZİTİF" : "YOK")) : "Sakkad: —";
+        document.getElementById("miniDhState").textContent = "D-H Sağ: " + (state.vngDhTested.right ? (vc.dhRightSpv > 5 ? "POZİTİF" : "NEGATİF") : "—");
+        var qualPct = rec ? Math.max(10, Math.min(96, rec.gain * 92)) : 50;
+        document.getElementById("vestQualityNeedle").style.left = qualPct.toFixed(1) + "%";
+        document.getElementById("vestSymLbl").textContent = jg ? jg.label : "—";
+        document.getElementById("vestDiagPickedLbl").textContent = state.userDiag || "Seçilmedi";
+
+        Array.prototype.forEach.call(document.querySelectorAll("[data-vest-diag]"), function (b) { b.classList.toggle("is-on", b.getAttribute("data-vest-diag") === state.userDiag); });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-vhit-canal]"), function (b) { b.classList.toggle("is-on", b.getAttribute("data-vhit-canal") === state.activeCanal); });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-oled-tab]"), function (b) { b.classList.toggle("is-on", b.getAttribute("data-oled-tab") === state.oledView); });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-cal-irr]"), function (b) { b.classList.toggle("is-on", state.calRecorded[b.getAttribute("data-cal-irr")] !== null); });
+
+        document.getElementById("btnEyeCal").classList.toggle("is-on", state.eyeCalDone);
+        document.getElementById("btnDhRight").classList.toggle("is-on", state.vngDhTested.right);
+        document.getElementById("btnDhLeft").classList.toggle("is-on", state.vngDhTested.left);
+        document.getElementById("dialReadoutLeft").textContent = state.headVel + " °/s";
+        document.getElementById("dialReadoutRight").textContent = (state.gazeDeg > 0 ? "+" : "") + state.gazeDeg + "°";
+        document.getElementById("dialRotLeft").setAttribute("transform", "rotate(" + state.dialAngleLeft + " 100 100)");
+        document.getElementById("dialRotRight").setAttribute("transform", "rotate(" + state.dialAngleRight + " 100 100)");
+
+        var mb = document.getElementById("maestroBanner"), ms = document.getElementById("maestroSubtitle"), mt = document.getElementById("maestroModeTag"), mv = document.getElementById("btnMaestroVoice"), mmt = document.getElementById("btnMaestroModeToggle"), mfe = document.getElementById("btnFinishEval"), mpc = document.getElementById("btnMaestroPickCase");
+        var isSimOn = state.virtualCaseId !== "free";
+        mb.classList.toggle("is-sim-active", isSimOn); mmt.style.display = isSimOn ? "" : "none"; mfe.style.display = isSimOn ? "" : "none";
+        mpc.textContent = isSimOn ? "Vaka Değiştir" : "Vaka Seç"; mv.textContent = state.maestroVoice ? "Ses: Açık" : "Ses: Kapalı";
+        Array.prototype.forEach.call(document.querySelectorAll(".ac40-guide-pulse"), function (el) { el.classList.remove("ac40-guide-pulse"); });
+        if (isSimOn) {
+          var mStep = SudelojiMaestroAI.computeStep(state);
+          ms.textContent = mStep.msg;
+          mt.textContent = state.maestroMode === "guide" ? "MAESTRO REHBER" : "SINAV MODU";
+          mmt.textContent = state.maestroMode === "guide" ? "Mod: Rehber" : "Mod: Sınav";
+          if (state.maestroMode === "guide" && mStep.sel) { var tEl = document.querySelector(mStep.sel); if (tEl) tEl.classList.add("ac40-guide-pulse"); SudelojiMaestroAI.speak(mStep.msg, false); }
+        } else {
+          mt.textContent = "MAESTRO AI"; ms.textContent = L("Sanal hasta seçin veya EYE CAL ile başlayın.", "Select virtual case or run EYE CAL.");
+        }
+
+        renderVestChartToSvg(document.getElementById("vestSvg"), false);
+      }
+
+      function stepEncoder(which, deltaSteps) {
+        if (!deltaSteps) return;
+        if (which === "left") { state.headVel = Math.max(120, Math.min(260, state.headVel + deltaSteps * 10)); state.dialAngleLeft += deltaSteps * 18; }
+        else { state.gazeDeg = Math.max(-30, Math.min(30, state.gazeDeg + deltaSteps * 5)); state.dialAngleRight += deltaSteps * 18; }
+        renderUI();
+      }
+      var activeDialDrag = false, capPointers = {}, captureCount = 0, pinchStart = null;
+      function bindRotaryWheel(elId, which) {
+        var el = document.getElementById(elId); if (!el) return;
+        var drag = null;
+        function deg(cx, cy, px, py) { return Math.atan2(py - cy, px - cx) * (180 / Math.PI); }
+        el.addEventListener("pointerdown", function (ev) { if (captureCount >= 2) return; ev.preventDefault(); ev.stopPropagation(); activeDialDrag = true; ensureAudioCtx(); var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; drag = { pid: ev.pointerId, cx: cx, cy: cy, lastAngle: deg(cx, cy, ev.clientX, ev.clientY), lastY: ev.clientY, accum: 0 }; });
+        el.addEventListener("pointermove", function (ev) { if (!drag || ev.pointerId !== drag.pid || captureCount >= 2) return; ev.preventDefault(); var ang = deg(drag.cx, drag.cy, ev.clientX, ev.clientY), da = ang - drag.lastAngle; if (da > 180) da -= 360; if (da < -180) da += 360; var dy = (drag.lastY - ev.clientY) * 0.85; drag.lastAngle = ang; drag.lastY = ev.clientY; drag.accum += (Math.abs(da) > Math.abs(dy) * 0.4 ? da : dy); while (drag.accum >= 15) { drag.accum -= 15; stepEncoder(which, 1); } while (drag.accum <= -15) { drag.accum += 15; stepEncoder(which, -1); } });
+        function endDrag(ev) { if (!drag || ev.pointerId !== drag.pid) return; drag = null; activeDialDrag = false; }
+        el.addEventListener("pointerup", endDrag); el.addEventListener("pointercancel", endDrag);
+        var slotEl = el.closest ? el.closest(".ac40-dial-slot") : null;
+        (slotEl || el).addEventListener("wheel", function (ev) { ev.preventDefault(); ev.stopPropagation(); ensureAudioCtx(); stepEncoder(which, ev.deltaY < 0 ? 1 : -1); }, { passive: false });
+      }
+
+      var expandedHost = document.getElementById("expandedHost"), expandedSlot = document.getElementById("expandedSlot"), expandedMini = document.getElementById("expandedMiniBar"), chartExpCtrls = document.getElementById("chartExpandedControls"), expandRestoreInfo = null;
+      function collapseSection() { if (!expandRestoreInfo) return; var info = expandRestoreInfo; info.el.classList.remove("is-expanded"); if (info.placeholder && info.placeholder.parentNode) info.placeholder.parentNode.replaceChild(info.el, info.placeholder); expandRestoreInfo = null; state.expandedId = null; expandedHost.classList.remove("is-open"); expandedHost.setAttribute("aria-hidden", "true"); expandedMini.classList.remove("is-vis"); chartExpCtrls.classList.remove("is-vis"); renderUI(); }
+      function expandSection(secId) { var el = document.getElementById(secId); if (!el) return; if (state.expandedId === secId) { collapseSection(); return; } if (expandRestoreInfo) collapseSection(); var ph = document.createComment("vest-ph-" + secId); el.parentNode.replaceChild(ph, el); el.classList.add("is-expanded"); expandedSlot.appendChild(el); expandRestoreInfo = { el: el, placeholder: ph }; state.expandedId = secId; expandedMini.classList.toggle("is-vis", secId.indexOf("deck") === 0); chartExpCtrls.classList.toggle("is-vis", secId === "oledCenter"); expandedHost.classList.add("is-open"); expandedHost.setAttribute("aria-hidden", "false"); renderUI(); }
+      Array.prototype.forEach.call(document.querySelectorAll("[data-expand-target]"), function (bar) { bar.addEventListener("click", function (ev) { ev.stopPropagation(); expandSection(bar.getAttribute("data-expand-target")); }); });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-exp-act]"), function (btn) { btn.addEventListener("click", function (ev) { ev.stopPropagation(); handleAction(btn.getAttribute("data-exp-act")); }); });
+
+      var viewport = document.getElementById("ac40Viewport"), camera = document.getElementById("ac40Camera");
+      function resetZoom() { state.zoom = 1; state.tx = 0; state.ty = 0; camera.style.transform = "translate3d(0,0,0) scale(1)"; }
+
+      function selectVirtualCase(id, mode) {
+        if (impRaf) { cancelAnimationFrame(impRaf); impRaf = 0; }
+        var vc = getVirtualCase(id); state.virtualCaseId = vc.id;
+        if (mode) state.maestroMode = mode === "exam" ? "exam" : "guide";
+        state.activeCaseCode = vc.caseCode || "GENEL";
+        state.eyeCalDone = false; state.vhitRecorded = {}; state.vngTraceSpv = null;
+        state.vngDhTested = { right: false, left: false }; state.calRecorded = { rw: null, lw: null, rc: null, lc: null };
+        state.userDiag = ""; state.impulseRunning = false; lastMaestroSpoken = "";
+        renderVirtualCaseCards(); renderUI();
+      }
+      function renderVirtualCaseCards() {
+        var box = document.getElementById("virtualCaseCards");
+        if (box) box.innerHTML = VIRTUAL_CASES.map(function (c) { return '<button type="button" class="ac40-vcard' + (state.virtualCaseId === c.id ? " is-active" : "") + '" data-vcard-id="' + c.id + '"><strong>' + c.title + '</strong><small style="color:#94a3b8;line-height:1.35;">' + c.desc + '</small></button>'; }).join("");
+        document.getElementById("btnModalModeGuide").classList.toggle("is-primary", state.maestroMode === "guide");
+        document.getElementById("btnModalModeExam").classList.toggle("is-primary", state.maestroMode !== "guide");
+      }
+      function closeAllModals() { ["vestCaseModal", "vestReportModal", "vestScoreModal"].forEach(function (id) { var m = document.getElementById(id); if (m) { m.classList.remove("is-open"); m.setAttribute("aria-hidden", "true"); } }); }
+      function openCaseModal(tab) {
+        closeAllModals(); renderVirtualCaseCards();
+        var t = tab || "maestro";
+        Array.prototype.forEach.call(document.querySelectorAll("[data-case-tab]"), function (b) { b.classList.toggle("is-active", b.getAttribute("data-case-tab") === t); });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-case-pane]"), function (p) { p.classList.toggle("is-active", p.getAttribute("data-case-pane") === t); });
+        document.getElementById("vestCaseModal").classList.add("is-open"); document.getElementById("vestCaseModal").setAttribute("aria-hidden", "false");
+      }
+      function openScoreModal() {
+        closeAllModals(); var res = SudelojiVestSim.evaluateAttempt(), body = document.getElementById("vestScoreBody");
+        if (!res && body) body.innerHTML = '<div style="padding:12px;color:#cbd5e1;">Klinik karne için lütfen önce bir sanal hasta vakası seçin.</div>';
+        else if (res && body) {
+          body.innerHTML = '<div class="ac40-score-kpis"><div class="ac40-score-kpi"><strong>' + res.totalScore + '/100</strong><span>Toplam Puan</span></div><div class="ac40-score-kpi"><strong>' + res.diagScore + '/40</strong><span>Klinik Tanı</span></div><div class="ac40-score-kpi"><strong>' + res.vhitScore + '/30</strong><span>vHIT Kanal Kapsamı</span></div><div class="ac40-score-kpi"><strong>' + res.procScore + '/30</strong><span>VNG / Kalorik / Cal</span></div></div><div style="padding:9px 11px;border-radius:8px;background:#0b111a;border:1px solid rgba(45,212,191,0.32);color:#e2e8f0;line-height:1.45;"><strong style="color:#5eead4;display:block;margin-bottom:3px;">Maestro AI Değerlendirmesi (' + res.caseTitle + ')</strong><span>' + res.summaryText + '</span></div>';
+          SudelojiMaestroAI.speak(res.summaryText, true);
+        }
+        document.getElementById("vestScoreModal").classList.add("is-open"); document.getElementById("vestScoreModal").setAttribute("aria-hidden", "false");
+      }
+      function openReportModal() {
+        closeAllModals(); var sheet = document.getElementById("vestPrintSheet"), jg = computeJongkees();
+        if (sheet) {
+          var rows = CANALS.map(function (c) { var r = state.vhitRecorded[c]; return c + ": <b>" + (r ? r.gain.toFixed(2) : "—") + "</b>"; }).join(" · ");
+          sheet.innerHTML = '<div class="ac40-print-hdr"><div><strong style="font-size:15px;">ICS IMPULSE / EYESEECAM · VESTİBÜLER RAPORU</strong><br><span>Vaka: ' + state.activeCaseCode + '</span></div><div style="text-align:right;"><span>' + new Date().toLocaleString("tr-TR") + '</span></div></div><div class="ac40-print-grid"><div class="ac40-print-box"><svg id="printVestSvg" viewBox="0 0 460 215" style="width:100%;height:auto;display:block;background:#ffffff;border:1px solid #cbd5e1;border-radius:4px;"></svg></div><div class="ac40-print-box"><strong>6-Kanal vHIT &amp; Kalorik Bulguları</strong><br>' + rows + '<br>Jongkees: <b>' + (jg ? (jg.label + " (CP: " + jg.cp + "%, DP: " + jg.dp + "%)") : "—") + '</b></div></div><div class="ac40-print-legal">YASAL UYARI &amp; KAPSAM: Eğitim ve akademik simülasyon çıktısıdır.</div>';
+          renderVestChartToSvg(document.getElementById("printVestSvg"), true);
+        }
+        document.getElementById("vestReportModal").classList.add("is-open"); document.getElementById("vestReportModal").setAttribute("aria-hidden", "false");
+      }
+
+      function handleAction(action) {
+        ensureAudioCtx(); playMembraneClick();
+        switch (action) {
+          case "eye-cal": state.eyeCalDone = true; break;
+          case "run-impulse": runLiveImpulse(); return;
+          case "run-6ch": runAll6Canals(); return;
+          case "cal-all": runAllCaloric(); return;
+          case "spontan": runVngTest("spontan"); return;
+          case "dh-right": runVngTest("dh_r"); return;
+          case "dh-left": runVngTest("dh_l"); return;
+          case "gaze-cycle": state.gazeDeg = state.gazeDeg === 0 ? 30 : (state.gazeDeg === 30 ? -30 : 0); runVngTest("gaze"); return;
+          case "toggle-canal-side": state.activeCanal = state.activeCanal === "R-LAT" ? "L-LAT" : "R-LAT"; break;
+          case "toggle-overt": state.showOvert = !state.showOvert; break;
+          case "toggle-covert": state.showCovert = !state.showCovert; break;
+          case "show-caloric": state.oledView = "cal"; break;
+          case "show-vng": state.oledView = "vng"; break;
+          case "toggle-ghost": state.showGhost = !state.showGhost; break;
+          case "toggle-auto": state.autoSeq = !state.autoSeq; break;
+          case "save-session": {
+            var l = safeReadJson(LS_RECORDS, []); l.unshift({ id: "vest_" + Date.now(), case_code: state.activeCaseCode, recorded_at: new Date().toISOString() }); safeWriteJson(LS_RECORDS, l); break;
+          }
+          case "clear-all":
+            state.vhitRecorded = {}; state.vngTraceSpv = null; state.vngDhTested = { right: false, left: false };
+            state.calRecorded = { rw: null, lw: null, rc: null, lc: null }; state.userDiag = ""; break;
+        }
+        renderUI();
+      }
+
+      Array.prototype.forEach.call(document.querySelectorAll("[data-action]"), function (b) { b.addEventListener("click", function (ev) { ev.stopPropagation(); handleAction(b.getAttribute("data-action")); }); });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-vhit-canal]"), function (b) { b.addEventListener("click", function (ev) { ev.stopPropagation(); state.activeCanal = b.getAttribute("data-vhit-canal"); state.oledView = "vhit"; renderUI(); }); });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-oled-tab]"), function (b) { b.addEventListener("click", function (ev) { ev.stopPropagation(); state.oledView = b.getAttribute("data-oled-tab"); renderUI(); }); });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-cal-irr]"), function (b) { b.addEventListener("click", function (ev) { ev.stopPropagation(); runCaloricIrrigation(b.getAttribute("data-cal-irr")); }); });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-vest-diag]"), function (b) { b.addEventListener("click", function (ev) { ev.stopPropagation(); state.userDiag = b.getAttribute("data-vest-diag"); renderUI(); }); });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-dial-step]"), function (b) { b.addEventListener("click", function (ev) { ev.stopPropagation(); var p = b.getAttribute("data-dial-step").split(":"); stepEncoder(p[0], parseInt(p[1], 10)); }); });
+
+      document.getElementById("btnMaestroHub").addEventListener("click", function (ev) { ev.stopPropagation(); openCaseModal("maestro"); });
+      document.getElementById("btnResetZoom").addEventListener("click", function (ev) { ev.stopPropagation(); if (state.expandedId) collapseSection(); resetZoom(); });
+      document.getElementById("btnAudioToggle").addEventListener("click", function (ev) { ev.stopPropagation(); state.audioEnabled = !state.audioEnabled; ev.currentTarget.classList.toggle("is-active", state.audioEnabled); });
+
+      var unlockEvs = ["pointerdown", "touchstart", "click", "keydown"];
+      function unlockMobileAudioSync() {
+        if (!state.audioUnlocked) {
+          state.audioUnlocked = true;
+          try { var ctx = ensureAudioCtx(); if (ctx) { var sb = ctx.createBuffer(1, 1, 22050), ss = ctx.createBufferSource(); ss.buffer = sb; ss.connect(ctx.destination); ss.start(0); } } catch (_) {}
+          try { if (window.speechSynthesis && typeof SpeechSynthesisUtterance !== "undefined") { window.speechSynthesis.resume(); var wu = new SpeechSynthesisUtterance(" "); wu.volume = 0; wu.rate = 10; window.speechSynthesis.speak(wu); } } catch (_) {}
+        }
+        unlockEvs.forEach(function (evName) { document.removeEventListener(evName, unlockMobileAudioSync, true); });
+      }
+      unlockEvs.forEach(function (evName) { document.addEventListener(evName, unlockMobileAudioSync, true); });
+
+      document.getElementById("btnCaseDrawer").addEventListener("click", function () { openCaseModal("maestro"); });
+      document.getElementById("btnMaestroPickCase").addEventListener("click", function () { openCaseModal("maestro"); });
+      document.getElementById("btnClinicalReport").addEventListener("click", openReportModal);
+      document.getElementById("btnCloseCaseModal").addEventListener("click", closeAllModals);
+      document.getElementById("btnCloseReportModal").addEventListener("click", closeAllModals);
+      document.getElementById("btnCloseScoreModal").addEventListener("click", closeAllModals);
+      document.getElementById("btnPrintA4").addEventListener("click", function () { window.print(); });
+      document.getElementById("btnFinishEval").addEventListener("click", openScoreModal);
+      document.getElementById("btnModalFinishEval").addEventListener("click", openScoreModal);
+      document.getElementById("btnResetVirtualAttempt").addEventListener("click", function () { selectVirtualCase(state.virtualCaseId); });
+      document.getElementById("btnModalModeGuide").addEventListener("click", function () { state.maestroMode = "guide"; renderVirtualCaseCards(); renderUI(); });
+      document.getElementById("btnModalModeExam").addEventListener("click", function () { state.maestroMode = "exam"; renderVirtualCaseCards(); renderUI(); });
+      document.getElementById("virtualCaseCards").addEventListener("click", function (ev) { var c = ev.target && ev.target.closest ? ev.target.closest("[data-vcard-id]") : null; if (c) { selectVirtualCase(c.getAttribute("data-vcard-id")); closeAllModals(); } });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-case-tab]"), function (b) { b.addEventListener("click", function () { openCaseModal(b.getAttribute("data-case-tab")); }); });
+
+      if (typeof ResizeObserver !== "undefined") {
+        var ro = document.getElementById("oledChartWrap");
+        if (ro) new ResizeObserver(function () { renderVestChartToSvg(document.getElementById("vestSvg"), false); }).observe(ro);
+      }
+
+      bindRotaryWheel("dialWheelLeft", "left"); bindRotaryWheel("dialWheelRight", "right"); renderUI();
     })();
   </script>
 </body>
