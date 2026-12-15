@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="tr" data-chassis-theme="light">
 <head>
-  <script>(function(){try{var t=localStorage.getItem("sudeloji_chassis_theme_v1");document.documentElement.setAttribute("data-chassis-theme",t==="dark"?"dark":"light");}catch(_){}})();</script>
+  <script>(function(){try{localStorage.removeItem("sudeloji_chassis_theme_v1");localStorage.removeItem("sudeloji_chassis_dark");}catch(_){}document.documentElement.setAttribute("data-chassis-theme","light");})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#1e242c">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#e9eef2">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -461,7 +461,14 @@
     }
 
     /* Tam 100dvh Grid Kilidi (Alt ve Yatay Taşma Önleyici) */
-    .ac40-viewport { width: 100vw; height: 100dvh; overflow: hidden; }
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      max-width: 100vw;
+      max-height: 100dvh;
+      overflow: hidden;
+    }
+    .ac40-viewport { width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh; overflow: hidden; }
     .ac40-unibody {
       display: grid !important;
       grid-template-columns: minmax(0, 1fr);
@@ -2025,20 +2032,22 @@
     })();
   </script>
   <script>
-    /* ========= v103-CHASSIS-LIGHT RUNTIME: TEMA, OTOMATİK TAM EKRAN & SESLİ TANITIM ========= */
+    /* ========= v104-MT5-UNCHAINED RUNTIME: VARSAYILAN AYDINLIK GÖVDE, OTOMATİK TAM EKRAN & SESLİ TANITIM ========= */
     (function () {
       "use strict";
       var THEME_KEY = "sudeloji_chassis_theme_v1";
+      var currentTheme = "light";
       var introText = (document.body.getAttribute("data-device-intro") || "").trim();
       var introSpoken = false;
       var fsTriedAuto = false;
 
+      try {
+        localStorage.removeItem(THEME_KEY);
+        localStorage.removeItem("sudeloji_chassis_dark");
+      } catch (_) {}
+
       function getChassisTheme() {
-        try {
-          var v = localStorage.getItem(THEME_KEY);
-          if (v === "dark" || v === "light") return v;
-        } catch (_) {}
-        return "light";
+        return currentTheme;
       }
 
       function paintDialTheme(theme) {
@@ -2101,10 +2110,12 @@
 
       function applyChassisTheme(theme) {
         var next = theme === "dark" ? "dark" : "light";
+        currentTheme = next;
         document.documentElement.setAttribute("data-chassis-theme", next);
-        try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
         var metaColor = document.querySelector('meta[name="theme-color"]');
         if (metaColor) metaColor.setAttribute("content", next === "light" ? "#e9eef2" : "#1e242c");
+        var metaScheme = document.querySelector('meta[name="color-scheme"]');
+        if (metaScheme) metaScheme.setAttribute("content", next);
         updateThemeBtn(next);
         paintDialTheme(next);
       }
@@ -2127,21 +2138,38 @@
         } catch (_) {}
       }
 
-      function tryAutoFullscreen(ev) {
+      function tryAutoFullscreen(ev, isInitial) {
         if (fsTriedAuto) return;
         var tgt = ev && ev.target;
         if (tgt && tgt.closest && (tgt.closest("#btnBackVitrin") || tgt.closest("#btnFsToggle"))) return;
-        fsTriedAuto = true;
         try {
-          if (document.fullscreenElement || document.webkitFullscreenElement) return;
+          if (document.fullscreenElement || document.webkitFullscreenElement) {
+            fsTriedAuto = true;
+            return;
+          }
           var el = document.documentElement;
-          if (el.requestFullscreen) el.requestFullscreen({ navigationUI: "hide" }).catch(function () { el.requestFullscreen().catch(function () {}); });
-          else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-        } catch (_) {}
+          if (el.requestFullscreen) {
+            var p = el.requestFullscreen({ navigationUI: "hide" });
+            if (p && typeof p.then === "function") {
+              p.then(function () { fsTriedAuto = true; }).catch(function () {
+                if (!isInitial) {
+                  el.requestFullscreen().then(function () { fsTriedAuto = true; }).catch(function () { fsTriedAuto = true; });
+                }
+              });
+            } else if (!isInitial) {
+              fsTriedAuto = true;
+            }
+          } else if (el.webkitRequestFullscreen) {
+            el.webkitRequestFullscreen();
+            if (!isInitial) fsTriedAuto = true;
+          }
+        } catch (_) {
+          if (!isInitial) fsTriedAuto = true;
+        }
       }
 
       function onFirstUserGesture(ev) {
-        tryAutoFullscreen(ev);
+        tryAutoFullscreen(ev, false);
         var tgt = ev && ev.target;
         if (!(tgt && tgt.closest && (tgt.closest("#btnBackVitrin") || tgt.closest("#btnAudioToggle")))) {
           speakDeviceIntro(true);
@@ -2166,7 +2194,8 @@
         if (subEl) subEl.textContent = introText;
       }
 
-      applyChassisTheme(getChassisTheme());
+      applyChassisTheme("light");
+      tryAutoFullscreen(null, true);
       ["pointerdown", "touchstart", "click", "keydown"].forEach(function (name) {
         document.addEventListener(name, onFirstUserGesture, true);
       });
@@ -2176,7 +2205,12 @@
         setTheme: applyChassisTheme,
         getTheme: getChassisTheme,
         speakIntro: speakDeviceIntro,
-        getIntroText: function () { return introText; }
+        getIntroText: function () { return introText; },
+        lockDefaultLightFullscreen: true
+      };
+      window.SudelojiV104 = {
+        lockDefaultLightFullscreen: true,
+        defaultTheme: "light"
       };
     })();
   </script>
