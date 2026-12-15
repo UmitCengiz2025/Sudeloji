@@ -413,7 +413,10 @@ bd.innerHTML = `
 <h2 style="margin:2px 0 0;font-size:16.5px;font-weight:700;">${esc(ref.baslik)}</h2>
 <div style="margin-top:4px;font-size:12.5px;color:#1d4ed8;font-weight:600;">Gerçek Klinik Karşılığı: ${esc(ref.gercekCihaz)}</div>
 </div>
+<div style="display:flex;align-items:center;gap:6px;">
+<button type="button" id="sudPhysRef3dBtn" style="height:30px;padding:0 10px;border-radius:6px;border:1px solid var(--nx-accent,#0284c7);background:rgba(2,132,199,0.08);color:var(--nx-accent,#0284c7);cursor:pointer;font-size:12px;font-weight:600;">3B Simülasyon</button>
 <button type="button" id="sudPhysRefCloseBtn" style="height:30px;padding:0 12px;border-radius:6px;border:1px solid var(--nx-border,#cbd5e1);background:transparent;color:inherit;cursor:pointer;font-size:12.5px;">Kapat</button>
+</div>
 </div>
 <div style="border:1px solid var(--nx-border,#cbd5e1);border-radius:8px;overflow:hidden;background:#f8fafc;margin-bottom:12px;">
 <img src="${esc(ref.img)}" alt="${esc(ref.gercekCihaz)}" style="display:block;width:100%;max-height:240px;object-fit:contain;"
@@ -435,6 +438,10 @@ Teknik Ön Panel Şeması (${esc(ref.gercekCihaz)})
 bd.addEventListener("click", (ev) => { if (ev.target === bd) closeModal(); });
 document.body.appendChild(bd);
 document.getElementById("sudPhysRefCloseBtn")?.addEventListener("click", closeModal);
+document.getElementById("sudPhysRef3dBtn")?.addEventListener("click", () => {
+closeModal();
+ensure3dSimulatorLoaded(() => { global.SudDeviceSim3D?.open?.(ref.kod); });
+});
 const onEsc = (ev) => {
 if (ev.key === "Escape") {
 closeModal();
@@ -532,9 +539,28 @@ card.innerHTML = `
 k2Host.appendChild(card);
 }
 }
+function ensure3dSimulatorLoaded(cb) {
+if (global.SudDeviceSim3D && typeof global.SudDeviceSim3D.open === "function") {
+if (typeof cb === "function") cb();
+return;
+}
+if (document.getElementById("sud3dSimScript")) {
+if (typeof cb === "function") global.setTimeout(cb, 120);
+return;
+}
+const sc = document.createElement("script");
+sc.id = "sud3dSimScript";
+sc.src = "/static/js/core/device_sim_3d.js?v=20261248";
+sc.onload = () => { if (typeof cb === "function") cb(); };
+document.head.appendChild(sc);
+}
 function initHeroListeners() {
 renderDeviceHero();
 openExplanationIfRequested();
+const isDeviceCtx = Boolean(
+document.body && (document.body.dataset.cihazSlug || document.getElementById("paneKontrol") || /^\/cihaz\//i.test(global.location.pathname || ""))
+);
+if (isDeviceCtx) ensure3dSimulatorLoaded();
 document.addEventListener("click", (ev) => {
 const btn = ev.target && ev.target.closest ? ev.target.closest(".k2-dev-btn, [data-k2-dev]") : null;
 if (btn) {

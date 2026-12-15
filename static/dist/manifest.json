@@ -1,6 +1,6 @@
 {
   "product": "Sudeloji Production Bundle",
-  "built_at_utc": "2026-12-14T22:21:46Z",
+  "built_at_utc": "2026-12-15T01:56:47Z",
   "files": {
     "nx_ses_gorsellestirici.js": {
       "raw_bytes": 66979,
@@ -38,9 +38,9 @@
       "sha256_16": "1451bf3ddc4cd7a1"
     },
     "core/device_sim_3d.js": {
-      "raw_bytes": 17275,
-      "min_bytes": 15575,
-      "sha256_16": "c35f0a201598ad2f"
+      "raw_bytes": 49789,
+      "min_bytes": 43427,
+      "sha256_16": "c4590f42b7c57eaf"
     },
     "core/dsp_bus.js": {
       "raw_bytes": 19514,
@@ -133,9 +133,9 @@
       "sha256_16": "7df649d6d424458b"
     },
     "core/sud_command_lcd.js": {
-      "raw_bytes": 140423,
-      "min_bytes": 121085,
-      "sha256_16": "12bc7faf4d04157b"
+      "raw_bytes": 141524,
+      "min_bytes": 122091,
+      "sha256_16": "f6db2182e3a5298f"
     },
     "core/sud_edge_guard.js": {
       "raw_bytes": 14555,
@@ -203,9 +203,9 @@
       "sha256_16": "60468e1fa89f356a"
     },
     "core/sud_physical_device_ref.js": {
-      "raw_bytes": 32257,
-      "min_bytes": 28310,
-      "sha256_16": "a3bd96a247a0ae3b"
+      "raw_bytes": 33625,
+      "min_bytes": 29541,
+      "sha256_16": "29e68a55015eac6d"
     },
     "core/sud_pwa_install.js": {
       "raw_bytes": 10195,
@@ -298,7 +298,7 @@
       "sha256_16": "8b621883b18049f9"
     }
   },
-  "total_raw_bytes": 1984195,
-  "total_min_bytes": 1678724,
+  "total_raw_bytes": 2019178,
+  "total_min_bytes": 1708813,
   "verified_by_node": true
 }

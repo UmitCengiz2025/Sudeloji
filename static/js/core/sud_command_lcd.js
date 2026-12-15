@@ -172,6 +172,7 @@
   const AUTH_SVG = '<svg viewBox="0 0 24 24" stroke-width="1.35"><path d="M9 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4"/><polyline points="15 16.5 20 12 15 7.5"/><line x1="20" y1="12" x2="9" y2="12"/></svg>';
   const HELP_SVG = '<svg viewBox="0 0 24 24" stroke-width="1.35"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.1-2.4 3.4"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>';
   const PHYS_CAM_SVG = '<svg viewBox="0 0 24 24" stroke-width="1.35"><path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><circle cx="12" cy="13.5" r="3.5"/></svg>';
+  const CUBE_3D_LCD_SVG = '<svg viewBox="0 0 24 24" stroke-width="1.35"><path d="M12 2.5L20 7v10l-8 4.5L4 17V7l8-4.5z"/><path d="M12 21.5V12"/><path d="M20 7l-8 5-8-5"/></svg>';
   const AI_NODE_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4.5" width="15" height="15" rx="3"/><circle cx="12" cy="12" r="2.5"/><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/></svg>';
 
   function openPhysicalDeviceRef() {
@@ -185,6 +186,22 @@
     s.src = "/static/js/core/sud_physical_device_ref.js?v=20261212v68";
     s.onload = () => {
       try { global.SudPhysicalDeviceRef?.open?.(); } catch {}
+    };
+    document.head.appendChild(s);
+  }
+
+  function open3dSimConsole() {
+    const devKod = global.SudPhysicalDeviceRef?.resolveCurrentDeviceCode?.() || undefined;
+    if (global.SudDeviceSim3D && typeof global.SudDeviceSim3D.toggle === "function") {
+      global.SudDeviceSim3D.toggle(devKod);
+      return;
+    }
+    if (document.getElementById("sud3dSimScript")) return;
+    const s = document.createElement("script");
+    s.id = "sud3dSimScript";
+    s.src = "/static/js/core/device_sim_3d.js?v=20261248";
+    s.onload = () => {
+      try { global.SudDeviceSim3D?.open?.(devKod); } catch {}
     };
     document.head.appendChild(s);
   }
@@ -1922,6 +1939,7 @@
           <button type="button" class="sud-v3-pill is-icon-only" id="sudLcdSpeakBtn" data-no-translate="1" aria-label="Sesli Rehber Aç veya Sustur">${SPEAKER_OFF_SVG}</button>
           <button type="button" class="sud-v3-pill is-icon-only" id="sudLcdAuthBtn" data-no-translate="1" aria-label="Oturum ve Çıkış">${AUTH_SVG}</button>
           <button type="button" class="sud-v3-pill is-icon-only" id="sudLcdPhysRefBtn" data-no-translate="1" title="Fiziksel Cihazı Gör" aria-label="Fiziksel Cihazı Gör">${PHYS_CAM_SVG}</button>
+          <button type="button" class="sud-v3-pill is-icon-only" id="sudLcd3dBtn" data-no-translate="1" title="3B Simülasyon" aria-label="3B Simülasyon">${CUBE_3D_LCD_SVG}</button>
           <button type="button" class="sud-v3-pill is-icon-only" id="sudLcdHelpBtn" data-no-translate="1" aria-label="Sayfa Rehberi ve Bilgi">${HELP_SVG}</button>
           <button type="button" class="sud-v3-pill" id="sudLcdAiOpenBtn" data-no-translate="1" aria-label="Maestro AI Paneli">${AI_NODE_SVG}<span>AI</span></button>
         </div>
@@ -2164,6 +2182,10 @@
     document.getElementById("sudLcdPhysRefBtn")?.addEventListener("click", (e) => {
       e.stopPropagation();
       openPhysicalDeviceRef();
+    });
+    document.getElementById("sudLcd3dBtn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      open3dSimConsole();
     });
     document.getElementById("sudLcdSpeakBtn")?.addEventListener("click", (e) => {
       e.stopPropagation();
