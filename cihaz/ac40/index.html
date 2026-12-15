@@ -1343,8 +1343,7 @@
     .ac40-tooltip-title { display: block; font-size: 11px; font-weight: 800; color: #5eead4; margin-bottom: 2px; }
   </style>
 </head>
-<body>
-  <!-- Sağ Üst 5 Minimal Yarı Saydam İkon: [← Vitrin] [Vaka & Maestro] [Tam Ekran] [Ses] [1x Sıfırla] -->
+<body data-device-mode="ac40" data-device-slug="ac40">
   <div class="ac40-hud-dock" role="toolbar" aria-label="Gezinme, Vaka, Ekran ve Ses Kontrolleri">
     <a class="ac40-hud-btn" id="btnBackVitrin" href="/vitrin/index.html" title="Vitrin'e Dön" aria-label="Vitrin'e Dön">
       <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
@@ -4292,7 +4291,68 @@
         }
       }
 
+      function applySubDevicePreset() {
+        var mode = (document.body.getAttribute("data-device-mode") || "ac40").toLowerCase();
+        if (mode === "ac40") return;
+        var msg = "";
+        if (mode === "speech") {
+          state.ch1Stim = "speech";
+          state.oledMode = "speech";
+          state.ch1Db = 50;
+          msg = "Konuşma odyometrisi (SRT · WRS · MCL) ön ayarı hazır. Uyaran şiddetini ayarlayıp TONE PRESENT ile verin.";
+        } else if (mode === "sisi") {
+          state.freqIdx = 8;
+          state.ch1Step = 1;
+          state.ch1Db = 60;
+          msg = "SISI (1 dB adım · 4000 Hz) koklear rekrütman ön ayarı hazır. 20 dB SL seviyesinde artışları test edin.";
+        } else if (mode === "ten") {
+          state.freqIdx = 6;
+          state.ch2Mask = "nbn";
+          state.ch2Db = 50;
+          msg = "TEN (HL) koklear ölü bölge testi ön ayarı hazır (2000 Hz · NBN maske).";
+        } else if (mode === "snr") {
+          state.ch1Stim = "speech";
+          state.oledMode = "speech";
+          state.ch2Mask = "sn";
+          state.ch1Db = 60;
+          state.ch2Db = 55;
+          msg = "SNR-50 gürültüde konuşma (+5 dB SNR) ön ayarı hazır. Sinyal ve konuşma gürültüsü dengesini ayarlayın.";
+        } else if (mode === "ling6") {
+          state.ch1Trans = "sf";
+          state.ch1Stim = "speech";
+          state.ch1Db = 50;
+          msg = "Ling-6 konuşma sesleri (/m/ /u/ /a/ /i/ /ş/ /s/) serbest alan doğrulama ön ayarı hazır.";
+        } else if (mode === "tinnitus") {
+          state.hfMode = true;
+          state.freqIdx = 9;
+          state.ch1Step = 1;
+          state.ch1Stim = "warble";
+          msg = "Tinnitus eşleştirme ve Notch terapi ön ayarı hazır (HF 6000 Hz · 1 dB · Warble).";
+        } else if (mode === "hood") {
+          state.ch1Db = 55;
+          state.ch2Mask = "nbn";
+          state.ch2Db = 30;
+          msg = "Hood maskeleme platosu ön ayarı hazır (K1 55 dB · K2 30 dB NBN). Plato adımlarını kaydedin.";
+        } else if (mode === "rgdt") {
+          state.ch1Stim = "pulse";
+          state.freqIdx = 4;
+          state.ch1Db = 50;
+          msg = "RGDT zamansal boşluk algı testi ön ayarı hazır (1000 Hz · Darbeli uyaran).";
+        } else if (mode === "capd") {
+          state.ch1Stim = "speech";
+          state.ch2Mask = "sn";
+          state.ch1Db = 50;
+          state.ch2Db = 50;
+          msg = "CAPD merkezi işitsel işlemleme ve dikotik uyaran ön ayarı hazır (50/50 dB HL).";
+        }
+        if (msg) {
+          var subEl = document.getElementById("maestroSubtitle");
+          if (subEl) subEl.textContent = msg;
+        }
+      }
+
       restoreDraftAndCal();
+      applySubDevicePreset();
       bindRotaryWheel("dialWheelLeft", "left");
       bindRotaryWheel("dialWheelRight", "right");
       initGyro();

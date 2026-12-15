@@ -410,7 +410,7 @@
     .ac40-tooltip-title { display: block; font-size: 11px; font-weight: 800; color: #5eead4; margin-bottom: 2px; }
   </style>
 </head>
-<body data-default-model="hit">
+<body data-default-model="hit" data-device-slug="hit" data-custom-brand="0">
   <div class="ac40-hud-dock" role="toolbar" aria-label="Gezinme, Vaka, Ekran ve Ses Kontrolleri">
     <a class="ac40-hud-btn" id="btnBackVitrin" href="/vitrin/index.html" title="Vitrin'e Dön" aria-label="Vitrin'e Dön">
       <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
@@ -1261,7 +1261,9 @@
       function renderUI() {
         var ac = getActiveCaseObj(), vc = getVirtualCase(state.virtualCaseId), safety = computeSafetyFlags();
         var rmsCur = computeRmsError(state.stimDb), rms65 = computeRmsError(65);
-        document.getElementById("chassisBrandFull").textContent = state.oledView === "hit" ? "HIT 2cc COUPLER · IEC 60118 OLED ANALYZER" : "CALLISTO / VERIFIT2 · REAL-EAR & HIT OLED";
+        if (document.body.getAttribute("data-custom-brand") !== "1") {
+          document.getElementById("chassisBrandFull").textContent = state.oledView === "hit" ? "HIT 2cc COUPLER · IEC 60118 OLED ANALYZER" : "CALLISTO / VERIFIT2 · REAL-EAR & HIT OLED";
+        }
         document.getElementById("casePillTxt").textContent = "Vaka: " + ac.case_code;
         renderAmbientBadge();
 

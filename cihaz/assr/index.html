@@ -1105,7 +1105,7 @@
     .ac40-tooltip-title { display: block; font-size: 11px; font-weight: 800; color: #5eead4; margin-bottom: 2px; }
   </style>
 </head>
-<body data-default-model="assr">
+<body data-default-model="assr" data-device-slug="assr" data-custom-brand="0">
   <!-- Sağ Üst 5 Minimal Yarı Saydam İkon -->
   <div class="ac40-hud-dock" role="toolbar" aria-label="Gezinme, Vaka, Ekran ve Ses Kontrolleri">
     <a class="ac40-hud-btn" id="btnBackVitrin" href="/vitrin/index.html" title="Vitrin'e Dön" aria-label="Vitrin'e Dön">
@@ -2494,10 +2494,12 @@
         var rnNv = activeTrace ? activeTrace.rnNv : null;
         var swCount = activeTrace ? activeTrace.sweeps : state.curSweeps;
 
-        document.getElementById("chassisBrandFull").textContent =
-          (state.viewMode === "oae" || state.viewMode === "screening")
-            ? "OTOREAD / SERA · OAE & YENİDOĞAN TARAMA OLED"
-            : "INTERACOUSTICS ECLIPSE · ABR / ASSR / OAE OLED";
+        if (document.body.getAttribute("data-custom-brand") !== "1") {
+          document.getElementById("chassisBrandFull").textContent =
+            (state.viewMode === "oae" || state.viewMode === "screening")
+              ? "OTOREAD / SERA · OAE & YENİDOĞAN TARAMA OLED"
+              : "INTERACOUSTICS ECLIPSE · ABR / ASSR / OAE OLED";
+        }
         document.getElementById("casePillTxt").textContent = "Vaka: " + ac.case_code;
         renderAmbientBadge();
 

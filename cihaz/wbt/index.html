@@ -1308,7 +1308,7 @@
     .ac40-tooltip-title { display: block; font-size: 11px; font-weight: 800; color: #5eead4; margin-bottom: 2px; }
   </style>
 </head>
-<body data-default-model="titan">
+<body data-default-model="titan" data-device-slug="wbt" data-custom-brand="0">
   <!-- Sağ Üst 5 Minimal Yarı Saydam İkon: [← Vitrin] [Vaka & Maestro] [Tam Ekran] [Ses] [1x Sıfırla] -->
   <div class="ac40-hud-dock" role="toolbar" aria-label="Gezinme, Vaka, Ekran ve Ses Kontrolleri">
     <a class="ac40-hud-btn" id="btnBackVitrin" href="/vitrin/index.html" title="Vitrin'e Dön" aria-label="Vitrin'e Dön">
@@ -2817,9 +2817,11 @@
         var liveAdmit = computeComplianceAtPressure(getEarSpec(state.ear), state.pressureDaPa, state.probeHz);
         var pTxt = (state.pressureDaPa > 0 ? "+" : "") + state.pressureDaPa;
 
-        document.getElementById("chassisBrandFull").textContent =
-          (state.model === "titan" ? "INTERACOUSTICS TITAN · WIDEBAND & CLINICAL IMMITTANCE OLED" : "INTERACOUSTICS AT235 · CLINICAL IMMITTANCE OLED");
-        document.getElementById("chassisBrandShort").textContent = state.model === "titan" ? "TITAN WBT" : "AT235";
+        if (document.body.getAttribute("data-custom-brand") !== "1") {
+          document.getElementById("chassisBrandFull").textContent =
+            (state.model === "titan" ? "INTERACOUSTICS TITAN · WIDEBAND & CLINICAL IMMITTANCE OLED" : "INTERACOUSTICS AT235 · CLINICAL IMMITTANCE OLED");
+          document.getElementById("chassisBrandShort").textContent = state.model === "titan" ? "TITAN WBT" : "AT235";
+        }
         document.getElementById("casePillTxt").textContent = "Vaka: " + ac.case_code;
         renderAmbientBadge();
 

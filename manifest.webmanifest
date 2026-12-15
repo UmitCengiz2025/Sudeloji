@@ -1,10 +1,10 @@
 {
   "name": "Sudeloji — Medikal Odyoloji Simülasyon & Rehabilitasyon Platformu",
   "short_name": "Sudeloji",
-  "description": "9 Medikal Odyoloji Cihaz Simülatörü, K1 3B Hologram Pediatrik Stüdyo, Akademisyen OSCE Modu ve %100 Yerel KVKK Platformu",
+  "description": "27 Medikal Odyoloji Cihaz Simülatörü, K1 3B Hologram Pediatrik Stüdyo, Akademisyen OSCE Modu ve %100 Yerel KVKK Platformu",
   "start_url": "/?source=pwa",
   "scope": "/",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "any",
   "background_color": "#09131e",
   "theme_color": "#09131e",
@@ -28,7 +28,7 @@
     {
       "name": "AC40 Odyometre",
       "short_name": "AC40",
-      "url": "/konsol?mod=ac40&dev=ac40"
+      "url": "/cihaz/ac40/index.html"
     },
     {
       "name": "K1 Çocuk Stüdyosu",

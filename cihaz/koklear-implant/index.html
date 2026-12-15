@@ -1,447 +1,1602 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="light">
+<html lang="tr">
 <head>
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ffffff">
-  <style id="nx-first-paint">html,body{background-color:#ffffff;color:#111111;}html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0f1115;color:#f3f4f6;}html[data-theme="renkli"],html[data-theme="renkli"] body{background-color:#f3f7fc;color:#0f172a;}html[data-theme="dokulu"],html[data-theme="dokulu"] body{background-color:#f2f0ea;color:#26241f;}</style>
-
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Koklear İmplant MAP &amp; NRT Telemetri · Sudeloji</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1e242c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Koklear İmplant MAP &amp; NRT · Spektral Kazanç OLED</title>
   <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=20261243">
-  <link rel="stylesheet" href="/static/css/nx_glass_select.css?v=20261212v48">
-  <link rel="stylesheet" href="/static/css/nx_cihaz_panel.css?v=20261212v67">
-  <style>.nx-a5-wrap{padding:8px 14px 12px;} .nx-a5-bar{margin-bottom:6px;padding:4px 0 6px;} .nx-konusan-cizgi-bar{margin-bottom:6px;} .nx-a5-sec{padding:10px 14px;} .nx-a5-sec-head{padding-bottom:6px;margin-bottom:6px;} .nx-a5-footer{margin-top:6px;padding-top:6px;} .nx-lcd{padding:8px 12px;margin-bottom:8px;} .nx-tick-inline-bar{padding:6px 10px;margin-bottom:8px;} .nx-a5-result{padding:7px 10px;font-size:12.5px;}</style>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="/config.js?v=20261210v32"></script>
-  <script src="/static/js/core/sud_static_api_shim.js?v=20261210v32"></script>
-  <script src="/static/js/nx_tema_tekil.js?v=20261210v35"></script>
-  <script src="/static/js/nx_glass_select.js?v=20261212v48"></script>
-  <script src="/static/js/nx_tactile_cihaz.js?v=20261212v43"></script>
-  <script src="/static/js/nx_ses_motoru.js?v=20261209v14"></script>
-  <script src="/static/js/nx_olcum_kayit.js?v=20261212v67" defer></script>
-  <script src="/static/js/nx_ikon_yonetici.js?v=20261209v14"></script>
-  <script src="/static/js/nx_ust_bar.js?v=20261243" defer></script>
-  <script src="/static/js/nx_ses_gorsellestirici.js?v=20261212v72"></script>
-  <script src="/static/js/core/sud_physical_device_ref.js?v=20261238" defer></script>
-  <script src="/static/js/core/device_sim_3d.js?v=20261248" defer></script>
+  <style>
+    :root {
+      --bg-stage: #1c222b;
+      --ink-light: #e2e8f0;
+      --oled-bg: #070b10;
+      --oled-line: rgba(148, 163, 184, 0.16);
+      --gx: 0;
+      --gy: 0;
+      --sh-x: 0px;
+      --sh-y: 7px;
+      --px: 0px;
+      --py: 0px;
+      --spec-x: 50%;
+      --spec-y: 22%;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-stage);
+      color: var(--ink-light);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      user-select: none;
+    }
+
+    .ac40-hud-dock {
+      position: fixed;
+      top: max(6px, env(safe-area-inset-top));
+      right: max(8px, env(safe-area-inset-right));
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      pointer-events: auto;
+    }
+    .ac40-hud-btn {
+      width: 34px; height: 34px; min-width: 34px; min-height: 34px; padding: 0;
+      border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(12, 18, 28, 0.58); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      color: #f1f5f9; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; touch-action: manipulation; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      transition: background-color 0.12s ease, transform 0.08s ease;
+    }
+    .ac40-hud-btn:active { transform: scale(0.94); }
+    .ac40-hud-btn.is-active { background: rgba(15, 118, 110, 0.84); border-color: rgba(110, 231, 183, 0.5); }
+    .ac40-hud-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+
+    .ac40-viewport { position: relative; width: 100vw; height: 100dvh; display: flex; align-items: stretch; justify-content: stretch; overflow: hidden; background: #1c222b; touch-action: none; }
+    .ac40-camera { position: relative; width: 100%; height: 100%; display: flex; align-items: stretch; justify-content: stretch; transform-origin: center center; pointer-events: none; }
+    .ac40-camera.is-moving { will-change: transform; }
+    .ac40-camera.is-animated { transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .ac40-tilt { position: relative; width: 100%; height: 100%; perspective: 1400px; transform-style: preserve-3d; pointer-events: none; }
+    .ac40-board { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; container-type: inline-size; pointer-events: auto; }
+
+    .ac40-unibody {
+      position: relative; width: 100%; height: 100%;
+      background: linear-gradient(162deg, #3c4450 0%, #2b313c 48%, #20252f 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 6px rgba(0, 0, 0, 0.55);
+      transform-style: preserve-3d;
+      padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+      display: flex; flex-direction: column; gap: 6px; overflow: hidden;
+    }
+    .ac40-grain {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      z-index: 1;
+    }
+    .ac40-specular {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: radial-gradient(circle at var(--spec-x) var(--spec-y), rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 36%, transparent 72%);
+      mix-blend-mode: soft-light;
+    }
+
+    .ac40-chassis-head {
+      position: relative; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 2px 212px 2px 4px; font-size: clamp(9.5px, 0.9vw, 12px); font-weight: 700; letter-spacing: 0.06em;
+      color: rgba(226, 232, 240, 0.72); flex: 0 0 auto; min-height: 36px;
+    }
+    .ac40-chassis-brand { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .ac40-chassis-brand-short { display: none; }
+    .ac40-head-pills { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+    .ac40-head-pill {
+      display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 7px; border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.24); background: rgba(15, 23, 36, 0.86); color: #e2e8f0;
+      font-size: clamp(8.5px, 0.76vw, 10.5px); font-weight: 700; letter-spacing: 0.02em; cursor: pointer;
+      white-space: nowrap; touch-action: manipulation;
+    }
+    .ac40-head-pill:active { transform: translateY(1px); }
+    .ac40-head-pill.is-report { border-color: rgba(45, 212, 191, 0.35); color: #99f6e4; }
+    .ac40-pill-dot { width: 6px; height: 6px; border-radius: 999px; background: #64748b; flex: 0 0 auto; }
+    .ac40-head-pill.is-quiet .ac40-pill-dot { background: #10b981; box-shadow: 0 0 6px #10b981; }
+    .ac40-head-pill.is-quiet { color: #a7f3d0; border-color: rgba(16, 185, 129, 0.45); }
+    .ac40-head-pill.is-warn .ac40-pill-dot { background: #f59e0b; box-shadow: 0 0 6px #f59e0b; }
+    .ac40-head-pill.is-warn { color: #fde68a; border-color: rgba(245, 158, 11, 0.45); }
+    .ac40-head-pill.is-loud .ac40-pill-dot { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+    .ac40-head-pill.is-loud { color: #fecaca; border-color: rgba(239, 68, 68, 0.55); }
+    .ac40-rep-short { display: none; }
+
+    .ac40-sec-bar {
+      position: relative; flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      min-height: 22px; padding: 2px 6px; border-radius: 5px; background: rgba(255, 255, 255, 0.06); color: #cbd5e1;
+      font-size: clamp(9.5px, 0.85vw, 11.5px); font-weight: 700; letter-spacing: 0.04em; cursor: pointer; touch-action: manipulation;
+    }
+    .ac40-sec-bar:active { background: rgba(255, 255, 255, 0.14); }
+    .ac40-sec-bar svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; flex: 0 0 auto; opacity: 0.82; }
+
+    .ac40-oled-deck {
+      position: relative; z-index: 10; flex: 1.05 1 0; min-height: 0; border-radius: 10px;
+      background: linear-gradient(180deg, #06090e 0%, #0b1119 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 3px 14px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.12);
+      padding: 6px; display: grid; grid-template-columns: 23% 52% 25%; grid-template-areas: "left center right"; gap: 6px; overflow: hidden;
+      transform: translateZ(4px) translate3d(calc(var(--px) * 0.35), calc(var(--py) * 0.35), 0);
+    }
+    .ac40-oled-col, .ac40-oled-center {
+      display: flex; flex-direction: column; justify-content: space-between; background: rgba(15, 23, 36, 0.56);
+      border: 1px solid var(--oled-line); border-radius: 7px; padding: 5px 7px; min-width: 0; min-height: 0; overflow: hidden; gap: 4px;
+    }
+    #oledLeft { grid-area: left; }
+    #oledCenter { grid-area: center; background: rgba(7, 12, 19, 0.88); }
+    #oledRight { grid-area: right; }
+
+    .ac40-oled-title { display: flex; align-items: center; justify-content: space-between; font-size: clamp(9.5px, 0.8vw, 11.5px); font-weight: 700; color: #94a3b8; gap: 4px; }
+    .ac40-ear-pill { padding: 1px 6px; border-radius: 3px; font-weight: 800; font-size: clamp(9px, 0.78vw, 11px); cursor: pointer; border: 1px solid transparent; touch-action: manipulation; }
+    .ac40-ear-pill.is-r { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+    .ac40-ear-pill.is-l { background: rgba(59, 130, 246, 0.24); color: #93c5fd; }
+    .ac40-oled-db { font-size: clamp(19px, 2.2vw, 32px); font-weight: 800; line-height: 1.05; color: #f8fafc; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .ac40-oled-db small { font-size: clamp(9.5px, 0.85vw, 12px); font-weight: 600; color: #94a3b8; margin-left: 3px; }
+    .ac40-oled-meta { display: flex; align-items: center; justify-content: space-between; font-size: clamp(8.8px, 0.75vw, 10.8px); color: #cbd5e1; font-weight: 600; gap: 4px; flex-wrap: wrap; }
+
+    .ac40-metric-card, .ac40-plateau-box {
+      background: rgba(8, 12, 18, 0.76); border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 5px;
+      padding: 4px 6px; display: flex; flex-direction: column; gap: 2px; min-width: 0;
+    }
+    .ac40-metric-hdr { font-size: clamp(8.4px, 0.7vw, 10px); font-weight: 700; color: #94a3b8; display: flex; justify-content: space-between; gap: 4px; }
+    .ac40-metric-row { display: flex; align-items: baseline; justify-content: space-between; font-size: clamp(9px, 0.78vw, 11px); font-weight: 700; font-variant-numeric: tabular-nums; gap: 4px; }
+
+    .rem-band-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; margin-top: 2px; }
+    .rem-pick-btn {
+      padding: 3px 1px; border-radius: 4px; border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(30, 41, 59, 0.78); color: #cbd5e1; font-size: clamp(8.2px, 0.7vw, 9.8px);
+      font-weight: 800; text-align: center; cursor: pointer; touch-action: manipulation;
+    }
+    .rem-pick-btn.is-on { background: rgba(20, 184, 166, 0.30); border-color: rgba(45, 212, 191, 0.78); color: #5eead4; }
+    .rem-safety-badge {
+      margin-top: 2px; padding: 2px 5px; border-radius: 4px; border: 1px solid rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.16); color: #6ee7b7; font-size: clamp(8px, 0.68vw, 9.5px);
+      font-weight: 800; text-align: center;
+    }
+    .rem-safety-badge.is-warn {
+      border-color: rgba(239, 68, 68, 0.65); background: rgba(239, 68, 68, 0.24); color: #fecaca;
+    }
+
+    .ac40-oled-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: clamp(9.5px, 0.85vw, 12px); font-weight: 700; color: #f1f5f9; flex: 0 0 auto; }
+    .ac40-lamp { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px; background: rgba(148, 163, 184, 0.14); color: #94a3b8; font-size: clamp(8.5px, 0.72vw, 10.2px); font-weight: 700; white-space: nowrap; }
+    .ac40-lamp-dot { width: 7px; height: 7px; border-radius: 999px; background: #475569; }
+    .ac40-lamp.is-on { background: rgba(245, 158, 11, 0.22); color: #fbbf24; }
+    .ac40-lamp.is-on .ac40-lamp-dot { background: #f59e0b; box-shadow: 0 0 7px #f59e0b; }
+    .ac40-lamp.is-resp { background: rgba(16, 185, 129, 0.26); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.5); }
+    .ac40-lamp.is-resp .ac40-lamp-dot { background: #10b981; box-shadow: 0 0 7px #10b981; }
+    .ac40-lamp.is-bad { background: rgba(239, 68, 68, 0.24); color: #fecaca; border: 1px solid rgba(239, 68, 68, 0.5); }
+    .ac40-lamp.is-bad .ac40-lamp-dot { background: #ef4444; box-shadow: 0 0 7px #ef4444; }
+
+    .ac40-chart-wrap { position: relative; flex: 1 1 auto; min-height: 84px; cursor: crosshair; touch-action: none; }
+    .ac40-audiogram-svg { width: 100%; height: 100%; display: block; shape-rendering: geometricPrecision; text-rendering: geometricPrecision; }
+    .ac40-oled-bar-bot { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: clamp(9px, 0.74vw, 11px); color: #94a3b8; flex: 0 0 auto; }
+    .ac40-oled-mini-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+    .ac40-oled-tab { padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(148, 163, 184, 0.24); background: rgba(30, 41, 59, 0.72); color: #cbd5e1; font-size: clamp(8.8px, 0.72vw, 10.8px); font-weight: 700; cursor: pointer; touch-action: none; }
+    .ac40-oled-tab.is-on { background: rgba(16, 185, 129, 0.22); border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7; }
+    .ac40-oled-tab:active { transform: translateY(1px); }
+
+    .ac40-plateau-bar { position: relative; height: 8px; border-radius: 999px; background: linear-gradient(90deg, rgba(239, 68, 68, 0.45) 0%, rgba(245, 158, 11, 0.45) 42%, rgba(16, 185, 129, 0.65) 100%); border: 1px solid rgba(148, 163, 184, 0.24); }
+    .ac40-plateau-needle { position: absolute; top: -2px; bottom: -2px; width: 5px; border-radius: 2px; background: #f8fafc; box-shadow: 0 0 6px rgba(248, 250, 252, 0.9); transform: translateX(-50%); left: 50%; transition: left 90ms ease; }
+
+    .ac40-deck-controls { position: relative; z-index: 12; flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 31% 38% 31%; grid-template-areas: "k1 center k2"; gap: 7px; transform-style: preserve-3d; }
+    #deckCh1 { grid-area: k1; }
+    #deckCenter { grid-area: center; }
+    #deckCh2 { grid-area: k2; }
+    .ac40-deck-col { background: rgba(18, 22, 29, 0.56); border: 1px solid rgba(255, 255, 255, 0.09); box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.45); border-radius: 9px; padding: 6px; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; min-width: 0; min-height: 0; overflow: hidden; transform-style: preserve-3d; }
+    .ac40-strip-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; flex: 0 0 auto; }
+    .ac40-side-lower { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 36% 64%; gap: 6px; align-items: stretch; transform-style: preserve-3d; }
+    .ac40-side-lower.is-right { grid-template-columns: 64% 36%; }
+    .ac40-side-keys { height: 100%; min-height: 0; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 4px; transform-style: preserve-3d; }
+    .ac40-center-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 5px; transform-style: preserve-3d; }
+
+    .ac40-key, .ac40-chip-btn {
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px 3px;
+      border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.10);
+      background: linear-gradient(180deg, #3c434f 0%, #2d333d 100%); color: #e2e8f0;
+      cursor: pointer; touch-action: none; user-select: none; min-height: 0;
+      transform: translateZ(18px) translate3d(var(--px), var(--py), 0);
+      box-shadow: calc(var(--sh-x) * 0.65) calc(var(--sh-y) * 0.65) 7px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 75ms ease, box-shadow 75ms ease;
+    }
+    .ac40-chip-btn { height: clamp(22px, 3.3dvh, 36px); border-radius: 5px; }
+    .ac40-key::after { content: ""; position: absolute; inset: -3px; }
+    .ac40-key:active, .ac40-key.is-pressed, .ac40-chip-btn:active, .ac40-chip-btn.is-pressed {
+      transform: translateZ(16.5px) translate3d(var(--px), calc(var(--py) + 1.5px), 0);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), inset 0 2px 6px rgba(0, 0, 0, 0.62);
+    }
+    .ac40-key-wide { grid-column: span 2; background: linear-gradient(180deg, #47505e 0%, #343b46 100%); }
+    .ac40-key-led { position: absolute; top: 4px; right: 5px; width: 6px; height: 6px; border-radius: 999px; background: #1e293b; border: 1px solid rgba(0, 0, 0, 0.6); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15); pointer-events: none; }
+    .ac40-key.is-on .ac40-key-led, .ac40-chip-btn.is-on .ac40-key-led { background: radial-gradient(circle at 35% 35%, #a7f3d0 0%, #10b981 55%, #047857 100%); box-shadow: 0 0 6px rgba(16, 185, 129, 0.9), 0 0 12px rgba(16, 185, 129, 0.45); }
+    .ac40-key.is-amber-on .ac40-key-led { background: radial-gradient(circle at 35% 35%, #fef08a 0%, #f59e0b 55%, #b45309 100%); box-shadow: 0 0 7px rgba(245, 158, 11, 0.95), 0 0 14px rgba(245, 158, 11, 0.5); }
+    .ac40-key-svg, .ac40-chip-svg { width: 100%; height: 100%; display: block; overflow: visible; pointer-events: none; shape-rendering: geometricPrecision; text-rendering: geometricPrecision; }
+    .ac40-key-svg text, .ac40-chip-svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; fill: currentColor; }
+
+    .ac40-dial-slot { position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; transform: translateZ(18px) translate3d(var(--px), var(--py), 0); touch-action: none; user-select: none; }
+    .ac40-dial-stage { flex: 1 1 0; min-height: 0; min-width: 0; width: 100%; display: flex; align-items: center; justify-content: center; container-type: size; }
+    .ac40-dial-wheel {
+      position: relative; width: min(92cqmin, 170px); height: min(92cqmin, 170px); flex: 0 0 auto; aspect-ratio: 1 / 1;
+      border-radius: 50%; cursor: grab; touch-action: none;
+      filter: drop-shadow(calc(var(--sh-x) * 1.35) calc(var(--sh-y) * 1.45) 11px rgba(0, 0, 0, 0.58));
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ac40-dial-wheel:active { cursor: grabbing; }
+    .ac40-dial-svg { width: 100%; height: 100%; display: block; shape-rendering: geometricPrecision; pointer-events: none; }
+    .ac40-dial-readout-abs { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-top: 15%; font-size: clamp(10px, 1.0vw, 14px); font-weight: 800; color: #f1f5f9; font-variant-numeric: tabular-nums; pointer-events: none; text-align: center; }
+    .ac40-dial-nudge { flex: 0 0 auto; display: flex; gap: 6px; margin-top: 2px; }
+    .ac40-nudge-btn { min-width: 28px; min-height: 22px; padding: 1px 8px; border-radius: 5px; border: 1px solid rgba(255, 255, 255, 0.14); background: linear-gradient(180deg, #3c434f 0%, #2a303a 100%); color: #f1f5f9; font-size: 12px; font-weight: 800; cursor: pointer; touch-action: none; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35); }
+    .ac40-nudge-btn:active { transform: translateY(1.5px); }
+
+    .ac40-expanded-host { position: fixed; inset: 0; z-index: 48; display: none; flex-direction: column; gap: 8px; background: #0d1219; padding: max(46px, calc(env(safe-area-inset-top) + 46px)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
+    .ac40-expanded-host.is-open { display: flex; }
+    .ac40-expanded-mini { flex: 0 0 auto; display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 6px 10px; border-radius: 8px; background: rgba(15, 23, 36, 0.85); border: 1px solid rgba(148, 163, 184, 0.22); font-size: 12px; font-weight: 700; color: #e2e8f0; }
+    .ac40-expanded-mini.is-vis { display: flex; }
+    .ac40-chart-exp-controls { flex: 0 0 auto; display: none; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; padding: 4px 0; }
+    .ac40-chart-exp-controls.is-vis { display: grid; }
+    .ac40-exp-ctl-btn { min-height: 40px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.14); background: linear-gradient(180deg, #3c434f 0%, #2a303a 100%); color: #f8fafc; font-size: 11px; font-weight: 800; cursor: pointer; touch-action: none; }
+    .ac40-exp-ctl-btn:active { transform: translateY(1.5px); }
+    .ac40-expanded-slot { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+    .ac40-expanded-slot > .is-expanded { width: 100% !important; height: 100% !important; flex: 1 1 auto !important; }
+    .ac40-expanded-slot .ac40-dial-wheel { width: min(92cqmin, 280px); height: min(92cqmin, 280px); }
+    .ac40-expanded-slot .ac40-oled-db { font-size: clamp(32px, 6vw, 56px); }
+    .ac40-expanded-slot .ac40-chip-btn { height: clamp(26px, 7.5dvh, 48px); }
+
+    @media (orientation: portrait) {
+      .ac40-unibody { padding: max(4px, env(safe-area-inset-top)) 6px max(6px, env(safe-area-inset-bottom)) 6px; gap: 5px; }
+      .ac40-chassis-head { font-size: 9px; padding: 4px 212px 2px 2px; min-height: 36px; }
+      .ac40-oled-deck { flex: 0 0 46%; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; grid-template-areas: "left right" "center center"; gap: 5px; padding: 5px; }
+      #oledLeft, #oledRight { padding: 4px 6px; }
+      .ac40-oled-db { font-size: clamp(15px, 4.4vw, 24px); }
+      .ac40-oled-meta { font-size: clamp(8.2px, 2.2vw, 10.5px); }
+      .ac40-deck-controls { flex: 1 1 0; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1.05fr; grid-template-areas: "k1 k2" "center center"; gap: 5px; }
+      .ac40-deck-col { padding: 4px; gap: 4px; }
+      .ac40-chip-btn { height: clamp(19px, 2.7dvh, 30px); }
+      .ac40-side-lower { grid-template-columns: 44% 56%; gap: 4px; }
+      .ac40-side-lower.is-right { grid-template-columns: 56% 44%; }
+      .ac40-dial-wheel { width: min(92cqmin, 128px); height: min(92cqmin, 128px); }
+      .ac40-dial-readout-abs { font-size: clamp(9px, 2.5vw, 12.5px); }
+      .ac40-nudge-btn { min-width: 24px; min-height: 19px; font-size: 11px; padding: 0 6px; }
+      .ac40-sec-bar { min-height: 20px; font-size: clamp(8.5px, 2.2vw, 11px); padding: 1px 5px; }
+    }
+
+    .ac40-maestro-banner { position: relative; z-index: 9; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 8px; border-radius: 7px; background: linear-gradient(90deg, rgba(15, 118, 110, 0.28) 0%, rgba(15, 23, 36, 0.88) 100%); border: 1px solid rgba(45, 212, 191, 0.34); font-size: clamp(9.5px, 0.82vw, 11.5px); color: #e2e8f0; flex: 0 0 auto; min-height: 26px; cursor: pointer; }
+    .ac40-maestro-text { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; overflow: hidden; }
+    .ac40-maestro-tag { padding: 1px 6px; border-radius: 4px; background: rgba(20, 184, 166, 0.25); color: #5eead4; font-weight: 800; font-size: 9.5px; white-space: nowrap; flex: 0 0 auto; }
+    .ac40-maestro-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: #f1f5f9; }
+    .ac40-maestro-actions { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+    .ac40-maestro-btn { padding: 2px 7px; border-radius: 5px; border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(15, 23, 42, 0.88); color: #e2e8f0; font-size: 9.5px; font-weight: 700; cursor: pointer; white-space: nowrap; touch-action: manipulation; }
+    .ac40-maestro-btn.is-finish { background: rgba(16, 185, 129, 0.26); border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7; }
+    .ac40-guide-pulse { box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.92), 0 0 14px rgba(20, 184, 166, 0.55) !important; animation: ac40GuidePulse 1.35s ease-in-out infinite; }
+    @keyframes ac40GuidePulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.92), 0 0 12px rgba(20, 184, 166, 0.45); }
+      50% { box-shadow: 0 0 0 3px rgba(94, 234, 212, 1), 0 0 20px rgba(45, 212, 191, 0.8); }
+    }
+
+    .ac40-vcard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    @media (max-width: 540px) { .ac40-vcard-grid { grid-template-columns: 1fr; } }
+    .ac40-vcard { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22); background: #0b111a; color: #e2e8f0; text-align: left; cursor: pointer; }
+    .ac40-vcard.is-active { border-color: rgba(45, 212, 191, 0.72); background: rgba(15, 118, 110, 0.22); }
+    .ac40-score-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    @media (max-width: 540px) { .ac40-score-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .ac40-score-kpi { background: #0b111a; border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 8px; padding: 7px 9px; text-align: center; }
+    .ac40-score-kpi strong { display: block; font-size: 16px; color: #5eead4; }
+    .ac40-score-kpi span { font-size: 10px; color: #94a3b8; }
+
+    @media (orientation: landscape) and (max-height: 560px) {
+      .ac40-chassis-head { min-height: 26px; font-size: 9px; padding: 2px 176px 2px 4px; }
+      .ac40-maestro-banner { min-height: 20px; padding: 2px 6px; font-size: 9px; }
+      .ac40-maestro-btn { padding: 1px 5px; font-size: 8.5px; }
+      .ac40-hud-dock { top: max(4px, env(safe-area-inset-top)); gap: 4px; }
+      .ac40-hud-btn { width: 28px; height: 28px; min-width: 28px; min-height: 28px; }
+      .ac40-unibody { padding: 3px 5px; gap: 3px; }
+      .ac40-oled-deck { flex: 0.98 1 0; padding: 4px; gap: 4px; }
+      .ac40-oled-col, .ac40-oled-center { padding: 3px 5px; gap: 2px; }
+      .ac40-oled-bar-top { font-size: 9px; gap: 4px; min-height: 15px; }
+      .ac40-lamp { padding: 1px 5px; font-size: 8px; }
+      .ac40-chart-wrap { min-height: 50px; flex: 1 1 0; }
+      .ac40-oled-bar-bot { font-size: 8.5px; gap: 3px; min-height: 18px; flex-wrap: nowrap; }
+      .ac40-oled-mini-actions { flex-wrap: nowrap; gap: 3px; }
+      .ac40-oled-tab { padding: 1px 5px; font-size: 8px; }
+      .ac40-oled-db { font-size: clamp(12px, 3.8dvh, 19px); }
+      .ac40-oled-meta { font-size: 7.6px; }
+      .ac40-metric-card, .ac40-plateau-box { padding: 2px 4px; gap: 1px; font-size: 8px; }
+      .ac40-metric-hdr, .ac40-metric-row { font-size: 8px; line-height: 1.1; }
+      #oledRight .ac40-plateau-box .ac40-metric-hdr { display: none; }
+      .ac40-plateau-bar { height: 5px; }
+      .rem-band-row { margin-top: 1px; gap: 2px; }
+      .rem-pick-btn { padding: 1px; font-size: 7.5px; }
+      .rem-safety-badge { margin-top: 1px; padding: 1px 3px; font-size: 7.4px; }
+      .ac40-deck-controls { flex: 1.06 1 0; grid-template-columns: 34% 32% 34%; gap: 4px; }
+      .ac40-deck-col { padding: 4px; gap: 3px; }
+      .ac40-sec-bar { min-height: 17px; padding: 1px 5px; font-size: 9px; }
+      .ac40-chip-btn { height: clamp(18px, 4.8dvh, 22px); padding: 1px 2px; }
+      .ac40-side-lower { grid-template-columns: 46% 54%; gap: 4px; }
+      .ac40-side-lower.is-right { grid-template-columns: 54% 46%; }
+      .ac40-side-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 3px; }
+      .ac40-dial-nudge { margin-top: 1px; gap: 4px; }
+      .ac40-nudge-btn { min-width: 24px; min-height: 17px; padding: 0 6px; font-size: 11px; }
+      .ac40-dial-readout-abs { font-size: clamp(9px, 2.5dvh, 12px); }
+      .ac40-key-led { top: 2px; right: 3px; width: 5px; height: 5px; }
+      .ac40-chart-exp-controls { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) and (orientation: portrait) {
+      .ac40-hud-dock { gap: 4px; }
+      .ac40-hud-btn { width: 30px; height: 30px; min-width: 30px; min-height: 30px; }
+      .ac40-chassis-head { padding: 2px 176px 2px 2px; min-height: 32px; gap: 3px; }
+      .ac40-chassis-brand-full { display: none; }
+      .ac40-chassis-brand-short { display: inline; font-size: 9px; }
+      .ac40-head-pills { gap: 3px; }
+      .ac40-head-pill { height: 20px; padding: 0 4.5px; font-size: 8px; }
+      .ac40-maestro-banner { padding: 2px 5px; gap: 3px; min-height: 22px; font-size: 8px; }
+      .ac40-maestro-tag { font-size: 7.5px; padding: 1px 4px; }
+      .ac40-maestro-actions { gap: 2.5px; }
+      .ac40-maestro-btn { padding: 1.5px 4px; font-size: 7.4px; }
+      #oledLeft .ac40-metric-card, #oledRight .ac40-plateau-box { padding: 2px 4px; gap: 1px; margin-top: 1px; }
+      #oledLeft .ac40-metric-hdr { display: none; }
+      #oledLeft .ac40-metric-row { font-size: 7.8px; line-height: 1.12; }
+      #oledRight .ac40-plateau-box .ac40-metric-hdr { display: none; }
+      .rem-pick-btn { padding: 2px 1px; font-size: 7.8px; }
+      .rem-safety-badge { font-size: 7.5px; padding: 1px 3px; }
+      .ac40-oled-bar-bot { flex-wrap: wrap; gap: 3px; }
+      .ac40-oled-tab { padding: 1.5px 4.5px; font-size: 8px; }
+      .ac40-chart-exp-controls { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 440px) and (orientation: portrait) {
+      .ac40-chassis-brand { display: none; }
+      .ac40-rep-full { display: none; }
+      .ac40-rep-short { display: inline; }
+      #casePillTxt { max-width: 54px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; }
+    }
+
+    .ac40-modal-backdrop { position: fixed; inset: 0; z-index: 82; display: none; align-items: center; justify-content: center; padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)) 8px; background: rgba(4, 8, 14, 0.78); backdrop-filter: blur(8px); }
+    .ac40-modal-backdrop.is-open { display: flex; }
+    .ac40-modal-card { width: min(760px, 100%); max-height: calc(100dvh - 16px); display: flex; flex-direction: column; background: #101722; border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 12px; color: #f1f5f9; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); overflow: hidden; }
+    .ac40-modal-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: #0b111a; border-bottom: 1px solid rgba(148, 163, 184, 0.16); font-size: 13px; font-weight: 800; }
+    .ac40-modal-tabs { display: flex; gap: 4px; padding: 8px 12px 0 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); flex-wrap: wrap; }
+    .ac40-modal-tab { padding: 6px 10px; border-radius: 6px 6px 0 0; border: 1px solid transparent; background: transparent; color: #94a3b8; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .ac40-modal-tab.is-active { background: #162030; border-color: rgba(148, 163, 184, 0.22); border-bottom-color: #162030; color: #5eead4; }
+    .ac40-modal-body { padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 12px; }
+    .ac40-modal-pane { display: none; flex-direction: column; gap: 10px; }
+    .ac40-modal-pane.is-active { display: flex; }
+    .ac40-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 520px) { .ac40-form-grid { grid-template-columns: 1fr; } }
+    .ac40-field { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: #cbd5e1; }
+    .ac40-input, .ac40-select { width: 100%; padding: 7px 9px; border-radius: 6px; border: 1px solid rgba(148, 163, 184, 0.25); background: #0b111a; color: #f8fafc; font-size: 12px; font-family: inherit; }
+    .ac40-btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .ac40-ui-btn { padding: 7px 11px; border-radius: 6px; border: 1px solid rgba(148, 163, 184, 0.25); background: #1e293b; color: #f8fafc; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .ac40-ui-btn.is-primary { background: #0f766e; border-color: #14b8a6; color: #f0fdfa; }
+    .ac40-ui-btn.is-danger { background: rgba(185, 28, 28, 0.35); border-color: rgba(239, 68, 68, 0.5); color: #fecaca; }
+    .ac40-record-list { display: flex; flex-direction: column; gap: 6px; }
+    .ac40-record-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-radius: 8px; background: #0b111a; border: 1px solid rgba(148, 163, 184, 0.16); }
+
+    .ac40-report-card { width: min(860px, 100%); max-height: calc(100dvh - 16px); display: flex; flex-direction: column; background: #ffffff; color: #0f172a; border-radius: 10px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); }
+    .ac40-report-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 10px 14px; background: #0f172a; color: #f8fafc; }
+    .ac40-print-sheet { padding: 16px 18px; overflow-y: auto; background: #ffffff; color: #0f172a; font-size: 11.5px; line-height: 1.45; }
+    .ac40-print-hdr { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .ac40-print-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+    @media (max-width: 620px) { .ac40-print-grid { grid-template-columns: 1fr; } }
+    .ac40-print-box { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; background: #f8fafc; }
+    .ac40-print-table { width: 100%; border-collapse: collapse; font-size: 10px; margin: 8px 0; font-variant-numeric: tabular-nums; }
+    .ac40-print-table th, .ac40-print-table td { border: 1px solid #cbd5e1; padding: 4px 5px; text-align: center; }
+    .ac40-print-table th { background: #e2e8f0; font-weight: 800; }
+    .ac40-print-notes { width: 100%; min-height: 54px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 11px; color: #0f172a; background: #ffffff; }
+    .ac40-print-legal { margin-top: 8px; padding-top: 6px; border-top: 1px solid #e2e8f0; font-size: 9.5px; color: #475569; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      html, body { background: #ffffff !important; height: auto !important; overflow: visible !important; }
+      body > *:not(#remReportModal) { display: none !important; }
+      #remReportModal { position: static !important; display: block !important; background: #ffffff !important; padding: 0 !important; }
+      .ac40-report-card { width: 100% !important; max-height: none !important; box-shadow: none !important; border-radius: 0 !important; }
+      .ac40-report-toolbar { display: none !important; }
+      .ac40-print-sheet { overflow: visible !important; padding: 0 !important; }
+    }
+
+    .ac40-tooltip { position: fixed; z-index: 90; max-width: min(295px, calc(100vw - 24px)); padding: 8px 11px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(10, 15, 24, 0.94); backdrop-filter: blur(8px); color: #f8fafc; font-size: 12px; line-height: 1.42; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48); pointer-events: none; opacity: 0; transform: translateY(4px) scale(0.98); transition: opacity 0.14s ease, transform 0.14s ease; }
+    .ac40-tooltip.is-open { opacity: 1; transform: translateY(0) scale(1); }
+    .ac40-tooltip-title { display: block; font-size: 11px; font-weight: 800; color: #5eead4; margin-bottom: 2px; }
+  </style>
 </head>
-<body data-cihaz-slug="koklear-implant">
-  <main class="nx-a5-wrap">
-  <header class="nx-a5-bar">
-    <div class="nx-a5-bar-sol">
-      <img class="nx-a5-logo" src="/static/img/logo_aa.png" alt="Sudeloji Logo">
-      <div class="nx-a5-title-group">
-        <span class="nx-a5-brand">Koklear İmplant MAP &amp; NRT</span>
-        <span class="nx-a5-subtitle">22 kanal elektrot empedans (kΩ), ECAP/NRT ve T/C programlama</span>
+<body data-default-model="rem" data-device-slug="koklear-implant" data-custom-brand="1">
+  <div class="ac40-hud-dock" role="toolbar" aria-label="Gezinme, Vaka, Ekran ve Ses Kontrolleri">
+    <a class="ac40-hud-btn" id="btnBackVitrin" href="/vitrin/index.html" title="Vitrin'e Dön" aria-label="Vitrin'e Dön">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    </a>
+    <button type="button" class="ac40-hud-btn" id="btnMaestroHub" title="Vaka, Sanal Hasta &amp; Maestro AI" aria-label="Vaka, Sanal Hasta &amp; Maestro AI">
+      <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M16 11h6"/></svg>
+    </button>
+    <button type="button" class="ac40-hud-btn" id="btnFsToggle" title="Tam Ekran (Aç / Kapa)" aria-label="Tam Ekran">
+      <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    </button>
+    <button type="button" class="ac40-hud-btn is-active" id="btnAudioToggle" aria-pressed="true" title="Ses Aç / Kapa" aria-label="Ses Aç / Kapa">
+      <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+    </button>
+    <button type="button" class="ac40-hud-btn" id="btnResetZoom" title="1x Sıfırla" aria-label="1x Sıfırla">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><circle cx="12" cy="12" r="1.5"/></svg>
+    </button>
+  </div>
+
+  <div class="ac40-expanded-host" id="expandedHost" aria-hidden="true">
+    <div class="ac40-expanded-mini" id="expandedMiniBar">
+      <span id="expMiniInfo">NAL-NL2 · 65 dB ISTS · SAĞ (R)</span>
+      <span id="expMiniStatus" style="color:#fbbf24;">HAZIR</span>
+    </div>
+    <div class="ac40-expanded-slot" id="expandedSlot"></div>
+    <div class="ac40-chart-exp-controls" id="chartExpandedControls">
+      <button type="button" class="ac40-exp-ctl-btn" data-exp-act="prob-cal">PROB CAL</button>
+      <button type="button" class="ac40-exp-ctl-btn" data-exp-act="meas-reug">REUG</button>
+      <button type="button" class="ac40-exp-ctl-btn" data-exp-act="toggle-rem-run">START / STOP</button>
+      <button type="button" class="ac40-exp-ctl-btn" data-exp-act="toggle-ear">R / L</button>
+      <button type="button" class="ac40-exp-ctl-btn" data-exp-act="gain-down">KAZANÇ −</button>
+      <button type="button" class="ac40-exp-ctl-btn" data-exp-act="gain-up">KAZANÇ +</button>
+      <button type="button" class="ac40-exp-ctl-btn" data-exp-act="mpo-down">MPO −</button>
+      <button type="button" class="ac40-exp-ctl-btn" data-exp-act="mpo-up">MPO +</button>
+    </div>
+  </div>
+
+  <main class="ac40-viewport" id="ac40Viewport">
+    <div class="ac40-camera" id="ac40Camera">
+      <div class="ac40-tilt" id="ac40Tilt">
+        <div class="ac40-board" id="ac40Board">
+          <div class="ac40-unibody" id="ac40Unibody">
+            <div class="ac40-grain" aria-hidden="true"></div>
+            <div class="ac40-specular" aria-hidden="true"></div>
+
+            <div class="ac40-chassis-head">
+              <span class="ac40-chassis-brand">
+                <span class="ac40-chassis-brand-full" id="chassisBrandFull">KOKLEAR İMPLANT MAP / NRT &amp; SPEKTRAL KAZANÇ OLED</span>
+                <span class="ac40-chassis-brand-short" id="chassisBrandShort">CI MAP / NRT</span>
+              </span>
+              <div class="ac40-head-pills">
+                <button type="button" class="ac40-head-pill" id="btnCaseDrawer" title="Vaka Seç, Gelişim &amp; Yedekleme">
+                  <span id="casePillTxt">Vaka: GENEL</span>
+                </button>
+                <button type="button" class="ac40-head-pill" id="btnAmbientMic" title="Canlı Ortam Gürültüsü (dBA)">
+                  <span class="ac40-pill-dot"></span>
+                  <span id="ambMicTxt">MİK KAPALI</span>
+                </button>
+                <button type="button" class="ac40-head-pill is-report" id="btnClinicalReport" title="A4 Klinik REM Doğrulama Raporu">
+                  <span id="repPillTxt"><span class="ac40-rep-full">Rapor / PDF</span><span class="ac40-rep-short">PDF</span></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="ac40-maestro-banner" id="maestroBanner" aria-live="polite" title="Sanal Hasta &amp; Maestro AI Seç">
+              <div class="ac40-maestro-text">
+                <span class="ac40-maestro-tag" id="maestroModeTag">MAESTRO AI</span>
+                <span class="ac40-maestro-sub" id="maestroSubtitle">Sanal hasta seçin veya PROB CAL ile REM prob tüpü kalibrasyonu yapın.</span>
+              </div>
+              <div class="ac40-maestro-actions">
+                <button type="button" class="ac40-maestro-btn" id="btnMaestroPickCase">Vaka Seç</button>
+                <button type="button" class="ac40-maestro-btn" id="btnMaestroVoice">Ses: Açık</button>
+                <button type="button" class="ac40-maestro-btn" id="btnMaestroModeToggle" style="display:none;">Mod: Rehber</button>
+                <button type="button" class="ac40-maestro-btn is-finish" id="btnFinishEval" style="display:none;">Testi Bitir ve Değerlendir</button>
+              </div>
+            </div>
+
+            <section class="ac40-oled-deck" aria-label="Callisto / Verifit2 Gerçek Kulak Ölçümü Ekranı">
+              <!-- BÖLÜM 1: SOL OLED (RECD, UYUM & MPO) -->
+              <div class="ac40-oled-col" id="oledLeft">
+                <div class="ac40-sec-bar" data-expand-target="oledLeft" title="Bölümü Tam Ekran Yap">
+                  <span>REM · RECD &amp; UYUM</span>
+                  <svg viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                </div>
+                <div class="ac40-oled-title">
+                  <span id="miniRemFormula">NAL-NL2 · 65 dB ISTS</span>
+                  <button type="button" class="ac40-ear-pill is-r" id="miniEarBadge" data-action="toggle-ear" data-tip-key="R_L">SAĞ (R)</button>
+                </div>
+                <div>
+                  <div class="ac40-oled-db" id="miniRmsVal">—<small>dB RMS</small></div>
+                  <div class="ac40-oled-meta">
+                    <span id="miniTolInfo">Hedef ±3.0 dB</span>
+                    <span id="miniProbState">PROB: BEKLİYOR</span>
+                  </div>
+                </div>
+                <div class="ac40-metric-card" id="remMetricCard">
+                  <div class="ac40-metric-hdr"><span>AKUSTİK ÖLÇÜMLER</span><span id="remDoneLbl">Ölçüm Bekliyor</span></div>
+                  <div class="ac40-metric-row"><span>REUG (2.7 kHz)</span><span id="valReug">—</span></div>
+                  <div class="ac40-metric-row"><span>RECD Ofset</span><span id="valRecd">+0.0 dB</span></div>
+                  <div class="ac40-metric-row"><span>RMS Sapma (65)</span><span id="valRms65" style="color:#5eead4;">—</span></div>
+                  <div class="ac40-metric-row"><span>MPO / UCL</span><span id="valMpoUcl">—</span></div>
+                </div>
+              </div>
+
+              <!-- BÖLÜM 2: MERKEZ OLED (CANLI SPL-O-GRAM / REIG / HIT) -->
+              <div class="ac40-oled-center" id="oledCenter">
+                <div class="ac40-sec-bar" data-expand-target="oledCenter" title="SPL-o-gramı Tam Ekran Yap">
+                  <span id="centerTitleLbl">CANLI SPL-O-GRAM (200–8000 Hz)</span>
+                  <svg viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                </div>
+                <div class="ac40-oled-bar-top">
+                  <span id="lcdModeHead">ISTS 65 dB SPL · NAL-NL2</span>
+                  <span id="lcdLiveReadout">L:+0 | M:+0 | H:+0 dB</span>
+                  <span style="display:inline-flex;align-items:center;gap:4px;">
+                    <span class="ac40-lamp is-on" id="lcdProbLamp"><span class="ac40-lamp-dot"></span><span id="lcdProbTxt">CAL YOK</span></span>
+                    <span class="ac40-lamp" id="lcdSweepLamp"><span class="ac40-lamp-dot"></span><span id="lcdSweepTxt">HAZIR</span></span>
+                  </span>
+                </div>
+                <div class="ac40-chart-wrap" id="oledChartWrap" title="SPL-o-gram (200-8000 Hz)">
+                  <svg class="ac40-audiogram-svg" id="remSvg" viewBox="0 0 520 214" aria-label="Canlı REM SPL-o-gram ve REIG Grafiği"></svg>
+                </div>
+                <div class="ac40-oled-bar-bot">
+                  <span id="lcdStoreCount">Eğri: 0 | REUG: —</span>
+                  <div class="ac40-oled-mini-actions">
+                    <button type="button" class="ac40-oled-tab is-on" id="tabSpl" data-oled-tab="spl">SPL</button>
+                    <button type="button" class="ac40-oled-tab" id="tabReig" data-oled-tab="reig">REIG</button>
+                    <button type="button" class="ac40-oled-tab" id="tabHit" data-oled-tab="hit">HIT</button>
+                    <button type="button" class="ac40-oled-tab" id="tabEar" data-action="toggle-ear">R / L</button>
+                    <button type="button" class="ac40-oled-tab" id="tabClear" data-action="clear-all">CLR</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BÖLÜM 3: SAĞ OLED (TRİMMER & MPO GÜVENLİK) -->
+              <div class="ac40-oled-col" id="oledRight">
+                <div class="ac40-sec-bar" data-expand-target="oledRight" title="Trimmer ve MPO Panelini Tam Ekran Yap">
+                  <span>TRİMMER &amp; MPO GÜVENLİK</span>
+                  <svg viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                </div>
+                <div class="ac40-oled-title">
+                  <span id="miniTrimBandLbl">BAND: MID (1–2 kHz)</span>
+                  <span class="ac40-lamp" id="miniFitLamp"><span class="ac40-lamp-dot"></span><span id="miniFitTxt">HAZIR</span></span>
+                </div>
+                <div>
+                  <div class="ac40-oled-db" id="miniTrimVal">+0<small>dB</small></div>
+                  <div class="ac40-oled-meta">
+                    <span id="miniMpoHead">MPO Limit: 108 dB SPL</span>
+                    <span id="miniUclHead">UCL: —</span>
+                  </div>
+                </div>
+                <div class="ac40-plateau-box">
+                  <div class="ac40-metric-hdr"><span>HEDEF UYUMU (±3 dB)</span><span id="fitQualLbl">—</span></div>
+                  <div class="ac40-plateau-bar" id="remFitBar">
+                    <div class="ac40-plateau-needle" id="remFitNeedle"></div>
+                  </div>
+                  <div class="ac40-metric-hdr" style="margin-top:2px;">
+                    <span>AKTİF TRİMMER BANDI</span>
+                    <span id="trimmerSummaryLbl" style="color:#5eead4;">MID</span>
+                  </div>
+                  <div class="rem-band-row" id="bandSelector">
+                    <button type="button" class="rem-pick-btn" data-trim-band="low">LOW</button>
+                    <button type="button" class="rem-pick-btn is-on" data-trim-band="mid">MID</button>
+                    <button type="button" class="rem-pick-btn" data-trim-band="high">HIGH</button>
+                    <button type="button" class="rem-pick-btn" data-trim-band="mpo">MPO</button>
+                  </div>
+                  <div class="rem-safety-badge" id="remSafetyStatus">GÜVENLİ (MPO &amp; Feedback OK)</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ALT DONANIM KONTROL GÜVERTESİ -->
+            <section class="ac40-deck-controls" aria-label="Callisto Verifit2 Fiziksel Kontrolleri">
+              <div class="ac40-deck-col" id="deckCh1">
+                <div class="ac40-sec-bar" data-expand-target="deckCh1" title="Uyaran ve Kazanç Panelini Tam Ekran Yap">
+                  <span>UYARAN, REÇETE &amp; KAZANÇ</span>
+                  <svg viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                </div>
+                <div class="ac40-strip-row">
+                  <button type="button" class="ac40-chip-btn" data-rem-stim="50"><span class="ac40-key-led"></span>50 dB</button>
+                  <button type="button" class="ac40-chip-btn is-on" data-rem-stim="65"><span class="ac40-key-led"></span>65 dB</button>
+                  <button type="button" class="ac40-chip-btn" data-rem-stim="80"><span class="ac40-key-led"></span>80 dB</button>
+                  <button type="button" class="ac40-chip-btn" data-rem-stim="90"><span class="ac40-key-led"></span>MPO 90</button>
+                </div>
+                <div class="ac40-strip-row">
+                  <button type="button" class="ac40-chip-btn is-on" data-rem-formula="NAL-NL2"><span class="ac40-key-led"></span>NAL-NL2</button>
+                  <button type="button" class="ac40-chip-btn" data-rem-formula="DSL-v5"><span class="ac40-key-led"></span>DSL v5</button>
+                  <button type="button" class="ac40-chip-btn is-on" data-oled-tab="spl"><span class="ac40-key-led"></span>SPL</button>
+                  <button type="button" class="ac40-chip-btn" data-oled-tab="reig"><span class="ac40-key-led"></span>REIG</button>
+                </div>
+                <div class="ac40-side-lower">
+                  <div class="ac40-side-keys">
+                    <button type="button" class="ac40-key" id="btnProbCal" data-action="prob-cal" data-tip-key="PROB_CAL">
+                      <span class="ac40-key-led"></span>
+                      <span class="ac40-key-lbl">PROB CAL</span>
+                    </button>
+                    <button type="button" class="ac40-key" id="btnMeasReug" data-action="meas-reug" data-tip-key="REUG">
+                      <span class="ac40-key-led"></span>
+                      <span class="ac40-key-lbl">REUG</span>
+                    </button>
+                    <button type="button" class="ac40-key" id="btnMeasReoc" data-action="meas-reoc" data-tip-key="REOC">
+                      <span class="ac40-key-led"></span>
+                      <span class="ac40-key-lbl">REOC</span>
+                    </button>
+                    <button type="button" class="ac40-key is-on" id="k1Ear" data-action="toggle-ear" data-tip-key="R_L">
+                      <span class="ac40-key-led"></span>
+                      <span class="ac40-key-lbl">R / L</span>
+                      <span class="ac40-key-sub" id="keyEarSub">SAĞ</span>
+                    </button>
+                  </div>
+                  <div class="ac40-dial-slot" id="dialSlotLeft">
+                    <div class="ac40-dial-stage">
+                      <div class="ac40-dial-wheel" id="dialWheelLeft" data-tip-key="DIAL_GAIN" role="slider" aria-label="Aktif Band Kazanç Trimmer" aria-valuemin="-12" aria-valuemax="18" aria-valuenow="0" tabindex="0">
+                        <svg class="ac40-dial-svg" id="dialSvgLeft" viewBox="0 0 200 200" aria-hidden="true"></svg>
+                        <div class="ac40-dial-readout-abs" id="dialReadoutLeft">MID +0</div>
+                      </div>
+                    </div>
+                    <div class="ac40-dial-nudge">
+                      <button type="button" class="ac40-nudge-btn" data-dial-step="left:-1" data-tip-key="DIAL_GAIN" aria-label="Kazanç -">−</button>
+                      <button type="button" class="ac40-nudge-btn" data-dial-step="left:1" data-tip-key="DIAL_GAIN" aria-label="Kazanç +">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ac40-deck-col" id="deckCenter">
+                <div class="ac40-sec-bar" data-expand-target="deckCenter" title="REM Eylem Merkezini Tam Ekran Yap">
+                  <span>REM EYLEM MERKEZİ</span>
+                  <svg viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                </div>
+                <div class="ac40-center-grid">
+                  <button type="button" class="ac40-key" id="btnBandLow" data-action="band-low" data-tip-key="BAND_TRIM"><span class="ac40-key-led"></span><span class="ac40-key-lbl">BAND LOW</span></button>
+                  <button type="button" class="ac40-key is-on" id="btnBandMid" data-action="band-mid" data-tip-key="BAND_TRIM"><span class="ac40-key-led"></span><span class="ac40-key-lbl">BAND MID</span></button>
+                  <button type="button" class="ac40-key" id="btnBandHigh" data-action="band-high" data-tip-key="BAND_TRIM"><span class="ac40-key-led"></span><span class="ac40-key-lbl">BAND HI</span></button>
+                  <button type="button" class="ac40-key" id="btnBandMpo" data-action="band-mpo" data-tip-key="MPO_LIM"><span class="ac40-key-led"></span><span class="ac40-key-lbl">MPO LIM</span></button>
+
+                  <button type="button" class="ac40-key" id="btnMeas50" data-action="meas-50"><span class="ac40-key-led"></span><span class="ac40-key-lbl">MEAS 50</span></button>
+                  <button type="button" class="ac40-key" id="btnMeas65" data-action="meas-65"><span class="ac40-key-led"></span><span class="ac40-key-lbl">MEAS 65</span></button>
+                  <button type="button" class="ac40-key" id="btnMeas80" data-action="meas-80"><span class="ac40-key-led"></span><span class="ac40-key-lbl">MEAS 80</span></button>
+                  <button type="button" class="ac40-key" id="btnMeasMpo" data-action="meas-90"><span class="ac40-key-led"></span><span class="ac40-key-lbl">MEAS MPO</span></button>
+
+                  <button type="button" class="ac40-key" id="btnSaveRec" data-action="save-session"><span class="ac40-key-lbl">SAVE REC</span></button>
+                  <button type="button" class="ac40-key" id="btnClearEar" data-action="clear-ear"><span class="ac40-key-lbl">CLR EAR</span></button>
+                  <button type="button" class="ac40-key ac40-key-wide is-on" id="btnStartStop" data-action="toggle-rem-run" data-tip-key="START_STOP">
+                    <span class="ac40-key-led"></span><span class="ac40-key-lbl">START / STOP</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ac40-deck-col" id="deckCh2">
+                <div class="ac40-sec-bar" data-expand-target="deckCh2" title="Sinyal ve MPO Panelini Tam Ekran Yap">
+                  <span>SİNYAL, 2cc &amp; MPO LİMİT</span>
+                  <svg viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                </div>
+                <div class="ac40-strip-row">
+                  <button type="button" class="ac40-chip-btn is-on" data-rem-sig="ists"><span class="ac40-key-led"></span>ISTS</button>
+                  <button type="button" class="ac40-chip-btn" data-rem-sig="pink"><span class="ac40-key-led"></span>PINK</button>
+                  <button type="button" class="ac40-chip-btn" data-rem-sig="sweep"><span class="ac40-key-led"></span>SWEEP</button>
+                  <button type="button" class="ac40-chip-btn" id="btnRunHit" data-action="run-hit"><span class="ac40-key-led"></span>HIT 2cc</button>
+                </div>
+                <div class="ac40-strip-row">
+                  <button type="button" class="ac40-chip-btn is-on" data-oled-tab="spl"><span class="ac40-key-led"></span>REAR</button>
+                  <button type="button" class="ac40-chip-btn" data-oled-tab="reig"><span class="ac40-key-led"></span>REIG</button>
+                  <button type="button" class="ac40-chip-btn" data-action="toggle-ghost"><span class="ac40-key-led"></span>GHOST</button>
+                  <button type="button" class="ac40-chip-btn" data-oled-tab="hit"><span class="ac40-key-led"></span>2cc BOX</button>
+                </div>
+                <div class="ac40-side-lower is-right">
+                  <div class="ac40-dial-slot" id="dialSlotRight">
+                    <div class="ac40-dial-stage">
+                      <div class="ac40-dial-wheel" id="dialWheelRight" data-tip-key="DIAL_MPO" role="slider" aria-label="MPO Limiter Enkoderi" aria-valuemin="85" aria-valuemax="125" aria-valuenow="108" tabindex="0">
+                        <svg class="ac40-dial-svg" id="dialSvgRight" viewBox="0 0 200 200" aria-hidden="true"></svg>
+                        <div class="ac40-dial-readout-abs" id="dialReadoutRight">108 SPL</div>
+                      </div>
+                    </div>
+                    <div class="ac40-dial-nudge">
+                      <button type="button" class="ac40-nudge-btn" data-dial-step="right:-1" data-tip-key="DIAL_MPO" aria-label="MPO -">−</button>
+                      <button type="button" class="ac40-nudge-btn" data-dial-step="right:1" data-tip-key="DIAL_MPO" aria-label="MPO +">+</button>
+                    </div>
+                  </div>
+                  <div class="ac40-side-keys">
+                    <button type="button" class="ac40-key" id="btnRemStep" data-action="toggle-step"><span class="ac40-key-led"></span><span class="ac40-key-lbl">STEP 2/1</span></button>
+                    <button type="button" class="ac40-key" id="btnFbGuard" data-action="toggle-fb-guard"><span class="ac40-key-led"></span><span class="ac40-key-lbl">FB GUARD</span></button>
+                    <button type="button" class="ac40-key" id="btnResetTrm" data-action="reset-trimmers"><span class="ac40-key-lbl">RESET TRM</span></button>
+                    <button type="button" class="ac40-key" id="btnUndoRem" data-action="undo-last"><span class="ac40-key-lbl">UNDO</span></button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
       </div>
     </div>
-    <nav class="nx-a5-bar-sag" aria-label="Gezinme">
-      <a class="nx-a5-nav-link" href="/index.html" data-nx-ana="1">
-        <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
-        <span>Ana Sayfa</span>
-      </a>
-    </nav>
-  </header>
-    <section class="nx-a5-sec" aria-labelledby="mod-h1">
-      <div class="nx-a5-sec-head">
-        <div class="nx-dev-head-bar">
-          <div class="nx-dev-head-center">
-            <h1 id="mod-h1">Koklear İmplant MAP &amp; NRT Telemetri</h1>
-          </div>
-        </div>
-      </div>
-
-      <!-- BÖLÜM 1: CİHAZ KONTROL EKRANI (A5 TEK EKRAN) -->
-      <div id="paneKontrol" class="nx-dev-pane is-active">
-        <div class="nx-lcd" aria-live="polite">
-          <div class="nx-lcd-ust">
-            <span class="nx-lcd-kanal" id="lcdKanal">Sağ · ACE 900 pps · Kanal E11</span>
-            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="10" cy="12" r="5"/><path d="M14 15l8 8c1.5 1.5 4 0 5-2"/><path d="M7 22h18"/><path d="M10 22v-3M14 22v-5M18 22v-4M22 22v-6"/></svg></span>
-            <span class="nx-lcd-deger" id="lcdDeger">T:125 · C:185 CL</span>
-          </div>
-          <div class="nx-lcd-alt" id="lcdAlt"><span>Empedans: <strong id="lcdCiImp">5.2 kΩ (Normal)</strong></span><span>ECAP/NRT: <strong id="lcdCiNrt">162 CL</strong></span><span>DR: <strong id="lcdCiDr">60 CL</strong></span></div>
-        </div>
-
-        <div class="nx-dual-bar-grid">
-          <div class="nx-dual-cell" id="devKnobHost"></div>
-          <div class="nx-dual-cell" id="secKnobHost"></div>
-          <div class="nx-ton-wrap">
-            <button type="button" class="nx-ton-btn" id="btnTetik" data-no-tick="1" aria-label="NRT UYARAN"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
-            <span class="nx-ton-lbl" id="tetikLbl" hidden aria-hidden="true">PULSE</span>
-          </div>
-        </div>
-
-        <div class="nx-dev-act-grid">
-          <button type="button" class="nx-dev-act-btn is-primary" id="btnIsaretle" data-tick="1" title="Ölçümü İşaretle ve Otomatik Kaydet">
-            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span>
-            <span>İşaretle</span>
-          </button>
-          <button type="button" class="nx-dev-act-btn" id="btnIsaretYenile" data-tick="1" title="İşaretlemeyi Yenile / Sıfırla">
-            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
-            <span>Yenile</span>
-          </button>
-          <button type="button" class="nx-dev-act-btn" id="btnGrafikAc" data-tick="1" title="Grafik Ekranı">
-            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6"/><path d="M4 18h16"/><path d="M7 14l4-4 3 3 5-5"/></svg></span>
-            <span>Grafik</span>
-          </button>
-          <button type="button" class="nx-dev-act-btn" id="btnAyarAc" data-tick="1" title="Ayarlar Ekranı">
-            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span>
-            <span>Ayarlar</span>
-          </button>
-        </div>
-
-        <div class="nx-a5-result" id="sonucMetin">22 kanallı MAP ve NRT telemetri konsolu hazır...</div>
-      </div>
-
-      <!-- BÖLÜM 2: CANLI GRAFİK EKRANI (AYRI A5 EKRAN) -->
-      <div id="paneGrafik" class="nx-dev-pane">
-        <div class="nx-lcd">
-          <div class="nx-lcd-ust">
-            <span class="nx-lcd-kanal">22 Kanal MAP (T / C / ECAP-NRT) &amp; Empedans (kΩ)</span>
-            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="10" cy="12" r="5"/><path d="M14 15l8 8c1.5 1.5 4 0 5-2"/><path d="M7 22h18"/></svg></span>
-            <span class="nx-lcd-deger" id="lcdGrafikVal">T:125 · C:185 CL</span>
-          </div>
-          <div class="nx-lcd-alt"><span>Özet: <strong id="lcdGrafikKarar">22 Kanal Aktif · Ort. DR 60 CL</strong></span></div>
-        </div>
-        <svg id="modulGrafik" viewBox="0 0 740 270" width="100%" height="270" role="img" aria-label="22 kanallı koklear implant MAP grafiği" style="display:block;border:1px solid var(--nx-border);border-radius:6px;background:var(--nx-surface);margin-bottom:10px;"></svg>
-        <div class="nx-dev-act-grid" style="margin-bottom:0;">
-          <button type="button" class="nx-dev-act-btn is-primary" id="btnKontrolDon" data-tick="1" title="Kontrol Ekranı">
-            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1.5"/><circle cx="15" cy="13" r="2"/><path d="M7 10h10"/></svg></span>
-            <span>Kontrol</span>
-          </button>
-          <button type="button" class="nx-dev-act-btn" id="btnGrafikGeriAl" data-tick="1" title="Son İşaretlemeyi Geri Al">
-            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>
-            <span>Geri Al</span>
-          </button>
-          <button type="button" class="nx-dev-act-btn" id="btnGrafikYenile" data-tick="1" title="İşaretlemeyi Yenile / Sıfırla">
-            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
-            <span>Yenile</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- BÖLÜM 3: CİHAZ AYARLARI EKRANI (AYRI A5 EKRAN) -->
-      <div id="paneAyarlar" class="nx-dev-pane">
-        <div class="nx-lcd">
-          <div class="nx-lcd-ust">
-            <span class="nx-lcd-kanal">Koklear İmplant MAP · Cihaz Ayarları</span>
-            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="10" cy="12" r="5"/><path d="M14 15l8 8c1.5 1.5 4 0 5-2"/><path d="M7 22h18"/></svg></span>
-            <span class="nx-lcd-deger" id="lcdAyarVal">—</span>
-          </div>
-        </div>
-        <div class="nx-ac-ctrl-kutu" id="ciKanalHost" data-nx-fav-ayar="ciKanalBar" data-fav-baslik="22 Kanallı Elektrot (E1–E22)">
-          <div class="nx-ac-ctrl-ust">
-            <span>22 Kanallı Elektrot Dizisi (E1 – E22)</span>
-            <strong id="ciKanalLbl" data-opt-lbl="1">E11 · Emp: 5.2 kΩ</strong>
-          </div>
-          <div class="nx-ac-freq-bar" id="ciKanalBar" role="group" aria-label="Elektrot Kanal Seçimi"></div>
-        </div>
-        <div class="nx-ac-ctrl-kutu">
-          <div class="nx-ac-ctrl-ust"><span>İmplant Tarafı</span><strong data-opt-lbl="1">Sağ Kulak</strong></div>
-          <div class="nx-opt-ico-grid" id="modSel" data-nx-opt-group="1" role="group" aria-label="Kulak">
-            <button type="button" class="nx-opt-ico-btn is-active" data-value="R" data-selected="1" aria-pressed="true" data-label="Sağ Kulak"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6a5 5 0 0 1 8 4c0 3-2 4-2 7a2.5 2.5 0 0 1-5 0"/><path d="M6 12h4"/><path d="M8 10v4"/></svg></span><span>Sağ</span></button>
-            <button type="button" class="nx-opt-ico-btn" data-value="L" aria-pressed="false" data-label="Sol Kulak"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6a5 5 0 0 0-8 4c0 3 2 4 2 7a2.5 2.5 0 0 0 5 0"/><path d="M14 12h4"/></svg></span><span>Sol</span></button>
-          </div>
-        </div>
-        <div class="nx-ac-ctrl-kutu">
-          <div class="nx-ac-ctrl-ust"><span>Kodlama Stratejisi</span><strong data-opt-lbl="1">ACE (900 pps)</strong></div>
-          <div class="nx-opt-ico-grid" id="turSel" data-nx-opt-group="1" role="group" aria-label="Kodlama Stratejisi">
-            <button type="button" class="nx-opt-ico-btn is-active" data-value="ACE" data-selected="1" aria-pressed="true" data-label="ACE (900 pps)"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6M4 18h16M7 14l4-5 3 3 5-6"/></svg></span><span>ACE</span></button>
-            <button type="button" class="nx-opt-ico-btn" data-value="CIS" aria-pressed="false" data-label="CIS (1200 pps)"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6M4 18h16"/></svg></span><span>CIS</span></button>
-            <button type="button" class="nx-opt-ico-btn" data-value="FSP" aria-pressed="false" data-label="FSP (1800 pps)"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg></span><span>FSP</span></button>
-          </div>
-        </div>
-        <div class="nx-ac-ctrl-kutu">
-          <div class="nx-ac-ctrl-ust"><span>Seçili Elektrot Empedans Durumu (kΩ)</span><strong data-opt-lbl="1">Normal (5.2 kΩ)</strong></div>
-          <div class="nx-opt-ico-grid" id="impSel" data-nx-opt-group="1" data-nx-klinik-ek="1" role="group" aria-label="Empedans">
-            <button type="button" class="nx-opt-ico-btn is-active" data-value="5.2" data-selected="1" aria-pressed="true" data-label="Normal (5.2 kΩ)"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span><span>Normal</span></button>
-            <button type="button" class="nx-opt-ico-btn" data-value="16.5" aria-pressed="false" data-label="Yüksek (16.5 kΩ)"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16"/></svg></span><span>Yüksek</span></button>
-            <button type="button" class="nx-opt-ico-btn" data-value="24.0" aria-pressed="false" data-label="Açık Devre (>20 kΩ)"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></span><span>Açık Devre</span></button>
-            <button type="button" class="nx-opt-ico-btn" data-value="0.6" aria-pressed="false" data-label="Kısa Devre (<1 kΩ)"><span class="nx-opt-ico-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg></span><span>Kısa Devre</span></button>
-          </div>
-        </div>
-        <div class="nx-save-bar" id="nxOlcumKayitBar" style="margin-bottom:10px;"></div>
-        <div class="nx-dev-act-grid" style="margin-bottom:0;">
-          <button type="button" class="nx-dev-act-btn is-primary" id="btnAyarKontrolDon" data-tick="1" title="Kontrol Ekranı">
-            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1.5"/><circle cx="15" cy="13" r="2"/><path d="M7 10h10"/></svg></span>
-            <span>Kontrol</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- BÖLÜM 4: CİHAZ KLİNİK AÇIKLAMA & PROTOKOL EKRANI (AYRI A5 EKRAN) -->
-      <div id="paneAciklama" class="nx-dev-pane">
-        <div class="nx-lcd">
-          <div class="nx-lcd-ust">
-            <span class="nx-lcd-kanal">Koklear İmplant MAP &amp; NRT · Klinik Açıklama</span>
-            <span class="nx-lcd-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="10" cy="12" r="5"/><path d="M14 15l8 8c1.5 1.5 4 0 5-2"/><path d="M7 22h18"/></svg></span>
-            <span class="nx-lcd-deger">Klinik Rehber</span>
-          </div>
-        </div>
-        
-        <!-- SUD-ACIKLAMA-HERO-START -->
-        <div class="sud-dev-hero sud-dev-hero-aciklama" data-cihaz-hero="koklear-implant" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:4px auto 10px;padding:6px 8px;width:100%;text-align:center;">
-          <img src="/static/resimler/koklear-implant.png?v=20261247" alt="Koklear İmplant MAP &amp; NRT Telemetri" data-fb="/static/img/devices/koklear-implant.svg" onclick="window.SudPhysicalDeviceRef&&window.SudPhysicalDeviceRef.open('koklear-implant')" onerror="if(this.dataset.triedSvg!=='1'){this.dataset.triedSvg='1';this.src=this.dataset.fb;}" style="display:block;max-height:190px;width:auto;max-width:100%;object-fit:contain;border-radius:10px;cursor:pointer;border:none;box-shadow:0 6px 20px rgba(15,23,42,0.08);" />
-        </div>
-        <!-- SUD-ACIKLAMA-HERO-END -->
-        <div class="nx-aciklama-kutu">
-          <div class="nx-aciklama-bolum">
-            <h2 data-i18n="Cihaz Tanımı">Cihaz Tanımı</h2>
-            <p>22 kanallı koklear implant elektrot dizisinde empedans telemetrisi (kΩ), objektif ECAP/NRT eşiği ve davranışsal T (eşik) / C (maksimum konfor) akım seviyelerini (CL) programlayan klinik MAP konsoludur.</p>
-          </div>
-          <div class="nx-aciklama-bolum">
-            <h2 data-i18n="Ne Amaçlandığı">Ne Amaçlandığı</h2>
-            <p>Açık devre (&gt; 20 kΩ) veya kısa devre (&lt; 1 kΩ) elektrotları saptayarak haritadan çıkarmak, pediatrik/yetişkin olgularda ECAP/NRT eğrisine dayalı güvenli dinamik aralık (DR = C - T) oluşturmaktır.</p>
-          </div>
-          <div class="nx-aciklama-bolum">
-            <h2 data-i18n="Bu Kontrol ile Ne Nasıl Yapılır">Bu Kontrol ile Ne Nasıl Yapılır</h2>
-            <ol class="nx-aciklama-adim">
-              <li>Ayarlar ekranından (veya yıldızla favoriye ekleyip LCD altından) E1–E22 elektrot kanalını, kodlama stratejisini (ACE/CIS/FSP) ve empedans durumunu seçin.</li>
-              <li>Ana ayar düğmesiyle C-seviyesini (80–255 CL), ikincil ayar düğmesiyle T-seviyesini (40–220 CL) ayarlayın.</li>
-              <li>Ayarlar ekranından kodlama stratejisini (ACE/CIS/FSP) ve elektrot empedans durumunu test edin.</li>
-              <li>İşaretle ile tüm 22 kanallı haritayı kaydedip Grafik ekranından T–C aralığını ve NRT eğrisini inceleyin.</li>
-            </ol>
-          </div>
-        </div>
-        <div class="nx-dev-act-grid" style="margin-bottom:0;">
-          <button type="button" class="nx-dev-act-btn is-primary" id="btnAciklamaKontrolDon" data-tick="1" title="Kontrol Ekranı">
-            <span class="nx-dev-act-box"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9" cy="14" r="1.5"/><circle cx="15" cy="13" r="2"/><path d="M7 10h10"/></svg></span>
-            <span data-i18n="Kontrol">Kontrol</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="nx-a5-footer">
-        <span>Sudeloji Klinik Odyoloji · Modüler Cihaz Konsolu</span>
-      </div>
-    </section>
   </main>
-  <script>
-    var aktifEkran = "kontrol";
-    function switchPane(ad) {
-      aktifEkran = ad || "kontrol";
-      ["paneKontrol", "paneGrafik", "paneAyarlar", "paneAciklama"].forEach(function (id, ix) {
-        var el = document.getElementById(id), keys = ["kontrol", "grafik", "ayarlar", "aciklama"];
-        if (el) el.classList.toggle("is-active", aktifEkran === keys[ix]);
-      });
-      window.scrollTo(0, 0);
-      try { window.dispatchEvent(new CustomEvent("nx-ekran-degisti", { detail: { ekran: aktifEkran, baslik: aktifEkran } })); } catch (_) {}
-    }
-    window.switchPane = switchPane;
-    function svgTemiz(svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); }
-    function svgEl(tag, attrs) { var el = document.createElementNS("http://www.w3.org/2000/svg", tag); for (var k in attrs) el.setAttribute(k, attrs[k]); return el; }
-    function eksenCiz(svg, xLabel, yLabel) {
-      svgTemiz(svg);
-      for (var gx = 60; gx <= 700; gx += 80) svg.appendChild(svgEl("line", { x1: gx, y1: 18, x2: gx, y2: 235, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
-      for (var gy = 18; gy <= 235; gy += 43) svg.appendChild(svgEl("line", { x1: 60, y1: gy, x2: 700, y2: gy, stroke: "var(--nx-border)", "stroke-width": "0.8" }));
-      var tX = svgEl("text", { x: 380, y: 258, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11" }); tX.textContent = xLabel; svg.appendChild(tX);
-      var tY = svgEl("text", { x: 18, y: 126, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "11", transform: "rotate(-90 18 126)" }); tY.textContent = yLabel; svg.appendChild(tY);
-    }
 
-    var kanallar = [];
-    for (var ch = 1; ch <= 22; ch++) {
-      var bazT = 118 + Math.round(Math.sin(ch / 5) * 10);
-      var bazC = bazT + 58;
-      kanallar.push({ ch: ch, t: bazT, c: bazC, nrt: Math.round((bazT + bazC) * 0.52), imp: Number((4.8 + (ch % 5) * 0.4).toFixed(1)) });
-    }
-    var aktifKanal = 11;
-    var secKulak = "R";
-    var secMod = "ACE";
-    var anaVal = kanallar[aktifKanal - 1].c;
-    var secIkincil = kanallar[aktifKanal - 1].t;
-    var anaCtrl = null;
-    var secCtrl = null;
+  <div class="ac40-tooltip" id="ac40Tooltip" role="tooltip" aria-hidden="true"></div>
 
-    function kanalBtnOlustur() {
-      var bar = document.getElementById("ciKanalBar");
-      if (!bar) return;
-      bar.innerHTML = "";
-      for (var i = 1; i <= 22; i++) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "nx-ac-freq-btn" + (i === aktifKanal ? " is-active" : "");
-        b.setAttribute("data-ci-ch", String(i));
-        b.setAttribute("aria-pressed", i === aktifKanal ? "true" : "false");
-        b.textContent = "E" + i;
-        (function (ix) { b.addEventListener("click", function () { secKanal(ix); }); })(i);
-        bar.appendChild(b);
-      }
-    }
-    function impDurum(imp) {
-      if (imp > 20) return "Açık Devre (>20 kΩ · Kapat)";
-      if (imp < 1.0) return "Kısa Devre (<1 kΩ · Kapat)";
-      if (imp > 15) return "Yüksek Empedans";
-      return "Normal";
-    }
-    function secKanal(chNo) {
-      aktifKanal = Math.max(1, Math.min(22, Number(chNo) || 1));
-      var k = kanallar[aktifKanal - 1];
-      anaVal = k.c;
-      secIkincil = k.t;
-      if (anaCtrl && anaCtrl.setValue) anaCtrl.setValue(anaVal, true);
-      if (secCtrl && secCtrl.setValue) secCtrl.setValue(secIkincil, true);
-      guncelleHepsi();
-    }
-    function guncelleHepsi() {
-      var k = kanallar[aktifKanal - 1];
-      if (secIkincil >= anaVal) secIkincil = Math.max(40, anaVal - 5);
-      k.c = anaVal;
-      k.t = secIkincil;
-      k.nrt = Math.round(k.t + (k.c - k.t) * 0.62);
-      var dr = k.c - k.t;
-      var iDur = impDurum(k.imp);
-      var hiz = secMod === "FSP" ? "1800 pps" : (secMod === "CIS" ? "1200 pps" : "900 pps");
+  <!-- MODALLAR (SCRIPT ÖNCESİ) -->
+  <div class="ac40-modal-backdrop" id="remCaseModal" aria-hidden="true">
+    <div class="ac40-modal-card" role="dialog" aria-label="REM Sanal Hasta &amp; Maestro Merkezi">
+      <div class="ac40-modal-hdr">
+        <span>Callisto / Verifit2 · Sanal Hasta, Maestro AI &amp; Vaka Merkezi</span>
+        <button type="button" class="ac40-ui-btn" id="btnCloseCaseModal">Kapat</button>
+      </div>
+      <div class="ac40-modal-tabs">
+        <button type="button" class="ac40-modal-tab is-active" data-case-tab="maestro">Sanal Hasta &amp; Maestro</button>
+        <button type="button" class="ac40-modal-tab" data-case-tab="vaka">Vaka &amp; Kayıt</button>
+        <button type="button" class="ac40-modal-tab" data-case-tab="gelisim">Gelişim &amp; Arşiv</button>
+        <button type="button" class="ac40-modal-tab" data-case-tab="yedek">Kalibrasyon &amp; Yedek</button>
+      </div>
+      <div class="ac40-modal-body">
+        <div class="ac40-modal-pane is-active" data-case-pane="maestro">
+          <div class="ac40-btn-row" style="justify-content:space-between;">
+            <strong style="color:#99f6e4;">REM Fitting Sanal Hasta Seçimi &amp; Maestro AI</strong>
+            <div class="ac40-btn-row">
+              <button type="button" class="ac40-ui-btn is-primary" id="btnModalModeGuide">Rehber Modu</button>
+              <button type="button" class="ac40-ui-btn" id="btnModalModeExam">Klinik Sınav / Serbest</button>
+            </div>
+          </div>
+          <div class="ac40-vcard-grid" id="virtualCaseCards"></div>
+          <div class="ac40-btn-row" style="justify-content:space-between;">
+            <button type="button" class="ac40-ui-btn" id="btnResetVirtualAttempt">Testi Sıfırla</button>
+            <button type="button" class="ac40-ui-btn is-primary" id="btnModalFinishEval">Testi Bitir ve Değerlendir</button>
+          </div>
+        </div>
+        <div class="ac40-modal-pane" data-case-pane="vaka">
+          <div class="ac40-form-grid">
+            <label class="ac40-field"><span>Aktif Vaka</span><select class="ac40-select" id="selActiveCase"></select></label>
+            <label class="ac40-field"><span>Hızlı Arama</span><input type="text" class="ac40-input" id="inpCaseSearch" placeholder="VAKA-2026"></label>
+          </div>
+          <div class="ac40-btn-row">
+            <button type="button" class="ac40-ui-btn is-primary" id="btnSaveSession">Aktif Oturumu Kaydet</button>
+            <button type="button" class="ac40-ui-btn" id="btnSyncCasesApi">Sunucu Senkronize Et</button>
+            <span id="caseSyncStatus" style="font-size:11px;color:#94a3b8;">Yerel Arşiv Hazır</span>
+          </div>
+          <div style="border-top:1px solid rgba(148,163,184,0.16);padding-top:8px;">
+            <div class="ac40-form-grid">
+              <label class="ac40-field"><span>Vaka Kodu</span><input type="text" class="ac40-input" id="inpCaseCode" placeholder="VAKA-REM-01"></label>
+              <label class="ac40-field"><span>Ad Soyad / Baş Harf</span><input type="text" class="ac40-input" id="inpPatientName" placeholder="Danışan"></label>
+            </div>
+            <div class="ac40-btn-row" style="margin-top:8px;">
+              <button type="button" class="ac40-ui-btn is-primary" id="btnCreateCase">Vaka Kaydet ve Seç</button>
+            </div>
+          </div>
+        </div>
+        <div class="ac40-modal-pane" data-case-pane="gelisim">
+          <div class="ac40-record-list" id="caseRecordList"></div>
+        </div>
+        <div class="ac40-modal-pane" data-case-pane="yedek">
+          <div class="ac40-form-grid">
+            <label class="ac40-field">
+              <span>Ortam Mikrofon Referans Ofseti: <strong id="ambOffsetLbl">0 dB</strong></span>
+              <input type="range" id="rngAmbOffset" min="-25" max="25" step="1" value="0">
+            </label>
+          </div>
+          <div id="ambLiveDetail" style="padding:8px;border-radius:6px;background:#0b111a;border:1px solid rgba(148,163,184,0.16);">Ortam gürültüsü durumu: MİK KAPALI</div>
+          <div class="ac40-btn-row">
+            <button type="button" class="ac40-ui-btn is-primary" id="btnExportJsonBackup">Yerel JSON Yedek İndir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-      document.getElementById("lcdKanal").textContent = (secKulak === "R" ? "Sağ" : "Sol") + " · " + secMod + " " + hiz + " · Kanal E" + k.ch;
-      document.getElementById("lcdDeger").textContent = "T:" + k.t + " · C:" + k.c + " CL";
-      document.getElementById("lcdAlt").innerHTML = "<span>Empedans: <strong id=\"lcdCiImp\">" + k.imp.toFixed(1) + " kΩ (" + iDur + ")</strong></span><span>ECAP/NRT: <strong id=\"lcdCiNrt\">" + k.nrt + " CL</strong></span><span>DR: <strong id=\"lcdCiDr\">" + dr + " CL</strong></span>";
-      var kl = document.getElementById("ciKanalLbl"); if (kl) kl.textContent = "E" + k.ch + " · Emp: " + k.imp.toFixed(1) + " kΩ · DR: " + dr + " CL";
+  <div class="ac40-modal-backdrop" id="remReportModal" aria-hidden="true">
+    <div class="ac40-report-card" role="dialog" aria-label="A4 Klinik REM Raporu">
+      <div class="ac40-report-toolbar">
+        <strong>A4 Klinik Gerçek Kulak Ölçümü (REM · NAL-NL2 / DSL v5) Raporu</strong>
+        <div class="ac40-btn-row">
+          <button type="button" class="ac40-ui-btn is-primary" id="btnPrintA4">Yazdır / PDF Kaydet</button>
+          <button type="button" class="ac40-ui-btn" id="btnReportSaveSession">Oturumu Kaydet</button>
+          <button type="button" class="ac40-ui-btn" id="btnCloseReportModal">Kapat</button>
+        </div>
+      </div>
+      <div class="ac40-print-sheet" id="remPrintSheet"></div>
+    </div>
+  </div>
 
-      var sorunlu = 0, topDr = 0;
-      kanallar.forEach(function (item) { topDr += (item.c - item.t); if (item.imp > 20 || item.imp < 1.0) sorunlu++; });
-      var ortDr = Math.round(topDr / 22);
-      var gv = document.getElementById("lcdGrafikVal"); if (gv) gv.textContent = "E" + k.ch + " T:" + k.t + " C:" + k.c + " CL";
-      var gk = document.getElementById("lcdGrafikKarar"); if (gk) gk.textContent = (22 - sorunlu) + "/22 Aktif · Ort. DR " + ortDr + " CL";
-      var av = document.getElementById("lcdAyarVal"); if (av) av.textContent = secMod + " " + hiz + " · E" + k.ch;
-      document.getElementById("sonucMetin").innerHTML = "<strong>E" + k.ch + " (" + secMod + "):</strong> T=" + k.t + " CL, C=" + k.c + " CL, NRT=" + k.nrt + " CL, Emp=" + k.imp.toFixed(1) + " kΩ · <strong>" + iDur + "</strong>.";
+  <div class="ac40-modal-backdrop" id="remScoreModal" aria-hidden="true">
+    <div class="ac40-modal-card" role="dialog" aria-label="REM Klinik Doğruluk Karnesi">
+      <div class="ac40-modal-hdr">
+        <span>REM Doğruluk Karnesi &amp; Maestro AI Değerlendirmesi</span>
+        <button type="button" class="ac40-ui-btn" id="btnCloseScoreModal">Kapat</button>
+      </div>
+      <div class="ac40-modal-body" id="remScoreBody"></div>
+    </div>
+  </div>
 
-      document.querySelectorAll("#ciKanalBar [data-ci-ch]").forEach(function (b) {
-        var on = Number(b.getAttribute("data-ci-ch")) === aktifKanal;
-        b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-
-      var svg = document.getElementById("modulGrafik");
-      eksenCiz(svg, "Elektrot Kanalları (E1 – E22)", "Akım Seviyesi (CL)");
-      var nrtPts = [];
-      kanallar.forEach(function (item, i) {
-        var bx = 72 + i * 28.5;
-        var yC = 232 - (item.c / 255) * 195;
-        var yT = 232 - (item.t / 255) * 195;
-        var yN = 232 - (item.nrt / 255) * 195;
-        var bozuk = item.imp > 20 || item.imp < 1.0;
-        svg.appendChild(svgEl("rect", {
-          x: bx, y: yC.toFixed(1), width: 18, height: Math.max(6, yT - yC).toFixed(1), rx: 3,
-          fill: bozuk ? "var(--nx-bad,#dc2626)" : "var(--nx-accent)",
-          opacity: item.ch === aktifKanal ? "1" : "0.65",
-          stroke: item.ch === aktifKanal ? "var(--nx-text)" : "none",
-          "stroke-width": item.ch === aktifKanal ? "1.6" : "0",
-          style: "cursor:pointer;",
-          "data-svg-ci-ch": String(item.ch)
-        }));
-        nrtPts.push((bx + 9).toFixed(1) + "," + yN.toFixed(1));
-        if (item.ch % 2 === 1) {
-          var fl = svgEl("text", { x: bx + 9, y: 248, "text-anchor": "middle", fill: "var(--nx-muted)", "font-size": "9" });
-          fl.textContent = "E" + item.ch; svg.appendChild(fl);
-        }
-      });
-      svg.appendChild(svgEl("polyline", { points: nrtPts.join(" "), fill: "none", stroke: "var(--nx-text)", "stroke-width": "1.6", "stroke-dasharray": "4 3" }));
-    }
-    window.guncelleHepsi = guncelleHepsi;
-
-    document.addEventListener("DOMContentLoaded", function () {
-      kanalBtnOlustur();
-      anaCtrl = window.NexTRTactile.mountKnobSlider({
-        container: "devKnobHost", min: 80, max: 255, step: 1, value: anaVal,
-        unit: "CL", label: "C-Seviyesi — Maksimum Konfor (CL)", knobLabel: "C-LVL",
-        onChange: function (v) { anaVal = Number(v); guncelleHepsi(); }
-      });
-      secCtrl = window.NexTRTactile.mountKnobSlider({
-        container: "secKnobHost", min: 40, max: 220, step: 1, value: secIkincil,
-        unit: "CL", label: "T-Seviyesi — İşitme Eşiği (CL)", knobLabel: "T-LVL",
-        onChange: function (v) { secIkincil = Number(v); guncelleHepsi(); }
-      });
-      document.getElementById("modulGrafik").addEventListener("click", function (ev) {
-        var chAttr = ev.target && ev.target.getAttribute ? ev.target.getAttribute("data-svg-ci-ch") : "";
-        if (chAttr) secKanal(Number(chAttr));
-      });
-      document.getElementById("modSel").addEventListener("change", function (e) { secKulak = e.target.value; guncelleHepsi(); });
-      document.getElementById("turSel").addEventListener("change", function (e) { secMod = e.target.value; guncelleHepsi(); });
-      document.getElementById("impSel").addEventListener("change", function (e) {
-        kanallar[aktifKanal - 1].imp = Number(e.target.value) || 5.2;
-        guncelleHepsi();
-      });
-      document.getElementById("btnTetik").addEventListener("click", function (e) {
-        var btn = e.currentTarget;
-        if (window.NexTRSesMotoru && window.NexTRSesMotoru.caliyorMu()) { window.NexTRSesMotoru.tonDurdur(); btn.classList.remove("is-active"); return; }
-        if (window.NexTRSesMotoru) { window.NexTRSesMotoru.tonBaslat({ freq: 250 + (22 - aktifKanal) * 320, db: 55, mod: "kesikli", kulak: secKulak }); btn.classList.add("is-active"); }
-      });
-      document.getElementById("btnGrafikAc").addEventListener("click", function () { guncelleHepsi(); switchPane("grafik"); });
-      document.getElementById("btnKontrolDon").addEventListener("click", function () { switchPane("kontrol"); });
-      document.getElementById("btnAyarAc").addEventListener("click", function () { switchPane("ayarlar"); });
-      document.getElementById("btnAyarKontrolDon").addEventListener("click", function () { switchPane("kontrol"); });
-      document.getElementById("btnAciklamaKontrolDon").addEventListener("click", function () { switchPane("kontrol"); });
-      guncelleHepsi();
-    });
-
-    window.NX_CIHAZ_SNAPSHOT = function () {
-      var k = kanallar[aktifKanal - 1];
-      var sorunlu = 0, topDr = 0;
-      kanallar.forEach(function (item) { topDr += (item.c - item.t); if (item.imp > 20 || item.imp < 1.0) sorunlu++; });
-      return {
-        cihazSlug: "koklear-implant", cihazAd: "Koklear İmplant MAP & NRT Telemetri", kulak: secKulak, mod: secMod,
-        lcdAna: (document.getElementById("lcdDeger") || {}).textContent || "",
-        lcdDetay: (document.getElementById("lcdKanal") || {}).textContent || "",
-        ozet: (document.getElementById("sonucMetin") || {}).textContent || "",
-        degerler: { kulak: secKulak, strateji: secMod, darbeHiziPps: secMod === "FSP" ? 1800 : (secMod === "CIS" ? 1200 : 900), aktifKanal: k.ch, aktifT: k.t, aktifC: k.c, aktifNrt: k.nrt, aktifEmpedansKohm: k.imp, ortalamaDrCl: Math.round(topDr / 22), sorunluKanalSayisi: sorunlu, kanallar: JSON.parse(JSON.stringify(kanallar)) },
-        noktalar: []
-      };
-    };
-    window.NX_AI_KONTROL = {
-      komut: function (q) {
-        if (q.indexOf("grafik") !== -1) { guncelleHepsi(); switchPane("grafik"); return "Koklear MAP grafiği açıldı."; }
-        if (q.indexOf("ayar") !== -1) { switchPane("ayarlar"); return "Koklear implant ayarları açıldı."; }
-        return null;
-      }
-    };
-  </script>
   <script>
     (function () {
-      var isaretler = [];
-      function noktaSayaciCiz() {
-        var svg = document.getElementById("modulGrafik"); if (!svg) return;
-        var eski = svg.querySelectorAll(".nx-mark-overlay"); for (var i = 0; i < eski.length; i++) eski[i].remove();
-        if (!isaretler.length) return;
-        var g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "nx-mark-overlay");
-        isaretler.forEach(function (it, idx) {
-          var cx = 75 + (idx % 10) * 62, cy = 26 + Math.floor(idx / 10) * 20;
-          var c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-          c.setAttribute("cx", String(cx)); c.setAttribute("cy", String(cy)); c.setAttribute("r", "5"); c.setAttribute("fill", "var(--nx-ok)"); c.setAttribute("data-mark-idx", String(idx)); g.appendChild(c);
-          var t = document.createElementNS("http://www.w3.org/2000/svg", "text");
-          t.setAttribute("x", String(cx + 8)); t.setAttribute("y", String(cy + 4)); t.setAttribute("fill", "var(--nx-text)"); t.setAttribute("font-size", "10"); t.setAttribute("data-mark-idx", String(idx)); t.textContent = String(it.lcdAna || ("#" + (idx + 1))).slice(0, 14); g.appendChild(t);
-        });
-        svg.appendChild(g);
+      "use strict";
+
+      function buildRotaryDialSvg(svgId, rotGroupId) {
+        var svg = document.getElementById(svgId); if (!svg) return;
+        var ticks = [];
+        for (var i = 0; i < 36; i++) {
+          var a = (i * 10) * Math.PI / 180;
+          ticks.push('<line x1="' + (100 + Math.cos(a) * 84).toFixed(2) + '" y1="' + (100 + Math.sin(a) * 84).toFixed(2) + '" x2="' + (100 + Math.cos(a) * 95).toFixed(2) + '" y2="' + (100 + Math.sin(a) * 95).toFixed(2) + '" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round"/>');
+        }
+        var gid = svgId.replace("dialSvg", "grad");
+        svg.innerHTML = '<defs><radialGradient id="' + gid + 'Outer" cx="38%" cy="32%" r="70%"><stop offset="0%" stop-color="#525b68"/><stop offset="60%" stop-color="#343b45"/><stop offset="100%" stop-color="#1e232a"/></radialGradient><radialGradient id="' + gid + 'Cap" cx="36%" cy="30%" r="72%"><stop offset="0%" stop-color="#3a424e"/><stop offset="72%" stop-color="#252b34"/><stop offset="100%" stop-color="#181c22"/></radialGradient></defs><g id="' + rotGroupId + '" transform="rotate(0 100 100)"><circle cx="100" cy="100" r="97" fill="url(#' + gid + 'Outer)" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>' + ticks.join("") + '<circle cx="100" cy="100" r="76" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.4"/><circle cx="100" cy="40" r="10.5" fill="#64748b" stroke="rgba(15,23,42,0.7)" stroke-width="1.5"/></g><circle cx="100" cy="100" r="64" fill="url(#' + gid + 'Cap)" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>';
       }
-      document.addEventListener("DOMContentLoaded", function () {
-        var bI = document.getElementById("btnIsaretle"), bY = document.getElementById("btnIsaretYenile"), bGY = document.getElementById("btnGrafikYenile"), bGG = document.getElementById("btnGrafikGeriAl"), bGA = document.getElementById("btnGrafikAc");
-        function isaretleVeKaydet() {
-          var snap = window.NX_CIHAZ_SNAPSHOT();
-          isaretler.push({ sira: isaretler.length + 1, tarih: new Date().toISOString(), kulak: snap.kulak, mod: snap.mod, lcdAna: snap.lcdAna, degerler: snap.degerler });
-          snap.noktalar = isaretler.slice();
-          if (window.NexTROlcumKayit && window.NexTROlcumKayit.otomatikIsaretleKaydet) window.NexTROlcumKayit.otomatikIsaretleKaydet(snap);
-          var sm = document.getElementById("sonucMetin"); if (sm) sm.textContent = "✓ İşaretlendi ve Kaydedildi (#" + isaretler.length + " · " + snap.lcdAna + ")";
-          noktaSayaciCiz();
+      buildRotaryDialSvg("dialSvgLeft", "dialRotLeft");
+      buildRotaryDialSvg("dialSvgRight", "dialRotRight");
+
+      function hydrateVectorButtonLabels() {
+        var ns = "http://www.w3.org/2000/svg";
+        Array.prototype.forEach.call(document.querySelectorAll(".ac40-key"), function (btn) {
+          var lbl = btn.querySelector(".ac40-key-lbl"), sub = btn.querySelector(".ac40-key-sub");
+          if (!lbl) return;
+          var mainTxt = lbl.textContent.trim(), subTxt = sub ? sub.textContent.trim() : "", subId = sub ? sub.id : "";
+          var isWide = btn.classList.contains("ac40-key-wide"), vbW = isWide ? 240 : 120, vbH = 66;
+          var svg = document.createElementNS(ns, "svg");
+          svg.setAttribute("class", "ac40-key-svg"); svg.setAttribute("viewBox", "0 0 " + vbW + " " + vbH); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("text-rendering", "geometricPrecision");
+          var tMain = document.createElementNS(ns, "text");
+          tMain.setAttribute("x", String(vbW / 2)); tMain.setAttribute("y", subTxt ? "31" : "41"); tMain.setAttribute("text-anchor", "middle"); tMain.setAttribute("font-weight", "800");
+          tMain.setAttribute("font-size", mainTxt.length > 9 ? "19" : (mainTxt.length > 6 ? "21" : "24")); tMain.textContent = mainTxt; svg.appendChild(tMain);
+          if (subTxt) {
+            var tSub = document.createElementNS(ns, "text"); if (subId) tSub.setAttribute("id", subId);
+            tSub.setAttribute("x", String(vbW / 2)); tSub.setAttribute("y", "55"); tSub.setAttribute("text-anchor", "middle"); tSub.setAttribute("font-weight", "700"); tSub.setAttribute("font-size", "16"); tSub.setAttribute("opacity", "0.78"); tSub.textContent = subTxt; svg.appendChild(tSub);
+          }
+          lbl.remove(); if (sub) sub.remove(); btn.appendChild(svg);
+        });
+        Array.prototype.forEach.call(document.querySelectorAll(".ac40-chip-btn"), function (btn) {
+          var led = btn.querySelector(".ac40-key-led"), txt = btn.textContent.trim(); if (!txt) return;
+          var svg = document.createElementNS(ns, "svg");
+          svg.setAttribute("class", "ac40-chip-svg"); svg.setAttribute("viewBox", "0 0 110 40"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("text-rendering", "geometricPrecision");
+          var t = document.createElementNS(ns, "text");
+          t.setAttribute("x", "55"); t.setAttribute("y", "27"); t.setAttribute("text-anchor", "middle"); t.setAttribute("font-weight", "800");
+          t.setAttribute("font-size", txt.length > 6 ? "16" : "19"); t.textContent = txt; svg.appendChild(t);
+          btn.textContent = ""; if (led) btn.appendChild(led); btn.appendChild(svg);
+        });
+      }
+      hydrateVectorButtonLabels();
+
+      /* =====================================================================
+         2. REM FİZİK SABİTLERİ & 4 SANAL HASTA VAKASI (Sıfır Rastgelelik)
+         ===================================================================== */
+      var REM_FREQS = [250, 500, 750, 1000, 1500, 2000, 3000, 4000, 6000, 8000];
+      var ISTS_LTASS_65 = { 250: 56, 500: 61, 750: 62, 1000: 60, 1500: 57, 2000: 55, 3000: 53, 4000: 51, 6000: 47, 8000: 44 };
+      var NORMAL_REUG = { 250: 1.5, 500: 2.5, 750: 3.5, 1000: 4.5, 1500: 7.5, 2000: 12.0, 3000: 16.5, 4000: 14.0, 6000: 7.0, 8000: 3.0 };
+      var DEFAULT_MODE = (document.body.getAttribute("data-default-model") || "rem").toLowerCase() === "hit" ? "hit" : "spl";
+      var LS_CASES = "sudeloji_rem_cases_v1", LS_RECORDS = "sudeloji_rem_records_v1";
+
+      var VIRTUAL_CASES = [
+        {
+          id: "free", title: "Serbest Klinik Mod",
+          desc: "Temiz 0 ölçüm başlangıcı — serbest NAL-NL2 / DSL v5 REM ve HIT 2cc doğrulaması.",
+          caseCode: "GENEL", formula: "NAL-NL2", recdOffset: 0, uclSpl: 105, feedbackLimitHigh: 12,
+          hl: { 250: 25, 500: 30, 750: 35, 1000: 40, 1500: 45, 2000: 50, 3000: 55, 4000: 60, 6000: 65, 8000: 65 },
+          condGap: 0, initTrimmers: { low: 0, mid: 0, high: 0, mpo: 104 }
+        },
+        {
+          id: "case_adult_snhl", title: "Vaka 1: Standart Yetişkin SNİK",
+          desc: "Normal RECD (+0 dB), NAL-NL2 reçetesi; başlangıçta MID/HIGH kazancı hedefin altında (-5/-6 dB).",
+          caseCode: "SIM-REM-YETISKIN", formula: "NAL-NL2", recdOffset: 0, uclSpl: 105, feedbackLimitHigh: 14,
+          hl: { 250: 25, 500: 30, 750: 35, 1000: 45, 1500: 50, 2000: 55, 3000: 60, 4000: 65, 6000: 65, 8000: 70 },
+          condGap: 0, initTrimmers: { low: 0, mid: -5, high: -6, mpo: 108 }
+        },
+        {
+          id: "case_pediatric_recd", title: "Vaka 2: Küçük Kulak Kanalı (Yüksek RECD)",
+          desc: "Pediatrik DSL v5; yüksek RECD (+7 dB) nedeniyle aşırı kazanç ve MPO (>98 dB UCL) aşımı riski!",
+          caseCode: "SIM-REM-RECD", formula: "DSL-v5", recdOffset: 7, uclSpl: 98, feedbackLimitHigh: 12,
+          hl: { 250: 30, 500: 35, 750: 40, 1000: 45, 1500: 45, 2000: 50, 3000: 50, 4000: 55, 6000: 55, 8000: 55 },
+          condGap: 0, initTrimmers: { low: 2, mid: 2, high: 2, mpo: 106 }
+        },
+        {
+          id: "case_ski_slope", title: "Vaka 3: Yüksek Frekans Kayak Pist Kayıp",
+          desc: "Baslar normal/hafif, 2–6 kHz dik düşüş; yüksek frekansta Feedback ve MPO aşım riski.",
+          caseCode: "SIM-REM-SKISLOPE", formula: "NAL-NL2", recdOffset: 1, uclSpl: 104, feedbackLimitHigh: 6,
+          hl: { 250: 15, 500: 15, 750: 20, 1000: 25, 1500: 45, 2000: 60, 3000: 75, 4000: 80, 6000: 85, 8000: 85 },
+          condGap: 0, initTrimmers: { low: 6, mid: -2, high: -8, mpo: 108 }
+        },
+        {
+          id: "case_mixed_cond", title: "Vaka 4: İletim Bileşenli Mikst Kayıp",
+          desc: "Hava-kemik aralığı (ABG 25 dB) nedeniyle NAL-NL2 ekstra kazanç ihtiyacı (+8 dB gereken).",
+          caseCode: "SIM-REM-MIKST", formula: "NAL-NL2", recdOffset: -1, uclSpl: 115, feedbackLimitHigh: 16,
+          hl: { 250: 50, 500: 55, 750: 55, 1000: 60, 1500: 60, 2000: 65, 3000: 65, 4000: 70, 6000: 70, 8000: 70 },
+          condGap: 25, initTrimmers: { low: -7, mid: -8, high: -7, mpo: 112 }
         }
-        function isaretGeriAl() {
-          if (!isaretler.length) return;
-          isaretler.pop();
-          if (isaretler.length > 0 && window.NexTROlcumKayit) { var snap = window.NX_CIHAZ_SNAPSHOT(); snap.noktalar = isaretler.slice(); window.NexTROlcumKayit.otomatikIsaretleKaydet(snap); }
-          else if (window.NexTROlcumKayit) window.NexTROlcumKayit.otomatikIsaretSil("koklear-implant");
-          noktaSayaciCiz();
+      ];
+
+      var state = {
+        oledView: DEFAULT_MODE,
+        ear: "R",
+        formula: "NAL-NL2",
+        stimDb: 65,
+        sigType: "ists",
+        activeBand: "mid",
+        trimmers: { low: 0, mid: 0, high: 0, mpo: 104 },
+        trimStep: 1,
+        fbGuard: false,
+        probCalDone: false,
+        reugMeasured: false,
+        reocMeasured: false,
+        rearMeasured: { 50: false, 65: false, 80: false, 90: false },
+        hitMeasured: false,
+        sweepRunning: false,
+        sweepProg: 1,
+        showGhostTarget: false,
+        virtualCaseId: "free",
+        maestroMode: "guide",
+        maestroVoice: true,
+        maestroHighlightSel: "",
+        activeChannel: "left",
+        expandedId: null,
+        dialAngleLeft: 0,
+        dialAngleRight: 0,
+        zoom: 1, tx: 0, ty: 0, gyroBeta: 0, gyroGamma: 0,
+        audioEnabled: true, audioUnlocked: false,
+        ambientDba: null, ambientStatus: "off", ambientOffsetDb: 0,
+        activeCaseCode: "GENEL", reportNotes: ""
+      };
+
+      function getVirtualCase(id) { var w = id || state.virtualCaseId; for (var i = 0; i < VIRTUAL_CASES.length; i++) if (VIRTUAL_CASES[i].id === w) return VIRTUAL_CASES[i]; return VIRTUAL_CASES[0]; }
+      function safeReadJson(k, fb) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (_) { return fb; } }
+      function safeWriteJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+      function getSiteLang() { try { return (localStorage.getItem("sudeloji_lang") || "tr").toLowerCase().indexOf("en") === 0 ? "en" : "tr"; } catch (_) { return "tr"; } }
+      function L(tr, en) { return getSiteLang() === "en" ? en : tr; }
+
+      /* =====================================================================
+         3. REM REÇETE (NAL-NL2 / DSL v5), SPL-O-GRAM, MPO & FEEDBACK MOTORU
+         ===================================================================== */
+      function computeTargetGainAtFreq(vc, fHz, stimDb, formula) {
+        var hl = vc.hl[fHz] || 40;
+        var ratio = formula === "DSL-v5" ? 0.50 : 0.44;
+        var levelSlope = stimDb === 50 ? 5.0 : (stimDb === 80 ? -6.0 : (stimDb === 90 ? -9.5 : 0));
+        var dslExtra = formula === "DSL-v5" ? 3.5 : 0;
+        var condBoost = (vc.condGap || 0) * 0.25;
+        var freqShape = fHz < 500 ? -4.5 : (fHz <= 1500 ? 0 : (fHz <= 4000 ? 3.5 : 1.0));
+        var g = Math.max(0, hl * ratio + levelSlope + dslExtra + condBoost + freqShape);
+        return Math.round(g * 10) / 10;
+      }
+
+      function computeTargetRearSpl(vc, fHz, stimDb, formula) {
+        if (stimDb === 90) return Math.min(vc.uclSpl - 2, 92 + (vc.hl[fHz] || 40) * 0.24);
+        var ltass = (ISTS_LTASS_65[fHz] || 55) + (stimDb - 65);
+        return Math.round((ltass + computeTargetGainAtFreq(vc, fHz, stimDb, formula)) * 10) / 10;
+      }
+
+      function bandAdjustmentForFreq(fHz) {
+        if (fHz <= 500) return state.trimmers.low;
+        if (fHz <= 1500) return state.trimmers.mid;
+        return state.trimmers.high;
+      }
+
+      function computeMeasuredRearSpl(vc, fHz, stimDb, formula) {
+        // Küçük kulak kanalı (RECD) gerçek kazancı artırır -> kullanıcının trimmerı dengelemesi gerekir
+        var ideal = computeTargetRearSpl(vc, fHz, stimDb, formula);
+        var recdCoupling = vc.recdOffset || 0;
+        var adj = bandAdjustmentForFreq(fHz);
+        var raw = ideal + recdCoupling + adj;
+        var capped = Math.min(state.trimmers.mpo, raw);
+        return Math.round(capped * 10) / 10;
+      }
+
+      function computeRmsError(stimDb) {
+        var vc = getVirtualCase(state.virtualCaseId);
+        var sq = 0;
+        REM_FREQS.forEach(function (f) {
+          var t = computeTargetRearSpl(vc, f, stimDb, state.formula);
+          var m = computeMeasuredRearSpl(vc, f, stimDb, state.formula);
+          sq += Math.pow(m - t, 2);
+        });
+        return Math.round(Math.sqrt(sq / REM_FREQS.length) * 10) / 10;
+      }
+
+      function computeSafetyFlags() {
+        var vc = getVirtualCase(state.virtualCaseId);
+        var mpoVals = REM_FREQS.map(function (f) { return computeMeasuredRearSpl(vc, f, 90, state.formula); });
+        var maxMpoOut = Math.max.apply(null, mpoVals);
+        var mpoExceed = maxMpoOut > vc.uclSpl || state.trimmers.mpo > vc.uclSpl;
+        var fbRisk = !state.fbGuard && (state.trimmers.high > (vc.feedbackLimitHigh || 12));
+        return { mpoExceed: mpoExceed, fbRisk: fbRisk, maxMpoOut: Math.round(maxMpoOut * 10) / 10 };
+      }
+
+      function countMeasuredCurves() {
+        return (state.reugMeasured ? 1 : 0) + (state.reocMeasured ? 1 : 0) +
+          Object.keys(state.rearMeasured).filter(function (k) { return state.rearMeasured[k]; }).length;
+      }
+
+      var sweepRaf = 0;
+      function runLiveRemSweep(targetStim) {
+        if (sweepRaf) { cancelAnimationFrame(sweepRaf); sweepRaf = 0; }
+        if (typeof targetStim === "number") state.stimDb = targetStim;
+        var st = state.stimDb;
+        state.sweepRunning = true;
+        state.sweepProg = 0;
+        var t0 = performance.now();
+        playShortSweepAudio(st);
+
+        function tick(now) {
+          var frac = Math.min(1, (now - t0) / 850);
+          state.sweepProg = frac;
+          if (frac >= 1) {
+            sweepRaf = 0;
+            state.sweepRunning = false;
+            state.rearMeasured[st] = true;
+            renderUI();
+            return;
+          }
+          renderUI();
+          sweepRaf = requestAnimationFrame(tick);
         }
-        function isaretYenile() {
-          isaretler = [];
-          if (window.NexTROlcumKayit) window.NexTROlcumKayit.otomatikIsaretYenile("koklear-implant");
-          guncelleHepsi(); noktaSayaciCiz();
+        renderUI();
+        sweepRaf = requestAnimationFrame(tick);
+      }
+
+      var SudelojiREMSim = {
+        getCases: function () { return VIRTUAL_CASES; },
+        getState: function () {
+          return Object.assign({}, state, {
+            curveCount: countMeasuredCurves(),
+            rms65: computeRmsError(65),
+            safety: computeSafetyFlags()
+          });
+        },
+        selectCase: function (id, mode) { selectVirtualCase(id, mode); },
+        calibrateProbe: function () { state.probCalDone = true; renderUI(); },
+        measureReug: function () { state.reugMeasured = true; renderUI(); },
+        measureStimNow: function (db) { if (typeof db === "number") state.stimDb = db; state.rearMeasured[state.stimDb] = true; state.sweepRunning = false; state.sweepProg = 1; renderUI(); },
+        evaluateAttempt: function () {
+          var vc = getVirtualCase(state.virtualCaseId);
+          if (!vc || vc.id === "free") return null;
+          var rms65 = computeRmsError(65);
+          var safety = computeSafetyFlags();
+
+          // 1. Hedef Uyum RMS (65 dB ISTS, <= 3.0 dB tam 50p)
+          var fitScore = rms65 <= 3.0 ? 50 : (rms65 <= 5.0 ? 35 : (rms65 <= 7.5 ? 20 : 8));
+          // 2. MPO <= UCL & Feedback Güvenliği (25p)
+          var secScore = (!safety.mpoExceed ? 15 : 0) + (!safety.fbRisk ? 10 : 0);
+          // 3. Prosedür (PROB CAL + REUG + 65 dB + MPO + Reçete, 25p)
+          var procScore = (state.probCalDone ? 5 : 0) + (state.reugMeasured ? 5 : 0) + (state.rearMeasured[65] ? 5 : 0) + (state.rearMeasured[90] ? 5 : 0) + (state.formula === vc.formula ? 5 : 0);
+          var totalScore = Math.max(0, Math.min(100, fitScore + secScore + procScore));
+
+          var summaryText = "Toplam puanınız " + totalScore + " üzerinden 100. " +
+            "65 dB ISTS hedef sapması RMS ±" + rms65.toFixed(1) + " dB. " +
+            (safety.mpoExceed ? ("MPO (" + state.trimmers.mpo + " dB SPL) hasta UCL sınırını (" + vc.uclSpl + " dB) aşıyor! ") : "MPO güvenlik sınırı içinde. ") +
+            (safety.fbRisk ? "Yüksek frekansta feedback riski mevcut." : "Feedback kontrolü güvenli.");
+
+          return {
+            caseTitle: vc.title, totalScore: totalScore, fitScore: fitScore, secScore: secScore, procScore: procScore,
+            rms65: rms65, uclSpl: vc.uclSpl, mpoSet: state.trimmers.mpo, safety: safety, summaryText: summaryText
+          };
         }
-        if (bI) bI.addEventListener("click", isaretleVeKaydet);
-        if (bY) bY.addEventListener("click", isaretYenile);
-        if (bGY) bGY.addEventListener("click", isaretYenile);
-        if (bGG) bGG.addEventListener("click", isaretGeriAl);
-        if (bGA) bGA.addEventListener("click", function () { setTimeout(noktaSayaciCiz, 20); });
+      };
+
+      var lastMaestroSpoken = "";
+      var SudelojiMaestroAI = {
+        speak: function (text, force) {
+          if (!state.audioEnabled || !state.maestroVoice || !text) return;
+          if (!force && text === lastMaestroSpoken) return;
+          lastMaestroSpoken = text;
+          try {
+            if (window.speechSynthesis && typeof SpeechSynthesisUtterance !== "undefined") {
+              window.speechSynthesis.cancel();
+              var u = new SpeechSynthesisUtterance(text);
+              u.lang = getSiteLang() === "en" ? "en-US" : "tr-TR"; u.rate = 1.02; window.speechSynthesis.speak(u);
+            }
+          } catch (_) {}
+        },
+        computeStep: function (st) {
+          if (st.virtualCaseId === "free") return { sel: "", msg: L("Serbest klinik mod aktif. PROB CAL ile tüp kalibrasyonu yapabilirsiniz.", "Free mode active.") };
+          if (st.maestroMode === "exam") return { sel: "", msg: L("Klinik Sınav Modu — reçete hedeflerini rehbersiz doğrulayın.", "Exam mode.") };
+          var vc = getVirtualCase(st.virtualCaseId);
+          if (!st.probCalDone) return { sel: "#btnProbCal", msg: L("Önce PROB CAL tuşuna basarak prob tüpü referans kalibrasyonunu yapın.", "Press PROB CAL first.") };
+          if (!st.reugMeasured) return { sel: "#btnMeasReug", msg: L("Şimdi REUG ile kulak kanalı doğal rezonansını ölçün.", "Measure REUG natural ear resonance.") };
+          if (st.formula !== vc.formula) return { sel: '[data-rem-formula="' + vc.formula + '"]', msg: L("Bu vaka için reçete hedefini " + vc.formula + " olarak seçin.", "Select " + vc.formula + " prescription.") };
+          if (!st.rearMeasured[65]) return { sel: "#btnMeas65", msg: L("65 dB ISTS normal konuşma tepkisini görmek için MEAS 65 basın.", "Press MEAS 65 for 65 dB ISTS.") };
+          var rms = computeRmsError(65), sf = computeSafetyFlags();
+          if (sf.mpoExceed) return { sel: "#dialWheelRight", msg: L("MPO (" + st.trimmers.mpo + " dB) UCL sınırını (" + vc.uclSpl + " dB) aşıyor! Sağ enkoderle MPO limitini düşürün.", "Lower MPO limiter below UCL.") };
+          if (sf.fbRisk) return { sel: "#btnFbGuard", msg: L("Yüksek frekanslarda feedback riski! FB GUARD açın veya HIGH kazancını kısın.", "Enable FB GUARD or trim HIGH gain.") };
+          if (rms > 3.0) return { sel: "#dialWheelLeft", msg: L("RMS sapma ±" + rms.toFixed(1) + " dB (> 3.0 dB). LOW/MID/HIGH trimmerlarla yeşil hedef koridoruna yaklaşın.", "Adjust trimmers into ±3 dB target.") };
+          if (!st.rearMeasured[90]) return { sel: "#btnMeasMpo", msg: L("MPO 90 dB SPL güvenlik ölçümünü doğrulamak için MEAS MPO basın.", "Verify MPO 90 dB SPL.") };
+          return { sel: "#btnFinishEval", msg: L("Hedef ±3 dB içinde ve MPO güvenli! Testi Bitir ve Değerlendir'e basın.", "Fitting verified! Finish evaluation.") };
+        }
+      };
+
+      window.SudelojiREMSim = SudelojiREMSim;
+      window.SudelojiMaestroAI = SudelojiMaestroAI;
+
+      /* =====================================================================
+         4. WEB AUDIO & HAPTİK MOTORU
+         ===================================================================== */
+      var audioCtx = null, masterComp = null;
+      function ensureAudioCtx() {
+        if (!state.audioEnabled) return null;
+        var Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return null;
+        if (!audioCtx) { audioCtx = new Ctx(); masterComp = audioCtx.createDynamicsCompressor(); masterComp.threshold.value = -12; masterComp.ratio.value = 6; masterComp.connect(audioCtx.destination); }
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(function () {});
+        return audioCtx;
+      }
+      function vibrate(ms) { try { if (navigator && typeof navigator.vibrate === "function") navigator.vibrate(ms); } catch (_) {} }
+      function playEncoderTick(dir) {
+        var ctx = ensureAudioCtx(); if (!ctx || !masterComp) return;
+        try {
+          var now = ctx.currentTime, len = Math.max(64, Math.floor(ctx.sampleRate * 0.014)), buf = ctx.createBuffer(1, len, ctx.sampleRate), ch = buf.getChannelData(0);
+          for (var i = 0; i < len; i++) ch[i] = Math.sin((i / ctx.sampleRate) * Math.PI * 2 * (dir > 0 ? 1500 : 1280)) * Math.exp(-i / (len * 0.25));
+          var src = ctx.createBufferSource(); src.buffer = buf; var g = ctx.createGain(); g.gain.setValueAtTime(0.22, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.014);
+          src.connect(g); g.connect(masterComp); src.start(now); src.stop(now + 0.015);
+        } catch (_) {}
+      }
+      function playMembraneClick() {
+        var ctx = ensureAudioCtx(); if (!ctx || !masterComp) return;
+        try {
+          var now = ctx.currentTime, osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "triangle"; osc.frequency.setValueAtTime(620, now); osc.frequency.exponentialRampToValueAtTime(190, now + 0.015);
+          g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.016);
+          osc.connect(g); g.connect(masterComp); osc.start(now); osc.stop(now + 0.017);
+        } catch (_) {}
+      }
+      function playShortSweepAudio(stimDb) {
+        if (!state.audioEnabled) return;
+        var ctx = ensureAudioCtx(); if (!ctx || !masterComp) return;
+        try {
+          var now = ctx.currentTime, osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "sawtooth"; osc.frequency.setValueAtTime(250, now); osc.frequency.exponentialRampToValueAtTime(4000, now + 0.55);
+          var flt = ctx.createBiquadFilter(); flt.type = "lowpass"; flt.frequency.value = 1800;
+          var amp = Math.min(0.14, 0.02 + Math.max(0, stimDb - 40) / 500);
+          g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(amp, now + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+          osc.connect(flt); flt.connect(g); g.connect(masterComp); osc.start(now); osc.stop(now + 0.62);
+        } catch (_) {}
+      }
+
+      /* =====================================================================
+         5. DİNAMİK 1:1 SVG SPL-O-GRAM / REIG / HIT 2cc ÇİZİMİ
+         ===================================================================== */
+      var REM_GEOM = { W: 520, H: 214, padL: 42, padR: 16, padT: 14, padB: 24 };
+      function fToX(fHz, geom) {
+        var plotW = geom.W - geom.padL - geom.padR;
+        return geom.padL + (Math.log(Math.max(200, Math.min(8000, fHz)) / 200) / Math.log(8000 / 200)) * plotW;
+      }
+
+      function renderRemChartToSvg(svg, forceStaticGeom) {
+        if (!svg) return;
+        var geom;
+        if (forceStaticGeom) { geom = { W: 460, H: 215, padL: 42, padR: 14, padT: 14, padB: 24 }; }
+        else {
+          var rect = svg.getBoundingClientRect();
+          var cw = Math.max(240, Math.round(rect.width || 520)), ch = Math.max(120, Math.round(rect.height || 214));
+          var compact = cw < 320 || ch < 140;
+          geom = { W: cw, H: ch, padL: compact ? 34 : 42, padR: compact ? 10 : 16, padT: compact ? 10 : 14, padB: compact ? 18 : 23 };
+          REM_GEOM = geom; svg.setAttribute("viewBox", "0 0 " + cw + " " + ch);
+        }
+        var isLight = !!forceStaticGeom, gridCol = isLight ? "#cbd5e1" : "rgba(148,163,184,0.16)", txtCol = isLight ? "#475569" : "#94a3b8";
+        var plotW = geom.W - geom.padL - geom.padR, plotH = geom.H - geom.padT - geom.padB, out = [];
+        var vc = getVirtualCase(state.virtualCaseId);
+
+        if (state.oledView === "hit" && !forceStaticGeom) {
+          var safety = computeSafetyFlags();
+          var hMetrics = [
+            { lbl: "OSPL90 (Max Çıkış)", val: Math.min(132, state.trimmers.mpo + 4) + " dB SPL", bar: (state.trimmers.mpo / 135) },
+            { lbl: "FOG50 (Full-On Gain)", val: (38 + state.trimmers.mid).toFixed(1) + " dB", bar: ((38 + state.trimmers.mid) / 70) },
+            { lbl: "HFA Kazanım (1/1.6/2.5k)", val: (28 + state.trimmers.mid * 0.8 + state.trimmers.high * 0.2).toFixed(1) + " dB", bar: 0.62 },
+            { lbl: "THD (% Bozulma @ 800Hz)", val: safety.mpoExceed ? "%3.8 (Yüksek)" : "%0.9 (IEC OK)", bar: safety.mpoExceed ? 0.75 : 0.18 },
+            { lbl: "EIN (Eşdeğer Giriş Gürültü)", val: "19.2 dB SPL", bar: 0.34 }
+          ];
+          var rowH = plotH / hMetrics.length;
+          hMetrics.forEach(function (hm, idx) {
+            var y = geom.padT + idx * rowH + rowH * 0.5;
+            out.push('<text x="' + geom.padL + '" y="' + (y - 3).toFixed(1) + '" fill="#cbd5e1" font-size="9" font-weight="700">' + hm.lbl + '</text>');
+            out.push('<text x="' + (geom.W - geom.padR) + '" y="' + (y - 3).toFixed(1) + '" text-anchor="end" fill="#5eead4" font-size="9" font-weight="800">' + hm.val + '</text>');
+            out.push('<rect x="' + geom.padL + '" y="' + (y + 2).toFixed(1) + '" width="' + plotW + '" height="5" rx="2.5" fill="rgba(148,163,184,0.16)"/>');
+            out.push('<rect x="' + geom.padL + '" y="' + (y + 2).toFixed(1) + '" width="' + (Math.max(0.05, Math.min(1, hm.bar)) * plotW).toFixed(1) + '" height="5" rx="2.5" fill="#14b8a6"/>');
+          });
+          svg.innerHTML = out.join("");
+          return;
+        }
+
+        [250, 500, 1000, 2000, 4000, 8000].forEach(function (f) {
+          var x = fToX(f, geom);
+          out.push('<line x1="' + x.toFixed(1) + '" y1="' + geom.padT + '" x2="' + x.toFixed(1) + '" y2="' + (geom.H - geom.padB) + '" stroke="' + gridCol + '" stroke-width="1"/>');
+          out.push('<text x="' + x.toFixed(1) + '" y="' + (geom.H - 6) + '" text-anchor="middle" fill="' + txtCol + '" font-size="8.5">' + (f >= 1000 ? (f / 1000 + "k") : f) + '</text>');
+        });
+
+        if (state.oledView === "reig" && !forceStaticGeom) {
+          [-10, 0, 10, 20, 30, 40, 50].forEach(function (g) {
+            var y = geom.padT + (1 - (g + 10) / 65) * plotH;
+            out.push('<line x1="' + geom.padL + '" y1="' + y.toFixed(1) + '" x2="' + (geom.W - geom.padR) + '" y2="' + y.toFixed(1) + '" stroke="' + gridCol + '" stroke-width="1"/>');
+            out.push('<text x="' + (geom.padL - 4) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" fill="' + txtCol + '" font-size="8.5">' + g + '</text>');
+          });
+          var tPts = REM_FREQS.map(function (f) {
+            var tg = computeTargetGainAtFreq(vc, f, state.stimDb, state.formula);
+            return { x: fToX(f, geom), yHi: geom.padT + (1 - (tg + 3 + 10) / 65) * plotH, yLo: geom.padT + (1 - (tg - 3 + 10) / 65) * plotH, y: geom.padT + (1 - (tg + 10) / 65) * plotH };
+          });
+          var poly = tPts.map(function (p) { return p.x.toFixed(1) + "," + p.yHi.toFixed(1); }).concat(tPts.slice().reverse().map(function (p) { return p.x.toFixed(1) + "," + p.yLo.toFixed(1); })).join(" ");
+          out.push('<polygon points="' + poly + '" fill="rgba(16,185,129,0.16)"/>');
+          var dTgt = tPts.map(function (p, i) { return (i === 0 ? "M" : "L") + p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ");
+          out.push('<path d="' + dTgt + '" fill="none" stroke="#10b981" stroke-dasharray="4 3" stroke-width="1.6"/>');
+          if (state.rearMeasured[state.stimDb]) {
+            var dMeas = REM_FREQS.map(function (f, i) {
+              var gVal = computeTargetGainAtFreq(vc, f, state.stimDb, state.formula) + (vc.recdOffset || 0) + bandAdjustmentForFreq(f);
+              var y = geom.padT + (1 - (gVal + 10) / 65) * plotH;
+              return (i === 0 ? "M" : "L") + fToX(f, geom).toFixed(1) + "," + y.toFixed(1);
+            }).join(" ");
+            out.push('<path d="' + dMeas + '" fill="none" stroke="#38bdf8" stroke-width="2.4"/>');
+          }
+          svg.innerHTML = out.join("");
+          return;
+        }
+
+        // SPL-O-GRAM (20 - 125 dB SPL)
+        function splToY(spl) { return geom.padT + (1 - (Math.max(20, Math.min(125, spl)) - 20) / 105) * plotH; }
+        [20, 40, 60, 80, 100, 120].forEach(function (s) {
+          var y = splToY(s);
+          out.push('<line x1="' + geom.padL + '" y1="' + y.toFixed(1) + '" x2="' + (geom.W - geom.padR) + '" y2="' + y.toFixed(1) + '" stroke="' + gridCol + '" stroke-width="1"/>');
+          out.push('<text x="' + (geom.padL - 4) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" fill="' + txtCol + '" font-size="8.5">' + s + '</text>');
+        });
+
+        // Hasta Eşik Eğrisi (dB SPL) & UCL tavanı
+        var dThr = REM_FREQS.map(function (f, i) { return (i === 0 ? "M" : "L") + fToX(f, geom).toFixed(1) + "," + splToY((vc.hl[f] || 40) + 12).toFixed(1); }).join(" ");
+        out.push('<path d="' + dThr + '" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3 2"/>');
+        var uclY = splToY(vc.uclSpl);
+        out.push('<line x1="' + geom.padL + '" y1="' + uclY.toFixed(1) + '" x2="' + (geom.W - geom.padR) + '" y2="' + uclY.toFixed(1) + '" stroke="#ef4444" stroke-dasharray="5 3" stroke-width="1.4"/>');
+        out.push('<text x="' + (geom.W - geom.padR - 3) + '" y="' + (uclY - 3).toFixed(1) + '" text-anchor="end" fill="#fca5a5" font-size="8" font-weight="800">UCL ' + vc.uclSpl + ' dB</text>');
+
+        // ±3 dB Hedef Koridoru (Seçili uyaran)
+        var sPts = REM_FREQS.map(function (f) {
+          var ts = computeTargetRearSpl(vc, f, state.stimDb, state.formula);
+          return { x: fToX(f, geom), yHi: splToY(ts + 3), yLo: splToY(ts - 3), y: splToY(ts) };
+        });
+        var sPoly = sPts.map(function (p) { return p.x.toFixed(1) + "," + p.yHi.toFixed(1); }).concat(sPts.slice().reverse().map(function (p) { return p.x.toFixed(1) + "," + p.yLo.toFixed(1); })).join(" ");
+        out.push('<polygon points="' + sPoly + '" fill="rgba(16,185,129,0.16)"/>');
+        out.push('<path d="' + sPts.map(function (p, i) { return (i === 0 ? "M" : "L") + p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ") + '" fill="none" stroke="#10b981" stroke-dasharray="4 3" stroke-width="1.5"/>');
+
+        if (state.reugMeasured) {
+          var dReug = REM_FREQS.map(function (f, i) { return (i === 0 ? "M" : "L") + fToX(f, geom).toFixed(1) + "," + splToY(65 + (NORMAL_REUG[f] || 4)).toFixed(1); }).join(" ");
+          out.push('<path d="' + dReug + '" fill="none" stroke="#a78bfa" stroke-width="1.5"/>');
+        }
+        if (state.reocMeasured) {
+          var dReoc = REM_FREQS.map(function (f, i) { return (i === 0 ? "M" : "L") + fToX(f, geom).toFixed(1) + "," + splToY(65 - 6).toFixed(1); }).join(" ");
+          out.push('<path d="' + dReoc + '" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="2 2"/>');
+        }
+
+        var colors = { 50: "#38bdf8", 65: "#f59e0b", 80: "#fb7185", 90: "#ef4444" };
+        [50, 65, 80, 90].forEach(function (stDb) {
+          if (!state.rearMeasured[stDb] && !(state.sweepRunning && state.stimDb === stDb)) return;
+          var count = state.sweepRunning && state.stimDb === stDb ? Math.max(2, Math.round(state.sweepProg * REM_FREQS.length)) : REM_FREQS.length;
+          var dRear = REM_FREQS.slice(0, count).map(function (f, i) {
+            return (i === 0 ? "M" : "L") + fToX(f, geom).toFixed(1) + "," + splToY(computeMeasuredRearSpl(vc, f, stDb, state.formula)).toFixed(1);
+          }).join(" ");
+          out.push('<path d="' + dRear + '" fill="none" stroke="' + colors[stDb] + '" stroke-width="' + (stDb === state.stimDb ? "2.5" : "1.6") + '"/>');
+        });
+
+        svg.innerHTML = out.join("");
+      }
+
+      /* =====================================================================
+         6. ANA ARAYÜZ GÜNCELLEME (renderUI)
+         ===================================================================== */
+      function renderUI() {
+        var ac = getActiveCaseObj(), vc = getVirtualCase(state.virtualCaseId), safety = computeSafetyFlags();
+        var rmsCur = computeRmsError(state.stimDb), rms65 = computeRmsError(65);
+        if (document.body.getAttribute("data-custom-brand") !== "1") {
+          document.getElementById("chassisBrandFull").textContent = state.oledView === "hit" ? "HIT 2cc COUPLER · IEC 60118 OLED ANALYZER" : "CALLISTO / VERIFIT2 · REAL-EAR & HIT OLED";
+        }
+        document.getElementById("casePillTxt").textContent = "Vaka: " + ac.case_code;
+        renderAmbientBadge();
+
+        document.getElementById("miniRemFormula").textContent = state.formula + " · " + state.stimDb + " dB " + state.sigType.toUpperCase();
+        var eb = document.getElementById("miniEarBadge");
+        eb.textContent = state.ear === "R" ? "SAĞ (R)" : "SOL (L)";
+        eb.className = "ac40-ear-pill " + (state.ear === "R" ? "is-r" : "is-l");
+
+        document.getElementById("miniRmsVal").innerHTML = (state.rearMeasured[state.stimDb] ? ("±" + rmsCur.toFixed(1)) : "—") + '<small>dB RMS</small>';
+        document.getElementById("miniProbState").textContent = state.probCalDone ? "PROB: OK" : "PROB: BEKLİYOR";
+        document.getElementById("remDoneLbl").textContent = countMeasuredCurves() + " Eğri";
+        document.getElementById("valReug").textContent = state.reugMeasured ? "+16.5 dB" : "—";
+        document.getElementById("valRecd").textContent = (vc.recdOffset >= 0 ? "+" : "") + vc.recdOffset.toFixed(1) + " dB";
+        document.getElementById("valRms65").textContent = state.rearMeasured[65] ? ("±" + rms65.toFixed(1) + " dB") : "—";
+        document.getElementById("valMpoUcl").textContent = state.trimmers.mpo + " / " + vc.uclSpl + " dB";
+        document.getElementById("valMpoUcl").style.color = safety.mpoExceed ? "#fca5a5" : "#6ee7b7";
+
+        document.getElementById("lcdModeHead").textContent = state.sigType.toUpperCase() + " " + state.stimDb + " dB SPL · " + state.formula;
+        document.getElementById("lcdLiveReadout").textContent = "L:" + (state.trimmers.low >= 0 ? "+" : "") + state.trimmers.low + " | M:" + (state.trimmers.mid >= 0 ? "+" : "") + state.trimmers.mid + " | H:" + (state.trimmers.high >= 0 ? "+" : "") + state.trimmers.high + " dB";
+        document.getElementById("lcdStoreCount").textContent = "Eğri: " + countMeasuredCurves() + " | REUG: " + (state.reugMeasured ? "OK" : "—");
+
+        var pLamp = document.getElementById("lcdProbLamp"), pTxt = document.getElementById("lcdProbTxt");
+        pLamp.classList.toggle("is-resp", state.probCalDone); pLamp.classList.toggle("is-on", !state.probCalDone);
+        pTxt.textContent = state.probCalDone ? "PROB OK" : "CAL YOK";
+        var sLamp = document.getElementById("lcdSweepLamp"), sTxt = document.getElementById("lcdSweepTxt");
+        sLamp.classList.toggle("is-on", state.sweepRunning); sLamp.classList.toggle("is-resp", !state.sweepRunning && !!state.rearMeasured[state.stimDb]);
+        sTxt.textContent = state.sweepRunning ? "TARAMA" : (state.rearMeasured[state.stimDb] ? "TAMAM" : "HAZIR");
+
+        document.getElementById("tabSpl").classList.toggle("is-on", state.oledView === "spl");
+        document.getElementById("tabReig").classList.toggle("is-on", state.oledView === "reig");
+        document.getElementById("tabHit").classList.toggle("is-on", state.oledView === "hit");
+
+        var bandLbls = { low: "LOW (250-500 Hz)", mid: "MID (1-2 kHz)", high: "HIGH (4-6 kHz)", mpo: "MPO LIMITER" };
+        document.getElementById("miniTrimBandLbl").textContent = "BAND: " + (bandLbls[state.activeBand] || "MID");
+        var curTrimVal = state.activeBand === "mpo" ? state.trimmers.mpo : state.trimmers[state.activeBand];
+        document.getElementById("miniTrimVal").innerHTML = (state.activeBand === "mpo" ? curTrimVal : ((curTrimVal >= 0 ? "+" : "") + curTrimVal)) + "<small>" + (state.activeBand === "mpo" ? "dB SPL" : "dB") + "</small>";
+        document.getElementById("miniMpoHead").textContent = "MPO Limit: " + state.trimmers.mpo + " dB SPL";
+        document.getElementById("miniUclHead").textContent = "UCL: " + vc.uclSpl + " dB";
+
+        var fitPct = Math.max(8, Math.min(96, 100 - rms65 * 11));
+        document.getElementById("remFitNeedle").style.left = fitPct.toFixed(1) + "%";
+        document.getElementById("fitQualLbl").textContent = "±" + rms65.toFixed(1) + " dB";
+        var fLamp = document.getElementById("miniFitLamp"), fTxt = document.getElementById("miniFitTxt");
+        fLamp.classList.toggle("is-resp", rms65 <= 3.0 && !safety.mpoExceed);
+        fLamp.classList.toggle("is-bad", safety.mpoExceed || safety.fbRisk);
+        fTxt.textContent = safety.mpoExceed ? "UCL AŞIM" : (rms65 <= 3.0 ? "HEDEFTE" : "AYARLA");
+
+        var sb = document.getElementById("remSafetyStatus");
+        if (safety.mpoExceed) { sb.textContent = "! MPO UCL SINIRINI (" + vc.uclSpl + " dB) AŞIYOR"; sb.classList.add("is-warn"); }
+        else if (safety.fbRisk) { sb.textContent = "! YÜKSEK FREKANS FEEDBACK RİSKİ"; sb.classList.add("is-warn"); }
+        else { sb.textContent = "GÜVENLİ (MPO & Feedback OK)"; sb.classList.remove("is-warn"); }
+
+        Array.prototype.forEach.call(document.querySelectorAll("[data-trim-band]"), function (b) { b.classList.toggle("is-on", b.getAttribute("data-trim-band") === state.activeBand); });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-rem-stim]"), function (b) { b.classList.toggle("is-on", parseInt(b.getAttribute("data-rem-stim"), 10) === state.stimDb); });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-rem-formula]"), function (b) { b.classList.toggle("is-on", b.getAttribute("data-rem-formula") === state.formula); });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-rem-sig]"), function (b) { b.classList.toggle("is-on", b.getAttribute("data-rem-sig") === state.sigType); });
+        Array.prototype.forEach.call(document.querySelectorAll(".ac40-chip-btn[data-oled-tab]"), function (b) { b.classList.toggle("is-on", b.getAttribute("data-oled-tab") === state.oledView); });
+
+        var gainLeftVal = state.trimmers[state.activeBand === "mpo" ? "mid" : state.activeBand];
+        document.getElementById("dialReadoutLeft").textContent = (state.activeBand === "mpo" ? "MID" : state.activeBand.toUpperCase()) + " " + (gainLeftVal >= 0 ? "+" : "") + gainLeftVal;
+        document.getElementById("dialReadoutRight").textContent = state.trimmers.mpo + " SPL";
+        document.getElementById("dialRotLeft").setAttribute("transform", "rotate(" + state.dialAngleLeft + " 100 100)");
+        document.getElementById("dialRotRight").setAttribute("transform", "rotate(" + state.dialAngleRight + " 100 100)");
+
+        document.getElementById("btnProbCal").classList.toggle("is-on", state.probCalDone);
+        document.getElementById("btnMeasReug").classList.toggle("is-on", state.reugMeasured);
+        document.getElementById("btnMeasReoc").classList.toggle("is-on", state.reocMeasured);
+        document.getElementById("btnBandLow").classList.toggle("is-on", state.activeBand === "low");
+        document.getElementById("btnBandMid").classList.toggle("is-on", state.activeBand === "mid");
+        document.getElementById("btnBandHigh").classList.toggle("is-on", state.activeBand === "high");
+        document.getElementById("btnBandMpo").classList.toggle("is-on", state.activeBand === "mpo");
+        document.getElementById("btnMeas50").classList.toggle("is-on", !!state.rearMeasured[50]);
+        document.getElementById("btnMeas65").classList.toggle("is-on", !!state.rearMeasured[65]);
+        document.getElementById("btnMeas80").classList.toggle("is-on", !!state.rearMeasured[80]);
+        document.getElementById("btnMeasMpo").classList.toggle("is-on", !!state.rearMeasured[90]);
+        document.getElementById("btnFbGuard").classList.toggle("is-on", state.fbGuard);
+        document.getElementById("btnRemStep").classList.toggle("is-on", state.trimStep === 1);
+        document.getElementById("keyEarSub").textContent = state.ear === "R" ? "SAĞ" : "SOL";
+
+        var mb = document.getElementById("maestroBanner"), ms = document.getElementById("maestroSubtitle"), mt = document.getElementById("maestroModeTag"), mv = document.getElementById("btnMaestroVoice"), mmt = document.getElementById("btnMaestroModeToggle"), mfe = document.getElementById("btnFinishEval"), mpc = document.getElementById("btnMaestroPickCase");
+        var isSimOn = state.virtualCaseId !== "free";
+        mb.classList.toggle("is-sim-active", isSimOn); mmt.style.display = isSimOn ? "" : "none"; mfe.style.display = isSimOn ? "" : "none";
+        mpc.textContent = isSimOn ? "Vaka Değiştir" : "Vaka Seç"; mv.textContent = state.maestroVoice ? "Ses: Açık" : "Ses: Kapalı";
+        Array.prototype.forEach.call(document.querySelectorAll(".ac40-guide-pulse"), function (el) { el.classList.remove("ac40-guide-pulse"); });
+        if (isSimOn) {
+          var mStep = SudelojiMaestroAI.computeStep(state);
+          state.maestroHighlightSel = mStep.sel || ""; ms.textContent = mStep.msg;
+          mt.textContent = state.maestroMode === "guide" ? "MAESTRO REHBER" : "SINAV MODU";
+          mmt.textContent = state.maestroMode === "guide" ? "Mod: Rehber" : "Mod: Sınav";
+          if (state.maestroMode === "guide" && mStep.sel) { var tEl = document.querySelector(mStep.sel); if (tEl) tEl.classList.add("ac40-guide-pulse"); SudelojiMaestroAI.speak(mStep.msg, false); }
+        } else {
+          mt.textContent = "MAESTRO AI"; ms.textContent = L("Sanal hasta seçin veya PROB CAL ile başlayın.", "Select virtual case or run PROB CAL.");
+        }
+
+        renderRemChartToSvg(document.getElementById("remSvg"), false);
+      }
+
+      /* =====================================================================
+         7. ORTAK HUD, ZOOM, JİROSKOP, ENKODER, VAKA/RAPOR BAĞLANTILARI
+         ===================================================================== */
+      function stepEncoder(which, deltaSteps) {
+        if (!deltaSteps) return;
+        state.activeChannel = which; var dir = deltaSteps > 0 ? 1 : -1;
+        if (which === "left") {
+          var b = state.activeBand === "mpo" ? "mid" : state.activeBand;
+          var nextG = Math.max(-12, Math.min(18, state.trimmers[b] + deltaSteps * state.trimStep));
+          if (nextG !== state.trimmers[b]) { state.trimmers[b] = nextG; state.dialAngleLeft += deltaSteps * 18; playEncoderTick(dir); vibrate(10); }
+        } else {
+          var nextMpo = Math.max(85, Math.min(125, state.trimmers.mpo + deltaSteps * 2));
+          if (nextMpo !== state.trimmers.mpo) { state.trimmers.mpo = nextMpo; state.dialAngleRight += deltaSteps * 16; playEncoderTick(dir); vibrate(10); }
+        }
+        renderUI();
+      }
+
+      var activeDialDrag = false, capPointers = {}, captureCount = 0, pinchStart = null;
+      function bindRotaryWheel(elId, which) {
+        var el = document.getElementById(elId); if (!el) return;
+        var drag = null;
+        function deg(cx, cy, px, py) { return Math.atan2(py - cy, px - cx) * (180 / Math.PI); }
+        el.addEventListener("pointerdown", function (ev) {
+          if (captureCount >= 2) return; ev.preventDefault(); ev.stopPropagation(); activeDialDrag = true; ensureAudioCtx();
+          var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+          drag = { pid: ev.pointerId, cx: cx, cy: cy, lastAngle: deg(cx, cy, ev.clientX, ev.clientY), lastY: ev.clientY, accum: 0 };
+          if (el.setPointerCapture) try { el.setPointerCapture(ev.pointerId); } catch (_) {}
+        });
+        el.addEventListener("pointermove", function (ev) {
+          if (!drag || ev.pointerId !== drag.pid || captureCount >= 2) return; ev.preventDefault(); ev.stopPropagation();
+          var ang = deg(drag.cx, drag.cy, ev.clientX, ev.clientY), da = ang - drag.lastAngle;
+          if (da > 180) da -= 360; if (da < -180) da += 360;
+          var dy = (drag.lastY - ev.clientY) * 0.85; drag.lastAngle = ang; drag.lastY = ev.clientY;
+          drag.accum += (Math.abs(da) > Math.abs(dy) * 0.4 ? da : dy);
+          while (drag.accum >= 15) { drag.accum -= 15; stepEncoder(which, 1); }
+          while (drag.accum <= -15) { drag.accum += 15; stepEncoder(which, -1); }
+        });
+        function endDrag(ev) { if (!drag || ev.pointerId !== drag.pid) return; drag = null; activeDialDrag = false; }
+        el.addEventListener("pointerup", endDrag); el.addEventListener("pointercancel", endDrag);
+        var slotEl = el.closest ? el.closest(".ac40-dial-slot") : null;
+        (slotEl || el).addEventListener("wheel", function (ev) { ev.preventDefault(); ev.stopPropagation(); ensureAudioCtx(); stepEncoder(which, ev.deltaY < 0 ? 1 : -1); }, { passive: false });
+      }
+
+      var expandedHost = document.getElementById("expandedHost"), expandedSlot = document.getElementById("expandedSlot"), expandedMini = document.getElementById("expandedMiniBar"), chartExpCtrls = document.getElementById("chartExpandedControls"), expandRestoreInfo = null;
+      var EXPAND_ICO = '<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>', COLLAPSE_ICO = '<path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/>';
+      function collapseSection() {
+        if (!expandRestoreInfo) return; var info = expandRestoreInfo; info.el.classList.remove("is-expanded");
+        var ico = info.el.querySelector(".ac40-sec-bar svg"); if (ico) ico.innerHTML = EXPAND_ICO;
+        if (info.placeholder && info.placeholder.parentNode) info.placeholder.parentNode.replaceChild(info.el, info.placeholder);
+        expandRestoreInfo = null; state.expandedId = null; expandedHost.classList.remove("is-open"); expandedHost.setAttribute("aria-hidden", "true"); expandedMini.classList.remove("is-vis"); chartExpCtrls.classList.remove("is-vis"); renderUI();
+      }
+      function expandSection(secId) {
+        var el = document.getElementById(secId); if (!el) return;
+        if (state.expandedId === secId) { collapseSection(); return; }
+        if (expandRestoreInfo) collapseSection();
+        var ph = document.createComment("rem-ph-" + secId); el.parentNode.replaceChild(ph, el); el.classList.add("is-expanded");
+        var ico = el.querySelector(".ac40-sec-bar svg"); if (ico) ico.innerHTML = COLLAPSE_ICO;
+        expandedSlot.appendChild(el); expandRestoreInfo = { el: el, placeholder: ph }; state.expandedId = secId;
+        expandedMini.classList.toggle("is-vis", secId.indexOf("deck") === 0); chartExpCtrls.classList.toggle("is-vis", secId === "oledCenter");
+        expandedHost.classList.add("is-open"); expandedHost.setAttribute("aria-hidden", "false"); renderUI();
+      }
+      Array.prototype.forEach.call(document.querySelectorAll("[data-expand-target]"), function (bar) {
+        bar.addEventListener("pointerdown", function (ev) { ev.stopPropagation(); });
+        bar.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); playMembraneClick(); expandSection(bar.getAttribute("data-expand-target")); });
       });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-exp-act]"), function (btn) {
+        btn.addEventListener("click", function (ev) {
+          ev.preventDefault(); ev.stopPropagation(); var a = btn.getAttribute("data-exp-act");
+          if (a === "gain-up") stepEncoder("left", 1); else if (a === "gain-down") stepEncoder("left", -1);
+          else if (a === "mpo-up") stepEncoder("right", 1); else if (a === "mpo-down") stepEncoder("right", -1);
+          else handleAction(a);
+        });
+      });
+
+      var viewport = document.getElementById("ac40Viewport"), camera = document.getElementById("ac40Camera"), MAX_ZOOM = 10.0;
+      function applyCamera(animate) {
+        if (animate) camera.classList.add("is-animated"); else camera.classList.remove("is-animated");
+        camera.style.transform = "translate3d(" + state.tx.toFixed(1) + "px, " + state.ty.toFixed(1) + "px, 0) scale(" + state.zoom.toFixed(3) + ")";
+      }
+      function resetZoom() { state.zoom = 1; state.tx = 0; state.ty = 0; applyCamera(true); }
+      document.addEventListener("pointerdown", function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest(".ac40-hud-dock")) return;
+        capPointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY }; captureCount = Object.keys(capPointers).length;
+        if (captureCount === 2) { var ks = Object.keys(capPointers), p1 = capPointers[ks[0]], p2 = capPointers[ks[1]]; pinchStart = { dist: Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1, zoom: state.zoom, tx: state.tx, ty: state.ty, midX: (p1.x + p2.x) / 2, midY: (p1.y + p2.y) / 2 }; }
+      }, true);
+      document.addEventListener("pointermove", function (ev) {
+        if (!capPointers[ev.pointerId]) return; capPointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+        if (captureCount >= 2 && pinchStart) { var ks = Object.keys(capPointers), p1 = capPointers[ks[0]], p2 = capPointers[ks[1]]; if (!p1 || !p2) return; state.zoom = Math.max(1, Math.min(MAX_ZOOM, pinchStart.zoom * ((Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1) / pinchStart.dist))); applyCamera(false); }
+      }, true);
+      function clearCap(ev) { delete capPointers[ev.pointerId]; captureCount = Object.keys(capPointers).length; if (captureCount < 2) pinchStart = null; }
+      document.addEventListener("pointerup", clearCap, true); document.addEventListener("pointercancel", clearCap, true);
+      viewport.addEventListener("wheel", function (ev) { if (ev.target && ev.target.closest && ev.target.closest(".ac40-dial-wheel, .ac40-dial-slot")) return; ev.preventDefault(); state.zoom = Math.max(1, Math.min(MAX_ZOOM, state.zoom * (ev.deltaY < 0 ? 1.15 : 0.87))); applyCamera(false); }, { passive: false });
+
+      function applyTilt(b, g) {
+        var r = document.documentElement.style; b = Math.max(-18, Math.min(18, b)); g = Math.max(-18, Math.min(18, g));
+        r.setProperty("--sh-x", (-g * 0.82).toFixed(2) + "px"); r.setProperty("--sh-y", (7 + b * 0.55).toFixed(2) + "px");
+        r.setProperty("--px", (g * 0.22).toFixed(2) + "px"); r.setProperty("--py", (b * 0.22).toFixed(2) + "px");
+      }
+      viewport.addEventListener("mousemove", function (ev) { if (activeDialDrag) return; var rc = viewport.getBoundingClientRect(); applyTilt(((ev.clientY - rc.top) / Math.max(1, rc.height) - 0.5) * 14, ((ev.clientX - rc.left) / Math.max(1, rc.width) - 0.5) * 14); });
+
+      function renderAmbientBadge() {
+        var btn = document.getElementById("btnAmbientMic"), txt = document.getElementById("ambMicTxt"); if (!btn || !txt) return;
+        txt.textContent = state.ambientDba !== null ? (state.ambientDba.toFixed(1) + " dBA") : "MİK KAPALI";
+      }
+      function getCasesList() {
+        var l = safeReadJson(LS_CASES, null);
+        if (!Array.isArray(l) || !l.length) { l = [{ case_code: "GENEL", patient_full_name: "Genel REM Oturumu" }]; safeWriteJson(LS_CASES, l); }
+        return l;
+      }
+      function getRecordsList() { var l = safeReadJson(LS_RECORDS, []); return Array.isArray(l) ? l : []; }
+      function getActiveCaseObj() { var l = getCasesList(); for (var i = 0; i < l.length; i++) if (l[i].case_code === state.activeCaseCode) return l[i]; return l[0]; }
+
+      function selectVirtualCase(id, mode) {
+        if (sweepRaf) { cancelAnimationFrame(sweepRaf); sweepRaf = 0; }
+        var vc = getVirtualCase(id); state.virtualCaseId = vc.id;
+        if (mode) state.maestroMode = mode === "exam" ? "exam" : "guide";
+        state.activeCaseCode = vc.caseCode || "GENEL"; state.formula = vc.formula || "NAL-NL2";
+        state.trimmers = Object.assign({ low: 0, mid: 0, high: 0, mpo: 104 }, vc.initTrimmers || {});
+        state.probCalDone = false; state.reugMeasured = false; state.reocMeasured = false;
+        state.rearMeasured = { 50: false, 65: false, 80: false, 90: false }; state.fbGuard = false;
+        state.sweepRunning = false; lastMaestroSpoken = "";
+        renderCaseModalLists(); renderVirtualCaseCards(); renderUI();
+      }
+      function renderVirtualCaseCards() {
+        var box = document.getElementById("virtualCaseCards");
+        if (box) box.innerHTML = VIRTUAL_CASES.map(function (c) { return '<button type="button" class="ac40-vcard' + (state.virtualCaseId === c.id ? " is-active" : "") + '" data-vcard-id="' + c.id + '"><strong>' + c.title + '</strong><small style="color:#94a3b8;line-height:1.35;">' + c.desc + '</small></button>'; }).join("");
+        document.getElementById("btnModalModeGuide").classList.toggle("is-primary", state.maestroMode === "guide");
+        document.getElementById("btnModalModeExam").classList.toggle("is-primary", state.maestroMode !== "guide");
+      }
+      function renderCaseModalLists() {
+        var sel = document.getElementById("selActiveCase");
+        if (sel) sel.innerHTML = getCasesList().map(function (c) { return '<option value="' + c.case_code + '"' + (c.case_code === state.activeCaseCode ? " selected" : "") + '>' + c.case_code + '</option>'; }).join("");
+        var box = document.getElementById("caseRecordList"), recs = getRecordsList();
+        if (box) box.innerHTML = recs.length ? recs.map(function (r) { return '<div class="ac40-record-item"><strong>' + String(r.recorded_at || "").slice(0, 16) + '</strong> · ' + r.case_code + ' · RMS ±' + r.rms65 + ' dB</div>'; }).join("") : '<div style="padding:10px;color:#94a3b8;text-align:center;">Kayıtlı oturum henüz yok.</div>';
+      }
+      function closeAllModals() { ["remCaseModal", "remReportModal", "remScoreModal"].forEach(function (id) { var m = document.getElementById(id); if (m) { m.classList.remove("is-open"); m.setAttribute("aria-hidden", "true"); } }); }
+      function openCaseModal(tab) {
+        closeAllModals(); renderVirtualCaseCards(); renderCaseModalLists();
+        var t = tab || "maestro";
+        Array.prototype.forEach.call(document.querySelectorAll("[data-case-tab]"), function (b) { b.classList.toggle("is-active", b.getAttribute("data-case-tab") === t); });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-case-pane]"), function (p) { p.classList.toggle("is-active", p.getAttribute("data-case-pane") === t); });
+        document.getElementById("remCaseModal").classList.add("is-open"); document.getElementById("remCaseModal").setAttribute("aria-hidden", "false");
+      }
+      function openScoreModal() {
+        closeAllModals(); var res = SudelojiREMSim.evaluateAttempt(), body = document.getElementById("remScoreBody");
+        if (!res && body) body.innerHTML = '<div style="padding:12px;color:#cbd5e1;">Klinik karne için lütfen önce bir sanal hasta vakası seçin.</div>';
+        else if (res && body) {
+          body.innerHTML = '<div class="ac40-score-kpis"><div class="ac40-score-kpi"><strong>' + res.totalScore + '/100</strong><span>Toplam Puan</span></div><div class="ac40-score-kpi"><strong>' + res.fitScore + '/50</strong><span>Hedef Uyum (±3 dB)</span></div><div class="ac40-score-kpi"><strong>' + res.secScore + '/25</strong><span>MPO &amp; Feedback</span></div><div class="ac40-score-kpi"><strong>' + res.procScore + '/25</strong><span>REM Prosedürü</span></div></div><div style="padding:9px 11px;border-radius:8px;background:#0b111a;border:1px solid rgba(45,212,191,0.32);color:#e2e8f0;line-height:1.45;"><strong style="color:#5eead4;display:block;margin-bottom:3px;">Maestro AI Değerlendirmesi (' + res.caseTitle + ')</strong><span>' + res.summaryText + '</span></div>';
+          SudelojiMaestroAI.speak(res.summaryText, true);
+        }
+        document.getElementById("remScoreModal").classList.add("is-open"); document.getElementById("remScoreModal").setAttribute("aria-hidden", "false");
+      }
+      function openReportModal() {
+        closeAllModals(); var ac = getActiveCaseObj(), vc = getVirtualCase(state.virtualCaseId), sheet = document.getElementById("remPrintSheet");
+        if (sheet) {
+          sheet.innerHTML = '<div class="ac40-print-hdr"><div><strong style="font-size:15px;">CALLISTO / VERIFIT2 · KLİNİK REM RAPORU</strong><br><span>' + state.formula + ' · RECD ' + (vc.recdOffset >= 0 ? "+" : "") + vc.recdOffset + ' dB</span></div><div style="text-align:right;"><strong>Vaka: ' + ac.case_code + '</strong><br><span>' + new Date().toLocaleString("tr-TR") + '</span></div></div><div class="ac40-print-grid"><div class="ac40-print-box"><svg id="printRemSvg" viewBox="0 0 460 215" style="width:100%;height:auto;display:block;background:#ffffff;border:1px solid #cbd5e1;border-radius:4px;"></svg></div><div class="ac40-print-box"><strong>Doğrulama Özeti</strong><br>65 dB ISTS RMS Sapma: <b>±' + computeRmsError(65).toFixed(1) + ' dB</b><br>Trimmerlar: <b>L ' + state.trimmers.low + ' / M ' + state.trimmers.mid + ' / H ' + state.trimmers.high + ' dB</b><br>MPO / UCL: <b>' + state.trimmers.mpo + ' / ' + vc.uclSpl + ' dB SPL</b></div></div><div class="ac40-print-legal">YASAL UYARI &amp; KAPSAM: Eğitim ve akademik simülasyon çıktısıdır.</div>';
+          renderRemChartToSvg(document.getElementById("printRemSvg"), true);
+        }
+        document.getElementById("remReportModal").classList.add("is-open"); document.getElementById("remReportModal").setAttribute("aria-hidden", "false");
+      }
+
+      function handleAction(action) {
+        ensureAudioCtx(); playMembraneClick(); vibrate(16);
+        switch (action) {
+          case "toggle-rem-run": runLiveRemSweep(); return;
+          case "prob-cal": state.probCalDone = true; break;
+          case "meas-reug": state.reugMeasured = true; state.oledView = "spl"; break;
+          case "meas-reoc": state.reocMeasured = true; state.oledView = "spl"; break;
+          case "toggle-ear": state.ear = state.ear === "R" ? "L" : "R"; break;
+          case "band-low": state.activeBand = "low"; break;
+          case "band-mid": state.activeBand = "mid"; break;
+          case "band-high": state.activeBand = "high"; break;
+          case "band-mpo": state.activeBand = "mpo"; break;
+          case "meas-50": runLiveRemSweep(50); return;
+          case "meas-65": runLiveRemSweep(65); return;
+          case "meas-80": runLiveRemSweep(80); return;
+          case "meas-90": runLiveRemSweep(90); return;
+          case "run-hit": state.hitMeasured = true; state.oledView = "hit"; break;
+          case "toggle-step": state.trimStep = state.trimStep === 1 ? 2 : 1; break;
+          case "toggle-fb-guard": state.fbGuard = !state.fbGuard; break;
+          case "reset-trimmers": state.trimmers = { low: 0, mid: 0, high: 0, mpo: 104 }; break;
+          case "toggle-ghost": state.showGhostTarget = !state.showGhostTarget; break;
+          case "save-session": {
+            var l = getRecordsList(); l.unshift({ id: "rem_" + Date.now(), case_code: state.activeCaseCode, recorded_at: new Date().toISOString(), rms65: computeRmsError(65) }); safeWriteJson(LS_RECORDS, l); break;
+          }
+          case "clear-ear":
+          case "clear-all":
+            state.reugMeasured = false; state.reocMeasured = false; state.rearMeasured = { 50: false, 65: false, 80: false, 90: false }; state.hitMeasured = false; break;
+        }
+        renderUI();
+      }
+
+      Array.prototype.forEach.call(document.querySelectorAll("[data-action]"), function (b) { b.addEventListener("click", function (ev) { ev.stopPropagation(); handleAction(b.getAttribute("data-action")); }); });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-rem-stim]"), function (b) { b.addEventListener("click", function (ev) { ev.stopPropagation(); state.stimDb = parseInt(b.getAttribute("data-rem-stim"), 10); renderUI(); }); });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-rem-formula]"), function (b) { b.addEventListener("click", function (ev) { ev.stopPropagation(); state.formula = b.getAttribute("data-rem-formula"); renderUI(); }); });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-rem-sig]"), function (b) { b.addEventListener("click", function (ev) { ev.stopPropagation(); state.sigType = b.getAttribute("data-rem-sig"); renderUI(); }); });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-oled-tab]"), function (b) { b.addEventListener("click", function (ev) { ev.stopPropagation(); state.oledView = b.getAttribute("data-oled-tab"); renderUI(); }); });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-trim-band]"), function (b) { b.addEventListener("click", function (ev) { ev.stopPropagation(); state.activeBand = b.getAttribute("data-trim-band"); renderUI(); }); });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-dial-step]"), function (b) { b.addEventListener("click", function (ev) { ev.stopPropagation(); var p = b.getAttribute("data-dial-step").split(":"); stepEncoder(p[0], parseInt(p[1], 10)); }); });
+
+      document.getElementById("btnMaestroHub").addEventListener("click", function (ev) { ev.stopPropagation(); openCaseModal("maestro"); });
+      document.getElementById("btnResetZoom").addEventListener("click", function (ev) { ev.stopPropagation(); if (state.expandedId) collapseSection(); resetZoom(); });
+      document.getElementById("btnAudioToggle").addEventListener("click", function (ev) { ev.stopPropagation(); state.audioEnabled = !state.audioEnabled; ev.currentTarget.classList.toggle("is-active", state.audioEnabled); });
+
+      var unlockEvs = ["pointerdown", "touchstart", "click", "keydown"];
+      function unlockMobileAudioSync() {
+        if (!state.audioUnlocked) {
+          state.audioUnlocked = true;
+          try { var ctx = ensureAudioCtx(); if (ctx) { var sb = ctx.createBuffer(1, 1, 22050), ss = ctx.createBufferSource(); ss.buffer = sb; ss.connect(ctx.destination); ss.start(0); } } catch (_) {}
+          try { if (window.speechSynthesis && typeof SpeechSynthesisUtterance !== "undefined") { window.speechSynthesis.resume(); var wu = new SpeechSynthesisUtterance(" "); wu.volume = 0; wu.rate = 10; window.speechSynthesis.speak(wu); } } catch (_) {}
+        }
+        unlockEvs.forEach(function (evName) { document.removeEventListener(evName, unlockMobileAudioSync, true); });
+      }
+      unlockEvs.forEach(function (evName) { document.addEventListener(evName, unlockMobileAudioSync, true); });
+
+      document.getElementById("btnCaseDrawer").addEventListener("click", function () { openCaseModal("maestro"); });
+      document.getElementById("btnMaestroPickCase").addEventListener("click", function () { openCaseModal("maestro"); });
+      document.getElementById("btnClinicalReport").addEventListener("click", openReportModal);
+      document.getElementById("btnCloseCaseModal").addEventListener("click", closeAllModals);
+      document.getElementById("btnCloseReportModal").addEventListener("click", closeAllModals);
+      document.getElementById("btnCloseScoreModal").addEventListener("click", closeAllModals);
+      document.getElementById("btnPrintA4").addEventListener("click", function () { window.print(); });
+      document.getElementById("btnFinishEval").addEventListener("click", openScoreModal);
+      document.getElementById("btnModalFinishEval").addEventListener("click", openScoreModal);
+      document.getElementById("btnResetVirtualAttempt").addEventListener("click", function () { selectVirtualCase(state.virtualCaseId); });
+      document.getElementById("btnModalModeGuide").addEventListener("click", function () { state.maestroMode = "guide"; renderVirtualCaseCards(); renderUI(); });
+      document.getElementById("btnModalModeExam").addEventListener("click", function () { state.maestroMode = "exam"; renderVirtualCaseCards(); renderUI(); });
+      document.getElementById("virtualCaseCards").addEventListener("click", function (ev) { var c = ev.target && ev.target.closest ? ev.target.closest("[data-vcard-id]") : null; if (c) { selectVirtualCase(c.getAttribute("data-vcard-id")); closeAllModals(); } });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-case-tab]"), function (b) { b.addEventListener("click", function () { openCaseModal(b.getAttribute("data-case-tab")); }); });
+
+      if (typeof ResizeObserver !== "undefined") {
+        var ro = document.getElementById("oledChartWrap");
+        if (ro) new ResizeObserver(function () { renderRemChartToSvg(document.getElementById("remSvg"), false); }).observe(ro);
+      }
+
+      getCasesList(); bindRotaryWheel("dialWheelLeft", "left"); bindRotaryWheel("dialWheelRight", "right"); renderUI(); applyCamera(false);
     })();
   </script>
 </body>
