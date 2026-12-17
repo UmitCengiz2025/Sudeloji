@@ -172,7 +172,7 @@
 
   cfg.detectActiveTunnel = detectActiveTunnel;
 
-  // [v88] Portal Ana API (api.nextr.tr <-> 127.0.0.1:5000) 3-Kademeli Akilli Yonlendirici
+  // [v135] İzole Odyoloji API (odyoloji-api.nextr.tr <-> 127.0.0.1:5055)
   function _isLocalHost() {
     try {
       var h = String((global.location && global.location.hostname) || "").toLowerCase();
@@ -183,8 +183,8 @@
   }
   function portalApiCandidates() {
     return _isLocalHost()
-      ? ["http://127.0.0.1:5000", "https://api.nextr.tr"]
-      : ["https://api.nextr.tr", "http://127.0.0.1:5000"];
+      ? ["http://127.0.0.1:5055", "https://odyoloji-api.nextr.tr"]
+      : ["https://odyoloji-api.nextr.tr", "http://127.0.0.1:5055"];
   }
   cfg.PORTAL_API_CANDIDATES = portalApiCandidates();
   cfg.PORTAL_API_BASE = cfg.PORTAL_API_CANDIDATES[0];
