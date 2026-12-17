@@ -54,17 +54,15 @@
   const BOOK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5A2.5 2.5 0 0 1 22 22z"/></svg>';
   const FIHRIST_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   const NEXTR_FIHRIST_CANLI = [
-    { name: "NexTR Ana Portal", url: "https://nextr.tr", desc: "NexTR dijital çözüm merkezi, kurumsal vitrin ve dış erişim kapısı." },
-    { name: "Kasa Defteri (PWA)", url: "https://kasa.nextr.tr", desc: "Çoklu döviz (TRY/USD/EUR) destekli, cihaz HES ve Google Drive kilitli mobil kasa." },
-    { name: "Sudeloji · Odyoloji Platformu", url: "https://odyoloji.nextr.tr", desc: "Medikal odyoloji simülasyon, 27 klinik cihaz konsolu ve akademik eğitim." },
-    { name: "Sudeloji · Klinik Cihazlar (K2)", url: "https://odyoloji.nextr.tr/cihaz/", desc: "AC40 odyometri, ABR, OAE, timpanometri, REM-FIT ve vestibüler modüller." },
-    { name: "Sudeloji · Akademi & OSCE (K5)", url: "https://odyoloji.nextr.tr/akademi/", desc: "Öğrenci arşivi, QR eşleştirme ve akademik değerlendirme merkezi." },
-    { name: "Sudeloji · Yedek Alan Adı", url: "https://sudeloji.nextr.tr", desc: "Sudeloji alternatif kurumsal web erişim noktası." }
+    { name: "Sudeloji · Odyoloji Platformu", url: "/index.html", desc: "Medikal odyoloji simülasyon, 27 klinik cihaz konsolu ve akademik eğitim." },
+    { name: "Sudeloji · Cihaz Vitrini (27)", url: "/vitrin/index.html", desc: "27 klinik odyoloji cihazının 2.5D/3D OLED konsol vitrini." },
+    { name: "Sudeloji · Klinik Cihazlar (K2)", url: "/cihaz/index.html", desc: "AC40 odyometri, ABR, OAE, timpanometri, REM-FIT ve vestibüler modüller." },
+    { name: "Sudeloji · Akademi & OSCE (K5)", url: "/akademi/index.html", desc: "Öğrenci arşivi, QR eşleştirme ve akademik değerlendirme merkezi." },
+    { name: "Sudeloji · Site Ayarları", url: "/ayarlar/index.html", desc: "Tema, ses, dalga arka planı ve cihaz ayarları." },
+    { name: "Sudeloji · Üyelik & Sözleşmeler", url: "/uyelik/index.html", desc: "Üyelik doğrulama, HES kimliği ve KVKK onay merkezi." }
   ];
   const NEXTR_FIHRIST_YEREL = [
-    { name: "NexTR Yerel Komuta Merkezi", url: "http://127.0.0.1:5000", desc: "Ana Flask sunucusu, portföy, kasa ve ticaret/analitik motorları." },
-    { name: "Sudeloji Yerel Sunucu", url: "http://127.0.0.1:5055", desc: "Sudeloji yerel Flask geliştirme ve klinik test sunucusu." },
-    { name: "Maestro AI Köprüsü", url: "http://127.0.0.1:5077", desc: "Yerel ajansal CLI ve kod denetim köprüsü." }
+    { name: "Sudeloji Yerel Sunucu", url: "http://127.0.0.1:5055", desc: "Sudeloji yerel Flask geliştirme ve klinik test sunucusu." }
   ];
   function _fihristEsc(s) {
     return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

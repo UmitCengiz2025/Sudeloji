@@ -174,20 +174,27 @@ a:hover {
 }
 
 .nx-a5-bar-kullanici {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
+  appearance: none;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
   text-align: left;
-  gap: 1px;
-  padding-left: 12px;
+  gap: 8px;
+  min-height: 38px;
+  padding: 4px 10px;
   margin-left: 8px;
   margin-right: auto;
-  border-left: 1px solid var(--nx-border);
+  background: var(--nx-surface);
+  border: 1px solid var(--nx-border);
+  border-radius: 7px;
+  font-family: inherit;
   flex-shrink: 0;
-  max-width: 190px;
+  max-width: 210px;
   cursor: pointer;
   text-decoration: none;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  transition: transform 0.1s ease, background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
 .nx-a5-bar-kullanici[hidden] {
@@ -195,14 +202,41 @@ a:hover {
 }
 
 .nx-a5-bar-kullanici:hover {
+  background: var(--nx-surface-alt);
+  border-color: var(--nx-border-strong);
   text-decoration: none;
 }
 
+.nx-a5-bar-kullanici:active {
+  transform: translateY(1px);
+  background: var(--nx-accent-soft);
+  border-color: var(--nx-accent);
+  box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.24), inset 0 1px 2px rgba(15, 23, 42, 0.14);
+}
+
+:root[data-theme="dark"] .nx-a5-bar-kullanici:active {
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.62), inset 0 1px 2px rgba(0, 0, 0, 0.42);
+}
+
+.nx-usr-led,
+.nx-btn-led {
+  display: none !important;
+}
+
+.nx-usr-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  gap: 1px;
+}
+
 .nx-a5-usr-ad {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--nx-text);
-  line-height: 1.2;
+  line-height: 1.15;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -210,10 +244,10 @@ a:hover {
 }
 
 .nx-a5-usr-rol {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
   color: var(--nx-muted);
-  line-height: 1.2;
+  line-height: 1.15;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -354,11 +388,6 @@ a:hover {
 .nx-a5-nav-link:hover .nx-a5-ico {
   background: var(--nx-surface-alt);
   border-color: var(--nx-border-strong);
-}
-
-.nx-a5-nav-link.is-active .nx-a5-ico {
-  border-color: var(--nx-accent);
-  background: var(--nx-accent-soft);
 }
 
 .nx-a5-dev-ico {
@@ -1092,13 +1121,11 @@ a:hover {
 
     .nx-a5-bar-kullanici {
       order: 2;
-      align-items: flex-end;
-      text-align: right;
       margin-left: auto;
       margin-right: 0;
-      padding-left: 8px;
-      border-left: none;
-      max-width: 44%;
+      padding: 4px 8px;
+      min-height: 36px;
+      max-width: 48%;
     }
 
     .nx-a5-bar-sag {
@@ -1346,16 +1373,9 @@ a:hover {
     background: var(--nx-accent-soft);
   }
 
-  .nx-a5-nav-link.is-fav-active {
-    color: var(--nx-text);
-    font-weight: 600;
-  }
-
   .nx-a5-nav-link.is-fav-active .nx-a5-ico {
     stroke: var(--nx-accent);
     fill: var(--nx-accent);
-    border-color: var(--nx-accent);
-    background: var(--nx-accent-soft);
   }
 
   .nx-fav-row {
@@ -2417,9 +2437,23 @@ a:hover {
     justify-content: center;
     padding: 20px;
     overflow-y: auto;
-    background: color-mix(in srgb, var(--nx-bg, #f7f8fa) 94%, transparent);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: #030806;
+  }
+
+  .nx-welcome-wave-canvas,
+  .nx-page-wave-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    display: block;
+  }
+
+  .nx-a5-wrap {
+    position: relative;
+    z-index: 1;
   }
 
   .nx-welcome-overlay[hidden] {
@@ -2428,21 +2462,25 @@ a:hover {
 
   .nx-welcome-card {
     position: relative;
+    z-index: 2;
     overflow: visible;
     margin: auto;
     width: 100%;
-    max-width: 540px;
+    max-width: 560px;
     perspective: 950px;
-    background: var(--nx-surface, #ffffff);
-    border: 1px solid var(--nx-border, #d8dde4);
-    border-radius: 16px;
+    background: rgba(4, 18, 10, 0.42);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(102, 187, 106, 0.34);
+    border-radius: 14px;
     padding: 26px 24px 22px;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
     gap: 12px;
-    box-shadow: 0 18px 46px rgba(15, 23, 42, 0.08);
+    color: #ecfdf5;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(174, 213, 129, 0.14);
   }
 
   @keyframes nxLogoIsikAkis {
@@ -2466,16 +2504,17 @@ a:hover {
     --h-mouse-y: 50%;
     --h-hue-rotate: 180deg;
     --h-logo-sx: 0px;
-    --h-logo-sy: 8px;
+    --h-logo-sy: 6px;
     --h-logo-hx: 0px;
     --h-logo-hy: -2px;
     position: relative;
-    overflow: visible;
-    width: 224px;
-    height: 224px;
-    border-radius: 0;
-    border: none;
-    background: transparent;
+    overflow: hidden;
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(174, 213, 129, 0.52);
+    background: rgba(4, 18, 10, 0.85);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42), 0 0 18px rgba(102, 187, 106, 0.24);
     padding: 0;
     display: flex;
     align-items: center;
@@ -2490,68 +2529,18 @@ a:hover {
   .nx-welcome-logo svg,
   .nx-welcome-logo img {
     position: relative;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
+    z-index: 3;
+    width: 66%;
+    height: 66%;
     object-fit: contain;
     display: block;
     pointer-events: none;
-    filter:
-      hue-rotate(calc((var(--h-hue-rotate, 180deg) - 180deg) * 0.2)) saturate(1.16) drop-shadow(var(--h-logo-sx, 0px) var(--h-logo-sy, 8px) 8px rgba(15, 23, 42, 0.36)) drop-shadow(var(--h-logo-hx, 0px) var(--h-logo-hy, -2px) 1.5px rgba(255, 255, 255, 0.72));
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.42));
   }
 
-  .nx-welcome-logo-holo {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 2;
-    background:
-      linear-gradient(125deg, #ff6b9d 0%, #ffd166 20%, #06d6a0 40%, #38bdf8 60%, #a78bfa 80%, #ff6b9d 100%),
-      radial-gradient(240px circle at var(--h-mouse-x, 50%) var(--h-mouse-y, 50%),
-        rgba(255, 255, 255, 0.6) 0%,
-        transparent 72%);
-    background-size: 140% 140%, 100% 100%;
-    background-position: var(--h-mouse-x, 50%) 50%, center;
-    -webkit-mask-image: var(--nx-logo-mask, url("/static/img/logo_aa.png?v=20261212v59"));
-    mask-image: var(--nx-logo-mask, url("/static/img/logo_aa.png?v=20261212v59"));
-    -webkit-mask-size: contain;
-    mask-size: contain;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: center;
-    mask-position: center;
-    mix-blend-mode: color;
-    opacity: 0.86;
-    filter: hue-rotate(var(--h-hue-rotate, 180deg)) saturate(1.32);
-    will-change: background-position, filter;
-    animation: nxHoloBantAkis 7s linear infinite;
-  }
-
+  .nx-welcome-logo-holo,
   .nx-welcome-logo-parilti {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 3;
-    background: linear-gradient(115deg,
-        transparent 10%,
-        rgba(255, 255, 255, 0.14) 24%,
-        rgba(255, 255, 255, 0.44) 38%,
-        rgba(255, 255, 255, 0.98) 50%,
-        rgba(255, 255, 255, 0.44) 62%,
-        rgba(255, 255, 255, 0.14) 76%,
-        transparent 90%);
-    background-size: 260% 100%;
-    -webkit-mask-image: var(--nx-logo-mask, url("/static/img/logo_aa.png?v=20261212v59"));
-    mask-image: var(--nx-logo-mask, url("/static/img/logo_aa.png?v=20261212v59"));
-    -webkit-mask-size: contain;
-    mask-size: contain;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: center;
-    mask-position: center;
-    mix-blend-mode: screen;
-    will-change: background-position;
-    animation: nxLogoIsikAkis 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    display: none !important;
   }
 
   html[data-motion="reduced"] .nx-welcome-logo-holo,
@@ -2564,53 +2553,113 @@ a:hover {
     margin: 0;
     font-size: 20px;
     font-weight: 600;
-    color: var(--nx-text, #0f172a);
+    color: #f8fafc;
     letter-spacing: -0.01em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
   }
 
   .nx-welcome-alt {
     margin: 0;
     font-size: 13px;
     line-height: 1.5;
-    color: var(--nx-muted, #475569);
-    max-width: 400px;
+    color: rgba(226, 232, 240, 0.92);
+    max-width: 420px;
+  }
+
+  .nx-welcome-ses-btn {
+    appearance: none;
+    border: 1px solid rgba(102, 187, 106, 0.42);
+    background: rgba(4, 18, 10, 0.56);
+    color: #d1fae5;
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 11.5px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.1s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .nx-welcome-ses-btn:hover {
+    border-color: #66bb6a;
+    background: rgba(10, 46, 18, 0.72);
+  }
+
+  .nx-welcome-ses-btn:active,
+  .nx-welcome-ses-btn.is-speaking {
+    transform: translateY(1px);
+    border-color: #dce775;
+    color: #ecfccb;
+    background: rgba(16, 56, 24, 0.84);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45), 0 0 10px rgba(174, 213, 129, 0.25);
   }
 
   .nx-welcome-grid {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 4px;
+    gap: 10px;
+    margin-top: 2px;
     perspective: 950px;
   }
 
   .nx-welcome-holo-kart {
     width: 100%;
     margin: 0;
-    aspect-ratio: 1.618 / 1;
-    min-height: 142px;
-    padding: 16px 18px 13px;
+    aspect-ratio: auto !important;
+    min-height: 120px !important;
+    padding: 15px 15px 12px !important;
+    border-radius: 12px !important;
+    background: rgba(4, 18, 10, 0.42) !important;
+    background-image: none !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(102, 187, 106, 0.34) !important;
+    color: #ecfdf5 !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(174, 213, 129, 0.14) !important;
     text-align: left;
     font-family: inherit;
     appearance: none;
   }
 
+  .nx-welcome-holo-kart:hover {
+    background: rgba(10, 36, 20, 0.56) !important;
+    border-color: rgba(174, 213, 129, 0.62) !important;
+  }
+
   .nx-welcome-holo-kart .nx-sck-baslik {
-    font-size: 18px;
+    font-size: 16px;
+    color: #f0fdf4 !important;
   }
 
   .nx-welcome-holo-kart .nx-sck-alt {
-    font-size: 13px;
+    font-size: 12px;
+    color: rgba(209, 250, 229, 0.84) !important;
+  }
+
+  .nx-welcome-holo-kart .nx-sck-altbar {
+    color: rgba(167, 243, 208, 0.72) !important;
+    border-top-color: rgba(102, 187, 106, 0.22) !important;
+  }
+
+  .nx-welcome-holo-kart .nx-sck-holo-pul {
+    background: rgba(10, 46, 18, 0.68) !important;
+    border-color: rgba(102, 187, 106, 0.45) !important;
+    color: #bbf7d0 !important;
+  }
+
+  .nx-welcome-holo-kart .nx-sck-bg-logo {
+    opacity: 0.14 !important;
   }
 
   .nx-welcome-holo-kart .nx-sck-bg-logo svg {
-    width: 108px;
-    height: 108px;
+    width: 82px;
+    height: 82px;
   }
 
   .nx-welcome-holo-kart .nx-sck-holo-ust {
-    height: 6px;
+    height: 4px;
+    opacity: 0.55;
   }
 
   .nx-welcome-holo-kart:nth-child(2) .nx-sck-holo-ust::after {
@@ -2658,31 +2707,34 @@ a:hover {
 
   .nx-welcome-guest {
     appearance: none;
-    border: 1px solid var(--nx-border, #d8dde4);
-    background: transparent;
-    color: var(--nx-muted, #475569);
+    border: 1px solid rgba(102, 187, 106, 0.36);
+    background: rgba(4, 18, 10, 0.44);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #ecfdf5;
     border-radius: 9px;
-    padding: 9px 16px;
-    font-size: 12.5px;
+    padding: 8px 15px;
+    font-size: 12px;
     font-family: inherit;
     cursor: pointer;
     margin-top: 2px;
-    transition: border-color 0.16s ease, color 0.16s ease;
+    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
   }
 
   .nx-welcome-guest:hover {
-    border-color: var(--nx-text, #0f172a);
-    color: var(--nx-text, #0f172a);
+    border-color: #66bb6a;
+    background: rgba(10, 46, 18, 0.62);
+    color: #ffffff;
   }
 
   @media (max-width: 560px) {
     .nx-welcome-card {
-      padding: 20px 16px 18px;
+      padding: 16px 14px 14px;
     }
 
     .nx-welcome-logo {
-      width: 192px;
-      height: 192px;
+      width: 108px;
+      height: 108px;
     }
 
     .nx-welcome-logo-parilti {
@@ -2918,6 +2970,16 @@ a:hover {
     border-radius: 0;
     pointer-events: none;
   }
+  .nx-logo-seal-link {
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.16s ease-out, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .nx-logo-seal-link:hover {
+    border-color: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 8px 22px rgba(29, 78, 216, 0.28), 0 0 12px rgba(56, 189, 248, 0.25);
+    text-decoration: none;
+  }
   @keyframes nxLogoIsikAk {
     0% { background-position: 180% 0%; }
     100% { background-position: -80% 0%; }
@@ -2929,5 +2991,337 @@ a:hover {
     .nx-a5-bar-sol {
       min-width: 0;
       flex: 1 1 auto;
+    }
+  }
+
+
+  /* ==========================================================================
+     v134: Cihaz Hariç Ortak Üst Bar (44px) LED İkon Butonlar, İkon Kutuları ve Kart Ölçü Standardı
+     ========================================================================== */
+  html[data-nx-std-layout="1"] body .nx-a5-wrap {
+    max-width: 1025px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 14px 16px 20px !important;
+    gap: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-a5-bar,
+  html[data-nx-std-layout="1"] body .nx-topbar.nx-a5-bar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    min-height: 90px !important;
+    height: 90px !important;
+    padding: 8px 0 !important;
+    margin: 0 0 12px 0 !important;
+    border-bottom: 1px solid var(--nx-border) !important;
+    flex-wrap: nowrap !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-a5-bar-sol {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-a5-bar-sag {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 5px !important;
+    flex-wrap: nowrap !important;
+    flex-shrink: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-a5-bar-kullanici,
+  html[data-nx-std-layout="1"] body .nx-a5-bar-sag .nx-a5-nav-link,
+  html[data-nx-std-layout="1"] body .nx-a5-bar-sag > .nx-a5-btn {
+    position: relative !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    box-sizing: border-box !important;
+    border: 1px solid var(--nx-border) !important;
+    border-radius: 10px !important;
+    background: var(--nx-surface) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    vertical-align: middle !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+    transition: transform 0.1s ease, background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-a5-bar-kullanici {
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    padding: 0 10px !important;
+    max-width: 175px !important;
+    flex-shrink: 0 !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-a5-bar-sag .nx-a5-nav-link {
+    flex-direction: column !important;
+    gap: 2px !important;
+    padding: 3px 6px !important;
+    min-width: 46px !important;
+    width: auto !important;
+    font-size: 10px !important;
+    font-weight: 500 !important;
+    line-height: 1.05 !important;
+    color: var(--nx-text-2) !important;
+    text-decoration: none !important;
+    flex-shrink: 0 !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-a5-bar-sag .nx-a5-nav-link::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-a5-bar-sag .nx-a5-nav-link .nx-a5-ico {
+    width: 17px !important;
+    height: 17px !important;
+    min-width: 17px !important;
+    max-width: 17px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    stroke: var(--nx-accent) !important;
+    flex-shrink: 0 !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-a5-bar-sag .nx-a5-nav-link span {
+    display: block !important;
+    line-height: 1.05 !important;
+    font-size: 10px !important;
+    white-space: nowrap !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-a5-bar-kullanici:hover,
+  html[data-nx-std-layout="1"] body .nx-a5-bar-sag .nx-a5-nav-link:hover {
+    background: var(--nx-surface-alt) !important;
+    border-color: var(--nx-border-strong) !important;
+    color: var(--nx-text) !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-a5-bar-kullanici:active,
+  html[data-nx-std-layout="1"] body .nx-a5-bar-sag .nx-a5-nav-link:active {
+    transform: translateY(1px) !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    background: var(--nx-accent-soft) !important;
+    border-color: var(--nx-accent) !important;
+    box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.24), inset 0 1px 2px rgba(15, 23, 42, 0.14) !important;
+  }
+
+  :root[data-theme="dark"] html[data-nx-std-layout="1"] body .nx-a5-bar-kullanici:active,
+  :root[data-theme="dark"] html[data-nx-std-layout="1"] body .nx-a5-bar-sag .nx-a5-nav-link:active {
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.62), inset 0 1px 2px rgba(0, 0, 0, 0.42) !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-main,
+  html[data-nx-std-layout="1"] body .mt5-main {
+    width: 100% !important;
+    max-width: 1025px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-a5-sec {
+    width: 100% !important;
+    max-width: 1025px !important;
+    margin: 0 0 12px 0 !important;
+    padding: 16px 18px !important;
+    border: 1px solid var(--nx-border) !important;
+    border-radius: 10px !important;
+    box-sizing: border-box !important;
+    flex: 1 1 auto !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-a5-sec-head {
+    padding: 0 0 10px 0 !important;
+    margin: 0 0 12px 0 !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-ico-strip,
+  html[data-nx-std-layout="1"] body .nx-ayar-simge-host .nx-ico-strip {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, 86px) !important;
+    justify-content: start !important;
+    gap: 8px !important;
+    padding: 10px 12px !important;
+    margin: 0 0 12px 0 !important;
+    border-radius: 10px !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-ico-tile,
+  html[data-nx-std-layout="1"] body .nx-ayar-simge-host .nx-ico-tile {
+    width: 86px !important;
+    min-width: 86px !important;
+    max-width: 86px !important;
+    height: 78px !important;
+    min-height: 78px !important;
+    max-height: 78px !important;
+    padding: 6px 4px !important;
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    border-radius: 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-ico-tile .nx-ico-box,
+  html[data-nx-std-layout="1"] body .nx-ayar-simge-host .nx-ico-box {
+    width: 48px !important;
+    height: 38px !important;
+    padding: 4px !important;
+    border-radius: 8px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-ico-tile .nx-ico-box svg,
+  html[data-nx-std-layout="1"] body .nx-ayar-simge-host .nx-ico-box svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-ico-tile span:not(.nx-ico-box) {
+    font-size: 11px !important;
+    line-height: 1.15 !important;
+    height: 26px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    overflow: hidden !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-opt-ico-btn {
+    width: 86px !important;
+    min-width: 86px !important;
+    height: 78px !important;
+    padding: 6px 4px !important;
+    border-radius: 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-opt-ico-box {
+    width: 48px !important;
+    height: 38px !important;
+    border-radius: 8px !important;
+  }
+
+  html[data-nx-std-layout="1"] body .nx-opt-ico-box svg {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  html[data-nx-std-layout="1"] body .mk-subnav {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin: 0 0 12px 0 !important;
+    padding: 0 0 10px 0 !important;
+    border-bottom: 1px solid var(--nx-border) !important;
+  }
+
+  html[data-nx-std-layout="1"] body .mk-subnav-link,
+  html[data-nx-std-layout="1"] body .mt5-nav-a {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    height: 36px !important;
+    padding: 0 12px !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  html[data-nx-std-layout="1"] body .mk-subnav-link svg,
+  html[data-nx-std-layout="1"] body .mt5-nav-a svg {
+    width: 15px !important;
+    height: 15px !important;
+    flex-shrink: 0 !important;
+  }
+
+  @media (max-width: 860px) {
+    html[data-nx-std-layout="1"] body .nx-a5-bar,
+    html[data-nx-std-layout="1"] body .nx-topbar.nx-a5-bar {
+      height: auto !important;
+      min-height: 0 !important;
+      flex-wrap: wrap !important;
+    }
+
+    html[data-nx-std-layout="1"] body .nx-a5-bar-kullanici {
+      max-width: 48% !important;
+      height: 44px !important;
+      min-height: 44px !important;
+      max-height: 44px !important;
+    }
+
+    html[data-nx-std-layout="1"] body .nx-a5-bar-sag {
+      width: 100% !important;
+      display: grid !important;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      gap: 5px !important;
+      padding-top: 4px !important;
+    }
+
+    html[data-nx-std-layout="1"] body .nx-a5-bar-sag .nx-a5-nav-link {
+      width: 100% !important;
+      min-width: 0 !important;
+      height: 44px !important;
+      min-height: 44px !important;
+      max-height: 44px !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    html[data-nx-std-layout="1"] body .nx-a5-wrap {
+      padding: 8px 10px 16px !important;
+    }
+
+    html[data-nx-std-layout="1"] body .nx-a5-sec {
+      padding: 12px !important;
+    }
+
+    html[data-nx-std-layout="1"] body .nx-ico-strip,
+    html[data-nx-std-layout="1"] body .nx-ayar-simge-host .nx-ico-strip {
+      grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)) !important;
+      gap: 6px !important;
+      padding: 8px !important;
+    }
+
+    html[data-nx-std-layout="1"] body .nx-ico-tile,
+    html[data-nx-std-layout="1"] body .nx-ayar-simge-host .nx-ico-tile {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      height: 74px !important;
+      min-height: 74px !important;
+      max-height: 74px !important;
     }
   }

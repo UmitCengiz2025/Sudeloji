@@ -1,11 +1,26 @@
 {
   "product": "Sudeloji Production Bundle",
-  "built_at_utc": "2026-12-15T19:17:19Z",
+  "built_at_utc": "2026-12-17T22:15:40Z",
   "files": {
+    "nx_fihrist_okuma_modu.js": {
+      "raw_bytes": 7395,
+      "min_bytes": 6955,
+      "sha256_16": "f75cff518786316e"
+    },
+    "nx_giris_dalga_gorsellestirici.js": {
+      "raw_bytes": 30975,
+      "min_bytes": 26751,
+      "sha256_16": "1e2ec8094efabcbc"
+    },
     "nx_ses_gorsellestirici.js": {
       "raw_bytes": 66979,
       "min_bytes": 54625,
       "sha256_16": "c66417fc3c3acb65"
+    },
+    "nx_ust_bar.js": {
+      "raw_bytes": 59724,
+      "min_bytes": 59615,
+      "sha256_16": "b57dd28cd35d9cde"
     },
     "cartridges/k1_child_studio.js": {
       "raw_bytes": 173322,
@@ -23,9 +38,9 @@
       "sha256_16": "b2ef091d0e7660e2"
     },
     "cartridges/k4_acoustic_rd.js": {
-      "raw_bytes": 54776,
-      "min_bytes": 48701,
-      "sha256_16": "1dcdad01d8a8e742"
+      "raw_bytes": 57031,
+      "min_bytes": 50709,
+      "sha256_16": "ce7d2df8740753ea"
     },
     "cartridges/k5_academic.js": {
       "raw_bytes": 33798,
@@ -38,9 +53,9 @@
       "sha256_16": "1451bf3ddc4cd7a1"
     },
     "core/device_sim_3d.js": {
-      "raw_bytes": 49789,
-      "min_bytes": 43427,
-      "sha256_16": "c4590f42b7c57eaf"
+      "raw_bytes": 101648,
+      "min_bytes": 86455,
+      "sha256_16": "da2c0480886616df"
     },
     "core/dsp_bus.js": {
       "raw_bytes": 19514,
@@ -73,9 +88,9 @@
       "sha256_16": "b9f0ee1ed549d00e"
     },
     "core/shell_maestro.js": {
-      "raw_bytes": 61655,
-      "min_bytes": 52180,
-      "sha256_16": "1cee9e59381823d7"
+      "raw_bytes": 61483,
+      "min_bytes": 52020,
+      "sha256_16": "25e85fff8c8e3f33"
     },
     "core/sud_abr_pro.js": {
       "raw_bytes": 22708,
@@ -133,9 +148,9 @@
       "sha256_16": "7df649d6d424458b"
     },
     "core/sud_command_lcd.js": {
-      "raw_bytes": 141524,
-      "min_bytes": 122091,
-      "sha256_16": "f6db2182e3a5298f"
+      "raw_bytes": 141184,
+      "min_bytes": 121759,
+      "sha256_16": "6b27524bc27f4c63"
     },
     "core/sud_edge_guard.js": {
       "raw_bytes": 14555,
@@ -233,9 +248,9 @@
       "sha256_16": "7e2121bff56121ef"
     },
     "core/sud_static_api_shim.js": {
-      "raw_bytes": 43548,
-      "min_bytes": 38344,
-      "sha256_16": "864e927c30f0d721"
+      "raw_bytes": 50665,
+      "min_bytes": 44817,
+      "sha256_16": "094fea6bb501f3a3"
     },
     "core/sud_subpage_chassis.js": {
       "raw_bytes": 6784,
@@ -296,9 +311,24 @@
       "raw_bytes": 1966,
       "min_bytes": 1646,
       "sha256_16": "8b621883b18049f9"
+    },
+    "ust_bar/nx_ub_dil.js": {
+      "raw_bytes": 28826,
+      "min_bytes": 24328,
+      "sha256_16": "0059389937c6882a"
+    },
+    "ust_bar/nx_ub_holo_gyro.js": {
+      "raw_bytes": 32426,
+      "min_bytes": 27491,
+      "sha256_16": "492f6abf36c578f3"
+    },
+    "ust_bar/nx_ub_ses_tts.js": {
+      "raw_bytes": 103570,
+      "min_bytes": 89087,
+      "sha256_16": "83263236f25becec"
     }
   },
-  "total_raw_bytes": 2019178,
-  "total_min_bytes": 1708813,
+  "total_raw_bytes": 2342813,
+  "total_min_bytes": 1994057,
   "verified_by_node": true
 }

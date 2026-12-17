@@ -21,8 +21,9 @@ style.id = "sudeloji-k4-style";
 style.textContent = `
 .k4-root { display: grid; gap: 12px; }
 .k4-disclaimer { font-size: 12px; color: var(--muted); padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); }
-.k4-subnav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 6px; }
-@media (max-width: 640px) { .k4-subnav { grid-template-columns: 1fr; } }
+.k4-subnav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 6px; }
+@media (max-width: 820px) { .k4-subnav { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .k4-subnav { grid-template-columns: 1fr; } }
 .k4-tab { border: 1px solid transparent; background: transparent; color: var(--muted); border-radius: 9px; padding: 9px 10px; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; }
 .k4-tab.active { background: var(--panel); color: var(--ink); border-color: var(--border); }
 .k4-tab svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; }
@@ -127,6 +128,10 @@ evalLensReigDb,
 evalLensReagDb,
 computeSpeechBandAvgReig,
 };
+function nextDetUnit(seedRef) {
+seedRef.s = (Math.imul(seedRef.s, 1664525) + 1013904223) >>> 0;
+return seedRef.s / 4294967296;
+}
 class AcousticRDEngine {
 constructor(externalDsp) {
 this.externalDsp = externalDsp || null;
@@ -153,9 +158,10 @@ this.activeNodes = [];
 }
 buildPinkNoise(sec) {
 const ctx = this.ensureContext(), len = Math.floor(ctx.sampleRate * sec), buf = ctx.createBuffer(1, len, ctx.sampleRate), out = buf.getChannelData(0);
+const prng = { s: (0x5EED118 ^ len) >>> 0 };
 let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
 for (let i = 0; i < len; i++) {
-const w = Math.random() * 2 - 1;
+const w = nextDetUnit(prng) * 2 - 1;
 b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.96900 * b2 + w * 0.1538520;
 b3 = 0.86650 * b3 + w * 0.3104856; b4 = 0.55000 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.0168980;
 out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.12; b6 = w * 0.115926;
@@ -164,6 +170,7 @@ return buf;
 }
 buildSpeechStimulus() {
 const ctx = this.ensureContext(), sr = ctx.sampleRate, buf = ctx.createBuffer(1, Math.floor(sr * 2.2), sr), ch = buf.getChannelData(0);
+const prng = { s: 0x5EED2204 };
 const bands = [
 { s: 0.06, e: 0.52, f0: 150, f1: 740, f2: 1250 },
 { s: 0.62, e: 1.08, f0: 180, f1: 310, f2: 2450 },
@@ -175,7 +182,7 @@ const t = i / sr; let s = 0;
 for (const b of bands) {
 if (t >= b.s && t <= b.e) {
 const p = (t - b.s) / (b.e - b.s);
-s = (0.46 * Math.sin(2 * Math.PI * b.f0 * t) + 0.30 * Math.sin(2 * Math.PI * b.f1 * t) + 0.24 * Math.sin(2 * Math.PI * b.f2 * t) + (p < 0.15 ? (Math.random() * 2 - 1) * 0.35 : 0)) * Math.sin(Math.PI * p) * 0.52;
+s = (0.46 * Math.sin(2 * Math.PI * b.f0 * t) + 0.30 * Math.sin(2 * Math.PI * b.f1 * t) + 0.24 * Math.sin(2 * Math.PI * b.f2 * t) + (p < 0.15 ? (nextDetUnit(prng) * 2 - 1) * 0.35 : 0)) * Math.sin(Math.PI * p) * 0.52;
 break;
 }
 }
@@ -270,6 +277,8 @@ this.getSessionId = opts.getSessionId || (() => null);
 this.getCustomMedia = opts.getCustomMedia || (() => []);
 this.engine = new AcousticRDEngine(opts.dsp);
 this.host = null; this.activeSub = "rem";
+this._detRef = { s: 0x20261216 };
+this._monolitikCtrl = null;
 this.lensParams = {
 r41a: { vol: 180, diam: 1.8, len: 4.0, q: 3.2, gain: 6.5, sign: "boost" },
 r41b: { vol: 75, diam: 1.7, len: 3.5, q: 4.0, gain: 5.5, sign: "boost" },
@@ -291,7 +300,7 @@ this._bindSubNav(); this._bindREM(); this._bindAB(); this._bindBinaural();
 this.refreshMediaSources(); this._renderRemSVG(); this._renderHeadArcSVG(0);
 this.syncAudiogramsFromServer();
 }
-unmount() { this.engine.stopAll(); if (this.host) this.host.innerHTML = ""; }
+unmount() { this.engine.stopAll(); if (this._monolitikCtrl && typeof this._monolitikCtrl.destroy === "function") { this._monolitikCtrl.destroy(); this._monolitikCtrl = null; } if (this.host) this.host.innerHTML = ""; }
 refreshMediaSources() {
 if (!this.host) return;
 const custom = (this.getCustomMedia() || []).map((m) => ({ value: `media:${m.audio_url}`, label: m.label, meta: m.group || "Kayıt" }));
@@ -317,6 +326,7 @@ return `
 <div class="k4-disclaimer">TÜRKPATENT 2026/018596 Pasif Akustik Mercek Ar-Ge Modülü: 41A/41B Helmholtz analitik akustik fizik modeli ve gerçek kulak içi A/B doğrulama konsolu.</div>
 <div class="k4-subnav" role="tablist">
 <button class="k4-tab active" data-k4-tab="rem" type="button"><svg viewBox="0 0 24 24"><path d="M3 17c3-1 5-10 9-10s5 7 9 6"/><path d="M3 20h18"/></svg><span>41A/41B vs REM</span></button>
+<button class="k4-tab" data-k4-tab="monolitik3b" type="button"><svg viewBox="0 0 24 24"><path d="M12 2.5L20 7v10l-8 4.5L4 17V7l8-4.5z"/><path d="M12 21.5V12"/><path d="M20 7l-8 5-8-5"/></svg><span>3B Monolitik Mercek</span></button>
 <button class="k4-tab" data-k4-tab="ab" type="button"><svg viewBox="0 0 24 24"><path d="M6 12h12"/><circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/></svg><span>Mercek A/B Testi</span></button>
 <button class="k4-tab" data-k4-tab="binaural" type="button"><svg viewBox="0 0 24 24"><path d="M4 14a8 8 0 0 1 16 0"/><circle cx="12" cy="15" r="3"/></svg><span>Binaural Lateralizasyon</span></button>
 </div>
@@ -382,6 +392,9 @@ return `
 <div id="k4RemSvgHost" class="k4-svg-box"></div>
 </div>
 </div>
+</section>
+<section class="k4-panel" data-k4-panel="monolitik3b">
+<div id="k4Monolitik3BHost"></div>
 </section>
 <section class="k4-panel" data-k4-panel="ab">
 <div class="k4-grid">
@@ -453,8 +466,29 @@ this.host.querySelectorAll("[data-k4-tab]").forEach((b) => b.classList.toggle("a
 this.host.querySelectorAll("[data-k4-panel]").forEach((p) => p.classList.toggle("active", p.dataset.k4Panel === this.activeSub));
 if (this.activeSub === "rem") this._renderRemSVG();
 if (this.activeSub === "ab") this._renderAbTable();
+if (this.activeSub === "monolitik3b") this._mountMonolitik3B();
 });
 });
+}
+_mountMonolitik3B() {
+const mHost = this.host && this.host.querySelector("#k4Monolitik3BHost");
+if (!mHost) return;
+const fA = computeHelmholtzHz(this.lensParams.r41a.vol, this.lensParams.r41a.diam, this.lensParams.r41a.len);
+const syncParams = {
+conchaDb: Math.max(10, Math.min(16, 10 + Number(this.lensParams.hornDb || 5) * 0.45)),
+helmholtzHz: Math.max(2500, Math.min(4000, fA)),
+helmholtzGainDb: Number(this.lensParams.r41a.gain || 6.5),
+ventMm: Number(this.lensParams.ventMm || 1.2),
+};
+if (this._monolitikCtrl && typeof this._monolitikCtrl.setParams === "function") {
+this._monolitikCtrl.setParams(syncParams);
+return;
+}
+if (global.SudDeviceSim3D && typeof global.SudDeviceSim3D.mountMonolitikAkustikMercek3B === "function") {
+this._monolitikCtrl = global.SudDeviceSim3D.mountMonolitikAkustikMercek3B(mHost, syncParams);
+} else {
+mHost.innerHTML = '<div class="k4-disclaimer">3B Monolitik Akustik Mercek motoru (device_sim_3d.js) yükleniyor...</div>';
+}
 }
 _bindREM() {
 const bind = (id, lbl, fmt, set) => {
@@ -650,7 +684,9 @@ this.host.querySelector("#k4AbPlayABtn").addEventListener("click", () => this.en
 this.host.querySelector("#k4AbPlayBBtn").addEventListener("click", () => this.engine.playLensAudition({ sourceId: this.ab.sourceId, lensOn: true, params: this.lensParams }));
 const gOff = this.host.querySelector("#k4AbGuessOffBtn"), gOn = this.host.querySelector("#k4AbGuessOnBtn");
 this.host.querySelector("#k4AbPlayXBtn").addEventListener("click", () => {
-this.ab.blindXIsOn = Math.random() >= 0.5; gOff.disabled = false; gOn.disabled = false;
+const idx = this.ab.blindTrials + this.ab.blindHits + 1;
+this.ab.blindXIsOn = (Math.floor(nextDetUnit(this._detRef) * 2) + idx) % 2 === 1;
+gOff.disabled = false; gOn.disabled = false;
 this.engine.playLensAudition({ sourceId: this.ab.sourceId, lensOn: this.ab.blindXIsOn, params: this.lensParams });
 this.host.querySelector("#k4AbBlindStatus").textContent = "Kör örnek X çalındı. A mı, B mi?";
 });
@@ -712,7 +748,8 @@ b.addEventListener("click", () => this._handleLatAnswer(z, b));
 zHost.appendChild(b);
 });
 this.host.querySelector("#k4LatTrialBtn").addEventListener("click", () => {
-const t = LAT_ZONES[Math.floor(Math.random() * LAT_ZONES.length)];
+const zIdx = Math.floor(nextDetUnit(this._detRef) * LAT_ZONES.length) % LAT_ZONES.length;
+const t = LAT_ZONES[zIdx];
 this.lat.activeTarget = t; this.lat.startedAt = performance.now(); this._renderHeadArcSVG(null);
 zHost.querySelectorAll("button").forEach((b) => { b.disabled = false; b.classList.remove("hit", "miss"); });
 this.engine.playBinauralStimulus({ itdUs: this.lat.cueMode === "ild" ? 0 : t.itdUs, ildDb: this.lat.cueMode === "itd" ? 0 : t.ildDb, stimType: this.lat.stimType, lensOn: this.lat.lensState === "on", params: this.lensParams });

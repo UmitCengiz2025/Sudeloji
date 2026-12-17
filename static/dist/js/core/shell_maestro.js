@@ -354,9 +354,8 @@ tEl.textContent = "Sudeloji & NexTR İletişim ve Akademik Bağlantılar";
 bEl.innerHTML = `
 <div class="ai-note"><strong>Üretici &amp; Geliştirme:</strong> Ümit CENGİZ &amp; Gemini NEON · <strong>Akademik Uygulayıcı:</strong> Ody. Öğr. Sude CENĞİZ (Başkent Üniversitesi Odyoloji)</div>
 <div class="btn-row">
-<a class="btn ok" href="https://wa.me/?text=Merhaba%20Sudeloji%20NexTR" target="_blank" rel="noopener">WhatsApp İletişim</a>
-<a class="btn primary" href="https://odyoloji.nextr.tr" target="_blank" rel="noopener">https://odyoloji.nextr.tr</a>
-<a class="btn" href="https://nextr.tr" target="_blank" rel="noopener">https://nextr.tr</a>
+<a class="btn ok" href="https://wa.me/?text=Merhaba%20Sudeloji" target="_blank" rel="noopener">WhatsApp İletişim</a>
+<a class="btn primary" href="/index.html">Ana Sayfa</a>
 <a class="btn" href="mailto:destek@nextr.tr">destek@nextr.tr</a>
 </div>
 <div class="btn-row">

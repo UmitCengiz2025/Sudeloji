@@ -670,6 +670,104 @@ return jsonResp({ ok: true, settings: loadJson(LS.SETTINGS, {}) });
 if (p === "/api/media/list") return jsonResp({ items: [], media: [] });
 if (p === "/api/kasa/dashboard") return jsonResp({ balances: { TRY: { in: 0, out: 0, net: 0 }, USD: { in: 0, out: 0, net: 0 }, EUR: { in: 0, out: 0, net: 0 } }, overdue_count: 0, upcoming_installments: [], recent_entries: [] });
 if (p === "/api/kasa/settings") return jsonResp({ doc_type: "e_arsiv", vat_rate: 20, paytr_configured: false, einvoice_configured: false });
+const memSaved = loadJson("sud_static_member_v1", null);
+const otpMap = loadJson("sud_static_otp_map_v1", {});
+const qrMap = loadJson("sud_static_qr_map_v1", {});
+if (p === "/api/public/contact-channels") {
+return jsonResp({ ok: true, email_ready: true, whatsapp_ready: true }, 200);
+}
+if (p === "/api/auth/me") {
+return memSaved
+? jsonResp({ ok: true, authenticated: true, member_id: memSaved.member_id || "SUD-YEREL", role: memSaved.role || "uye", is_admin: String(memSaved.role || "").toLowerCase() === "admin", full_name: memSaved.full_name || "Üye", email: memSaved.email || "", device_hes: hes, modules: [], allowed_sections: ["cihazlar", "tanitim", "uyelik"] }, 200)
+: jsonResp({ ok: true, authenticated: false, member_id: "", role: "misafir", is_admin: false, full_name: "Misafir (Üyeliksiz Deneme)", email: "", device_hes: hes, modules: [], allowed_sections: ["cihazlar", "tanitim", "uyelik"] }, 200);
+}
+if (p === "/api/public/verify-contact/request" && method === "POST") {
+const vid = "VRF-" + Date.now().toString(36).toUpperCase();
+const dcode = String(100000 + (Date.now() % 899999));
+otpMap[vid] = { code: dcode, target: body.target || "", channel: body.channel || "email" };
+saveJson("sud_static_otp_map_v1", otpMap);
+return jsonResp({ ok: true, verify_id: vid, target: body.target || "", delivery_status: "demo", demo_code: dcode, delivery_note: "Yerel doğrulama kodu üretildi." }, 200);
+}
+if (p === "/api/public/verify-contact/confirm" && method === "POST") {
+const rec = otpMap[body.verify_id];
+if (!rec || String(rec.code) !== String(body.code || "").trim()) {
+return jsonResp({ error: "Doğrulama kodu geçersiz." }, 400);
+}
+return jsonResp({ ok: true, verified: true, target: rec.target }, 200);
+}
+if (p === "/api/public/register" && method === "POST") {
+const newMem = {
+member_id: "SUD-" + Date.now().toString(36).toUpperCase(),
+full_name: body.full_name || "Sudeloji Üyesi",
+email: body.email || "",
+phone: body.phone || "",
+account_type: body.account_type || "clinical",
+org_name: body.org_name || "",
+city: body.city || "",
+status: "trial",
+role: "uye",
+email_verified: Boolean(body.email_verified),
+phone_verified: Boolean(body.phone_verified),
+consents: body.consents || {},
+};
+saveJson("sud_static_member_v1", newMem);
+const stNew = { stamped: true, stamp_id: "SUD-DMP-" + Date.now().toString(36).toUpperCase(), stamped_at_utc: utcIso(), device_hes: hes };
+saveJson("nx_sozlesme_kalici_damga_v1", stNew);
+return jsonResp({ ok: true, member: newMem, session_token: "SUD-TOK-" + Date.now().toString(36), contract_stamp: stNew }, 200);
+}
+if (p === "/api/public/member/update" && method === "POST") {
+const updMem = Object.assign({}, memSaved || { member_id: body.member_id || ("SUD-" + Date.now().toString(36).toUpperCase()), status: "trial", role: "uye" }, body);
+saveJson("sud_static_member_v1", updMem);
+return jsonResp({ ok: true, member: updMem }, 200);
+}
+if (p === "/api/public/recognize") {
+return memSaved ? jsonResp({ ok: true, recognized: true, member: memSaved }, 200) : jsonResp({ ok: true, recognized: false, member: null }, 200);
+}
+if (p === "/api/public/contract/status") {
+return jsonResp(loadJson("nx_sozlesme_kalici_damga_v1", { ok: true, stamped: false, device_hes: hes }), 200);
+}
+if (p === "/api/public/contract/stamp" && method === "POST") {
+const st = { ok: true, stamped: true, stamp_id: "SUD-DMP-" + Date.now().toString(36).toUpperCase(), stamped_at_utc: utcIso(), device_hes: hes };
+saveJson("nx_sozlesme_kalici_damga_v1", st);
+return jsonResp({ ok: true, stamp: st }, 200);
+}
+if (p === "/api/auth/hes-login" && method === "POST") {
+return memSaved ? jsonResp({ ok: true, member: memSaved, session_token: "SUD-HES-" + Date.now().toString(36) }, 200) : jsonResp({ error: "Cihaz HES kaydı bulunamadı." }, 404);
+}
+if (p === "/api/auth/passwordless/request-otp" && method === "POST") {
+if (!memSaved) return jsonResp({ not_registered: true, error: "Kayıtlı üyelik bulunamadı." }, 404);
+if (body.check_only) return jsonResp({ ok: true, resolved_channel: body.channel || "phone", resolved_target: body.target || memSaved.phone || memSaved.email, member_name: memSaved.full_name || "" }, 200);
+const lvid = "LVF-" + Date.now().toString(36).toUpperCase();
+const lcode = String(100000 + (Date.now() % 899999));
+otpMap[lvid] = { code: lcode, target: body.target || "", channel: body.channel || "phone" };
+saveJson("sud_static_otp_map_v1", otpMap);
+return jsonResp({ ok: true, verify_id: lvid, resolved_target: body.target || "", resolved_channel: body.channel || "phone", delivery_status: "demo", demo_code: lcode, delivery_note: "Yerel giriş kodu üretildi." }, 200);
+}
+if (p === "/api/auth/passwordless/verify" && method === "POST") {
+const lrec = otpMap[body.verify_id];
+if (!lrec || String(lrec.code) !== String(body.code || "").trim()) return jsonResp({ error: "Giriş kodu hatalı." }, 400);
+return jsonResp({ ok: true, member: memSaved || { member_id: "SUD-YEREL", full_name: "Üye", role: "uye" }, role: (memSaved && memSaved.role) || "uye", session_token: "SUD-OTP-" + Date.now().toString(36) }, 200);
+}
+if (p === "/api/auth/qr-challenge" && method === "POST") {
+const cid = "QR-" + Date.now().toString(36).toUpperCase();
+qrMap[cid] = { status: "pending", expires_in: 60 };
+saveJson("sud_static_qr_map_v1", qrMap);
+return jsonResp({ ok: true, challenge_id: cid, expires_in: 60, qr_svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="110" height="110"><rect width="100" height="100" fill="#fff"/><rect x="8" y="8" width="24" height="24" fill="#111"/><rect x="68" y="8" width="24" height="24" fill="#111"/><rect x="8" y="68" width="24" height="24" fill="#111"/><rect x="42" y="42" width="16" height="16" fill="#111"/></svg>' }, 200);
+}
+if (p === "/api/auth/qr-approve" && method === "POST") {
+const acId = String(body.challenge_id || "").trim().toUpperCase();
+qrMap[acId] = { status: "approved", session_token: "SUD-QR-" + Date.now().toString(36), member_id: (memSaved && memSaved.member_id) || "SUD-YEREL" };
+saveJson("sud_static_qr_map_v1", qrMap);
+return jsonResp({ ok: true, challenge_id: acId, status: "approved" }, 200);
+}
+if (p.startsWith("/api/auth/qr-status/")) {
+const qid = decodeURIComponent(p.slice("/api/auth/qr-status/".length));
+return jsonResp(qrMap[qid] || { ok: true, status: "pending" }, 200);
+}
+if (p === "/api/auth/logout" || p === "/api/auth/forget-device") {
+try { localStorage.removeItem("sud_auth_session_token"); } catch {}
+return jsonResp({ ok: true }, 200);
+}
 return jsonResp({ ok: true, mode: "static_pwa", device_hes: hes });
 };
 const OrigWS = global.WebSocket;

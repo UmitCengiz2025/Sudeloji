@@ -29,6 +29,7 @@ const DEVICE_META = {
 "rt60":             { ad: "RT60 Akustik Yankılanma", family: "vestibular_acoustic", model: "T30/EDT Oda Akustik Analizi" },
 "hit":              { ad: "HIT Akustik Test Kutusu", family: "vestibular_acoustic", model: "IEC 60118-7 OSPL90/FOG" },
 "coupler-box":      { ad: "2cc Akustik Coupler Kutusu", family: "vestibular_acoustic", model: "ANSI S3.7 RETSPL Referans" },
+"monolitik_akustik_mercek_3b": { ad: "3 Bölgeli Monolitik Pasif Akustik Mercek", family: "monolitik_lens", model: "Concha + Esnek Boğaz + 3B Helmholtz + Mini IEM" },
 };
 function normSlug(raw) {
 const k = String(raw || "").trim().toLowerCase().replace(/_/g, "-");
@@ -40,6 +41,13 @@ if (k === "rem_fit") return "rem-fit";
 if (k === "coupler_box") return "coupler-box";
 if (k === "yenidogan") return "yenidogan-tarama";
 if (k === "koklear" || k === "ci") return "koklear-implant";
+if (
+k === "monolitik-akustik-mercek-3b"
+|| k === "akustik-mercek"
+|| k === "akustik-mercek-3b"
+|| k === "pasif-akustik-mercek"
+|| k === "monolitik-mercek"
+) return "monolitik_akustik_mercek_3b";
 return DEVICE_META[k] ? k : "";
 }
 function resolveSlug() {
@@ -614,6 +622,13 @@ drawSceneOnCanvas(document.getElementById("sud3dCanvas"));
 drawWaveCanvas(document.getElementById("sud3dWaveCanvas"));
 }
 function refreshHostContents() {
+if (state.slug === "monolitik_akustik_mercek_3b") {
+const wrap = document.getElementById("sud3dConsoleWrap");
+if (wrap) mountMonolitikAkustikMercek3B(wrap, { onClose: close });
+const modalCard = document.getElementById("sud3dModalCard");
+if (modalCard) mountMonolitikAkustikMercek3B(modalCard, { onClose: close });
+return;
+}
 const wrap = document.getElementById("sud3dConsoleWrap");
 if (wrap) {
 wrap.innerHTML = renderPanelHtml(state.slug, false);
@@ -921,6 +936,927 @@ ensureHeadToggleButton();
 global.addEventListener("resize", () => {
 if (state.open) drawActiveScene();
 });
+function project3DTo2D(x, y, z, yawDeg, pitchDeg, cx, cy, scale) {
+return proj3D(x, y, z, yawDeg, pitchDeg, cx, cy, scale);
+}
+const MONOLITIK_PARTS = [
+{
+id: "zone1",
+step: 1,
+side: "left",
+shortLabel: "1 · Concha",
+title: "Bölge 1 · Dış Kulak Çukuru (Concha) Toplayıcısı",
+spec: "Kapaksız şeffaf huni (+12 dB pasif toplama); kulak arkası boş, gözlükle çakışmaz.",
+color: "#38bdf8",
+imgAnchor3B: { nx: 0.30, ny: 0.38 },
+imgAnchorExpl: { nx: 0.18, ny: 0.50 },
+},
+{
+id: "zone4",
+step: 4,
+side: "left",
+shortLabel: "4 · Mini IEM",
+title: "Bölge 4 · Takılabilir Mini IEM Kulaklık Ünitesi",
+spec: "Çok sürücülü şeffaf IEM; Ortam Modunda ayrılır, Dijital Modda 2. bölgeye kilitlenir.",
+color: "#a78bfa",
+imgAnchor3B: { nx: 0.43, ny: 0.63 },
+imgAnchorExpl: { nx: 0.83, ny: 0.50 },
+},
+{
+id: "zone2",
+step: 2,
+side: "right",
+shortLabel: "2 · Esnek Boğaz",
+title: "Bölge 2 · Esnek Geçiş Boğazı & Döner Halka",
+spec: "Sızdırmaz elastomer yaka + döner halkayla -18 dB pasif kısma ve tiz/bas dengesi.",
+color: "#22d3ee",
+imgAnchor3B: { nx: 0.51, ny: 0.65 },
+imgAnchorExpl: { nx: 0.38, ny: 0.49 },
+},
+{
+id: "zone3",
+step: 3,
+side: "right",
+shortLabel: "3A/3B · Kanal",
+title: "Bölge 3A & 3B · Ayrılabilir Kanal İçi 3B Mercek",
+spec: "Yıkanabilir ikili kabuk içinde 2.5–4 kHz Helmholtz odacıkları ve 1.2 mm vent tüpü.",
+color: "#34d399",
+imgAnchor3B: { nx: 0.70, ny: 0.56 },
+imgAnchorExpl: { nx: 0.60, ny: 0.31 },
+},
+];
+function evalMonolitikAcousticResponse(params) {
+const p = Object.assign({
+conchaDb: 12.0,
+helmholtzHz: 3150,
+helmholtzGainDb: 6.5,
+attenuationDb: 0.0,
+tiltDb: 0.0,
+ventMm: 1.2,
+workMode: "passive",
+}, params || {});
+const freqs = [125, 250, 500, 750, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 6000, 8000];
+const f0 = Math.max(2500, Math.min(4000, Number(p.helmholtzHz) || 3150));
+const conchaMax = Math.max(10, Math.min(16, Number(p.conchaDb) || 12));
+const attDb = Math.max(-18, Math.min(0, Number(p.attenuationDb) || 0));
+const tiltDb = Math.max(-4, Math.min(4, Number(p.tiltDb) || 0));
+const ventMm = Math.max(0.4, Math.min(2.4, Number(p.ventMm) || 1.2));
+const isDigital = p.workMode === "digital";
+const points = freqs.map((f) => {
+const logRConcha = (Math.log2(f) - Math.log2(2600)) / 1.45;
+const conchaGain = conchaMax * Math.exp(-logRConcha * logRConcha * 0.72);
+const qH = 1.65;
+const dH = (f / f0) - (f0 / f);
+const helmGain = (Number(p.helmholtzGainDb) || 6.5) / (1 + dH * dH * qH * qH);
+const ventCut = 110 + ventMm * 145;
+const ventLoss = f < ventCut ? -Math.min(8.5, ((ventCut - f) / ventCut) * ventMm * 3.0) : 0;
+const tiltWeight = Math.max(-1, Math.min(1, (Math.log2(f) - Math.log2(1200)) / 2.2));
+const digitalBoost = isDigital ? (2.2 * Math.exp(-Math.pow((Math.log2(f) - Math.log2(2200)) / 1.9, 2))) : 0;
+const totalDb = conchaGain + helmGain + ventLoss + attDb + tiltDb * tiltWeight + digitalBoost;
+return {
+freqHz: f,
+conchaDb: Math.round(conchaGain * 10) / 10,
+helmholtzDb: Math.round(helmGain * 10) / 10,
+totalDb: Math.round(totalDb * 10) / 10,
+};
+});
+const peakPt = points.reduce((best, cur) => (cur.totalDb > best.totalDb ? cur : best), points[0]);
+return {
+freqs,
+points,
+peakFreqHz: peakPt.freqHz,
+peakGainDb: peakPt.totalDb,
+conchaDb: conchaMax,
+helmholtzHz: f0,
+attenuationDb: attDb,
+tiltDb,
+ventMm,
+workMode: p.workMode,
+};
+}
+function injectMonolitikStyles() {
+if (document.getElementById("sudMl3dStyles")) return;
+const st = document.createElement("style");
+st.id = "sudMl3dStyles";
+st.textContent = `
+.ml3d-root{width:100%;max-width:100%;box-sizing:border-box;border:1px solid var(--nx-border,#cbd5e1);border-radius:10px;background:var(--nx-surface,#ffffff);color:var(--nx-text,#0f172a);overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;}
+.ml3d-root:fullscreen,.ml3d-root:-webkit-full-screen{width:100vw;height:100vh;display:flex;flex-direction:column;border-radius:0;overflow:auto;background:var(--nx-surface,#f8fafc);}
+.ml3d-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--nx-border,#cbd5e1);background:var(--nx-surface-alt,#f8fafc);flex-wrap:wrap;}
+.ml3d-brand{display:flex;align-items:center;gap:8px;min-width:0;}
+.ml3d-title{font-size:13px;font-weight:600;color:var(--nx-text,#0f172a);line-height:1.25;}
+.ml3d-sub{font-size:11px;color:var(--nx-muted,#64748b);line-height:1.25;}
+.ml3d-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.ml3d-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:28px;padding:4px 9px;border:1px solid var(--nx-border,#cbd5e1);border-radius:6px;background:var(--nx-surface,#ffffff);color:var(--nx-text,#0f172a);font-size:11.5px;font-weight:500;cursor:pointer;line-height:1.2;white-space:nowrap;}
+.ml3d-btn:hover{border-color:#0284c7;color:#0284c7;}
+.ml3d-btn.is-on{border-color:#0284c7;background:rgba(2,132,199,0.10);color:#0284c7;font-weight:600;}
+.ml3d-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;border-bottom:1px solid var(--nx-border,#cbd5e1);background:var(--nx-surface,#ffffff);flex-wrap:wrap;}
+.ml3d-seg{display:inline-flex;align-items:center;gap:3px;padding:2px;border:1px solid var(--nx-border,#cbd5e1);border-radius:7px;background:var(--nx-surface-alt,#f8fafc);flex-wrap:wrap;}
+.ml3d-seg-btn{border:1px solid transparent;background:transparent;color:var(--nx-muted,#475569);padding:4px 9px;border-radius:5px;font-size:11.5px;font-weight:500;cursor:pointer;}
+.ml3d-seg-btn.is-on{background:var(--nx-surface,#ffffff);color:#0284c7;border-color:var(--nx-border,#cbd5e1);font-weight:600;}
+.ml3d-body{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,0.85fr);gap:10px;padding:10px;box-sizing:border-box;width:100%;align-items:stretch;}
+.ml3d-root:fullscreen .ml3d-body{flex:1;min-height:0;}
+.ml3d-stage{position:relative;border:1px solid #1e293b;border-radius:9px;background:#0b0f19;overflow:hidden;min-height:390px;touch-action:none;user-select:none;}
+.ml3d-root:fullscreen .ml3d-stage{min-height:500px;}
+.ml3d-canvas{display:block;width:100%;height:100%;min-height:390px;cursor:grab;touch-action:none;}
+.ml3d-canvas:active{cursor:grabbing;}
+.ml3d-banana-wrap{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#0b0f19;padding:14px;box-sizing:border-box;}
+.ml3d-banana-wrap.is-on{display:flex;}
+.ml3d-banana-img{max-width:74%;max-height:84%;width:auto;height:auto;object-fit:contain;border-radius:8px;display:block;pointer-events:none;transition:transform 0.16s ease-out;}
+.ml3d-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;}
+.ml3d-card{cursor:pointer;pointer-events:auto;}
+.ml3d-hud-top{position:absolute;left:10px;top:9px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;pointer-events:none;z-index:2;}
+.ml3d-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;border:1px solid rgba(148,163,184,0.28);background:rgba(11,15,25,0.82);color:#e2e8f0;font-size:10.5px;font-weight:500;}
+.ml3d-hud-bot{position:absolute;left:10px;right:10px;bottom:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none;z-index:2;flex-wrap:wrap;}
+.ml3d-side{display:flex;flex-direction:column;gap:8px;min-width:0;}
+.ml3d-box{border:1px solid var(--nx-border,#cbd5e1);border-radius:8px;padding:9px 10px;background:var(--nx-surface-alt,#f8fafc);display:flex;flex-direction:column;gap:6px;min-width:0;}
+.ml3d-box-title{font-size:11.5px;font-weight:600;color:var(--nx-text,#0f172a);display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.ml3d-slider-row{display:flex;flex-direction:column;gap:3px;}
+.ml3d-slider-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--nx-muted,#475569);}
+.ml3d-slider-val{font-weight:600;color:var(--nx-text,#0f172a);font-variant-numeric:tabular-nums;}
+.ml3d-range{width:100%;accent-color:#0284c7;cursor:pointer;margin:0;}
+.ml3d-tour-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;}
+.ml3d-tour-btn{padding:4px 3px;font-size:11px;border:1px solid var(--nx-border,#cbd5e1);border-radius:5px;background:var(--nx-surface,#ffffff);color:var(--nx-text,#0f172a);cursor:pointer;text-align:center;font-weight:500;}
+.ml3d-tour-btn.is-on{border-color:#0284c7;background:rgba(2,132,199,0.12);color:#0284c7;font-weight:600;}
+.ml3d-kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
+.ml3d-kpi{border:1px solid var(--nx-border,#cbd5e1);border-radius:6px;padding:5px 7px;background:var(--nx-surface,#ffffff);}
+.ml3d-kpi-lbl{font-size:10px;color:var(--nx-muted,#64748b);}
+.ml3d-kpi-val{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--nx-text,#0f172a);}
+.ml3d-freq-svg{display:block;width:100%;height:112px;border:1px solid var(--nx-border,#cbd5e1);border-radius:6px;background:var(--nx-surface,#ffffff);}
+.ml3d-tour-detail{font-size:11.5px;line-height:1.4;color:var(--nx-text,#0f172a);padding:6px 8px;border:1px solid var(--nx-border,#cbd5e1);border-radius:6px;background:var(--nx-surface,#ffffff);}
+html[data-theme="dark"] .ml3d-root,html[data-theme="dark"] .ml3d-bar,html[data-theme="dark"] .ml3d-btn,html[data-theme="dark"] .ml3d-tour-btn,html[data-theme="dark"] .ml3d-kpi,html[data-theme="dark"] .ml3d-freq-svg,html[data-theme="dark"] .ml3d-tour-detail{background:#111827;color:#f1f5f9;border-color:#334155;}
+html[data-theme="dark"] .ml3d-head,html[data-theme="dark"] .ml3d-box,html[data-theme="dark"] .ml3d-seg{background:#0f172a;color:#e2e8f0;border-color:#334155;}
+html[data-theme="dark"] .ml3d-seg-btn.is-on{background:#1e293b;color:#38bdf8;border-color:#475569;}
+@media (max-width: 960px){
+.ml3d-body{grid-template-columns:minmax(0,1fr);}
+.ml3d-stage,.ml3d-canvas{min-height:330px;}
+}
+@media (max-width: 480px){
+.ml3d-head,.ml3d-bar{padding:6px 8px;}
+.ml3d-body{padding:7px;gap:8px;}
+.ml3d-stage,.ml3d-canvas{min-height:280px;}
+.ml3d-banana-img{max-width:92%;max-height:74%;}
+}
+`;
+document.head.appendChild(st);
+}
+function mountMonolitikAkustikMercek3B(hostEl, options) {
+if (!hostEl) return null;
+injectMonolitikStyles();
+const opts = options || {};
+const onClose = typeof opts.onClose === "function" ? opts.onClose : null;
+const st = {
+yaw: -24,
+pitch: 14,
+zoom: Number(opts.zoom || 1.0),
+explodePct: Number(opts.explodePct != null ? opts.explodePct : 0),
+workMode: opts.workMode === "digital" ? "digital" : "passive",
+viewMode: opts.viewMode || "scene3d", // scene3d | banana_cross | banana_exploded
+showLabels: opts.showLabels !== false,
+activeStep: Number(opts.activeStep || 0), // 0 = tumu, 1..4 = odak adimi
+conchaDb: Number(opts.conchaDb != null ? opts.conchaDb : 12.0),
+helmholtzHz: Number(opts.helmholtzHz != null ? opts.helmholtzHz : 3150),
+helmholtzGainDb: Number(opts.helmholtzGainDb != null ? opts.helmholtzGainDb : 6.5),
+attenuationDb: Number(opts.attenuationDb != null ? opts.attenuationDb : 0.0),
+tiltDb: Number(opts.tiltDb != null ? opts.tiltDb : 0.0),
+ventMm: Number(opts.ventMm != null ? opts.ventMm : 1.2),
+};
+hostEl.innerHTML = `
+<div class="ml3d-root" id="ml3dRoot" data-no-swipe="1">
+<div class="ml3d-head">
+<div class="ml3d-brand">
+${CUBE_3D_SVG}
+<div>
+<div class="ml3d-title">3 Bölgeli Monolitik Pasif Akustik Mercek · Etkileşimli 3B &amp; Patlatılmış Sunum</div>
+<div class="ml3d-sub">Bölge 1 (Concha) · Bölge 2 (Esnek Boğaz + Döner Halka) · Bölge 3A/3B (Helmholtz + 1.2 mm Vent) · Bölge 4 (Mini IEM)</div>
+</div>
+</div>
+<div class="ml3d-actions">
+<button type="button" class="ml3d-btn ${st.showLabels ? "is-on" : ""}" id="ml3dLabelsBtn" title="Lider çizgili açıklamaları aç/kapat">Etiketleri ${st.showLabels ? "Gizle" : "Göster"}</button>
+<button type="button" class="ml3d-btn" id="ml3dTourNextBtn" title="Adım adım parça sunum turu">Sunum Turu (1→4)</button>
+<button type="button" class="ml3d-btn" id="ml3dZoomOutBtn" title="Uzaklaştır">−</button>
+<button type="button" class="ml3d-btn" id="ml3dZoomInBtn" title="Yakınlaştır">+</button>
+<button type="button" class="ml3d-btn" id="ml3dResetBtn" title="360° açıyı sıfırla">Sıfırla</button>
+<button type="button" class="ml3d-btn" id="ml3dFsBtn" title="Tam Ekran Sunum">Tam Ekran</button>
+${onClose ? `<button type="button" class="ml3d-btn" id="ml3dCloseBtn">Kapat</button>` : ""}
+</div>
+</div>
+<div class="ml3d-bar">
+<div class="ml3d-seg" role="tablist" aria-label="Görünüm Sekmesi">
+<button type="button" class="ml3d-seg-btn ${st.viewMode === "scene3d" ? "is-on" : ""}" data-ml3d-view="scene3d">Etkileşimli 3B Sahne</button>
+<button type="button" class="ml3d-seg-btn ${st.viewMode === "banana_cross" ? "is-on" : ""}" data-ml3d-view="banana_cross">Banana Studio Kesit</button>
+<button type="button" class="ml3d-seg-btn ${st.viewMode === "banana_exploded" ? "is-on" : ""}" data-ml3d-view="banana_exploded">Banana Patlatılmış</button>
+</div>
+<div class="ml3d-seg" role="group" aria-label="Çalışma Modu">
+<button type="button" class="ml3d-seg-btn ${st.workMode === "passive" ? "is-on" : ""}" data-ml3d-mode="passive">Pasif Ortam Modu</button>
+<button type="button" class="ml3d-seg-btn ${st.workMode === "digital" ? "is-on" : ""}" data-ml3d-mode="digital">Dijital Yayın / Müzik Modu</button>
+</div>
+</div>
+<div class="ml3d-body">
+<div class="ml3d-stage" id="ml3dStage" data-no-swipe="1">
+<canvas class="ml3d-canvas" id="ml3dCanvas"></canvas>
+<div class="ml3d-banana-wrap" id="ml3dBananaWrap">
+<img class="ml3d-banana-img" id="ml3dBananaImg" alt="3 Bölgeli Monolitik Pasif Akustik Mercek Stüdyo Kesiti" src="/static/img/devices/akustik_mercek_3bolge.png" />
+</div>
+<svg class="ml3d-svg" id="ml3dCalloutSvg" aria-label="Dinamik SVG Parça Açıklamaları"></svg>
+<div class="ml3d-hud-top">
+<span class="ml3d-pill" id="ml3dModePill">Pasif Ortam Modu</span>
+<span class="ml3d-pill" id="ml3dExplodePill">Bütünleşik %0</span>
+</div>
+<div class="ml3d-hud-bot">
+<span class="ml3d-pill" id="ml3dAnglePill">360° Sürükle · Tekerlek Yakınlaştır</span>
+<span class="ml3d-pill" id="ml3dStepPill">Tüm Bileşenler</span>
+</div>
+</div>
+<div class="ml3d-side">
+<div class="ml3d-box">
+<div class="ml3d-box-title">
+<span>Parça Ayırma &amp; Kalibrasyon</span>
+<span id="ml3dQuickBadge" style="font-size:10.5px;color:#0284c7;">3B Eksen</span>
+</div>
+<div class="ml3d-slider-row">
+<div class="ml3d-slider-head"><span>Bütünleşik %0 ↔ Patlatılmış Görünüm %100</span><span class="ml3d-slider-val" id="ml3dExplodeVal">%${st.explodePct}</span></div>
+<input class="ml3d-range" id="ml3dExplodeSlider" type="range" min="0" max="100" step="1" value="${st.explodePct}" />
+</div>
+<div class="ml3d-slider-row">
+<div class="ml3d-slider-head"><span>2. Bölge Döner Halka Kısma (0 ↔ -18 dB)</span><span class="ml3d-slider-val" id="ml3dAttenVal">${st.attenuationDb.toFixed(0)} dB</span></div>
+<input class="ml3d-range" id="ml3dAttenSlider" type="range" min="-18" max="0" step="1" value="${st.attenuationDb}" />
+</div>
+<div class="ml3d-slider-row">
+<div class="ml3d-slider-head"><span>Concha Toplayıcı Kazancı (+10 ↔ +16 dB)</span><span class="ml3d-slider-val" id="ml3dConchaVal">+${st.conchaDb.toFixed(1)} dB</span></div>
+<input class="ml3d-range" id="ml3dConchaSlider" type="range" min="10" max="16" step="0.5" value="${st.conchaDb}" />
+</div>
+<div class="ml3d-slider-row">
+<div class="ml3d-slider-head"><span>Tiz / Bas Döner Denge Halkası</span><span class="ml3d-slider-val" id="ml3dTiltVal">${st.tiltDb >= 0 ? "+" : ""}${st.tiltDb.toFixed(1)} dB</span></div>
+<input class="ml3d-range" id="ml3dTiltSlider" type="range" min="-4" max="4" step="0.5" value="${st.tiltDb}" />
+</div>
+</div>
+<div class="ml3d-box">
+<div class="ml3d-box-title">
+<span>Adım Adım Sunum Turu</span>
+<button type="button" class="ml3d-btn" id="ml3dTourPrevBtn" style="min-height:22px;padding:2px 6px;font-size:10.5px;">← Önceki</button>
+</div>
+<div class="ml3d-tour-nav">
+<button type="button" class="ml3d-tour-btn ${st.activeStep === 0 ? "is-on" : ""}" data-ml3d-step="0">Tümü</button>
+<button type="button" class="ml3d-tour-btn ${st.activeStep === 1 ? "is-on" : ""}" data-ml3d-step="1">1·Concha</button>
+<button type="button" class="ml3d-tour-btn ${st.activeStep === 2 ? "is-on" : ""}" data-ml3d-step="2">2·Boğaz</button>
+<button type="button" class="ml3d-tour-btn ${st.activeStep === 3 ? "is-on" : ""}" data-ml3d-step="3">3·Kanal</button>
+<button type="button" class="ml3d-tour-btn ${st.activeStep === 4 ? "is-on" : ""}" data-ml3d-step="4">4·IEM</button>
+</div>
+<div class="ml3d-tour-detail" id="ml3dTourDetail"></div>
+</div>
+<div class="ml3d-box">
+<div class="ml3d-box-title">
+<span>Deterministik Akustik Fizik Eğrisi</span>
+<span style="font-size:10.5px;color:var(--nx-muted,#64748b);">1.2 mm Vent · 2.5–4 kHz</span>
+</div>
+<div class="ml3d-kpi-grid">
+<div class="ml3d-kpi"><div class="ml3d-kpi-lbl">Tepe Yanıt / Frekans</div><div class="ml3d-kpi-val" id="ml3dKpiPeak">—</div></div>
+<div class="ml3d-kpi"><div class="ml3d-kpi-lbl">Mod &amp; Dalga Yolu</div><div class="ml3d-kpi-val" id="ml3dKpiPath">—</div></div>
+</div>
+<svg class="ml3d-freq-svg" id="ml3dFreqSvg" viewBox="0 0 320 112"></svg>
+</div>
+</div>
+</div>
+</div>
+`;
+const rootEl = hostEl.querySelector("#ml3dRoot");
+const stageEl = hostEl.querySelector("#ml3dStage");
+const canvas = hostEl.querySelector("#ml3dCanvas");
+const bananaWrap = hostEl.querySelector("#ml3dBananaWrap");
+const bananaImg = hostEl.querySelector("#ml3dBananaImg");
+const calloutSvg = hostEl.querySelector("#ml3dCalloutSvg");
+const freqSvg = hostEl.querySelector("#ml3dFreqSvg");
+const anchors2D = {};
+let dragActive = false;
+let lastPt = { x: 0, y: 0 };
+function renderStepDetail() {
+const box = hostEl.querySelector("#ml3dTourDetail");
+const pill = hostEl.querySelector("#ml3dStepPill");
+const part = MONOLITIK_PARTS.find((x) => x.step === st.activeStep);
+if (part) {
+if (box) box.innerHTML = `<strong style="color:${part.color};">${esc(part.title)}</strong><br><span style="opacity:0.85;">${esc(part.spec)}</span>`;
+if (pill) pill.textContent = `Adım ${part.step}/4 · ${part.shortLabel}`;
+} else {
+if (box) box.innerHTML = `<strong>Tam Bütünleşik Sistem (1 → 4)</strong><br><span style="opacity:0.85;">Concha pasif toplaması (${st.conchaDb.toFixed(1)} dB), esnek seri ayar halkası (${st.attenuationDb.toFixed(0)} dB) ve 3B Helmholtz çekirdeği eşzamanlı çalışır.</span>`;
+if (pill) pill.textContent = "Tüm Bileşenler (1–4)";
+}
+hostEl.querySelectorAll("[data-ml3d-step]").forEach((b) => {
+b.classList.toggle("is-on", Number(b.getAttribute("data-ml3d-step")) === st.activeStep);
+});
+}
+function drawCylinderRing(ctx, centerX, y0, zOff, rOuter, rInner, lenX, rotYaw, rotPitch, cx, cy, zoom, strokeCol, fillCol, alpha) {
+const segs = 16;
+const ptsF = [];
+const ptsB = [];
+const x1 = centerX - lenX * 0.5;
+const x2 = centerX + lenX * 0.5;
+for (let i = 0; i < segs; i++) {
+const th = (i / segs) * Math.PI * 2;
+const py = y0 + Math.cos(th) * rOuter;
+const pz = zOff + Math.sin(th) * rOuter;
+ptsF.push(project3DTo2D(x1, py, pz, rotYaw, rotPitch, cx, cy, zoom));
+ptsB.push(project3DTo2D(x2, py, pz, rotYaw, rotPitch, cx, cy, zoom));
+}
+ctx.save();
+ctx.globalAlpha = alpha;
+for (let i = 0; i < segs; i++) {
+const j = (i + 1) % segs;
+ctx.beginPath();
+ctx.moveTo(ptsF[i].x, ptsF[i].y);
+ctx.lineTo(ptsB[i].x, ptsB[i].y);
+ctx.lineTo(ptsB[j].x, ptsB[j].y);
+ctx.lineTo(ptsF[j].x, ptsF[j].y);
+ctx.closePath();
+ctx.fillStyle = fillCol;
+ctx.fill();
+if (i % 2 === 0) {
+ctx.strokeStyle = strokeCol;
+ctx.lineWidth = 0.85;
+ctx.stroke();
+}
+}
+if (rInner > 0) {
+const inPts = [];
+for (let i = 0; i < segs; i++) {
+const th = (i / segs) * Math.PI * 2;
+inPts.push(project3DTo2D(x1, y0 + Math.cos(th) * rInner, zOff + Math.sin(th) * rInner, rotYaw, rotPitch, cx, cy, zoom));
+}
+ctx.beginPath();
+ctx.moveTo(inPts[0].x, inPts[0].y);
+for (let i = 1; i < inPts.length; i++) ctx.lineTo(inPts[i].x, inPts[i].y);
+ctx.closePath();
+ctx.strokeStyle = strokeCol;
+ctx.lineWidth = 1.1;
+ctx.stroke();
+}
+ctx.restore();
+}
+function drawSplitCanalShell(ctx, baseX, splitSign, expRatio, cx, cy, alpha) {
+const yShift = splitSign * expRatio * 34;
+const segs = 12;
+const arcStart = splitSign < 0 ? Math.PI * 0.06 : Math.PI * 1.06;
+const arcEnd = splitSign < 0 ? Math.PI * 0.94 : Math.PI * 1.94;
+const profile = [
+{ x: baseX - 36, r: 28 },
+{ x: baseX - 10, r: 24 },
+{ x: baseX + 18, r: 19 },
+{ x: baseX + 42, r: 14 },
+];
+ctx.save();
+ctx.globalAlpha = alpha;
+for (let s = 0; s < profile.length - 1; s++) {
+const pA = profile[s];
+const pB = profile[s + 1];
+for (let i = 0; i < segs; i++) {
+const th1 = arcStart + ((arcEnd - arcStart) * i) / segs;
+const th2 = arcStart + ((arcEnd - arcStart) * (i + 1)) / segs;
+const q = [
+project3DTo2D(pA.x, yShift - Math.sin(th1) * pA.r, Math.cos(th1) * pA.r, st.yaw, st.pitch, cx, cy, st.zoom),
+project3DTo2D(pB.x, yShift - Math.sin(th1) * pB.r, Math.cos(th1) * pB.r, st.yaw, st.pitch, cx, cy, st.zoom),
+project3DTo2D(pB.x, yShift - Math.sin(th2) * pB.r, Math.cos(th2) * pB.r, st.yaw, st.pitch, cx, cy, st.zoom),
+project3DTo2D(pA.x, yShift - Math.sin(th2) * pA.r, Math.cos(th2) * pA.r, st.yaw, st.pitch, cx, cy, st.zoom),
+];
+ctx.beginPath();
+ctx.moveTo(q[0].x, q[0].y);
+ctx.lineTo(q[1].x, q[1].y);
+ctx.lineTo(q[2].x, q[2].y);
+ctx.lineTo(q[3].x, q[3].y);
+ctx.closePath();
+ctx.fillStyle = splitSign < 0 ? "rgba(52, 211, 153, 0.16)" : "rgba(16, 185, 129, 0.13)";
+ctx.fill();
+if (i % 3 === 0 || s === 0 || s === profile.length - 2) {
+ctx.strokeStyle = "rgba(110, 231, 183, 0.52)";
+ctx.lineWidth = 0.85;
+ctx.stroke();
+}
+}
+}
+const t1 = project3DTo2D(baseX - 30, yShift, 22, st.yaw, st.pitch, cx, cy, st.zoom);
+const t2 = project3DTo2D(baseX + 34, yShift, 15, st.yaw, st.pitch, cx, cy, st.zoom);
+ctx.beginPath();
+ctx.moveTo(t1.x, t1.y);
+ctx.lineTo(t2.x, t2.y);
+ctx.strokeStyle = "rgba(255,255,255,0.45)";
+ctx.setLineDash([4, 3]);
+ctx.lineWidth = 1.0;
+ctx.stroke();
+ctx.restore();
+}
+function drawMonolitik3DScene() {
+const rect = stageEl.getBoundingClientRect();
+const w = Math.max(280, Math.round(rect.width || 620));
+const h = Math.max(260, Math.round(rect.height || 390));
+const dpr = Math.min(2, global.devicePixelRatio || 1);
+if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+canvas.width = w * dpr;
+canvas.height = h * dpr;
+}
+const ctx = canvas.getContext("2d");
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+const gradBg = ctx.createRadialGradient(w * 0.5, h * 0.45, 24, w * 0.5, h * 0.5, Math.max(w, h) * 0.65);
+gradBg.addColorStop(0, "#111a2e");
+gradBg.addColorStop(1, "#0b0f19");
+ctx.fillStyle = gradBg;
+ctx.fillRect(0, 0, w, h);
+const cx = w * 0.50;
+const cy = h * 0.51;
+const expRatio = st.explodePct / 100;
+ctx.save();
+ctx.strokeStyle = "rgba(56, 189, 248, 0.14)";
+ctx.lineWidth = 1;
+for (let gx = -180; gx <= 180; gx += 45) {
+const a = project3DTo2D(gx, 78, -110, st.yaw, st.pitch, cx, cy, st.zoom);
+const b = project3DTo2D(gx, 78, 110, st.yaw, st.pitch, cx, cy, st.zoom);
+ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+}
+const axL = project3DTo2D(-175, 0, 0, st.yaw, st.pitch, cx, cy, st.zoom);
+const axR = project3DTo2D(175, 0, 0, st.yaw, st.pitch, cx, cy, st.zoom);
+ctx.strokeStyle = "rgba(56, 189, 248, 0.28)";
+ctx.setLineDash([6, 4]);
+ctx.beginPath(); ctx.moveTo(axL.x, axL.y); ctx.lineTo(axR.x, axR.y); ctx.stroke();
+ctx.restore();
+const z1X = -78 - expRatio * 68;
+const z2X = -22 - expRatio * 18;
+const z3X = 48 + expRatio * 16;
+const passiveExtraSep = st.workMode === "passive" ? 42 : 0;
+const z4X = (st.workMode === "passive" ? -28 : -54) - expRatio * 48 - passiveExtraSep;
+const z4Y = st.workMode === "passive" ? (-36 - expRatio * 14) : 0;
+const alphaFor = (stepNo) => (st.activeStep === 0 || st.activeStep === stepNo ? 1.0 : 0.25);
+const p1 = project3DTo2D(z1X, -4, 0, st.yaw, st.pitch, cx, cy, st.zoom);
+const p2 = project3DTo2D(z2X, 0, 0, st.yaw, st.pitch, cx, cy, st.zoom);
+const p3 = project3DTo2D(z3X, 0, 0, st.yaw, st.pitch, cx, cy, st.zoom);
+const p4 = project3DTo2D(z4X, z4Y, 0, st.yaw, st.pitch, cx, cy, st.zoom);
+anchors2D.zone1 = { x: p1.x, y: p1.y };
+anchors2D.zone2 = { x: p2.x, y: p2.y };
+anchors2D.zone3 = { x: p3.x, y: p3.y };
+anchors2D.zone4 = { x: p4.x, y: p4.y };
+const drawOrder = [
+{
+id: "zone1",
+z: p1.z,
+draw: () => {
+const al = alphaFor(1);
+const ringSpecs = [
+{ x: z1X - 24, r: 44 },
+{ x: z1X - 8, r: 39 },
+{ x: z1X + 10, r: 28 },
+{ x: z1X + 24, r: 21 },
+];
+const segs = 18;
+ctx.save();
+ctx.globalAlpha = al;
+for (let s = 0; s < ringSpecs.length - 1; s++) {
+const rA = ringSpecs[s];
+const rB = ringSpecs[s + 1];
+for (let i = 0; i < segs; i++) {
+const th1 = (i / segs) * Math.PI * 2;
+const th2 = ((i + 1) / segs) * Math.PI * 2;
+const pts = [
+project3DTo2D(rA.x, Math.cos(th1) * rA.r, Math.sin(th1) * rA.r * 0.85, st.yaw, st.pitch, cx, cy, st.zoom),
+project3DTo2D(rB.x, Math.cos(th1) * rB.r, Math.sin(th1) * rB.r * 0.85, st.yaw, st.pitch, cx, cy, st.zoom),
+project3DTo2D(rB.x, Math.cos(th2) * rB.r, Math.sin(th2) * rB.r * 0.85, st.yaw, st.pitch, cx, cy, st.zoom),
+project3DTo2D(rA.x, Math.cos(th2) * rA.r, Math.sin(th2) * rA.r * 0.85, st.yaw, st.pitch, cx, cy, st.zoom),
+];
+ctx.beginPath();
+ctx.moveTo(pts[0].x, pts[0].y);
+ctx.lineTo(pts[1].x, pts[1].y);
+ctx.lineTo(pts[2].x, pts[2].y);
+ctx.lineTo(pts[3].x, pts[3].y);
+ctx.closePath();
+ctx.fillStyle = "rgba(56, 189, 248, 0.13)";
+ctx.fill();
+if (i % 3 === 0 || s === 0) {
+ctx.strokeStyle = "rgba(125, 211, 252, 0.56)";
+ctx.lineWidth = 0.85;
+ctx.stroke();
+}
+}
+}
+for (let k = 0; k < 3; k++) {
+const wx = z1X - 36 - k * 11;
+const wr = 20 + k * 7;
+const wTop = project3DTo2D(wx, -wr, 0, st.yaw, st.pitch, cx, cy, st.zoom);
+const wMid = project3DTo2D(wx + 5, 0, wr * 0.3, st.yaw, st.pitch, cx, cy, st.zoom);
+const wBot = project3DTo2D(wx, wr, 0, st.yaw, st.pitch, cx, cy, st.zoom);
+ctx.beginPath();
+ctx.moveTo(wTop.x, wTop.y);
+ctx.quadraticCurveTo(wMid.x, wMid.y, wBot.x, wBot.y);
+ctx.strokeStyle = `rgba(56, 189, 248, ${(0.55 - k * 0.12).toFixed(2)})`;
+ctx.lineWidth = 1.25;
+ctx.stroke();
+}
+ctx.restore();
+},
+},
+{
+id: "zone4",
+z: p4.z,
+draw: () => {
+const al = alphaFor(4);
+ctx.save();
+ctx.globalAlpha = al;
+drawCylinderRing(ctx, z4X - 6, z4Y, 0, 17, 10, 20, st.yaw, st.pitch, cx, cy, st.zoom, "rgba(196, 181, 253, 0.72)", "rgba(167, 139, 250, 0.24)", al);
+drawCylinderRing(ctx, z4X + 12, z4Y, 0, 9.5, 5, 16, st.yaw, st.pitch, cx, cy, st.zoom, "rgba(221, 214, 254, 0.85)", "rgba(139, 92, 246, 0.32)", al);
+[-5, 4].forEach((dy) => {
+const drv = project3DTo2D(z4X - 7, z4Y + dy, 0, st.yaw, st.pitch, cx, cy, st.zoom);
+ctx.beginPath();
+ctx.arc(drv.x, drv.y, 4.5 * drv.f * st.zoom, 0, Math.PI * 2);
+ctx.fillStyle = st.workMode === "digital" ? "#c084fc" : "rgba(148,163,184,0.75)";
+ctx.fill();
+});
+if (st.workMode === "digital") {
+const linkA = project3DTo2D(z4X + 18, z4Y, 0, st.yaw, st.pitch, cx, cy, st.zoom);
+const linkB = project3DTo2D(z2X - 10, 0, 0, st.yaw, st.pitch, cx, cy, st.zoom);
+ctx.beginPath();
+ctx.moveTo(linkA.x, linkA.y);
+ctx.lineTo(linkB.x, linkB.y);
+ctx.strokeStyle = "rgba(192, 132, 252, 0.8)";
+ctx.lineWidth = 1.6;
+ctx.stroke();
+}
+ctx.restore();
+},
+},
+{
+id: "zone2",
+z: p2.z,
+draw: () => {
+const al = alphaFor(2);
+drawCylinderRing(ctx, z2X, 0, 0, 22, 14, 26, st.yaw, st.pitch, cx, cy, st.zoom, "rgba(165, 243, 252, 0.62)", "rgba(34, 211, 238, 0.16)", al);
+const ringRot = ((Math.abs(st.attenuationDb) / 18) * 140 + st.tiltDb * 12) * (Math.PI / 180);
+ctx.save();
+ctx.globalAlpha = al;
+const ringPts = [];
+for (let i = 0; i < 18; i++) {
+const th = (i / 18) * Math.PI * 2 + ringRot;
+ringPts.push(project3DTo2D(z2X + 2, Math.cos(th) * 25.5, Math.sin(th) * 25.5, st.yaw, st.pitch, cx, cy, st.zoom));
+}
+ctx.beginPath();
+ctx.moveTo(ringPts[0].x, ringPts[0].y);
+for (let i = 1; i < ringPts.length; i++) ctx.lineTo(ringPts[i].x, ringPts[i].y);
+ctx.closePath();
+ctx.strokeStyle = "#22d3ee";
+ctx.lineWidth = 3.2;
+ctx.stroke();
+const pin = project3DTo2D(z2X + 2, Math.cos(ringRot) * 27, Math.sin(ringRot) * 27, st.yaw, st.pitch, cx, cy, st.zoom);
+ctx.beginPath();
+ctx.arc(pin.x, pin.y, 3.6, 0, Math.PI * 2);
+ctx.fillStyle = "#f59e0b";
+ctx.fill();
+ctx.restore();
+},
+},
+{
+id: "zone3",
+z: p3.z,
+draw: () => {
+const al = alphaFor(3);
+ctx.save();
+ctx.globalAlpha = al;
+drawSplitCanalShell(ctx, z3X, 1, expRatio, cx, cy, al);
+const spiralPts = [];
+for (let i = 0; i <= 36; i++) {
+const t = i / 36;
+const ang = t * Math.PI * 4.2;
+const rad = 11.5 - t * 4.5;
+const sx = (z3X - 24) + t * 56;
+const sy = Math.cos(ang) * rad;
+const sz = Math.sin(ang) * rad;
+spiralPts.push(project3DTo2D(sx, sy, sz, st.yaw, st.pitch, cx, cy, st.zoom));
+}
+ctx.beginPath();
+ctx.moveTo(spiralPts[0].x, spiralPts[0].y);
+for (let i = 1; i < spiralPts.length; i++) ctx.lineTo(spiralPts[i].x, spiralPts[i].y);
+ctx.strokeStyle = "#34d399";
+ctx.lineWidth = expRatio > 0.15 ? 2.4 : 1.7;
+ctx.stroke();
+[
+{ dx: -6, dy: -5, r: 6.2, col: "#34d399" },
+{ dx: 18, dy: 4, r: 4.8, col: "#38bdf8" },
+].forEach((c) => {
+const cp = project3DTo2D(z3X + c.dx, c.dy, 0, st.yaw, st.pitch, cx, cy, st.zoom);
+ctx.beginPath();
+ctx.arc(cp.x, cp.y, c.r * cp.f * st.zoom, 0, Math.PI * 2);
+ctx.fillStyle = "rgba(16, 185, 129, 0.25)";
+ctx.fill();
+ctx.strokeStyle = c.col;
+ctx.lineWidth = 1.4;
+ctx.stroke();
+});
+const vA = project3DTo2D(z3X - 32, 13, 6, st.yaw, st.pitch, cx, cy, st.zoom);
+const vB = project3DTo2D(z3X + 40, 9, 5, st.yaw, st.pitch, cx, cy, st.zoom);
+ctx.beginPath();
+ctx.moveTo(vA.x, vA.y);
+ctx.lineTo(vB.x, vB.y);
+ctx.strokeStyle = "#fbbf24";
+ctx.lineWidth = 1.6;
+ctx.stroke();
+drawSplitCanalShell(ctx, z3X, -1, expRatio, cx, cy, al);
+ctx.restore();
+},
+},
+];
+drawOrder.sort((a, b) => a.z - b.z);
+drawOrder.forEach((item) => item.draw());
+}
+function updateBananaViewAnchors() {
+const sRect = stageEl.getBoundingClientRect();
+const iRect = bananaImg.getBoundingClientRect();
+const sw = Math.max(240, sRect.width || 620);
+const sh = Math.max(220, sRect.height || 390);
+const isExpl = st.viewMode === "banana_exploded";
+if (iRect.width > 40 && iRect.height > 40) {
+const offX = iRect.left - sRect.left;
+const offY = iRect.top - sRect.top;
+MONOLITIK_PARTS.forEach((part) => {
+const anc = isExpl ? part.imgAnchorExpl : part.imgAnchor3B;
+anchors2D[part.id] = {
+x: offX + iRect.width * anc.nx,
+y: offY + iRect.height * anc.ny,
+};
+});
+} else {
+MONOLITIK_PARTS.forEach((part) => {
+const anc = isExpl ? part.imgAnchorExpl : part.imgAnchor3B;
+anchors2D[part.id] = { x: sw * anc.nx, y: sh * anc.ny };
+});
+}
+}
+function renderCalloutSvg() {
+if (!calloutSvg) return;
+if (!st.showLabels) {
+calloutSvg.innerHTML = "";
+return;
+}
+const rect = stageEl.getBoundingClientRect();
+const w = Math.max(280, Math.round(rect.width || 620));
+const h = Math.max(240, Math.round(rect.height || 390));
+calloutSvg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+const compact = w < 500;
+const cardW = compact ? Math.min(148, Math.round(w * 0.42)) : Math.min(224, Math.round(w * 0.34));
+const cardH = compact ? 42 : 46;
+const margin = 8;
+const leftParts = MONOLITIK_PARTS.filter((p) => p.side === "left").sort((a, b) => (anchors2D[a.id]?.y || 0) - (anchors2D[b.id]?.y || 0));
+const rightParts = MONOLITIK_PARTS.filter((p) => p.side === "right").sort((a, b) => (anchors2D[a.id]?.y || 0) - (anchors2D[b.id]?.y || 0));
+const placedCards = [];
+function placeGroup(parts, isLeft) {
+const ySlots = [Math.round(h * 0.16), Math.round(h * 0.67)];
+parts.forEach((part, idx) => {
+const anc = anchors2D[part.id] || { x: w * 0.5, y: h * 0.5 };
+const x = isLeft ? margin : Math.max(margin, w - cardW - margin);
+const targetY = Math.max(36, Math.min(h - cardH - 36, ySlots[idx] || Math.round(h * 0.4)));
+const elbowX = isLeft ? x + cardW + (compact ? 8 : 16) : x - (compact ? 8 : 16);
+const edgeX = isLeft ? x + cardW : x;
+const edgeY = targetY + cardH * 0.5;
+placedCards.push({ part, anc, x, y: targetY, w: cardW, h: cardH, edgeX, edgeY, elbowX });
+});
+}
+placeGroup(leftParts, true);
+placeGroup(rightParts, false);
+let svgOut = "";
+placedCards.forEach((c) => {
+const isActive = st.activeStep === 0 || st.activeStep === c.part.step;
+const op = isActive ? 1.0 : 0.30;
+const ptsStr = `${c.anc.x.toFixed(1)},${c.anc.y.toFixed(1)} ${c.elbowX.toFixed(1)},${c.edgeY.toFixed(1)} ${c.edgeX.toFixed(1)},${c.edgeY.toFixed(1)}`;
+const titleTxt = compact ? c.part.shortLabel : c.part.title;
+const subTxt = compact
+? (c.part.id === "zone1" ? "+12 dB Concha · Kapaksız" : c.part.id === "zone2" ? "Esnek Boğaz + -18 dB Halka" : c.part.id === "zone3" ? "3A/3B · Helmholtz + 1.2mm" : "Takılabilir Mini IEM")
+: c.part.spec.slice(0, 44) + (c.part.spec.length > 44 ? "…" : "");
+svgOut += `
+<g class="ml3d-card" data-ml3d-card-step="${c.part.step}" opacity="${op}">
+<polyline points="${ptsStr}" fill="none" stroke="${c.part.color}" stroke-width="${st.activeStep === c.part.step ? 1.8 : 1.1}" stroke-dasharray="${isActive ? "" : "3 3"}" />
+<circle cx="${c.anc.x.toFixed(1)}" cy="${c.anc.y.toFixed(1)}" r="4" fill="${c.part.color}" stroke="#0b0f19" stroke-width="1.5" />
+<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="6" fill="rgba(11,15,25,0.90)" stroke="${st.activeStep === c.part.step ? c.part.color : "rgba(148,163,184,0.38)"}" stroke-width="${st.activeStep === c.part.step ? 1.5 : 1}" />
+<text x="${c.x + 8}" y="${c.y + 17}" font-size="${compact ? 10 : 10.5}" font-weight="600" fill="${c.part.color}">${esc(titleTxt)}</text>
+<text x="${c.x + 8}" y="${c.y + 33}" font-size="${compact ? 9 : 9.5}" fill="#cbd5e1">${esc(subTxt)}</text>
+</g>
+`;
+});
+calloutSvg.innerHTML = svgOut;
+calloutSvg.querySelectorAll("[data-ml3d-card-step]").forEach((gEl) => {
+gEl.addEventListener("click", (ev) => {
+ev.stopPropagation();
+const clickedStep = Number(gEl.getAttribute("data-ml3d-card-step") || 0);
+st.activeStep = st.activeStep === clickedStep ? 0 : clickedStep;
+renderStepDetail();
+redrawAll();
+});
+});
+}
+function renderFreqGraph() {
+if (!freqSvg) return;
+const resp = evalMonolitikAcousticResponse({
+conchaDb: st.conchaDb,
+helmholtzHz: st.helmholtzHz,
+helmholtzGainDb: st.helmholtzGainDb,
+attenuationDb: st.attenuationDb,
+tiltDb: st.tiltDb,
+ventMm: st.ventMm,
+workMode: st.workMode,
+});
+const peakEl = hostEl.querySelector("#ml3dKpiPeak");
+const pathEl = hostEl.querySelector("#ml3dKpiPath");
+if (peakEl) peakEl.textContent = `${resp.peakGainDb >= 0 ? "+" : ""}${resp.peakGainDb.toFixed(1)} dB @ ${resp.peakFreqHz} Hz`;
+if (pathEl) pathEl.textContent = st.workMode === "digital" ? "Dijital IEM + 3B Mercek" : "Pasif Ortam (IEM Ayrık)";
+const W = 320, H = 112, pL = 28, pR = 10, pT = 10, pB = 20;
+const pw = W - pL - pR, ph = H - pT - pB;
+const xOf = (f) => pL + ((Math.log2(f) - Math.log2(125)) / (Math.log2(8000) - Math.log2(125))) * pw;
+const yOf = (db) => pT + ((26 - Math.max(-22, Math.min(26, db))) / 48) * ph;
+let out = "";
+[-15, 0, 15].forEach((db) => {
+const y = yOf(db).toFixed(1);
+out += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="currentColor" opacity="${db === 0 ? 0.35 : 0.14}" /><text x="${pL - 4}" y="${Number(y) + 3}" text-anchor="end" font-size="8.5" fill="currentColor" opacity="0.65">${db > 0 ? "+" + db : db}</text>`;
+});
+[250, 1000, 3000, 8000].forEach((f) => {
+const x = xOf(f).toFixed(1);
+out += `<line x1="${x}" y1="${pT}" x2="${x}" y2="${H - pB}" stroke="currentColor" opacity="0.12" /><text x="${x}" y="${H - 5}" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.65">${f >= 1000 ? (f / 1000) + "k" : f}</text>`;
+});
+const conchaLine = resp.points.map((pt) => `${xOf(pt.freqHz).toFixed(1)},${yOf(pt.conchaDb).toFixed(1)}`).join(" ");
+const totalLine = resp.points.map((pt) => `${xOf(pt.freqHz).toFixed(1)},${yOf(pt.totalDb).toFixed(1)}`).join(" ");
+out += `<polyline points="${conchaLine}" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" />`;
+out += `<polyline points="${totalLine}" fill="none" stroke="${st.workMode === "digital" ? "#a78bfa" : "#0ea5e9"}" stroke-width="2.1" />`;
+freqSvg.innerHTML = out;
+}
+function redrawAll() {
+const modePill = hostEl.querySelector("#ml3dModePill");
+const expPill = hostEl.querySelector("#ml3dExplodePill");
+const angPill = hostEl.querySelector("#ml3dAnglePill");
+if (modePill) modePill.textContent = st.workMode === "digital" ? "Dijital Yayın / Müzik Modu (IEM Kilitli)" : "Pasif Ortam Modu (IEM Ayrık)";
+if (expPill) expPill.textContent = st.explodePct === 0 ? "Bütünleşik %0" : `Patlatılmış %${st.explodePct}`;
+if (angPill) angPill.textContent = st.viewMode === "scene3d" ? `Açı ${Math.round(st.yaw)}° · Zoom ${st.zoom.toFixed(2)}x` : "Banana Studio Kesit Modu";
+if (st.viewMode === "scene3d") {
+canvas.style.display = "block";
+bananaWrap.classList.remove("is-on");
+drawMonolitik3DScene();
+} else {
+canvas.style.display = "none";
+bananaWrap.classList.add("is-on");
+const hedefSrc = st.viewMode === "banana_exploded"
+? "/static/img/devices/akustik_mercek_patlatilmis.png"
+: "/static/img/devices/akustik_mercek_3bolge.png";
+if (!bananaImg.getAttribute("src") || !bananaImg.getAttribute("src").endsWith(hedefSrc)) {
+bananaImg.src = hedefSrc;
+}
+bananaImg.style.transform = `scale(${Math.max(0.75, Math.min(1.6, st.zoom)).toFixed(2)})`;
+updateBananaViewAnchors();
+}
+renderCalloutSvg();
+renderFreqGraph();
+}
+bananaImg.addEventListener("load", () => {
+if (st.viewMode !== "scene3d") {
+updateBananaViewAnchors();
+renderCalloutSvg();
+}
+});
+canvas.addEventListener("pointerdown", (ev) => {
+ev.stopPropagation();
+dragActive = true;
+lastPt = { x: ev.clientX, y: ev.clientY };
+try { canvas.setPointerCapture(ev.pointerId); } catch {}
+});
+canvas.addEventListener("pointermove", (ev) => {
+if (!dragActive) return;
+ev.stopPropagation();
+const dx = ev.clientX - lastPt.x;
+const dy = ev.clientY - lastPt.y;
+lastPt = { x: ev.clientX, y: ev.clientY };
+st.yaw = ((st.yaw + dx * 0.65 + 180) % 360) - 180;
+if (st.yaw < -180) st.yaw += 360;
+st.pitch = Math.max(-44, Math.min(44, st.pitch + dy * 0.45));
+redrawAll();
+});
+const stopDrag = () => { dragActive = false; };
+canvas.addEventListener("pointerup", stopDrag);
+canvas.addEventListener("pointercancel", stopDrag);
+stageEl.addEventListener("wheel", (ev) => {
+ev.preventDefault();
+ev.stopPropagation();
+st.zoom = Math.max(0.7, Math.min(1.85, st.zoom + (ev.deltaY < 0 ? 0.08 : -0.08)));
+redrawAll();
+}, { passive: false });
+const expSlider = hostEl.querySelector("#ml3dExplodeSlider");
+const attenSlider = hostEl.querySelector("#ml3dAttenSlider");
+const conchaSlider = hostEl.querySelector("#ml3dConchaSlider");
+const tiltSlider = hostEl.querySelector("#ml3dTiltSlider");
+expSlider.addEventListener("input", () => {
+st.explodePct = Number(expSlider.value || 0);
+hostEl.querySelector("#ml3dExplodeVal").textContent = `%${st.explodePct}`;
+redrawAll();
+});
+attenSlider.addEventListener("input", () => {
+st.attenuationDb = Number(attenSlider.value || 0);
+hostEl.querySelector("#ml3dAttenVal").textContent = `${st.attenuationDb.toFixed(0)} dB`;
+redrawAll();
+});
+conchaSlider.addEventListener("input", () => {
+st.conchaDb = Number(conchaSlider.value || 12);
+hostEl.querySelector("#ml3dConchaVal").textContent = `+${st.conchaDb.toFixed(1)} dB`;
+redrawAll();
+});
+tiltSlider.addEventListener("input", () => {
+st.tiltDb = Number(tiltSlider.value || 0);
+hostEl.querySelector("#ml3dTiltVal").textContent = `${st.tiltDb >= 0 ? "+" : ""}${st.tiltDb.toFixed(1)} dB`;
+redrawAll();
+});
+hostEl.querySelectorAll("[data-ml3d-view]").forEach((btn) => {
+btn.addEventListener("click", () => {
+st.viewMode = btn.getAttribute("data-ml3d-view");
+hostEl.querySelectorAll("[data-ml3d-view]").forEach((x) => x.classList.toggle("is-on", x === btn));
+redrawAll();
+});
+});
+hostEl.querySelectorAll("[data-ml3d-mode]").forEach((btn) => {
+btn.addEventListener("click", () => {
+st.workMode = btn.getAttribute("data-ml3d-mode");
+hostEl.querySelectorAll("[data-ml3d-mode]").forEach((x) => x.classList.toggle("is-on", x === btn));
+redrawAll();
+});
+});
+hostEl.querySelectorAll("[data-ml3d-step]").forEach((btn) => {
+btn.addEventListener("click", () => {
+st.activeStep = Number(btn.getAttribute("data-ml3d-step") || 0);
+renderStepDetail();
+redrawAll();
+});
+});
+hostEl.querySelector("#ml3dTourNextBtn").addEventListener("click", () => {
+st.activeStep = (st.activeStep + 1) % 5;
+if (st.activeStep === 3 && st.explodePct < 45) {
+st.explodePct = 75;
+expSlider.value = "75";
+hostEl.querySelector("#ml3dExplodeVal").textContent = "%75";
+}
+renderStepDetail();
+redrawAll();
+});
+hostEl.querySelector("#ml3dTourPrevBtn").addEventListener("click", () => {
+st.activeStep = (st.activeStep + 4) % 5;
+renderStepDetail();
+redrawAll();
+});
+hostEl.querySelector("#ml3dLabelsBtn").addEventListener("click", (ev) => {
+st.showLabels = !st.showLabels;
+const b = ev.currentTarget;
+b.classList.toggle("is-on", st.showLabels);
+b.textContent = `Etiketleri ${st.showLabels ? "Gizle" : "Göster"}`;
+renderCalloutSvg();
+});
+hostEl.querySelector("#ml3dZoomInBtn").addEventListener("click", () => {
+st.zoom = Math.min(1.85, st.zoom + 0.15);
+redrawAll();
+});
+hostEl.querySelector("#ml3dZoomOutBtn").addEventListener("click", () => {
+st.zoom = Math.max(0.7, st.zoom - 0.15);
+redrawAll();
+});
+hostEl.querySelector("#ml3dResetBtn").addEventListener("click", () => {
+st.yaw = -24;
+st.pitch = 14;
+st.zoom = 1.0;
+st.explodePct = 0;
+st.activeStep = 0;
+expSlider.value = "0";
+hostEl.querySelector("#ml3dExplodeVal").textContent = "%0";
+renderStepDetail();
+redrawAll();
+});
+hostEl.querySelector("#ml3dFsBtn").addEventListener("click", () => {
+if (document.fullscreenElement) {
+if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+} else if (rootEl.requestFullscreen) {
+rootEl.requestFullscreen().catch(() => {});
+}
+});
+const closeBtn = hostEl.querySelector("#ml3dCloseBtn");
+if (closeBtn && onClose) {
+closeBtn.addEventListener("click", onClose);
+}
+const onResize = () => { redrawAll(); };
+global.addEventListener("resize", onResize);
+renderStepDetail();
+redrawAll();
+return {
+getState: () => Object.assign({}, st),
+setParams: (np) => {
+if (!np || typeof np !== "object") return;
+if (np.conchaDb != null) st.conchaDb = Number(np.conchaDb);
+if (np.helmholtzHz != null) st.helmholtzHz = Number(np.helmholtzHz);
+if (np.helmholtzGainDb != null) st.helmholtzGainDb = Number(np.helmholtzGainDb);
+if (np.ventMm != null) st.ventMm = Number(np.ventMm);
+if (np.explodePct != null) {
+st.explodePct = Number(np.explodePct);
+expSlider.value = String(st.explodePct);
+hostEl.querySelector("#ml3dExplodeVal").textContent = `%${st.explodePct}`;
+}
+renderStepDetail();
+redrawAll();
+},
+destroy: () => {
+global.removeEventListener("resize", onResize);
+},
+};
+}
 global.SudDeviceSim3D = {
 open,
 openModal,
@@ -928,5 +1864,8 @@ close,
 toggle,
 isOpen: () => state.open,
 getState: () => Object.assign({}, state),
+mountMonolitikAkustikMercek3B,
+project3DTo2D,
+evalMonolitikAcousticResponse,
 };
 })(window);
