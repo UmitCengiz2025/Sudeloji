@@ -919,6 +919,7 @@
       }
       try {
         splWatchdog = new window.SudelojiSPLWatchdog((dbVal) => {
+          if (document.visibilityState === 'hidden') return;
           if (badge) badge.textContent = `SPL: ${dbVal} dBA`;
           window.dispatchEvent(new CustomEvent("sudeloji:spl-reading", { detail: { db: dbVal, active: true } }));
           if (wsClient) wsClient.send({ type: "spl_alert", room_spl_db: dbVal });
