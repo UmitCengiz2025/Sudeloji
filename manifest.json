@@ -1,24 +1,49 @@
 {
-  "id": "/",
-  "name": "Sudeloji · Klinik Odyoloji Platformu",
+  "name": "Sudeloji — Medikal Odyoloji Simülasyon & Rehabilitasyon Platformu",
   "short_name": "Sudeloji",
-  "description": "27 modüler klinik cihaz simülatörü, doğal ses rehabilitasyonu ve ölçüm arşivi",
-  "start_url": "/index.html",
+  "description": "27 Medikal Odyoloji Cihaz Simülatörü, K1 3B Hologram Pediatrik Stüdyo, Akademisyen OSCE Modu ve %100 Yerel KVKK Platformu",
+  "start_url": "/?source=pwa",
   "scope": "/",
   "display": "fullscreen",
   "orientation": "any",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#09131e",
+  "theme_color": "#09131e",
+  "lang": "tr",
+  "categories": ["education", "medical", "utilities"],
   "icons": [
     {
-      "src": "/static/img/logo_aa.png",
-      "sizes": "192x192",
-      "type": "image/png"
+      "src": "/static/img/logo_sudeloji.png?v=logo9",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "/static/img/logo_aa.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "/static/img/sudeloji_koklea.svg?v=logo9",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "AC40 Odyometre",
+      "short_name": "AC40",
+      "url": "/cihaz/ac40/index.html"
+    },
+    {
+      "name": "K1 Çocuk Stüdyosu",
+      "short_name": "K1 Stüdyo",
+      "url": "/konsol?mod=k1"
+    },
+    {
+      "name": "Akademisyen & OSCE Modu",
+      "short_name": "Akademisyen",
+      "url": "/akademisyen"
+    },
+    {
+      "name": "Lisans & PayTR",
+      "short_name": "Lisans",
+      "url": "/lisans"
     }
   ]
 }
