@@ -58,6 +58,12 @@
 
 
 
+<style id="nx-tek-standart-override">
+  .gate-orb, .holo-orb, .card-orb, .orb {
+    opacity: 1 !important;
+    background: linear-gradient(135deg, #38bdf8 0%, #2dd4bf 36%, #c084fc 70%, #fbbf24 100%) !important;
+  }
+</style>
 </head>
 <body>
   <main class="nx-a5-wrap">
@@ -97,36 +103,7 @@
 
 
 
-<style id="nx-tek-standart-override">
-  .gate-orb, .holo-orb, .card-orb, .orb, [class*="orb"], [class*="seal"] {
-    opacity: 1 !important;
-  }
-</style>
-<script id="nx-kart-olcu-zorla">
-(function(){
-  var OPAK = 'linear-gradient(135deg, #38bdf8 0%, #2dd4bf 36%, #c084fc 70%, #fbbf24 100%)';
-  function opakYap(){
-    document.querySelectorAll('div, span').forEach(function(el){
-      var r = el.getBoundingClientRect();
-      var cs = getComputedStyle(el);
-      if (r.width >= 22 && r.width <= 56 && Math.abs(r.width - r.height) <= 4 && (cs.borderRadius.indexOf('50%') !== -1 || parseFloat(cs.borderRadius) >= 13)) {
-        // Sadece giris kartlari icindeki yuvarlak rozetlere uygula
-        var kart = el.closest('div, button, a');
-        if (kart && (kart.textContent.indexOf('Devam Et') !== -1 || kart.textContent.indexOf('+ Yeni Üye') !== -1)) {
-          el.style.setProperty('opacity', '1', 'important');
-          el.style.setProperty('background', OPAK, 'important');
-          el.style.setProperty('background-image', OPAK, 'important');
-          el.style.setProperty('background-color', '#2dd4bf', 'important');
-          el.style.setProperty('box-shadow', '0 0 16px rgba(56,189,248,0.45), inset 0 0 0 1.5px rgba(255,255,255,0.75)', 'important');
-        }
-      }
-    });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', opakYap);
-  else opakYap();
-  setTimeout(opakYap, 120);
-  setTimeout(opakYap, 500);
-})();
-</script>
+
+
 </body>
 </html>
