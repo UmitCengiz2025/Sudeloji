@@ -503,7 +503,7 @@
         const curIdx = Math.max(0, catKeys.indexOf(activeCat));
         const nextKey = catKeys[(curIdx + dir + catKeys.length) % catKeys.length];
         activeCat = nextKey;
-        const btn = modal.querySelector(`#sudClinCatBarV44 [data-cat="${nextKey}"]`);
+        const btn = modal.querySelector(`#sudClinCatBarV44 [data-sud-cat="${nextKey}"]`);
         if (btn) btn.click();
       };
       const done = (ex, ey) => {
