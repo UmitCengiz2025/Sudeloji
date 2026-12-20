@@ -1,6 +1,6 @@
 {
   "product": "Sudeloji Production Bundle",
-  "built_at_utc": "2026-12-19T15:36:39Z",
+  "built_at_utc": "2026-12-20T22:35:17Z",
   "files": {
     "nx_fihrist_okuma_modu.js": {
       "raw_bytes": 7395,
@@ -18,14 +18,14 @@
       "sha256_16": "c66417fc3c3acb65"
     },
     "nx_ust_bar.js": {
-      "raw_bytes": 60506,
-      "min_bytes": 60315,
-      "sha256_16": "18eb90db3f0359e8"
+      "raw_bytes": 60645,
+      "min_bytes": 60454,
+      "sha256_16": "33b93ab170498210"
     },
     "cartridges/k1_child_studio.js": {
-      "raw_bytes": 173322,
-      "min_bytes": 144082,
-      "sha256_16": "a04fd2794e1830cf"
+      "raw_bytes": 173787,
+      "min_bytes": 144500,
+      "sha256_16": "66e007f434d0d162"
     },
     "cartridges/k2_clinical.js": {
       "raw_bytes": 100660,
@@ -48,9 +48,9 @@
       "sha256_16": "f2e6d2cf9dc31cda"
     },
     "cartridges/k6_kasa.js": {
-      "raw_bytes": 20070,
-      "min_bytes": 17505,
-      "sha256_16": "1451bf3ddc4cd7a1"
+      "raw_bytes": 20330,
+      "min_bytes": 17726,
+      "sha256_16": "e8af12bce3639fd4"
     },
     "core/device_sim_3d.js": {
       "raw_bytes": 101648,
@@ -188,9 +188,9 @@
       "sha256_16": "7d6f6511f82d76a9"
     },
     "core/sud_k1_picker_page.js": {
-      "raw_bytes": 20638,
-      "min_bytes": 17356,
-      "sha256_16": "de0746263c13f1e4"
+      "raw_bytes": 20642,
+      "min_bytes": 17360,
+      "sha256_16": "7486b74e05bc48ca"
     },
     "core/sud_ling6_rgdt_pro.js": {
       "raw_bytes": 29948,
@@ -328,7 +328,7 @@
       "sha256_16": "83263236f25becec"
     }
   },
-  "total_raw_bytes": 2343373,
-  "total_min_bytes": 1994539,
+  "total_raw_bytes": 2344241,
+  "total_min_bytes": 1995321,
   "verified_by_node": true
 }

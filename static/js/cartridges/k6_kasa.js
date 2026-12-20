@@ -1,6 +1,15 @@
 (function (global) {
   "use strict";
 
+  function escHtml(v) {
+    return String(v ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   function injectStyles() {
     if (document.getElementById("sudeloji-k6-style")) return;
     const st = document.createElement("style");
@@ -270,7 +279,7 @@
           const row = document.createElement("div"); row.className = "log-item"; row.style.alignItems = "center";
           row.innerHTML = `
             <div>
-              <div>${it.case_code} · ${it.title} (${it.seq_no}/${it.installment_count})</div>
+              <div>${escHtml(it.case_code)} · ${escHtml(it.title)} (${escHtml(it.seq_no)}/${escHtml(it.installment_count)})</div>
               <div style="font-size:11px;color:${it.is_overdue ? "var(--danger)" : "var(--muted)"};">Vade: ${it.due_date} · Kalan: ${it.remaining_amount} ${it.currency}</div>
             </div>
             <div class="btn-row">
@@ -292,7 +301,7 @@
       entHost.innerHTML = "";
       (d.recent_entries || []).slice(0, 10).forEach((e) => {
         const row = document.createElement("div"); row.className = "log-item";
-        row.innerHTML = `<span>${e.description || e.category} (${e.payment_method})</span><span style="color:${e.direction === "in" ? "var(--ok)" : "var(--danger)"};">${e.direction === "in" ? "+" : "-"}${e.amount} ${e.currency}</span>`;
+        row.innerHTML = `<span>${escHtml(e.description || e.category)} (${escHtml(e.payment_method)})</span><span style="color:${e.direction === "in" ? "var(--ok)" : "var(--danger)"};">${e.direction === "in" ? "+" : "-"}${e.amount} ${e.currency}</span>`;
         entHost.appendChild(row);
       });
     }

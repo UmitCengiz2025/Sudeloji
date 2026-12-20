@@ -512,6 +512,14 @@ let BUILTIN_ITEMS = [
 }
 ];
 BUILTIN_ITEMS = mergeExtraAnimals(BUILTIN_ITEMS);
+function escHtml(v) {
+return String(v ?? "")
+.replace(/&/g, "&amp;")
+.replace(/</g, "&lt;")
+.replace(/>/g, "&gt;")
+.replace(/"/g, "&quot;")
+.replace(/'/g, "&#39;");
+}
 function clamp(v, lo, hi) {
 return Math.max(lo, Math.min(hi, v));
 }
@@ -1669,7 +1677,7 @@ row.className = "cs-clin-item" + (checked ? " selected" : "");
 row.innerHTML = `
 <label>
 <input type="checkbox" ${checked ? "checked" : ""} />
-<span title="${it.label} (${it.sub})"><strong>${it.label}</strong></span>
+<span title="${escHtml(it.label)} (${escHtml(it.sub)})"><strong>${escHtml(it.label)}</strong></span>
 </label>
 <div style="display:inline-flex; gap:3px;">
 <button type="button" class="cs-tbtn" data-cprev="${it.id}" title="Ön dinleme" style="padding:2px 6px;">▶</button>
@@ -1724,7 +1732,8 @@ qb.style.display = "none";
 _ensureAudioGraph() {
 const AC = global.AudioContext || global.webkitAudioContext;
 if (!this._ac) {
-this._ac = this.dsp && typeof this.dsp.ensureContext === "function" ? this.dsp.ensureContext() : new AC();
+const rSrc = global.NexTRAudioRouter && typeof global.NexTRAudioRouter.getActiveSource === "function" ? global.NexTRAudioRouter.getActiveSource() : null;
+this._ac = (this.dsp && typeof this.dsp.ensureContext === "function") ? this.dsp.ensureContext() : (rSrc && rSrc.ctx ? rSrc.ctx : new AC());
 }
 if (this._ac.state === "suspended") this._ac.resume().catch(() => {});
 if (!this._masterGain) {
@@ -2017,7 +2026,7 @@ allReal.forEach((it) => {
 const row = document.createElement("div");
 row.className = "cs-arch-row";
 row.innerHTML = `
-<span><strong>${it.label}</strong> (${it.sub})</span>
+<span><strong>${escHtml(it.label)}</strong> (${escHtml(it.sub)})</span>
 <div class="btn-row">
 <button type="button" class="btn" data-prev="${it.id}" style="padding:3px 8px; font-size:10.5px;">Dinle</button>
 <button type="button" class="btn danger" data-del="${it.id}" style="padding:3px 8px; font-size:10.5px;">Sil</button>
@@ -2872,8 +2881,8 @@ b.innerHTML = `
 <span class="sud-holo-glare" aria-hidden="true"></span>
 ${tag}
 <span class="cs-visual-box cs-holo-orb">${visual}</span>
-<span class="cs-lbl">${it.label}</span>
-<span class="cs-sub">${isAdult ? freqTxt : (it.sub || CATEGORIES[cat] || "")}</span>
+<span class="cs-lbl">${escHtml(it.label)}</span>
+<span class="cs-sub">${escHtml(isAdult ? freqTxt : (it.sub || CATEGORIES[cat] || ""))}</span>
 <span class="sud-holo-strip bottom"><span class="sud-holo-strip-txt">${bottomTxt}</span></span>
 `;
 b.addEventListener("click", (ev) => {
