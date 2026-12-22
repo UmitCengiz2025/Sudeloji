@@ -142,7 +142,7 @@ ov.innerHTML =
 '<button type="button" class="nx-secili-cihaz-kart nx-welcome-holo-kart" data-nx-krenk="1" id="nxWlcKayitBtn">' +
 '<div class="nx-sck-holo-ust" aria-hidden="true"></div>' +
 '<div class="nx-sck-bg-logo" aria-hidden="true">' + holoGradSvg(YENI_UYE_SVG, "nxWlcGradK_" + wlcUid) + '</div>' +
-'<div class="nx-sck-holo-pul" aria-hidden="true"><span>+ÜYE</span></div>' +
+'<div class="nx-sck-holo-pul" aria-hidden="true"><span class="nx-logo-seal-glow"></span><span class="nx-logo-seal-sweep"></span><span>+ÜYE</span></div>' +
 '<div class="nx-sck-ust">' +
 '<div class="nx-sck-baslik">+ Yeni Üye</div>' +
 '<div class="nx-sck-alt">Hızlı Kayıt &amp; Cihaz HES</div>' +
@@ -246,12 +246,12 @@ var curRx = 0, curRy = 0, hedRx = 0, hedRy = 0, curHue = 180, hedHue = 180, akti
 var logoKutuMu = (el && el.id === "nxWlcLogoKutu");
 function adim() {
 if (!el.isConnected) { raf = 0; return; }
-curRx += (hedRx - curRx) * 0.22;
-curRy += (hedRy - curRy) * 0.22;
+curRx += (hedRx - curRx) * 0.45;
+curRy += (hedRy - curRy) * 0.45;
 var dh = hedHue - curHue;
 if (dh > 180) dh -= 360;
 if (dh < -180) dh += 360;
-curHue = (curHue + dh * 0.2 + 360) % 360;
+curHue = (curHue + dh * 0.45 + 360) % 360;
 el.style.setProperty("--h-hue-rotate", curHue.toFixed(1) + "deg");
 el.style.setProperty("--h-card-sx", (-curRy * 1.15).toFixed(1) + "px");
 el.style.setProperty("--h-card-sy", (14 + curRx * 0.85).toFixed(1) + "px");
@@ -336,6 +336,7 @@ function onWlcLeaveAll() {
 for (var i = 0; i < tiltApis.length; i++) tiltApis[i].reset();
 }
 ov.addEventListener("pointermove", onWlcPointerMove, { passive: true });
+global.addEventListener("pointermove", onWlcPointerMove, { passive: true });
 ov.addEventListener("pointerleave", onWlcLeaveAll);
 ov.addEventListener("touchmove", onWlcTouchMove, { passive: true });
 ov.addEventListener("touchend", onWlcLeaveAll, { passive: true });
@@ -352,7 +353,7 @@ try { global.sessionStorage.setItem("nx_karsilama_gecildi", "1"); } catch (_) {}
 try { global.clearInterval(wlcDesenTimer); } catch (_) {}
 try { if (global.NexTRGirisDalga && typeof global.NexTRGirisDalga.durdur === "function") global.NexTRGirisDalga.durdur(); } catch (_) {}
 try { global.removeEventListener("deviceorientation", onWlcGyro); } catch (_) {}
-try { ov.removeEventListener("pointermove", onWlcPointerMove); } catch (_) {}
+try { ov.removeEventListener("pointermove", onWlcPointerMove); global.removeEventListener("pointermove", onWlcPointerMove); } catch (_) {}
 try { ov.removeEventListener("pointerleave", onWlcLeaveAll); } catch (_) {}
 try { ov.removeEventListener("touchmove", onWlcTouchMove); } catch (_) {}
 try { ov.removeEventListener("touchend", onWlcLeaveAll); } catch (_) {}
@@ -714,165 +715,3 @@ if (_core() && typeof _core()._onHoloReady === "function") {
 _core()._onHoloReady(global._nxUbHolo);
 }
 })(window);
-(function(){
-try {
-document.documentElement.setAttribute("data-theme", "light");
-document.documentElement.setAttribute("data-chassis-theme", "light");
-var ang = 0;
-function fastTick(){
-ang = (ang + 2.4) % 360;
-document.documentElement.style.setProperty("--nx-holo-hue", ang.toFixed(1));
-requestAnimationFrame(fastTick);
-}
-requestAnimationFrame(fastTick);
-window.addEventListener("pointermove", function(e){
-var rx = (e.clientX / Math.max(1, window.innerWidth)) * 100;
-var ry = (e.clientY / Math.max(1, window.innerHeight)) * 100;
-var tx = ((rx - 50) / 50) * 14;
-var ty = ((ry - 50) / 50) * 14;
-document.documentElement.style.setProperty("--nx-holo-x", rx.toFixed(2));
-document.documentElement.style.setProperty("--nx-holo-y", ry.toFixed(2));
-document.documentElement.style.setProperty("--nx-tilt-x", (-ty).toFixed(2) + "deg");
-document.documentElement.style.setProperty("--nx-tilt-y", (tx).toFixed(2) + "deg");
-}, {passive: true});
-} catch(_e) {}
-})();
-(function(){
-if (window.__nxV136HoloLoaded) return;
-window.__nxV136HoloLoaded = true;
-var deg = 0;
-function spinLoop() {
-deg = (deg + 4.2) % 360;
-var r = document.documentElement.style;
-r.setProperty("--nx-holo-deg", deg.toFixed(1));
-r.setProperty("--nx-holo-hue", deg.toFixed(1));
-requestAnimationFrame(spinLoop);
-}
-requestAnimationFrame(spinLoop);
-function onGlobalMove(cx, cy) {
-var w = Math.max(1, window.innerWidth);
-var h = Math.max(1, window.innerHeight);
-var nx = (cx / w);
-var ny = (cy / h);
-var rx = nx * 100;
-var ry = ny * 100;
-var sx = (nx - 0.5) * 16;
-var sy = (ny - 0.5) * 16;
-var r = document.documentElement.style;
-r.setProperty("--nx-holo-x", rx.toFixed(2));
-r.setProperty("--nx-holo-y", ry.toFixed(2));
-r.setProperty("--nx-holo-sx", sx.toFixed(1));
-r.setProperty("--nx-holo-sy", sy.toFixed(1));
-var box = document.querySelector("#nxWelcomeBox, .nx-wlc-box, #nxWelcomeOverlay > div");
-if (box) {
-var tx = ((0.5 - ny) * 7).toFixed(2);
-var ty = ((nx - 0.5) * 9).toFixed(2);
-box.style.transform = "perspective(1100px) rotateX(" + tx + "deg) rotateY(" + ty + "deg)";
-}
-}
-window.addEventListener("pointermove", function(e){ onGlobalMove(e.clientX, e.clientY); }, {passive: true});
-window.addEventListener("mousemove", function(e){ onGlobalMove(e.clientX, e.clientY); }, {passive: true});
-function styleWelcomeNodes() {
-document.documentElement.setAttribute("data-theme", "light");
-var allEls = document.querySelectorAll("#nxWelcomeOverlay *, .nx-wlc-overlay *, [id*='wlc'] *, [id*='Wlc'] *");
-for (var i = 0; i < allEls.length; i++) {
-var el = allEls[i];
-var cs = window.getComputedStyle(el);
-var w = el.offsetWidth;
-var h = el.offsetHeight;
-if (w >= 20 && w <= 48 && Math.abs(w - h) <= 4 && parseFloat(cs.borderRadius) >= 12) {
-el.classList.add("nx-card-holo-dot");
-}
-}
-}
-if (document.readyState === "loading") {
-document.addEventListener("DOMContentLoaded", styleWelcomeNodes);
-} else {
-styleWelcomeNodes();
-}
-setTimeout(styleWelcomeNodes, 250);
-setTimeout(styleWelcomeNodes, 900);
-})();
-(function(){
-if (window.__nxV137Applied) return;
-window.__nxV137Applied = true;
-if ("serviceWorker" in navigator) {
-navigator.serviceWorker.getRegistrations().then(function(regs){
-for (var i = 0; i < regs.length; i++) regs[i].update();
-});
-}
-var deg = 0;
-function fastHoloLoop(){
-deg = (deg + 5.0) % 360;
-document.documentElement.style.setProperty("--nx-holo-deg", deg.toFixed(1));
-document.documentElement.style.setProperty("--nx-holo-hue", deg.toFixed(1));
-requestAnimationFrame(fastHoloLoop);
-}
-requestAnimationFrame(fastHoloLoop);
-window.addEventListener("pointermove", function(e){
-var rx = (e.clientX / Math.max(1, window.innerWidth)) * 100;
-var ry = (e.clientY / Math.max(1, window.innerHeight)) * 100;
-document.documentElement.style.setProperty("--nx-holo-x", rx.toFixed(2));
-document.documentElement.style.setProperty("--nx-holo-y", ry.toFixed(2));
-}, {passive: true});
-function applyExactLightWelcome(){
-document.documentElement.setAttribute("data-theme", "light");
-var btns = document.querySelectorAll("button, a, div");
-var guestBtn = null;
-for (var i = 0; i < btns.length; i++) {
-var t = (btns[i].textContent || "").trim();
-if (t === "Üyeliksiz Deneme ile Devam Et") {
-guestBtn = btns[i];
-break;
-}
-}
-if (!guestBtn) return;
-guestBtn.style.setProperty("background", "#ffffff", "important");
-guestBtn.style.setProperty("color", "#0f172a", "important");
-guestBtn.style.setProperty("border", "1px solid #cbd5e1", "important");
-var outerBox = guestBtn.parentElement;
-while (outerBox && outerBox.offsetWidth < 460 && outerBox.parentElement) {
-outerBox = outerBox.parentElement;
-}
-if (outerBox && outerBox !== document.body) {
-outerBox.style.setProperty("background", "rgba(255, 255, 255, 0.90)", "important");
-outerBox.style.setProperty("border", "1px solid rgba(148, 163, 184, 0.50)", "important");
-outerBox.style.setProperty("box-shadow", "0 24px 60px rgba(15, 23, 42, 0.14)", "important");
-outerBox.style.setProperty("color", "#0f172a", "important");
-var overlay = outerBox.parentElement;
-if (overlay && overlay !== document.body) {
-overlay.style.setProperty("background", "radial-gradient(circle at calc(var(--nx-holo-x,50)*1%) calc(var(--nx-holo-y,50)*1%), #e0f2fe 0%, #f1f5f9 55%, #e2e8f0 100%)", "important");
-}
-var texts = outerBox.querySelectorAll("h1,h2,h3,p,span,div,strong,small");
-for (var j = 0; j < texts.length; j++) {
-var el = texts[j];
-if (el === outerBox) continue;
-if (el.offsetWidth >= 180 && el.offsetWidth <= 380 && el.offsetHeight >= 110 && el.offsetHeight <= 240) {
-el.style.setProperty("background", "linear-gradient(145deg, #ffffff, #f1f5f9)", "important");
-el.style.setProperty("border", "1px solid #cbd5e1", "important");
-el.style.setProperty("box-shadow", "0 10px 25px rgba(15, 23, 42, 0.08)", "important");
-}
-el.style.setProperty("color", "#0f172a", "important");
-}
-var dots = outerBox.querySelectorAll("span, div, i");
-for (var k = 0; k < dots.length; k++) {
-var d = dots[k];
-var w = d.offsetWidth, h = d.offsetHeight;
-if (w >= 22 && w <= 46 && Math.abs(w - h) <= 4) {
-var br = window.getComputedStyle(d).borderRadius;
-if (br && (br.indexOf("50%") >= 0 || parseFloat(br) >= 12)) {
-d.style.setProperty("background", "conic-gradient(from calc(var(--nx-holo-deg,0)*1deg), #38bdf8, #818cf8, #e879f9, #facc15, #34d399, #38bdf8)", "important");
-d.style.setProperty("border", "1.5px solid #ffffff", "important");
-d.style.setProperty("box-shadow", "0 0 14px rgba(129, 140, 248, 0.55), inset 0 0 6px rgba(255,255,255,0.85)", "important");
-}
-}
-}
-}
-}
-var obs = new MutationObserver(function(){ applyExactLightWelcome(); });
-if (document.documentElement) {
-obs.observe(document.documentElement, {childList: true, subtree: true});
-}
-setInterval(applyExactLightWelcome, 300);
-setTimeout(applyExactLightWelcome, 50);
-})();
