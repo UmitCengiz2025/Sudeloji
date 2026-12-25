@@ -3528,3 +3528,302 @@ html[data-theme="dark"][data-nx-bg-doku="metal"] body::before {
   color: var(--nx-text) !important;
   border: 1px solid var(--nx-border-strong) !important;
 }
+
+/* === [NX-TEK-STANDART-LOGO-VE-KART-V135] === */
+#nxWlcLogoKutu,
+.nx-welcome-logo-kutu {
+  position: relative !important;
+  width: 96px !important;
+  height: 96px !important;
+  border-radius: 50% !important;
+  background: #141720 !important;
+  border: 2px solid rgba(255, 255, 255, 0.58) !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.35) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  transform-style: preserve-3d !important;
+}
+#nxWlcLogoKutu::before,
+.nx-welcome-logo-kutu::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -30% !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  background: radial-gradient(240px circle at var(--h-mouse-x, 50%) var(--h-mouse-y, 50%), #ff6b9d 0%, #ffd166 24%, #06d6a0 48%, #38bdf8 72%, #a78bfa 100%) !important;
+  filter: hue-rotate(var(--h-hue-rotate, 0deg)) !important;
+  opacity: 0.78 !important;
+}
+#nxWlcLogoKutu::after,
+.nx-welcome-logo-kutu::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 5 !important;
+  pointer-events: none !important;
+  background: linear-gradient(115deg, transparent 44%, rgba(255,255,255,0.45) 47.5%, rgba(255,255,255,0.96) 50%, rgba(255,255,255,0.45) 52.5%, transparent 56%) !important;
+  background-size: 280% 100% !important;
+  mix-blend-mode: screen !important;
+  animation: nxLogoIsikAk 2.8s linear infinite !important;
+}
+#nxWlcLogoKutu img,
+.nx-welcome-logo-kutu img {
+  position: relative !important;
+  z-index: 3 !important;
+  width: 66% !important;
+  height: 66% !important;
+  object-fit: contain !important;
+  display: block !important;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45)) !important;
+}
+.nx-sck-holo-pul,
+.nx-welcome-holo-kart .nx-sck-holo-pul,
+.nx-altin-kart-pul {
+  position: absolute !important;
+  top: 14px !important;
+  right: 14px !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50% !important;
+  background: #141720 !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.58) !important;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.28) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  filter: none !important;
+  padding: 0 !important;
+}
+.nx-sck-holo-pul span,
+.nx-welcome-holo-kart .nx-sck-holo-pul span,
+.nx-altin-kart-pul span { display: none !important; }
+.nx-sck-holo-pul::before,
+.nx-welcome-holo-kart .nx-sck-holo-pul::before,
+.nx-altin-kart-pul::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -30% !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  background: radial-gradient(120px circle at var(--h-mouse-x, 50%) var(--h-mouse-y, 50%), #ff6b9d 0%, #ffd166 24%, #06d6a0 48%, #38bdf8 72%, #a78bfa 100%) !important;
+  filter: hue-rotate(var(--h-hue-rotate, 0deg)) !important;
+  opacity: 0.78 !important;
+}
+.nx-sck-holo-pul::after,
+.nx-welcome-holo-kart .nx-sck-holo-pul::after,
+.nx-altin-kart-pul::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 5 !important;
+  pointer-events: none !important;
+  background: linear-gradient(115deg, transparent 44%, rgba(255,255,255,0.45) 47.5%, rgba(255,255,255,0.96) 50%, rgba(255,255,255,0.45) 52.5%, transparent 56%) !important;
+  background-size: 280% 100% !important;
+  mix-blend-mode: screen !important;
+  animation: nxLogoIsikAk 2.8s linear infinite !important;
+}
+.nx-sck-holo-pul img,
+.nx-welcome-holo-kart .nx-sck-holo-pul img,
+.nx-altin-kart-pul img {
+  position: relative !important;
+  z-index: 3 !important;
+  width: 66% !important;
+  height: 66% !important;
+  object-fit: contain !important;
+  display: block !important;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45)) !important;
+}
+.nx-welcome-holo-kart,
+.nx-secili-cihaz-kart {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 340px !important;
+  min-height: 214px !important;
+  border-radius: 14px !important;
+  padding: 18px 20px 14px !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+}
+.nx-welcome-holo-kart::before,
+.nx-secili-cihaz-kart::before,
+.nx-sck-ust-serit {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important; left: 0 !important; right: 0 !important;
+  height: 4px !important; z-index: 4 !important;
+  background: linear-gradient(90deg, #ff6b9d, #ffd166, #06d6a0, #38bdf8, #a78bfa, #ff6b9d) !important;
+  background-size: 200% 100% !important;
+  animation: nxHoloBantAkis 4s linear infinite !important;
+  filter: hue-rotate(var(--h-hue-rotate, 0deg)) !important;
+}
+
+/* === [NX-V142-WELCOME-KESIN-STANDART] === */
+#nxWlcLogoKutu, .nx-welcome-logo {
+  position: relative !important;
+  width: 96px !important;
+  height: 96px !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  margin: 0 auto 14px !important;
+  background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.22), rgba(20,23,32,0.92) 68%) !important;
+  border: 1.5px solid rgba(255,255,255,0.48) !important;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.34), inset 0 1px 0 rgba(255,255,255,0.35) !important;
+}
+#nxWlcLogoKutu::before, #nxWlcLogoKutu::after,
+.nx-welcome-logo::before, .nx-welcome-logo::after {
+  content: none !important;
+  display: none !important;
+}
+#nxWlcLogoKutu > img, .nx-welcome-logo > img {
+  position: relative !important;
+  z-index: 3 !important;
+  width: 68% !important;
+  height: 68% !important;
+  object-fit: contain !important;
+  display: block !important;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45)) !important;
+}
+.nx-welcome-card {
+  background: rgba(11, 20, 32, 0.44) !important;
+  backdrop-filter: blur(11px) saturate(1.15) !important;
+  -webkit-backdrop-filter: blur(11px) saturate(1.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+html[data-nx-tema="light"] .nx-welcome-card {
+  background: rgba(255, 255, 255, 0.56) !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+}
+.nx-welcome-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 390px)) !important;
+  justify-content: center !important;
+  gap: 18px !important;
+  width: 100% !important;
+  max-width: 820px !important;
+  margin: 0 auto !important;
+}
+@media (max-width: 840px) {
+  .nx-welcome-grid { grid-template-columns: minmax(0, 390px) !important; }
+}
+.nx-welcome-holo-kart {
+  width: 100% !important;
+  max-width: 390px !important;
+  min-height: 228px !important;
+}
+
+/* === [NX-V143-DALGA-VE-KART-DESEN] === */
+.nx-welcome-overlay {
+  background: rgba(6, 13, 22, 0.58) !important;
+}
+.nx-welcome-wave-canvas {
+  opacity: 0.92 !important;
+  z-index: 1 !important;
+}
+.nx-welcome-card {
+  position: relative !important;
+  z-index: 3 !important;
+  background: rgba(11, 20, 32, 0.42) !important;
+  backdrop-filter: blur(10px) saturate(1.15) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(1.15) !important;
+}
+html[data-nx-tema="light"] .nx-welcome-card {
+  background: rgba(255, 255, 255, 0.52) !important;
+}
+.nx-welcome-holo-kart .nx-sck-bg-logo {
+  opacity: 0.34 !important;
+  transform: scale(1.08) !important;
+}
+.nx-welcome-holo-kart .nx-sck-bg-logo svg {
+  stroke-width: 1.9 !important;
+}
+
+/* === [NX-V144-INCE-AYAR] === */
+#nxWlcLogoKutu .nx-logo-seal-glow, .nx-welcome-logo .nx-logo-seal-glow {
+  opacity: 0.42 !important;
+  filter: saturate(0.75) brightness(0.88) !important;
+}
+.nx-welcome-holo-kart {
+  background-image:
+    radial-gradient(circle at 85% 22%, rgba(56, 189, 248, 0.14), transparent 45%),
+    radial-gradient(circle at 18% 82%, rgba(244, 114, 182, 0.12), transparent 48%),
+    repeating-linear-gradient(135deg, rgba(148, 163, 184, 0.05) 0px, rgba(148, 163, 184, 0.05) 1px, transparent 1px, transparent 18px) !important;
+}
+.nx-welcome-holo-kart .nx-sck-bg-logo {
+  opacity: 0.46 !important;
+  transform: scale(1.14) rotate(-4deg) !important;
+}
+
+/* === [NX-V149-TUM-SAYFALAR-ORTAK-GORSEL-DIL] === */
+html[data-nx-tema="dark"] body,
+body:not([data-nx-tema="light"]) {
+  background: radial-gradient(1200px circle at 50% -10%, #0f291e 0%, #081520 52%, #050b12 100%) !important;
+  background-attachment: fixed !important;
+  color: #f1f5f9 !important;
+}
+#nxGlobalDalgaCanvas {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+  opacity: 0.65 !important;
+}
+
+
+/* Ust Bar ve Buton Buyuklukleri -> Anasayfa ile Birebir Ayni Olcu */
+.nx-a5-header {
+  min-height: 76px !important;
+  padding: 10px 22px !important;
+  background: rgba(8, 18, 28, 0.86) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(74, 222, 128, 0.22) !important;
+}
+.nx-a5-header .nx-a5-btn,
+.nx-a5-nav .nx-a5-btn,
+.nx-a5-actions .nx-a5-btn {
+  min-width: 54px !important;
+  height: 52px !important;
+  padding: 6px 10px !important;
+  border-radius: 10px !important;
+  font-size: 11px !important;
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  background: rgba(15, 28, 42, 0.85) !important;
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
+  color: #e2e8f0 !important;
+  box-sizing: border-box !important;
+}
+.nx-a5-header .nx-a5-btn svg {
+  width: 17px !important;
+  height: 17px !important;
+}
+
+/* Alt sayfa kart ve panellerini anasayfa buzlu cam yuzeyiyle esitle */
+.nx-a5-sec, .mk-card, .kart, .karar-kutu {
+  background: rgba(10, 21, 33, 0.78) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(74, 222, 128, 0.22) !important;
+}
+
+/* === [NX-V151-SES-ARIA-PRESSED-ACTIVE] === */
+#nxBarSesBtn[aria-pressed="true"],
+#nxBarSesBtn.is-active {
+  transform: translateY(1px) !important;
+  background: rgba(56, 189, 248, 0.20) !important;
+  border-color: rgba(56, 189, 248, 0.75) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.42), 0 0 10px rgba(56, 189, 248, 0.22) !important;
+  color: #38bdf8 !important;
+}

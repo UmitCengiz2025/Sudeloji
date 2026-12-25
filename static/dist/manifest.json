@@ -1,6 +1,6 @@
 {
   "product": "Sudeloji Production Bundle",
-  "built_at_utc": "2026-12-22T22:00:21Z",
+  "built_at_utc": "2026-12-25T07:06:39Z",
   "files": {
     "nx_fihrist_okuma_modu.js": {
       "raw_bytes": 7395,
@@ -8,9 +8,9 @@
       "sha256_16": "f75cff518786316e"
     },
     "nx_giris_dalga_gorsellestirici.js": {
-      "raw_bytes": 30999,
-      "min_bytes": 26775,
-      "sha256_16": "18843f023f1ffb08"
+      "raw_bytes": 34126,
+      "min_bytes": 29564,
+      "sha256_16": "a717deacb1f76fb2"
     },
     "nx_ses_gorsellestirici.js": {
       "raw_bytes": 66979,
@@ -18,9 +18,9 @@
       "sha256_16": "c66417fc3c3acb65"
     },
     "nx_ust_bar.js": {
-      "raw_bytes": 60645,
-      "min_bytes": 60454,
-      "sha256_16": "33b93ab170498210"
+      "raw_bytes": 61345,
+      "min_bytes": 61114,
+      "sha256_16": "91866b48d7527b36"
     },
     "cartridges/k1_child_studio.js": {
       "raw_bytes": 173787,
@@ -318,9 +318,9 @@
       "sha256_16": "0059389937c6882a"
     },
     "ust_bar/nx_ub_holo_gyro.js": {
-      "raw_bytes": 32688,
-      "min_bytes": 27751,
-      "sha256_16": "28ac5197807309a1"
+      "raw_bytes": 35192,
+      "min_bytes": 30053,
+      "sha256_16": "a06611f0f8c5cbb1"
     },
     "ust_bar/nx_ub_ses_tts.js": {
       "raw_bytes": 103570,
@@ -328,7 +328,7 @@
       "sha256_16": "83263236f25becec"
     }
   },
-  "total_raw_bytes": 2344749,
-  "total_min_bytes": 1995823,
+  "total_raw_bytes": 2351080,
+  "total_min_bytes": 2001574,
   "verified_by_node": true
 }

@@ -129,20 +129,20 @@ ov.innerHTML =
 '<h2 class="nx-welcome-baslik" id="nxWlcBaslik">' + htmlKacis(baslik) + '</h2>' +
 '<p class="nx-welcome-alt" id="nxWlcAltYazi"></p>' +
 '<div class="nx-welcome-grid">' +
-'<button type="button" class="nx-secili-cihaz-kart nx-welcome-holo-kart" data-nx-krenk="0" id="nxWlcGirisBtn">' +
+'<button type="button" class="nx-secili-cihaz-kart nx-welcome-holo-kart" data-nx-krenk="0" id="nxWlcGirisBtn"><div class="nx-sck-ust-serit"></div>' +
 '<div class="nx-sck-holo-ust" aria-hidden="true"></div>' +
 '<div class="nx-sck-bg-logo" aria-hidden="true">' + holoGradSvg(IKONLAR.giris, "nxWlcGradG_" + wlcUid) + '</div>' +
-'<div class="nx-sck-holo-pul" aria-hidden="true"><span class="nx-logo-seal-glow" aria-hidden="true"></span><span class="nx-logo-seal-sweep" aria-hidden="true"></span><img src="/static/img/logo_aa.png?v=20261262" alt="" aria-hidden="true"></div>' +
+'<div class="nx-sck-holo-pul" aria-hidden="true"><img src="/static/img/logo_aa.png" alt="NexTR Logo"></div>' +
 '<div class="nx-sck-ust">' +
 '<div class="nx-sck-baslik" id="nxWlcGirisAd">Üye Girişi</div>' +
 '<div class="nx-sck-alt" id="nxWlcGirisAcik">WhatsApp / E-posta Kod &amp; QR</div>' +
 '</div>' +
 '<div class="nx-sck-altbar"><span>Tıkla: aç · Eğ: hologram</span></div>' +
 '</button>' +
-'<button type="button" class="nx-secili-cihaz-kart nx-welcome-holo-kart" data-nx-krenk="1" id="nxWlcKayitBtn">' +
+'<button type="button" class="nx-secili-cihaz-kart nx-welcome-holo-kart" data-nx-krenk="1" id="nxWlcKayitBtn"><div class="nx-sck-ust-serit"></div>' +
 '<div class="nx-sck-holo-ust" aria-hidden="true"></div>' +
 '<div class="nx-sck-bg-logo" aria-hidden="true">' + holoGradSvg(YENI_UYE_SVG, "nxWlcGradK_" + wlcUid) + '</div>' +
-'<div class="nx-sck-holo-pul" aria-hidden="true"><span class="nx-logo-seal-glow" aria-hidden="true"></span><span class="nx-logo-seal-sweep" aria-hidden="true"></span><img src="/static/img/logo_aa.png?v=20261262" alt="" aria-hidden="true"></div>' +
+'<div class="nx-sck-holo-pul" aria-hidden="true"><img src="/static/img/logo_aa.png" alt="NexTR Logo"></div>' +
 '<div class="nx-sck-ust">' +
 '<div class="nx-sck-baslik">+ Yeni Üye</div>' +
 '<div class="nx-sck-alt">Hızlı Kayıt &amp; Cihaz HES</div>' +
@@ -157,7 +157,7 @@ karsilamaMetniniGuncelle();
 var dalgaCanvas = document.getElementById("nxGirisDalgaCanvas");
 function dalgaBaslat() {
 if (global.NexTRGirisDalga && dalgaCanvas) {
-global.NexTRGirisDalga.baslat(dalgaCanvas, { mode: "welcome" });
+global.NexTRGirisDalga.baslat(dalgaCanvas, { mode: "portal", ikonlu: true });
 }
 }
 if (global.NexTRGirisDalga) {
@@ -715,3 +715,55 @@ if (_core() && typeof _core()._onHoloReady === "function") {
 _core()._onHoloReady(global._nxUbHolo);
 }
 })(window);
+;(function(){
+setInterval(function(){
+var ov = document.getElementById('nxKarsilamaOverlay');
+if (ov) {
+ov.style.setProperty('background', 'rgba(6, 13, 22, 0.45)', 'important');
+var card = ov.querySelector('.nx-welcome-card');
+if (card) {
+card.style.setProperty('background', 'rgba(11, 20, 32, 0.42)', 'important');
+card.style.setProperty('backdrop-filter', 'blur(10px)', 'important');
+}
+var glow = ov.querySelector('#nxWlcLogoKutu .nx-logo-seal-glow');
+if (glow) {
+glow.style.setProperty('opacity', '0.42', 'important');
+glow.style.setProperty('filter', 'saturate(0.75) brightness(0.9)', 'important');
+}
+}
+}, 500);
+})(); /* nx-wlc-inline-v145 */
+;(function(){
+if (document.getElementById('nxWlcDirectV148')) return;
+var st = document.createElement('style');
+st.id = 'nxWlcDirectV148';
+st.textContent =
+'.nx-welcome-overlay{background:rgba(6,13,22,0.46)!important;}' +
+'.nx-welcome-card{background:rgba(11,20,32,0.40)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;border:1px solid rgba(255,255,255,0.16)!important;}' +
+'#nxWlcLogoKutu .nx-logo-seal-glow{opacity:0.42!important;filter:saturate(0.75) brightness(0.9)!important;}' +
+'.nx-welcome-holo-kart{background-image:radial-gradient(circle at 85% 22%,rgba(56,189,248,0.14),transparent 45%),radial-gradient(circle at 18% 82%,rgba(244,114,182,0.12),transparent 48%),repeating-linear-gradient(135deg,rgba(148,163,184,0.05) 0px,rgba(148,163,184,0.05) 1px,transparent 1px,transparent 18px)!important;}' +
+'.nx-welcome-holo-kart .nx-sck-bg-logo{opacity:0.46!important;transform:scale(1.14) rotate(-4deg)!important;}';
+document.head.appendChild(st);
+})();
+;(function(){
+if (window.__nxGlobalDalgaV149) return;
+window.__nxGlobalDalgaV149 = true;
+function altSayfaDalgaKur() {
+if (document.getElementById('nxGirisDalgaCanvas') || document.getElementById('nxGlobalDalgaCanvas')) return;
+var c = document.createElement('canvas');
+c.id = 'nxGlobalDalgaCanvas';
+document.body.insertBefore(c, document.body.firstChild);
+function baslat() {
+if (window.NexTRGirisDalga) {
+window.NexTRGirisDalga.baslat(c, { mode: 'portal', ikonlu: true });
+}
+}
+if (window.NexTRGirisDalga) { baslat(); return; }
+var s = document.createElement('script');
+s.src = '/static/js/ust_bar/nx_giris_dalga.js?v=20261256';
+s.onload = baslat;
+document.head.appendChild(s);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', altSayfaDalgaKur);
+else altSayfaDalgaKur();
+})(); /* nx-global-dalga-v149 */
