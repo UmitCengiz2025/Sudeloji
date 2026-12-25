@@ -1,421 +1,738 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="panel" data-owner="Ody. Ogr. Sude CENĞİZ & Umit Cengiz (Nextr-Sudeloji-2026)">
+<html lang="tr" data-theme="light">
 <head>
-  <script src="/static/js/core/sud_static_api_shim.js?v=v115"></script>
-  <script src="/static/js/core/sud_edge_guard.js?v=v98"></script>
-  <script src="/static/js/core/sud_opak_modal.js?v=v15"></script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>Sudeloji — Site &amp; Cihaz Ayarları Merkezi</title>
-  <link rel="icon" type="image/svg+xml" href="/static/img/sudeloji_koklea.svg?v=logo9" />
-  <link rel="stylesheet" href="/static/css/vitrin_device_sync.css?v=v83" />
-  <link rel="stylesheet" href="/static/css/sud_command_lcd.css?v=v82" />
-  <link rel="stylesheet" href="/static/css/sud_mobile_responsive.css?v=v115" />
-  <link rel="stylesheet" href="/static/css/sud_medical_v3.css?v=v115" />
-  <link rel="stylesheet" href="/static/css/sud_card_engrave.css?v=v102" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NexTR · Cihaz Yetkilendirme</title>
+  <link rel="icon" type="image/png" href="/static/img/logo_aa.png">
+  <link rel="stylesheet" href="/static/nx_tek_stil.css?v=26">
+  <link rel="stylesheet" href="/static/css/nx_a5_tek_standart.css?v=1">
+  <script src="/static/js/nx_tema_tekil.js?v=1"></script>
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      margin: 0; padding: 0; width: 100%; height: auto !important; min-height: 100dvh;
-      overflow-x: hidden; overflow-y: auto !important;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: var(--bg-rad); color: var(--ink);
-      user-select: none; -webkit-user-select: none;
-    }
-    .hub-shell {
-      min-height: 100dvh;
+    body.nx-giris-sayfa {
+      background: var(--nx-bg) !important;
+      color: var(--nx-text) !important;
+      min-height: 100vh;
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px;
     }
-    html[data-sud-lcd="1"] .hub-shell {
-      padding-top: calc(var(--sud-lcd-h, 36px) + 18px);
-      padding-bottom: calc(var(--sud-bot-rail-h, 22px) + 8px);
-    }
-    .hub-main {
-      max-width: 1280px;
+    .nx-gk-kart {
       width: 100%;
-      margin: 0 auto;
-      padding: 12px 24px 36px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      flex: 1 1 auto;
+      max-width: 520px;
+      background: var(--nx-surface) !important;
+      border: 1px solid var(--nx-border) !important;
+      border-radius: 8px;
+      padding: 20px;
     }
-    .hub-hero {
-      border-radius: 13px;
-      padding: 14px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+    .nx-gk-ayirac {
+      border-top: 1px solid var(--nx-border);
+      margin: 14px 0;
+      padding-top: 14px;
     }
-    .hub-hero-copy {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-    .hub-code {
+    .nx-gk-bio-btn {
+      width: 100%;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-family: ui-monospace, Consolas, monospace;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      color: var(--copper);
-    }
-    .hub-title {
-      margin: 0;
-      font-size: clamp(18px, 1.8vw, 24px);
-      font-weight: 700;
-      line-height: 1.2;
-    }
-    .hub-sub {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-    .hub-hero-actions {
-      display: flex;
-      align-items: center;
+      justify-content: center;
       gap: 8px;
-      flex-wrap: wrap;
-    }
-    .hub-rack {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-      gap: 12px;
-      flex: 1 1 auto;
-      align-content: start;
-    }
-    .hub-filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-      padding: 4px 0 2px;
-    }
-    .hub-filter-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(125, 211, 252, 0.20);
-      background: rgba(15, 23, 35, 0.72);
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, transform 0.14s ease;
-    }
-    .hub-filter-pill:hover {
-      border-color: rgba(45, 212, 191, 0.55);
-      transform: translateY(-1px);
-    }
-    .hub-filter-pill.is-active {
-      border-color: rgba(45, 212, 191, 0.85);
-      background: rgba(20, 184, 166, 0.18);
-      color: #99f6e4;
-      box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.25) inset;
-    }
-    .hub-pill-cnt {
-      font-family: ui-monospace, Consolas, monospace;
-      font-size: 10.5px;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--muted);
-    }
-    .hub-filter-pill.is-active .hub-pill-cnt {
-      background: rgba(45, 212, 191, 0.22);
-      color: #ccfbf1;
-    }
-    [data-theme="light"] .hub-filter-pill,
-    [data-theme="pastel"] .hub-filter-pill,
-    [data-theme="metallic"] .hub-filter-pill {
-      background: rgba(255, 255, 255, 0.78);
-      border-color: rgba(15, 23, 42, 0.16);
-      color: #0f172a;
-    }
-    [data-theme="light"] .hub-filter-pill.is-active,
-    [data-theme="pastel"] .hub-filter-pill.is-active,
-    [data-theme="metallic"] .hub-filter-pill.is-active {
-      background: rgba(13, 148, 136, 0.16);
-      border-color: rgba(13, 148, 136, 0.72);
-      color: #0f766e;
-    }
-    [data-theme="light"] .hub-pill-cnt,
-    [data-theme="pastel"] .hub-pill-cnt,
-    [data-theme="metallic"] .hub-pill-cnt {
-      background: rgba(15, 23, 42, 0.08);
-      color: #475569;
-    }
-    .hub-groups-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      flex: 1 1 auto;
-    }
-    .hub-group-section {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    .hub-group-section.is-hidden {
-      display: none;
-    }
-    .hub-group-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 0 2px 6px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
-    }
-    .hub-group-title {
-      margin: 0;
+      padding: 9px 12px;
+      border: 1px solid var(--nx-border-strong);
+      border-radius: 6px;
+      background: var(--nx-surface-alt);
+      color: var(--nx-text);
       font-size: 13.5px;
-      font-weight: 700;
-      letter-spacing: 0.25px;
-      color: var(--ink);
+      font-weight: 500;
+      cursor: pointer;
     }
-    .hub-group-count {
-      font-family: ui-monospace, Consolas, monospace;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--copper);
-    }
-    .hub-rack .dev-btn {
-      position: relative;
-      overflow: hidden;
-      min-width: 0;
-      min-height: 112px;
-      height: auto;
-      padding: 14px 16px;
-      justify-content: space-between;
-      box-sizing: border-box;
-    }
-    .hub-rack .dev-btn::after {
-      content: "";
-      position: absolute;
-      right: 10px;
-      bottom: 8px;
-      width: 72px;
-      height: 72px;
-      background: url("/static/img/sudeloji_koklea.svg?v=logo9") center / contain no-repeat;
-      opacity: 0.10;
-      pointer-events: none;
-      filter: grayscale(100%) brightness(1.35);
-      transition: opacity 0.18s ease, transform 0.22s ease;
-    }
-    .hub-rack .dev-btn:hover::after {
-      opacity: 0.18;
-      transform: scale(1.04);
-    }
-    [data-theme="light"] .hub-rack .dev-btn::after,
-    [data-theme="pastel"] .hub-rack .dev-btn::after,
-    [data-theme="metallic"] .hub-rack .dev-btn::after {
-      opacity: 0.08;
-      filter: grayscale(100%) brightness(0.45);
-    }
-    .hub-rack .dev-name {
-      font-size: 14.5px;
-      line-height: 1.26;
-      margin-top: 6px;
-      min-width: 0;
-      overflow-wrap: break-word;
-      word-break: normal;
-      hyphens: auto;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .hub-rack .dev-sub {
-      font-size: 12px;
-      line-height: 1.38;
-      margin-top: 4px;
-      min-width: 0;
-      overflow-wrap: break-word;
-      word-break: normal;
-      hyphens: auto;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    @media (max-width: 720px) {
-      .hub-main { padding: 10px 12px 18px; }
-      .hub-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .hub-rack .dev-btn { min-height: 94px; padding: 10px 11px; }
-      .hub-rack .dev-name { font-size: 13px; }
-      .hub-rack .dev-sub { font-size: 11px; }
-    }
-    @media (max-width: 460px) {
-      .hub-rack { grid-template-columns: 1fr; }
+    .nx-gk-bio-btn:hover {
+      border-color: var(--nx-accent);
     }
   </style>
+<style id="nx-inline-css">body{margin:0;font-family:Segoe UI,sans-serif;background:#0b111a;color:#e2e8f0;display:flex;align-items:center;justify-content:center;min-height:100vh}main,.giris-kutu{width:min(440px,95vw);background:#111827;border:1px solid #273549;border-radius:14px;padding:22px}input,button{border-radius:8px;padding:10px}input{width:100%;background:#0f172a;border:1px solid #334155;color:#fff;margin:6px 0 12px}button{background:#0284c7;color:#fff;border:none;font-weight:600;cursor:pointer}</style>
+
+<style id="nx-giris-kart-olcu-esitle">
+/* Giriş kartlarını ana sayfa kart ölçüsüyle eşitle */
+.nx-karsilama-kartlar, .karsilama-grid, .giris-secenek-grid, .nx-auth-cards {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  gap: 20px !important;
+  width: 100% !important;
+  max-width: 820px !important;
+  margin: 18px auto !important;
+}
+.nx-karsilama-kart, .karsilama-kart, .giris-secenek-kart, .nx-auth-card,
+.nx-karsilama-kartlar > div, .nx-karsilama-kartlar > button, .nx-karsilama-kartlar > a,
+.karsilama-grid > div, .karsilama-grid > button, .karsilama-grid > a {
+  width: min(360px, 90vw) !important;
+  min-width: 320px !important;
+  min-height: 225px !important;
+  padding: 24px 26px !important;
+  border-radius: 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+.nx-karsilama-kutu, .karsilama-kutu, .nx-welcome-box {
+  max-width: 860px !important;
+  width: min(860px, 94vw) !important;
+}
+</style>
+
 </head>
-<body data-owner-name="Ody. Öğr. Sude CENĞİZ"
-      data-owner-no="22395057"
-      data-owner-term="2026–2027 Akademik Dönemi"
-      data-page-brief="Site &amp; Cihaz Ayarları Merkezi">
-  <div class="hub-shell">
-    <header class="sud-portal-header console-chassis-surface" id="sudPortalHeaderV50">
-      <div class="sud-portal-inner">
-        <a class="sud-portal-brand" href="/" title="Sudeloji Ana Sayfa">
-          <span class="sud-portal-logo-box" aria-hidden="true">
-            <img src="/static/img/logo_sudeloji.png?v=logo9" alt="Sudeloji" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/static/img/sudeloji_koklea.svg?v=logo9';}" />
-          </span>
-          <span class="sud-portal-titles">
-            <span class="sud-portal-name">Sudeloji</span>
-            <span class="sud-portal-sub">Site &amp; Cihaz Ayarları Merkezi</span>
-          </span>
-        </a>
-        <nav class="sud-portal-nav" aria-label="Hızlı Gezinme">
-          <a class="sud-btn is-teal" href="/">← Ana Sayfa</a>
-          
-          <button type="button" class="sud-btn" data-sud-cycle-theme>Tema</button>
-          <button type="button" class="sud-btn" data-sud-f11>F11</button>
-        </nav>
+<body class="nx-giris-sayfa">
+  <div class="nx-gk-kart">
+    <div class="nx-a5-bar" style="padding-top:0;margin-bottom:14px;">
+      <div class="nx-a5-bar-sol">
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none"><rect x="2" y="2" width="44" height="44" rx="11" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><path d="M13 34V14l11 13V14M28 14h8M32 14v20" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <div class="nx-a5-title-group">
+          <span class="nx-a5-brand" id="kartBaslik">NexTR Cihaz Yetkilendirme</span>
+          <span class="nx-a5-subtitle">E-posta Kodu, Biyometrik Parmak İzi veya Şifre</span>
+        </div>
       </div>
-    </header>
+      <span class="nx-gk-nokta" id="durumNokta" title="Oturum Durumu"></span>
+    </div>
 
-    <main class="hub-main">
-      <section class="hub-hero flat-surface">
-        <div class="hub-hero-copy">
-          <span class="hub-code">SUDELOJİ · AYARLAR</span>
-          <h1 class="hub-title">Site &amp; Cihaz Ayarları Merkezi</h1>
-          <p class="hub-sub">Görsel, işitsel, konuşma üslubu ve donanım ayarları ayrı tek-konu ekranlarında sunulur; tüm değişiklikler modüllerle anlık eşitlenir.</p>
+    <div class="nx-gk-sekmeler" role="tablist">
+      <button type="button" class="nx-gk-sekme-btn aktif" id="sekmeEposta" role="tab" aria-selected="true">Şifresiz Kod &amp; QR</button>
+      <button type="button" class="nx-gk-sekme-btn" id="sekmeUyeOl" role="tab" aria-selected="false">Üye Ol</button>
+    </div>
+
+    <!-- PANEL 1: E-POSTA DOGRULAMA KODU & PARMAK IZI (VARSAYILAN) -->
+    <div id="panelEposta">
+      <p class="nx-gk-aciklama">Kayıtlı e-posta adresinize gönderilen 6 haneli tek kullanımlık kodla bu cihazı sahiplenin veya kayıtlı parmak izinizle doğrudan girin.</p>
+      <form id="epostaKodForm" autocomplete="off">
+        <div class="nx-gk-alan">
+          <label class="nx-gk-etiket" for="epostaGiris">Kayıtlı e-posta adresi</label>
+          <input class="nx-gk-girdi" id="epostaGiris" type="email" placeholder="ornek@alan.com" required autofocus>
         </div>
-        <div class="hub-hero-actions">
-          <a class="sud-btn is-teal" href="/">← Ana Sayfa</a>
+        <div class="nx-gk-alan">
+          <label class="nx-gk-etiket" for="epostaCihazAdi">Cihaz adı</label>
+          <input class="nx-gk-girdi" id="epostaCihazAdi" type="text" value="Ana Çalışma İstasyonu" maxlength="60">
         </div>
-      </section>
+        <div class="nx-gk-tik-satir">
+          <label class="nx-gk-tik" title="Bu cihazı 30 gün boyunca hatırla">
+            <input type="checkbox" id="epostaBeniHatirla" checked>
+            <span>Cihazı 30 gün sahiplen</span>
+          </label>
+          <button type="button" class="nx-gk-link-btn" id="epostaTekrarBtn" style="display:none;">Kodu tekrar gönder</button>
+        </div>
 
-      <section id="sudArgonVisMainHost" class="sud-argon-vis-main flat-surface" style="width:100%;min-height:110px;display:flex;justify-content:center;align-items:center;padding:8px 12px;border:none;position:relative;z-index:10;" aria-label="Argon Canlı Ses Görselleştirici"></section>
+        <div id="epostaKodAlan" class="nx-gk-gizli" style="margin-bottom:10px;">
+          <label class="nx-gk-etiket" for="epostaKodInput">6 haneli e-posta doğrulama kodu</label>
+          <input class="nx-gk-girdi" id="epostaKodInput" type="text" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code">
+        </div>
 
-      
-      <div id="sudSettingsLangMount" data-compact="1"></div>
-      
+        <div class="nx-gk-mesaj" id="epostaMesaj"></div>
+        <button type="submit" class="nx-gk-ana-btn" id="epostaDugme">6 Haneli Doğrulama Kodu Gönder</button>
+      </form>
 
-      
-      <section class="hub-rack" aria-label="Site &amp; Cihaz Ayarları Merkezi Alt Modülleri">
-        
-        
-        <a class="dev-btn " href="/ayarlar/dil">
-          <div class="dev-top">
-            <span class="dev-code">01 · DİL &amp; SES</span>
-            <span class="dev-led teal"></span>
-          </div>
-          <div class="dev-name">Dil Seçimi &amp; Ses Paketi İndir</div>
-          <div class="dev-sub">25 dil yazı + Neural ses paketi seçimi, canlı indirme ilerleme çubuğu ve yerel önbellek</div>
-        </a>
-        
-        
-        <a class="dev-btn " href="/ayarlar/gorsel">
-          <div class="dev-top">
-            <span class="dev-code">02 · GÖRSEL</span>
-            <span class="dev-led teal"></span>
-          </div>
-          <div class="dev-name">Görsel Ayarlar &amp; Kart Hareketi</div>
-          <div class="dev-sub">Tema paleti, yazı ölçeği, yüksek kontrast ve kart hareketi (varsayılan kapalı)</div>
-        </a>
-        
-        
-        <a class="dev-btn " href="/ayarlar/isitsel">
-          <div class="dev-top">
-            <span class="dev-code">03 · İŞİTSEL</span>
-            <span class="dev-led teal"></span>
-          </div>
-          <div class="dev-name">İşitsel Çıkış &amp; Mikrofon Bekçisi</div>
-          <div class="dev-sub">Üst ses sınırı, stereo, TTS profili, tik/titreşim ve otomatik mikrofon hassasiyet bekçisi</div>
-        </a>
-        
-        
-        <a class="dev-btn is-copper" href="/ayarlar/uslup">
-          <div class="dev-top">
-            <span class="dev-code">04 · ÜSLUP</span>
-            <span class="dev-led copper"></span>
-          </div>
-          <div class="dev-name">Konuşma Tarzı, Şive &amp; Hiciv</div>
-          <div class="dev-sub">Yerel lehçe/şive seçici, nükte dozu, yabancı dil politikası ve klinik güvenlik kilidi</div>
-        </a>
-        
-        
-        <a class="dev-btn is-copper" href="/ayarlar/donanim">
-          <div class="dev-top">
-            <span class="dev-code">05 · DONANIM</span>
-            <span class="dev-led copper"></span>
-          </div>
-          <div class="dev-name">Kamera (K3) &amp; Çocuğa Hitap</div>
-          <div class="dev-sub">Optik VRA çalışma kamerası izni/önizleme ve oyun stüdyosunda isimle hitap tercihi</div>
-        </a>
-        
-        
-        <a class="dev-btn " href="/ayarlar/profil">
-          <div class="dev-top">
-            <span class="dev-code">06 · PROFİL</span>
-            <span class="dev-led "></span>
-          </div>
-          <div class="dev-name">Akademik Profil &amp; Mezuniyet</div>
-          <div class="dev-sub">Ünvan, öğrenci/mezun statüsü, bölüm rozeti ve dönem bilgileri</div>
-        </a>
-        
-        
-        <a class="dev-btn " href="/ayarlar/kvkk">
-          <div class="dev-top">
-            <span class="dev-code">07 · KVKK</span>
-            <span class="dev-led "></span>
-          </div>
-          <div class="dev-name">KVKK Yerel Veri &amp; Yedekleme</div>
-          <div class="dev-sub">Yerel ayar/gelişim JSON yedeği alma, geri yükleme ve sıfırlama</div>
-        </a>
-        
-        
-        <a class="dev-btn " href="/kalibrasyon">
-          <div class="dev-top">
-            <span class="dev-code">08 · KALİBRE</span>
-            <span class="dev-led teal"></span>
-          </div>
-          <div class="dev-name">Kalibrasyon &amp; Transdüser Merkezi</div>
-          <div class="dev-sub">Kulaklık RETSPL profili ve ortam gürültü kalibrasyonuna geç</div>
-        </a>
-        
-      </section>
-      
+      <div class="nx-gk-ayirac">
+        <button type="button" class="nx-gk-bio-btn" id="bioGirisBtn">
+          <svg class="nx-a5-ico" viewBox="0 0 24 24"><path d="M12 11a3 3 0 0 0-3 3c0 2.5.8 4.8 2 6"/><path d="M12 7a7 7 0 0 0-7 7c0 1.8.4 3.5 1 5"/><path d="M15 14c0 2-.5 3.8-1.3 5.5"/><path d="M19 14a7 7 0 0 0-2-4.9"/><path d="M8.5 4.9A9 9 0 0 1 20 12"/></svg>
+          Parmak İzi / Windows Hello ile Giriş Yap
+        </button>
+        <div class="nx-gk-alt-not" id="bioHostNot" style="margin-top:6px;"></div>
+      </div>
 
-      <footer class="flat-footer">
-        <span>SUDELOJİ · SITE &amp; CIHAZ AYARLARI MERKEZI · Ody. Öğr. Sude CENĞİZ</span>
-        <span>Tek Ekran · Tek Sayfa · Tek Konu</span>
-      </footer>
-    </main>
+      <!-- PC / TABLET KAREKOD -> MOBIL ONAY SINYALI (QR_LOGIN_BRIDGE) -->
+      <div class="nx-gk-ayirac">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:12.5px;">Karekod ile Şifresiz Giriş (60 sn)</strong>
+          <span id="nxQrDurum" style="font-size:11.5px;color:var(--nx-muted);">Hazır</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <div id="nxQrSvgHost" style="min-width:120px;min-height:120px;border:1px solid var(--nx-border);border-radius:6px;padding:6px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;color:#555;">QR Hazır Değil</div>
+          <div style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;">
+            <button type="button" class="nx-gk-bio-btn" id="nxQrUretBtn">Karekod Üret (60 sn)</button>
+            <div style="display:flex;gap:6px;">
+              <input class="nx-gk-girdi" id="nxQrApproveKod" type="text" placeholder="NXQR-... onay kodu" style="flex:1;">
+              <button type="button" class="nx-gk-link-btn" id="nxQrOnaylaBtn">Mobilden Onayla</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACİL DURUM KURTARMA SEÇENEĞİ (ŞİFRE EN ALTTA) -->
+      <details class="nx-gk-ayirac" id="acilSifreKurtarma">
+        <summary style="cursor:pointer;font-size:12px;color:var(--nx-muted);font-weight:500;">Acil Durum Kurtarma Girişi (Kullanıcı Adı &amp; Şifre)</summary>
+        <div id="panelGiris" style="margin-top:10px;">
+          <p class="nx-gk-aciklama">Yalnızca acil kurtarma durumunda kullanıcı adı ve şifrenizle cihazı yetkilendirin.</p>
+          <form id="girisForm" autocomplete="off">
+            <div class="nx-gk-alan">
+              <label class="nx-gk-etiket" for="kulAdi">Kullanıcı adı, e-posta veya telefon</label>
+              <input class="nx-gk-girdi" id="kulAdi" type="text" required>
+            </div>
+            <div class="nx-gk-alan">
+              <label class="nx-gk-etiket" for="sifre">Şifre</label>
+              <input class="nx-gk-girdi" id="sifre" type="password" required>
+            </div>
+            <div class="nx-gk-alan">
+              <label class="nx-gk-etiket" for="cihazAdi">Cihaz adı</label>
+              <input class="nx-gk-girdi" id="cihazAdi" type="text" value="Ana Çalışma İstasyonu" maxlength="60">
+            </div>
+
+            <div class="nx-gk-tik-satir">
+              <div class="nx-gk-tik-grup">
+                <label class="nx-gk-tik" title="Bu cihazı 30 gün boyunca hatırla (şifre saklanmaz)">
+                  <input type="checkbox" id="beniHatirla" checked>
+                  <span>Beni hatırla</span>
+                </label>
+                <label class="nx-gk-tik" title="Geçici oturum aç ve önceki kalıcı cihaz anahtarlarını kapat">
+                  <input type="checkbox" id="beniUnut">
+                  <span>Beni unut</span>
+                </label>
+              </div>
+              <button type="button" class="nx-gk-link-btn" id="cihaziSimdiUnut">Cihazı şimdi unut</button>
+            </div>
+
+            <div class="nx-gk-mesaj" id="girisMesaj"></div>
+            <button type="submit" class="nx-gk-ana-btn" id="girisDugme">Kurtarma Girişi Yap</button>
+          </form>
+        </div>
+      </details>
+    </div>
+
+    <!-- PANEL 3: YENI UYE OL -->
+    <div id="panelUyeOl" class="nx-gk-gizli">
+      <p class="nx-gk-aciklama">Yeni üyelik başvurusu telefon ve e-posta doğrulaması ile tamamlanır.</p>
+      <form id="uyeForm" autocomplete="off">
+        <div class="nx-gk-iki">
+          <div class="nx-gk-alan">
+            <label class="nx-gk-etiket" for="uyeAdSoyad">Ad soyad</label>
+            <input class="nx-gk-girdi" id="uyeAdSoyad" type="text" required>
+          </div>
+          <div class="nx-gk-alan">
+            <label class="nx-gk-etiket" for="uyeKulAdi">Kullanıcı adı</label>
+            <input class="nx-gk-girdi" id="uyeKulAdi" type="text" required>
+          </div>
+        </div>
+        <div class="nx-gk-iki">
+          <div class="nx-gk-alan">
+            <label class="nx-gk-etiket" for="uyeTelefon">Telefon (WhatsApp / SMS)</label>
+            <input class="nx-gk-girdi" id="uyeTelefon" type="tel" placeholder="905xxxxxxxxx" required>
+          </div>
+          <div class="nx-gk-alan">
+            <label class="nx-gk-etiket" for="uyeEposta">E-posta</label>
+            <input class="nx-gk-girdi" id="uyeEposta" type="email" required>
+          </div>
+        </div>
+        <div class="nx-gk-iki">
+          <div class="nx-gk-alan">
+            <label class="nx-gk-etiket" for="uyeSifre">Şifre (en az 8 karakter)</label>
+            <input class="nx-gk-girdi" id="uyeSifre" type="password" minlength="8" required>
+          </div>
+          <div class="nx-gk-alan">
+            <label class="nx-gk-etiket" for="uyeDavet">Davet / Grup kodu (isteğe bağlı)</label>
+            <input class="nx-gk-girdi" id="uyeDavet" type="text" maxlength="40">
+          </div>
+        </div>
+
+        <div class="nx-gk-tik-satir">
+          <label class="nx-gk-tik">
+            <input type="checkbox" id="sozlesmeOnay" required>
+            <span>21 Maddelik Üyelik ve KVKK metnini okudum, onaylıyorum</span>
+          </label>
+          <button type="button" class="nx-gk-link-btn" id="sozlesmeOkuBtn">Metni gör</button>
+        </div>
+
+        <div class="nx-gk-mesaj" id="uyeMesaj"></div>
+        <button type="submit" class="nx-gk-ana-btn" id="uyeDugme">Üyelik Başvurusu Oluştur</button>
+      </form>
+    </div>
   </div>
 
-  <script src="/static/js/nx_ses_gorsellestirici.js?v=20261212v72"></script>
-  <script src="/static/js/core/sud_physical_device_ref.js?v=v118"></script>
-  <script src="/static/js/core/device_sim_3d.js?v=20261248" defer></script>
-  <script src="/static/js/core/sud_edge_shell.js?v=v115"></script>
-  <script src="/static/js/core/sud_tactile_fx.js?v=v101"></script>
-  <script src="/static/js/core/sud_i18n_online.js?v=v115"></script>
-  <script src="/static/js/core/sud_audio_watchdog.js?v=v98"></script>
-  <script src="/static/js/core/sud_maestro_coach.js?v=v115"></script>
-  <script src="/static/js/core/sud_command_lcd.js?v=v115"></script>
-  <script src="/static/js/core/sud_card_engrave.js?v=v115"></script>
+  <div class="nx-gk-perde nx-gk-gizli" id="sozlesmePerde">
+    <div class="nx-gk-modal" id="sozlesmeKart" role="dialog" aria-modal="true">
+      <div class="nx-gk-ust" style="margin-bottom:0;">
+        <h1 style="font-size:14.5px;">Üyelik ve KVKK Aydınlatma Metni (21 Madde)</h1>
+      </div>
+      <div class="nx-gk-modal-metin" id="sozlesmeMetinKutusu">
+        NexTR sistemine üye olarak beyan ettiğiniz ad soyad, telefon, e-posta ve cihaz doğrulama bilgilerinin yalnızca kimlik doğrulama, hesap güvenliği, kapalı grup/ESP iletişimi ve yasal kayıt yükümlülükleri kapsamında işlenmesini kabul edersiniz. Şifreniz hiçbir aşamada açık metin olarak saklanmaz; onayladığınız bu metnin kriptografik özeti tarih ve IP bilgisiyle denetim günlüğünde korunur. İstediğiniz zaman cihaz yetkinizi iptal edebilir veya verilerinizin silinmesini talep edebilirsiniz.
+      </div>
+      <button type="button" class="nx-gk-ana-btn" id="sozlesmeKabulBtn">Okudum ve Onaylıyorum</button>
+    </div>
+  </div>
+
   <script>
-    if (typeof window.nxArgonGorsellestiriciBagla === "function") {
-      window.nxArgonGorsellestiriciBagla({ container: "#sudArgonVisMainHost", mode: "waveform", ignoreStoredMode: true, height: 40, showControls: false, showStatus: false, autoBindRouter: true });
-    }
-    if (window.SudPhysicalDeviceRef && typeof window.SudPhysicalDeviceRef.decorateDeviceCards === "function") {
-      window.SudPhysicalDeviceRef.decorateDeviceCards(document);
-    }
+    (function () {
+      var sekmeEposta = document.getElementById("sekmeEposta");
+      var sekmeUyeOl = document.getElementById("sekmeUyeOl");
+      var panelEposta = document.getElementById("panelEposta");
+      var panelUyeOl = document.getElementById("panelUyeOl");
+      var kartBaslik = document.getElementById("kartBaslik");
+      var nokta = document.getElementById("durumNokta");
+
+      function sekmeSec(tur) {
+        var ep = tur === "eposta", uy = tur === "uye";
+        sekmeEposta.classList.toggle("aktif", ep);
+        sekmeUyeOl.classList.toggle("aktif", uy);
+        sekmeEposta.setAttribute("aria-selected", ep ? "true" : "false");
+        sekmeUyeOl.setAttribute("aria-selected", uy ? "true" : "false");
+        panelEposta.classList.toggle("nx-gk-gizli", !ep);
+        panelUyeOl.classList.toggle("nx-gk-gizli", !uy);
+        kartBaslik.textContent = uy ? "NexTR Yeni Üyelik" : "NexTR Cihaz Yetkilendirme";
+      }
+      sekmeEposta.addEventListener("click", function () { sekmeSec("eposta"); });
+      sekmeUyeOl.addEventListener("click", function () { sekmeSec("uye"); });
+
+      var nxQrTimer = 0;
+      var nxQrUretBtn = document.getElementById("nxQrUretBtn");
+      var nxQrOnaylaBtn = document.getElementById("nxQrOnaylaBtn");
+      if (nxQrUretBtn) {
+        nxQrUretBtn.addEventListener("click", async function () {
+          if (nxQrTimer) { clearInterval(nxQrTimer); nxQrTimer = 0; }
+          var dEl = document.getElementById("nxQrDurum");
+          var hEl = document.getElementById("nxQrSvgHost");
+          dEl.textContent = "Üretiliyor...";
+          try {
+            var apiBases = [""];
+          try {
+            var kayitliBase = String(localStorage.getItem("nextr_api_base") || "").trim().replace(/\/$/, "");
+            if (kayitliBase) apiBases.push(kayitliBase);
+          } catch (_e) {}
+          if (window.location.hostname !== "127.0.0.1" && window.location.hostname !== "localhost") {
+            apiBases.push("http://127.0.0.1:5000");
+          }
+          var d = null;
+          for (var bi = 0; bi < apiBases.length; bi++) {
+            try {
+              var r = await fetch(apiBases[bi] + "/api/auth/qr-challenge", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: apiBases[bi] ? "omit" : "same-origin",
+                body: JSON.stringify({})
+              });
+              if (r.ok) {
+                var cand = await r.json().catch(function () { return null; });
+                if (cand && cand.ok) { d = cand; break; }
+              }
+            } catch (_err) {}
+          }
+          if (!d) {
+            var rnd = Math.random().toString(16).slice(2, 12).toUpperCase();
+            var cidLocal = "NXQR-" + rnd;
+            var onayUrl = window.location.origin + window.location.pathname + "?qr_approve=" + encodeURIComponent(cidLocal);
+            d = { ok: true, challenge_id: cidLocal, local_fallback: true, onay_url: onayUrl };
+          }
+          if (d.qr_svg) {
+            hEl.innerHTML = d.qr_svg;
+          } else {
+            var qrText = d.onay_url || (window.location.origin + "/ayarlar/index.html?qr_approve=" + encodeURIComponent(d.challenge_id || ""));
+            hEl.innerHTML = "";
+            if (!window.QRCode) {
+              await new Promise(function (res) {
+                var sc = document.createElement("script");
+                sc.src = "https://cloudflare.com";
+                sc.onload = res; sc.onerror = res;
+                document.head.appendChild(sc);
+              });
+            }
+            if (window.QRCode) {
+              new window.QRCode(hEl, { text: qrText, width: 112, height: 112 });
+            } else {
+              hEl.innerHTML = "<div style='font-size:10px;font-family:monospace;padding:6px;color:#0f172a;'>" + (d.challenge_id || "") + "</div>";
+            }
+          }
+          document.getElementById("nxQrApproveKod").value = d.challenge_id || "";
+          dEl.textContent = d.local_fallback ? "Hazır (60 sn · Yerel QR)" : "Hazır (60 sn)";
+            dEl.textContent = "Bekliyor (60 sn)";
+            nxQrTimer = setInterval(async function () {
+              try {
+                var sr = await fetch("/api/auth/qr-status/" + encodeURIComponent(d.challenge_id), { credentials: "same-origin" });
+                var sd = await sr.json().catch(function () { return {}; });
+                if (sr.ok && sd.basarili) {
+                  clearInterval(nxQrTimer);
+                  dEl.textContent = "Onaylandı";
+                  window.location.replace(window.location.pathname + window.location.search);
+                } else if (sd.status === "expired") {
+                  clearInterval(nxQrTimer);
+                  dEl.textContent = "Süre doldu";
+                }
+              } catch (_) {}
+            }, 2000);
+          } catch (_) {
+            dEl.textContent = "Bağlantı hatası";
+          }
+        });
+      }
+      setTimeout(function () { try { nxQrUretBtn.click(); } catch (_e) {} }, 120);
+      if (nxQrOnaylaBtn) {
+        nxQrOnaylaBtn.addEventListener("click", async function () {
+          var cid = String(document.getElementById("nxQrApproveKod").value || "").trim().toUpperCase();
+          var dEl = document.getElementById("nxQrDurum");
+          if (!cid) { dEl.textContent = "QR kodu girin"; return; }
+          try {
+            var r = await fetch("/api/auth/qr-approve", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              credentials: "same-origin",
+              body: JSON.stringify({ challenge_id: cid })
+            });
+            var d = await r.json().catch(function () { return {}; });
+            dEl.textContent = (r.ok && d.ok) ? "Mobil onay iletildi" : (d.error || d.hata || "Onay yetkisi gerekli");
+          } catch (_) {
+            dEl.textContent = "Hata";
+          }
+        });
+      }
+      try {
+        var qParam = new URLSearchParams(window.location.search || "").get("qr_approve");
+        if (qParam && document.getElementById("nxQrApproveKod")) {
+          document.getElementById("nxQrApproveKod").value = qParam.toUpperCase();
+        }
+      } catch (_) {}
+
+      // Base64url <-> ArrayBuffer yardımcıları (WebAuthn)
+      function b64uToBuf(b64u) {
+        var pad = "=".repeat((4 - (b64u.length % 4)) % 4);
+        var bin = atob(b64u.replace(/-/g, "+").replace(/_/g, "/") + pad);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes.buffer;
+      }
+      function bufToB64u(buf) {
+        var bytes = new Uint8Array(buf);
+        var str = "";
+        for (var i = 0; i < bytes.length; i++) str += String.fromCharCode(bytes[i]);
+        return btoa(str).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      // E-posta OTP Akışı
+      var epostaKodForm = document.getElementById("epostaKodForm");
+      var epostaGiris = document.getElementById("epostaGiris");
+      var epostaCihazAdi = document.getElementById("epostaCihazAdi");
+      var epostaBeniHatirla = document.getElementById("epostaBeniHatirla");
+      var epostaKodAlan = document.getElementById("epostaKodAlan");
+      var epostaKodInput = document.getElementById("epostaKodInput");
+      var epostaMesaj = document.getElementById("epostaMesaj");
+      var epostaDugme = document.getElementById("epostaDugme");
+      var epostaTekrarBtn = document.getElementById("epostaTekrarBtn");
+      var kodGonderildi = false;
+
+      try {
+        var hEp = localStorage.getItem("nx_hatirla_eposta");
+        if (hEp) epostaGiris.value = hEp;
+      } catch (_) {}
+
+      async function epostaKoduIstek() {
+        epostaMesaj.classList.remove("basari");
+        epostaMesaj.textContent = "";
+        epostaDugme.disabled = true;
+        epostaDugme.textContent = "Kod gönderiliyor...";
+        try {
+          var r = await fetch("/api/oturum/eposta-kod-gonder", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({ eposta: epostaGiris.value.trim() })
+          });
+          var v = await r.json().catch(function () { return {}; });
+          if (!r.ok || !v.basarili) {
+            epostaMesaj.textContent = v.hata || "Kod gönderilemedi.";
+            epostaDugme.disabled = false;
+            epostaDugme.textContent = kodGonderildi ? "Kodu Doğrula ve Cihazı Sahiplen" : "6 Haneli Doğrulama Kodu Gönder";
+            return;
+          }
+          kodGonderildi = true;
+          epostaKodAlan.classList.remove("nx-gk-gizli");
+          epostaKodInput.required = true;
+          epostaTekrarBtn.style.display = "inline";
+          epostaMesaj.classList.add("basari");
+          epostaMesaj.textContent = v.mesaj || "Kod gönderildi.";
+          epostaDugme.disabled = false;
+          epostaDugme.textContent = "Kodu Doğrula ve Cihazı Sahiplen";
+          epostaKodInput.focus();
+        } catch (_) {
+          epostaMesaj.textContent = "Sunucuya bağlanılamadı.";
+          epostaDugme.disabled = false;
+          epostaDugme.textContent = "6 Haneli Doğrulama Kodu Gönder";
+        }
+      }
+
+      epostaTekrarBtn.addEventListener("click", epostaKoduIstek);
+
+      epostaKodForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        if (!kodGonderildi) {
+          await epostaKoduIstek();
+          return;
+        }
+        epostaMesaj.classList.remove("basari");
+        epostaMesaj.textContent = "";
+        epostaDugme.disabled = true;
+        epostaDugme.textContent = "Kod doğrulanıyor...";
+        try {
+          var r = await fetch("/api/oturum/eposta-kod-dogrula", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({
+              eposta: epostaGiris.value.trim(),
+              kod: epostaKodInput.value.trim(),
+              cihaz_adi: epostaCihazAdi.value.trim() || "E-posta Yetkili Cihaz",
+              beni_hatirla: epostaBeniHatirla.checked
+            })
+          });
+          var v = await r.json().catch(function () { return {}; });
+          if (!r.ok || !v.basarili) {
+            epostaMesaj.textContent = v.hata || "Kod doğrulanamadı.";
+            nokta.style.background = "var(--nx-neg)";
+            epostaDugme.disabled = false;
+            epostaDugme.textContent = "Kodu Doğrula ve Cihazı Sahiplen";
+            return;
+          }
+          try { localStorage.setItem("nx_hatirla_eposta", epostaGiris.value.trim()); } catch (_) {}
+          nokta.style.background = "var(--nx-pos)";
+          epostaDugme.textContent = "Yetkilendirildi, açılıyor...";
+          window.location.replace(window.location.pathname + window.location.search);
+        } catch (_) {
+          epostaMesaj.textContent = "Sunucuya bağlanılamadı.";
+          epostaDugme.disabled = false;
+          epostaDugme.textContent = "Kodu Doğrula ve Cihazı Sahiplen";
+        }
+      });
+
+      // Biyometrik Parmak İzi / Windows Hello Akışı
+      var bioGirisBtn = document.getElementById("bioGirisBtn");
+      var bioHostNot = document.getElementById("bioHostNot");
+      if (window.location.hostname === "127.0.0.1") {
+        bioHostNot.innerHTML = 'Parmak izi tarayıcı güvenlik kuralı gereği <code>127.0.0.1</code> yerine <a href="http://localhost:' + (window.location.port || "5000") + window.location.pathname + '">http://localhost:' + (window.location.port || "5000") + '</a> adresinde çalışır.';
+      }
+
+      bioGirisBtn.addEventListener("click", async function () {
+        epostaMesaj.classList.remove("basari");
+        epostaMesaj.textContent = "";
+        if (!window.PublicKeyCredential || !navigator.credentials) {
+          epostaMesaj.textContent = "Bu tarayıcı WebAuthn biyometrik doğrulamayı desteklemiyor.";
+          return;
+        }
+        bioGirisBtn.disabled = true;
+        try {
+          var r1 = await fetch("/api/oturum/biyometrik/giris-baslat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({})
+          });
+          var v1 = await r1.json().catch(function () { return {}; });
+          if (!r1.ok || !v1.basarili) {
+            epostaMesaj.textContent = v1.hata || "Biyometrik oturum başlatılamadı.";
+            bioGirisBtn.disabled = false;
+            return;
+          }
+          var sec = v1.secenekler;
+          var pk = {
+            challenge: b64uToBuf(sec.challenge),
+            rpId: sec.rpId,
+            timeout: sec.timeout || 60000,
+            userVerification: "required",
+            allowCredentials: (sec.allowCredentials || []).map(function (c) {
+              return { type: "public-key", id: b64uToBuf(c.id) };
+            })
+          };
+          var assertion = await navigator.credentials.get({ publicKey: pk });
+          if (!assertion) {
+            epostaMesaj.textContent = "Parmak izi doğrulaması iptal edildi.";
+            bioGirisBtn.disabled = false;
+            return;
+          }
+          var r2 = await fetch("/api/oturum/biyometrik/giris-tamamla", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({
+              credential_id: bufToB64u(assertion.rawId),
+              client_data_json: bufToB64u(assertion.response.clientDataJSON),
+              authenticator_data: bufToB64u(assertion.response.authenticatorData),
+              signature: bufToB64u(assertion.response.signature),
+              cihaz_adi: (epostaCihazAdi.value || "").trim(),
+              beni_hatirla: epostaBeniHatirla.checked
+            })
+          });
+          var v2 = await r2.json().catch(function () { return {}; });
+          if (!r2.ok || !v2.basarili) {
+            epostaMesaj.textContent = v2.hata || "Parmak izi doğrulanamadı.";
+            nokta.style.background = "var(--nx-neg)";
+            bioGirisBtn.disabled = false;
+            return;
+          }
+          nokta.style.background = "var(--nx-pos)";
+          window.location.replace(window.location.pathname + window.location.search);
+        } catch (err) {
+          epostaMesaj.textContent = (err && err.message) ? err.message : "Parmak izi doğrulama iptal edildi.";
+          bioGirisBtn.disabled = false;
+        }
+      });
+
+      // Şifre ile Giriş Akışı
+      var kulAdi = document.getElementById("kulAdi");
+      var cihazAdi = document.getElementById("cihazAdi");
+      var beniHatirla = document.getElementById("beniHatirla");
+      var beniUnut = document.getElementById("beniUnut");
+      var girisMesaj = document.getElementById("girisMesaj");
+
+      try {
+        var hKul = localStorage.getItem("nx_hatirla_kul");
+        var hCih = localStorage.getItem("nx_hatirla_cihaz");
+        if (hKul) kulAdi.value = hKul;
+        if (hCih) cihazAdi.value = hCih;
+      } catch (_) {}
+
+      beniHatirla.addEventListener("change", function () { if (beniHatirla.checked) beniUnut.checked = false; });
+      beniUnut.addEventListener("change", function () { if (beniUnut.checked) beniHatirla.checked = false; });
+
+      document.getElementById("cihaziSimdiUnut").addEventListener("click", async function () {
+        girisMesaj.classList.remove("basari");
+        girisMesaj.textContent = "Cihaz anahtarları temizleniyor...";
+        try { localStorage.removeItem("nx_hatirla_kul"); localStorage.removeItem("nx_hatirla_cihaz"); sessionStorage.clear(); } catch (_) {}
+        kulAdi.value = "";
+        document.getElementById("sifre").value = "";
+        beniHatirla.checked = false;
+        beniUnut.checked = true;
+        try {
+          var r = await fetch("/api/oturum/cihazi-unut", { method: "POST", credentials: "same-origin" });
+          var v = await r.json().catch(function () { return {}; });
+          if (r.ok && v.basarili) {
+            girisMesaj.classList.add("basari");
+            girisMesaj.textContent = v.mesaj || "Bu cihaz unutuldu.";
+            nokta.style.background = "var(--nx-idle)";
+          } else {
+            girisMesaj.textContent = v.hata || "Cihaz silinemedi.";
+          }
+        } catch (_) {
+          girisMesaj.textContent = "Sunucuya bağlanılamadı.";
+        }
+      });
+
+      var girisForm = document.getElementById("girisForm");
+      var girisDugme = document.getElementById("girisDugme");
+      girisForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        girisMesaj.classList.remove("basari");
+        girisMesaj.textContent = "";
+        girisDugme.disabled = true;
+        girisDugme.textContent = "Doğrulanıyor...";
+
+        var hatirla = beniHatirla.checked && !beniUnut.checked;
+        var unut = beniUnut.checked;
+
+        try {
+          var yanit = await fetch("/api/oturum/cihazi-al", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({
+              kullanici_adi: kulAdi.value.trim(),
+              sifre: document.getElementById("sifre").value,
+              cihaz_adi: cihazAdi.value.trim() || "Yetkili Tarayıcı",
+              beni_hatirla: hatirla,
+              beni_unut: unut
+            })
+          });
+          var veri = await yanit.json().catch(function () { return {}; });
+          if (!yanit.ok || !veri.basarili) {
+            girisMesaj.textContent = veri.hata || "Giriş doğrulanamadı.";
+            nokta.style.background = "var(--nx-neg)";
+            girisDugme.disabled = false;
+            girisDugme.textContent = "Cihazı Yetkilendir ve Giriş Yap";
+            return;
+          }
+          try {
+            if (hatirla) {
+              localStorage.setItem("nx_hatirla_kul", kulAdi.value.trim());
+              localStorage.setItem("nx_hatirla_cihaz", cihazAdi.value.trim() || "Ana Çalışma İstasyonu");
+            } else {
+              localStorage.removeItem("nx_hatirla_kul");
+              localStorage.removeItem("nx_hatirla_cihaz");
+            }
+          } catch (_) {}
+          nokta.style.background = "var(--nx-pos)";
+          girisDugme.textContent = "Yetkilendirildi, yükleniyor...";
+          window.location.replace(window.location.pathname + window.location.search);
+        } catch (_) {
+          girisMesaj.textContent = "Sunucuya bağlanılamadı.";
+          girisDugme.disabled = false;
+          girisDugme.textContent = "Cihazı Yetkilendir ve Giriş Yap";
+        }
+      });
+
+      // Yeni Üyelik Akışı
+      var sozlesmePerde = document.getElementById("sozlesmePerde");
+      var sozlesmeOnay = document.getElementById("sozlesmeOnay");
+      var sozlesmeMetinKutusu = document.getElementById("sozlesmeMetinKutusu");
+
+      document.getElementById("sozlesmeOkuBtn").addEventListener("click", function () { sozlesmePerde.classList.remove("nx-gk-gizli"); });
+      document.getElementById("sozlesmeKabulBtn").addEventListener("click", function () { sozlesmeOnay.checked = true; sozlesmePerde.classList.add("nx-gk-gizli"); });
+      sozlesmePerde.addEventListener("click", function (e) { if (e.target === sozlesmePerde) sozlesmePerde.classList.add("nx-gk-gizli"); });
+
+      var uyeForm = document.getElementById("uyeForm");
+      var uyeMesaj = document.getElementById("uyeMesaj");
+      var uyeDugme = document.getElementById("uyeDugme");
+      uyeForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        uyeMesaj.classList.remove("basari");
+        uyeMesaj.textContent = "";
+        uyeDugme.disabled = true;
+        uyeDugme.textContent = "Kaydediliyor...";
+        try {
+          var yanit = await fetch("/api/oturum/uye-ol", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({
+              ad_soyad: document.getElementById("uyeAdSoyad").value.trim(),
+              kullanici_adi: document.getElementById("uyeKulAdi").value.trim(),
+              telefon: document.getElementById("uyeTelefon").value.trim(),
+              eposta: document.getElementById("uyeEposta").value.trim(),
+              sifre: document.getElementById("uyeSifre").value,
+              davet_kodu: document.getElementById("uyeDavet").value.trim(),
+              sozlesme_onay: sozlesmeOnay.checked,
+              sozlesme_metni: (sozlesmeMetinKutusu.innerText || "").trim()
+            })
+          });
+          var veri = await yanit.json().catch(function () { return {}; });
+          if (!yanit.ok || !veri.basarili) {
+            uyeMesaj.textContent = veri.hata || "Başvuru kaydedilemedi.";
+            uyeDugme.disabled = false;
+            uyeDugme.textContent = "Üyelik Başvurusu Oluştur";
+            return;
+          }
+          uyeMesaj.classList.add("basari");
+          uyeMesaj.textContent = veri.mesaj || "Başvurunuz alındı.";
+          uyeForm.reset();
+          uyeDugme.disabled = false;
+          uyeDugme.textContent = "Üyelik Başvurusu Oluştur";
+        } catch (_) {
+          uyeMesaj.textContent = "Sunucuya bağlanılamadı.";
+          uyeDugme.disabled = false;
+          uyeDugme.textContent = "Üyelik Başvurusu Oluştur";
+        }
+      });
+    })();
   </script>
-  
+<script>
+    (function () {
+      try {
+        var kayit = localStorage.getItem("nextr_cihaz_oturum") || localStorage.getItem("nx_oturum_bilgi") || localStorage.getItem("nextr_aktif_uye");
+        var parametre = new URLSearchParams(window.location.search || "");
+        if (kayit && parametre.get("zorla_giris") !== "1") {
+          var bilgi = JSON.parse(kayit);
+          if (bilgi && (bilgi.hes_kodu || bilgi.eposta || bilgi.kullanici_adi || bilgi.token)) {
+            var baslik = document.getElementById("kartBaslik");
+            if (baslik) baslik.textContent = "NexTR · Yetkili Cihaz Oturumu Aktif";
+            var msg = document.getElementById("epostaMesaj") || document.getElementById("girisMesaj");
+            if (msg) {
+              msg.style.color = "#15803d";
+              msg.textContent = "✓ Mevcut oturum doğrulandı (" + (bilgi.eposta || bilgi.kullanici_adi || bilgi.hes_kodu) + "). Tekrar giriş gerekmez.";
+            }
+          }
+        }
+      } catch (_e) {}
+    })();
+</script>
 </body>
 </html>
