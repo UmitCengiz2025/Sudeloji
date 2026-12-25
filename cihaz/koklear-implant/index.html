@@ -484,7 +484,7 @@
     .ac40-unibody {
       display: grid !important;
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: auto auto minmax(0, 1.03fr) minmax(0, 0.97fr);
+      grid-template-rows: auto auto minmax(0, 1.02fr) auto minmax(0, 0.96fr);
       height: 100%;
       width: 100%;
       min-width: 0;
@@ -1247,25 +1247,579 @@
       color: #cbd5e1;
     }
 
-/* v106: 3 ON PANEL DUZENI (DUAL-DIAL / CENTER-DIAL / MULTI-CHANNEL) */
-.ac40-softkeys-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 4px 10px 6px; border-top: 1px solid rgba(148,163,184,.25); background: rgba(15,23,42,.04); flex: 0 0 auto; }
-.ac40-softkey-btn { height: 24px; border-radius: 5px; border: 1px solid #94a3b8; background: linear-gradient(180deg,#fff,#e2e8f0); color: #0f172a; font-size: 10px; font-weight: 700; cursor: pointer; }
-body[data-panel-layout="dual-dial"] .ac40-deck-controls { grid-template-columns: minmax(0,32fr) minmax(0,36fr) minmax(0,32fr) !important; }
-body[data-panel-layout="center-dial"] .ac40-deck-controls { grid-template-columns: minmax(0,27fr) minmax(0,46fr) minmax(0,27fr) !important; }
-body[data-panel-layout="center-dial"] #deckCh1 .ac40-dial-wheel, body[data-panel-layout="center-dial"] #deckCh1 .ac40-dial-wrap, body[data-panel-layout="center-dial"] #deckCh2 .ac40-dial-wheel, body[data-panel-layout="center-dial"] #deckCh2 .ac40-dial-wrap { display: none !important; }
-body[data-panel-layout="center-dial"] #deckCenter .ac40-center-dial-host { display: flex !important; align-items: center; justify-content: center; gap: 16px; padding: 4px 0; }
-.ac40-at235-wheel { width: clamp(78px,11vh,108px); height: clamp(78px,11vh,108px); border-radius: 50%; background: radial-gradient(circle at 35% 30%,#3b424c,#1e232a 68%,#111418); border: 3px solid #64748b; box-shadow: 0 6px 14px rgba(15,23,42,.34); cursor: ns-resize; position: relative; }
-.ac40-at235-wheel::after { content: ""; position: absolute; top: 10px; left: 50%; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: #38bdf8; }
-.ac40-start-ring-btn { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #16a34a; background: radial-gradient(circle at 35% 30%,#fff,#dcfce7); color: #15803d; font-size: 9.5px; font-weight: 800; cursor: pointer; }
-.ac40-key-red { background: linear-gradient(180deg,#ef4444,#b91c1c) !important; border-color: #991b1b !important; color: #fff !important; }
-.ac40-key-blue { background: linear-gradient(180deg,#3b82f6,#1d4ed8) !important; border-color: #1e40af !important; color: #fff !important; }
-.ac40-key-amber { background: linear-gradient(180deg,#f59e0b,#b45309) !important; border-color: #92400e !important; color: #fff !important; }
-body[data-panel-layout="multi-channel"] .ac40-deck-controls { grid-template-columns: minmax(0,28fr) minmax(0,44fr) minmax(0,28fr) !important; }
+/* ========= v107: FOTOGERÇEKÇİ INTERACOUSTICS AD528 & AT235 DONANIM KONSOLU ========= */
+body[data-console-model="ad528"],
+body[data-console-model="at235"] {
+  --nx-bezel-dark: #1e232a;
+  --nx-bezel-deep: #12151b;
+  --nx-base-skirt: #242930;
+}
+
+html[data-chassis-theme="light"] .ac40-viewport {
+  background: radial-gradient(ellipse at 50% 34%, #f4f6f9 0%, #e4e9f0 64%, #d3dae4 100%) !important;
+}
+html[data-chassis-theme="dark"] .ac40-viewport {
+  background: radial-gradient(ellipse at 50% 34%, #151b24 0%, #0d1118 68%, #070a0f 100%) !important;
+}
+
+/* 2 Katmanlı Polimer / Metalik Kasa ve Alt Antrasit Taban Şasisi */
+html[data-chassis-theme="light"] body[data-console-model="ad528"] .ac40-unibody {
+  background: linear-gradient(175deg, #f6f7f9 0%, #eaecef 48%, #d7dce3 88%, #c6ccd5 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  border-top: 3px solid var(--ch-accent, #1d4ed8) !important;
+  border-bottom: 9px solid #242930 !important;
+  border-radius: 16px 16px 22px 22px !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -3px 8px rgba(15, 23, 42, 0.14),
+    0 20px 38px -10px rgba(15, 23, 42, 0.34) !important;
+}
+
+html[data-chassis-theme="light"] body[data-console-model="at235"] .ac40-unibody {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 2px, rgba(15, 23, 42, 0.014) 2px 4px),
+    linear-gradient(175deg, #eceef1 0%, #dfe3e8 46%, #cdd3dc 86%, #bcc3ce 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  border-top: 3px solid var(--ch-accent, #0d9488) !important;
+  border-bottom: 9px solid #242930 !important;
+  border-radius: 14px 14px 18px 18px !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -3px 9px rgba(15, 23, 42, 0.16),
+    0 20px 40px -10px rgba(15, 23, 42, 0.36) !important;
+}
+
+html[data-chassis-theme="dark"] body[data-console-model] .ac40-unibody {
+  background: linear-gradient(175deg, #272d37 0%, #1d222a 55%, #14181f 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-top: 3px solid var(--ch-accent, #38bdf8) !important;
+  border-bottom: 9px solid #0b0e13 !important;
+  border-radius: 16px 16px 20px 20px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.55),
+    0 22px 44px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* ~55 Derece Açılı Arka-Üst Ekran Ünitesi ve Menteşe Gölge Yuvası */
+body[data-console-model] .ac40-oled-deck {
+  position: relative;
+  background: linear-gradient(168deg, #252b34 0%, #1e232a 55%, #14181f 100%) !important;
+  border: 5px solid #1e232a !important;
+  border-top-width: 18px !important;
+  border-radius: 12px 12px 8px 8px !important;
+  padding: 5px !important;
+  gap: 5px !important;
+  box-shadow:
+    0 12px 22px -6px rgba(15, 23, 42, 0.42),
+    0 4px 0 #13171d,
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.45) !important;
+  transform-origin: center bottom;
+}
+
+/* Açılı Çerçeve İçi Cam Yansıma ve Cihaz Marka Serigrafisi */
+body[data-console-model] .ac40-oled-deck::before {
+  content: "";
+  position: absolute;
+  inset: -14px -4px -4px -4px;
+  border-radius: 11px 11px 7px 7px;
+  background: linear-gradient(128deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 26%, transparent 48%);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.nx-bezel-mark {
+  position: absolute;
+  top: -15px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: #cbd5e1;
+  pointer-events: none;
+  z-index: 7;
+  white-space: nowrap;
+}
+.nx-bezel-mark-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #22c55e;
+  box-shadow: 0 0 6px #22c55e;
+}
+
+html[data-chassis-theme="light"] body[data-console-model] .ac40-oled-col,
+html[data-chassis-theme="light"] body[data-console-model] .ac40-oled-center {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f8fc 100%) !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 6px !important;
+}
+html[data-chassis-theme="dark"] body[data-console-model] .ac40-oled-col,
+html[data-chassis-theme="dark"] body[data-console-model] .ac40-oled-center {
+  background: linear-gradient(180deg, #0c121c 0%, #090e16 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  border-radius: 6px !important;
+}
+
+/* AD528 Sol Arka Hoparlör Izgarası & AT235 Sağ Arka Prob Yuvası */
+.nx-ad528-speaker {
+  position: absolute;
+  top: 72px;
+  left: 16px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(30, 41, 59, 0.56) 1.3px, transparent 1.6px) 0 0 / 6px 6px,
+    radial-gradient(circle at 40% 35%, rgba(255, 255, 255, 0.55), rgba(148, 163, 184, 0.22));
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.22);
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 3;
+}
+html[data-chassis-theme="dark"] .nx-ad528-speaker {
+  background:
+    radial-gradient(circle, rgba(2, 6, 23, 0.85) 1.3px, transparent 1.6px) 0 0 / 6px 6px,
+    radial-gradient(circle at 40% 35%, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.35));
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.nx-at235-probe-dock {
+  position: absolute;
+  top: 66px;
+  right: 10px;
+  width: 66px;
+  height: 112px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.9;
+  filter: drop-shadow(0 8px 12px rgba(15, 23, 42, 0.28));
+}
+
+@media (max-width: 1024px), (max-height: 620px), (orientation: portrait) {
+  .nx-ad528-speaker,
+  .nx-at235-probe-dock {
+    display: none !important;
+  }
+}
+
+/* Ekran Altı Fiziksel Soft-Key Şeridi (AD528: 6 Tuş · AT235: 10 İnce Tuş) */
+.nx-softkeys-rail {
+  position: relative;
+  z-index: 11;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px 10px;
+  margin: -1px 4px 0 4px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(180deg, #252a33 0%, #313742 100%);
+  border: 1px solid rgba(15, 23, 42, 0.45);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.38), 0 2px 4px rgba(15, 23, 42, 0.16);
+  flex: 0 0 auto;
+}
+body[data-console-model="at235"] .nx-softkeys-rail {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px 8px;
+}
+
+.nx-softkey-hw {
+  position: relative;
+  height: 22px;
+  min-width: 0;
+  padding: 0 4px;
+  border-radius: 4px 4px 6px 6px;
+  border: 1px solid #14181f;
+  background: linear-gradient(180deg, #4b525f 0%, #323741 55%, #23272f 100%);
+  color: #f1f5f9;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  box-shadow:
+    0 2px 0 #111419,
+    0 3px 5px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  transition: transform 65ms ease, box-shadow 65ms ease;
+}
+.nx-softkey-hw::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 22%;
+  right: 22%;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.nx-softkey-hw.is-on::before {
+  background: #22c55e;
+  box-shadow: 0 0 6px #22c55e;
+}
+.nx-softkey-hw:active,
+.nx-softkey-hw.is-pressed {
+  transform: translateY(1.5px);
+  box-shadow: 0 0 0 #111419, inset 0 2px 4px rgba(0, 0, 0, 0.55);
+}
+
+/* Ön Güverte Kolonları: Kaba Kutu Yerine Oyulmuş Polimer / Fırçalanmış Alüminyum Bölmeler */
+html[data-chassis-theme="light"] body[data-console-model] .ac40-deck-col {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(214, 221, 230, 0.46) 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.48) !important;
+  border-radius: 11px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 5px rgba(15, 23, 42, 0.08),
+    0 2px 5px rgba(15, 23, 42, 0.06) !important;
+}
+html[data-chassis-theme="dark"] body[data-console-model] .ac40-deck-col {
+  background: linear-gradient(180deg, rgba(30, 36, 46, 0.72) 0%, rgba(18, 22, 29, 0.82) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 11px !important;
+}
+
+/* Yumuşak Silikon Dokunsal Tuş Fiziği ve Klinik Renk Kodları */
+body[data-console-model] .ac40-key,
+body[data-console-model] .ac40-chip-btn {
+  border-radius: 7px 7px 9px 9px !important;
+  border: 1px solid #1e232b !important;
+  background: linear-gradient(180deg, #4b525f 0%, #373c46 58%, #282c34 100%) !important;
+  color: #f8fafc !important;
+  box-shadow:
+    0 3px 0 #171a20,
+    0 5px 8px rgba(15, 23, 42, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+  transition: transform 65ms ease, box-shadow 65ms ease !important;
+}
+body[data-console-model] .ac40-key-svg,
+body[data-console-model] .ac40-chip-svg {
+  fill: currentColor;
+}
+body[data-console-model] .ac40-key:active,
+body[data-console-model] .ac40-key.is-pressed,
+body[data-console-model] .ac40-chip-btn:active,
+body[data-console-model] .ac40-chip-btn.is-pressed {
+  transform: translateZ(16.5px) translate3d(var(--px), calc(var(--py) + 1.5px), 0) !important;
+  box-shadow:
+    0 1px 0 #171a20,
+    inset 0 2px 6px rgba(0, 0, 0, 0.52) !important;
+}
+
+/* AD528 & AT235 Klinik Renk Kodlu Silikon Tuşlar */
+body[data-console-model] .ac40-key.nx-key-cream {
+  background: linear-gradient(180deg, #efe0b8 0%, #dec487 65%, #c4a45e 100%) !important;
+  border-color: #9e7f3c !important;
+  color: #231b0b !important;
+  box-shadow: 0 3px 0 #7b6129, 0 5px 8px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+}
+body[data-console-model] .ac40-key.nx-key-red,
+body[data-console-model] .ac40-chip-btn.nx-key-red {
+  background: linear-gradient(180deg, #c95d64 0%, #a54349 62%, #822f35 100%) !important;
+  border-color: #652227 !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 0 #531b1f, 0 5px 8px rgba(15, 23, 42, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+body[data-console-model] .ac40-key.nx-key-blue,
+body[data-console-model] .ac40-chip-btn.nx-key-blue {
+  background: linear-gradient(180deg, #4b79ad 0%, #375d8a 62%, #274468 100%) !important;
+  border-color: #1c324e !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 0 #162940, 0 5px 8px rgba(15, 23, 42, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+body[data-console-model] .ac40-key.nx-key-teal,
+body[data-console-model] .ac40-chip-btn.nx-key-teal {
+  background: linear-gradient(180deg, #3c889e 0%, #2b6d81 62%, #1d5162 100%) !important;
+  border-color: #153c49 !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 0 #11313c, 0 5px 8px rgba(15, 23, 42, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+body[data-console-model] .ac40-key.nx-key-amber,
+body[data-console-model] .ac40-chip-btn.nx-key-amber {
+  background: linear-gradient(180deg, #e29b54 0%, #c67c35 62%, #9e5d1f 100%) !important;
+  border-color: #7c4714 !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 0 #66390f, 0 5px 8px rgba(15, 23, 42, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+/* AD528 Fırçalanmış Alüminyum / Gümüş Ana Uyaran Butonu */
+body[data-console-model="ad528"] .ac40-key.nx-key-silver {
+  background: linear-gradient(180deg, #fbfcfd 0%, #e1e6ed 52%, #c2cad4 100%) !important;
+  border: 1px solid #94a3b8 !important;
+  border-radius: 999px !important;
+  color: #0f172a !important;
+  box-shadow:
+    0 3px 0 #7b8696,
+    0 6px 12px rgba(15, 23, 42, 0.24),
+    inset 0 2px 1px rgba(255, 255, 255, 0.92) !important;
+}
+body[data-console-model="ad528"] .ac40-key.nx-key-silver.is-on {
+  box-shadow:
+    0 2px 0 #7b8696,
+    0 0 0 2px rgba(16, 185, 129, 0.72),
+    0 6px 14px rgba(16, 185, 129, 0.32),
+    inset 0 2px 1px rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Mat Siyah Tırtıklı Elastomer Enkoder Tekerlekleri */
+body[data-console-model] .ac40-dial-wheel {
+  filter: drop-shadow(0 9px 13px rgba(15, 23, 42, 0.42)) !important;
+}
+body[data-console-model] .ac40-dial-readout-abs {
+  color: #f8fafc !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+/* B. AT235 TEK MERKEZİ ENKODERLİ İMİTANS & TARAMA KONSOLU DÜZENİ */
+body[data-console-model="at235"] .ac40-deck-controls {
+  grid-template-columns: minmax(0, 27fr) minmax(0, 46fr) minmax(0, 27fr) !important;
+}
+body[data-console-model="at235"] #deckCh1 .ac40-dial-slot,
+body[data-console-model="at235"] #deckCh2 .ac40-dial-slot {
+  display: none !important;
+}
+body[data-console-model="at235"] #deckCh1 .ac40-side-lower,
+body[data-console-model="at235"] #deckCh2 .ac40-side-lower {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+body[data-console-model="at235"] #deckCh1 .ac40-side-keys,
+body[data-console-model="at235"] #deckCh2 .ac40-side-keys {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+}
+body[data-console-model="at235"] #deckCenter {
+  gap: 4px;
+}
+body[data-console-model="at235"] #deckCenter .ac40-center-grid {
+  flex: 1 1 0;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+  gap: 4px;
+}
+body[data-console-model="at235"] #deckCenter #btnStartStop {
+  display: none !important;
+}
+
+.nx-at235-center-stage {
+  display: none;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 10px;
+  padding: 2px 6px 4px;
+  flex: 0 0 auto;
+}
+body[data-console-model="at235"] .nx-at235-center-stage {
+  display: flex !important;
+}
+
+.nx-at235-wheel-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.nx-at235-wheel-box {
+  position: relative;
+  width: clamp(74px, 11.2dvh, 112px);
+  height: clamp(74px, 11.2dvh, 112px);
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 9px 14px rgba(15, 23, 42, 0.45));
+}
+.nx-at235-wheel-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.nx-at235-wheel-readout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: #f8fafc;
+  font-weight: 800;
+  font-size: clamp(9.5px, 1.05vw, 12px);
+  line-height: 1.1;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  font-variant-numeric: tabular-nums;
+}
+.nx-at235-wheel-readout small {
+  font-size: 7.5px;
+  font-weight: 700;
+  color: #93c5fd;
+  letter-spacing: 0.04em;
+}
+
+.nx-at235-ch-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid #94a3b8;
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+  color: #0f172a;
+  font-size: 9px;
+  font-weight: 800;
+  cursor: pointer;
+}
+html[data-chassis-theme="dark"] .nx-at235-ch-switch {
+  background: #1e293b;
+  border-color: rgba(148, 163, 184, 0.35);
+  color: #f1f5f9;
+}
+
+/* AT235 Işıklı Yeşil Halkalı START / STOP Butonu */
+.nx-at235-start-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.nx-at235-start-btn {
+  position: relative;
+  width: clamp(46px, 6.4dvh, 62px);
+  height: clamp(46px, 6.4dvh, 62px);
+  border-radius: 50%;
+  border: 3.5px solid #16a34a;
+  background: radial-gradient(circle at 38% 30%, #ffffff 0%, #e5e9ef 58%, #c1c8d3 100%);
+  color: #14532d;
+  font-size: 8.5px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  box-shadow:
+    0 0 0 2px rgba(22, 163, 74, 0.25),
+    0 0 14px rgba(22, 163, 74, 0.55),
+    0 4px 8px rgba(15, 23, 42, 0.32),
+    inset 0 2px 2px rgba(255, 255, 255, 0.92);
+  transition: transform 65ms ease, box-shadow 120ms ease;
+}
+.nx-at235-start-btn.is-running {
+  border-color: #22c55e;
+  background: radial-gradient(circle at 38% 30%, #f0fdf4 0%, #bbf7d0 64%, #86efac 100%);
+  box-shadow:
+    0 0 0 3px rgba(34, 197, 94, 0.45),
+    0 0 22px rgba(34, 197, 94, 0.85),
+    0 4px 8px rgba(15, 23, 42, 0.32);
+}
+.nx-at235-start-btn:active {
+  transform: translateY(1.5px) scale(0.97);
+}
+.nx-at235-start-lbl {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+
+.nx-at235-nav-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.nx-at235-mini-btn {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #1e232b;
+  background: linear-gradient(180deg, #4b525f 0%, #2d323b 100%);
+  color: #f8fafc;
+  font-size: 9.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #14181e, inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.nx-at235-mini-btn:active { transform: translateY(1.5px); }
+
+/* Mobil & Tablet Portre (768x1024, 360x800) Tam Uyum ve Sıfır Taşma */
+@media (orientation: portrait) {
+  .ac40-unibody {
+    grid-template-rows: auto auto minmax(0, 1.02fr) auto minmax(0, 0.98fr) !important;
+    border-radius: 10px 10px 14px 14px !important;
+    border-bottom-width: 6px !important;
+  }
+  body[data-console-model] .ac40-oled-deck {
+    flex: initial !important;
+    border-width: 3px !important;
+    border-top-width: 14px !important;
+    border-radius: 9px 9px 6px 6px !important;
+    padding: 4px !important;
+    gap: 4px !important;
+  }
+  .nx-bezel-mark {
+    top: -12px;
+    right: 6px;
+    font-size: 7.5px;
+  }
+  .nx-softkeys-rail {
+    gap: 3px;
+    padding: 3px 5px;
+    margin: 0 2px;
+  }
+  body[data-console-model="at235"] .nx-softkeys-rail {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2.5px;
+    padding: 2.5px 4px;
+  }
+  .nx-softkey-hw {
+    height: 19px;
+    font-size: 8px;
+  }
+  body[data-console-model="at235"] .ac40-deck-controls {
+    flex: initial !important;
+    grid-template-columns: 1fr 1fr !important;
+    grid-template-rows: minmax(0, 0.92fr) minmax(0, 1.08fr) !important;
+    grid-template-areas: "k1 k2" "center center" !important;
+  }
+  .nx-at235-wheel-box {
+    width: clamp(64px, 17vw, 92px);
+    height: clamp(64px, 17vw, 92px);
+  }
+  .nx-at235-start-btn {
+    width: clamp(42px, 11vw, 54px);
+    height: clamp(42px, 11vw, 54px);
+    font-size: 8px;
+  }
+  .nx-at235-center-stage {
+    gap: 8px;
+    padding: 1px 4px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  body[data-console-model] .ac40-oled-deck {
+    border-width: 3px !important;
+    border-top-width: 13px !important;
+  }
+  .nx-bezel-mark { top: -11px; font-size: 7.5px; }
+  .nx-softkey-hw { height: 17px; font-size: 8px; }
+  .nx-at235-wheel-box { width: 58px; height: 58px; }
+  .nx-at235-start-btn { width: 38px; height: 38px; font-size: 7.5px; }
+}
+
 
   </style>
-  <link rel="stylesheet" href="/static/css/sud_enstruman_konsol.css?v=202612251554">
 </head>
-<body data-chassis-family="rem" data-default-model="rem" data-device-slug="koklear-implant" data-custom-brand="1" data-device-intro="Koklear implant MAP ve NRT spektral kazanç konsolu açıldı. Bant kazançlarını ve konuşma işlemcisi hedef eğrisini optimize edebilirsiniz." data-panel-layout="dual-dial">
+<body data-chassis-family="rem" data-default-model="rem" data-device-slug="koklear-implant" data-custom-brand="1" data-device-intro="Koklear implant MAP ve NRT spektral kazanç konsolu açıldı. Bant kazançlarını ve konuşma işlemcisi hedef eğrisini optimize edebilirsiniz." data-console-model="ad528" data-panel-layout="dual-dial">
   <div class="ac40-hud-dock" role="toolbar" aria-label="Gezinme, Vaka, Ekran ve Ses Kontrolleri">
     <a class="ac40-hud-btn" id="btnBackVitrin" href="/vitrin/index.html" title="Vitrin'e Dön" aria-label="Vitrin'e Dön">
       <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
@@ -2523,49 +3077,63 @@ body[data-panel-layout="multi-channel"] .ac40-deck-controls { grid-template-colu
         return currentTheme !== "dark";
       }
 
+      function buildElastomerDialSvg(svg, rotGroupId, accentColor) {
+        if (!svg) return;
+        var ticks = [];
+        var dimples = [];
+        for (var i = 0; i < 36; i++) {
+          var a = (i * 10) * Math.PI / 180;
+          var x1 = (100 + Math.cos(a) * 86).toFixed(2);
+          var y1 = (100 + Math.sin(a) * 86).toFixed(2);
+          var x2 = (100 + Math.cos(a) * 95).toFixed(2);
+          var y2 = (100 + Math.sin(a) * 95).toFixed(2);
+          ticks.push('<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="rgba(255,255,255,0.14)" stroke-width="2.2" stroke-linecap="round"/>');
+          var dx = (100 + Math.cos(a + 0.087) * 89.5).toFixed(2);
+          var dy = (100 + Math.sin(a + 0.087) * 89.5).toFixed(2);
+          dimples.push('<circle cx="' + dx + '" cy="' + dy + '" r="2.1" fill="#090b0f" stroke="rgba(255,255,255,0.08)" stroke-width="0.6"/>');
+        }
+        var gid = (svg.id || rotGroupId).replace(/[^a-zA-Z0-9]/g, "");
+        var rotDeg = "0";
+        var oldRot = document.getElementById(rotGroupId);
+        if (oldRot) {
+          var m = /rotate\(([^,\s]+)/.exec(oldRot.getAttribute("transform") || "");
+          if (m && m[1]) rotDeg = m[1];
+        }
+        svg.innerHTML =
+          '<defs>' +
+            '<radialGradient id="' + gid + 'Rim" cx="35%" cy="28%" r="74%">' +
+              '<stop offset="0%" stop-color="#3c424c"/><stop offset="56%" stop-color="#22262e"/><stop offset="100%" stop-color="#0f1216"/>' +
+            '</radialGradient>' +
+            '<radialGradient id="' + gid + 'Dome" cx="36%" cy="30%" r="72%">' +
+              '<stop offset="0%" stop-color="#303640"/><stop offset="68%" stop-color="#1e2229"/><stop offset="100%" stop-color="#12151a"/>' +
+            '</radialGradient>' +
+          '</defs>' +
+          '<circle cx="100" cy="100" r="99" fill="none" stroke="rgba(15,23,42,0.45)" stroke-width="2"/>' +
+          '<g id="' + rotGroupId + '" transform="rotate(' + rotDeg + ' 100 100)">' +
+            '<circle cx="100" cy="100" r="96" fill="url(#' + gid + 'Rim)" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>' +
+            ticks.join("") +
+            dimples.join("") +
+            '<circle cx="100" cy="100" r="76" fill="none" stroke="rgba(0,0,0,0.65)" stroke-width="2"/>' +
+            '<circle cx="100" cy="100" r="68" fill="url(#' + gid + 'Dome)" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/>' +
+            '<path d="M52 62 A 64 64 0 0 1 142 56" fill="none" stroke="rgba(255,255,255,0.13)" stroke-width="2.2" stroke-linecap="round"/>' +
+            '<circle cx="100" cy="42" r="5.5" fill="' + (accentColor || "#38bdf8") + '" stroke="rgba(0,0,0,0.75)" stroke-width="1.4"/>' +
+          '</g>';
+      }
+
       function paintDialTheme(theme) {
-        var isLight = theme === "light";
-        var accent = "#1d4ed8";
+        var accent = "#38bdf8";
         try {
           var cs = getComputedStyle(document.body).getPropertyValue("--ch-accent").trim();
           if (cs) accent = cs;
         } catch (_) {}
 
-        ["dialSvgLeft", "dialSvgRight"].forEach(function (svgId) {
-          var svg = document.getElementById(svgId);
-          if (!svg) return;
-          var gid = svgId.replace("dialSvg", "grad");
-          var outer = document.getElementById(gid + "Outer");
-          var cap = document.getElementById(gid + "Cap");
-          if (outer) {
-            var oStops = outer.querySelectorAll("stop");
-            if (oStops.length >= 3) {
-              oStops[0].setAttribute("stop-color", isLight ? "#ffffff" : "#525b68");
-              oStops[1].setAttribute("stop-color", isLight ? "#e2e8f0" : "#343b45");
-              oStops[2].setAttribute("stop-color", isLight ? "#cbd5e1" : "#1e232a");
-            }
-          }
-          if (cap) {
-            var cStops = cap.querySelectorAll("stop");
-            if (cStops.length >= 3) {
-              cStops[0].setAttribute("stop-color", isLight ? "#f8fafc" : "#3a424e");
-              cStops[1].setAttribute("stop-color", isLight ? "#e6ecf2" : "#252b34");
-              cStops[2].setAttribute("stop-color", isLight ? "#cfd8e3" : "#181c22");
-            }
-          }
-          Array.prototype.forEach.call(svg.querySelectorAll("line"), function (ln) {
-            ln.setAttribute("stroke", isLight ? "rgba(30,41,59,0.36)" : "rgba(255,255,255,0.22)");
-          });
-          var circles = svg.querySelectorAll("circle");
-          Array.prototype.forEach.call(circles, function (c) {
-            var rVal = c.getAttribute("r");
-            if (rVal === "10.5") {
-              c.setAttribute("fill", isLight ? accent : "#64748b");
-              c.setAttribute("stroke", isLight ? "rgba(15,23,42,0.28)" : "rgba(15,23,42,0.7)");
-            } else if (rVal === "97" || rVal === "64" || rVal === "76") {
-              c.setAttribute("stroke", isLight ? "rgba(15,23,42,0.22)" : "rgba(255,255,255,0.18)");
-            }
-          });
+        [
+          { svgId: "dialSvgLeft", rotId: "dialRotLeft", color: "#38bdf8" },
+          { svgId: "dialSvgRight", rotId: "dialRotRight", color: "#f97316" },
+          { svgId: "dialSvgCenter", rotId: "dialRotCenter", color: accent || "#22c55e" }
+        ].forEach(function (cfg) {
+          var svg = document.getElementById(cfg.svgId);
+          if (svg) buildElastomerDialSvg(svg, cfg.rotId, cfg.color);
         });
       }
 
@@ -3136,39 +3704,365 @@ body[data-panel-layout="multi-channel"] .ac40-deck-controls { grid-template-colu
         defaultTheme: "light"
       };
       
-/* v106: 3 ON PANEL DUZENI YONETICISI */
-var LAYOUT_MAP = {
-  "ac40":"dual-dial","konusma":"dual-dial","hood":"dual-dial","sisi":"dual-dial","ten":"dual-dial","snr":"dual-dial","tinnitus":"dual-dial","rem-fit":"dual-dial",
-  "timpanometri":"center-dial","wbt":"center-dial","oae":"center-dial","yenidogan-tarama":"center-dial","otoskop":"center-dial","rgdt":"center-dial","ling6":"center-dial","hit":"center-dial","coupler-box":"center-dial","rt60":"center-dial",
-  "abr":"multi-channel","assr":"multi-channel","vemp":"multi-channel","vhit":"multi-channel","vng":"multi-channel","vestibuler":"multi-channel","koklear-implant":"multi-channel","vokoder":"multi-channel","capd":"multi-channel"
-};
-function resolveDefaultLayout() {
-  var ex = document.body.getAttribute("data-panel-layout");
-  if (ex === "dual-dial" || ex === "center-dial" || ex === "multi-channel") return ex;
-  var slug = (document.body.getAttribute("data-device-slug") || "").toLowerCase();
-  if (LAYOUT_MAP[slug]) return LAYOUT_MAP[slug];
+/* v107: FOTOGERÇEKÇİ INTERACOUSTICS AD528 & AT235 KONSOL MİMARİSİ YÖNETİCİSİ */
+function resolveConsoleModel() {
+  var explicitModel = (document.body.getAttribute("data-console-model") || "").toLowerCase();
+  if (explicitModel === "ad528" || explicitModel === "at235") return explicitModel;
   var fam = (document.body.getAttribute("data-chassis-family") || "").toLowerCase();
-  if (fam === "immittance") return "center-dial";
-  if (fam === "electrophysiology" || fam === "vestibular") return "multi-channel";
-  return "dual-dial";
+  if (fam === "audiometry" || fam === "rem") return "ad528";
+  return "at235";
 }
-function applyPanelLayout(name) {
-  var ok = ["dual-dial","center-dial","multi-channel"];
-  var next = ok.indexOf(name) !== -1 ? name : resolveDefaultLayout();
-  document.body.setAttribute("data-panel-layout", next);
-  var dc = document.getElementById("deckCenter");
-  if (dc && next === "center-dial" && !dc.querySelector(".ac40-center-dial-host")) {
-    var h = document.createElement("div");
-    h.className = "ac40-center-dial-host";
-    h.innerHTML = '<div class="ac40-at235-wheel" id="at235CenterWheel"></div><button type="button" class="ac40-start-ring-btn" id="at235StartRingBtn">START</button>';
-    dc.insertBefore(h, dc.firstChild);
-    var sb = document.getElementById("at235StartRingBtn");
-    if (sb) sb.addEventListener("click", function(){ var r = document.querySelector("#btnStartSweep,#btnTympStart,#btnOaeStart,#btnTon,#btnTetik"); if (r) r.click(); });
+
+function triggerBestSelector(selList) {
+  for (var i = 0; i < selList.length; i++) {
+    var el = document.querySelector(selList[i]);
+    if (el) {
+      el.click();
+      return el;
+    }
   }
-  return next;
+  return null;
 }
-applyPanelLayout(resolveDefaultLayout());
-window.SudelojiPanelLayout = { set: applyPanelLayout, get: function(){ return document.body.getAttribute("data-panel-layout") || "dual-dial"; }, MAP: LAYOUT_MAP };
+
+function buildSoftkeysForModel(consoleModel) {
+  var slug = (document.body.getAttribute("data-device-slug") || "").toLowerCase();
+  var fam = (document.body.getAttribute("data-chassis-family") || "").toLowerCase();
+
+  if (consoleModel === "ad528") {
+    if (fam === "rem" || slug.indexOf("rem") !== -1 || slug === "hit" || slug === "coupler-box") {
+      return [
+        { lbl: "REAR SPL", sel: ['[data-oled-tab="spl"]'], syncSel: '[data-oled-tab="spl"]' },
+        { lbl: "REIG", sel: ['[data-oled-tab="reig"]'], syncSel: '[data-oled-tab="reig"]' },
+        { lbl: "HIT 2cc", sel: ['[data-oled-tab="hit"]', '#btnRunHit'], syncSel: '[data-oled-tab="hit"]' },
+        { lbl: "REUG", sel: ['#btnMeasReug'], syncSel: '#btnMeasReug' },
+        { lbl: "R / L", sel: ['#k1Ear', '#miniEarBadge'], syncSel: '#k1Ear' },
+        { lbl: "GHOST", sel: ['[data-action="toggle-ghost"]'], syncSel: '[data-action="toggle-ghost"]' }
+      ];
+    }
+    return [
+      { lbl: "SAF SES", sel: ['[data-oled-tab="tone"]', '#btnToneMode', '[data-ch1-stim="pure"]'], syncSel: '[data-oled-tab="tone"]' },
+      { lbl: "KONUŞMA", sel: ['[data-oled-tab="speech"]', '#btnSpeechMode', '[data-ch1-stim="speech"]'], syncSel: '[data-oled-tab="speech"]' },
+      { lbl: "SAĞ / SOL", sel: ['#miniEarBadge', '[data-action="toggle-ear"]'], syncSel: '#miniEarBadge' },
+      { lbl: "MASKE", sel: ['#k2Mask', '[data-action="k2-mask-cycle"]'], syncSel: '#k2Mask' },
+      { lbl: "GERİ AL", sel: ['#btnUndo', '[data-action="undo-last"]'], syncSel: null },
+      { lbl: "TEMİZLE", sel: ['#btnClear', '[data-action="clear-ear"]'], syncSel: null }
+    ];
+  }
+
+  // AT235: 10 adet ekran altı fiziksel soft-key (Tymp / EP / Vestibüler)
+  if (fam === "electrophysiology") {
+    return [
+      { lbl: "ABR", sel: ['[data-oled-tab="abr"]'], syncSel: '[data-oled-tab="abr"]' },
+      { lbl: "OAE", sel: ['[data-oled-tab="oae"]'], syncSel: '[data-oled-tab="oae"]' },
+      { lbl: "ASSR", sel: ['[data-oled-tab="assr"]'], syncSel: '[data-oled-tab="assr"]' },
+      { lbl: "TARAMA", sel: ['[data-oled-tab="screening"]'], syncSel: '[data-oled-tab="screening"]' },
+      { lbl: "CLICK", sel: ['[data-ep-stim="click"]'], syncSel: '[data-ep-stim="click"]' },
+      { lbl: "CHIRP", sel: ['[data-ep-stim="chirp"]'], syncSel: '[data-ep-stim="chirp"]' },
+      { lbl: "SAĞ/SOL", sel: ['#k1Ear', '#miniEarBadge'], syncSel: '#k1Ear' },
+      { lbl: "İŞARETLE", sel: ['#btnMarkPlace'], syncSel: '#btnMarkPlace' },
+      { lbl: "EŞİK KAY", sel: ['#btnSetAbrThresh'], syncSel: '#btnSetAbrThresh' },
+      { lbl: "TEMİZLE", sel: ['#btnClearEar'], syncSel: null }
+    ];
+  }
+  if (fam === "vestibular") {
+    return [
+      { lbl: "vHIT", sel: ['[data-oled-tab="vhit"]'], syncSel: '[data-oled-tab="vhit"]' },
+      { lbl: "VNG", sel: ['[data-oled-tab="vng"]'], syncSel: '[data-oled-tab="vng"]' },
+      { lbl: "KALORİK", sel: ['[data-oled-tab="cal"]'], syncSel: '[data-oled-tab="cal"]' },
+      { lbl: "HEX", sel: ['[data-oled-tab="hex"]'], syncSel: '[data-oled-tab="hex"]' },
+      { lbl: "R-LAT", sel: ['[data-vhit-canal="R-LAT"]'], syncSel: '[data-vhit-canal="R-LAT"]' },
+      { lbl: "L-LAT", sel: ['[data-vhit-canal="L-LAT"]'], syncSel: '[data-vhit-canal="L-LAT"]' },
+      { lbl: "OVERT", sel: ['#btnShowOvert'], syncSel: '#btnShowOvert' },
+      { lbl: "COVERT", sel: ['#btnShowCovert'], syncSel: '#btnShowCovert' },
+      { lbl: "REF", sel: ['#btnGhostRef'], syncSel: '#btnGhostRef' },
+      { lbl: "TEMİZLE", sel: ['#btnClearAll'], syncSel: null }
+    ];
+  }
+  // Tymp / AT235 / Titan default
+  return [
+    { lbl: "TYMP", sel: ['[data-oled-tab="tymp"]'], syncSel: '[data-oled-tab="tymp"]' },
+    { lbl: "REFLEX", sel: ['[data-oled-tab="reflex"]'], syncSel: '[data-oled-tab="reflex"]' },
+    { lbl: "WBT", sel: ['[data-oled-tab="wbt"]'], syncSel: '[data-oled-tab="wbt"]' },
+    { lbl: "226 Hz", sel: ['[data-probe-hz="226"]'], syncSel: '[data-probe-hz="226"]' },
+    { lbl: "1000 Hz", sel: ['[data-probe-hz="1000"]'], syncSel: '[data-probe-hz="1000"]' },
+    { lbl: "SAĞ/SOL", sel: ['#k1Ear', '#miniEarBadge'], syncSel: '#k1Ear' },
+    { lbl: "IPSI", sel: ['[data-rfx-mode="ipsi"]'], syncSel: '[data-rfx-mode="ipsi"]' },
+    { lbl: "CONTRA", sel: ['[data-rfx-mode="contra"]'], syncSel: '[data-rfx-mode="contra"]' },
+    { lbl: "OTO", sel: ['#btnAutoSeq'], syncSel: '#btnAutoSeq' },
+    { lbl: "KAYDET", sel: ['#btnSaveRec', '#btnStoreReflex'], syncSel: null }
+  ];
+}
+
+function applyConsoleSiliconeAccents(consoleModel) {
+  function addCls(sel, cls) {
+    var el = document.querySelector(sel);
+    if (el) el.classList.add(cls);
+  }
+  if (consoleModel === "ad528") {
+    addCls("#btnStore", "nx-key-cream");
+    addCls("#btnNoResp", "nx-key-red");
+    addCls("#btnReverse", "nx-key-blue");
+    addCls("#k1BoneSf", "nx-key-blue");
+    addCls("#k2Mask", "nx-key-teal");
+    addCls("#btnExtRange", "nx-key-amber");
+    addCls("#btnTonePresent", "nx-key-silver");
+    // REM
+    addCls("#btnSaveRec", "nx-key-cream");
+    addCls("#btnClearEar", "nx-key-red");
+    addCls("#btnMeasReug", "nx-key-blue");
+    addCls("#btnMeasReoc", "nx-key-teal");
+    addCls("#btnBandMpo", "nx-key-amber");
+    addCls("#btnStartStop", "nx-key-silver");
+  } else {
+    // AT235 Sağ Blok (Kırmızı, Mavi, Amber) & Fonksiyonel Silikon Tuşlar
+    addCls("#btnClearEar", "nx-key-red");
+    addCls("#btnAbrNoResp", "nx-key-red");
+    addCls("#btnClearAll", "nx-key-red");
+    addCls("#btnCalRw", "nx-key-red");
+    addCls("#btnCalLw", "nx-key-blue");
+    addCls("#btnUndoLast", "nx-key-blue");
+    addCls("#btnUndoEp", "nx-key-blue");
+    addCls('[data-action="undo-last"]', "nx-key-blue");
+    addCls("#btnSaveRec", "nx-key-amber");
+    addCls("#btnStoreReflex", "nx-key-amber");
+    addCls("#btnSetAbrThresh", "nx-key-amber");
+    addCls("#btnGhostRef", "nx-key-amber");
+    addCls("#k2Pulse1s", "nx-key-red");
+    addCls("#k2Cont", "nx-key-blue");
+    addCls("#k2Crit", "nx-key-amber");
+    addCls("#btnSplitAb", "nx-key-blue");
+    addCls("#btnCmCheck", "nx-key-amber");
+    addCls("#btnJongkees", "nx-key-red");
+    addCls("#btnAlexLaw", "nx-key-blue");
+  }
+}
+
+function mountConsoleHardware() {
+  var model = resolveConsoleModel();
+  var layout = model === "ad528" ? "dual-dial" : "center-dial";
+  document.body.setAttribute("data-console-model", model);
+  document.body.setAttribute("data-panel-layout", layout);
+
+  var unibody = document.getElementById("ac40Unibody");
+  var oledDeck = document.querySelector(".ac40-oled-deck");
+  var deckControls = document.querySelector(".ac40-deck-controls");
+
+  // 1) Açılı LCD bezel üst serigrafisi + hoparlör ızgarası / AT235 prob yuvası
+  if (oledDeck && !oledDeck.querySelector(".nx-bezel-mark")) {
+    var mark = document.createElement("div");
+    mark.className = "nx-bezel-mark";
+    var badgeLabel = model === "ad528" ? "AD528 · Interacoustics Reference" : "AT235 · Interacoustics Reference";
+    mark.innerHTML = '<span class="nx-bezel-mark-dot"></span><span>' + badgeLabel + '</span>';
+    oledDeck.appendChild(mark);
+  }
+  if (unibody) {
+    if (model === "ad528" && !unibody.querySelector(".nx-ad528-speaker")) {
+      var spk = document.createElement("div");
+      spk.className = "nx-ad528-speaker";
+      spk.setAttribute("aria-hidden", "true");
+      unibody.appendChild(spk);
+    }
+    if (model === "at235" && !unibody.querySelector(".nx-at235-probe-dock")) {
+      var dock = document.createElement("div");
+      dock.className = "nx-at235-probe-dock";
+      dock.setAttribute("aria-hidden", "true");
+      dock.innerHTML =
+        '<svg viewBox="0 0 80 130" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+          '<path d="M52 108 C 68 82, 74 28, 56 12 C 44 2, 34 16, 40 34" fill="none" stroke="#181b20" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<rect x="30" y="62" width="16" height="44" rx="5" fill="#232830" stroke="#475569" stroke-width="1"/>' +
+          '<path d="M35 28 L44 28 L42 74 L33 74 Z" fill="#181b20" stroke="#334155" stroke-width="1"/>' +
+          '<circle cx="38" cy="64" r="3.6" fill="#16a34a"/>' +
+        '</svg>';
+      unibody.appendChild(dock);
+    }
+  }
+
+  // 2) Ekran Altı Fiziksel Soft-Key Şeridi
+  if (oledDeck && deckControls && !document.getElementById("consoleSoftkeysBar")) {
+    var skBar = document.createElement("div");
+    skBar.id = "consoleSoftkeysBar";
+    skBar.className = "nx-softkeys-rail";
+    skBar.setAttribute("role", "toolbar");
+    skBar.setAttribute("aria-label", "Ekran Altı Fiziksel Soft-Key Şeridi");
+    var defs = buildSoftkeysForModel(model);
+    defs.forEach(function (item) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "nx-softkey-hw";
+      btn.textContent = item.lbl;
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        triggerBestSelector(item.sel);
+        setTimeout(syncSoftkeys, 20);
+      });
+      btn._syncSel = item.syncSel;
+      skBar.appendChild(btn);
+    });
+    oledDeck.parentNode.insertBefore(skBar, deckControls);
+  }
+
+  function syncSoftkeys() {
+    var rail = document.getElementById("consoleSoftkeysBar");
+    if (!rail) return;
+    Array.prototype.forEach.call(rail.children, function (b) {
+      if (!b._syncSel) return;
+      var ref = document.querySelector(b._syncSel);
+      if (ref) {
+        b.classList.toggle("is-on", ref.classList.contains("is-on") || ref.classList.contains("is-active"));
+      }
+    });
+  }
+  syncSoftkeys();
+  document.addEventListener("click", function () { setTimeout(syncSoftkeys, 25); });
+
+  // 3) AT235 Merkezi Enkoder & Yeşil Halkalı START/STOP Montajı
+  var dc = document.getElementById("deckCenter");
+  if (dc && model === "at235" && !document.getElementById("at235CenterStage")) {
+    var activeCh = "left";
+    var stage = document.createElement("div");
+    stage.id = "at235CenterStage";
+    stage.className = "nx-at235-center-stage";
+    stage.innerHTML =
+      '<div class="nx-at235-nav-col">' +
+        '<button type="button" class="nx-at235-mini-btn" id="at235StepMinus" title="Değeri Azalt">−</button>' +
+        '<button type="button" class="nx-at235-mini-btn" id="at235StepPlus" title="Değeri Artır">+</button>' +
+      '</div>' +
+      '<div class="nx-at235-wheel-col">' +
+        '<div class="nx-at235-wheel-box" id="at235CenterWheel" role="slider" tabindex="0" aria-label="AT235 Merkezi Enkoder">' +
+          '<svg class="nx-at235-wheel-svg" id="dialSvgCenter" viewBox="0 0 200 200" aria-hidden="true"></svg>' +
+          '<div class="nx-at235-wheel-readout"><span id="at235CenterVal">--</span><small id="at235CenterChLbl">K1 AKTİF</small></div>' +
+        '</div>' +
+        '<button type="button" class="nx-at235-ch-switch" id="at235ChSwitch" title="Sol (K1) / Sağ (K2) Parametre Geçişi">K1 ↔ K2 Değiştir</button>' +
+      '</div>' +
+      '<div class="nx-at235-start-wrap">' +
+        '<button type="button" class="nx-at235-start-btn" id="at235StartRingBtn" title="Ölçümü Başlat / Durdur">START</button>' +
+        '<span class="nx-at235-start-lbl">BAŞLAT / DUR</span>' +
+      '</div>';
+
+    dc.appendChild(stage);
+
+    function stepActiveChannel(dir) {
+      var btn = document.querySelector('[data-dial-step="' + activeCh + ':' + (dir > 0 ? "1" : "-1") + '"]');
+      if (btn) {
+        btn.click();
+        return;
+      }
+      var targetWheel = document.getElementById(activeCh === "right" ? "dialWheelRight" : "dialWheelLeft");
+      if (targetWheel) {
+        targetWheel.dispatchEvent(new WheelEvent("wheel", { deltaY: dir > 0 ? -120 : 120, bubbles: true, cancelable: true }));
+      }
+    }
+
+    function syncCenterReadoutAndRotation() {
+      var srcRead = document.getElementById(activeCh === "right" ? "dialReadoutRight" : "dialReadoutLeft");
+      var valEl = document.getElementById("at235CenterVal");
+      var chEl = document.getElementById("at235CenterChLbl");
+      if (valEl && srcRead) valEl.textContent = srcRead.textContent.trim();
+      if (chEl) chEl.textContent = activeCh === "right" ? "K2 AKTİF" : "K1 AKTİF";
+      var srcRot = document.getElementById(activeCh === "right" ? "dialRotRight" : "dialRotLeft");
+      var dstRot = document.getElementById("dialRotCenter");
+      if (srcRot && dstRot) {
+        dstRot.setAttribute("transform", srcRot.getAttribute("transform") || "rotate(0 100 100)");
+      }
+      var sb = document.getElementById("at235StartRingBtn");
+      var origStart = document.getElementById("btnStartStop");
+      if (sb && origStart) {
+        sb.classList.toggle("is-running", origStart.classList.contains("is-on"));
+      }
+    }
+
+    var cw = document.getElementById("at235CenterWheel");
+    var cDrag = null;
+    function angDeg(cx, cy, px, py) { return Math.atan2(py - cy, px - cx) * (180 / Math.PI); }
+    if (cw) {
+      cw.addEventListener("pointerdown", function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        var r = cw.getBoundingClientRect();
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        cDrag = { pid: ev.pointerId, cx: cx, cy: cy, lastAngle: angDeg(cx, cy, ev.clientX, ev.clientY), lastY: ev.clientY, accum: 0 };
+        if (cw.setPointerCapture) { try { cw.setPointerCapture(ev.pointerId); } catch (_) {} }
+      });
+      cw.addEventListener("pointermove", function (ev) {
+        if (!cDrag || ev.pointerId !== cDrag.pid) return;
+        ev.preventDefault(); ev.stopPropagation();
+        var ang = angDeg(cDrag.cx, cDrag.cy, ev.clientX, ev.clientY);
+        var da = ang - cDrag.lastAngle;
+        if (da > 180) da -= 360;
+        if (da < -180) da += 360;
+        var dy = (cDrag.lastY - ev.clientY) * 0.85;
+        cDrag.lastAngle = ang;
+        cDrag.lastY = ev.clientY;
+        cDrag.accum += (Math.abs(da) > Math.abs(dy) * 0.4 ? da : dy);
+        while (cDrag.accum >= 15) { cDrag.accum -= 15; stepActiveChannel(1); }
+        while (cDrag.accum <= -15) { cDrag.accum += 15; stepActiveChannel(-1); }
+      });
+      function endCenterDrag(ev) {
+        if (cDrag && ev.pointerId === cDrag.pid) {
+          cDrag = null;
+        }
+      }
+      cw.addEventListener("pointerup", endCenterDrag);
+      cw.addEventListener("pointercancel", endCenterDrag);
+      cw.addEventListener("wheel", function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        stepActiveChannel(ev.deltaY < 0 ? 1 : -1);
+      }, { passive: false });
+    }
+
+    var btnM = document.getElementById("at235StepMinus");
+    var btnP = document.getElementById("at235StepPlus");
+    if (btnM) btnM.addEventListener("click", function (ev) { ev.stopPropagation(); stepActiveChannel(-1); });
+    if (btnP) btnP.addEventListener("click", function (ev) { ev.stopPropagation(); stepActiveChannel(1); });
+
+    var chBtn = document.getElementById("at235ChSwitch");
+    if (chBtn) {
+      chBtn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        activeCh = activeCh === "left" ? "right" : "left";
+        syncCenterReadoutAndRotation();
+      });
+    }
+    var olL = document.getElementById("oledLeft");
+    var olR = document.getElementById("oledRight");
+    if (olL) olL.addEventListener("click", function () { activeCh = "left"; syncCenterReadoutAndRotation(); });
+    if (olR) olR.addEventListener("click", function () { activeCh = "right"; syncCenterReadoutAndRotation(); });
+
+    var sbBtn = document.getElementById("at235StartRingBtn");
+    if (sbBtn) {
+      sbBtn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var origStart = document.querySelector("#btnStartStop, #btnStartSweep, #btnTympStart, #btnOaeStart, #btnTon");
+        if (origStart) origStart.click();
+        setTimeout(syncCenterReadoutAndRotation, 30);
+      });
+    }
+
+    if (typeof MutationObserver !== "undefined") {
+      var obs = new MutationObserver(syncCenterReadoutAndRotation);
+      ["dialReadoutLeft", "dialReadoutRight", "dialRotLeft", "dialRotRight", "btnStartStop"].forEach(function (id) {
+        var n = document.getElementById(id);
+        if (n) obs.observe(n, { childList: true, characterData: true, subtree: true, attributes: true });
+      });
+    }
+    setInterval(syncCenterReadoutAndRotation, 250);
+    setTimeout(syncCenterReadoutAndRotation, 40);
+  }
+
+  applyConsoleSiliconeAccents(model);
+  paintDialTheme(currentTheme);
+}
+
+mountConsoleHardware();
+window.SudelojiPanelLayout = {
+  set: function (name) {
+    var m = (name === "ad528" || name === "dual-dial") ? "ad528" : "at235";
+    document.body.setAttribute("data-console-model", m);
+    document.body.setAttribute("data-panel-layout", m === "ad528" ? "dual-dial" : "center-dial");
+    return m;
+  },
+  get: function () { return document.body.getAttribute("data-panel-layout") || "dual-dial"; },
+  getModel: resolveConsoleModel
+};
 
 window.SudelojiV105 = {
         clinicalDaylightLcd: true,
@@ -3177,6 +4071,5 @@ window.SudelojiV105 = {
       };
     })();
   </script>
-  <script src="/static/js/sud_enstruman_konsol.js?v=202612251554" defer></script>
 </body>
 </html>
