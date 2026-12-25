@@ -1,0 +1,16 @@
+.sud-inst-dock{margin:14px auto 18px;max-width:1180px;background:linear-gradient(160deg,rgba(14,22,40,.97),rgba(9,14,26,.99));border:1px solid rgba(212,175,55,.36);border-radius:18px;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55);color:#f8fafc}
+.sud-inst-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid rgba(148,163,184,.18)}
+.sud-inst-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(212,175,55,.15);border:1px solid rgba(212,175,55,.45);color:#fcd34d;font-size:12px;font-weight:700}
+.sud-inst-led{width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399}
+.sud-inst-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
+@media(max-width:860px){.sud-inst-grid{grid-template-columns:1fr}}
+.sud-inst-box{background:rgba(15,23,42,.85);border:1px solid rgba(148,163,184,.2);border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.sud-inst-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:#94a3b8;font-weight:700}
+.sud-inst-val{font-family:monospace;font-size:20px;font-weight:800;color:#38bdf8}
+.sud-inst-keys{display:flex;flex-wrap:wrap;gap:8px}
+.sud-inst-key{flex:1 1 76px;min-height:44px;border-radius:10px;border:1px solid rgba(56,189,248,.35);background:linear-gradient(180deg,#1e293b,#0f172a);color:#f8fafc;font-weight:700;font-size:12px;cursor:pointer;box-shadow:0 3px 0 #020617}
+.sud-inst-key:active{transform:translateY(2px);border-color:#38bdf8;background:#0369a1}
+.sud-inst-faders{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;text-align:center}
+.sud-inst-fader-col{background:rgba(2,6,23,.5);border:1px solid rgba(148,163,184,.15);border-radius:10px;padding:6px 2px}
+.sud-inst-fader-col input[type=range]{writing-mode:vertical-lr;direction:rtl;height:88px;width:20px;accent-color:#f59e0b}
+.sud-inst-canvas{width:100%;height:150px;background:#050914;border:1px solid rgba(56,189,248,.25);border-radius:10px;display:block}
