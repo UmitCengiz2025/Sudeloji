@@ -2144,10 +2144,26 @@
       background: #0b111a;
       color: #cbd5e1;
     }
+
+/* v106: 3 ON PANEL DUZENI (DUAL-DIAL / CENTER-DIAL / MULTI-CHANNEL) */
+.ac40-softkeys-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 4px 10px 6px; border-top: 1px solid rgba(148,163,184,.25); background: rgba(15,23,42,.04); flex: 0 0 auto; }
+.ac40-softkey-btn { height: 24px; border-radius: 5px; border: 1px solid #94a3b8; background: linear-gradient(180deg,#fff,#e2e8f0); color: #0f172a; font-size: 10px; font-weight: 700; cursor: pointer; }
+body[data-panel-layout="dual-dial"] .ac40-deck-controls { grid-template-columns: minmax(0,32fr) minmax(0,36fr) minmax(0,32fr) !important; }
+body[data-panel-layout="center-dial"] .ac40-deck-controls { grid-template-columns: minmax(0,27fr) minmax(0,46fr) minmax(0,27fr) !important; }
+body[data-panel-layout="center-dial"] #deckCh1 .ac40-dial-wheel, body[data-panel-layout="center-dial"] #deckCh1 .ac40-dial-wrap, body[data-panel-layout="center-dial"] #deckCh2 .ac40-dial-wheel, body[data-panel-layout="center-dial"] #deckCh2 .ac40-dial-wrap { display: none !important; }
+body[data-panel-layout="center-dial"] #deckCenter .ac40-center-dial-host { display: flex !important; align-items: center; justify-content: center; gap: 16px; padding: 4px 0; }
+.ac40-at235-wheel { width: clamp(78px,11vh,108px); height: clamp(78px,11vh,108px); border-radius: 50%; background: radial-gradient(circle at 35% 30%,#3b424c,#1e232a 68%,#111418); border: 3px solid #64748b; box-shadow: 0 6px 14px rgba(15,23,42,.34); cursor: ns-resize; position: relative; }
+.ac40-at235-wheel::after { content: ""; position: absolute; top: 10px; left: 50%; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: #38bdf8; }
+.ac40-start-ring-btn { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #16a34a; background: radial-gradient(circle at 35% 30%,#fff,#dcfce7); color: #15803d; font-size: 9.5px; font-weight: 800; cursor: pointer; }
+.ac40-key-red { background: linear-gradient(180deg,#ef4444,#b91c1c) !important; border-color: #991b1b !important; color: #fff !important; }
+.ac40-key-blue { background: linear-gradient(180deg,#3b82f6,#1d4ed8) !important; border-color: #1e40af !important; color: #fff !important; }
+.ac40-key-amber { background: linear-gradient(180deg,#f59e0b,#b45309) !important; border-color: #92400e !important; color: #fff !important; }
+body[data-panel-layout="multi-channel"] .ac40-deck-controls { grid-template-columns: minmax(0,28fr) minmax(0,44fr) minmax(0,28fr) !important; }
+
   </style>
   <link rel="stylesheet" href="/static/css/sud_enstruman_konsol.css?v=202612251554">
 </head>
-<body data-chassis-family="immittance" data-default-model="at235" data-device-slug="timpanometri" data-custom-brand="0" data-device-intro="Interacoustics AT235 klinik timpanometre açıldı. 226 ve 1000 Hz prob tonlarıyla orta kulak basıncı ve akustik refleks testi yapabilirsiniz.">
+<body data-chassis-family="immittance" data-default-model="at235" data-device-slug="timpanometri" data-custom-brand="0" data-device-intro="Interacoustics AT235 klinik timpanometre açıldı. 226 ve 1000 Hz prob tonlarıyla orta kulak basıncı ve akustik refleks testi yapabilirsiniz." data-panel-layout="center-dial">
   <!-- Sağ Üst 5 Minimal Yarı Saydam İkon: [← Vitrin] [Vaka & Maestro] [Tam Ekran] [Ses] [1x Sıfırla] -->
   <div class="ac40-hud-dock" role="toolbar" aria-label="Gezinme, Vaka, Ekran ve Ses Kontrolleri">
     <a class="ac40-hud-btn" id="btnBackVitrin" href="/vitrin/index.html" title="Vitrin'e Dön" aria-label="Vitrin'e Dön">
@@ -2443,6 +2459,14 @@
 
               <!-- BÖLÜM 6: SAĞ PANEL (AKUSTİK REFLEKS & ŞİDDET ENKODERİ) -->
               <div class="ac40-deck-col" id="deckCh2">
+
+      <!-- AT235 SAG RENKLI PROTOKOL TUSLARI -->
+      <div class="at235-color-keys" id="at235ColorKeys" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px;">
+        <button type="button" class="ac40-softkey-btn ac40-key-red" data-at235-ear="R">SA (R)</button>
+        <button type="button" class="ac40-softkey-btn ac40-key-blue" data-at235-ear="L">SOL (L)</button>
+        <button type="button" class="ac40-softkey-btn ac40-key-amber" data-at235-act="STORE">KAYDET</button>
+      </div>
+
                 <div class="ac40-sec-bar" data-expand-target="deckCh2" title="Refleks Kontrollerini Tam Ekran Yap">
                   <span>AKUSTİK REFLEKS &amp; dB</span>
                   <svg viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
@@ -5390,7 +5414,42 @@
         lockDefaultLightFullscreen: true,
         defaultTheme: "light"
       };
-      window.SudelojiV105 = {
+      
+/* v106: 3 ON PANEL DUZENI YONETICISI */
+var LAYOUT_MAP = {
+  "ac40":"dual-dial","konusma":"dual-dial","hood":"dual-dial","sisi":"dual-dial","ten":"dual-dial","snr":"dual-dial","tinnitus":"dual-dial","rem-fit":"dual-dial",
+  "timpanometri":"center-dial","wbt":"center-dial","oae":"center-dial","yenidogan-tarama":"center-dial","otoskop":"center-dial","rgdt":"center-dial","ling6":"center-dial","hit":"center-dial","coupler-box":"center-dial","rt60":"center-dial",
+  "abr":"multi-channel","assr":"multi-channel","vemp":"multi-channel","vhit":"multi-channel","vng":"multi-channel","vestibuler":"multi-channel","koklear-implant":"multi-channel","vokoder":"multi-channel","capd":"multi-channel"
+};
+function resolveDefaultLayout() {
+  var ex = document.body.getAttribute("data-panel-layout");
+  if (ex === "dual-dial" || ex === "center-dial" || ex === "multi-channel") return ex;
+  var slug = (document.body.getAttribute("data-device-slug") || "").toLowerCase();
+  if (LAYOUT_MAP[slug]) return LAYOUT_MAP[slug];
+  var fam = (document.body.getAttribute("data-chassis-family") || "").toLowerCase();
+  if (fam === "immittance") return "center-dial";
+  if (fam === "electrophysiology" || fam === "vestibular") return "multi-channel";
+  return "dual-dial";
+}
+function applyPanelLayout(name) {
+  var ok = ["dual-dial","center-dial","multi-channel"];
+  var next = ok.indexOf(name) !== -1 ? name : resolveDefaultLayout();
+  document.body.setAttribute("data-panel-layout", next);
+  var dc = document.getElementById("deckCenter");
+  if (dc && next === "center-dial" && !dc.querySelector(".ac40-center-dial-host")) {
+    var h = document.createElement("div");
+    h.className = "ac40-center-dial-host";
+    h.innerHTML = '<div class="ac40-at235-wheel" id="at235CenterWheel"></div><button type="button" class="ac40-start-ring-btn" id="at235StartRingBtn">START</button>';
+    dc.insertBefore(h, dc.firstChild);
+    var sb = document.getElementById("at235StartRingBtn");
+    if (sb) sb.addEventListener("click", function(){ var r = document.querySelector("#btnStartSweep,#btnTympStart,#btnOaeStart,#btnTon,#btnTetik"); if (r) r.click(); });
+  }
+  return next;
+}
+applyPanelLayout(resolveDefaultLayout());
+window.SudelojiPanelLayout = { set: applyPanelLayout, get: function(){ return document.body.getAttribute("data-panel-layout") || "dual-dial"; }, MAP: LAYOUT_MAP };
+
+window.SudelojiV105 = {
         clinicalDaylightLcd: true,
         visualViewportLock: true,
         ambientVuMeter: true
