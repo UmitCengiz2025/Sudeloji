@@ -1,6 +1,6 @@
 {
   "product": "Sudeloji Production Bundle",
-  "built_at_utc": "2026-12-25T11:25:15Z",
+  "built_at_utc": "2026-12-25T11:30:35Z",
   "files": {
     "nx_fihrist_okuma_modu.js": {
       "raw_bytes": 7395,
@@ -18,9 +18,9 @@
       "sha256_16": "c66417fc3c3acb65"
     },
     "nx_ust_bar.js": {
-      "raw_bytes": 61944,
-      "min_bytes": 61675,
-      "sha256_16": "7764813197a7b089"
+      "raw_bytes": 64215,
+      "min_bytes": 63443,
+      "sha256_16": "a53c79a900e9aa98"
     },
     "cartridges/k1_child_studio.js": {
       "raw_bytes": 173787,
@@ -328,7 +328,7 @@
       "sha256_16": "83263236f25becec"
     }
   },
-  "total_raw_bytes": 2351679,
-  "total_min_bytes": 2002135,
+  "total_raw_bytes": 2353950,
+  "total_min_bytes": 2003903,
   "verified_by_node": true
 }
