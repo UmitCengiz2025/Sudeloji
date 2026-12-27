@@ -2071,3 +2071,32 @@
   }
   root.SudelojiAcousticLensOptimizer = { hesapla: hesaplaOdyogramdanMercekParametreleri };
 })(typeof window !== "undefined" ? window : globalThis);
+
+
+/* [NEXTR_SUDELOJI_ODYOGRAM_UI_V1] */
+(function (root) {
+  function mountOdyogramPanel(hostEl) {
+    if (!hostEl || !root.SudelojiAcousticLensOptimizer || hostEl.querySelector("#sudOdyoOptKutu")) return;
+    const kutu = document.createElement("div");
+    kutu.id = "sudOdyoOptKutu";
+    kutu.style.cssText = "margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:13px";
+    const frekanslar = new Array(250, 500, 1000, 2000, 4000, 8000);
+    const varsayilan = { 250: 15, 500: 20, 1000: 25, 2000: 35, 4000: 45, 8000: 50 };
+    kutu.innerHTML = `<div style="font-weight:600;margin-bottom:6px">Odyogram Eşikleri (dB HL) → Otomatik 3B Akustik Mercek</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        ${frekanslar.map(f => `<label style="display:flex;flex-direction:column;font-size:11px">${f}Hz<input type="number" data-hz="${f}" min="-10" max="120" step="5" value="${varsayilan[f]}" style="width:54px;padding:4px;border:1px solid #94a3b8;border-radius:6px"></label>`).join("")}
+      </div>
+      <div id="sudOdyoOptSonuc" style="margin-top:8px;font-weight:600;color:#0369a1"></div>`;
+    hostEl.appendChild(kutu);
+    const guncelle = () => {
+      const esikler = {};
+      kutu.querySelectorAll("input[data-hz]").forEach(inp => { esikler[inp.dataset.hz] = Number(inp.value || 0); });
+      const res = root.SudelojiAcousticLensOptimizer.hesapla(esikler);
+      const out = kutu.querySelector("#sudOdyoOptSonuc");
+      if (out && res) out.textContent = res.ozet;
+    };
+    kutu.addEventListener("input", guncelle);
+    guncelle();
+  }
+  if (root.SudelojiAcousticLensOptimizer) root.SudelojiAcousticLensOptimizer.mountUI = mountOdyogramPanel;
+})(typeof window !== "undefined" ? window : globalThis);
