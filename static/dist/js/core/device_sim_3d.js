@@ -1869,3 +1869,64 @@ project3DTo2D,
 evalMonolitikAcousticResponse,
 };
 })(window);
+(function (root) {
+function hesaplaOdyogramdanMercekParametreleri(esikler) {
+const e = esikler || {};
+const f250 = Number(e[250] || e["250"] || 15);
+const f500 = Number(e[500] || e["500"] || 20);
+const f1000 = Number(e[1000] || e["1000"] || 25);
+const f2000 = Number(e[2000] || e["2000"] || 35);
+const f4000 = Number(e[4000] || e["4000"] || 45);
+const f8000 = Number(e[8000] || e["8000"] || 50);
+const pta4 = Number(((f500 + f1000 + f2000 + f4000) / 4).toFixed(1));
+const yuksekFrekansEgim = Number((((f2000 + f4000) / 2) - ((f250 + f500) / 2)).toFixed(1));
+let hedefRezonansHz = 2850;
+if (f4000 >= 50 && f4000 > f2000 + 10) hedefRezonansHz = 3650;
+else if (yuksekFrekansEgim >= 15) hedefRezonansHz = 3250;
+else if (pta4 <= 25) hedefRezonansHz = 2700;
+let ventCapMm = 1.2;
+if (f250 <= 20 && f500 <= 25) ventCapMm = 2.0;
+else if (f500 <= 35) ventCapMm = 1.5;
+else if (f500 >= 55) ventCapMm = 0.8;
+const spiralCapMm = Number(Math.min(2.6, Math.max(1.4, 1.5 + (pta4 / 70))).toFixed(2));
+const kanalBoyMm = Number(Math.min(18.0, Math.max(9.5, 16.5 - ((hedefRezonansHz - 2500) / 220))).toFixed(2));
+const beklenenKazancDb = Number(Math.min(18.0, Math.max(8.0, 9.5 + (pta4 * 0.12))).toFixed(1));
+return {
+pta4_db: pta4,
+yuksek_frekans_egim_db: yuksekFrekansEgim,
+hedef_rezonans_hz: hedefRezonansHz,
+spiral_kanal_cap_mm: spiralCapMm,
+kanal_uzunluk_mm: kanalBoyMm,
+vent_cap_mm: ventCapMm,
+beklenen_pasif_kazanc_db: beklenenKazancDb,
+ozet: `PTA4 ${pta4} dB HL · Rezonans ${hedefRezonansHz} Hz · Kanal Ø${spiralCapMm}×${kanalBoyMm} mm · Vent Ø${ventCapMm} mm (+${beklenenKazancDb} dB)`
+};
+}
+root.SudelojiAcousticLensOptimizer = { hesapla: hesaplaOdyogramdanMercekParametreleri };
+})(typeof window !== "undefined" ? window : globalThis);
+(function (root) {
+function mountOdyogramPanel(hostEl) {
+if (!hostEl || !root.SudelojiAcousticLensOptimizer || hostEl.querySelector("#sudOdyoOptKutu")) return;
+const kutu = document.createElement("div");
+kutu.id = "sudOdyoOptKutu";
+kutu.style.cssText = "margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:13px";
+const frekanslar = new Array(250, 500, 1000, 2000, 4000, 8000);
+const varsayilan = { 250: 15, 500: 20, 1000: 25, 2000: 35, 4000: 45, 8000: 50 };
+kutu.innerHTML = `<div style="font-weight:600;margin-bottom:6px">Odyogram Eşikleri (dB HL) → Otomatik 3B Akustik Mercek</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+${frekanslar.map(f => `<label style="display:flex;flex-direction:column;font-size:11px">${f}Hz<input type="number" data-hz="${f}" min="-10" max="120" step="5" value="${varsayilan[f]}" style="width:54px;padding:4px;border:1px solid #94a3b8;border-radius:6px"></label>`).join("")}
+</div>
+<div id="sudOdyoOptSonuc" style="margin-top:8px;font-weight:600;color:#0369a1"></div>`;
+hostEl.appendChild(kutu);
+const guncelle = () => {
+const esikler = {};
+kutu.querySelectorAll("input[data-hz]").forEach(inp => { esikler[inp.dataset.hz] = Number(inp.value || 0); });
+const res = root.SudelojiAcousticLensOptimizer.hesapla(esikler);
+const out = kutu.querySelector("#sudOdyoOptSonuc");
+if (out && res) out.textContent = res.ozet;
+};
+kutu.addEventListener("input", guncelle);
+guncelle();
+}
+if (root.SudelojiAcousticLensOptimizer) root.SudelojiAcousticLensOptimizer.mountUI = mountOdyogramPanel;
+})(typeof window !== "undefined" ? window : globalThis);
