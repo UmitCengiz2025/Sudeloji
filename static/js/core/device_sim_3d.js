@@ -2028,3 +2028,46 @@
     evalMonolitikAcousticResponse,
   };
 })(window);
+
+
+/* [NEXTR_SUDELOJI_ODYOGRAM_MERCEK_OPT_V1] */
+(function (root) {
+  function hesaplaOdyogramdanMercekParametreleri(esikler) {
+    const e = esikler || {};
+    const f250 = Number(e[250] || e["250"] || 15);
+    const f500 = Number(e[500] || e["500"] || 20);
+    const f1000 = Number(e[1000] || e["1000"] || 25);
+    const f2000 = Number(e[2000] || e["2000"] || 35);
+    const f4000 = Number(e[4000] || e["4000"] || 45);
+    const f8000 = Number(e[8000] || e["8000"] || 50);
+
+    const pta4 = Number(((f500 + f1000 + f2000 + f4000) / 4).toFixed(1));
+    const yuksekFrekansEgim = Number((((f2000 + f4000) / 2) - ((f250 + f500) / 2)).toFixed(1));
+
+    let hedefRezonansHz = 2850;
+    if (f4000 >= 50 && f4000 > f2000 + 10) hedefRezonansHz = 3650;
+    else if (yuksekFrekansEgim >= 15) hedefRezonansHz = 3250;
+    else if (pta4 <= 25) hedefRezonansHz = 2700;
+
+    let ventCapMm = 1.2;
+    if (f250 <= 20 && f500 <= 25) ventCapMm = 2.0;
+    else if (f500 <= 35) ventCapMm = 1.5;
+    else if (f500 >= 55) ventCapMm = 0.8;
+
+    const spiralCapMm = Number(Math.min(2.6, Math.max(1.4, 1.5 + (pta4 / 70))).toFixed(2));
+    const kanalBoyMm = Number(Math.min(18.0, Math.max(9.5, 16.5 - ((hedefRezonansHz - 2500) / 220))).toFixed(2));
+    const beklenenKazancDb = Number(Math.min(18.0, Math.max(8.0, 9.5 + (pta4 * 0.12))).toFixed(1));
+
+    return {
+      pta4_db: pta4,
+      yuksek_frekans_egim_db: yuksekFrekansEgim,
+      hedef_rezonans_hz: hedefRezonansHz,
+      spiral_kanal_cap_mm: spiralCapMm,
+      kanal_uzunluk_mm: kanalBoyMm,
+      vent_cap_mm: ventCapMm,
+      beklenen_pasif_kazanc_db: beklenenKazancDb,
+      ozet: `PTA4 ${pta4} dB HL · Rezonans ${hedefRezonansHz} Hz · Kanal Ø${spiralCapMm}×${kanalBoyMm} mm · Vent Ø${ventCapMm} mm (+${beklenenKazancDb} dB)`
+    };
+  }
+  root.SudelojiAcousticLensOptimizer = { hesapla: hesaplaOdyogramdanMercekParametreleri };
+})(typeof window !== "undefined" ? window : globalThis);
