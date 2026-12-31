@@ -1,0 +1,107 @@
+/* NexTR Tekil Kurumsal Tema (Open Sans + Açık/Koyu Standartı) */
+:root {
+  --nx-bg: #f6f8fa;
+  --nx-surface: #ffffff;
+  --nx-surface-alt: #f1f4f8;
+  --nx-border: #dce1e8;
+  --nx-text: #1f2937;
+  --nx-muted: #5f6c7b;
+  --nx-accent: #1a73e8;
+  --nx-gold: #b5943b;
+  --nx-pos: #15803d;
+  --nx-neg: #b91c1c;
+  --nx-warn: #b45309;
+  --nx-radius: 8px;
+  --nx-font: "Open Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+html[data-tema="koyu"],
+body.dark-mode,
+body.dark,
+[data-theme="dark"] {
+  --nx-bg: #111317;
+  --nx-surface: #171a20;
+  --nx-surface-alt: #1e232b;
+  --nx-border: #2a303a;
+  --nx-text: #e5e7eb;
+  --nx-muted: #94a3b8;
+  --nx-pos: #34d399;
+  --nx-neg: #f87171;
+  --nx-warn: #fbbf24;
+}
+
+html, body {
+  font-family: var(--nx-font) !important;
+  font-weight: 400;
+  background-color: var(--nx-bg);
+  color: var(--nx-text);
+  overflow-x: hidden;
+}
+
+.nx-panel-kutu,
+.nx-kart,
+.card {
+  background: var(--nx-surface);
+  border: 1px solid var(--nx-border);
+  border-radius: var(--nx-radius);
+  box-shadow: none;
+}
+
+table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+table th, table td {
+  font-weight: 400;
+  border-bottom: 1px solid var(--nx-border);
+}
+
+table th {
+  color: var(--nx-muted);
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+.nx-num-tok {
+  display: inline;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.nx-num-tok.nx-rakam-degisti {
+  font-weight: 700 !important;
+}
+
+.nx-deger-arti {
+  color: var(--nx-pos) !important;
+}
+
+.nx-deger-eksi {
+  color: var(--nx-neg) !important;
+}
+
+/* NX_TIPOGRAFI_ANAYASASI_V1 */
+html[lang="tr"] body, .nx-yasal-govde, .nx-okuma-alani {
+    font-size: clamp(15px, 0.3vw + 14.5px, 17px);
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    letter-spacing: -0.011em;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    text-wrap: pretty;
+}
+.nx-yasal-govde h1, .nx-okuma-alani h1 {
+    font-size: clamp(21px, 1.2vw + 18px, 30px);
+    text-wrap: balance;
+}
+.nx-yasal-govde h2, .nx-yasal-govde h3, .nx-okuma-alani h2 {
+    font-size: clamp(16.5px, 0.4vw + 15.5px, 18.5px);
+    font-weight: 600;
+    text-wrap: balance;
+}
+@media (max-width: 768px) {
+    .nx-yasal-govde, .nx-okuma-alani { width: 100%; max-width: 100%; padding-inline: 12px; }
+    .nx-yasal-govde ul, .nx-okuma-alani ul { padding-left: 0; list-style-position: inside; }
+    button, a.btn, input, select { min-height: 44px; font-size: max(16px, 1rem); }
+}
