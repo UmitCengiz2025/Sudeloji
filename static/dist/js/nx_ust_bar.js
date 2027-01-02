@@ -670,7 +670,7 @@ navGizle(qs(S_A, n), portalKokSayfasiMi() ? !(((ev && ev.detail && Number(ev.det
 }
 if (!pwa && tamBar) {
 var teb = btnYap("nxBarTamEkranBtn", "Tam Ekran", IKONLAR.tamEkran, "Tam Ekran Aç / Kapat", teTetikle);
-var kupBtn = btnYap("nxBarKuponBtn", "Kuponlar", IKONLAR.liste || IKONLAR.tamEkran, "Kupon & şlem Merkezi", function () { window.location.href = "/kuponlar"; });
+var kupBtn = btnYap("nxBarKuponBtn", "Kuponlar", IKONLAR.liste || IKONLAR.tamEkran, "Kupon & İşlem Merkezi", function () { window.location.href = "/kuponlar"; });
 var inb = btnYap("nxBarIndirBtn", "İndir", IKONLAR.indir, "Uygulamayı Kur / Ayarları İndir", indirTetikle);
 _sonrakiEkle(nav, qs(S_A, nav) || ti || tg, inb); nav.insertBefore(teb, inb);
 on(doc, "fullscreenchange", function () { teBtnGuncelle(); });
@@ -795,7 +795,7 @@ next(0);
 }
 if (!global.NexTRHoloGyro) {
 global.NexTRHoloGyro = {
-durum: function () { return _holo() ? _holo().gyro.durum() : { px: 50, py: 50, hue: 180, nx: 0, ny: 0, kaynak: "varsayilan", gyroDestekli: typeof global.DeviceOrientationEvent !== "undefined", gyroAktif: false, izinGerekli: false }; },
+durum: function () { return _holo() ? _holo().gyro.durum() : { px: 50, py: 50, hue: 0, nx: 0, ny: 0, kaynak: "varsayilan", gyroDestekli: typeof global.DeviceOrientationEvent !== "undefined", gyroAktif: false, izinGerekli: false }; },
 baslat: function () { if (_holo()) return _holo().gyro.baslat(); _qHolo.push({ fn: "baslat", args: [] }); },
 dinle: function (cb) { if (_holo()) return _holo().gyro.dinle(cb); _qHolo.push({ fn: "dinle", args: [cb] }); },
 izinIste: function () { if (_holo()) return _holo().gyro.izinIste(); _qHolo.push({ fn: "izinIste", args: [] }); return Promise.resolve(false); },

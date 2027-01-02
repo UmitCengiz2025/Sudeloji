@@ -6,7 +6,7 @@ var LISTE = [
 ['timpanometri','Timpanometri (AT235)'],['oae','OAE Otoakustik Emisyon'],['abr','ABR / BERA'],
 ['vestibuler','Vestibüler Lab (vHIT·VNG)'],['sisi','SISI · Tone Decay'],['hit','HIT Test Kutusu'],
 ['assr','ASSR Çoklu-Frekans'],['rem-fit','REM-FIT & NAL-NL2'],['vemp','cVEMP · oVEMP'],
-['capd','CAPD şitsel şlemleme'],['ten','TEN Ölü Bölge'],['vng','VNG & Kalorik'],
+['capd','CAPD şitsel İşlemleme'],['ten','TEN Ölü Bölge'],['vng','VNG & Kalorik'],
 ['otoskop','Dijital Video Otoskopi'],['coupler-box','2cc Coupler Kutusu'],['yenidogan-tarama','Yenidoğan Taraması'],
 ['koklear-implant','Koklear mplant MAP'],['vhit','vHIT Video Head Impulse'],['wbt','Geniş Bant Timpanometri']
 ];
